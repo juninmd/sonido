@@ -1,3 +1,10 @@
+## [2.6.1](https://github.com/juninmd/sonido/compare/v2.6.0...v2.6.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* **design:** padroniza tipografia, layout mobile e identidade visual ([#20](https://github.com/juninmd/sonido/issues/20)) ([2bbc203](https://github.com/juninmd/sonido/commit/2bbc2035454953d85e0f09cfb4e3632ae0c8b2a0))
+
 # [2.6.0](https://github.com/juninmd/sonido/compare/v2.5.0...v2.6.0) (2026-11-28)
 
 
