@@ -1,11 +1,12 @@
 .sn-stattile {
   --sn-st-c: var(--sn-color-text-dim);
   --sn-st-bg: var(--sn-color-surface-2);
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-width: 130px;
-  min-height: 84px;
+  min-width: 0;
+  min-height: 80px;
   padding: var(--sn-space-4);
   border: 1px solid color-mix(in srgb, var(--sn-st-c) 30%, var(--sn-color-border));
   border-radius: var(--sn-radius);

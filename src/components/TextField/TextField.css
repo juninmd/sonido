@@ -22,6 +22,7 @@
   padding-left: 40px;
 }
 .sn-field__control {
+  box-sizing: border-box;
   width: 100%;
   min-height: 44px;
   padding: 10px 14px;
@@ -35,6 +36,9 @@
   transition:
     border-color var(--sn-dur) var(--sn-ease),
     box-shadow var(--sn-dur) var(--sn-ease);
+}
+.sn-field__control:hover:not(:focus, :disabled) {
+  border-color: color-mix(in oklab, var(--sn-color-border) 65%, var(--sn-color-text-dim));
 }
 .sn-field__control::placeholder {
   color: var(--sn-color-text-faint);

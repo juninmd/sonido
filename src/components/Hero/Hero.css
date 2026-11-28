@@ -1,5 +1,6 @@
 .sn-hero {
   position: relative;
+  box-sizing: border-box;
   isolation: isolate;
   overflow: hidden;
   display: grid;
@@ -150,8 +151,21 @@
   }
 }
 @media (max-width: 640px) {
+  .sn-hero {
+    min-height: 360px;
+    border-radius: var(--sn-radius-lg);
+  }
   .sn-hero__aside {
     display: none;
+  }
+  .sn-hero__lead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sn-space-4);
+  }
+  .sn-hero__title {
+    font-size: clamp(2.25rem, 9.5vw, 3.25rem);
+    line-height: 0.96;
   }
 }
 @media (prefers-reduced-motion: reduce) {

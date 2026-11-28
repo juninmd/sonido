@@ -128,11 +128,11 @@
 }
 
 .sn-button--xs {
-  min-height: 28px;
-  padding: 0 11px;
-  gap: 7px;
-  border-radius: 5px;
-  font-size: 10px;
+  min-height: 30px;
+  padding: 0 var(--sn-space-3);
+  gap: 6px;
+  border-radius: var(--sn-radius-sm);
+  font-size: var(--sn-text-xs);
 }
 
 .sn-button--sm {

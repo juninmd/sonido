@@ -26,9 +26,9 @@
   align-items: center;
   gap: 6px;
   min-width: 24px;
-  min-height: 28px;
+  min-height: 30px;
   padding: 0 var(--sn-space-3);
-  border: 0;
+  border: 1px solid transparent;
   border-radius: var(--sn-radius-sm);
   background: none;
   color: var(--sn-color-text-dim);
@@ -36,7 +36,8 @@
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background var(--sn-dur) var(--sn-ease),
+    background-color var(--sn-dur) var(--sn-ease),
+    border-color var(--sn-dur) var(--sn-ease),
     color var(--sn-dur) var(--sn-ease);
 }
 .sn-subtab:hover {
@@ -44,6 +45,7 @@
   color: var(--sn-color-text);
 }
 .sn-subtab[aria-selected="true"] {
+  border-color: var(--sn-color-border);
   background: var(--sn-color-surface);
   color: var(--sn-color-accent);
   box-shadow: var(--sn-shadow-card);
@@ -63,12 +65,12 @@
 
 .sn-subtab__badge {
   display: inline-grid;
-  min-width: 14px;
-  height: 14px;
-  padding: 0 4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
   place-items: center;
   border-radius: var(--sn-radius-pill);
-  font: 700 9px / 1 var(--sn-font);
+  font: 700 var(--sn-text-xs) / 1 var(--sn-font);
   font-variant-numeric: tabular-nums;
 }
 .sn-subtab__badge--info {

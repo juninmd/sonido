@@ -3,8 +3,9 @@
 // Erros quebram o CI; avisos só aparecem no relatório.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const COMP = join(ROOT, "src/components");
 const STORIES = join(ROOT, "src/stories");
 const index = readFileSync(join(ROOT, "src/index.ts"), "utf8");

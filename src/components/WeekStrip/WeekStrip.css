@@ -37,8 +37,7 @@
   box-shadow: inset 0 0 0 1px var(--sn-color-text);
 }
 .sn-week__weekday {
-  font: 700 var(--sn-text-xs) / 1.2 var(--sn-font);
-  text-transform: uppercase;
+  font: 600 var(--sn-text-xs) / 1.2 var(--sn-font);
   color: var(--sn-color-text-dim);
 }
 .sn-week__num {
