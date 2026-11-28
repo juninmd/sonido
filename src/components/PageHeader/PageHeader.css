@@ -1,5 +1,6 @@
 .sn-pagehead {
   position: relative;
+  box-sizing: border-box;
   overflow: hidden;
   padding: var(--sn-space-5);
   border: 1px solid var(--sn-color-border);
@@ -71,8 +72,24 @@
 }
 .sn-pagehead__aside {
   display: grid;
-  grid-template-columns: repeat(2, minmax(130px, 1fr));
+  flex: 0 1 320px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--sn-space-3);
+  min-width: 0;
+}
+/* Sem card pesado dentro de card: StatTile integrado como tinta de superfície. */
+.sn-pagehead__aside .sn-stattile {
+  min-height: 72px;
+  padding: var(--sn-space-3) var(--sn-space-4);
+  border-color: var(--sn-color-border-soft);
+}
+@media (max-width: 640px) {
+  .sn-pagehead__id {
+    align-items: flex-start;
+  }
+  .sn-pagehead__aside {
+    flex: 1 1 100%;
+  }
 }
 .sn-pagehead__note {
   display: flex;

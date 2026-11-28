@@ -51,7 +51,7 @@ const code = `function Demo() {
         </Button>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
-        <Button appearance="outline" size="xs">
+        <Button appearance="outline" size="xs" variant="secondary">
           Abrir terminal
         </Button>
         <Button appearance="outline" size="xs" variant="primary">

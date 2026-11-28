@@ -106,13 +106,13 @@
     animation: sn-m-strike 280ms var(--sn-ease) backwards;
   }
   .sn-m-exit-swipe {
-    animation: sn-m-swipe 150ms var(--sn-linear) forwards;
+    animation: sn-m-swipe 150ms linear forwards;
   }
   .sn-m-exit-archive {
-    animation: sn-m-archive 150ms var(--sn-linear) forwards;
+    animation: sn-m-archive 150ms linear forwards;
   }
   .sn-m-exit-trash {
-    animation: sn-m-trash 150ms var(--sn-linear) forwards;
+    animation: sn-m-trash 150ms linear forwards;
   }
   .sn-m-raise {
     transition: transform 200ms var(--sn-ease);
