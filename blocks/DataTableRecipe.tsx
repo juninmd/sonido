@@ -79,7 +79,7 @@ const COLUMNS: Column<ComponentRow>[] = [
   {
     key: "name",
     label: "Componente",
-    render: (r) => <code className="sn-blk-code">{r.name}</code>,
+    render: (r) => <code className="sn-blk-mono">{r.name}</code>,
     sort: (r) => r.name,
   },
   { key: "category", label: "Categoria", render: (r) => r.category, sort: (r) => r.category },

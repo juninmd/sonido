@@ -76,10 +76,16 @@ describe("CLI sonido", () => {
     expect(readFileSync(join(dir, "src/blocks/Login.tsx"), "utf8")).toContain("export function Login(");
   });
 
+  it("init --theme auto segue o tema do sistema", () => {
+    const dir = mkdtempSync(join(tmpdir(), "sonido-cli-"));
+    run(dir, "init", "--theme", "auto");
+    expect(readFileSync(join(dir, "src/sonido.tsx"), "utf8")).toContain("followSystemTheme();");
+  });
+
   it("falha com mensagem útil para bloco inexistente", () => {
     const r = run(ROOT, "add", "nada");
     expect(r.status).toBe(1);
-    expect(r.stderr).toContain("Blocos: dashboard, login, checkout-pix, settings");
+    expect(r.stderr).toContain("Blocos: dashboard, login, checkout-pix, settings, customers, pricing, not-found");
   });
 
   it("theme gera CSS com contraste AA e tokens exporta os formatos", () => {

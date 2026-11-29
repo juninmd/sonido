@@ -10,5 +10,8 @@ As imagens abaixo são as referências da regressão visual (`visual/__screensho
 | `login`        | ![](../visual/__screenshots__/bloco-entrar-dark.png)           | ![](../visual/__screenshots__/bloco-entrar-light.png)           | ![](../visual/__screenshots__/bloco-entrar-mobile.png)           |
 | `checkout-pix` | ![](../visual/__screenshots__/bloco-checkout-com-pix-dark.png) | ![](../visual/__screenshots__/bloco-checkout-com-pix-light.png) | ![](../visual/__screenshots__/bloco-checkout-com-pix-mobile.png) |
 | `settings`     | ![](../visual/__screenshots__/bloco-configuracoes-dark.png)    | ![](../visual/__screenshots__/bloco-configuracoes-light.png)    | ![](../visual/__screenshots__/bloco-configuracoes-mobile.png)    |
+| `customers`    | ![](../visual/__screenshots__/bloco-clientes-dark.png)         | ![](../visual/__screenshots__/bloco-clientes-light.png)         | ![](../visual/__screenshots__/bloco-clientes-mobile.png)         |
+| `pricing`      | ![](../visual/__screenshots__/bloco-precos-dark.png)           | ![](../visual/__screenshots__/bloco-precos-light.png)           | ![](../visual/__screenshots__/bloco-precos-mobile.png)           |
+| `not-found`    | ![](../visual/__screenshots__/bloco-pagina-404-dark.png)       | ![](../visual/__screenshots__/bloco-pagina-404-light.png)       | ![](../visual/__screenshots__/bloco-pagina-404-mobile.png)       |
 
-No celular, o painel esconde a navegação lateral: ligue a navegação do seu app (por exemplo, o `Dock`) no lugar dela.
+No celular, a navegação lateral do painel vira uma barra inferior fixa.

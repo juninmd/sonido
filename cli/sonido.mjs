@@ -29,7 +29,7 @@ Uso: npx @juninmd/sonido <comando> [opções]
 Opções:
   --dir <pasta>           Pasta de destino (init: src, add: src/blocks; componentes: aliases.ui).
   --force                 Sobrescreve arquivos que já existem.
-  --theme <id>            Tema inicial do init (padrão: dark).
+  --theme <id>            Tema inicial do init: um dos 8 temas ou auto (segue o sistema). Padrão: dark.
   --locale <id>           Idioma do init: pt-BR, en-US ou es (padrão: pt-BR).
   --mode dark|light       Base do tema gerado (padrão: dark).
   --name <id>             Nome do tema gerado (padrão: minha-marca).
@@ -255,13 +255,22 @@ const commands = {
       join(dir, "sonido.tsx"),
       `// Gerado por "npx @juninmd/sonido init". Envolva o app: <Sonido><App /></Sonido>
 import "@juninmd/sonido/styles.css";
-import { SonidoProvider } from "@juninmd/sonido";
+${
+  theme === "auto"
+    ? `import { followSystemTheme, SonidoProvider } from "@juninmd/sonido";
+import type { ReactNode } from "react";
+
+// Segue o claro/escuro do sistema e troca na hora quando ele muda.
+followSystemTheme();
+`
+    : `import { SonidoProvider } from "@juninmd/sonido";
 import type { ReactNode } from "react";
 
 if (typeof document !== "undefined" && !document.documentElement.dataset.theme) {
   document.documentElement.dataset.theme = "${theme}";
 }
-
+`
+}
 export function Sonido({ children }: { children: ReactNode }) {
   return <SonidoProvider locale="${locale}">{children}</SonidoProvider>;
 }

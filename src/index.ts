@@ -113,6 +113,7 @@ export { hueFrom, initials } from "./utils/hue";
 export { crc16, type PixPayloadOptions, pixPayload } from "./utils/pix";
 export { mergeProps, mergeRefs, Slot, type SlotProps } from "./utils/Slot";
 export { squarify, type TileRect } from "./utils/squarify";
+export { type FollowSystemThemeOptions, followSystemTheme, systemTheme } from "./utils/systemTheme";
 export {
   contrastRatio,
   createTheme,
