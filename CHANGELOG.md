@@ -1,3 +1,10 @@
+# [2.9.0](https://github.com/juninmd/sonido/compare/v2.8.0...v2.9.0) (2026-11-29)
+
+
+### Features
+
+* a11y fixes from the nerd-watch audit (Badge contrast, heading levels, long Hero titles, decorative Artwork) ([#23](https://github.com/juninmd/sonido/issues/23)) ([e10f155](https://github.com/juninmd/sonido/commit/e10f155ccf962eb06e1423e13fef62ae68f28951))
+
 # [2.8.0](https://github.com/juninmd/sonido/compare/v2.7.0...v2.8.0) (2026-11-29)
 
 

@@ -1,6 +1,6 @@
 {
   "name": "@juninmd/sonido",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "description": "Design system React do juninmd: mais de 90 componentes, 8 temas, animações, i18n, utilitários do Brasil e servidor MCP para agentes.",
   "type": "module",
   "license": "MIT",
