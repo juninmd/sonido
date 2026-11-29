@@ -50,6 +50,22 @@ describe("Badge solid violet", () => {
   });
 });
 
+describe("Badge solid danger", () => {
+  it("inks the text with on-danger", () => {
+    expect(badgeCss).toMatch(/\.sn-badge--solid\.sn-badge--danger\s*\{[^}]*color:\s*var\(--sn-color-on-danger\)/);
+  });
+
+  // White on the light red of dark themes was 2.76:1 (nerd-watch agenda "Filme" badge).
+  const all = themes();
+  const root = all.get(":root") ?? {};
+  it.each([...all.keys()])("keeps 4.5:1 in %s", (theme) => {
+    const vars = all.get(theme) ?? {};
+    const bg = resolve(vars, root, "danger");
+    const fg = resolve(vars, root, "on-danger");
+    expect(contrast(fg, bg), `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
 describe("Badge solid neutral", () => {
   it("inks the text with the theme background", () => {
     expect(badgeCss).toMatch(/\.sn-badge--solid\.sn-badge--neutral\s*\{[^}]*color:\s*var\(--sn-color-bg\)/);
