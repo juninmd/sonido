@@ -36,11 +36,12 @@ const THEMES = ["dark", "light"];
 // Data fixa: o calendário e o "hoje" não mudam a imagem de um dia para o outro.
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 10, 28, 12));
+  // O Playwright testa a rota registrada por último primeiro: o bloqueio geral vem antes das exceções.
+  await page.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
   await page.route("https://fonts.googleapis.com/**", (r) => r.fulfill({ contentType: "text/css", body: FONT_CSS }));
   await page.route("**/__fonts/*", (r) =>
     r.fulfill({ contentType: "font/woff2", body: FONTS[r.request().url().split("/").pop() ?? ""] }),
   );
-  await page.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
 });
 
 for (const id of STORIES) {
@@ -50,6 +51,7 @@ for (const id of STORIES) {
       const root = page.locator("#storybook-root");
       await root.locator("> *").first().waitFor();
       await page.evaluate(() => document.fonts.ready);
+      expect(await page.evaluate(() => document.fonts.check('700 16px "Inter Variable"'))).toBe(true);
       await expect(root).toHaveScreenshot(`${id}-${theme}.png`);
     });
   }
