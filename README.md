@@ -79,7 +79,7 @@ npx @juninmd/sonido tokens --format tailwind --out src/sonido-tailwind.css
 | `checkout-pix` | 3 passos: nome e CPF validado, cobrança Pix (BR Code com CRC16) e confirmação      |
 | `settings`     | Perfil, notificações, aparência com os 8 temas e exclusão de conta com confirmação |
 
-Os blocos só usam componentes e tokens do Sonido, então seguem o tema, o idioma e o RTL. Também saem no registry do shadcn (`npx shadcn add https://juninmd.github.io/sonido/r/block-dashboard.json`) e no MCP (`get_block`). Cada um passa pelo axe nos 8 temas e tem captura no desktop e no celular.
+Os blocos só usam componentes e tokens do Sonido, então seguem o tema, o idioma e o RTL. Também saem no registry do shadcn (`npx shadcn add https://juninmd.github.io/sonido/r/block-dashboard.json`) e no MCP (`get_block`). Cada um passa pelo axe nos 8 temas e tem [captura no desktop e no celular](docs/blocos.md).
 
 ## Figma e Tailwind
 
