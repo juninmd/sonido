@@ -13,7 +13,7 @@ Escuro por padrão, vidro sobre um fundo atmosférico, cor com função e movime
 [![semantic-release](https://img.shields.io/badge/semantic--release-conventional-3fe3d3)](https://github.com/semantic-release/semantic-release)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-f5b73d)](LICENSE)
 
-[**Documentação ao vivo**](https://juninmd.github.io/sonido/) · [Começar](#começar) · [Componentes](#componentes) · [Temas](#temas) · [Contribuir](#contribuir)
+[**Documentação ao vivo**](https://juninmd.github.io/sonido/) · [English](README.en.md) · [Começar](#começar) · [Componentes](#componentes) · [Temas](#temas) · [Contribuir](#contribuir)
 
 </div>
 
@@ -23,12 +23,14 @@ Escuro por padrão, vidro sobre um fundo atmosférico, cor com função e movime
 
 |                             |                                                                                                   |
 | --------------------------- | ------------------------------------------------------------------------------------------------- |
-| 🧩 **85 componentes**       | De botão a céu animado do clima, todos com tipos, teclado e ARIA.                                 |
+| 🧩 **97 componentes**       | De botão a céu animado do clima, todos com tipos, teclado e ARIA.                                 |
 | 🎨 **8 temas**              | Troque com um atributo: `data-theme="hueco-mundo"`. Tokens `--sn-*` em CSS e em JS.               |
 | ✨ **Movimento com motivo** | Mola tátil, confete, cenas em canvas. Tudo desliga com `prefers-reduced-motion`.                  |
 | ♿ **Acessível**            | Contraste AA nos 8 temas, auditado com axe. Alvos de 44px e foco visível.                         |
 | 🧪 **Teste ao vivo**        | Cada página da documentação tem um editor: mude o código, veja o resultado, copie com os imports. |
-| 📦 **Leve**                 | Sem dependências além do React. ESM, tree-shakeable, CSS em um arquivo.                           |
+| 📦 **Leve**                 | Sem dependências além do React. ESM, tree-shakeable, CSS em um arquivo. Pronto para Next (RSC).   |
+| 🤖 **Feito para IA**        | Servidor MCP, `llms.txt` e registry compatível com o shadcn: o agente gera código Sonido certo.   |
+| 🌎 **Brasil primeiro**      | Máscaras e validação de CPF, CNPJ, CEP e telefone, Pix copia e cola. i18n (pt, en, es) e RTL.     |
 
 ## Começar
 
@@ -59,19 +61,19 @@ Coloque `class="sn-body"` no `<body>` para herdar fonte, cor e fundo do tema.
 
 ## Componentes
 
-| Grupo           | Componentes                                                                                                                                                                    |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Ações**       | Button, ConfirmButton, Tray                                                                                                                                                    |
-| **Formulários** | Checkbox, FilterChips, OmniSearch, RadioGroup, Rating, SearchField, Select, Slider, Switch, TextField, ToggleCard                                                              |
-| **Exibição**    | Avatar, Badge, Kbd, Tooltip                                                                                                                                                    |
-| **Feedback**    | Alert, EmptyState, LiveBadge, SaveIndicator, ScanProgress, Skeleton, Spinner, Stamp, Toast                                                                                     |
-| **Superfícies** | Accordion, AmbientBackdrop, Artwork, Bento, Card, Carousel, Dialog, Hero, PageHeader                                                                                           |
-| **Navegação**   | Breadcrumb, CommandPalette, Dock, Menu, NavRail, Pagination, Stepper, SubTabs, Tabs                                                                                            |
-| **Dados**       | BatteryMeter, BarChart, CountUp, DataTable, Duel, Heatmap, MeterCard, Odometer, ProgressBar, ProgressRing, RadialClock, Sparkline, Stat, StatTile, Sunburst, Timeline, Treemap |
-| **Widgets**     | ActivityCard, AgendaRail, AlertCard, CallCard, DirectionsCard, HourlyForecast, PlayerCard, RouteMap, TimerCard, WeatherIcon, WeatherSky                                        |
-| **Assistente**  | EmojiBurst, PresenceOrb, RadialMenu, SpeechBubble, ThinkingBubble                                                                                                              |
-| **Movimento**   | BlackHole, Motion                                                                                                                                                              |
-| **Temas**       | ThemeSwitcher                                                                                                                                                                  |
+| Grupo           | Componentes                                                                                                                                                                                 |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ações**       | Button, ConfirmButton, Tray                                                                                                                                                                 |
+| **Formulários** | Calendar, Checkbox, Combobox, DatePicker, FileUpload, FilterChips, MaskedField, NumberInput, OmniSearch, RadioGroup, Rating, SearchField, Select, Slider, Switch, TextField, ToggleCard     |
+| **Exibição**    | Avatar, Badge, Kbd, Tooltip                                                                                                                                                                 |
+| **Feedback**    | Alert, EmptyState, LiveBadge, SaveIndicator, ScanProgress, Skeleton, Spinner, Stamp, Toast                                                                                                  |
+| **Superfícies** | Accordion, AmbientBackdrop, Artwork, Bento, Card, Carousel, Dialog (modal e drawer), Hero, PageHeader, Popover                                                                              |
+| **Navegação**   | Breadcrumb, CommandPalette, Dock, Menu, NavRail, Pagination, Stepper, SubTabs, Tabs, TreeView                                                                                               |
+| **Dados**       | BatteryMeter, BarChart, CountUp, DataTable, Duel, Heatmap, MeterCard, Odometer, ProgressBar, ProgressRing, RadialClock, Sparkline, Stat, StatTile, Sunburst, Timeline, Treemap, VirtualList |
+| **Widgets**     | ActivityCard, AgendaRail, AlertCard, CallCard, DirectionsCard, HourlyForecast, PixCard, PlayerCard, RouteMap, TimerCard, WeatherIcon, WeatherSky                                            |
+| **Assistente**  | EmojiBurst, PresenceOrb, RadialMenu, SpeechBubble, ThinkingBubble                                                                                                                           |
+| **Movimento**   | BlackHole, Motion                                                                                                                                                                           |
+| **Temas**       | SonidoProvider, ThemeGenerator, ThemeSwitcher                                                                                                                                               |
 
 Os grupos são os mesmos da barra lateral da documentação.
 
@@ -81,14 +83,75 @@ Componentes com a prop `tone` usam o mesmo vocabulário: `accent` (ação), `vio
 
 ### Utilitários
 
-| Para quê    | Exportações                                                                                      |
-| ----------- | ------------------------------------------------------------------------------------------------ |
-| Cor         | `accentStyle(hue)` (cor por seção), `toneVar(tone)`, `hueFrom`, `initials`                       |
-| Movimento   | `burst` (confete), `flyTo` (cometa até a bandeja), `easeOutCubic`, `countValue`, `useCanvasLoop` |
-| Preferência | `useReducedMotion`, `useMotionPref`, `getMotionPref`, `setMotionPref`, `shouldAnimate`           |
-| Layout      | `useSize`, `squarify`, `sizeTree`, `isRelated`                                                   |
-| Formato     | `formatBytes`, `splitBytes`, `formatCount`, `formatAge`, `formatElapsed`, `baseName` (pt-BR)     |
-| Classes     | `cx`                                                                                             |
+| Para quê    | Exportações                                                                                        |
+| ----------- | -------------------------------------------------------------------------------------------------- |
+| Cor         | `accentStyle(hue)` (cor por seção), `toneVar(tone)`, `hueFrom`, `initials`                         |
+| Movimento   | `burst` (confete), `flyTo` (cometa até a bandeja), `easeOutCubic`, `countValue`, `useCanvasLoop`   |
+| Preferência | `useReducedMotion`, `useMotionPref`, `getMotionPref`, `setMotionPref`, `shouldAnimate`             |
+| Layout      | `useSize`, `squarify`, `sizeTree`, `isRelated`                                                     |
+| Formato     | `formatBytes`, `splitBytes`, `formatCount`, `formatAge`, `formatElapsed`, `baseName` (pt-BR)       |
+| Brasil      | `maskBr`, `isValidCpf`, `isValidCnpj`, `formatBrl`, `pixPayload`, `crc16`                          |
+| Tema        | `createTheme`, `themeToCss`, `contrastRatio`, `ensureContrast` (também em `@juninmd/sonido/theme`) |
+| Camadas     | `usePopoverPosition`                                                                               |
+| Classes     | `cx`                                                                                               |
+
+## Para agentes de IA
+
+O Sonido entrega o catálogo real (props, tipos, exemplos e tokens) para o seu agente, então o código gerado usa as props que existem.
+
+**Servidor MCP** (Claude Code, Claude Desktop, Cursor, VS Code):
+
+```json
+{ "mcpServers": { "sonido": { "command": "npx", "args": ["-y", "-p", "@juninmd/sonido", "sonido-mcp"] } } }
+```
+
+| Ferramenta          | O que faz                                                                    |
+| ------------------- | ---------------------------------------------------------------------------- |
+| `search_components` | Busca por intenção ("upload", "data", "pix")                                 |
+| `get_component`     | Props com tipo e obrigatoriedade, import e exemplo pronto                    |
+| `list_components`   | Catálogo por grupo                                                           |
+| `get_tokens`        | Tokens `--sn-*` de qualquer um dos 8 temas                                   |
+| `create_theme`      | Tema a partir de uma cor, com contraste AA garantido                         |
+| `validate_usage`    | Revisa o TSX gerado: import inexistente, prop obrigatória faltando, cor crua |
+
+No Claude Code: `claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp`.
+
+**llms.txt**: [`/llms.txt`](https://juninmd.github.io/sonido/llms.txt) e [`/llms-full.txt`](https://juninmd.github.io/sonido/llms-full.txt) na documentação.
+
+**Registry shadcn**: `npx shadcn add https://juninmd.github.io/sonido/r/date-picker.json` instala o exemplo já com a dependência.
+
+## Idiomas e RTL
+
+```tsx
+<SonidoProvider locale="en-US" dir="ltr" messages={{ close: "Dismiss" }}>
+  <App />
+</SonidoProvider>;
+```
+
+Datas, números e textos internos dos componentes seguem o `locale`. Vêm prontos pt, en e es; os outros caem em inglês e aceitam `messages`. Os componentes de formulário e camadas novos usam propriedades lógicas e espelham com `dir="rtl"`.
+
+## Brasil primeiro
+
+```tsx
+<MaskedField label="CPF" mask="cpf" value={cpf} onChange={setCpf} />   // 123.456.789-09 + dígito verificador
+<PixCard pixKey="loja@exemplo.com" name="Minha Loja" city="Recife" amount={49.9} />
+pixPayload({ key, name, city, amount }) // "Pix copia e cola" com CRC16, padrão do Banco Central
+```
+
+## Tema da sua marca
+
+```ts
+import { createTheme, themeToCss } from "@juninmd/sonido/theme";
+const css = themeToCss(createTheme({ accent: "#0ea5e9", mode: "light" }), ':root[data-theme="marca"]');
+```
+
+O `ThemeGenerator` faz o mesmo na documentação, com o contraste de cada par na tela.
+
+## Qualidade
+
+- **Acessibilidade**: [relatório axe](docs/a11y.md) com todos os componentes nos 8 temas.
+- **Regressão visual**: `npm run test:visual` compara capturas dos componentes (Playwright).
+- **Exemplos testados**: os testes montam todos os exemplos da documentação.
 
 ## Cards de atividade
 
@@ -143,7 +206,10 @@ npm install
 npm run dev          # Storybook em http://localhost:6006
 npm run check        # lint + tipos + auditoria do design system + testes
 npm run build        # pacote em dist/
-npm run build:docs   # site estático em storybook-static/
+npm run build:docs   # site estático em storybook-static/ (com llms.txt e registry)
+npm run mcp          # servidor MCP local (depois de npm run build)
+npm run a11y:report  # axe em todos os exemplos × 8 temas → docs/a11y.md
+npm run test:visual  # regressão visual (depois de npm run build:docs)
 ```
 
 Os testes montam **todos os exemplos da documentação**, então o código que você copia da doc sempre funciona.

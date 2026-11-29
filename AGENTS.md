@@ -11,6 +11,10 @@ Guia para agentes (Claude Code, Codex, etc.) que trabalham no **Sonido**, o desi
 | Tudo que o CI roda             | `npm run check` (lint, tipos, auditoria, testes) |
 | Build do pacote                | `npm run build`                                  |
 | Build da documentação          | `npm run build:docs`                             |
+| Catálogo para IA (registry)    | `npm run registry` (roda no build)               |
+| Servidor MCP local             | `npm run mcp` (depois do build)                  |
+| Relatório de acessibilidade    | `npm run a11y:report` (depois do build:docs)     |
+| Regressão visual               | `npm run test:visual` (depois do build:docs)     |
 
 Rode `npm run check` antes de todo push.
 
@@ -22,6 +26,9 @@ Rode `npm run check` antes de todo push.
 - `src/test/`: testes Vitest. `examples.test.tsx` monta todos os exemplos da documentação.
 - `scripts/audit.mjs`: auditoria do design system (`npm run audit:ds`).
 - `.claude/skills/`: skills `sonido-audit`, `sonido-a11y` e `sonido-component`.
+- `mcp/server.mjs`: servidor MCP sem dependências (`bin: sonido-mcp`). Lê `dist/registry.json`, gerado por `scripts/build-registry.mjs` a partir dos tipos e das histórias: documente props com JSDoc, que viram a resposta do `get_component`.
+- `visual/`: regressão visual com Playwright; imagens de referência em `visual/__screenshots__`.
+- Textos internos dos componentes vêm de `useSonido().messages` (`SonidoProvider`), não de strings fixas. Prefira propriedades lógicas (`inset-inline-*`, `padding-inline-*`) para funcionar em RTL.
 
 ## Regras
 

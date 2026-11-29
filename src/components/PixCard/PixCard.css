@@ -55,6 +55,8 @@
 }
 .sn-pix__code {
   display: flex;
+  min-width: 0;
+  overflow: hidden;
   align-items: center;
   gap: var(--sn-space-2);
   padding: 6px;
