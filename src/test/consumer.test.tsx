@@ -157,6 +157,12 @@ describe("Select, Accordion e imagens", () => {
     rerender(<Accordion headingAs="h2" items={[{ key: "a", title: "Fontes", content: "..." }]} />);
     expect(screen.getByRole("heading", { level: 2, name: "Fontes" })).toBeTruthy();
   });
+  it("Artwork decorativo não repete o nome escrito ao lado", () => {
+    const { container } = render(<Artwork title="Tom Dunne" src="https://img.example/t.jpg" decorative />);
+    expect(container.querySelector("img")?.getAttribute("alt")).toBe("");
+    const { container: empty } = render(<Artwork title="Tom Dunne" decorative />);
+    expect(empty.querySelector(".sn-visually-hidden")).toBeNull();
+  });
   it("Artwork e Avatar repassam referrerPolicy ao img", () => {
     render(
       <>

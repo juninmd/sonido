@@ -17,6 +17,8 @@ export interface ArtworkProps {
   badge?: ReactNode;
   /** Repassado ao `<img>`, ex.: `"no-referrer"` para CDNs que bloqueiam hotlink. */
   referrerPolicy?: HTMLAttributeReferrerPolicy;
+  /** A imagem só ilustra um nome que já está escrito ao lado: o leitor de tela pula a imagem (`alt=""`). */
+  decorative?: boolean;
   className?: string;
 }
 
@@ -29,7 +31,16 @@ interface Chain {
 }
 
 /** Arte (capa, pôster) com fade-in e placeholder em gradiente de cor estável derivada do título (nerd-watch + games-gallery). */
-export function Artwork({ title, src, fallbackSrc, ratio = "poster", badge, referrerPolicy, className }: ArtworkProps) {
+export function Artwork({
+  title,
+  src,
+  fallbackSrc,
+  ratio = "poster",
+  badge,
+  referrerPolicy,
+  decorative = false,
+  className,
+}: ArtworkProps) {
   const sources = useMemo(() => {
     const list = [src, ...(Array.isArray(fallbackSrc) ? fallbackSrc : fallbackSrc ? [fallbackSrc] : [])];
     return list.filter((s): s is string => Boolean(s));
@@ -53,7 +64,7 @@ export function Artwork({ title, src, fallbackSrc, ratio = "poster", badge, refe
         <img
           className={cx("sn-artwork__img", chain.loaded && "sn-artwork__img--in")}
           src={current}
-          alt={title}
+          alt={decorative ? "" : title}
           loading="lazy"
           referrerPolicy={referrerPolicy}
           onLoad={() => setChain((c) => ({ ...c, loaded: true }))}
@@ -66,7 +77,7 @@ export function Artwork({ title, src, fallbackSrc, ratio = "poster", badge, refe
           }
         />
       )}
-      {!showImg && <span className="sn-visually-hidden">{title}</span>}
+      {!showImg && !decorative && <span className="sn-visually-hidden">{title}</span>}
       {badge && <span className="sn-artwork__badge">{badge}</span>}
     </div>
   );
