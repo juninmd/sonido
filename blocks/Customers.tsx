@@ -3,6 +3,7 @@ import {
   Badge,
   Button,
   type Column,
+  DataState,
   DataTable,
   EmptyState,
   FilterChips,
@@ -32,6 +33,10 @@ export interface CustomersProps {
   /** Linhas por página. */
   pageSize?: number;
   onAdd?: () => void;
+  /** Estado da carga da lista. */
+  status?: "ready" | "loading" | "error";
+  /** Chamado em "Tentar de novo" quando a carga falha. */
+  onRetry?: () => void;
 }
 
 const NAMES = ["Ana Souza", "Bruno Lima", "Carla Dias", "Diego Alves", "Elisa Rocha", "Fábio Nunes", "Gabi Torres"];
@@ -70,7 +75,7 @@ const COLUMNS: Column<Customer>[] = [
 ];
 
 /** Lista de clientes: busca sem acento, filtro por plano, ordenação, paginação e estado vazio. */
-export function Customers({ customers = CUSTOMERS, pageSize = 6, onAdd }: CustomersProps) {
+export function Customers({ customers = CUSTOMERS, pageSize = 6, onAdd, status = "ready", onRetry }: CustomersProps) {
   const [query, setQuery] = useState("");
   const [plan, setPlan] = useState<Plan | null>(null);
   const [page, setPage] = useState(1);
@@ -88,8 +93,8 @@ export function Customers({ customers = CUSTOMERS, pageSize = 6, onAdd }: Custom
     <div className="sn-blk">
       <div className="sn-blk-page">
         <PageHeader
+          variant="plain"
           titleAs="h1"
-          icon={<Icon name="users" />}
           title="Clientes"
           description={`${customers.length} clientes, ${customers.filter((c) => c.active).length} ativos.`}
           actions={
@@ -120,7 +125,14 @@ export function Customers({ customers = CUSTOMERS, pageSize = 6, onAdd }: Custom
             chips={(["Grátis", "Pro", "Empresa"] as const).map((p) => ({ key: p, label: p, count: count(p) }))}
           />
         </div>
-        {filtered.length === 0 ? (
+        {status !== "ready" ? (
+          <DataState
+            loading={status === "loading"}
+            error={status === "error" && "A lista de clientes não carregou. Confira a conexão e tente de novo."}
+            onRetry={onRetry}
+            skeletonRows={6}
+          />
+        ) : filtered.length === 0 ? (
           <EmptyState
             titleAs="h2"
             icon={<Icon name="users" size={28} />}

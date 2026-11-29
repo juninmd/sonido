@@ -8,6 +8,8 @@ export interface SparklineProps {
   height?: number;
   /** Área preenchida sob a linha. */
   area?: boolean;
+  /** Ocupa toda a largura do pai (mantém a proporção de `width` × `height`). */
+  fluid?: boolean;
   /** Rótulo acessível; sem ele o gráfico é decorativo. */
   label?: string;
   tone?: "signature" | "accent" | "aqua" | "success" | "danger";
@@ -20,6 +22,7 @@ export function Sparkline({
   width = 120,
   height = 36,
   area = true,
+  fluid = false,
   label,
   tone = "signature",
   className,
@@ -35,7 +38,7 @@ export function Sparkline({
   const last = data[data.length - 1];
   return (
     <svg
-      className={cx("sn-spark", `sn-spark--${tone}`, className)}
+      className={cx("sn-spark", `sn-spark--${tone}`, fluid && "sn-spark--fluid", className)}
       width={width}
       height={height}
       viewBox={`0 0 ${width} ${height}`}

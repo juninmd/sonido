@@ -75,11 +75,7 @@ export function Pricing({ plans = PLANS, yearlyDiscount = 0.2, onChoose }: Prici
                 <div className="sn-blk-stack">
                   <div className="sn-blk-row">
                     <h2 className="sn-blk-h">{p.name}</h2>
-                    {p.highlight && (
-                      <Badge tone="accent" appearance="solid">
-                        Mais escolhido
-                      </Badge>
-                    )}
+                    {p.highlight && <Badge tone="accent">Mais escolhido</Badge>}
                   </div>
                   <p className="sn-blk-dim">{p.description}</p>
                   <p className="sn-blk-price">

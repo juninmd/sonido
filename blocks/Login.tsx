@@ -45,7 +45,7 @@ export function Login({ onSubmit, error, forgotHref = "#esqueci", signupHref = "
   return (
     <div className="sn-blk">
       <div className="sn-blk-auth">
-        <Card surface="glass" padding="lg" className="sn-blk-auth-card">
+        <Card padding="lg" className="sn-blk-auth-card">
           <form className="sn-blk-form" onSubmit={submit} noValidate>
             <span className="sn-blk-brand">
               <Icon name="spark" size={22} />

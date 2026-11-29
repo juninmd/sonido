@@ -3,12 +3,12 @@ import {
   BarChart,
   Button,
   type Column,
+  DataState,
   DataTable,
   formatBrl,
   NavRail,
   PageHeader,
   Sparkline,
-  StatTile,
 } from "@juninmd/sonido";
 import { type ReactNode, useState } from "react";
 import { Icon } from "./icons";
@@ -23,6 +23,10 @@ export interface Order {
 }
 
 export interface DashboardProps {
+  /** Estado da carga dos pedidos. */
+  status?: "ready" | "loading" | "error";
+  /** Chamado em "Tentar de novo" quando a carga dos pedidos falha. */
+  onRetry?: () => void;
   /** Nome do produto, mostrado no topo da navegação. */
   brand?: string;
   orders?: Order[];
@@ -78,10 +82,28 @@ const NAV: { key: Section; label: string; icon: ReactNode }[] = [
   { key: "settings", label: "Ajustes", icon: <Icon name="gear" /> },
 ];
 
+const DAY_NAMES: Record<string, string> = {
+  Seg: "Segunda",
+  Ter: "Terça",
+  Qua: "Quarta",
+  Qui: "Quinta",
+  Sex: "Sexta",
+  Sáb: "Sábado",
+  Dom: "Domingo",
+};
+
 /** Painel de vendas: navegação lateral, indicadores, gráfico da semana e últimos pedidos. */
-export function Dashboard({ brand = "Loja Sonido", orders = ORDERS, week = WEEK }: DashboardProps) {
+export function Dashboard({
+  brand = "Loja Sonido",
+  orders = ORDERS,
+  week = WEEK,
+  status = "ready",
+  onRetry,
+}: DashboardProps) {
   const [section, setSection] = useState<Section>("overview");
   const revenue = week.reduce((s, d) => s + d.value, 0);
+  const best = week.reduce((a, b) => (b.value > a.value ? b : a), week[0] ?? { label: "", value: 0 });
+  const bestFull = { ...best, full: DAY_NAMES[best.label] ?? best.label };
   const paid = orders.filter((o) => o.status === "Pago");
   const ticket = paid.length ? paid.reduce((s, o) => s + o.total, 0) / paid.length : 0;
 
@@ -107,51 +129,69 @@ export function Dashboard({ brand = "Loja Sonido", orders = ORDERS, week = WEEK 
         </div>
         <main className="sn-blk-dash-main">
           <PageHeader
+            variant="plain"
             titleAs="h1"
-            icon={<Icon name="trend" />}
             title="Vendas da semana"
             pills={
               <Badge tone="success" live>
                 Ao vivo
               </Badge>
             }
-            description="Receita, pedidos e conversão dos últimos 7 dias."
+            description="Últimos 7 dias, de segunda a domingo."
             actions={
               <Button size="sm" iconStart={<Icon name="plus" size={16} />}>
                 Novo pedido
               </Button>
             }
           />
-          <section className="sn-blk-stats" aria-label="Indicadores">
-            <StatTile
-              label="Receita"
-              value={formatBrl(revenue)}
-              tone="accent"
-              icon={<Icon name="coin" />}
-              hint="+12% na semana"
-            />
-            <StatTile label="Pedidos" value={orders.length * 61} tone="info" icon={<Icon name="cart" />} />
-            <StatTile label="Ticket médio" value={formatBrl(ticket)} icon={<Icon name="bag" />} />
-            <StatTile label="Conversão" value="3,8%" tone="success" icon={<Icon name="bolt" />} hint="meta: 3,5%" />
+          <section className="sn-blk-headline" aria-label="Indicadores">
+            <div className="sn-blk-hero-num">
+              <p className="sn-blk-dim">Receita da semana</p>
+              <p className="sn-blk-big">{formatBrl(revenue)}</p>
+              <p className="sn-blk-delta">12% acima da semana passada</p>
+            </div>
+            <dl className="sn-blk-facts">
+              <div>
+                <dt>Pedidos</dt>
+                <dd>{orders.length * 61}</dd>
+              </div>
+              <div>
+                <dt>Ticket médio</dt>
+                <dd>{formatBrl(ticket)}</dd>
+              </div>
+              <div>
+                <dt>Conversão</dt>
+                <dd>
+                  3,8% <small>meta 3,5%</small>
+                </dd>
+              </div>
+            </dl>
           </section>
           <div className="sn-blk-split">
             <section className="sn-blk-panel" aria-labelledby="sn-blk-week">
               <h2 className="sn-blk-h" id="sn-blk-week">
-                Receita por dia (R$)
+                {bestFull.full} foi o melhor dia
               </h2>
-              <BarChart label="Receita por dia" data={week} height={180} format={compactBrl} />
+              <BarChart
+                label="Receita por dia"
+                data={week}
+                height={180}
+                format={compactBrl}
+                highlight={bestFull.label}
+              />
             </section>
             <section className="sn-blk-panel" aria-labelledby="sn-blk-trend">
               <h2 className="sn-blk-h" id="sn-blk-trend">
-                Tendência
+                Visitas no site
               </h2>
-              <p className="sn-blk-dim">Visitas diárias no site</p>
+              <p className="sn-blk-dim">Foram de 8 mil para 26 mil por dia em 9 dias.</p>
               <Sparkline
                 label="Visitas diárias"
                 data={[8, 12, 9, 14, 18, 16, 22, 21, 26]}
-                width={320}
+                width={560}
                 height={90}
                 area
+                fluid
               />
             </section>
           </div>
@@ -160,7 +200,17 @@ export function Dashboard({ brand = "Loja Sonido", orders = ORDERS, week = WEEK 
               Últimos pedidos
             </h2>
             <div className="sn-blk-scroll">
-              <DataTable label="Últimos pedidos" columns={COLUMNS} rows={orders} rowKey={(o) => o.id} />
+              <DataState
+                loading={status === "loading"}
+                error={status === "error" && "Não deu para carregar os pedidos. A conexão com a loja caiu às 14h32."}
+                onRetry={onRetry}
+                empty={orders.length === 0}
+                emptyTitle="Nenhum pedido nesta semana"
+                emptyDescription="Quando alguém comprar, o pedido aparece aqui."
+                emptyAction={<Button size="sm">Criar pedido manual</Button>}
+              >
+                <DataTable label="Últimos pedidos" columns={COLUMNS} rows={orders} rowKey={(o) => o.id} />
+              </DataState>
             </div>
           </section>
         </main>

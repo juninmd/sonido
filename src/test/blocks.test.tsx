@@ -22,7 +22,20 @@ describe("blocos", () => {
     render(<Dashboard />);
     expect(screen.getByRole("heading", { level: 1, name: "Vendas da semana" })).toBeInTheDocument();
     expect(screen.getByText("Ana Souza")).toBeInTheDocument();
-    expect(screen.getByText("Receita")).toBeInTheDocument();
+    expect(screen.getByText("Receita da semana")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Sábado foi o melhor dia" })).toBeInTheDocument();
+  });
+
+  it("Painel mostra o erro dos pedidos e tenta de novo", () => {
+    const onRetry = vi.fn();
+    render(<Dashboard status="error" onRetry={onRetry} />);
+    fireEvent.click(screen.getByRole("button", { name: "Tentar de novo" }));
+    expect(onRetry).toHaveBeenCalled();
+  });
+
+  it("Clientes mostra o erro da carga", () => {
+    render(<Customers status="error" />);
+    expect(screen.getByText(/A lista de clientes não carregou/)).toBeInTheDocument();
   });
 
   it("Entrar valida no envio e só chama onSubmit com dados válidos", async () => {
