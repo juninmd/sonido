@@ -80,7 +80,7 @@
     inset: 0;
     border-radius: 50%;
     background: currentColor;
-    animation: sn-badge-ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+    animation: sn-badge-ping 1.4s var(--sn-ease) infinite;
   }
 }
 @keyframes sn-badge-ping {

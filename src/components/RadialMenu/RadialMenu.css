@@ -44,7 +44,7 @@
   height: 56px;
   margin: -28px;
   border: 2px solid var(--sn-color-border);
-  border-radius: 18px;
+  border-radius: var(--sn-radius-lg);
   background: color-mix(in srgb, var(--sn-color-surface) 92%, transparent);
   backdrop-filter: blur(var(--sn-blur));
   box-shadow: var(--sn-shadow-pop);
@@ -90,7 +90,7 @@
 .sn-radial__label {
   position: absolute;
   top: calc(100% + 6px);
-  padding: 2px 8px;
+  padding: 2px var(--sn-space-2);
   border-radius: var(--sn-radius-pill);
   background: var(--sn-color-surface);
   color: var(--sn-color-text);
@@ -105,13 +105,13 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .sn-radial__wheel {
-    animation: sn-radial-in 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+    animation: sn-radial-in 0.5s var(--sn-ease-spring) backwards;
   }
   .sn-radial__node {
     animation: sn-radial-node 0.45s var(--sn-ease-spring) calc(var(--i) * 30ms) backwards;
   }
   .sn-radial__scrim {
-    animation: sn-radial-fade 0.2s ease-out backwards;
+    animation: sn-radial-fade var(--sn-dur) var(--sn-ease) backwards;
   }
 }
 @keyframes sn-radial-in {

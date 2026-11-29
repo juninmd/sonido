@@ -64,9 +64,13 @@
   --sn-space-6: 40px;
 
   /* Forma */
+  /* xs = detalhes (barras, marcadores); control = botão médio, item de menu, tooltip; xl = hero e gaveta. */
+  --sn-radius-xs: 4px;
   --sn-radius-sm: 8px;
+  --sn-radius-control: 12px;
   --sn-radius: 14px;
   --sn-radius-lg: 20px;
+  --sn-radius-xl: 32px;
   --sn-radius-pill: 999px;
 
   /* Elevação */
@@ -74,6 +78,8 @@
   --sn-shadow-pop: 0 20px 50px -12px rgb(0 0 0 / 0.65);
   --sn-shadow-lift: 0 10px 24px -10px rgb(0 0 0 / 0.45);
   --sn-shadow-glow: 0 10px 30px -12px rgb(0 0 0 / 0.5);
+  /* Polegar de Switch e Slider, selo pequeno sobre a superfície. */
+  --sn-shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.35);
   --sn-ring: 0 0 0 4px rgb(124 92 255 / 0.28);
   --sn-blur: 18px;
   --sn-press-depth: 4px;
@@ -121,8 +127,14 @@
   --sn-shadow-card: 0 1px 1px rgb(20 18 43 / 0.04), 0 2px 6px -1px rgb(20 18 43 / 0.06);
   --sn-shadow-pop: 0 20px 50px -12px rgb(20 18 43 / 0.25);
   --sn-shadow-lift: 0 10px 24px -10px rgb(20 18 43 / 0.18);
+  --sn-shadow-glow: 0 10px 30px -12px rgb(20 18 43 / 0.22);
+  --sn-shadow-thumb: 0 1px 3px rgb(20 18 43 / 0.25);
   --sn-ring: 0 0 0 4px rgb(91 63 217 / 0.25);
   --sn-color-on-tint: #ffffff;
+  /* Sem isto o tema claro herdava o brilho azul-marinho e a tinta coral do escuro. */
+  --sn-amb-1: #c9c3f0;
+  --sn-amb-2: #c81e45;
+  --sn-gradient-soft: linear-gradient(135deg, rgb(200 30 69 / 0.1), rgb(200 30 69 / 0.03));
 }
 
 /*
@@ -166,6 +178,7 @@
   --sn-shadow-pop: 0 20px 50px -12px rgb(0 0 0 / 0.9);
   --sn-shadow-lift: 0 10px 24px -10px rgb(0 0 0 / 0.45);
   --sn-shadow-glow: 0 10px 30px -12px rgb(0 0 0 / 0.5);
+  --sn-shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.35);
   --sn-ring: 0 0 0 4px rgb(237 233 224 / 0.22);
 }
 
@@ -207,6 +220,7 @@
   --sn-shadow-pop: 0 20px 50px -12px rgb(0 0 0 / 0.65);
   --sn-shadow-lift: 0 10px 24px -10px rgb(0 0 0 / 0.45);
   --sn-shadow-glow: 0 10px 30px -12px rgb(0 0 0 / 0.5);
+  --sn-shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.35);
   --sn-ring: 0 0 0 4px rgb(74 222 128 / 0.3);
 }
 
@@ -249,6 +263,7 @@
   --sn-shadow-pop: 0 20px 50px -12px rgb(15 23 42 / 0.25);
   --sn-shadow-lift: 0 10px 24px -10px rgb(20 18 43 / 0.18);
   --sn-shadow-glow: 0 10px 30px -12px rgb(20 18 43 / 0.22);
+  --sn-shadow-thumb: 0 1px 3px rgb(20 18 43 / 0.25);
   --sn-ring: 0 0 0 4px rgb(21 128 61 / 0.3);
   --sn-color-on-tint: #ffffff;
 }
@@ -291,6 +306,7 @@
   --sn-shadow-pop: 0 20px 50px -12px rgb(0 0 0 / 0.65);
   --sn-shadow-lift: 0 10px 24px -10px rgb(0 0 0 / 0.45);
   --sn-shadow-glow: 0 10px 30px -12px rgb(0 0 0 / 0.5);
+  --sn-shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.35);
   --sn-ring: 0 0 0 4px rgb(189 147 249 / 0.3);
 }
 
@@ -332,6 +348,7 @@
   --sn-shadow-pop: 0 20px 50px -12px rgb(0 0 0 / 0.65);
   --sn-shadow-lift: 0 10px 24px -10px rgb(0 0 0 / 0.45);
   --sn-shadow-glow: 0 10px 30px -12px rgb(0 0 0 / 0.5);
+  --sn-shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.35);
   --sn-ring: 0 0 0 4px rgb(64 156 255 / 0.3);
 }
 
@@ -373,6 +390,7 @@
   --sn-shadow-pop: 0 20px 50px -12px rgb(0 0 0 / 0.65);
   --sn-shadow-lift: 0 10px 24px -10px rgb(0 0 0 / 0.45);
   --sn-shadow-glow: 0 10px 30px -12px rgb(0 0 0 / 0.5);
+  --sn-shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.35);
   --sn-ring: 0 0 0 4px rgb(255 155 228 / 0.3);
 }
 
@@ -381,6 +399,14 @@
 .sn-theme-glass {
   --sn-blur: 28px;
   --sn-glass: rgb(22 27 38 / 0.42);
+}
+
+/*
+ * O gradiente de assinatura é montado com var(); em :root ele é resolvido uma vez.
+ * Num tema aplicado por classe (.sn-theme-*), recalcula com as cores daquele tema.
+ */
+[class*="sn-theme-"] {
+  --sn-gradient-signature: linear-gradient(115deg, var(--sn-sig-1) 0%, var(--sn-sig-2) 52%, var(--sn-sig-3) 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

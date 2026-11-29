@@ -19,7 +19,7 @@ export const color = {
 } as const;
 
 export const space = { 1: 4, 2: 8, 3: 12, 4: 16, 5: 24, 6: 40 } as const;
-export const radius = { sm: 8, md: 14, lg: 20, pill: 999 } as const;
+export const radius = { xs: 4, sm: 8, control: 12, md: 14, lg: 20, xl: 32, pill: 999 } as const;
 export const duration = { fast: 140, base: 220, slow: 240 } as const;
 export const easing = {
   standard: "cubic-bezier(0.22, 1, 0.36, 1)",

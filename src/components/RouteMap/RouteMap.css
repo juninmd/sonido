@@ -82,7 +82,7 @@
   fill: var(--sn-color-aqua);
 }
 .sn-map__pin > text {
-  fill: #fff;
+  fill: var(--sn-color-on-accent);
   font: 700 3px / 1 var(--sn-font);
   pointer-events: none;
 }
@@ -96,7 +96,7 @@
 }
 .sn-map__me {
   fill: var(--sn-color-accent);
-  stroke: #fff;
+  stroke: var(--sn-color-on-accent);
   stroke-width: 0.6;
 }
 .sn-map__me-ring {

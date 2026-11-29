@@ -1,6 +1,6 @@
 .sn-select__control {
   appearance: none;
-  padding-inline-end: 40px;
+  padding-inline-end: var(--sn-space-6);
   cursor: pointer;
 }
 .sn-select__control option {

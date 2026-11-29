@@ -107,7 +107,7 @@
     animation: sn-orb-breathe 1.8s ease-in-out infinite;
   }
   .sn-orb__label {
-    animation: sn-orb-label 0.22s var(--sn-ease) backwards;
+    animation: sn-orb-label var(--sn-dur) var(--sn-ease) backwards;
   }
 }
 @keyframes sn-orb-spin {
