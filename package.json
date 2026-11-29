@@ -1,7 +1,7 @@
 {
   "name": "@juninmd/sonido",
   "version": "2.7.0",
-  "description": "Design system React do juninmd: mais de 90 componentes, 8 temas, animações, i18n, utilitários do Brasil e servidor MCP para agentes.",
+  "description": "Design system React do juninmd: mais de 90 componentes, blocos de tela prontos, CLI, 8 temas, i18n, utilitários do Brasil, tokens para Figma e Tailwind e servidor MCP para agentes.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -12,9 +12,13 @@
   "bugs": "https://github.com/juninmd/sonido/issues",
   "keywords": [
     "animation",
+    "blocks",
+    "cli",
     "components",
     "cpf",
     "design-system",
+    "dtcg",
+    "figma-tokens",
     "i18n",
     "llms-txt",
     "mcp",
@@ -23,6 +27,7 @@
     "rtl",
     "shadcn-registry",
     "storybook",
+    "tailwind",
     "themes",
     "tokens",
     "ui"
@@ -33,6 +38,8 @@
   "files": [
     "dist",
     "mcp",
+    "cli",
+    "blocks",
     "README.md",
     "README.en.md",
     "LICENSE"
@@ -59,7 +66,9 @@
       "default": "./dist/theme.js"
     },
     "./registry.json": "./dist/registry.json",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./tokens.json": "./dist/tokens.json",
+    "./tailwind.css": "./dist/tailwind.css"
   },
   "publishConfig": {
     "access": "public",
@@ -70,7 +79,7 @@
   },
   "scripts": {
     "dev": "storybook dev -p 6006",
-    "build": "vite build && tsc -p tsconfig.build.json && cp src/tokens/tokens.css dist/tokens.css && node scripts/build-registry.mjs",
+    "build": "vite build && tsc -p tsconfig.build.json && cp src/tokens/tokens.css dist/tokens.css && node scripts/build-tokens.mjs && node scripts/build-registry.mjs",
     "build:docs": "node scripts/build-registry.mjs && storybook build -o storybook-static",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
@@ -84,7 +93,8 @@
     "registry": "node scripts/build-registry.mjs",
     "mcp": "node mcp/server.mjs",
     "test:visual": "playwright test -c visual/playwright.config.ts",
-    "a11y:report": "node scripts/a11y-report.mjs"
+    "a11y:report": "node scripts/a11y-report.mjs",
+    "tokens": "node scripts/build-tokens.mjs"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -125,6 +135,7 @@
   },
   "author": "juninmd",
   "bin": {
+    "sonido": "./cli/sonido.mjs",
     "sonido-mcp": "./mcp/server.mjs"
   }
 }

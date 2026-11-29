@@ -16,6 +16,10 @@ if (!existsSync(REGISTRY)) {
 const reg = JSON.parse(readFileSync(REGISTRY, "utf8"));
 const byName = new Map(reg.components.map((c) => [c.name.toLowerCase(), c]));
 const themeLib = join(here, "../dist/theme.js");
+const BLOCKS = join(here, "../blocks");
+const blocks = existsSync(join(BLOCKS, "blocks.json"))
+  ? JSON.parse(readFileSync(join(BLOCKS, "blocks.json"), "utf8"))
+  : { blocks: [], shared: [] };
 
 const fold = (s) =>
   String(s ?? "")
@@ -191,6 +195,35 @@ const TOOLS = [
     },
   },
   {
+    name: "list_blocks",
+    description:
+      "Telas prontas (painel, login, checkout com Pix, configurações) feitas só com componentes do Sonido. Prefira partir de um bloco a montar a tela do zero.",
+    inputSchema: { type: "object", properties: {} },
+    run: () =>
+      `${blocks.blocks.map((b) => `- ${b.name}: ${b.title}. ${b.description}`).join("\n")}\n\nCopie para o projeto com: npx @juninmd/sonido add <nome> (ou leia o código com get_block).`,
+  },
+  {
+    name: "get_block",
+    description: "Código-fonte completo de um bloco, pronto para colar no projeto, com os arquivos compartilhados.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        name: { type: "string", enum: blocks.blocks.map((b) => b.name) },
+        withShared: { type: "boolean", description: "Inclui icons.tsx e blocks.css. Padrão: true." },
+      },
+      required: ["name"],
+    },
+    run: ({ name, withShared = true }) => {
+      const b = blocks.blocks.find((x) => x.name === name);
+      if (!b) throw new Error(`Bloco "${name}" não existe. Blocos: ${blocks.blocks.map((x) => x.name).join(", ")}.`);
+      const files = [b.file, ...(withShared ? blocks.shared : [])];
+      const lang = (f) => (f.endsWith(".css") ? "css" : "tsx");
+      return `# ${b.title}\n\n${b.description}\n\nAtalho: npx @juninmd/sonido add ${b.name}\n\n${files
+        .map((f) => `## ${f}\n\n\`\`\`${lang(f)}\n${readFileSync(join(BLOCKS, f), "utf8")}\`\`\``)
+        .join("\n\n")}`;
+    },
+  },
+  {
     name: "create_theme",
     description:
       "Gera um tema do Sonido a partir de uma cor de marca, com contraste WCAG AA garantido. Devolve CSS pronto.",
@@ -227,6 +260,11 @@ const TOOLS = [
 const RESOURCES = [
   { uri: "sonido://llms-full", name: "Catálogo completo", mimeType: "text/markdown" },
   ...reg.components.map((c) => ({ uri: `sonido://component/${c.name}`, name: c.name, mimeType: "text/markdown" })),
+  ...blocks.blocks.map((b) => ({
+    uri: `sonido://block/${b.name}`,
+    name: `Bloco: ${b.title}`,
+    mimeType: "text/markdown",
+  })),
 ];
 
 async function handle(msg) {
@@ -257,7 +295,14 @@ async function handle(msg) {
       return { resources: RESOURCES };
     case "resources/read": {
       const uri = params.uri;
-      const text = uri === "sonido://llms-full" ? TOOLS[0].run({}) : TOOLS[1].run({ name: uri.split("/").pop() });
+      const tool = (n) => TOOLS.find((t) => t.name === n);
+      const last = uri.split("/").pop();
+      const text =
+        uri === "sonido://llms-full"
+          ? tool("list_components").run({})
+          : uri.startsWith("sonido://block/")
+            ? tool("get_block").run({ name: last })
+            : tool("get_component").run({ name: last });
       return { contents: [{ uri, mimeType: "text/markdown", text }] };
     }
     default:

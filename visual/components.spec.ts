@@ -105,3 +105,22 @@ test("SonidoProvider em RTL espelha o calendário e o NumberInput", async ({ pag
   expect(await x(".sn-number__btn >> nth=0")).toBeGreaterThan(await x(".sn-number__btn >> nth=1"));
   await expect(page.locator("[dir=rtl] .sn-calendar")).toBeVisible();
 });
+
+// Blocos: telas inteiras, no desktop (2 temas) e no celular.
+const BLOCKS = ["painel", "entrar", "checkout-com-pix", "configuracoes"];
+for (const id of BLOCKS) {
+  for (const [name, viewport, theme] of [
+    ["dark", { width: 1280, height: 820 }, "dark"],
+    ["light", { width: 1280, height: 820 }, "light"],
+    ["mobile", { width: 390, height: 844 }, "dark"],
+  ] as const) {
+    test(`bloco ${id} · ${name}`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(`/iframe.html?id=blocos-telas-prontas--${id}&globals=theme:${theme}&viewMode=story`);
+      const root = page.locator("#storybook-root");
+      await root.locator("> *").first().waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page).toHaveScreenshot(`bloco-${id}-${name}.png`, { fullPage: true });
+    });
+  }
+}

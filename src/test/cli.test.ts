@@ -1,0 +1,94 @@
+/// <reference types="node" />
+import { execFileSync, spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+import { buildDtcg, buildTailwind, parseThemes } from "../../scripts/build-tokens.mjs";
+
+const ROOT = join(import.meta.dirname, "../..");
+const CLI = join(ROOT, "cli/sonido.mjs");
+const run = (cwd: string, ...args: string[]) => spawnSync(process.execPath, [CLI, ...args], { cwd, encoding: "utf8" });
+const css = readFileSync(join(ROOT, "src/tokens/tokens.css"), "utf8");
+
+describe("tokens exportados", () => {
+  const themes = parseThemes(css);
+
+  it("lê os 8 temas, com as trocas de cada um sobre a base escura", () => {
+    expect(Object.keys(themes)).toEqual([
+      "dark",
+      "light",
+      "hueco-mundo",
+      "canto",
+      "canto-claro",
+      "dracula",
+      "glass",
+      "aurora",
+    ]);
+    expect(themes.dark["color-accent"]).toBe("#ff3d6e");
+    expect(themes.light["color-accent"]).toBe("#c81e45");
+    expect(themes.light.radius).toBe(themes.dark.radius);
+  });
+
+  it("gera DTCG com tipos e conjuntos por tema (Tokens Studio)", () => {
+    const d = buildDtcg(themes);
+    expect(d.dark.color.accent).toEqual({ $type: "color", $value: "#ff3d6e" });
+    expect(d.dark.space["4"]).toEqual({ $type: "dimension", $value: "16px" });
+    expect(d.dark.dur.fast).toEqual({ $type: "duration", $value: "140ms" });
+    expect(d.$metadata.tokenSetOrder).toHaveLength(8);
+  });
+
+  it("gera o @theme do Tailwind v4 apontando para as variáveis", () => {
+    const tw = buildTailwind(themes.dark);
+    expect(tw).toContain("@theme inline {");
+    expect(tw).toContain("--color-sn-accent: var(--sn-color-accent);");
+    expect(tw).toContain("--radius-sn: var(--sn-radius);");
+    expect(tw).toContain("--font-sn-display: var(--sn-font-display);");
+  });
+});
+
+describe("CLI sonido", () => {
+  beforeAll(() => {
+    if (!existsSync(join(ROOT, "dist/theme.js"))) execFileSync("npm", ["run", "build"], { cwd: ROOT });
+  }, 120_000);
+
+  it("lista os blocos e mostra a ajuda", () => {
+    expect(run(ROOT, "list").stdout).toContain("checkout-pix");
+    expect(run(ROOT, "--help").stdout).toContain("add <bloco...>");
+  });
+
+  it("init cria o provider e add copia os blocos sem sobrescrever", () => {
+    const dir = mkdtempSync(join(tmpdir(), "sonido-cli-"));
+    expect(run(dir, "init", "--theme", "light", "--locale", "en-US").status).toBe(0);
+    const setup = readFileSync(join(dir, "src/sonido.tsx"), "utf8");
+    expect(setup).toContain('import "@juninmd/sonido/styles.css";');
+    expect(setup).toContain('locale="en-US"');
+    expect(setup).toContain('dataset.theme = "light"');
+
+    expect(run(dir, "add", "login", "checkout-pix").status).toBe(0);
+    for (const f of ["Login.tsx", "CheckoutPix.tsx", "icons.tsx", "blocks.css"])
+      expect(existsSync(join(dir, "src/blocks", f))).toBe(true);
+
+    writeFileSync(join(dir, "src/blocks/Login.tsx"), "// meu código");
+    expect(run(dir, "add", "login").stdout).toContain("pulado");
+    expect(readFileSync(join(dir, "src/blocks/Login.tsx"), "utf8")).toBe("// meu código");
+    run(dir, "add", "login", "--force");
+    expect(readFileSync(join(dir, "src/blocks/Login.tsx"), "utf8")).toContain("export function Login(");
+  });
+
+  it("falha com mensagem útil para bloco inexistente", () => {
+    const r = run(ROOT, "add", "nada");
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("Blocos: dashboard, login, checkout-pix, settings");
+  });
+
+  it("theme gera CSS com contraste AA e tokens exporta os formatos", () => {
+    const t = run(ROOT, "theme", "#0ea5e9", "--name", "oceano");
+    expect(t.stdout).toContain(':root[data-theme="oceano"]');
+    const ratios = [...t.stdout.matchAll(/(\d+\.\d):1/g)].map((m) => Number(m[1]));
+    expect(ratios.length).toBe(3);
+    for (const r of ratios) expect(r).toBeGreaterThanOrEqual(4.5);
+    expect(JSON.parse(run(ROOT, "tokens").stdout).light.color.accent.$value).toBe("#c81e45");
+    expect(run(ROOT, "tokens", "--format", "tailwind").stdout).toContain("@theme inline");
+  });
+});
