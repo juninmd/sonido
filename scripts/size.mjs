@@ -13,7 +13,8 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const KB = 1024;
 // Limites com folga de ~15% sobre o tamanho atual. Subir um limite pede motivo no PR.
 const BUDGET = {
-  "dist/index.js": 66 * KB,
+  // 78 kB: +Sidebar, Drawer, Form, 3 gráficos, ThemeEditor, useDataTable e toasts empilhados (PR #28).
+  "dist/index.js": 78 * KB,
   "dist/sonido.css": 33 * KB,
   "dist/tokens.css": 6 * KB,
   "só o Button (JS no app)": 4 * KB,

@@ -40,6 +40,8 @@
     "mcp",
     "cli",
     "blocks",
+    "src/components",
+    "src/utils",
     "README.md",
     "README.en.md",
     "LICENSE"
@@ -132,7 +134,8 @@
     "sucrase": "^3.35.1",
     "typescript": "^5.9.3",
     "vite": "^8.3.8",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.1",
+    "zod": "^3.25.76"
   },
   "author": "juninmd",
   "bin": {

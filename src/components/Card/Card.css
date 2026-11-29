@@ -96,3 +96,36 @@
   background: var(--sn-color-surface-2);
   backdrop-filter: none;
 }
+
+/* Partes novas: descrição e mídia de capa (encosta nas bordas do card). */
+.sn-card__desc {
+  margin: 0;
+  font-size: var(--sn-text-xs);
+  color: var(--sn-color-text-dim);
+}
+.sn-card__media {
+  overflow: hidden;
+  margin: calc(-1 * var(--sn-card-pad, 0px)) calc(-1 * var(--sn-card-pad, 0px)) 0;
+  border-radius: var(--sn-radius-lg) var(--sn-radius-lg) 0 0;
+  background: var(--sn-gradient-signature);
+}
+.sn-card--pad-sm {
+  --sn-card-pad: var(--sn-space-3);
+}
+.sn-card--pad-md {
+  --sn-card-pad: var(--sn-space-5);
+}
+.sn-card--pad-lg {
+  --sn-card-pad: var(--sn-space-6);
+}
+.sn-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sn-card__header:has(> .sn-card__desc) {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sn-space-1);
+}

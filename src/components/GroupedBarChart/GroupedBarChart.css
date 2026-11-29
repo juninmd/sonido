@@ -1,0 +1,25 @@
+.sn-gbar {
+  margin: 0;
+  display: grid;
+  gap: var(--sn-space-3);
+  min-width: 0;
+}
+.sn-gbar__legend {
+  justify-self: end;
+}
+.sn-gbar__box {
+  min-width: 0;
+}
+.sn-gbar__svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.sn-gbar__grid {
+  stroke: var(--sn-color-border-soft);
+}
+.sn-gbar__tick {
+  fill: var(--sn-color-text-faint);
+  font: 11px var(--sn-font);
+  font-variant-numeric: tabular-nums;
+}

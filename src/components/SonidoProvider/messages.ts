@@ -88,6 +88,32 @@ export interface SonidoMessages {
   pixTitle: string;
   pixTo: string;
   pixKey: string;
+  toggleSidebar: string;
+  sidebar: string;
+  drawerHandle: string;
+  selectAll: string;
+  selectRow: (name: string) => string;
+  columns: string;
+  rowsPerPage: string;
+  rowsSelected: (n: number) => string;
+  showingRange: (from: number, to: number, total: number) => string;
+  filter: string;
+  all: string;
+  clearSelection: string;
+  themeColors: string;
+  themeRadius: string;
+  themeHeadingFont: string;
+  themeApply: string;
+  themeReset: string;
+  themePreview: string;
+  colorAccent: string;
+  colorFocus: string;
+  colorProgress: string;
+  colorHighlight: string;
+  colorBg: string;
+  colorSurface: string;
+  colorText: string;
+  colorOnAccent: string;
 }
 
 export const ptBR: SonidoMessages = {
@@ -179,6 +205,32 @@ export const ptBR: SonidoMessages = {
   pixTitle: "Pague com Pix",
   pixTo: "Para",
   pixKey: "Chave",
+  toggleSidebar: "Mostrar ou recolher a barra lateral",
+  sidebar: "Barra lateral",
+  drawerHandle: "Arraste para mudar o tamanho",
+  selectAll: "Selecionar todas as linhas da página",
+  selectRow: (name) => `Selecionar ${name}`,
+  columns: "Colunas",
+  rowsPerPage: "Por página",
+  rowsSelected: (n) => (n === 1 ? "1 selecionada" : `${n} selecionadas`),
+  showingRange: (from, to, total) => (total ? `${from}–${to} de ${total}` : "Nenhum resultado"),
+  filter: "Filtrar…",
+  all: "Todos",
+  clearSelection: "Limpar seleção",
+  themeColors: "Cores",
+  themeRadius: "Raio",
+  themeHeadingFont: "Fonte de títulos",
+  themeApply: "Aplicar na página",
+  themeReset: "Restaurar",
+  themePreview: "Prévia ao vivo",
+  colorAccent: "Ação",
+  colorFocus: "Foco",
+  colorProgress: "Progresso",
+  colorHighlight: "Destaque",
+  colorBg: "Fundo",
+  colorSurface: "Superfície",
+  colorText: "Texto",
+  colorOnAccent: "Texto sobre ação",
 };
 
 export const en: SonidoMessages = {
@@ -270,6 +322,32 @@ export const en: SonidoMessages = {
   pixTitle: "Pay with Pix",
   pixTo: "To",
   pixKey: "Key",
+  toggleSidebar: "Show or collapse the sidebar",
+  sidebar: "Sidebar",
+  drawerHandle: "Drag to resize",
+  selectAll: "Select all rows on this page",
+  selectRow: (name) => `Select ${name}`,
+  columns: "Columns",
+  rowsPerPage: "Per page",
+  rowsSelected: (n) => (n === 1 ? "1 selected" : `${n} selected`),
+  showingRange: (from, to, total) => (total ? `${from}–${to} of ${total}` : "No results"),
+  filter: "Filter…",
+  all: "All",
+  clearSelection: "Clear selection",
+  themeColors: "Colors",
+  themeRadius: "Radius",
+  themeHeadingFont: "Heading font",
+  themeApply: "Apply to page",
+  themeReset: "Reset",
+  themePreview: "Live preview",
+  colorAccent: "Action",
+  colorFocus: "Focus",
+  colorProgress: "Progress",
+  colorHighlight: "Highlight",
+  colorBg: "Background",
+  colorSurface: "Surface",
+  colorText: "Text",
+  colorOnAccent: "Text on action",
 };
 
 export const es: SonidoMessages = {
@@ -361,4 +439,30 @@ export const es: SonidoMessages = {
   pixTitle: "Paga con Pix",
   pixTo: "Para",
   pixKey: "Clave",
+  toggleSidebar: "Mostrar u ocultar la barra lateral",
+  sidebar: "Barra lateral",
+  drawerHandle: "Arrastra para cambiar el tamaño",
+  selectAll: "Seleccionar todas las filas de la página",
+  selectRow: (name) => `Seleccionar ${name}`,
+  columns: "Columnas",
+  rowsPerPage: "Por página",
+  rowsSelected: (n) => (n === 1 ? "1 seleccionada" : `${n} seleccionadas`),
+  showingRange: (from, to, total) => (total ? `${from}–${to} de ${total}` : "Sin resultados"),
+  filter: "Filtrar…",
+  all: "Todos",
+  clearSelection: "Limpiar selección",
+  themeColors: "Colores",
+  themeRadius: "Radio",
+  themeHeadingFont: "Fuente de títulos",
+  themeApply: "Aplicar a la página",
+  themeReset: "Restablecer",
+  themePreview: "Vista previa",
+  colorAccent: "Acción",
+  colorFocus: "Foco",
+  colorProgress: "Progreso",
+  colorHighlight: "Destacado",
+  colorBg: "Fondo",
+  colorSurface: "Superficie",
+  colorText: "Texto",
+  colorOnAccent: "Texto sobre acción",
 };

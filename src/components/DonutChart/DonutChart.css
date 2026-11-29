@@ -1,0 +1,37 @@
+.sn-donut {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sn-space-5);
+}
+.sn-donut__ring {
+  position: relative;
+  flex: none;
+  max-width: 100%;
+}
+.sn-donut__ring svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.sn-donut__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.sn-donut__center b {
+  font: 700 26px / 1.1 var(--sn-font-display);
+  font-variant-numeric: tabular-nums;
+}
+.sn-donut__center span {
+  font-size: var(--sn-text-xs);
+  color: var(--sn-color-text-faint);
+}
+.sn-donut__legend {
+  flex-direction: column;
+}

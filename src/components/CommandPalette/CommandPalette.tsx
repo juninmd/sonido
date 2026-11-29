@@ -9,6 +9,8 @@ export interface Command {
   group?: string;
   icon?: ReactNode;
   hint?: string;
+  /** Atalho mostrado em teclas à direita, ex.: `["Ctrl", "B"]`. Só exibe; quem registra o atalho é o app. */
+  shortcut?: string[];
   /** Palavras extras para a busca. */
   keywords?: string;
   run: () => void;
@@ -32,6 +34,11 @@ export interface CommandPaletteProps {
   emptyText?: ReactNode | ((query: string) => ReactNode);
   /** Abre com Ctrl/⌘+K chamando `onOpen`. */
   onOpen?: () => void;
+  /**
+   * Busca difusa: as letras só precisam aparecer em ordem ("tdd" acha "Tabela de dados"), os resultados vêm
+   * ordenados pela qualidade e as letras encontradas ficam destacadas. Desliga com `fuzzy={false}`.
+   */
+  fuzzy?: boolean;
 }
 
 /** Normaliza para busca: sem acentos e em minúsculas. */
@@ -47,6 +54,56 @@ export function defaultCommandFilter(c: Command, query: string): boolean {
   return !n || foldText(`${c.label} ${c.group ?? ""} ${c.keywords ?? ""}`).includes(n);
 }
 
+/**
+ * Pontua uma busca difusa: `null` se as letras não aparecem em ordem; senão a nota (maior = melhor)
+ * e as posições encontradas, para destacar. Letras seguidas e início de palavra valem mais.
+ */
+export function fuzzyMatch(query: string, text: string): { score: number; indices: number[] } | null {
+  const q = foldText(query.trim());
+  if (!q) return { score: 0, indices: [] };
+  const t = foldText(text);
+  const indices: number[] = [];
+  let score = 0;
+  let qi = 0;
+  for (let i = 0; i < t.length && qi < q.length; i++) {
+    if (q[qi] === " ") {
+      qi++;
+      if (qi >= q.length) break;
+    }
+    if (t[i] === q[qi]) {
+      score += 1;
+      if (indices.length && indices[indices.length - 1] === i - 1) score += 3;
+      if (i === 0 || t[i - 1] === " ") score += 2;
+      indices.push(i);
+      qi++;
+    }
+  }
+  return qi >= q.length ? { score, indices } : null;
+}
+
+function Highlight({ text, indices }: { text: string; indices: number[] }) {
+  if (!indices.length) return <>{text}</>;
+  const set = new Set(indices);
+  const out: ReactNode[] = [];
+  let buf = "";
+  let on = false;
+  const flush = (k: number) => {
+    if (!buf) return;
+    out.push(on ? <mark key={k}>{buf}</mark> : buf);
+    buf = "";
+  };
+  [...text].forEach((ch, i) => {
+    const hit = set.has(i);
+    if (hit !== on) {
+      flush(i);
+      on = hit;
+    }
+    buf += ch;
+  });
+  flush(text.length);
+  return <>{out}</>;
+}
+
 /** Paleta de comandos (Ctrl+K): busca sem acento ou filtro próprio, itens dinâmicos, limite, grupos, ↑↓ e Enter. */
 export function CommandPalette({
   open,
@@ -58,6 +115,7 @@ export function CommandPalette({
   label,
   emptyText = "Nenhum comando encontrado.",
   onOpen,
+  fuzzy = true,
 }: CommandPaletteProps) {
   const { messages: msg } = useSonido();
   const ref = useRef<HTMLDialogElement>(null);
@@ -88,10 +146,25 @@ export function CommandPalette({
     if (!open && d.open) d.close?.();
   }, [open]);
 
-  const results = useMemo(() => {
-    const all = typeof commands === "function" ? commands(q) : commands.filter((c) => filter(c, q));
-    return limit != null ? all.slice(0, Math.max(0, limit)) : all;
-  }, [q, commands, filter, limit]);
+  const custom = filter !== defaultCommandFilter;
+  const { results, marks } = useMemo(() => {
+    const marks = new Map<string, number[]>();
+    let all: Command[];
+    if (typeof commands === "function") all = commands(q);
+    else if (fuzzy && !custom && q.trim()) {
+      const scored: { c: Command; s: number }[] = [];
+      for (const c of commands) {
+        const m = fuzzyMatch(q, c.label);
+        const extra = m ? null : fuzzyMatch(q, `${c.label} ${c.group ?? ""} ${c.keywords ?? ""}`);
+        if (m) {
+          marks.set(c.id, m.indices);
+          scored.push({ c, s: m.score + 5 });
+        } else if (extra) scored.push({ c, s: extra.score });
+      }
+      all = scored.sort((a, b) => b.s - a.s).map((x) => x.c);
+    } else all = commands.filter((c) => filter(c, q));
+    return { results: limit != null ? all.slice(0, Math.max(0, limit)) : all, marks };
+  }, [q, commands, filter, limit, fuzzy, custom]);
   const current = Math.min(active, Math.max(0, results.length - 1));
 
   const activeId = results[current] ? `${listId}-${results[current].id}` : undefined;
@@ -179,8 +252,17 @@ export function CommandPalette({
                 onClick={() => run(c)}
               >
                 <span className="sn-palette__ic">{c.icon}</span>
-                <span className="sn-palette__label">{c.label}</span>
+                <span className="sn-palette__label">
+                  <Highlight text={c.label} indices={marks.get(c.id) ?? []} />
+                </span>
                 {c.hint && <span className="sn-palette__hint">{c.hint}</span>}
+                {c.shortcut && (
+                  <span className="sn-palette__keys">
+                    {c.shortcut.map((k) => (
+                      <kbd key={k}>{k}</kbd>
+                    ))}
+                  </span>
+                )}
               </div>
             </div>
           );
@@ -193,6 +275,9 @@ export function CommandPalette({
         </span>
         <span>
           <kbd>Enter</kbd> executar
+        </span>
+        <span>
+          <kbd>Esc</kbd> {msg.close.toLowerCase()}
         </span>
       </footer>
     </dialog>

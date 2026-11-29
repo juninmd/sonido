@@ -2,6 +2,7 @@ import { ArgTypes, Description, Title, useOf } from "@storybook/addon-docs/block
 import { themes } from "prism-react-renderer";
 import * as React from "react";
 import { LiveEditor, LiveError, LivePreview, LiveProvider } from "react-live";
+import { z } from "zod";
 import * as Sonido from "../src";
 import "./live.css";
 
@@ -47,7 +48,7 @@ const Icon = ({ name }) => <span aria-hidden>★</span>;
 const pick = (o: object) =>
   Object.fromEntries(Object.entries(o).filter(([k]) => /^[A-Za-z_$][\w$]*$/.test(k) && k !== "default"));
 
-export const scope = { React, ...pick(React), ...pick(Sonido), Icon };
+export const scope = { React, ...pick(React), ...pick(Sonido), Icon, z };
 
 const EXPORTS = new Set(Object.keys(Sonido));
 const HOOKS = ["useState", "useEffect", "useRef", "useMemo", "useCallback"];
@@ -61,6 +62,7 @@ export function toCopy(code: string) {
   const lines = [];
   if (hooks.length) lines.push(`import { ${hooks.join(", ")} } from "react";`);
   if (lib.length) lines.push(`import { ${lib.join(", ")} } from "@juninmd/sonido";`);
+  if (/\bz\./.test(code)) lines.push('import { z } from "zod";');
   lines.push('import "@juninmd/sonido/styles.css";');
   return `${lines.join("\n")}\n\n${ids.has("Icon") ? `${ICON_SNIPPET}\n` : ""}${body}`;
 }

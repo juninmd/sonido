@@ -1,0 +1,175 @@
+.sn-sidebar-layout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 100%;
+}
+.sn-sidebar-layout[data-mobile] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sn-sidebar-inset {
+  min-width: 0;
+}
+.sn-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sn-space-3);
+  width: 260px;
+  height: var(--sn-sidebar-height, 100dvh);
+  padding: var(--sn-space-4) var(--sn-space-3);
+  overflow: hidden;
+  background: var(--sn-color-surface);
+  border-inline-end: 1px solid var(--sn-color-border-soft);
+  color: var(--sn-color-text);
+  transition: width var(--sn-dur) var(--sn-ease);
+}
+.sn-sidebar--collapsed {
+  width: 68px;
+}
+.sn-sidebar__header,
+.sn-sidebar__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sn-space-2);
+}
+.sn-sidebar__footer {
+  padding-top: var(--sn-space-3);
+  border-top: 1px solid var(--sn-color-border-soft);
+}
+.sn-sidebar__content {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: var(--sn-space-2);
+  overflow-y: auto;
+  margin-inline: calc(-1 * var(--sn-space-1));
+  padding-inline: var(--sn-space-1);
+}
+.sn-sidebar__group {
+  display: grid;
+  gap: 2px;
+}
+.sn-sidebar__group-label {
+  padding: var(--sn-space-3) 10px var(--sn-space-1);
+  font: 600 11px / 1 var(--sn-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sn-color-text-faint);
+  white-space: nowrap;
+}
+.sn-sidebar__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--sn-radius-control);
+  color: var(--sn-color-text-dim);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--sn-dur-fast) var(--sn-ease);
+}
+.sn-sidebar__item:hover {
+  background: var(--sn-color-surface-hover);
+  color: var(--sn-color-text);
+}
+.sn-sidebar__item:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
+.sn-sidebar__item[aria-current="page"] {
+  background: var(--sn-gradient-soft);
+  color: var(--sn-color-text);
+}
+.sn-sidebar__item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--sn-color-accent);
+}
+.sn-sidebar__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+}
+.sn-sidebar__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sn-sidebar__badge {
+  padding: 3px 7px;
+  border-radius: var(--sn-radius-pill);
+  background: var(--sn-color-surface-2);
+  color: var(--sn-color-text-dim);
+  font: 700 11px / 1 var(--sn-font);
+}
+.sn-sidebar--collapsed .sn-sidebar__label,
+.sn-sidebar--collapsed .sn-sidebar__badge,
+.sn-sidebar--collapsed [data-sidebar-hide] {
+  display: none;
+}
+.sn-sidebar--collapsed .sn-sidebar__group-label {
+  visibility: hidden;
+  height: var(--sn-space-3);
+  padding: 0;
+}
+.sn-sidebar__trigger {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--sn-radius-control);
+  background: transparent;
+  color: var(--sn-color-text-dim);
+  cursor: pointer;
+}
+.sn-sidebar__trigger:hover {
+  background: var(--sn-color-surface-hover);
+  color: var(--sn-color-text);
+}
+.sn-sidebar__trigger:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
+
+/* Celular: a barra vira gaveta por cima do conteúdo. */
+.sn-sidebar--mobile {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 50;
+  width: min(300px, 86vw);
+  box-shadow: var(--sn-shadow-pop);
+  transform: translateX(-105%);
+  transition: transform var(--sn-dur-slow) var(--sn-ease);
+}
+[dir="rtl"] .sn-sidebar--mobile {
+  transform: translateX(105%);
+}
+.sn-sidebar--mobile.sn-sidebar--open {
+  transform: none;
+}
+.sn-sidebar__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: var(--sn-scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--sn-dur) var(--sn-ease);
+}
+.sn-sidebar__scrim--on {
+  opacity: 1;
+  pointer-events: auto;
+}

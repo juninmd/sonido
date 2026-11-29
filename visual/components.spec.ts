@@ -30,6 +30,8 @@ const STORIES = [
   "temas-sonidoprovider",
   "ações-button",
   "superfícies-card",
+  "navegação-sidebar",
+  "formulários-form",
 ];
 const THEMES = ["dark", "light"];
 

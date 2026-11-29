@@ -1,0 +1,42 @@
+.sn-form {
+  display: grid;
+  gap: var(--sn-space-4);
+}
+.sn-form__field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.sn-form__label {
+  font: 600 var(--sn-text-sm) / 1.2 var(--sn-font);
+  color: var(--sn-color-text);
+}
+.sn-form__control {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--sn-color-border);
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface-2);
+  color: var(--sn-color-text);
+  font: inherit;
+}
+.sn-form__control:focus-visible {
+  outline: none;
+  border-color: var(--sn-color-accent-2);
+  box-shadow: var(--sn-ring);
+}
+.sn-form__control[aria-invalid="true"] {
+  border-color: var(--sn-color-danger);
+}
+.sn-form__hint {
+  margin: 0;
+  font-size: var(--sn-text-xs);
+  color: var(--sn-color-text-faint);
+}
+.sn-form__message {
+  margin: 0;
+  font-size: var(--sn-text-xs);
+  color: var(--sn-color-danger);
+}
