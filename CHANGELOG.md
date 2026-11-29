@@ -1,3 +1,10 @@
+# [2.14.0](https://github.com/juninmd/sonido/compare/v2.13.0...v2.14.0) (2026-11-29)
+
+
+### Features
+
+* revisão de UI completa, primitivos de layout, DataState e sonido lint ([#29](https://github.com/juninmd/sonido/issues/29)) ([4224336](https://github.com/juninmd/sonido/commit/4224336eb0b502ef55e46a31e23c29d895bd540e))
+
 # [2.13.0](https://github.com/juninmd/sonido/compare/v2.12.0...v2.13.0) (2026-11-29)
 
 
