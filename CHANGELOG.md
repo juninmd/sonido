@@ -1,3 +1,10 @@
+# [2.16.0](https://github.com/juninmd/sonido/compare/v2.15.0...v2.16.0) (2026-11-29)
+
+
+### Features
+
+* auditoria de acessibilidade, estados dos gráficos e gradiente só no botão principal ([#31](https://github.com/juninmd/sonido/issues/31)) ([023ae71](https://github.com/juninmd/sonido/commit/023ae717e0b1780041cbdbdac385aa25b8b7cdfb)), closes [#d92a5c](https://github.com/juninmd/sonido/issues/d92a5c) [#be123c](https://github.com/juninmd/sonido/issues/be123c)
+
 # [2.15.0](https://github.com/juninmd/sonido/compare/v2.14.0...v2.15.0) (2026-11-29)
 
 
