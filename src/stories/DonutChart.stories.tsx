@@ -37,3 +37,12 @@ const meta: Meta<typeof DonutChart> = {
 export default meta;
 
 export const Exemplo: StoryObj<typeof DonutChart> = { render: () => <LiveExample code={code} /> };
+
+export const Erro: StoryObj<typeof DonutChart> = {
+  render: () => (
+    <DonutChart label="Dispositivos" data={[]} error="Não deu para carregar os dispositivos." onRetry={() => {}} />
+  ),
+};
+export const Carregando: StoryObj<typeof DonutChart> = {
+  render: () => <DonutChart label="Dispositivos" data={[]} loading />,
+};

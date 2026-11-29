@@ -141,10 +141,9 @@ export function Sunburst({
           className="sn-sunburst__center"
           onClick={() => node.parent && setOpen(node.parent)}
           disabled={!node.parent}
-          aria-label={node.parent ? `Voltar para ${node.parent.name}` : node.name}
+          aria-label={`${formatValue(shown.value)} ${shown.name}${node.parent ? `, voltar para ${node.parent.name}` : ""}`}
         >
-          <strong aria-live="polite">{formatValue(shown.value)}</strong>
-          <span>{shown.name}</span>
+          <strong aria-live="polite">{formatValue(shown.value)}</strong> <span>{shown.name}</span>
           {node.parent && !hover && <small>voltar</small>}
         </button>
       </div>

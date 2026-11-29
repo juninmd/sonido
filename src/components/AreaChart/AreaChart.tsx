@@ -1,7 +1,9 @@
+import type { ReactNode } from "react";
 import { type PointerEvent, useId, useState } from "react";
 import { cx } from "../../utils/cx";
 import { seriesTone, type Tone, toneVar } from "../../utils/tone";
 import { useSize } from "../../utils/useSize";
+import { DataState } from "../DataState/DataState";
 import { Legend } from "../Legend";
 import { niceMax, smoothPath } from "./chartUtils";
 import "./AreaChart.css";
@@ -28,6 +30,14 @@ export interface AreaChartProps {
   ticks?: number;
   /** Mostra a legenda acima do gráfico. */
   legend?: boolean;
+  /** Carregando: mostra o esqueleto no lugar do gráfico. */
+  loading?: boolean;
+  /** Erro ao carregar: `true` ou o texto do erro. */
+  error?: boolean | ReactNode;
+  /** Mostra "Tentar de novo" no estado de erro. */
+  onRetry?: () => void;
+  /** Título do estado vazio (sem dados). */
+  emptyTitle?: string;
   className?: string;
 }
 
@@ -37,7 +47,7 @@ const PAD = { l: 48, r: 12, t: 12, b: 26 };
  * Gráfico de área ou linha com várias séries: grade, eixo, ponto final destacado e tooltip que segue o
  * ponteiro com todas as séries daquele ponto. Cores vêm do tema. Tem tabela oculta para leitores de tela.
  */
-export function AreaChart({
+function AreaChartBody({
   label,
   labels,
   series,
@@ -47,7 +57,7 @@ export function AreaChart({
   ticks = 4,
   legend = true,
   className,
-}: AreaChartProps) {
+}: Omit<AreaChartProps, "loading" | "error" | "onRetry" | "emptyTitle">) {
   const [ref, { width: w }] = useSize<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   const gid = useId().replace(/:/g, "");
@@ -168,7 +178,7 @@ export function AreaChart({
         <caption>{label}</caption>
         <thead>
           <tr>
-            <th scope="col" />
+            <th scope="col">{label}</th>
             {series.map((s) => (
               <th key={s.name} scope="col">
                 {s.name}
@@ -189,5 +199,21 @@ export function AreaChart({
         </tbody>
       </table>
     </figure>
+  );
+}
+
+/** AreaChart com estados de carregando, erro e vazio (mesmo contrato do BarChart). */
+export function AreaChart({ loading, error, onRetry, emptyTitle, ...rest }: AreaChartProps) {
+  return (
+    <DataState
+      loading={loading}
+      error={error}
+      onRetry={onRetry}
+      empty={rest.labels.length === 0 || rest.series.length === 0}
+      emptyTitle={emptyTitle}
+      className={rest.className}
+    >
+      <AreaChartBody {...rest} />
+    </DataState>
   );
 }
