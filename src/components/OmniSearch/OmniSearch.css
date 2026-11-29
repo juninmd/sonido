@@ -95,8 +95,8 @@
 .sn-omni__suggest {
   position: absolute;
   top: calc(100% + 6px);
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   z-index: 20;
   display: flex;
   flex-wrap: wrap;

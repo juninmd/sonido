@@ -28,11 +28,11 @@ export function ThemeGenerator({
   const vars = useMemo(() => createTheme({ accent: color, mode }), [color, mode]);
   const css = themeToCss(vars);
   const pairs: [string, string, string, number][] = [
-    ["Texto", vars["--sn-color-text"], vars["--sn-color-surface"], 4.5],
-    ["Texto fraco", vars["--sn-color-text-dim"], vars["--sn-color-surface-2"], 4.5],
-    ["Sobre a ação", vars["--sn-color-on-accent"], vars["--sn-color-accent"], 4.5],
-    ["Ação no fundo", vars["--sn-color-accent"], vars["--sn-color-surface"], 3],
-    ["Foco", vars["--sn-color-accent-2"], vars["--sn-color-surface"], 3],
+    [messages.pairText, vars["--sn-color-text"], vars["--sn-color-surface"], 4.5],
+    [messages.pairTextDim, vars["--sn-color-text-dim"], vars["--sn-color-surface-2"], 4.5],
+    [messages.pairOnAccent, vars["--sn-color-on-accent"], vars["--sn-color-accent"], 4.5],
+    [messages.pairAccent, vars["--sn-color-accent"], vars["--sn-color-surface"], 3],
+    [messages.pairFocus, vars["--sn-color-accent-2"], vars["--sn-color-surface"], 3],
   ];
   return (
     <div className={cx("sn-themegen", className)}>
@@ -48,11 +48,11 @@ export function ThemeGenerator({
             }}
           />
           <span>
-            Cor da marca <code>{color}</code>
+            {messages.themeBrand} <code>{color}</code>
           </span>
         </label>
         <fieldset className="sn-themegen__mode">
-          <legend className="sn-visually-hidden">Base</legend>
+          <legend className="sn-visually-hidden">{messages.themeBase}</legend>
           {(["dark", "light"] as const).map((m) => (
             <label key={m} className={cx(mode === m && "is-on")}>
               <input
@@ -65,7 +65,7 @@ export function ThemeGenerator({
                   onChange?.(createTheme({ accent: color, mode: m }));
                 }}
               />
-              {m === "dark" ? "Escuro" : "Claro"}
+              {m === "dark" ? messages.themeDark : messages.themeLight}
             </label>
           ))}
         </fieldset>
@@ -74,14 +74,14 @@ export function ThemeGenerator({
         className="sn-themegen__preview"
         style={Object.fromEntries(Object.entries(vars).filter(([k]) => k.startsWith("--"))) as CSSProperties}
       >
-        <p className="sn-themegen__h">Seu tema</p>
-        <p className="sn-themegen__p">Texto fraco sobre a superfície, para legendas.</p>
+        <p className="sn-themegen__h">{messages.themeYours}</p>
+        <p className="sn-themegen__p">{messages.themeCaption}</p>
         <div className="sn-themegen__row">
-          <span className="sn-themegen__btn">Ação</span>
-          <span className="sn-themegen__btn sn-themegen__btn--ghost">Secundário</span>
+          <span className="sn-themegen__btn">{messages.themeAction}</span>
+          <span className="sn-themegen__btn sn-themegen__btn--ghost">{messages.themeSecondary}</span>
         </div>
       </div>
-      <ul className="sn-themegen__checks" aria-label="Contraste">
+      <ul className="sn-themegen__checks" aria-label={messages.contrast}>
         {pairs.map(([name, fg, bg, min]) => {
           const r = contrastRatio(fg, bg);
           return (
@@ -91,7 +91,7 @@ export function ThemeGenerator({
               </span>
               <span>{name}</span>
               <strong>
-                {r.toFixed(1)}:1 {r >= min ? "AA" : "falha"}
+                {r.toFixed(1)}:1 {r >= min ? "AA" : messages.fail}
               </strong>
             </li>
           );
@@ -102,7 +102,7 @@ export function ThemeGenerator({
           // biome-ignore lint/a11y/noNoninteractiveTabindex: bloco rolável precisa de foco pelo teclado (axe)
           tabIndex={0}
           role="region"
-          aria-label="CSS do tema"
+          aria-label={messages.themeCss}
         >
           <code>{css}</code>
         </pre>

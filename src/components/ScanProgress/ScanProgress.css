@@ -91,7 +91,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .sn-scan--running .sn-scan__track i,
   .sn-scan--stopping .sn-scan__track i {
-    right: auto;
+    inset-inline-end: auto;
     width: 30%;
     opacity: 1;
     background: linear-gradient(90deg, transparent, var(--sn-scan-tone), transparent);
@@ -100,9 +100,9 @@
 }
 @keyframes sn-scan-sweep {
   from {
-    left: -30%;
+    inset-inline-start: -30%;
   }
   to {
-    left: 100%;
+    inset-inline-start: 100%;
   }
 }

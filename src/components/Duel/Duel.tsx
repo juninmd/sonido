@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { Avatar } from "../Avatar";
 import "./Duel.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface Duelist {
   id: string;
@@ -30,7 +31,9 @@ const Crown = () => (
 );
 
 /** Placar de duelo (treta-aovivo / eleicoes-radar): VS, coroa que cai e balança no líder, anel dourado que brilha. */
-export function Duel({ a, b, leadLabel = (m) => `vencendo · +${m}`, className }: DuelProps) {
+export function Duel({ a, b, leadLabel: leadLabelProp, className }: DuelProps) {
+  const { messages: msg } = useSonido();
+  const leadLabel = leadLabelProp ?? msg.leading;
   const lead = a.score === b.score ? null : a.score > b.score ? a.id : b.id;
   const margin = Math.abs(a.score - b.score);
   const side = (d: Duelist) => (
@@ -50,9 +53,9 @@ export function Duel({ a, b, leadLabel = (m) => `vencendo · +${m}`, className }
     </div>
   );
   return (
-    <div className={cx("sn-duel", className)} role="group" aria-label="Duelo">
+    <div className={cx("sn-duel", className)} role="group" aria-label={msg.duel}>
       <span className="sn-visually-hidden" aria-live="polite">
-        {lead === null ? "Empate" : `${lead === a.id ? a.name : b.name} vence por ${margin}`}
+        {lead === null ? msg.tie : msg.wins(lead === a.id ? a.name : b.name, margin)}
       </span>
       {side(a)}
       <span className="sn-duel__vs">VS</span>

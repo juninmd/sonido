@@ -1,6 +1,7 @@
 import { cx } from "../../utils/cx";
 import { seriesTone, type Tone, toneVar } from "../../utils/tone";
 import "./Legend.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface LegendItem {
   label: string;
@@ -16,7 +17,9 @@ export interface LegendProps {
 }
 
 /** Legenda de gráfico: amostra de cor + rótulo, na ordem das séries. */
-export function Legend({ items, label = "Legenda", className }: LegendProps) {
+export function Legend({ items, label: labelProp, className }: LegendProps) {
+  const { messages: msg } = useSonido();
+  const label = labelProp ?? msg.legend;
   return (
     <ul className={cx("sn-legend", className)} aria-label={label}>
       {items.map((it, i) => (

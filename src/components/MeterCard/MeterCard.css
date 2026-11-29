@@ -9,7 +9,7 @@
   background: var(--sn-color-surface);
   color: var(--sn-color-text);
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition:
     translate var(--sn-dur) var(--sn-ease),
@@ -99,7 +99,7 @@
 }
 .sn-meter__rowpct {
   min-width: 34px;
-  text-align: right;
+  text-align: end;
   font: 700 var(--sn-text-xs) / 1 var(--sn-font);
   font-variant-numeric: tabular-nums;
 }

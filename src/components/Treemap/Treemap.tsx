@@ -5,6 +5,7 @@ import { squarify } from "../../utils/squarify";
 import { ancestry, isRelated, type SizedNode, sizeTree, TREE_PALETTE, type TreeNode } from "../../utils/tree";
 import { useSize } from "../../utils/useSize";
 import "./Treemap.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface TreemapProps {
   data: TreeNode;
@@ -44,6 +45,7 @@ export function Treemap({
   breadcrumb = true,
   className,
 }: TreemapProps) {
+  const { messages: msg } = useSonido();
   const root = useMemo(() => sizeTree(data), [data]);
   const [path, setPath] = useState<string>(root.path);
   const [focus, setFocus] = useState(0);
@@ -109,7 +111,7 @@ export function Treemap({
   return (
     <div className={cx("sn-treemap", className)}>
       {breadcrumb && (
-        <nav className="sn-treemap__crumbs" aria-label="Caminho">
+        <nav className="sn-treemap__crumbs" aria-label={msg.path}>
           {ancestry(current).map((n, i, all) => (
             <span key={n.path} className="sn-treemap__crumb">
               {i > 0 && <span aria-hidden="true">›</span>}

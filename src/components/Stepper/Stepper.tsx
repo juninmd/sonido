@@ -1,5 +1,6 @@
 import { cx } from "../../utils/cx";
 import "./Stepper.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface Step {
   label: string;
@@ -16,6 +17,7 @@ export interface StepperProps {
 
 /** Passos de um fluxo (onboarding, checkout). Concluído, atual e pendente. */
 export function Stepper({ steps, current, orientation = "horizontal", className }: StepperProps) {
+  const { messages: msg } = useSonido();
   return (
     <ol className={cx("sn-stepper", `sn-stepper--${orientation}`, className)}>
       {steps.map((s, i) => {
@@ -47,7 +49,7 @@ export function Stepper({ steps, current, orientation = "horizontal", className 
               <span className="sn-stepper__label">{s.label}</span>
               {s.description && <span className="sn-stepper__desc">{s.description}</span>}
               <span className="sn-visually-hidden">
-                {state === "done" ? " (concluído)" : state === "current" ? " (atual)" : ""}
+                {state === "done" ? msg.stepDone : state === "current" ? msg.stepCurrent : ""}
               </span>
             </span>
           </li>

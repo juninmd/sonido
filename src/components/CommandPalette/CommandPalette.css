@@ -107,5 +107,5 @@
   color: var(--sn-color-text-faint);
 }
 .sn-palette__foot kbd {
-  margin-right: 3px;
+  margin-inline-end: 3px;
 }

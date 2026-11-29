@@ -74,7 +74,7 @@
   display: flex;
   flex: none;
   align-items: center;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .sn-activity__body {
   display: grid;
@@ -109,7 +109,7 @@
   display: grid;
   justify-items: end;
   gap: 2px;
-  text-align: right;
+  text-align: end;
 }
 
 /* Player */
@@ -127,7 +127,7 @@
 }
 .sn-activity__cast {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
 }
 
 /* Gravação */

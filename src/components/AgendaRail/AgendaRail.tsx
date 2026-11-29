@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import "./AgendaRail.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface AgendaEvent {
   id: string;
@@ -29,7 +30,9 @@ export const hhmm = (m: number) =>
  * Linha do dia do canto-widget: reuniões, tarefas com horário e janelas livres num trilho,
  * com a linha do "agora" e um ponto que bate. Eventos em andamento ganham o anel de contagem.
  */
-export function AgendaRail({ events, now, label = "Agenda de hoje", className }: AgendaRailProps) {
+export function AgendaRail({ events, now, label: labelProp, className }: AgendaRailProps) {
+  const { messages: msg } = useSonido();
+  const label = labelProp ?? msg.agenda;
   const sorted = [...events].sort((a, b) => a.start - b.start);
   const lineAt = sorted.some((e) => e.start <= now && now < e.end) ? -1 : sorted.findIndex((e) => e.start > now);
   return (

@@ -32,7 +32,7 @@
 }
 .sn-avatar__status {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
   width: max(9px, calc(var(--sn-av-size) * 0.26));
   height: max(9px, calc(var(--sn-av-size) * 0.26));
@@ -56,13 +56,13 @@
   align-items: center;
 }
 .sn-avatar-group > * {
-  margin-left: calc(var(--sn-av-size) * -0.28);
+  margin-inline-start: calc(var(--sn-av-size) * -0.28);
   box-shadow: 0 0 0 2px var(--sn-color-bg);
   border-radius: 50%;
   transition: transform var(--sn-dur) var(--sn-ease-spring);
 }
 .sn-avatar-group > *:first-child {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 .sn-avatar-group > *:hover {
   transform: translateY(-3px);

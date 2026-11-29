@@ -2,6 +2,7 @@ import { type PointerEvent, type ReactNode, useEffect, useRef } from "react";
 import { cx } from "../../utils/cx";
 import { useReducedMotion } from "../../utils/useReducedMotion";
 import "./Dock.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface DockItem<K extends string> {
   key: K;
@@ -32,11 +33,13 @@ export function Dock<K extends string>({
   items,
   value,
   onChange,
-  label = "Navegação principal",
+  label: labelProp,
   shortcuts = true,
   position = "fixed",
   className,
 }: DockProps<K>) {
+  const { messages: msg } = useSonido();
+  const label = labelProp ?? msg.mainNavigation;
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
 

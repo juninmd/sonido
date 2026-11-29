@@ -1,0 +1,67 @@
+/// <reference types="node" />
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { Duel, LiveBadge, Pagination, ScanProgress, SearchField, SonidoProvider, Stepper, Switch } from "..";
+import { en, es, ptBR } from "../components/SonidoProvider";
+
+describe("textos internos", () => {
+  it("pt, en e es têm as mesmas chaves", () => {
+    const keys = Object.keys(ptBR).sort();
+    expect(Object.keys(en).sort()).toEqual(keys);
+    expect(Object.keys(es).sort()).toEqual(keys);
+  });
+
+  it("nenhum componente tem aria-label fixo em texto", () => {
+    const root = join(import.meta.dirname, "../components");
+    const offenders: string[] = [];
+    for (const dir of readdirSync(root)) {
+      for (const f of readdirSync(join(root, dir)).filter((n) => n.endsWith(".tsx"))) {
+        const src = readFileSync(join(root, dir, f), "utf8");
+        for (const m of src.matchAll(/aria-label="([^"]+)"/g)) offenders.push(`${dir}/${f}: ${m[1]}`);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("componentes antigos seguem o idioma do provider", () => {
+    render(
+      <SonidoProvider locale="en-US">
+        <Pagination page={2} pages={5} onChange={() => {}} />
+        <LiveBadge />
+        <SearchField label="Search" value="abc" onChange={() => {}} />
+        <Duel a={{ id: "a", name: "Ana", score: 3 }} b={{ id: "b", name: "Bia", score: 1 }} />
+        <Stepper steps={[{ label: "One" }, { label: "Two" }]} current={1} />
+        <ScanProgress count={10} elapsed={2} rate={5} state="done" onRestart={() => {}} />
+      </SonidoProvider>,
+    );
+    expect(screen.getByRole("navigation", { name: "Pagination" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Previous page" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Page 3" })).toBeInTheDocument();
+    expect(screen.getByText("Live")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Clear search" })).toBeInTheDocument();
+    expect(screen.getByText("Ana leads by 2")).toBeInTheDocument();
+    expect(screen.getByText("(done)", { exact: false })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Scan again" })).toBeInTheDocument();
+  });
+
+  it("prop explícita vence o texto do provider", () => {
+    render(
+      <SonidoProvider locale="es-AR">
+        <LiveBadge label="AO VIVO AGORA" />
+        <Pagination page={1} pages={2} onChange={() => {}} label="Resultados" />
+      </SonidoProvider>,
+    );
+    expect(screen.getByText("AO VIVO AGORA")).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Resultados" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Página siguiente" })).toBeInTheDocument();
+  });
+
+  it("sem provider continua em pt-BR", () => {
+    render(<Switch label="Som" checked={false} onChange={() => {}} />);
+    render(<Pagination page={1} pages={3} onChange={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: "Próxima página" }));
+    expect(screen.getByRole("navigation", { name: "Paginação" })).toBeInTheDocument();
+  });
+});

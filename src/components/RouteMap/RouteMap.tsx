@@ -1,6 +1,7 @@
 import { type CSSProperties, useId } from "react";
 import { cx } from "../../utils/cx";
 import "./RouteMap.css";
+import { useSonido } from "../SonidoProvider";
 
 export type Traffic = "free" | "slow" | "jam" | "stop";
 
@@ -45,10 +46,12 @@ export function RouteMap({
   selected,
   onSelectPin,
   live = false,
-  label = "Trajeto",
+  label: labelProp,
   height = 220,
   className,
 }: RouteMapProps) {
+  const { messages: msg } = useSonido();
+  const label = labelProp ?? msg.route;
   const gid = useId().replace(/:/g, "");
   const all = segments.flatMap((s) => s.points);
   const d = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
@@ -119,7 +122,9 @@ export interface TrafficGaugeProps {
 }
 
 /** Medidor de trânsito: arco que varre e muda de cor conforme o atraso (map-gauge). */
-export function TrafficGauge({ delay, eta, label = "Trânsito", className }: TrafficGaugeProps) {
+export function TrafficGauge({ delay, eta, label: labelProp, className }: TrafficGaugeProps) {
+  const { messages: msg } = useSonido();
+  const label = labelProp ?? msg.traffic;
   const traffic: Traffic = delay < 3 ? "free" : delay < 8 ? "slow" : delay < 15 ? "jam" : "stop";
   const k = Math.min(1, delay / 20);
   const arc = 2 * Math.PI * 26 * 0.75;

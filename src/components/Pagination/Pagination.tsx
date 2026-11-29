@@ -1,5 +1,6 @@
 import { cx } from "../../utils/cx";
 import "./Pagination.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface PaginationProps {
   page: number;
@@ -25,7 +26,9 @@ export function pageRange(page: number, pages: number, siblings = 1): Array<numb
 }
 
 /** Paginação acessível com anterior/próxima e página atual em `aria-current`. */
-export function Pagination({ page, pages, onChange, siblings = 1, label = "Paginação", className }: PaginationProps) {
+export function Pagination({ page, pages, onChange, siblings = 1, label: labelProp, className }: PaginationProps) {
+  const { messages: msg } = useSonido();
+  const label = labelProp ?? msg.pagination;
   return (
     <nav aria-label={label} className={cx("sn-pagination", className)}>
       <button
@@ -33,7 +36,7 @@ export function Pagination({ page, pages, onChange, siblings = 1, label = "Pagin
         className="sn-pagination__btn"
         disabled={page <= 1}
         onClick={() => onChange(page - 1)}
-        aria-label="Página anterior"
+        aria-label={msg.previousPage}
       >
         ‹
       </button>
@@ -49,7 +52,7 @@ export function Pagination({ page, pages, onChange, siblings = 1, label = "Pagin
             type="button"
             className="sn-pagination__btn"
             aria-current={p === page ? "page" : undefined}
-            aria-label={`Página ${p}`}
+            aria-label={msg.page(p)}
             onClick={() => onChange(p)}
           >
             {p}
@@ -61,7 +64,7 @@ export function Pagination({ page, pages, onChange, siblings = 1, label = "Pagin
         className="sn-pagination__btn"
         disabled={page >= pages}
         onClick={() => onChange(page + 1)}
-        aria-label="Próxima página"
+        aria-label={msg.nextPage}
       >
         ›
       </button>

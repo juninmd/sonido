@@ -17,10 +17,13 @@
   content: "";
   width: 6px;
   height: 6px;
-  margin: 0 6px 0 2px;
+  margin-inline: 2px 6px;
   border-top: 1.6px solid var(--sn-color-text-faint);
   border-right: 1.6px solid var(--sn-color-text-faint);
   transform: rotate(45deg);
+}
+[dir="rtl"] .sn-breadcrumb li + li::before {
+  transform: rotate(-135deg);
 }
 .sn-breadcrumb a,
 .sn-breadcrumb button {

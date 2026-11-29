@@ -1,6 +1,7 @@
 import { type MouseEvent, type ReactNode, useId, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./NavRail.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface NavItem<K extends string> {
   key: K;
@@ -39,9 +40,11 @@ export function NavRail<K extends string>({
   onChange,
   brand,
   compact = false,
-  label = "Menu",
+  label: labelProp,
   className,
 }: NavRailProps<K>) {
+  const { messages: msg } = useSonido();
+  const label = labelProp ?? msg.menu;
   return (
     <nav aria-label={label} className={cx("sn-navrail", compact && "sn-navrail--compact", className)}>
       {brand && <div className="sn-navrail__brand">{brand}</div>}

@@ -1,6 +1,7 @@
 import { type InputHTMLAttributes, type KeyboardEvent, useId } from "react";
 import { cx } from "../../utils/cx";
 import "./SearchField.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface SearchFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "value"> {
   value: string;
@@ -21,11 +22,13 @@ export function SearchField({
   label,
   shortcutHint = false,
   onArrowDown,
-  clearLabel = "Limpar busca",
+  clearLabel: clearLabelProp,
   className,
   onKeyDown,
   ...rest
 }: SearchFieldProps) {
+  const { messages: msg } = useSonido();
+  const clearLabel = clearLabelProp ?? msg.clearSearch;
   const id = useId();
   const key = (e: KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(e);

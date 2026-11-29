@@ -3,6 +3,7 @@ import { cx } from "../../utils/cx";
 import { WeatherIcon } from "../WeatherIcon";
 import type { WeatherCondition } from "../WeatherSky/sky";
 import "./HourlyForecast.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface HourlyItem {
   /** Rótulo da hora, ex.: "Agora", "13h". */
@@ -21,7 +22,9 @@ export interface HourlyForecastProps {
 }
 
 /** Linha de previsão por hora com ícones animados. A primeira coluna fica destacada. */
-export function HourlyForecast({ items, label = "Previsão por hora", className }: HourlyForecastProps) {
+export function HourlyForecast({ items, label: labelProp, className }: HourlyForecastProps) {
+  const { messages: msg } = useSonido();
+  const label = labelProp ?? msg.hourlyForecast;
   return (
     <ol className={cx("sn-hourly", className)} aria-label={label}>
       {items.map((h, i) => (

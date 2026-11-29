@@ -13,13 +13,13 @@
 }
 .sn-field__icon {
   position: absolute;
-  left: 12px;
+  inset-inline-start: 12px;
   display: grid;
   color: var(--sn-color-text-faint);
   pointer-events: none;
 }
 .sn-field__icon + .sn-field__control {
-  padding-left: 40px;
+  padding-inline-start: 40px;
 }
 .sn-field__control {
   box-sizing: border-box;
@@ -72,8 +72,8 @@
   font-size: var(--sn-text-sm);
 }
 .sn-field--compact .sn-field__icon {
-  left: 9px;
+  inset-inline-start: 9px;
 }
 .sn-field--compact .sn-field__icon + .sn-field__control {
-  padding-left: 32px;
+  padding-inline-start: 32px;
 }

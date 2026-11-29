@@ -8,7 +8,7 @@ import "./PixCard.css";
 export interface PixCardProps extends Omit<PixPayloadOptions, "key"> {
   /** Chave Pix (e-mail, telefone, CPF/CNPJ ou aleatória). `key` é reservado pelo React. */
   pixKey: string;
-  /** Título do card. Padrão: "Pague com Pix". */
+  /** Título do card. Padrão: "Pague com Pix" no idioma do provider. */
   title?: string;
   /** Slot para o QR code: passe uma imagem ou SVG gerado a partir de `payload`. */
   qr?: (payload: string) => ReactNode;
@@ -18,9 +18,10 @@ export interface PixCardProps extends Omit<PixPayloadOptions, "key"> {
 }
 
 /** Card de cobrança Pix: valor, recebedor e o "copia e cola" (BR Code com CRC) com botão de copiar. */
-export function PixCard({ title = "Pague com Pix", qr, onCopy, className, pixKey, ...rest }: PixCardProps) {
+export function PixCard({ title: titleProp, qr, onCopy, className, pixKey, ...rest }: PixCardProps) {
   const pix = { ...rest, key: pixKey };
   const { messages, locale } = useSonido();
+  const title = titleProp ?? messages.pixTitle;
   const payload = pixPayload(pix);
   const [copied, setCopied] = useState(false);
   const copy = async () => {
@@ -48,11 +49,11 @@ export function PixCard({ title = "Pague com Pix", qr, onCopy, className, pixKey
       {pix.amount ? <p className="sn-pix__amount">{formatBrl(pix.amount, locale)}</p> : null}
       <dl className="sn-pix__info">
         <div>
-          <dt>Para</dt>
+          <dt>{messages.pixTo}</dt>
           <dd>{pix.name}</dd>
         </div>
         <div>
-          <dt>Chave</dt>
+          <dt>{messages.pixKey}</dt>
           <dd>{pix.key}</dd>
         </div>
       </dl>
