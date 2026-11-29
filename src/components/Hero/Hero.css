@@ -51,16 +51,25 @@
   min-width: 0;
 }
 .sn-hero__title {
+  --sn-hero-title-size: clamp(3.5rem, 7.5vw, 8rem);
   margin: 0;
-  font: 800 clamp(3.5rem, 7.5vw, 8rem) / 0.92 var(--sn-font-display);
+  font: 800 var(--sn-hero-title-size) / 0.92 var(--sn-font-display);
   max-width: 14ch;
   font-stretch: 80%;
   letter-spacing: -0.045em;
   text-wrap: balance;
   color: var(--sn-color-text);
 }
+/* Título longo (nome original + tradução, por exemplo) desce de tamanho para caber em poucas linhas. */
+.sn-hero__title--long {
+  --sn-hero-title-size: clamp(2rem, 4.4vw, 4.5rem);
+  max-width: 22ch;
+}
 .sn-hero__title span {
   display: inline-block;
+  /* Palavra maior que a largura quebra em vez de vazar do cartão no celular. */
+  max-width: 100%;
+  overflow-wrap: anywhere;
   animation: sn-word-rise 0.8s var(--sn-ease) both;
 }
 .sn-hero__meta {
@@ -110,7 +119,7 @@
   gap: calc(var(--sn-space-5) * (1 - var(--sn-hero-p, 0)));
 }
 .sn-hero--collapsible .sn-hero__title {
-  font-size: calc(clamp(3.5rem, 7.5vw, 8rem) * (1 - 0.65 * var(--sn-hero-p, 0)));
+  font-size: calc(var(--sn-hero-title-size) * (1 - 0.65 * var(--sn-hero-p, 0)));
 }
 .sn-hero--collapsible .sn-hero__lead {
   gap: calc(var(--sn-space-5) * (1 - var(--sn-hero-p, 0)));

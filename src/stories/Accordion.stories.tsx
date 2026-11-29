@@ -45,7 +45,7 @@ const meta: Meta<typeof Accordion> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Seções que abrem com \`grid-template-rows\` 0fr→1fr, sem medir altura. \`multiple\` permite várias abertas; \`onToggle(key, open)\` avisa cada clique.`,
+        component: `Seções que abrem com \`grid-template-rows\` 0fr→1fr, sem medir altura. \`multiple\` permite várias abertas; \`onToggle(key, open)\` avisa cada clique; \`headingAs\` escolhe o nível do título (h3 por padrão).`,
       },
     },
   },

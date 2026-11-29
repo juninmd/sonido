@@ -15,11 +15,20 @@ export interface AccordionProps {
   defaultOpen?: string[];
   /** Avisa quando uma seção abre ou fecha (seções fechadas por `multiple={false}` não disparam). */
   onToggle?: (key: string, open: boolean) => void;
+  /** Nível do título de cada seção, para seguir a hierarquia da página (padrão `h3`). */
+  headingAs?: "h2" | "h3" | "h4";
   className?: string;
 }
 
 /** Seções expansíveis com altura animada (grid 0fr → 1fr). */
-export function Accordion({ items, multiple = false, defaultOpen = [], onToggle, className }: AccordionProps) {
+export function Accordion({
+  items,
+  multiple = false,
+  defaultOpen = [],
+  onToggle,
+  headingAs: Heading = "h3",
+  className,
+}: AccordionProps) {
   const [open, setOpen] = useState<string[]>(defaultOpen);
   const base = useId();
   const toggle = (k: string) => {
@@ -34,7 +43,7 @@ export function Accordion({ items, multiple = false, defaultOpen = [], onToggle,
         const id = `${base}-${it.key}`;
         return (
           <div key={it.key} className="sn-accordion__item" data-open={isOpen || undefined}>
-            <h3 className="sn-accordion__heading">
+            <Heading className="sn-accordion__heading">
               <button
                 type="button"
                 id={`${id}-t`}
@@ -55,7 +64,7 @@ export function Accordion({ items, multiple = false, defaultOpen = [], onToggle,
                   />
                 </svg>
               </button>
-            </h3>
+            </Heading>
             <section
               id={`${id}-p`}
               aria-labelledby={`${id}-t`}

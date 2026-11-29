@@ -26,8 +26,14 @@ export interface HeroProps {
   collapsedHeight?: number;
   /** Distância do topo em px (ex.: altura da barra do app), ou função que a mede. */
   stickyOffset?: StickyOffset;
+  /** Elemento do título. Use `h2` quando a página já tem outro `h1` (ex.: destaque dentro de uma tela). */
+  titleAs?: "h1" | "h2";
   className?: string;
 }
+
+/** A partir daqui o título usa a escala menor: 28 caracteres ou uma palavra de 12 já não cabem na escala cheia. */
+export const isLongHeroTitle = (title: string): boolean =>
+  title.length > 28 || title.split(" ").some((w) => w.length > 12);
 
 /** Destaque de página com título que sobe palavra por palavra (games-gallery). */
 export function Hero({
@@ -41,19 +47,20 @@ export function Hero({
   collapsible = false,
   collapsedHeight = 132,
   stickyOffset,
+  titleAs: Title = "h1",
   className,
 }: HeroProps) {
   const root = useRef<HTMLElement>(null);
   const collapsed = useHeroCollapse(root, collapsible, collapsedHeight, stickyOffset);
   const heading = (
-    <h1 className="sn-hero__title" aria-label={title}>
+    <Title className={cx("sn-hero__title", isLongHeroTitle(title) && "sn-hero__title--long")} aria-label={title}>
       {title.split(" ").map((w, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: palavras na ordem fixa
         <span key={i} aria-hidden style={{ animationDelay: `${i * 70}ms` }}>
           {w}&nbsp;
         </span>
       ))}
-    </h1>
+    </Title>
   );
   return (
     <section
