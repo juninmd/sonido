@@ -74,8 +74,8 @@
   font-variant-numeric: tabular-nums;
 }
 .sn-subtab__badge--info {
-  background: color-mix(in srgb, var(--sn-color-accent-2) 65%, transparent);
-  color: var(--sn-color-on-accent);
+  background: color-mix(in srgb, var(--sn-color-accent-2) 24%, transparent);
+  color: var(--sn-color-text);
 }
 .sn-subtab__badge--hot {
   background: linear-gradient(135deg, var(--sn-color-warning), var(--sn-color-danger));

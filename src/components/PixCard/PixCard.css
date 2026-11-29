@@ -1,0 +1,88 @@
+.sn-pix {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sn-space-3);
+  max-width: 380px;
+  padding: var(--sn-space-5);
+  border-radius: var(--sn-radius-lg);
+  background: var(--sn-glass-fill), var(--sn-color-surface);
+  border: 1px solid var(--sn-glass-edge);
+  box-shadow: var(--sn-shadow-card);
+  color: var(--sn-color-text);
+  font-family: var(--sn-font);
+}
+.sn-pix__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sn-space-2);
+}
+.sn-pix__logo {
+  color: var(--sn-color-aqua);
+}
+.sn-pix__title {
+  margin: 0;
+  font: 700 var(--sn-text-lg) / 1.2 var(--sn-font-display);
+}
+.sn-pix__amount {
+  margin: 0;
+  font: 800 var(--sn-text-display) / 1 var(--sn-font-display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.sn-pix__info {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  font-size: var(--sn-text-sm);
+}
+.sn-pix__info div {
+  display: flex;
+  gap: var(--sn-space-2);
+}
+.sn-pix__info dt {
+  min-width: 52px;
+  color: var(--sn-color-text-dim);
+}
+.sn-pix__info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.sn-pix__qr {
+  justify-self: center;
+  padding: var(--sn-space-3);
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface-2);
+}
+.sn-pix__code {
+  display: flex;
+  align-items: center;
+  gap: var(--sn-space-2);
+  padding: 6px;
+  padding-inline-start: 12px;
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface-2);
+  border: 1px solid var(--sn-color-border-soft);
+}
+.sn-pix__code code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--sn-color-text-dim);
+  font: 500 var(--sn-text-xs) / 1.3 var(--sn-font-mono);
+}
+.sn-pix__copy {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--sn-radius-sm);
+  background: var(--sn-gradient);
+  color: var(--sn-color-on-accent);
+  font: 700 var(--sn-text-sm) / 1 var(--sn-font);
+  cursor: pointer;
+}
+.sn-pix__copy:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
+}

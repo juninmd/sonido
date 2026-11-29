@@ -1,0 +1,123 @@
+import { type CSSProperties, useId, useMemo, useState } from "react";
+import { cx } from "../../utils/cx";
+import { contrastRatio, createTheme, themeToCss } from "../../utils/theme";
+import { useSonido } from "../SonidoProvider";
+import "./ThemeGenerator.css";
+
+export interface ThemeGeneratorProps {
+  /** Cor inicial. */
+  defaultColor?: string;
+  defaultMode?: "dark" | "light";
+  /** Avisa a cada mudança com as variáveis geradas. */
+  onChange?: (vars: Record<string, string>) => void;
+  className?: string;
+}
+
+/** Escolha uma cor e veja o tema completo, com o contraste AA de cada par conferido e o CSS pronto. */
+export function ThemeGenerator({
+  defaultColor = "#ff3d6e",
+  defaultMode = "dark",
+  onChange,
+  className,
+}: ThemeGeneratorProps) {
+  const id = useId();
+  const { messages } = useSonido();
+  const [color, setColor] = useState(defaultColor);
+  const [mode, setMode] = useState(defaultMode);
+  const [copied, setCopied] = useState(false);
+  const vars = useMemo(() => createTheme({ accent: color, mode }), [color, mode]);
+  const css = themeToCss(vars);
+  const pairs: [string, string, string, number][] = [
+    ["Texto", vars["--sn-color-text"], vars["--sn-color-surface"], 4.5],
+    ["Texto fraco", vars["--sn-color-text-dim"], vars["--sn-color-surface-2"], 4.5],
+    ["Sobre a ação", vars["--sn-color-on-accent"], vars["--sn-color-accent"], 4.5],
+    ["Ação no fundo", vars["--sn-color-accent"], vars["--sn-color-surface"], 3],
+    ["Foco", vars["--sn-color-accent-2"], vars["--sn-color-surface"], 3],
+  ];
+  return (
+    <div className={cx("sn-themegen", className)}>
+      <div className="sn-themegen__controls">
+        <label htmlFor={id} className="sn-themegen__pick">
+          <input
+            id={id}
+            type="color"
+            value={color}
+            onChange={(e) => {
+              setColor(e.target.value);
+              onChange?.(createTheme({ accent: e.target.value, mode }));
+            }}
+          />
+          <span>
+            Cor da marca <code>{color}</code>
+          </span>
+        </label>
+        <fieldset className="sn-themegen__mode">
+          <legend className="sn-visually-hidden">Base</legend>
+          {(["dark", "light"] as const).map((m) => (
+            <label key={m} className={cx(mode === m && "is-on")}>
+              <input
+                type="radio"
+                name={`${id}-mode`}
+                value={m}
+                checked={mode === m}
+                onChange={() => {
+                  setMode(m);
+                  onChange?.(createTheme({ accent: color, mode: m }));
+                }}
+              />
+              {m === "dark" ? "Escuro" : "Claro"}
+            </label>
+          ))}
+        </fieldset>
+      </div>
+      <div
+        className="sn-themegen__preview"
+        style={Object.fromEntries(Object.entries(vars).filter(([k]) => k.startsWith("--"))) as CSSProperties}
+      >
+        <p className="sn-themegen__h">Seu tema</p>
+        <p className="sn-themegen__p">Texto fraco sobre a superfície, para legendas.</p>
+        <div className="sn-themegen__row">
+          <span className="sn-themegen__btn">Ação</span>
+          <span className="sn-themegen__btn sn-themegen__btn--ghost">Secundário</span>
+        </div>
+      </div>
+      <ul className="sn-themegen__checks" aria-label="Contraste">
+        {pairs.map(([name, fg, bg, min]) => {
+          const r = contrastRatio(fg, bg);
+          return (
+            <li key={name} className={cx(r >= min ? "is-ok" : "is-bad")}>
+              <span className="sn-themegen__sw" style={{ background: bg, color: fg }} aria-hidden>
+                Aa
+              </span>
+              <span>{name}</span>
+              <strong>
+                {r.toFixed(1)}:1 {r >= min ? "AA" : "falha"}
+              </strong>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="sn-themegen__code">
+        <pre
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: bloco rolável precisa de foco pelo teclado (axe)
+          tabIndex={0}
+          role="region"
+          aria-label="CSS do tema"
+        >
+          <code>{css}</code>
+        </pre>
+        <button
+          type="button"
+          className="sn-themegen__copy"
+          onClick={() => {
+            navigator.clipboard?.writeText(css).catch(() => {});
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1500);
+          }}
+        >
+          {copied ? messages.copied : messages.copy}
+        </button>
+      </div>
+    </div>
+  );
+}
