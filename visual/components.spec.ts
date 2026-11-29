@@ -1,4 +1,19 @@
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { expect, test } from "@playwright/test";
+
+// Fontes vêm do node_modules (@fontsource-variable), não do Google Fonts nem do sistema:
+// a mesma imagem sai igual na nuvem, no CI e na máquina de quem roda.
+const require = createRequire(import.meta.url);
+const font = (pkg: string, file: string) => readFileSync(require.resolve(`${pkg}/files/${file}`));
+const FONTS: Record<string, Buffer> = {
+  "inter.woff2": font("@fontsource-variable/inter", "inter-latin-wght-normal.woff2"),
+  "bricolage.woff2": font("@fontsource-variable/bricolage-grotesque", "bricolage-grotesque-latin-wght-normal.woff2"),
+};
+const FONT_CSS = `
+@font-face { font-family: "Inter Variable"; src: url(/__fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Bricolage Grotesque Variable"; src: url(/__fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; }
+`;
 
 const STORIES = [
   "superfícies-popover",
@@ -21,6 +36,11 @@ const THEMES = ["dark", "light"];
 // Data fixa: o calendário e o "hoje" não mudam a imagem de um dia para o outro.
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 10, 28, 12));
+  await page.route("https://fonts.googleapis.com/**", (r) => r.fulfill({ contentType: "text/css", body: FONT_CSS }));
+  await page.route("**/__fonts/*", (r) =>
+    r.fulfill({ contentType: "font/woff2", body: FONTS[r.request().url().split("/").pop() ?? ""] }),
+  );
+  await page.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
 });
 
 for (const id of STORIES) {
@@ -52,8 +72,12 @@ test("Combobox filtrando · light", async ({ page }) => {
   await expect(page).toHaveScreenshot("combobox-filter-light.png");
 });
 
-test("SonidoProvider em RTL · dark", async ({ page }) => {
+// Texto árabe depende das fontes do sistema, então o RTL é conferido pela geometria, não por imagem.
+test("SonidoProvider em RTL espelha o calendário e o NumberInput", async ({ page }) => {
   await page.goto(`/iframe.html?id=${encodeURIComponent("temas-sonidoprovider")}--exemplo&viewMode=story`);
   await page.getByRole("button", { name: "ar-EG" }).click();
-  await expect(page.locator("#storybook-root")).toHaveScreenshot("provider-rtl-dark.png");
+  const x = async (sel: string) => (await page.locator(sel).first().boundingBox())?.x ?? 0;
+  expect(await x(".sn-calendar__nav >> nth=0")).toBeGreaterThan(await x(".sn-calendar__nav >> nth=1"));
+  expect(await x(".sn-number__btn >> nth=0")).toBeGreaterThan(await x(".sn-number__btn >> nth=1"));
+  await expect(page.locator("[dir=rtl] .sn-calendar")).toBeVisible();
 });
