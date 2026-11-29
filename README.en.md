@@ -80,7 +80,7 @@ Also: [`llms.txt`](https://juninmd.github.io/sonido/llms.txt), [`llms-full.txt`]
 </SonidoProvider>;
 ```
 
-Dates, numbers and built-in component strings follow `locale`. pt, en and es ship built in; anything else falls back to English and accepts `messages`. New form and overlay components use logical CSS properties and mirror under `dir="rtl"`.
+Dates, numbers and every built-in component string (accessible labels, statuses, buttons) follow `locale`. pt, en and es ship built in; anything else falls back to English and accepts `messages`. An explicit prop (`label`, `clearLabel`…) always wins. Components use logical CSS properties and mirror under `dir="rtl"`. The docs toolbar switches language and direction for any example.
 
 ## Brand theme
 
