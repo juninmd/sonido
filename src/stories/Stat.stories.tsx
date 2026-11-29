@@ -4,13 +4,7 @@ import { Stat } from "../index";
 
 const code = `function Demo() {
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))",
-        gap: 14,
-      }}
-    >
+    <Grid min="200px" gap="md">
       <Stat
         label="Horas no mês"
         value={86}
@@ -26,7 +20,7 @@ const code = `function Demo() {
         trend={[9, 8, 8, 6, 7, 5, 4, 4]}
       />
       <Stat label="Conquistas" value={1284} delta={0.03} icon={<Icon name="star" />} />
-    </div>
+    </Grid>
   );
 }
 

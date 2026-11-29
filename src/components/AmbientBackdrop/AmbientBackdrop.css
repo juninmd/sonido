@@ -17,7 +17,7 @@
   position: absolute;
   inset: -20%;
   filter: blur(70px) saturate(140%);
-  transition: background 1.2s var(--sn-ease);
+  transition: background calc(var(--sn-dur-data) * 1.5) var(--sn-ease);
 }
 .sn-ambient::before {
   background:

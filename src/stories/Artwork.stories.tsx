@@ -5,15 +5,9 @@ import { Artwork } from "../index";
 const code = `function Demo() {
   const t = ["Hollow Knight", "Outer Wilds", "Celeste", "Disco Elysium", "Hades"];
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fill,minmax(120px,1fr))",
-        gap: 14,
-      }}
-    >
+    <Grid min="120px" gap="md">
       {t.map((x, i) => (
-        <div key={x} style={{ display: "grid", gap: 8 }}>
+        <Stack key={x} gap="sm">
           <Artwork
             title={x}
             referrerPolicy="no-referrer"
@@ -25,18 +19,18 @@ const code = `function Demo() {
               ) : null
             }
           />
-          <span style={{ fontSize: 13, fontWeight: 600 }}>{x}</span>
-        </div>
+          <Text size="xs" weight="strong">{x}</Text>
+        </Stack>
       ))}
-      <div style={{ display: "grid", gap: 8 }}>
+      <Stack gap="sm">
         <Artwork
           title="Fallback"
           src="https://exemplo.invalid/capa-que-falha.png"
           fallbackSrc="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%237c5cff'/%3E%3C/svg%3E"
         />
-        <span style={{ fontSize: 13, fontWeight: 600 }}>Fallback em cadeia</span>
-      </div>
-    </div>
+        <Text size="xs" weight="strong">Fallback em cadeia</Text>
+      </Stack>
+    </Grid>
   );
 }
 

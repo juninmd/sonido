@@ -5,7 +5,7 @@ import { PageHeader } from "../index";
 const code = `function Demo() {
   const [checked, setChecked] = useState(true);
   return (
-    <div style={{ display: "grid", gap: 16 }}>
+    <Stack gap="lg">
     <PageHeader
       icon={<Icon name="chart" />}
       title="Uso de modelos"
@@ -35,10 +35,9 @@ const code = `function Demo() {
       accent
       icon={<Icon name="heart" />}
       title="Com a lavada do acento"
-      pills={<Badge tone="accent">PageHero do mika</Badge>}
       description="O mesmo cabeçalho com o gradiente radial e o brilho do ícone na cor da página."
     />
-    </div>
+    </Stack>
   );
 }
 
@@ -52,7 +51,7 @@ const meta: Meta<typeof PageHeader> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Cabeçalho canônico de página (PageHero do mika): ícone com brilho no acento, pílulas de estado (use \`Badge live\`), título, descrição, ações, uma grade de \`StatTile\` à direita e uma nota de contexto no rodapé. O título é \`h2\`; use \`titleAs="h1"\` quando ele for o título da página.`,
+        component: `Cabeçalho canônico de página (PageHero do mika): ícone com brilho no acento, título com o estado ao lado (use \`Badge live\`; nunca uma sobrelinha acima do título), descrição, ações, uma grade de \`StatTile\` à direita e uma nota de contexto no rodapé. O título é \`h2\`; use \`titleAs="h1"\` quando ele for o título da página.`,
       },
     },
   },

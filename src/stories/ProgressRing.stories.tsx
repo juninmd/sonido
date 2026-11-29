@@ -4,7 +4,7 @@ import { ProgressRing } from "../index";
 
 const code = `function Demo() {
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 24 }}>
+    <Stack direction="row" gap="xl">
       <ProgressRing value={0.35} label="Nível" size={64}>
         7
       </ProgressRing>
@@ -14,7 +14,7 @@ const code = `function Demo() {
       <ProgressRing value={1} label="Concluído" size={56}>
         ✓
       </ProgressRing>
-    </div>
+    </Stack>
   );
 }
 

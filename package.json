@@ -93,6 +93,7 @@
     "registry": "node scripts/build-registry.mjs",
     "mcp": "node mcp/server.mjs",
     "test:visual": "playwright test -c visual/playwright.config.ts",
+    "test:layout": "playwright test -c visual/playwright.config.ts layout.spec.ts",
     "a11y:report": "node scripts/a11y-report.mjs",
     "tokens": "node scripts/build-tokens.mjs"
   },

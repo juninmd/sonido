@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { lintPaths, lintSource } from "../cli/lint.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const COMP = join(ROOT, "src/components");
@@ -78,6 +79,20 @@ for (const name of folders) {
   // 7. Animação com duração fixa precisa respeitar prefers-reduced-motion
   const fixedAnim = /animation:\s*[\w-]+\s+[\d.]+m?s/.test(css);
   if (fixedAnim && !/prefers-reduced-motion/.test(css)) warn(name, "animação sem bloco prefers-reduced-motion");
+}
+
+// 8. Regras de UI do `sonido lint` (cli/ui-rules.md) nos componentes, blocos e exemplos da documentação.
+// Os exemplos viram o catálogo dos agentes (llms-full.txt): precisam seguir as mesmas regras.
+const uiFindings = [
+  ...lintPaths([COMP, join(ROOT, "blocks")]),
+  ...readdirSync(STORIES)
+    .filter((f) => f.endsWith(".stories.tsx"))
+    .flatMap((f) => lintSource(readFileSync(join(STORIES, f), "utf8"), `src/stories/${f}`)),
+];
+for (const f of uiFindings) {
+  const where = `${f.file.replace(ROOT, "")}:${f.line}`;
+  if (f.level === "error") err(where, `${f.rule}: ${f.message}`);
+  else if (f.rule !== "raw-color") warn(where, `${f.rule}: ${f.message}`);
 }
 
 const pad = (s) => `  ${s}`;

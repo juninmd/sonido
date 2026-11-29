@@ -21,6 +21,9 @@ Uso: npx @juninmd/sonido <comando> [opções]
   theme <#hex>            Gera um tema com contraste AA a partir da cor da marca.
   tokens                  Exporta os tokens (dtcg para Figma, tailwind ou css).
   mcp                     Inicia o servidor MCP para agentes.
+  lint [pasta...]         Confere a UI do seu código: espaço fora da escala, texto < 13px,
+                          transition: all, botão sem type, enfeites, larguras que vazam.
+  rules                   Imprime as regras de UI (cole no AGENTS.md ou CLAUDE.md do app).
 
 Opções:
   --dir <pasta>           Pasta de destino (init: src, add: src/blocks).
@@ -31,6 +34,8 @@ Opções:
   --name <id>             Nome do tema gerado (padrão: minha-marca).
   --format dtcg|tailwind|css   Formato dos tokens (padrão: dtcg).
   --out <arquivo>         Grava em arquivo em vez de imprimir.
+  --json                  lint: saída em JSON.
+  --strict                lint: avisos também quebram (código de saída 1).
 `;
 
 function parse(argv) {
@@ -39,6 +44,8 @@ function parse(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--force" || a === "-f") opts.force = true;
+    else if (a === "--json") opts.json = true;
+    else if (a === "--strict") opts.strict = true;
     else if (a === "--help" || a === "-h") opts.help = true;
     else if (a.startsWith("--")) {
       const [k, v] = a.slice(2).split("=");
@@ -155,6 +162,20 @@ ${themeToCss(v, `:root[data-theme="${name}"]`)}
       copyFileSync(src, resolve(opts.out));
       process.stdout.write(`criado ${opts.out}\n`);
     } else process.stdout.write(readFileSync(src, "utf8"));
+  },
+
+  async lint(args, opts) {
+    const { lintPaths, formatFindings } = await import("./lint.mjs");
+    const paths = (args.length ? args : ["src"]).map((p) => resolve(p));
+    for (const p of paths) if (!existsSync(p)) fail(`${rel(p)} não existe.`);
+    const findings = lintPaths(paths).map((f) => ({ ...f, file: rel(f.file) }));
+    process.stdout.write(opts.json ? `${JSON.stringify(findings, null, 2)}\n` : `${formatFindings(findings)}\n`);
+    const errors = findings.filter((f) => f.level === "error").length;
+    if (errors || (opts.strict && findings.length)) process.exitCode = 1;
+  },
+
+  rules(_args, opts) {
+    out(readFileSync(join(PKG, "cli/ui-rules.md"), "utf8"), opts.out);
   },
 
   mcp() {

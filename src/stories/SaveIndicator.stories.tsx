@@ -2,20 +2,25 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { LiveExample } from "../../.storybook/live";
 import { SaveIndicator } from "../index";
 
-const code = `const ST = ["dirty", "saving", "saved", "error"];
+const code = `const ST = [
+  ["dirty", "Alterado"],
+  ["saving", "Salvando"],
+  ["saved", "Salvo"],
+  ["error", "Erro"],
+];
 function Demo() {
   const [value, setValue] = useState("saving");
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 16 }}>
+    <Stack direction="row" gap="lg">
       <Tabs
         variant="pill"
         label="Estado"
-        items={ST.map((x) => ({ key: x, label: x }))}
+        items={ST.map(([key, label]) => ({ key, label }))}
         value={value}
         onChange={setValue}
       />
       <SaveIndicator state={value} error="Sem conexão" hideAfter={60000} />
-    </div>
+    </Stack>
   );
 }
 

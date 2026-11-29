@@ -1,4 +1,6 @@
+import type { ReactNode } from "react";
 import { cx } from "../../utils/cx";
+import { DataState } from "../DataState/DataState";
 import "./BarChart.css";
 
 export interface BarDatum {
@@ -14,6 +16,14 @@ export interface BarChartProps {
   /** `columns` (vertical) ou `bars` (horizontal). */
   orientation?: "columns" | "bars";
   height?: number;
+  /** Carregando: mostra o esqueleto no lugar do conteúdo. */
+  loading?: boolean;
+  /** Erro ao carregar: `true` ou o texto do erro. */
+  error?: boolean | ReactNode;
+  /** Mostra "Tentar de novo" no estado de erro. */
+  onRetry?: () => void;
+  /** Título do estado vazio (sem dados). */
+  emptyTitle?: string;
   className?: string;
 }
 
@@ -24,36 +34,49 @@ export function BarChart({
   format = String,
   orientation = "columns",
   height = 160,
+  loading,
+  error,
+  onRetry,
+  emptyTitle,
   className,
 }: BarChartProps) {
   const max = Math.max(1, ...data.map((d) => d.value));
   return (
-    <figure
-      className={cx("sn-chart", `sn-chart--${orientation}`, className)}
-      style={{ ["--sn-chart-h" as string]: `${height}px` }}
+    <DataState
+      loading={loading}
+      error={error}
+      onRetry={onRetry}
+      empty={data.length === 0}
+      emptyTitle={emptyTitle}
+      className={className}
     >
-      <div className="sn-chart__plot" aria-hidden>
-        {data.map((d) => (
-          <div key={d.label} className="sn-chart__item" data-tip={`${d.label}: ${format(d.value)}`}>
-            <div className="sn-chart__track">
-              <div className="sn-chart__bar" style={{ ["--sn-v" as string]: d.value / max }} />
-            </div>
-            <span className="sn-chart__label">{d.label}</span>
-            <span className="sn-chart__value">{format(d.value)}</span>
-          </div>
-        ))}
-      </div>
-      <table className="sn-visually-hidden">
-        <caption>{label}</caption>
-        <tbody>
+      <figure
+        className={cx("sn-chart", `sn-chart--${orientation}`, className)}
+        style={{ ["--sn-chart-h" as string]: `${height}px` }}
+      >
+        <div className="sn-chart__plot" aria-hidden>
           {data.map((d) => (
-            <tr key={d.label}>
-              <th scope="row">{d.label}</th>
-              <td>{format(d.value)}</td>
-            </tr>
+            <div key={d.label} className="sn-chart__item" data-tip={`${d.label}: ${format(d.value)}`}>
+              <div className="sn-chart__track">
+                <div className="sn-chart__bar" style={{ ["--sn-v" as string]: d.value / max }} />
+              </div>
+              <span className="sn-chart__label">{d.label}</span>
+              <span className="sn-chart__value">{format(d.value)}</span>
+            </div>
           ))}
-        </tbody>
-      </table>
-    </figure>
+        </div>
+        <table className="sn-visually-hidden">
+          <caption>{label}</caption>
+          <tbody>
+            {data.map((d) => (
+              <tr key={d.label}>
+                <th scope="row">{d.label}</th>
+                <td>{format(d.value)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </figure>
+    </DataState>
   );
 }

@@ -34,7 +34,7 @@ const code = `function Demo() {
     },
   ];
   return (
-    <div style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
+    <Stack direction="row" wrap={false} gap="lg" align="start">
       <NavRail
         groups={G}
         value={value}
@@ -43,7 +43,7 @@ const code = `function Demo() {
         brand={compact ? "S" : "Sonido"}
       />
       <Switch checked={compact} onChange={setCompact} label="Compacto" />
-    </div>
+    </Stack>
   );
 }
 

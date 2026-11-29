@@ -5,12 +5,12 @@ import { BatteryMeter } from "../index";
 const code = `function Demo() {
   const [level, setLevel] = useState(0.2);
   return (
-    <div style={{ display: "grid", gap: 16, maxWidth: 380 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 20, alignItems: "center" }}>
+    <Stack gap="lg" style={{ maxWidth: 380 }}>
+      <Stack direction="row" gap="xl">
         <BatteryMeter level={level} />
         <BatteryMeter level={0.64} charging />
         <BatteryMeter level={0.9} showValue={false} />
-      </div>
+      </Stack>
       <Slider
         label="Nível"
         value={level}
@@ -25,7 +25,7 @@ const code = `function Demo() {
         title="Bateria fraca"
         trailing={<BatteryMeter level={level} />}
       />
-    </div>
+    </Stack>
   );
 }
 

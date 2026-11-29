@@ -5,7 +5,7 @@ import "./PageHeader.css";
 export interface PageHeaderProps {
   title: string;
   icon?: ReactNode;
-  /** Fatos rápidos em Badge (estado, categoria, contagem). */
+  /** Estado real em Badge (ao vivo, conectado, contagem), ao lado do título. Nunca acima dele como sobrelinha. */
   pills?: ReactNode;
   description?: ReactNode;
   /** Antes do ícone (ex.: botão voltar). */
@@ -49,8 +49,10 @@ export function PageHeader({
             </span>
           )}
           <div className="sn-pagehead__text">
-            {pills && <div className="sn-pagehead__pills">{pills}</div>}
-            <Title className="sn-pagehead__title">{title}</Title>
+            <div className="sn-pagehead__titlerow">
+              <Title className="sn-pagehead__title">{title}</Title>
+              {pills && <div className="sn-pagehead__pills">{pills}</div>}
+            </div>
             {description && <p className="sn-pagehead__desc">{description}</p>}
           </div>
         </div>

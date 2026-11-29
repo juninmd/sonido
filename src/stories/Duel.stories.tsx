@@ -6,7 +6,7 @@ const code = `function Demo() {
   const [aValue, setAValue] = useState(12);
   const [bValue, setBValue] = useState(9);
   return (
-    <div style={{ display: "grid", gap: 14 }}>
+    <Stack>
       <Duel
         a={{
           id: "a",
@@ -21,15 +21,7 @@ const code = `function Demo() {
           detail: "4 mentiras · 3 acertos",
         }}
       />
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: 12,
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+      <Stack direction="row" justify="center">
         <Button
           size="sm"
           variant="secondary"
@@ -48,8 +40,8 @@ const code = `function Demo() {
         >
           +3 Bruno
         </Button>
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }
 

@@ -8,12 +8,12 @@ const code = `function Demo() {
   const [cep, setCep] = useState("01310100");
   const [tel, setTel] = useState("11987654321");
   return (
-    <div style={{ display: "grid", gap: 16, maxWidth: 300 }}>
+    <Stack gap="lg" style={{ maxWidth: 300 }}>
       <MaskedField label="CPF" mask="cpf" value={cpf} onChange={setCpf} />
       <MaskedField label="CNPJ" mask="cnpj" value={cnpj} onChange={setCnpj} hint="Saia do campo: este CNPJ é inválido." />
       <MaskedField label="CEP" mask="cep" value={cep} onChange={setCep} />
       <MaskedField label="Celular" mask="phone" value={tel} onChange={setTel} />
-    </div>
+    </Stack>
   );
 }
 

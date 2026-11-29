@@ -1,4 +1,6 @@
 .sn-spark {
+  max-width: 100%;
+  height: auto;
   --sn-sp-1: var(--sn-sig-1);
   --sn-sp-2: var(--sn-sig-3);
   overflow: visible;

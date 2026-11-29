@@ -5,7 +5,7 @@ import { CallCard } from "../index";
 const code = `function Demo() {
   const [state, setState] = useState("tocando");
   return (
-    <div style={{ display: "grid", gap: 12, maxWidth: 400 }}>
+    <Stack style={{ maxWidth: 400 }}>
       <CallCard
         name="Daniel Brooks"
         subtitle="Celular"
@@ -13,8 +13,8 @@ const code = `function Demo() {
         onDecline={() => setState("recusada")}
       />
       <CallCard variant="joined" name="Ethan Cole" onAccept={() => setState("vídeo aberto")} />
-      <p style={{ margin: 0, color: "var(--sn-color-text-dim)" }}>Chamada: {state}</p>
-    </div>
+      <Text as="p" tone="dim">Chamada: {state}</Text>
+    </Stack>
   );
 }
 

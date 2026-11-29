@@ -30,7 +30,7 @@ const cols = [
 ];
 function Demo() {
   return (
-    <div style={{ display: "grid", gap: 16 }}>
+    <Stack gap="lg">
       <DataTable
         label="Jogos"
         rows={rows}
@@ -39,7 +39,7 @@ function Demo() {
         columns={cols}
       />
       <DataTable label="Sem jogos" rows={[]} rowKey={(r) => r.id} empty="Nenhum jogo no filtro." columns={cols} />
-    </div>
+    </Stack>
   );
 }
 

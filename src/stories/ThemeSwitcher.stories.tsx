@@ -7,22 +7,17 @@ const code = `function Demo() {
     document.documentElement.getAttribute("data-theme") || "dark",
   );
   return (
-    <div style={{ display: "grid", gap: 14, minHeight: 330, alignContent: "start" }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+    <Stack gap="md" style={{ minHeight: 330 }}>
+      <Stack direction="row">
         <ThemeSwitcher value={value} onChange={setValue} />
-        <span style={{ color: "var(--sn-color-text-dim)", fontSize: 13 }}>
+        <Text tone="dim" size="xs">
           Abra e escolha: a nova cor lava a tela a partir do clique.
-        </span>
-      </div>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill,minmax(150px,1fr))",
-          gap: 10,
-        }}
-      >
+        </Text>
+      </Stack>
+      <Grid min="150px" gap="sm">
         {SONIDO_THEMES.map((x) => (
           <button
+            type="button"
             key={x.id}
             onClick={() => {
               document.documentElement.setAttribute("data-theme", x.id);
@@ -30,15 +25,15 @@ const code = `function Demo() {
             }}
             style={{
               display: "grid",
-              gap: 6,
-              padding: 10,
-              borderRadius: 14,
+              gap: "var(--sn-space-1-5)",
+              padding: "var(--sn-space-2-5)",
+              borderRadius: "var(--sn-radius)",
               border:
                 "1px solid " +
                 (value === x.id ? "var(--sn-color-accent)" : "var(--sn-color-border)"),
               background: "var(--sn-color-surface)",
               color: "var(--sn-color-text)",
-              font: "600 13px var(--sn-font)",
+              font: "600 var(--sn-text-xs) var(--sn-font)",
               textAlign: "left",
               cursor: "pointer",
             }}
@@ -47,7 +42,7 @@ const code = `function Demo() {
               style={{
                 display: "flex",
                 height: 26,
-                borderRadius: 8,
+                borderRadius: "var(--sn-radius-sm)",
                 overflow: "hidden",
               }}
             >
@@ -58,8 +53,8 @@ const code = `function Demo() {
             {x.label}
           </button>
         ))}
-      </div>
-    </div>
+      </Grid>
+    </Stack>
   );
 }
 

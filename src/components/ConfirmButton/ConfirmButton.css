@@ -17,7 +17,7 @@
 .sn-confirm--inline {
   flex: 1 1 100%;
   flex-wrap: wrap;
-  padding: 6px 10px;
+  padding: var(--sn-space-1-5) var(--sn-space-2-5);
   border-color: var(--sn-color-border-soft);
   border-radius: var(--sn-radius-sm);
   background: var(--sn-color-surface-2);
@@ -32,7 +32,7 @@
   /* Só o layout: fundo, cor, borda, padding e fonte vêm do consumidor (era assim no canto-widget). */
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sn-space-1-5);
   cursor: pointer;
 }
 .sn-confirm__trigger:disabled {

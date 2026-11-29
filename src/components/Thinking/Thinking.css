@@ -1,7 +1,7 @@
 .sn-breath {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sn-space-1-5);
 }
 .sn-breath > i {
   width: 8px;
@@ -90,7 +90,7 @@
 }
 .sn-thinking__tool {
   justify-self: start;
-  padding: 2px 10px;
+  padding: 2px var(--sn-space-2-5);
   border: 1px solid color-mix(in srgb, var(--sn-color-info) 35%, transparent);
   border-radius: var(--sn-radius-pill);
   background: color-mix(in srgb, var(--sn-color-info) 12%, transparent);
@@ -100,7 +100,7 @@
 }
 .sn-thinking__steps {
   display: grid;
-  gap: 6px;
+  gap: var(--sn-space-1-5);
   margin: 0;
   padding: 0;
   list-style: none;

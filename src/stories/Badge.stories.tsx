@@ -14,15 +14,15 @@ const code = `function Demo() {
     "danger",
   ];
   return (
-    <div style={{ display: "grid", gap: 14 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+    <Stack>
+      <Stack direction="row">
         {t.map((x) => (
           <Badge key={x} tone={x}>
             {x}
           </Badge>
         ))}
-      </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+      </Stack>
+      <Stack direction="row">
         <Badge tone="success" dot>
           Instalado
         </Badge>
@@ -37,8 +37,8 @@ const code = `function Demo() {
         </Badge>
         <Badge appearance="count">12</Badge>
         <Badge appearance="count">248</Badge>
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }
 

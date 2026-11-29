@@ -3,11 +3,11 @@ import { LiveExample } from "../../.storybook/live";
 import { Menu } from "../index";
 
 const code = `function Demo() {
-  const [lValue, setLValue] = useState("—");
+  const [lValue, setLValue] = useState("nada ainda");
   const it = (k, lb, i, sc, d) => ({
     key: k,
     label: lb,
-    icon: i ? <Icon name="i" /> : null,
+    icon: i ? <Icon name={i} /> : null,
     shortcut: sc,
     danger: d,
     onSelect: () => {
@@ -15,9 +15,7 @@ const code = `function Demo() {
     },
   });
   return (
-    <div
-      style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-start" }}
-    >
+    <Stack direction="row" align="start">
       <Menu
         trigger="Ações"
         items={[
@@ -28,11 +26,11 @@ const code = `function Demo() {
           it("del", "Remover da biblioteca", null, "Del", true),
         ]}
       />
-      <span style={{ color: "var(--sn-color-text-dim)", fontSize: 13 }}>
+      <Text tone="dim" size="xs">
         {"Escolhido: "}
         <b>{lValue}</b>
-      </span>
-    </div>
+      </Text>
+    </Stack>
   );
 }
 

@@ -2,33 +2,29 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { LiveExample } from "../../.storybook/live";
 import { WeatherIcon } from "../index";
 
-const code = `const C = ["clear", "cloudy", "fog", "drizzle", "rain", "storm", "snow"];
+const code = `const C = [
+  ["clear", "Céu limpo"],
+  ["cloudy", "Nublado"],
+  ["fog", "Neblina"],
+  ["drizzle", "Garoa"],
+  ["rain", "Chuva"],
+  ["storm", "Tempestade"],
+  ["snow", "Neve"],
+];
 function Demo() {
   return (
-    <div style={{ display: "grid", gap: 14 }}>
-      {[false, true].map((n) => (
-        <div
-          key={String(n)}
-          style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 20 }}
-        >
-          {C.map((c) => (
-            <div
-              key={c}
-              style={{
-                display: "grid",
-                justifyItems: "center",
-                gap: 4,
-                fontSize: 11,
-                color: "var(--sn-color-text-dim)",
-              }}
-            >
-              <WeatherIcon condition={c} night={n} size={44} label={c} />
-              {c}
-            </div>
+    <Stack gap="xl">
+      {[false, true].map((night) => (
+        <Grid key={String(night)} min="88px" gap="md">
+          {C.map(([c, nome]) => (
+            <Stack key={c} gap="xs" align="center">
+              <WeatherIcon condition={c} night={night} size={44} label={nome} />
+              <Text size="xs" tone="dim">{nome}</Text>
+            </Stack>
           ))}
-        </div>
+        </Grid>
       ))}
-    </div>
+    </Stack>
   );
 }
 

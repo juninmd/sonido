@@ -20,8 +20,8 @@ function Demo() {
   };
   const [state, setState] = useState("speaking");
   return (
-    <div style={{ display: "grid", gap: 14 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 22 }}>
+    <Stack>
+      <Stack direction="row" gap="xl">
         {ST.map((x) => (
           <PresenceOrb
             key={x}
@@ -33,9 +33,9 @@ function Demo() {
             }}
           />
         ))}
-      </div>
+      </Stack>
       <PresenceOrb state={state} level={lvl} size={56} />
-    </div>
+    </Stack>
   );
 }
 

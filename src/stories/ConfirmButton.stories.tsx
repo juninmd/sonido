@@ -6,8 +6,8 @@ const code = `function Demo() {
   const [solid, setSolid] = useState(0);
   const [inline, setInline] = useState(0);
   return (
-    <div style={{ display: "grid", gap: 16 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+    <Stack gap="lg">
+      <Stack direction="row">
         <ConfirmButton
           ask="Remover da biblioteca?"
           confirmLabel="Remover"
@@ -15,11 +15,11 @@ const code = `function Demo() {
         >
           Remover jogo
         </ConfirmButton>
-        <span style={{ color: "var(--sn-color-text-dim)", fontSize: 13 }}>
+        <Text tone="dim" size="xs">
           {"Removidos: " + solid}
-        </span>
-      </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+        </Text>
+      </Stack>
+      <Stack direction="row" gap="sm">
         <ConfirmButton
           appearance="inline"
           ask="parar a sincronização?"
@@ -28,20 +28,20 @@ const code = `function Demo() {
           style={{
             background: "var(--sn-color-surface-hover)",
             color: "var(--sn-color-text)",
-            padding: "0 10px",
-            borderRadius: 6,
-            minHeight: 26,
-            fontSize: 12,
-            fontWeight: 600,
+            padding: "0 var(--sn-space-3)",
+            border: 0,
+            borderRadius: "var(--sn-radius-sm)",
+            minHeight: 32,
+            font: "600 var(--sn-text-xs) / 1 var(--sn-font)",
           }}
         >
           parar
         </ConfirmButton>
-        <span style={{ color: "var(--sn-color-text-dim)", fontSize: 13 }}>
+        <Text tone="dim" size="xs">
           {"Paradas: " + inline}
-        </span>
-      </div>
-    </div>
+        </Text>
+      </Stack>
+    </Stack>
   );
 }
 

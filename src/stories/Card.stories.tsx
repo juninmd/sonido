@@ -4,13 +4,7 @@ import { Card } from "../index";
 
 const code = `function Demo() {
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))",
-        gap: 16,
-      }}
-    >
+    <Grid min="240px">
       <Card tilt>
         <CardHeader>
           <CardTitle>Hollow Knight</CardTitle>
@@ -42,7 +36,7 @@ const code = `function Demo() {
         <CardTitle>Seção semântica</CardTitle>
         <CardBody>Com a prop as, a superfície vira section, article, form ou li sem perder o estilo.</CardBody>
       </Card>
-    </div>
+    </Grid>
   );
 }
 

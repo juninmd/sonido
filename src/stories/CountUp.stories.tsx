@@ -5,9 +5,9 @@ import { CountUp } from "../index";
 const code = `function Demo() {
   const [value, setValue] = useState(1248);
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 20 }}>
+    <Stack direction="row" gap="xl">
       <div
-        style={{ font: "800 46px/1 var(--sn-font-display)", letterSpacing: "-0.03em" }}
+        style={{ font: "800 var(--sn-text-display) / 1 var(--sn-font-display)", letterSpacing: "-0.03em" }}
       >
         <CountUp value={value} />
       </div>
@@ -20,7 +20,7 @@ const code = `function Demo() {
       >
         Sortear
       </Button>
-    </div>
+    </Stack>
   );
 }
 

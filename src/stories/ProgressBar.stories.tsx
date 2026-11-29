@@ -4,12 +4,12 @@ import { ProgressBar } from "../index";
 
 const code = `function Demo() {
   return (
-    <div style={{ display: "grid", gap: 14, maxWidth: 460 }}>
+    <Stack style={{ maxWidth: 460 }}>
       <ProgressBar value={0.62} label="Conquistas" showValue />
       <ProgressBar value={0.35} label="Meta da semana" showValue tone="accent" />
       <ProgressBar value={0.9} label="Download" tone="aqua" size="sm" />
       <ProgressBar label="Sincronizando" size="sm" />
-    </div>
+    </Stack>
   );
 }
 

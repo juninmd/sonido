@@ -2,8 +2,8 @@
   --sn-badge-c: var(--sn-color-text-dim);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 10px;
+  gap: var(--sn-space-1-5);
+  padding: 2px var(--sn-space-2-5);
   border-radius: var(--sn-radius-pill);
   font: 600 var(--sn-text-xs) / 1.6 var(--sn-font);
   white-space: nowrap;
@@ -64,7 +64,7 @@
 .sn-badge--count {
   display: inline-grid;
   min-width: 22px;
-  padding: 3px 7px;
+  padding: 3px var(--sn-space-1-5);
   place-items: center;
   border: 0;
   border-radius: var(--sn-radius-sm);

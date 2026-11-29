@@ -4,6 +4,7 @@
 .sn-number__input {
   text-align: center;
   font-variant-numeric: tabular-nums;
+  /* sonido-lint-ignore: espaço reservado para os botões − e + */
   padding-inline: 48px;
 }
 .sn-number__btn {

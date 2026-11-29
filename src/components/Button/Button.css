@@ -7,9 +7,10 @@
   align-items: center;
   justify-content: center;
   gap: var(--sn-space-2);
-  min-height: 40px;
+  min-height: var(--sn-control-h);
   padding: 0 var(--sn-space-4);
   border: 1px solid transparent;
+  white-space: nowrap;
   border-radius: var(--sn-radius-control);
   background: var(--sn-btn-bg);
   color: var(--sn-btn-fg);
@@ -59,7 +60,7 @@
 }
 .sn-button--primary:hover:not(:disabled, [aria-disabled="true"])::after {
   transform: translateX(120%);
-  transition: transform 700ms var(--sn-ease);
+  transition: transform var(--sn-dur-data) var(--sn-ease);
 }
 
 .sn-button--secondary {
@@ -84,7 +85,8 @@
   --sn-btn-bg: transparent;
   /* Violeta puro fica em 4,38:1 sobre superfície escura: puxa para o texto, como o Badge soft. */
   --sn-btn-fg: color-mix(in oklab, var(--sn-color-accent-2) 70%, var(--sn-color-text));
-  min-height: auto;
+  /* Sem caixa, mas com altura mínima de alvo (WCAG 2.2: 24px). */
+  min-height: var(--sn-hit-min);
   padding: 0;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -131,7 +133,7 @@
 .sn-button--xs {
   min-height: 30px;
   padding: 0 var(--sn-space-3);
-  gap: 6px;
+  gap: var(--sn-space-1-5);
   border-radius: var(--sn-radius-sm);
   font-size: var(--sn-text-xs);
 }

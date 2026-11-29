@@ -6,7 +6,7 @@ const code = `function Demo() {
   const [value, setValue] = useState("pc");
   const [multi, setMulti] = useState(["rpg"]);
   return (
-    <div style={{ display: "grid", gap: 12 }}>
+    <Stack>
     <FilterChips
       label="Plataforma"
       value={value}
@@ -33,7 +33,7 @@ const code = `function Demo() {
         { key: "indie", label: "Indie", count: 27 },
       ]}
     />
-    </div>
+    </Stack>
   );
 }
 

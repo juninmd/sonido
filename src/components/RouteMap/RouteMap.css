@@ -109,8 +109,8 @@
   left: var(--sn-space-2);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
+  gap: var(--sn-space-1-5);
+  padding: 3px var(--sn-space-2-5);
   border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius-pill);
   background: color-mix(in srgb, var(--sn-color-surface) 84%, transparent);
@@ -139,7 +139,13 @@
   --sn-t: var(--sn-traffic-stop);
 }
 .sn-gauge svg {
-  rotate: 135deg;
+  overflow: visible;
+}
+/* Gira os círculos, não o svg: um svg girado ocupa uma caixa maior e cria rolagem lateral. */
+.sn-gauge svg circle {
+  transform: rotate(135deg);
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
 }
 .sn-gauge circle {
   fill: none;
@@ -153,8 +159,8 @@
   stroke: var(--sn-t);
   stroke-dasharray: var(--a) 999;
   transition:
-    stroke-dasharray 900ms var(--sn-ease),
-    stroke 600ms;
+    stroke-dasharray var(--sn-dur-data) var(--sn-ease),
+    stroke var(--sn-dur-data) var(--sn-ease);
 }
 .sn-gauge__value {
   position: absolute;

@@ -2,8 +2,8 @@
   --sn-sv: var(--sn-color-accent);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 10px;
+  gap: var(--sn-space-1-5);
+  padding: 2px var(--sn-space-2-5);
   border: 1px solid color-mix(in srgb, var(--sn-sv) 32%, transparent);
   border-radius: var(--sn-radius-pill);
   background: color-mix(in srgb, var(--sn-sv) 12%, transparent);

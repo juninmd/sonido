@@ -5,13 +5,13 @@ import { Rating } from "../index";
 const code = `function Demo() {
   const [value, setValue] = useState(4);
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 28 }}>
+    <Stack direction="row" gap="xl">
       <Rating value={value} onChange={setValue} label="Sua nota" size={26} />
       <Rating value={3.6} label="Média da comunidade" />
-      <span style={{ color: "var(--sn-color-text-dim)", fontSize: 13 }}>
+      <Text tone="dim" size="xs">
         {"Sua nota: " + value}
-      </span>
-    </div>
+      </Text>
+    </Stack>
   );
 }
 

@@ -6,7 +6,7 @@ const code = `function Demo() {
   const [open, setOpen] = useState(false);
   const [open2, setOpen2] = useState(false);
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+    <Stack direction="row">
       <Button
         onClick={() => {
           setOpen(true);
@@ -72,9 +72,9 @@ const code = `function Demo() {
         title="Trigger e portal"
         description="O gatilho recebe onClick e os atributos ARIA; o <dialog> é montado no body."
       >
-        <p style={{ margin: 0, fontSize: 13 }}>Sem estado controlado: abrir, Esc e o X fecham sozinhos.</p>
+        <Text as="p" size="xs">Sem estado controlado: abrir, Esc e o X fecham sozinhos.</Text>
       </Dialog>
-    </div>
+    </Stack>
   );
 }
 

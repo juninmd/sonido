@@ -6,13 +6,7 @@ const code = `function Demo() {
   const [value, setValue] = useState("m");
   const [value2, setValue2] = useState("pro");
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))",
-        gap: 16,
-      }}
-    >
+    <Grid min="260px">
       <RadioGroup
         label="Dificuldade"
         value={value}
@@ -33,7 +27,7 @@ const code = `function Demo() {
           { value: "pro", label: "Pro", description: "Perfis ilimitados" },
         ]}
       />
-    </div>
+    </Grid>
   );
 }
 

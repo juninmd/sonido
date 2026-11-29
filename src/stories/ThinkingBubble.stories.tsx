@@ -5,9 +5,7 @@ import { ThinkingBubble } from "../index";
 const code = `function Demo() {
   const [long, setLong] = useState(false);
   return (
-    <div
-      style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 24 }}
-    >
+    <Stack direction="row" gap="xl" align="start">
       <ThinkingBubble
         long={long}
         transcript="Qual é a previsão para amanhã em Franca?"
@@ -18,16 +16,14 @@ const code = `function Demo() {
           { id: 3, label: "Responder em voz", status: "pending" },
         ]}
       />
-      <div style={{ display: "grid", gap: 14 }}>
-        <div
-          style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}
-        >
+      <Stack>
+        <Stack direction="row">
           <BreathingDots />
           <OrbitSpinner />
-        </div>
+        </Stack>
         <Switch checked={long} onChange={setLong} label="Demorando (órbita)" />
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }
 

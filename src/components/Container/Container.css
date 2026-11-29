@@ -1,0 +1,19 @@
+.sn-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--sn-container-lg);
+  min-width: 0;
+  margin-inline: auto;
+}
+.sn-container[data-size="sm"] {
+  max-width: var(--sn-container-sm);
+}
+.sn-container[data-size="md"] {
+  max-width: var(--sn-container-md);
+}
+.sn-container[data-size="full"] {
+  max-width: none;
+}
+.sn-container[data-gutter] {
+  padding-inline: var(--sn-gutter);
+}

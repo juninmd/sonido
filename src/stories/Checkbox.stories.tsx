@@ -6,7 +6,7 @@ const code = `function Demo() {
   const [checked, setChecked] = useState(true);
   const [checked2, setChecked2] = useState(false);
   return (
-    <div style={{ display: "grid", gap: 14 }}>
+    <Stack>
       <Checkbox
         checked={checked}
         onChange={setChecked}
@@ -24,7 +24,7 @@ const code = `function Demo() {
         onChange={() => {}}
         label="Selecionar todos"
       />
-    </div>
+    </Stack>
   );
 }
 

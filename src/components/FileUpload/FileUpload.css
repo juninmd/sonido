@@ -49,7 +49,7 @@
 }
 .sn-upload__list {
   display: grid;
-  gap: 6px;
+  gap: var(--sn-space-1-5);
   margin: 0;
   padding: 0;
   list-style: none;

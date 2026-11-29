@@ -9,7 +9,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sn-space-2);
-  min-height: 40px;
+  min-height: var(--sn-hit);
   padding: 0 var(--sn-space-4);
   border: 0;
   background: none;
@@ -28,7 +28,7 @@
   color: var(--sn-color-text);
 }
 .sn-tab__badge {
-  padding: 1px 7px;
+  padding: 1px var(--sn-space-1-5);
   border-radius: var(--sn-radius-pill);
   background: var(--sn-color-surface-hover);
   font: 600 var(--sn-text-xs) / 1.4 var(--sn-font);

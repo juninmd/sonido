@@ -4,15 +4,7 @@ import { Tooltip } from "../index";
 
 const code = `function Demo() {
   return (
-    <div
-      style={{
-        display: "flex",
-        flexWrap: "wrap",
-        gap: 12,
-        alignItems: "center",
-        paddingTop: 44,
-      }}
-    >
+    <Stack direction="row" style={{ paddingTop: "var(--sn-space-6)" }}>
       <Tooltip content="Adicionar aos favoritos">
         <Button size="icon" variant="secondary" aria-label="Favoritar">
           <Icon name="heart" />
@@ -26,7 +18,7 @@ const code = `function Demo() {
       <Tooltip content="Abaixo também" side="bottom">
         <Button variant="ghost">Passe o mouse</Button>
       </Tooltip>
-    </div>
+    </Stack>
   );
 }
 

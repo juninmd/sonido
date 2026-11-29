@@ -5,7 +5,7 @@ import { Accordion } from "../index";
 const code = `function Demo() {
   const [last, setLast] = useState("a aberta");
   return (
-    <div style={{ display: "grid", gap: 12 }}>
+    <Stack>
     <Accordion
       defaultOpen={["a"]}
       onToggle={(key, open) => {
@@ -31,7 +31,7 @@ const code = `function Demo() {
       ]}
     />
     <span aria-live="polite">Última: {last}</span>
-    </div>
+    </Stack>
   );
 }
 

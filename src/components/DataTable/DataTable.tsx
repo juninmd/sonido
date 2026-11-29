@@ -1,5 +1,7 @@
 import { type HTMLAttributes, type ReactNode, useMemo, useState } from "react";
 import { cx } from "../../utils/cx";
+import { DataState } from "../DataState/DataState";
+import { useSonido } from "../SonidoProvider";
 import "./DataTable.css";
 
 export interface Column<T> {
@@ -22,6 +24,14 @@ export interface DataTableProps<T> {
   rowProps?: (row: T) => HTMLAttributes<HTMLTableRowElement>;
   /** Conteúdo quando não há linhas (uma célula ocupando todas as colunas). */
   empty?: ReactNode;
+  /** Carregando: o cabeçalho fica e o corpo vira linhas de esqueleto. */
+  loading?: boolean;
+  /** Quantas linhas de esqueleto mostrar ao carregar. Padrão 5. */
+  loadingRows?: number;
+  /** Erro ao carregar: `true` ou o texto do erro, dentro da tabela. */
+  error?: boolean | ReactNode;
+  /** Mostra "Tentar de novo" no estado de erro. */
+  onRetry?: () => void;
   className?: string;
 }
 
@@ -36,8 +46,13 @@ export function DataTable<T>({
   onRowClick,
   rowProps,
   empty,
+  loading,
+  loadingRows = 5,
+  error,
+  onRetry,
   className,
 }: DataTableProps<T>) {
+  const { messages: msg } = useSonido();
   const [sort, setSort] = useState<{ key: string; dir: Dir } | null>(null);
 
   const sorted = useMemo(() => {
@@ -60,7 +75,10 @@ export function DataTable<T>({
   return (
     <div className={cx("sn-table-wrap", className)}>
       <table className="sn-table">
-        <caption className="sn-visually-hidden">{label}</caption>
+        <caption className="sn-visually-hidden">
+          {label}
+          {loading && `, ${msg.loading}`}
+        </caption>
         <thead>
           <tr>
             {columns.map((c) => {
@@ -85,31 +103,51 @@ export function DataTable<T>({
             })}
           </tr>
         </thead>
-        <tbody>
-          {sorted.length === 0 && empty && (
+        <tbody aria-busy={loading || undefined}>
+          {loading &&
+            Array.from({ length: loadingRows }, (_, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: linhas de esqueleto estáticas
+              <tr key={i} className="sn-table__skeleton" aria-hidden>
+                {columns.map((c) => (
+                  <td key={c.key} className={`sn-table__cell--${c.align ?? "start"}`}>
+                    <span className="sn-table__bone sn-shimmer" />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          {!loading && error && (
+            <tr>
+              <td className="sn-table__empty" colSpan={columns.length}>
+                <DataState error={error} onRetry={onRetry} />
+              </td>
+            </tr>
+          )}
+          {!loading && !error && sorted.length === 0 && empty && (
             <tr>
               <td className="sn-table__empty" colSpan={columns.length}>
                 {empty}
               </td>
             </tr>
           )}
-          {sorted.map((r) => {
-            const extra = rowProps?.(r);
-            return (
-              <tr
-                key={rowKey(r)}
-                {...extra}
-                className={cx(onRowClick && "sn-table__row--click", extra?.className)}
-                onClick={onRowClick ? () => onRowClick(r) : extra?.onClick}
-              >
-                {columns.map((c) => (
-                  <td key={c.key} className={`sn-table__cell--${c.align ?? "start"}`}>
-                    {c.render(r)}
-                  </td>
-                ))}
-              </tr>
-            );
-          })}
+          {!loading &&
+            !error &&
+            sorted.map((r) => {
+              const extra = rowProps?.(r);
+              return (
+                <tr
+                  key={rowKey(r)}
+                  {...extra}
+                  className={cx(onRowClick && "sn-table__row--click", extra?.className)}
+                  onClick={onRowClick ? () => onRowClick(r) : extra?.onClick}
+                >
+                  {columns.map((c) => (
+                    <td key={c.key} className={`sn-table__cell--${c.align ?? "start"}`}>
+                      {c.render(r)}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
         </tbody>
       </table>
     </div>

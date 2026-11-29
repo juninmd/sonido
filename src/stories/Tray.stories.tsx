@@ -20,8 +20,8 @@ function Demo() {
     }
   };
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "start" }}>
-      <div style={{ display: "grid", gap: 8, flex: "1 1 260px" }}>
+    <Stack direction="row" gap="lg" align="start">
+      <Stack gap="sm" style={{ flex: "1 1 260px" }}>
         {itens.map((it) => (
           <Button
             key={it.id}
@@ -32,7 +32,7 @@ function Demo() {
             {marcados.includes(it.id) ? "Marcado" : "Marcar"} {it.label} · {formatBytes(it.value)}
           </Button>
         ))}
-      </div>
+      </Stack>
       <div style={{ flex: "1 1 220px" }}>
         <Tray
           title="Vai sair do disco"
@@ -41,7 +41,7 @@ function Demo() {
           onConfirm={() => setMarcados([])}
         />
       </div>
-    </div>
+    </Stack>
   );
 }
 

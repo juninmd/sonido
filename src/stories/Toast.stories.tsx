@@ -5,7 +5,7 @@ import { ToastProvider } from "../index";
 const code = `function Inner() {
   const t = useToast();
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+    <Stack direction="row">
       <Button
         onClick={() => {
           t({ title: "Jogo adicionado", description: "Hades está na sua biblioteca." });
@@ -49,7 +49,7 @@ const code = `function Inner() {
       >
         Com mídia
       </Button>
-    </div>
+    </Stack>
   );
 }
 function Demo() {

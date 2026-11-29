@@ -10,8 +10,9 @@
 }
 .sn-carousel__title {
   position: relative;
+  min-width: 0;
   margin: 0;
-  padding-inline-start: 14px;
+  padding-inline-start: var(--sn-space-3);
   display: inline-flex;
   align-items: center;
   gap: var(--sn-space-2);
@@ -32,7 +33,7 @@
 }
 .sn-carousel__nav {
   display: flex;
-  gap: 6px;
+  gap: var(--sn-space-1-5);
   margin-inline-start: auto;
 }
 .sn-carousel__btn {

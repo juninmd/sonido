@@ -14,7 +14,7 @@
   pointer-events: none;
 }
 .sn-field--compact .sn-select__control {
-  padding-inline-end: 30px;
+  padding-inline-end: var(--sn-space-6);
 }
 .sn-field--compact .sn-select__chev {
   inset-inline-end: 8px;

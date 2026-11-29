@@ -75,5 +75,5 @@
   height: var(--sn-av-size);
   background: var(--sn-color-surface-hover);
   color: var(--sn-color-text);
-  font: 700 calc(var(--sn-av-size) * 0.34) / 1 var(--sn-font);
+  font: 700 max(var(--sn-text-xs), calc(var(--sn-av-size) * 0.34)) / 1 var(--sn-font);
 }

@@ -17,7 +17,7 @@
   content: "";
   width: 6px;
   height: 6px;
-  margin-inline: 2px 6px;
+  margin-inline: 2px var(--sn-space-1-5);
   border-top: 1.6px solid var(--sn-color-text-faint);
   border-right: 1.6px solid var(--sn-color-text-faint);
   transform: rotate(45deg);
@@ -27,7 +27,7 @@
 }
 .sn-breadcrumb a,
 .sn-breadcrumb button {
-  padding: 2px 6px;
+  padding: 2px var(--sn-space-1-5);
   border: 0;
   border-radius: var(--sn-radius-sm);
   background: none;
@@ -42,7 +42,7 @@
   background: var(--sn-color-surface-hover);
 }
 .sn-breadcrumb [aria-current] {
-  padding: 2px 6px;
+  padding: 2px var(--sn-space-1-5);
   color: var(--sn-color-text);
   font-weight: 700;
 }

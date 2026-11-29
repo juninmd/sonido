@@ -6,7 +6,7 @@ const code = `function Demo() {
   const [kValue, setKValue] = useState(0);
   const [collapsible, setCollapsible] = useState(false);
   return (
-    <div style={{ display: "grid", gap: 16 }}>
+    <Stack gap="lg">
       <Switch checked={collapsible} onChange={setCollapsible} label="Recolher ao rolar" />
     <Hero
       key={kValue}
@@ -45,7 +45,7 @@ const code = `function Demo() {
       Um laço temporal de 22 minutos e um sistema solar inteiro para entender.
     </Hero>
       {collapsible && <div style={{ height: 900 }} />}
-    </div>
+    </Stack>
   );
 }
 

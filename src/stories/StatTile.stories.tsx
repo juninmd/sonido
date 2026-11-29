@@ -5,13 +5,7 @@ import { StatTile } from "../index";
 const code = `function Demo() {
   const [value, setValue] = useState(12);
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))",
-        gap: 12,
-      }}
-    >
+    <Grid min="150px" gap="md">
       <StatTile
         label="Mensagens"
         value={value}
@@ -26,7 +20,7 @@ const code = `function Demo() {
       <StatTile label="Erros" value={2} tone="danger" />
       <StatTile label="Latência" value="240 ms" tone="info" />
       <StatTile label="Versão" value="2.4.1" />
-    </div>
+    </Grid>
   );
 }
 

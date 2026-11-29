@@ -24,7 +24,7 @@
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 6px;
+  gap: var(--sn-space-1-5);
   min-width: 24px;
   min-height: 30px;
   padding: 0 var(--sn-space-3);
@@ -67,7 +67,7 @@
   display: inline-grid;
   min-width: 20px;
   height: 20px;
-  padding: 0 6px;
+  padding: 0 var(--sn-space-1-5);
   place-items: center;
   border-radius: var(--sn-radius-pill);
   font: 700 var(--sn-text-xs) / 1 var(--sn-font);

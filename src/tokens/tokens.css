@@ -56,13 +56,24 @@
   --sn-text-xl: clamp(1.5rem, 3.2vw, 2rem);
   --sn-text-display: clamp(1.875rem, 4.4vw, 2.875rem);
 
-  /* Espaço (escala 4px) */
+  /* Espaço (escala 4px). Os meios-passos 1-5 e 2-5 são só para controles densos (chips, itens de menu). */
   --sn-space-1: 4px;
+  --sn-space-1-5: 6px;
   --sn-space-2: 8px;
+  --sn-space-2-5: 10px;
   --sn-space-3: 12px;
   --sn-space-4: 16px;
   --sn-space-5: 24px;
   --sn-space-6: 40px;
+  --sn-space-7: 64px;
+  --sn-space-8: 96px;
+
+  /* Layout: larguras de Container e medida máxima de texto corrido. */
+  --sn-container-sm: 640px;
+  --sn-container-md: 960px;
+  --sn-container-lg: 1200px;
+  --sn-gutter: clamp(16px, 4vw, 32px);
+  --sn-measure: 65ch;
 
   /* Forma */
   /* xs = detalhes (barras, marcadores); control = botão médio, item de menu, tooltip; xl = hero e gaveta. */
@@ -93,9 +104,15 @@
   --sn-dur-fast: 140ms;
   --sn-dur: 220ms;
   --sn-dur-slow: 240ms;
+  /* Dados que se movem (barras, anéis, contadores). Zera com movimento reduzido. */
+  --sn-dur-data: 800ms;
 
   /* Acessibilidade */
   --sn-hit-min: 24px;
+  /* Alvo de toque recomendado (botões, abas, itens de lista). */
+  --sn-hit: 44px;
+  /* Altura do controle médio: 40px com mouse, 44px em tela de toque. */
+  --sn-control-h: 40px;
 }
 
 :root[data-theme="light"],
@@ -422,6 +439,13 @@
     --sn-dur-fast: 0ms;
     --sn-dur: 0ms;
     --sn-dur-slow: 0ms;
+    --sn-dur-data: 0ms;
+  }
+}
+
+@media (pointer: coarse) {
+  :root {
+    --sn-control-h: var(--sn-hit);
   }
 }
 

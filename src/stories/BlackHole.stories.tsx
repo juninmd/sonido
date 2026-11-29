@@ -9,12 +9,12 @@ const code = `function Demo() {
     setTimeout(() => setFreed(18.4 * 1024 ** 3), 1800);
   };
   return (
-    <div style={{ display: "grid", gap: 12, maxWidth: 480 }}>
+    <Stack style={{ maxWidth: 480 }}>
       <BlackHole freed={freed} />
       <Button variant="primary" size="sm" onClick={engolir} disabled={freed === null}>
         Engolir 18,4 GB
       </Button>
-    </div>
+    </Stack>
   );
 }
 

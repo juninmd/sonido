@@ -10,9 +10,9 @@
 .sn-tree__item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  padding-inline-end: 10px;
+  gap: var(--sn-space-1-5);
+  min-height: var(--sn-control-h);
+  padding-inline-end: var(--sn-space-2-5);
   border-radius: var(--sn-radius-sm);
   cursor: pointer;
   outline: none;

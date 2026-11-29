@@ -5,10 +5,14 @@ import { Calendar } from "../index";
 const code = `function Demo() {
   const [dia, setDia] = useState(new Date(2026, 10, 28));
   return (
-    <Card>
-      <Calendar value={dia} onChange={setDia} isDisabled={(d) => d.getDay() === 0} />
-      <p style={{ margin: "8px 0 0", fontSize: 13 }}>Domingos bloqueados. Escolhido: {dia.toLocaleDateString("pt-BR")}</p>
-    </Card>
+    <Stack gap="md" align="start">
+      <Card>
+        <Calendar value={dia} onChange={setDia} isDisabled={(d) => d.getDay() === 0} />
+      </Card>
+      <Text size="xs" tone="dim">
+        Domingos bloqueados. Escolhido: {dia.toLocaleDateString("pt-BR")}
+      </Text>
+    </Stack>
   );
 }
 

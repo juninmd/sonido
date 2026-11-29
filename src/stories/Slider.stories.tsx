@@ -6,7 +6,7 @@ const code = `function Demo() {
   const [value, setValue] = useState(70);
   const [value2, setValue2] = useState(2);
   return (
-    <div style={{ display: "grid", gap: 14, maxWidth: 420 }}>
+    <Stack style={{ maxWidth: 420 }}>
       <Slider
         label="Volume"
         value={value}
@@ -22,7 +22,7 @@ const code = `function Demo() {
         step={0.25}
         format={(n) => n + "×"}
       />
-    </div>
+    </Stack>
   );
 }
 

@@ -1,0 +1,33 @@
+.sn-grid {
+  --sn-grid-gap: var(--sn-space-4);
+  --sn-grid-min: 240px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--sn-grid-min)), 1fr));
+  gap: var(--sn-grid-gap);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Com max, a coluna nunca fica mais estreita que 1/max da linha: no máximo `max` colunas. */
+.sn-grid[data-max] {
+  grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        min(100%, max(var(--sn-grid-min), (100% - (var(--sn-grid-max) - 1) * var(--sn-grid-gap)) / var(--sn-grid-max))),
+        1fr
+      )
+    );
+}
+.sn-grid > * {
+  min-width: 0;
+}
+.sn-grid[data-align="start"] {
+  align-items: start;
+}
+.sn-grid[data-align="center"] {
+  align-items: center;
+}
+.sn-grid[data-align="end"] {
+  align-items: end;
+}

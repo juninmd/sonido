@@ -5,7 +5,7 @@ import { Stepper } from "../index";
 const code = `function Demo() {
   const [current, setCurrent] = useState(1);
   return (
-    <div style={{ display: "grid", gap: 14 }}>
+    <Stack>
       <Stepper
         current={current}
         steps={[
@@ -15,7 +15,7 @@ const code = `function Demo() {
           { label: "Pronto" },
         ]}
       />
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+      <Stack direction="row">
         <Button
           size="sm"
           variant="secondary"
@@ -33,8 +33,8 @@ const code = `function Demo() {
         >
           Avançar
         </Button>
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }
 

@@ -5,8 +5,8 @@ import { Button } from "../index";
 const code = `function Demo() {
   const [loading, setLoading] = useState(false);
   return (
-    <div style={{ display: "grid", gap: 14 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+    <Stack>
+      <Stack direction="row">
         <Button>Salvar</Button>
         <Button variant="secondary">Cancelar</Button>
         <Button variant="ghost">Ver mais</Button>
@@ -20,8 +20,8 @@ const code = `function Demo() {
         >
           Abrir no GitHub
         </Button>
-      </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+      </Stack>
+      <Stack direction="row">
         <Button
           press
           size="lg"
@@ -49,8 +49,8 @@ const code = `function Demo() {
         <Button size="icon" variant="secondary" aria-label="Favoritar">
           <Icon name="heart" />
         </Button>
-      </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+      </Stack>
+      <Stack direction="row">
         <Button appearance="outline" size="xs" variant="secondary">
           Abrir terminal
         </Button>
@@ -60,8 +60,8 @@ const code = `function Demo() {
         <Button appearance="outline" size="xs" variant="danger">
           Excluir
         </Button>
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }
 

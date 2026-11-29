@@ -16,7 +16,7 @@ function Demo() {
   }, []);
   const done = nValue >= FULL.length;
   return (
-    <div style={{ display: "grid", gap: 14 }}>
+    <Stack>
       <SpeechBubble
         speaker="Mika"
         text={FULL.slice(0, nValue) || "…"}
@@ -37,15 +37,15 @@ function Demo() {
           ) : null
         }
       />
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+      <Stack direction="row">
         <SpeechBubble text="Ponta à direita" tail="right" />
         <SpeechBubble
           text="Ponta embaixo"
           tail="bottom"
           accent="var(--sn-color-gold)"
         />
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }
 

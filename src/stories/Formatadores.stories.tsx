@@ -15,12 +15,12 @@ const code = `function Demo() {
     ["baseName(caminho)", baseName("C:\\\\Users\\\\ana\\\\a.iso")],
   ];
   return (
-    <div style={{ display: "grid", gap: 16 }}>
-      <table style={{ borderCollapse: "collapse", fontSize: 14 }}>
+    <Stack gap="lg" align="start">
+      <table style={{ borderCollapse: "collapse", fontSize: "var(--sn-text-sm)" }}>
         <tbody>
           {linhas.map(([f, r]) => (
             <tr key={f}>
-              <td style={{ padding: "6px 16px 6px 0", fontFamily: "var(--sn-font-mono)", color: "var(--sn-color-text-dim)" }}>{f}</td>
+              <td style={{ padding: "var(--sn-space-1-5) var(--sn-space-4) var(--sn-space-1-5) 0", fontFamily: "var(--sn-font-mono)", color: "var(--sn-color-text-dim)" }}>{f}</td>
               <td style={{ fontFamily: "var(--sn-font-mono)", color: "var(--sn-color-gold)" }}>{r}</td>
             </tr>
           ))}
@@ -28,13 +28,13 @@ const code = `function Demo() {
       </table>
       <div
         ref={ref}
-        style={{ resize: "both", overflow: "hidden", width: 240, height: 100, maxWidth: "100%", display: "grid", placeContent: "center", borderRadius: 14, border: "1px solid var(--sn-color-border)", background: "var(--sn-gradient-soft)" }}
+        style={{ resize: "both", overflow: "hidden", width: 240, height: 100, maxWidth: "100%", display: "grid", placeContent: "center", borderRadius: "var(--sn-radius)", border: "1px solid var(--sn-color-border)", background: "var(--sn-gradient-soft)" }}
       >
-        <strong style={{ font: "700 22px var(--sn-font-display)" }}>
+        <strong style={{ font: "700 var(--sn-text-lg) var(--sn-font-display)" }}>
           useSize: {size.width} × {size.height}
         </strong>
       </div>
-    </div>
+    </Stack>
   );
 }
 

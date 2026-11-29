@@ -16,24 +16,24 @@ function Demo() {
   const [condition, setCondition] = useState("storm");
   const [night, setNight] = useState(false);
   return (
-    <div style={{ display: "grid", gap: 14 }}>
+    <Stack>
       <WeatherSky condition={condition} night={night} className="demo">
-        <div style={{ display: "flex", alignItems: "center", gap: 16, minHeight: 220 }}>
+        <Stack direction="row" wrap={false} gap="lg" style={{ minHeight: 220 }}>
           <WeatherIcon condition={condition} night={night} size={84} />
           <div>
             <div style={{ font: "800 64px/1 var(--sn-font-display)" }}>
               {condition === "snow" ? "-2°" : condition === "clear" ? "29°" : "21°"}
             </div>
-            <div style={{ fontSize: 16, fontWeight: 600 }}>
+            <div style={{ font: "600 var(--sn-text-lg) / 1.3 var(--sn-font)" }}>
               {L[condition] + " · Franca, SP"}
             </div>
-            <div style={{ fontSize: 13, opacity: 0.85 }}>
+            <div style={{ fontSize: "var(--sn-text-xs)", opacity: 0.85 }}>
               Máx 27° · Mín 18° · Vento 14 km/h
             </div>
           </div>
-        </div>
+        </Stack>
       </WeatherSky>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+      <Stack direction="row">
         <FilterChips
           label="Condição"
           chips={C.map((x) => ({ key: x, label: L[x] }))}
@@ -43,8 +43,8 @@ function Demo() {
           }}
         />
         <Switch checked={night} onChange={setNight} label="Noite" />
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }
 

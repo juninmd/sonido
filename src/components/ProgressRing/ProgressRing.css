@@ -11,7 +11,7 @@
 }
 .sn-ring__bar {
   filter: drop-shadow(0 0 6px color-mix(in srgb, var(--sn-sig-2) 45%, transparent));
-  transition: stroke-dashoffset 1s var(--sn-ease);
+  transition: stroke-dashoffset var(--sn-dur-data) var(--sn-ease);
 }
 .sn-ring__center {
   position: absolute;

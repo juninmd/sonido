@@ -4,23 +4,23 @@ import { Kbd } from "../index";
 
 const code = `function Demo() {
   return (
-    <div
-      style={{
-        display: "flex",
-        flexWrap: "wrap",
-        alignItems: "center",
-        color: "var(--sn-color-text-dim)",
-        fontSize: 14,
-        gap: 6,
-      }}
-    >
-      <Kbd>Ctrl</Kbd>+<Kbd>K</Kbd>
-      <span style={{ margin: "0 10px 0 4px" }}>abre a paleta</span>
-      <Kbd>/</Kbd>
-      <span style={{ margin: "0 10px 0 4px" }}>busca</span>
-      <Kbd>1</Kbd>–<Kbd>9</Kbd>
-      <span style={{ marginLeft: 4 }}>dock</span>
-    </div>
+    <Stack direction="row" gap="xl">
+      <Stack direction="row" gap="xs" wrap={false}>
+        <Kbd>Ctrl</Kbd>
+        <Kbd>K</Kbd>
+        <Text tone="dim">abre a paleta</Text>
+      </Stack>
+      <Stack direction="row" gap="xs" wrap={false}>
+        <Kbd>/</Kbd>
+        <Text tone="dim">busca</Text>
+      </Stack>
+      <Stack direction="row" gap="xs" wrap={false}>
+        <Kbd>1</Kbd>
+        <Text tone="dim">a</Text>
+        <Kbd>9</Kbd>
+        <Text tone="dim">abrem o dock</Text>
+      </Stack>
+    </Stack>
   );
 }
 

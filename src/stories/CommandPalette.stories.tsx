@@ -9,7 +9,7 @@ const code = `function Demo() {
     id: id,
     label: label,
     group: group,
-    icon: <Icon name="i" />,
+    icon: <Icon name={i} />,
     hint: hint,
     run: () => {
       setLast(label);
@@ -35,7 +35,7 @@ const code = `function Demo() {
     return [...fixed, ...found];
   };
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+    <Stack direction="row">
       <Button
         onClick={() => {
           setOpen(true);
@@ -44,12 +44,12 @@ const code = `function Demo() {
       >
         Abrir paleta
       </Button>
-      <span style={{ color: "var(--sn-color-text-dim)", fontSize: 13 }}>
+      <Text tone="dim" size="xs">
         {"ou "}
         <Kbd>Ctrl</Kbd> <Kbd>K</Kbd>
         {" · último: "}
         <b style={{ color: "var(--sn-color-text)" }}>{last}</b>
-      </span>
+      </Text>
       <CommandPalette
         open={open}
         onClose={() => {
@@ -62,7 +62,7 @@ const code = `function Demo() {
         limit={8}
         emptyText={(q) => \`Nada encontrado para “\${q}”.\`}
       />
-    </div>
+    </Stack>
   );
 }
 

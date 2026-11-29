@@ -14,7 +14,7 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  padding: 10px var(--sn-space-4);
+  padding: var(--sn-space-2-5) var(--sn-space-4);
   background: var(--sn-color-surface-2);
   color: var(--sn-color-text-dim);
   font: 600 var(--sn-text-xs) / 1.2 var(--sn-font);
@@ -46,7 +46,8 @@
 .sn-table__sort {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  min-height: var(--sn-hit-min);
+  gap: var(--sn-space-1-5);
   padding: 0;
   border: 0;
   background: none;
@@ -76,4 +77,21 @@
   text-align: center;
   color: var(--sn-color-text-dim);
   font-size: var(--sn-text-sm);
+}
+.sn-table__empty .sn-empty {
+  border: 0;
+  padding: var(--sn-space-3);
+}
+.sn-table__bone {
+  display: inline-block;
+  width: min(100%, 9rem);
+  height: 0.75em;
+  border-radius: var(--sn-radius-xs);
+  vertical-align: middle;
+}
+.sn-table__skeleton:nth-child(3n + 2) .sn-table__bone {
+  width: min(100%, 6rem);
+}
+.sn-table__skeleton:nth-child(3n) .sn-table__bone {
+  width: min(100%, 11rem);
 }

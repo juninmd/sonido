@@ -27,18 +27,18 @@ const L = [
   ["sn-m-shimmer", "shimmer"],
 ];
 const box = {
-  padding: "10px 12px",
-  borderRadius: 12,
+  padding: "var(--sn-space-2-5) var(--sn-space-3)",
+  borderRadius: "var(--sn-radius-control)",
   border: "1px solid var(--sn-color-border)",
   background: "var(--sn-color-surface)",
-  font: "600 12px var(--sn-font-mono)",
+  font: "600 var(--sn-text-xs) var(--sn-font-mono)",
   display: "inline-block",
 };
 function Demo() {
   const [kValue, setKValue] = useState(0);
   return (
-    <div style={{ display: "grid", gap: 14 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+    <Stack>
+      <Stack direction="row">
         <Button
           size="sm"
           onClick={() => {
@@ -47,20 +47,17 @@ function Demo() {
         >
           Tocar de novo
         </Button>
-        <span style={{ fontSize: 13, color: "var(--sn-color-text-dim)" }}>Uma vez</span>
-      </div>
-      <div
-        key={kValue}
-        style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}
-      >
+        <Text size="xs" tone="dim">Uma vez</Text>
+      </Stack>
+      <Stack direction="row" key={kValue}>
         {M.map((m, i) => (
           <span key={m[0]} className={m[0]} style={Object.assign({ "--i": i }, box)}>
             {m[1]}
           </span>
         ))}
-      </div>
-      <span style={{ fontSize: 13, color: "var(--sn-color-text-dim)" }}>Em loop</span>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+      </Stack>
+      <Text size="xs" tone="dim">Em loop</Text>
+      <Stack direction="row">
         {L.map((m) => (
           <span
             key={m[0]}
@@ -72,8 +69,8 @@ function Demo() {
             {m[1]}
           </span>
         ))}
-      </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+      </Stack>
+      <Stack direction="row">
         <span className="sn-m-strike" data-fresh key={"s" + kValue} style={box}>
           tarefa riscada
         </span>
@@ -83,8 +80,8 @@ function Demo() {
         <span className="sn-m-tilt" style={box}>
           tilt (hover)
         </span>
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }
 

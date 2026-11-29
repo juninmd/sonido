@@ -6,7 +6,7 @@ const code = `function Demo() {
   const [checked, setChecked] = useState(true);
   const [checked2, setChecked2] = useState(false);
   return (
-    <div style={{ display: "grid", gap: 14 }}>
+    <Stack>
       <Switch
         checked={checked}
         onChange={setChecked}
@@ -14,7 +14,7 @@ const code = `function Demo() {
         description="Toca um efeito ao acertar um exercício."
       />
       <Switch checked={checked2} onChange={setChecked2} label="Modo TV" />
-    </div>
+    </Stack>
   );
 }
 

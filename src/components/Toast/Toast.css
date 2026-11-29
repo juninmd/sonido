@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   gap: var(--sn-space-3);
-  padding: var(--sn-space-3) var(--sn-space-3) var(--sn-space-3) 20px;
+  padding: var(--sn-space-3) var(--sn-space-3) var(--sn-space-3) var(--sn-space-5);
   border-radius: var(--sn-radius);
   border: 1px solid var(--sn-glass-edge);
   background: var(--sn-glass-strong);
