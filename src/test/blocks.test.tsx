@@ -2,9 +2,9 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { CheckoutPix, Dashboard, Login, Settings } from "../../blocks";
+import { CheckoutPix, Customers, Dashboard, Login, NotFound, Pricing, Settings } from "../../blocks";
 import manifest from "../../blocks/blocks.json";
 
 describe("blocos", () => {
@@ -62,5 +62,47 @@ describe("blocos", () => {
     expect(onSave).toHaveBeenCalledWith({ name: "Antonia Lima", email: "antonia@exemplo.com", language: "pt-BR" });
     fireEvent.click(screen.getByRole("tab", { name: "Notificações" }));
     expect(screen.getByRole("switch", { name: /Push no celular/ })).toBeInTheDocument();
+  });
+
+  it("Painel tem barra de navegação inferior que marca a página atual", () => {
+    render(<Dashboard />);
+    const nav = screen.getByRole("navigation", { name: "Navegação principal" });
+    const orders = within(nav).getByRole("button", { name: "Pedidos" });
+    fireEvent.click(orders);
+    expect(orders).toHaveAttribute("aria-current", "page");
+  });
+
+  it("Clientes busca sem acento, filtra por plano, pagina e mostra o estado vazio", () => {
+    render(<Customers />);
+    expect(screen.getByText("1–6 de 14")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Página 2" }));
+    expect(screen.getByText("7–12 de 14")).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "fabio" } });
+    expect(screen.getByText("Fábio Nunes")).toBeInTheDocument();
+    expect(screen.getByText("1–1 de 1")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /^Empresa/ }));
+    expect(screen.getByRole("heading", { name: "Nenhum cliente encontrado" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Limpar filtros" }));
+    expect(screen.getByText("1–6 de 14")).toBeInTheDocument();
+  });
+
+  it("Preços troca para anual com desconto e informa o plano escolhido", () => {
+    const onChoose = vi.fn();
+    render(<Pricing onChoose={onChoose} />);
+    expect(screen.getByText("R$ 49,90")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /Anual/ }));
+    expect(screen.getByText("R$ 39,92")).toBeInTheDocument();
+    expect(screen.getByText("R$ 479,04 cobrados por ano")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Assinar o Pro" }));
+    expect(onChoose).toHaveBeenCalledWith(expect.objectContaining({ name: "Pro" }), "yearly");
+  });
+
+  it("404 mostra o endereço e os caminhos de volta", () => {
+    const onBack = vi.fn();
+    render(<NotFound path="/x" onBack={onBack} />);
+    expect(screen.getByRole("heading", { level: 1, name: "Esta página não existe" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ir para o início" })).toHaveAttribute("href", "/");
+    fireEvent.click(screen.getByRole("button", { name: "Voltar" }));
+    expect(onBack).toHaveBeenCalled();
   });
 });

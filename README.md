@@ -66,7 +66,7 @@ Coloque `class="sn-body"` no `<body>` para herdar fonte, cor e fundo do tema.
 <img src=".github/assets/blocks.png" alt="Os quatro blocos do Sonido: painel de vendas, login, checkout com Pix e configurações, em temas diferentes e no celular" width="100%" />
 
 ```bash
-npx @juninmd/sonido init                  # cria src/sonido.tsx com provider, estilos e tema
+npx @juninmd/sonido init --theme auto     # cria src/sonido.tsx; auto segue o claro/escuro do sistema
 npx @juninmd/sonido add dashboard login   # copia as telas para src/blocks: o código vira seu
 npx @juninmd/sonido theme "#0ea5e9"       # tema da sua marca com contraste AA
 npx @juninmd/sonido tokens --format tailwind --out src/sonido-tailwind.css
@@ -79,6 +79,9 @@ npx @juninmd/sonido lint src              # confere a UI: espaço, texto, alvos,
 | `login`        | Validação no envio, lembrar de mim, esqueci a senha e carregamento no botão        |
 | `checkout-pix` | 3 passos: nome e CPF validado, cobrança Pix (BR Code com CRC16) e confirmação      |
 | `settings`     | Perfil, notificações, aparência com os 8 temas e exclusão de conta com confirmação |
+| `customers`    | Busca sem acento, filtro por plano, tabela ordenável, paginação e estado vazio     |
+| `pricing`      | Planos com ciclo mensal ou anual, desconto e plano em destaque                     |
+| `not-found`    | Página 404 com o endereço procurado e dois caminhos de volta                       |
 
 Os blocos só usam componentes e tokens do Sonido, então seguem o tema, o idioma e o RTL. Também saem no registry do shadcn (`npx shadcn add https://juninmd.github.io/sonido/r/block-dashboard.json`) e no MCP (`get_block`). Cada um passa pelo axe nos 8 temas e tem [captura no desktop e no celular](docs/blocos.md).
 
@@ -180,13 +183,14 @@ import { createTheme, themeToCss } from "@juninmd/sonido/theme";
 const css = themeToCss(createTheme({ accent: "#0ea5e9", mode: "light" }), ':root[data-theme="marca"]');
 ```
 
-O `ThemeGenerator` faz o mesmo na documentação, com o contraste de cada par na tela.
+O `ThemeGenerator` faz o mesmo na documentação, com o contraste de cada par na tela. Para seguir o claro/escuro do sistema, chame `followSystemTheme()` (ou `followSystemTheme({ dark: "dracula", light: "canto-claro" })`).
 
 ## Qualidade
 
 - **Acessibilidade**: [relatório axe](docs/a11y.md) com todos os componentes nos 8 temas.
 - **Regressão visual**: `npm run test:visual` compara capturas dos componentes (Playwright). As imagens de referência são geradas no CI, na imagem oficial do Playwright: para atualizá-las, faça um commit com `[visual:update]` na mensagem.
 - **Exemplos testados**: os testes montam todos os exemplos da documentação.
+- **Tamanho**: `npm run size` roda no CI com orçamento em gzip. Quem importa só o `Button` leva 2 kB de JS: o resto some no tree-shaking.
 
 ## Cards de atividade
 
