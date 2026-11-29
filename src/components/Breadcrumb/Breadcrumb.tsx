@@ -1,5 +1,6 @@
 import { cx } from "../../utils/cx";
 import "./Breadcrumb.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface Crumb {
   label: string;
@@ -11,12 +12,14 @@ export interface Crumb {
 export function Breadcrumb({
   items,
   className,
-  label = "Você está em",
+  label: labelProp,
 }: {
   items: Crumb[];
   className?: string;
   label?: string;
 }) {
+  const { messages: msg } = useSonido();
+  const label = labelProp ?? msg.breadcrumb;
   return (
     <nav aria-label={label} className={cx("sn-breadcrumb", className)}>
       <ol>

@@ -5,6 +5,7 @@ import { formatBytes } from "../../utils/format";
 import { rnd, useCanvasLoop } from "../../utils/useCanvasLoop";
 import { useMotionPref } from "../../utils/useMotionPref";
 import "./BlackHole.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface BlackHoleProps {
   /** Quanto saiu. null enquanto a remoção roda: o buraco gira rápido. */
@@ -35,12 +36,14 @@ const TONES = ["--sn-color-accent", "--sn-color-accent-2", "--sn-color-aqua", "-
  */
 export function BlackHole({
   freed,
-  label = "Liberado",
+  label: labelProp,
   formatValue = formatBytes,
   height = 260,
   duration = 1600,
   className,
 }: BlackHoleProps) {
+  const { messages: msg } = useSonido();
+  const label = labelProp ?? msg.released;
   const ref = useRef<HTMLCanvasElement>(null);
   const { animate } = useMotionPref();
   const spinning = useRef(freed === null);

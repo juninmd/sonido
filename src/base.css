@@ -26,3 +26,8 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* Ícones de direção (setas, chevrons) espelham em RTL. */
+[dir="rtl"] .sn-flip-rtl {
+  transform: scaleX(-1);
+}

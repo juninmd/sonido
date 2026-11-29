@@ -13,7 +13,7 @@
   background: var(--sn-st-bg);
   color: var(--sn-color-text);
   font: inherit;
-  text-align: left;
+  text-align: start;
 }
 .sn-stattile[data-tone="accent"] {
   --sn-st-c: var(--sn-color-accent);

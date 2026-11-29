@@ -4,7 +4,7 @@
   gap: var(--sn-space-4);
   width: 248px;
   padding: var(--sn-space-4) var(--sn-space-3);
-  border-right: 1px solid var(--sn-color-border-soft);
+  border-inline-end: 1px solid var(--sn-color-border-soft);
   background: color-mix(in srgb, var(--sn-color-surface) 70%, transparent);
   backdrop-filter: blur(14px);
 }
@@ -44,7 +44,7 @@
   border: 0;
   border-radius: var(--sn-radius-sm);
   background: none;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 .sn-navrail__title--toggle:hover {
@@ -78,7 +78,7 @@
   background: none;
   color: var(--sn-color-text-dim);
   font: 600 var(--sn-text-sm) / 1 var(--sn-font);
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -92,7 +92,7 @@
 .sn-navrail__link::before {
   content: "";
   position: absolute;
-  left: -12px;
+  inset-inline-start: -12px;
   top: 8px;
   bottom: 8px;
   width: 4px;

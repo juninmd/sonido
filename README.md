@@ -128,7 +128,7 @@ No Claude Code: `claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp`.
 </SonidoProvider>;
 ```
 
-Datas, números e textos internos dos componentes seguem o `locale`. Vêm prontos pt, en e es; os outros caem em inglês e aceitam `messages`. Os componentes de formulário e camadas novos usam propriedades lógicas e espelham com `dir="rtl"`.
+Datas, números e todos os textos internos dos componentes (rótulos acessíveis, status, botões) seguem o `locale`. Vêm prontos pt, en e es; os outros caem em inglês e aceitam `messages`. Uma prop explícita (`label`, `clearLabel`...) sempre vence. Os componentes usam propriedades CSS lógicas e espelham com `dir="rtl"`. Na documentação, a barra de ferramentas troca idioma e direção de qualquer exemplo.
 
 ## Brasil primeiro
 

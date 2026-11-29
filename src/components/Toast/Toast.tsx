@@ -1,5 +1,6 @@
 import { createContext, type ReactNode, useCallback, useContext, useMemo, useRef, useState } from "react";
 import "./Toast.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface ToastOptions {
   title: string;
@@ -20,6 +21,7 @@ const Ctx = createContext<((t: ToastOptions) => void) | null>(null);
 
 /** Coloque uma vez no topo do app. Os toasts são anunciados por uma região `aria-live`. */
 export function ToastProvider({ children }: { children: ReactNode }) {
+  const { messages: msg } = useSonido();
   const [items, setItems] = useState<Item[]>([]);
   const seq = useRef(0);
   const dismiss = useCallback((id: number) => setItems((l) => l.filter((t) => t.id !== id)), []);
@@ -31,7 +33,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={value}>
       {children}
-      <section className="sn-toasts" aria-live="polite" aria-label="Notificações">
+      <section className="sn-toasts" aria-live="polite" aria-label={msg.notifications}>
         {items.map((t) => (
           <div key={t.id} className={`sn-toast sn-toast--${t.tone ?? "neutral"}`}>
             {t.media && <div className="sn-toast__media">{t.media}</div>}
@@ -51,7 +53,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 {t.action.label}
               </button>
             )}
-            <button type="button" className="sn-toast__close" aria-label="Fechar" onClick={() => dismiss(t.id)}>
+            <button type="button" className="sn-toast__close" aria-label={msg.close} onClick={() => dismiss(t.id)}>
               ×
             </button>
             {(t.duration ?? 4500) > 0 && (

@@ -15,6 +15,79 @@ export interface SonidoMessages {
   copy: string;
   copied: string;
   invalid: (what: string) => string;
+  pagination: string;
+  previousPage: string;
+  nextPage: string;
+  previous: string;
+  next: string;
+  thinking: string;
+  agenda: string;
+  breadcrumb: string;
+  quickActions: string;
+  released: string;
+  live: string;
+  stopped: string;
+  mainNavigation: string;
+  legend: string;
+  menu: string;
+  hourlyForecast: string;
+  route: string;
+  traffic: string;
+  loading: string;
+  notifications: string;
+  duel: string;
+  commandPalette: string;
+  path: string;
+  cast: string;
+  stop: string;
+  play: string;
+  pause: string;
+  resume: string;
+  timer: string;
+  call: string;
+  joinedCall: string;
+  confirm: string;
+  cancel: string;
+  activeFilters: string;
+  suggestions: string;
+  clearSearch: string;
+  openVideo: (name: string) => string;
+  declineCall: (name: string) => string;
+  answerCall: (name: string) => string;
+  removeFilter: (name: string) => string;
+  leading: (margin: number) => string;
+  tie: string;
+  stepDone: string;
+  stepCurrent: string;
+  scanRunning: string;
+  scanStopping: string;
+  scanDone: string;
+  scanCancelled: string;
+  scanItems: string;
+  scanRate: string;
+  scanElapsed: string;
+  scanAgain: string;
+  wins: (name: string, margin: number) => string;
+  page: (n: number) => string;
+  themeBrand: string;
+  themeBase: string;
+  themeDark: string;
+  themeLight: string;
+  themeYours: string;
+  themeCaption: string;
+  themeAction: string;
+  themeSecondary: string;
+  contrast: string;
+  themeCss: string;
+  pairText: string;
+  pairTextDim: string;
+  pairOnAccent: string;
+  pairAccent: string;
+  pairFocus: string;
+  fail: string;
+  pixTitle: string;
+  pixTo: string;
+  pixKey: string;
 }
 
 export const ptBR: SonidoMessages = {
@@ -33,6 +106,79 @@ export const ptBR: SonidoMessages = {
   copy: "Copiar",
   copied: "Copiado",
   invalid: (w) => `${w} inválido`,
+  pagination: "Paginação",
+  previousPage: "Página anterior",
+  nextPage: "Próxima página",
+  previous: "Anterior",
+  next: "Próximo",
+  thinking: "Pensando",
+  agenda: "Agenda de hoje",
+  breadcrumb: "Você está em",
+  quickActions: "Ações rápidas",
+  released: "Liberado",
+  live: "Ao vivo",
+  stopped: "Parado",
+  mainNavigation: "Navegação principal",
+  legend: "Legenda",
+  menu: "Menu",
+  hourlyForecast: "Previsão por hora",
+  route: "Trajeto",
+  traffic: "Trânsito",
+  loading: "Carregando…",
+  notifications: "Notificações",
+  duel: "Duelo",
+  commandPalette: "Paleta de comandos",
+  path: "Caminho",
+  cast: "Transmitir",
+  stop: "Parar",
+  play: "Tocar",
+  pause: "Pausar",
+  resume: "Continuar",
+  timer: "Timer",
+  call: "Chamada",
+  joinedCall: "Entrou na chamada",
+  confirm: "Confirmar",
+  cancel: "Cancelar",
+  activeFilters: "Filtros ativos",
+  suggestions: "Sugestões",
+  clearSearch: "Limpar busca",
+  openVideo: (n) => `Abrir vídeo de ${n}`,
+  declineCall: (n) => `Recusar chamada de ${n}`,
+  answerCall: (n) => `Atender ${n}`,
+  removeFilter: (n) => `Remover filtro ${n}`,
+  leading: (m) => `vencendo · +${m}`,
+  tie: "Empate",
+  stepDone: " (concluído)",
+  stepCurrent: " (atual)",
+  scanRunning: "Analisando…",
+  scanStopping: "Parando…",
+  scanDone: "Concluído",
+  scanCancelled: "Cancelado",
+  scanItems: "Itens",
+  scanRate: "Por seg.",
+  scanElapsed: "Tempo",
+  scanAgain: "Analisar de novo",
+  wins: (n, m) => `${n} vence por ${m}`,
+  page: (n) => `Página ${n}`,
+  themeBrand: "Cor da marca",
+  themeBase: "Base",
+  themeDark: "Escuro",
+  themeLight: "Claro",
+  themeYours: "Seu tema",
+  themeCaption: "Texto fraco sobre a superfície, para legendas.",
+  themeAction: "Ação",
+  themeSecondary: "Secundário",
+  contrast: "Contraste",
+  themeCss: "CSS do tema",
+  pairText: "Texto",
+  pairTextDim: "Texto fraco",
+  pairOnAccent: "Sobre a ação",
+  pairAccent: "Ação no fundo",
+  pairFocus: "Foco",
+  fail: "falha",
+  pixTitle: "Pague com Pix",
+  pixTo: "Para",
+  pixKey: "Chave",
 };
 
 export const en: SonidoMessages = {
@@ -51,6 +197,79 @@ export const en: SonidoMessages = {
   copy: "Copy",
   copied: "Copied",
   invalid: (w) => `Invalid ${w}`,
+  pagination: "Pagination",
+  previousPage: "Previous page",
+  nextPage: "Next page",
+  previous: "Previous",
+  next: "Next",
+  thinking: "Thinking",
+  agenda: "Today's agenda",
+  breadcrumb: "You are here",
+  quickActions: "Quick actions",
+  released: "Freed",
+  live: "Live",
+  stopped: "Stopped",
+  mainNavigation: "Main navigation",
+  legend: "Legend",
+  menu: "Menu",
+  hourlyForecast: "Hourly forecast",
+  route: "Route",
+  traffic: "Traffic",
+  loading: "Loading…",
+  notifications: "Notifications",
+  duel: "Matchup",
+  commandPalette: "Command palette",
+  path: "Path",
+  cast: "Cast",
+  stop: "Stop",
+  play: "Play",
+  pause: "Pause",
+  resume: "Resume",
+  timer: "Timer",
+  call: "Call",
+  joinedCall: "Joined the call",
+  confirm: "Confirm",
+  cancel: "Cancel",
+  activeFilters: "Active filters",
+  suggestions: "Suggestions",
+  clearSearch: "Clear search",
+  openVideo: (n) => `Open video with ${n}`,
+  declineCall: (n) => `Decline call from ${n}`,
+  answerCall: (n) => `Answer ${n}`,
+  removeFilter: (n) => `Remove filter ${n}`,
+  leading: (m) => `leading · +${m}`,
+  tie: "Tie",
+  stepDone: " (done)",
+  stepCurrent: " (current)",
+  scanRunning: "Scanning…",
+  scanStopping: "Stopping…",
+  scanDone: "Done",
+  scanCancelled: "Cancelled",
+  scanItems: "Items",
+  scanRate: "Per sec.",
+  scanElapsed: "Time",
+  scanAgain: "Scan again",
+  wins: (n, m) => `${n} leads by ${m}`,
+  page: (n) => `Page ${n}`,
+  themeBrand: "Brand color",
+  themeBase: "Base",
+  themeDark: "Dark",
+  themeLight: "Light",
+  themeYours: "Your theme",
+  themeCaption: "Dim text on the surface, for captions.",
+  themeAction: "Action",
+  themeSecondary: "Secondary",
+  contrast: "Contrast",
+  themeCss: "Theme CSS",
+  pairText: "Text",
+  pairTextDim: "Dim text",
+  pairOnAccent: "On action",
+  pairAccent: "Action on surface",
+  pairFocus: "Focus",
+  fail: "fail",
+  pixTitle: "Pay with Pix",
+  pixTo: "To",
+  pixKey: "Key",
 };
 
 export const es: SonidoMessages = {
@@ -69,4 +288,77 @@ export const es: SonidoMessages = {
   copy: "Copiar",
   copied: "Copiado",
   invalid: (w) => `${w} no válido`,
+  pagination: "Paginación",
+  previousPage: "Página anterior",
+  nextPage: "Página siguiente",
+  previous: "Anterior",
+  next: "Siguiente",
+  thinking: "Pensando",
+  agenda: "Agenda de hoy",
+  breadcrumb: "Estás en",
+  quickActions: "Acciones rápidas",
+  released: "Liberado",
+  live: "En vivo",
+  stopped: "Detenido",
+  mainNavigation: "Navegación principal",
+  legend: "Leyenda",
+  menu: "Menú",
+  hourlyForecast: "Pronóstico por hora",
+  route: "Trayecto",
+  traffic: "Tráfico",
+  loading: "Cargando…",
+  notifications: "Notificaciones",
+  duel: "Duelo",
+  commandPalette: "Paleta de comandos",
+  path: "Ruta",
+  cast: "Transmitir",
+  stop: "Detener",
+  play: "Reproducir",
+  pause: "Pausar",
+  resume: "Continuar",
+  timer: "Temporizador",
+  call: "Llamada",
+  joinedCall: "Se unió a la llamada",
+  confirm: "Confirmar",
+  cancel: "Cancelar",
+  activeFilters: "Filtros activos",
+  suggestions: "Sugerencias",
+  clearSearch: "Borrar búsqueda",
+  openVideo: (n) => `Abrir video de ${n}`,
+  declineCall: (n) => `Rechazar llamada de ${n}`,
+  answerCall: (n) => `Contestar a ${n}`,
+  removeFilter: (n) => `Quitar filtro ${n}`,
+  leading: (m) => `ganando · +${m}`,
+  tie: "Empate",
+  stepDone: " (completado)",
+  stepCurrent: " (actual)",
+  scanRunning: "Analizando…",
+  scanStopping: "Deteniendo…",
+  scanDone: "Completado",
+  scanCancelled: "Cancelado",
+  scanItems: "Elementos",
+  scanRate: "Por seg.",
+  scanElapsed: "Tiempo",
+  scanAgain: "Analizar de nuevo",
+  wins: (n, m) => `${n} gana por ${m}`,
+  page: (n) => `Página ${n}`,
+  themeBrand: "Color de marca",
+  themeBase: "Base",
+  themeDark: "Oscuro",
+  themeLight: "Claro",
+  themeYours: "Tu tema",
+  themeCaption: "Texto tenue sobre la superficie, para leyendas.",
+  themeAction: "Acción",
+  themeSecondary: "Secundario",
+  contrast: "Contraste",
+  themeCss: "CSS del tema",
+  pairText: "Texto",
+  pairTextDim: "Texto tenue",
+  pairOnAccent: "Sobre la acción",
+  pairAccent: "Acción sobre el fondo",
+  pairFocus: "Foco",
+  fail: "falla",
+  pixTitle: "Paga con Pix",
+  pixTo: "Para",
+  pixKey: "Clave",
 };

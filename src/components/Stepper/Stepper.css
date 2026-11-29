@@ -72,7 +72,7 @@
 .sn-stepper--vertical .sn-stepper__step + .sn-stepper__step::before {
   content: "";
   position: absolute;
-  left: 15px;
+  inset-inline-start: 15px;
   bottom: calc(100% + 2px);
   height: calc(var(--sn-space-5) - 4px);
   width: 2px;

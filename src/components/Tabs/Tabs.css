@@ -41,8 +41,8 @@
 .sn-tabs--underline .sn-tab::after {
   content: "";
   position: absolute;
-  left: var(--sn-space-3);
-  right: var(--sn-space-3);
+  inset-inline-start: var(--sn-space-3);
+  inset-inline-end: var(--sn-space-3);
   bottom: -1px;
   height: 3px;
   border-radius: 3px 3px 0 0;

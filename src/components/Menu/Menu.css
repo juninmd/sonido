@@ -38,7 +38,7 @@
   animation: sn-menu-in var(--sn-dur) var(--sn-ease-spring);
 }
 .sn-menu--end .sn-menu__list {
-  right: 0;
+  inset-inline-end: 0;
   transform-origin: top right;
 }
 .sn-menu__item {
@@ -53,7 +53,7 @@
   background: none;
   color: var(--sn-color-text);
   font: 500 var(--sn-text-sm) / 1 var(--sn-font);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 .sn-menu__item:focus {

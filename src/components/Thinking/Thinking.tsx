@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import "./Thinking.css";
+import { useSonido } from "../SonidoProvider";
 
 /** Três pontos que respiram (mika). Com reduced-motion ficam parados e visíveis. */
 export function BreathingDots({ className }: { className?: string }) {
@@ -50,10 +51,12 @@ export function ThinkingBubble({
   tool,
   steps = [],
   long = false,
-  label = "Pensando",
+  label: labelProp,
   children,
   className,
 }: ThinkingBubbleProps) {
+  const { messages: msg } = useSonido();
+  const label = labelProp ?? msg.thinking;
   return (
     <div className={cx("sn-thinking", className)} role="status" aria-live="polite" aria-label={label}>
       <span className="sn-thinking__glow" aria-hidden />

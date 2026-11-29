@@ -56,5 +56,5 @@
   color: var(--sn-color-text-faint);
 }
 .sn-stat__spark {
-  margin-left: auto;
+  margin-inline-start: auto;
 }

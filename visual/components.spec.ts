@@ -57,6 +57,28 @@ for (const id of STORIES) {
   }
 }
 
+// RTL + inglês: texto latino (fonte fixa) para a imagem ser estável; confere espelhamento dos componentes antigos.
+const RTL = [
+  "superfícies-carousel",
+  "navegação-breadcrumb",
+  "navegação-pagination",
+  "formulários-switch",
+  "formulários-textfield",
+  "formulários-combobox",
+  "formulários-numberinput",
+  "widgets-pixcard",
+];
+for (const id of RTL) {
+  test(`${id} · rtl`, async ({ page }) => {
+    await page.goto(`/iframe.html?id=${encodeURIComponent(id)}--exemplo&globals=dir:rtl;locale:en-US&viewMode=story`);
+    const root = page.locator("#storybook-root");
+    await root.locator("> *").first().waitFor();
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await page.evaluate(() => document.fonts.ready);
+    await expect(root).toHaveScreenshot(`${id}-rtl.png`);
+  });
+}
+
 test("DatePicker aberto · dark", async ({ page }) => {
   await page.goto(`/iframe.html?id=${encodeURIComponent("formulários-datepicker")}--exemplo&viewMode=story`);
   await page.getByRole("button", { name: /Data da entrega/ }).click();

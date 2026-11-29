@@ -9,7 +9,7 @@
   background: var(--sn-color-surface);
   color: var(--sn-color-text);
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition:
     border-color var(--sn-dur),

@@ -1,6 +1,7 @@
 import { cx } from "../../utils/cx";
 import { formatCount, formatElapsed } from "../../utils/format";
 import "./ScanProgress.css";
+import { useSonido } from "../SonidoProvider";
 
 export type ScanState = "running" | "stopping" | "done" | "cancelled";
 
@@ -23,13 +24,6 @@ export interface ScanProgressProps {
   className?: string;
 }
 
-const STATUS: Record<ScanState, string> = {
-  running: "Analisando…",
-  stopping: "Parando…",
-  done: "Concluído",
-  cancelled: "Cancelado",
-};
-
 /**
  * Números ao vivo de uma tarefa longa (faxina): quantos itens, ritmo e tempo, com o item atual.
  * "stopping" cobre o intervalo entre o clique em cancelar e a parada real.
@@ -45,6 +39,13 @@ export function ScanProgress({
   labels,
   className,
 }: ScanProgressProps) {
+  const { messages: msg } = useSonido();
+  const STATUS: Record<ScanState, string> = {
+    running: msg.scanRunning,
+    stopping: msg.scanStopping,
+    done: msg.scanDone,
+    cancelled: msg.scanCancelled,
+  };
   const perSec = rate ?? (elapsed > 0 ? count / elapsed : 0);
   const live = state === "running" || state === "stopping";
   return (
@@ -60,15 +61,15 @@ export function ScanProgress({
       </div>
       <dl className="sn-scan__stats">
         <div>
-          <dt>{labels?.count ?? "Itens"}</dt>
+          <dt>{labels?.count ?? msg.scanItems}</dt>
           <dd>{formatCount(count)}</dd>
         </div>
         <div>
-          <dt>{labels?.rate ?? "Por seg."}</dt>
+          <dt>{labels?.rate ?? msg.scanRate}</dt>
           <dd>{formatCount(perSec)}</dd>
         </div>
         <div>
-          <dt>{labels?.elapsed ?? "Tempo"}</dt>
+          <dt>{labels?.elapsed ?? msg.scanElapsed}</dt>
           <dd>{formatElapsed(elapsed)}</dd>
         </div>
       </dl>
@@ -80,12 +81,12 @@ export function ScanProgress({
       <div className="sn-scan__foot">
         {live && onCancel && (
           <button type="button" className="sn-scan__btn" onClick={onCancel} disabled={state === "stopping"}>
-            Cancelar
+            {msg.cancel}
           </button>
         )}
         {!live && onRestart && (
           <button type="button" className="sn-scan__btn" onClick={onRestart}>
-            Analisar de novo
+            {msg.scanAgain}
           </button>
         )}
         <span className="sn-scan__status" aria-live="polite">

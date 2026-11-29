@@ -1,5 +1,6 @@
 import { cx } from "../../utils/cx";
 import "./Skeleton.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface SkeletonProps {
   /** Texto anunciado aos leitores de tela. */
@@ -11,7 +12,9 @@ export interface SkeletonProps {
 }
 
 /** Placeholder com brilho enquanto o conteúdo carrega. */
-export function Skeleton({ label = "Carregando…", rows = 3, media = false, className }: SkeletonProps) {
+export function Skeleton({ label: labelProp, rows = 3, media = false, className }: SkeletonProps) {
+  const { messages: msg } = useSonido();
+  const label = labelProp ?? msg.loading;
   return (
     <div role="status" aria-busy="true" className={cx("sn-skeleton", className)}>
       <span className="sn-visually-hidden">{label}</span>

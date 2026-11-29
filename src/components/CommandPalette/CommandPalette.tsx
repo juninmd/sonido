@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./CommandPalette.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface Command {
   id: string;
@@ -58,6 +59,7 @@ export function CommandPalette({
   emptyText = "Nenhum comando encontrado.",
   onOpen,
 }: CommandPaletteProps) {
+  const { messages: msg } = useSonido();
   const ref = useRef<HTMLDialogElement>(null);
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
@@ -110,7 +112,7 @@ export function CommandPalette({
     <dialog
       ref={ref}
       className="sn-palette"
-      aria-label="Paleta de comandos"
+      aria-label={msg.commandPalette}
       onCancel={(e) => {
         e.preventDefault();
         onClose();

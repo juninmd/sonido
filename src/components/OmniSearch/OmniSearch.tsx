@@ -1,6 +1,7 @@
 import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./OmniSearch.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface OmniChip {
   key: string;
@@ -48,19 +49,23 @@ export function OmniSearch({
   label,
   chips = [],
   onRemoveChip,
-  chipsLabel = "Filtros ativos",
+  chipsLabel: chipsLabelProp,
   onSubmit,
   onClear,
-  clearLabel = "Limpar",
+  clearLabel: clearLabelProp,
   suggestions = [],
   onPickSuggestion,
-  suggestionsLabel = "Sugestões",
+  suggestionsLabel: suggestionsLabelProp,
   suggestionsTitle,
   hint,
   shortcut = true,
   placeholder,
   className,
 }: OmniSearchProps) {
+  const { messages: msg } = useSonido();
+  const chipsLabel = chipsLabelProp ?? msg.activeFilters;
+  const clearLabel = clearLabelProp ?? msg.clear;
+  const suggestionsLabel = suggestionsLabelProp ?? msg.suggestions;
   const input = useRef<HTMLInputElement>(null);
   const [focused, setFocused] = useState(false);
   const hintId = useId();
@@ -109,7 +114,7 @@ export function OmniSearch({
               {c.kind && <small>{c.kind}</small>}
               {c.label}
               {onRemoveChip && (
-                <button type="button" aria-label={`Remover filtro ${c.label}`} onClick={() => remove(c, false)}>
+                <button type="button" aria-label={msg.removeFilter(c.label)} onClick={() => remove(c, false)}>
                   <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden>
                     <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
                   </svg>

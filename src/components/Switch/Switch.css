@@ -23,7 +23,7 @@
 .sn-switch__thumb {
   position: absolute;
   top: 2px;
-  left: 2px;
+  inset-inline-start: 2px;
   width: 20px;
   height: 20px;
   border-radius: 50%;
@@ -38,6 +38,9 @@
 .sn-switch__input:checked + .sn-switch__track .sn-switch__thumb {
   transform: translateX(18px);
   background: var(--sn-color-on-accent);
+}
+[dir="rtl"] .sn-switch__input:checked + .sn-switch__track .sn-switch__thumb {
+  transform: translateX(-18px);
 }
 .sn-switch__input:focus-visible + .sn-switch__track {
   box-shadow: var(--sn-ring);

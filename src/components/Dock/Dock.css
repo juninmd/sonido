@@ -84,7 +84,7 @@
 .sn-dock__count {
   position: absolute;
   top: -3px;
-  right: -5px;
+  inset-inline-end: -5px;
   min-width: 18px;
   height: 17px;
   padding: 0 5px;

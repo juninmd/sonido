@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { cx } from "../../utils/cx";
 import "./LiveBadge.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface LiveBadgeProps {
   /** Ao vivo: ponto vermelho pulsando. */
@@ -11,7 +12,10 @@ export interface LiveBadgeProps {
 }
 
 /** Selo "AO VIVO" com o ponto de tally (treta-aovivo / eleicoes-radar). */
-export function LiveBadge({ live = true, label = "Ao vivo", offLabel = "Parado", className }: LiveBadgeProps) {
+export function LiveBadge({ live = true, label: labelProp, offLabel: offLabelProp, className }: LiveBadgeProps) {
+  const { messages: msg } = useSonido();
+  const label = labelProp ?? msg.live;
+  const offLabel = offLabelProp ?? msg.stopped;
   return (
     <span className={cx("sn-live", className)} data-live={live || undefined}>
       <i aria-hidden />

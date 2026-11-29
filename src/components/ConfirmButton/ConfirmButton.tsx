@@ -2,6 +2,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { Button, type ButtonProps } from "../Button";
 import "./ConfirmButton.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface ConfirmButtonProps extends Omit<ButtonProps, "onClick" | "appearance"> {
   /** Pergunta exibida no segundo passo. */
@@ -22,8 +23,8 @@ export interface ConfirmButtonProps extends Omit<ButtonProps, "onClick" | "appea
  */
 export function ConfirmButton({
   ask,
-  confirmLabel = "Confirmar",
-  cancelLabel = "Cancelar",
+  confirmLabel: confirmLabelProp,
+  cancelLabel: cancelLabelProp,
   onConfirm,
   variant = "danger",
   size = "md",
@@ -37,6 +38,9 @@ export function ConfirmButton({
   className,
   ...rest
 }: ConfirmButtonProps) {
+  const { messages: msg } = useSonido();
+  const confirmLabel = confirmLabelProp ?? msg.confirm;
+  const cancelLabel = cancelLabelProp ?? msg.cancel;
   const [asking, setAsking] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const cancel = useRef<HTMLButtonElement>(null);

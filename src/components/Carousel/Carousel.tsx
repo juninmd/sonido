@@ -1,6 +1,7 @@
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./Carousel.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface CarouselProps {
   /** Título da faixa (também rotula a região). */
@@ -17,13 +18,16 @@ export interface CarouselProps {
 
 /** Faixa horizontal com scroll-snap e setas que rolam uma página (nerd-watch). */
 export function Carousel({ title, icon, action, children, itemWidth = 160, className }: CarouselProps) {
+  const { messages: msg } = useSonido();
   const rail = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
 
   const update = useCallback(() => {
     const el = rail.current;
     if (!el) return;
-    setEdges({ start: el.scrollLeft <= 2, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 2 });
+    // Em RTL o scrollLeft é negativo; o valor absoluto mede o quanto andou desde o início.
+    const x = Math.abs(el.scrollLeft);
+    setEdges({ start: x <= 2, end: x + el.clientWidth >= el.scrollWidth - 2 });
   }, []);
 
   useEffect(() => {
@@ -38,7 +42,8 @@ export function Carousel({ title, icon, action, children, itemWidth = 160, class
   const page = (dir: 1 | -1) => {
     const el = rail.current;
     if (!el) return;
-    el.scrollBy({ left: dir * Math.max(itemWidth, el.clientWidth * 0.85), behavior: "smooth" });
+    const rtl = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+    el.scrollBy({ left: rtl * dir * Math.max(itemWidth, el.clientWidth * 0.85), behavior: "smooth" });
   };
 
   return (
@@ -61,11 +66,11 @@ export function Carousel({ title, icon, action, children, itemWidth = 160, class
           <button
             type="button"
             className="sn-carousel__btn"
-            aria-label="Anterior"
+            aria-label={msg.previous}
             disabled={edges.start}
             onClick={() => page(-1)}
           >
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden className="sn-flip-rtl">
               <path
                 d="m15 6-6 6 6 6"
                 fill="none"
@@ -79,11 +84,11 @@ export function Carousel({ title, icon, action, children, itemWidth = 160, class
           <button
             type="button"
             className="sn-carousel__btn"
-            aria-label="Próximo"
+            aria-label={msg.next}
             disabled={edges.end}
             onClick={() => page(1)}
           >
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden className="sn-flip-rtl">
               <path
                 d="m9 6 6 6-6 6"
                 fill="none"

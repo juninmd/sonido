@@ -11,7 +11,7 @@
 .sn-carousel__title {
   position: relative;
   margin: 0;
-  padding-left: 14px;
+  padding-inline-start: 14px;
   display: inline-flex;
   align-items: center;
   gap: var(--sn-space-2);
@@ -23,7 +23,7 @@
 .sn-carousel__title::before {
   content: "";
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 3px;
   bottom: 3px;
   width: 4px;
@@ -33,7 +33,7 @@
 .sn-carousel__nav {
   display: flex;
   gap: 6px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .sn-carousel__btn {
   display: grid;

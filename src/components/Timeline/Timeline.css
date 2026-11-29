@@ -9,7 +9,7 @@
 .sn-timeline::before {
   content: "";
   position: absolute;
-  left: 13px;
+  inset-inline-start: 13px;
   top: 8px;
   bottom: 8px;
   width: 2px;
