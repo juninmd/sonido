@@ -11,6 +11,7 @@ import {
   FilterChips,
   Hero,
   heroProgress,
+  isLongHeroTitle,
   NavRail,
   PageHeader,
   Select,
@@ -199,6 +200,19 @@ describe("Hero", () => {
     const body = screen.getByText("Sinopse");
     expect(screen.getByText("2021").compareDocumentPosition(body) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText("capa").closest(".sn-hero__lead")).toContainElement(screen.getByRole("heading"));
+  });
+  it("titleAs troca o nível do título; h1 por padrão", () => {
+    const { rerender } = render(<Hero title="Duna" />);
+    expect(screen.getByRole("heading", { level: 1, name: "Duna" })).toBeTruthy();
+    rerender(<Hero title="Duna" titleAs="h2" />);
+    expect(screen.getByRole("heading", { level: 2, name: "Duna" })).toBeTruthy();
+  });
+  it("título longo usa a escala menor para não vazar no celular", () => {
+    expect(isLongHeroTitle("Duna")).toBe(false);
+    expect(isLongHeroTitle("Frieren: Beyond Journey's End")).toBe(true);
+    expect(isLongHeroTitle("Nosferatu Grauensymphonie")).toBe(true);
+    render(<Hero title="Nosferatu, eine Symphonie des Grauens (A Symphony of Horror)" />);
+    expect(screen.getByRole("heading")).toHaveClass("sn-hero__title--long");
   });
   it("sem collapsible não fica sticky nem ouve scroll", () => {
     const add = vi.spyOn(window, "addEventListener");
