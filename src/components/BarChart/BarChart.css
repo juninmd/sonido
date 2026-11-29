@@ -27,7 +27,7 @@
   height: calc(var(--sn-v) * 100%);
   min-height: 3px;
   border-radius: var(--sn-radius-control) var(--sn-radius-control) var(--sn-radius-xs) var(--sn-radius-xs);
-  background: var(--sn-gradient-signature);
+  background: var(--sn-color-accent);
   transform-origin: bottom;
   animation: sn-grow-y var(--sn-dur-data) var(--sn-ease) both;
 }
@@ -64,7 +64,7 @@
   height: 100%;
   width: calc(var(--sn-v) * 100%);
   border-radius: inherit;
-  background: var(--sn-gradient-signature);
+  background: var(--sn-color-accent);
   transform-origin: left;
   animation: sn-grow-x 700ms var(--sn-ease) both;
 }
@@ -99,4 +99,20 @@
   .sn-chart--columns .sn-chart__value {
     visibility: hidden;
   }
+}
+
+/* Destaque: uma barra na cor de ação, as outras neutras. */
+.sn-chart--focus .sn-chart__bar {
+  background: var(--sn-color-surface-hover);
+}
+.sn-chart--focus .sn-chart__value {
+  color: var(--sn-color-text-dim);
+  font-weight: 600;
+}
+.sn-chart--focus [data-hot] .sn-chart__bar {
+  background: var(--sn-color-accent);
+}
+.sn-chart--focus [data-hot] .sn-chart__value {
+  color: var(--sn-color-text);
+  font-weight: 700;
 }

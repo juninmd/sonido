@@ -16,6 +16,8 @@ export interface BarChartProps {
   /** `columns` (vertical) ou `bars` (horizontal). */
   orientation?: "columns" | "bars";
   height?: number;
+  /** Rótulo da barra em destaque: as outras ficam neutras, para o olho ir direto nela. */
+  highlight?: string;
   /** Carregando: mostra o esqueleto no lugar do conteúdo. */
   loading?: boolean;
   /** Erro ao carregar: `true` ou o texto do erro. */
@@ -34,6 +36,7 @@ export function BarChart({
   format = String,
   orientation = "columns",
   height = 160,
+  highlight,
   loading,
   error,
   onRetry,
@@ -51,12 +54,17 @@ export function BarChart({
       className={className}
     >
       <figure
-        className={cx("sn-chart", `sn-chart--${orientation}`, className)}
+        className={cx("sn-chart", `sn-chart--${orientation}`, highlight !== undefined && "sn-chart--focus", className)}
         style={{ ["--sn-chart-h" as string]: `${height}px` }}
       >
         <div className="sn-chart__plot" aria-hidden>
           {data.map((d) => (
-            <div key={d.label} className="sn-chart__item" data-tip={`${d.label}: ${format(d.value)}`}>
+            <div
+              key={d.label}
+              className="sn-chart__item"
+              data-hot={highlight === d.label || undefined}
+              data-tip={`${d.label}: ${format(d.value)}`}
+            >
               <div className="sn-chart__track">
                 <div className="sn-chart__bar" style={{ ["--sn-v" as string]: d.value / max }} />
               </div>

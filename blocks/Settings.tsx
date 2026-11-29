@@ -10,7 +10,6 @@ import {
   ThemeSwitcher,
 } from "@juninmd/sonido";
 import { useState } from "react";
-import { Icon } from "./icons";
 import "./blocks.css";
 
 export interface SettingsProps {
@@ -35,12 +34,7 @@ export function Settings({ onSave, onDeleteAccount }: SettingsProps) {
   return (
     <div className="sn-blk">
       <div className="sn-blk-settings">
-        <PageHeader
-          titleAs="h1"
-          icon={<Icon name="gear" />}
-          title="Configurações"
-          description="Sua conta, avisos e aparência."
-        />
+        <PageHeader variant="plain" titleAs="h1" title="Configurações" description="Sua conta, avisos e aparência." />
         <Tabs
           label="Seções das configurações"
           value={tab}

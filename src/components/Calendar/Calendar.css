@@ -2,6 +2,7 @@
   display: grid;
   gap: var(--sn-space-2);
   width: max-content;
+  max-width: 100%;
   color: var(--sn-color-text);
   font-family: var(--sn-font);
 }
@@ -43,8 +44,8 @@
   padding: 0;
 }
 .sn-calendar__day {
-  width: 44px;
-  height: 44px;
+  width: clamp(36px, 10.5vw, 44px);
+  height: clamp(36px, 10.5vw, 44px);
   border: 0;
   border-radius: var(--sn-radius-sm);
   background: transparent;

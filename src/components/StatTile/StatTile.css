@@ -8,7 +8,7 @@
   min-width: 0;
   min-height: 80px;
   padding: var(--sn-space-4);
-  border: 1px solid color-mix(in srgb, var(--sn-st-c) 30%, var(--sn-color-border));
+  border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius);
   background: var(--sn-st-bg);
   color: var(--sn-color-text);
@@ -29,9 +29,6 @@
 }
 .sn-stattile[data-tone="info"] {
   --sn-st-c: var(--sn-color-info);
-}
-.sn-stattile:not([data-tone="neutral"]) {
-  --sn-st-bg: color-mix(in srgb, var(--sn-st-c) 10%, var(--sn-color-surface));
 }
 .sn-stattile__label {
   display: flex;

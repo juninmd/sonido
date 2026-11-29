@@ -35,9 +35,12 @@ const story = (name: string, src: string, render: () => React.ReactElement): Sto
 });
 
 export const Painel = story("dashboard", dashboardSrc, () => <Dashboard />);
+export const PainelErro = story("dashboard", dashboardSrc, () => <Dashboard status="error" />);
+export const PainelCarregando = story("dashboard", dashboardSrc, () => <Dashboard status="loading" />);
 export const Entrar = story("login", loginSrc, () => <Login />);
 export const CheckoutComPix = story("checkout-pix", checkoutSrc, () => <CheckoutPix />);
 export const Configuracoes = story("settings", settingsSrc, () => <Settings />);
 export const Clientes = story("customers", customersSrc, () => <Customers />);
 export const Precos = story("pricing", pricingSrc, () => <Pricing />);
+export const ClientesComErro = story("customers", customersSrc, () => <Customers status="error" />);
 export const Pagina404 = story("not-found", notFoundSrc, () => <NotFound path="/loja/produto-antigo" />);

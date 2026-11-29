@@ -4,7 +4,9 @@
   display: grid;
   gap: var(--sn-space-1-5);
   width: max-content;
-  min-width: 160px;
+  min-width: min(160px, 100%);
+  max-width: min(100%, 42ch);
+  box-sizing: border-box;
   padding: var(--sn-space-2-5) var(--sn-space-3) var(--sn-space-3);
   border: 1px solid var(--sn-glass-edge);
   border-radius: var(--sn-radius-lg);

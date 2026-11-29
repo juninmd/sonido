@@ -20,6 +20,8 @@ export interface PageHeaderProps {
   titleAs?: "h1" | "h2";
   /** Lavada radial do acento + brilho no ícone (PageHero do mika). */
   accent?: boolean;
+  /** `plain` tira a caixa (borda, fundo e respiro): o cabeçalho fica no fluxo da página. */
+  variant?: "card" | "plain";
   className?: string;
 }
 
@@ -36,10 +38,19 @@ export function PageHeader({
   children,
   titleAs: Title = "h2",
   accent = false,
+  variant = "card",
   className,
 }: PageHeaderProps) {
   return (
-    <section className={cx("sn-pagehead", accent && "sn-pagehead--accent", className)} aria-label={title}>
+    <section
+      className={cx(
+        "sn-pagehead",
+        accent && "sn-pagehead--accent",
+        variant === "plain" && "sn-pagehead--plain",
+        className,
+      )}
+      aria-label={title}
+    >
       <div className="sn-pagehead__top">
         <div className="sn-pagehead__id">
           {leading}
