@@ -1,0 +1,34 @@
+{
+  "$comment": "Manifesto dos blocos. A CLI (sonido add) e o servidor MCP leem este arquivo.",
+  "blocks": [
+    {
+      "name": "dashboard",
+      "title": "Painel de vendas",
+      "description": "Navegação lateral, indicadores, gráfico da semana, tendência e tabela dos últimos pedidos.",
+      "file": "Dashboard.tsx",
+      "export": "Dashboard"
+    },
+    {
+      "name": "login",
+      "title": "Entrar",
+      "description": "Tela de login com validação no envio, lembrar de mim, esqueci a senha e carregamento no botão.",
+      "file": "Login.tsx",
+      "export": "Login"
+    },
+    {
+      "name": "checkout-pix",
+      "title": "Checkout com Pix",
+      "description": "Checkout em 3 passos: nome e CPF validado, cobrança Pix (BR Code com CRC16) e confirmação.",
+      "file": "CheckoutPix.tsx",
+      "export": "CheckoutPix"
+    },
+    {
+      "name": "settings",
+      "title": "Configurações",
+      "description": "Perfil, notificações, aparência com os 8 temas e zona de perigo com confirmação.",
+      "file": "Settings.tsx",
+      "export": "Settings"
+    }
+  ],
+  "shared": ["icons.tsx", "blocks.css"]
+}

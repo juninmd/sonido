@@ -4,17 +4,18 @@ Guia para agentes (Claude Code, Codex, etc.) que trabalham no **Sonido**, o desi
 
 ## Comandos
 
-| Objetivo                       | Comando                                          |
-| ------------------------------ | ------------------------------------------------ |
-| Instalar                       | `npm ci`                                         |
-| Documentação local (Storybook) | `npm run dev`                                    |
-| Tudo que o CI roda             | `npm run check` (lint, tipos, auditoria, testes) |
-| Build do pacote                | `npm run build`                                  |
-| Build da documentação          | `npm run build:docs`                             |
-| Catálogo para IA (registry)    | `npm run registry` (roda no build)               |
-| Servidor MCP local             | `npm run mcp` (depois do build)                  |
-| Relatório de acessibilidade    | `npm run a11y:report` (depois do build:docs)     |
-| Regressão visual               | `npm run test:visual` (depois do build:docs)     |
+| Objetivo                       | Comando                                           |
+| ------------------------------ | ------------------------------------------------- |
+| Instalar                       | `npm ci`                                          |
+| Documentação local (Storybook) | `npm run dev`                                     |
+| Tudo que o CI roda             | `npm run check` (lint, tipos, auditoria, testes)  |
+| Build do pacote                | `npm run build`                                   |
+| Build da documentação          | `npm run build:docs`                              |
+| Catálogo para IA (registry)    | `npm run registry` (roda no build)                |
+| Servidor MCP local             | `npm run mcp` (depois do build)                   |
+| Relatório de acessibilidade    | `npm run a11y:report` (depois do build:docs)      |
+| Regressão visual               | `npm run test:visual` (depois do build:docs)      |
+| CLI local                      | `node cli/sonido.mjs <comando>` (depois do build) |
 
 Rode `npm run check` antes de todo push.
 
@@ -27,6 +28,9 @@ Rode `npm run check` antes de todo push.
 - `scripts/audit.mjs`: auditoria do design system (`npm run audit:ds`).
 - `.claude/skills/`: skills `sonido-audit`, `sonido-a11y` e `sonido-component`.
 - `mcp/server.mjs`: servidor MCP sem dependências (`bin: sonido-mcp`). Lê `dist/registry.json`, gerado por `scripts/build-registry.mjs` a partir dos tipos e das histórias: documente props com JSDoc, que viram a resposta do `get_component`.
+- `blocks/`: telas prontas (`blocks.json` é o manifesto). Importam só de `"@juninmd/sonido"` (alias para `src/index.ts` no Vite e no tsconfig), `react` e `./icons`, porque a CLI copia o arquivo como está para o app de quem usa. CSS em `blocks.css`, com classes `sn-blk-*`.
+- `cli/sonido.mjs`: CLI sem dependências (`bin: sonido`): `init`, `add`, `list`, `theme`, `tokens`, `mcp`.
+- `scripts/build-tokens.mjs`: gera `dist/tokens.json` (DTCG) e `dist/tailwind.css` a partir de `tokens.css`.
 - `visual/`: regressão visual com Playwright; imagens de referência em `visual/__screenshots__`, geradas no CI (imagem oficial do Playwright). Para regenerar, commit com `[visual:update]` na mensagem.
 - Textos internos dos componentes vêm de `useSonido().messages` (`SonidoProvider`), não de strings fixas. Prefira propriedades lógicas (`inset-inline-*`, `padding-inline-*`) para funcionar em RTL.
 

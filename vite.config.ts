@@ -1,9 +1,15 @@
 /// <reference types="vitest/config" />
+
+import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react()],
+  // Os blocos importam "@juninmd/sonido" como no app de quem copia; aqui aponta para o código-fonte.
+  resolve: {
+    alias: [{ find: /^@juninmd\/sonido$/, replacement: fileURLToPath(new URL("./src/index.ts", import.meta.url)) }],
+  },
   // public/ é da documentação (llms.txt, registry); não vai para o pacote.
   publicDir: false,
   build: {

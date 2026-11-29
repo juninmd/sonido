@@ -148,6 +148,25 @@ for (const c of components) {
   if (main) Object.assign(c, { group: main.group, docs: main.docs });
 }
 
+const registryNames = new Set(components.map((c) => c.name));
+// ---- Blocos: telas prontas copiáveis --------------------------------------------------------
+const BLK = join(ROOT, "blocks");
+const blockManifest = JSON.parse(readFileSync(join(BLK, "blocks.json"), "utf8"));
+const blocks = blockManifest.blocks.map((b) => {
+  const source = readFileSync(join(BLK, b.file), "utf8");
+  const uses = [
+    ...new Set(
+      [...source.matchAll(/import \{([^}]*)\} from "@juninmd\/sonido"/g)].flatMap((m) =>
+        m[1]
+          .split(",")
+          .map((x) => x.trim().replace(/^type\s+/, ""))
+          .filter((x) => /^[A-Z]/.test(x) && registryNames.has(x)),
+      ),
+    ),
+  ];
+  return { ...b, add: `npx @juninmd/sonido add ${b.name}`, uses, source };
+});
+
 const registry = {
   name: pkg.name,
   version: pkg.version,
@@ -161,6 +180,7 @@ const registry = {
   tones: ["accent", "violet", "aqua", "gold", "success", "warning", "danger", "info", "neutral"],
   components: components.sort((a, b) => a.name.localeCompare(b.name)),
   utilities: utilities.sort((a, b) => a.name.localeCompare(b.name)),
+  blocks: blocks.map(({ source, ...b }) => b),
   tokens: themes,
 };
 
@@ -180,7 +200,12 @@ const short = [
   "",
   `Instale com \`${registry.install}\`, importe \`@juninmd/sonido/styles.css\` uma vez e use os componentes.`,
   'Temas por atributo: `<html data-theme="light">`. Tokens CSS `--sn-*`. Idioma e RTL: `<SonidoProvider locale="en-US" dir="rtl">`.',
-  "Servidor MCP para agentes: `npx -y -p @juninmd/sonido sonido-mcp`.",
+  "Servidor MCP para agentes: `npx -y -p @juninmd/sonido sonido-mcp`. CLI: `npx @juninmd/sonido init | add <bloco> | theme <#hex> | tokens`.",
+  'Tokens para Figma (W3C DTCG): `@juninmd/sonido/tokens.json`. Tailwind v4: `@import "@juninmd/sonido/tailwind.css"`.',
+  "",
+  "## Blocos (telas prontas)",
+  "",
+  ...blocks.map((b) => `- ${b.title} (\`${b.add}\`): ${b.description} Usa ${b.uses.join(", ")}.`),
   "",
   `- [Catálogo completo para LLMs](${HOME}/llms-full.txt): props e exemplo de cada componente`,
   `- [Registry JSON](${HOME}/registry.json): compatível com \`npx shadcn add ${HOME}/r/<nome>.json\``,
@@ -197,6 +222,18 @@ const full = [
   short,
   "---",
   "",
+  ...blocks.flatMap((b) => [
+    `## Bloco: ${b.title}`,
+    "",
+    b.description,
+    "",
+    b.add,
+    "",
+    "```tsx",
+    b.source.trim(),
+    "```",
+    "",
+  ]),
   ...registry.components.flatMap((c) => [
     `## ${c.name}`,
     "",
@@ -237,6 +274,34 @@ for (const c of registry.components.filter((x) => x.example)) {
   const { files, ...rest } = item;
   items.push({ ...rest, files: files.map(({ content, ...f }) => f) });
 }
+const shared = blockManifest.shared.map((f) => ({
+  path: `components/sonido/blocks/${f}`,
+  type: f.endsWith(".css") ? "registry:file" : "registry:component",
+  target: `components/sonido/blocks/${f}`,
+  content: readFileSync(join(BLK, f), "utf8"),
+}));
+for (const b of blocks) {
+  const item = {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: `block-${b.name}`,
+    type: "registry:block",
+    title: b.title,
+    description: b.description,
+    dependencies: [pkg.name],
+    files: [
+      {
+        path: `components/sonido/blocks/${b.file}`,
+        type: "registry:component",
+        target: `components/sonido/blocks/${b.file}`,
+        content: b.source,
+      },
+      ...shared,
+    ],
+  };
+  writeFileSync(join(pub, "r", `${item.name}.json`), JSON.stringify(item, null, 2));
+  const { files, ...rest } = item;
+  items.push({ ...rest, files: files.map(({ content, ...f }) => f) });
+}
 writeFileSync(
   join(pub, "registry.json"),
   JSON.stringify(
@@ -247,5 +312,5 @@ writeFileSync(
 );
 
 console.log(
-  `registry: ${registry.components.length} componentes, ${registry.utilities.length} utilitários, ${Object.keys(themes).length} temas, ${items.length} itens shadcn`,
+  `registry: ${registry.components.length} componentes, ${registry.utilities.length} utilitários, ${Object.keys(themes).length} temas, ${blocks.length} blocos, ${items.length} itens shadcn`,
 );

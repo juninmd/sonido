@@ -28,6 +28,8 @@
 | 🤖 **AI-native**            | MCP server, `llms.txt` and a shadcn-compatible registry, so agents write correct Sonido code.    |
 | 🌎 **Global, Brazil-first** | Built-in pt, en and es strings, RTL, plus CPF/CNPJ/ZIP masks and Pix payments.                   |
 | 📦 **Light**                | React is the only dependency. ESM, tree-shakeable, one CSS file, `"use client"` for Next.js RSC. |
+| 🧱 **Ready-made screens**   | Dashboard, login, Pix checkout and settings: `npx @juninmd/sonido add dashboard`.                |
+| 🎛️ **Figma and Tailwind**   | W3C DTCG tokens (Tokens Studio) and a Tailwind v4 `@theme` that follows the active theme.        |
 
 ## Get started
 
@@ -52,6 +54,21 @@ export function App() {
 ```
 
 Add `class="sn-body"` to `<body>` to inherit the theme's font, color and background.
+
+## Blocks and CLI
+
+<img src=".github/assets/blocks.png" alt="Sonido blocks: sales dashboard, login, Pix checkout and settings, in different themes and on mobile" width="100%" />
+
+```bash
+npx @juninmd/sonido init                  # creates src/sonido.tsx with provider, styles and theme
+npx @juninmd/sonido add dashboard login   # copies screens into src/blocks: the code is yours
+npx @juninmd/sonido theme "#0ea5e9"       # brand theme with AA contrast
+npx @juninmd/sonido tokens --format dtcg --out tokens.json
+```
+
+Blocks are also on the shadcn registry (`npx shadcn add https://juninmd.github.io/sonido/r/block-login.json`) and in the MCP server (`get_block`).
+
+**Tailwind v4:** `@import "@juninmd/sonido/tailwind.css";` enables `bg-sn-surface`, `text-sn-text-dim`, `rounded-sn` and friends, mapped to the `--sn-*` variables. **Figma:** `@juninmd/sonido/tokens.json` is W3C DTCG, one set per theme.
 
 ## For AI agents
 

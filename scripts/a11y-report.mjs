@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Relatório de acessibilidade publicado: axe-core (WCAG 2.1 A/AA) em toda história *--exemplo × 8 temas.
+// Relatório de acessibilidade publicado: axe-core (WCAG 2.1 A/AA) em toda história *--exemplo e todo bloco × 8 temas.
 // Gera docs/a11y.md (no repositório) e public/a11y.json (na documentação). Sai com erro se houver violação.
 // Pré-requisito: npm run build:docs
 import { spawn } from "node:child_process";
@@ -25,7 +25,7 @@ await new Promise((r) => srv.stdout.once("data", r));
 
 const index = JSON.parse(readFileSync(join(ROOT, "storybook-static/index.json"), "utf8"));
 const stories = Object.values(index.entries)
-  .filter((e) => e.type === "story" && e.id.endsWith("--exemplo"))
+  .filter((e) => e.type === "story" && (e.id.endsWith("--exemplo") || e.id.startsWith("blocos-")))
   .filter((e) => !only || only.some((o) => e.id.startsWith(o)));
 const axe = readFileSync(join(ROOT, "node_modules/axe-core/axe.min.js"), "utf8");
 
@@ -33,7 +33,7 @@ const browser = await chromium.launch();
 const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1100, height: 800 } });
 const results = [];
 for (const s of stories) {
-  const row = { id: s.id, title: s.title, themes: {} };
+  const row = { id: s.id, title: s.id.startsWith("blocos-") ? `Bloco: ${s.name}` : s.title, themes: {} };
   for (const theme of THEMES) {
     const page = await ctx.newPage();
     await page.goto(`http://localhost:${PORT}/iframe.html?id=${s.id}&globals=theme:${theme}&viewMode=story`);
@@ -66,9 +66,9 @@ const md = [
   "",
   `Gerado em ${date} por \`npm run a11y:report\`: axe-core ${JSON.parse(readFileSync(join(ROOT, "node_modules/axe-core/package.json"), "utf8")).version}, tags wcag2a, wcag2aa e wcag21aa (as mesmas da skill sonido-a11y), com movimento reduzido.`,
   "",
-  `**${results.length} componentes × ${THEMES.length} temas = ${total} verificações. ${failing.length ? `${failing.length} componente(s) com violação.` : "Zero violações."}**`,
+  `**${results.length} componentes e blocos × ${THEMES.length} temas = ${total} verificações. ${failing.length ? `${failing.length} componente(s) com violação.` : "Zero violações."}**`,
   "",
-  `| Componente | ${THEMES.join(" | ")} |`,
+  `| Componente ou bloco | ${THEMES.join(" | ")} |`,
   `| --- | ${THEMES.map(() => ":-:").join(" | ")} |`,
   ...results.map(
     (r) =>

@@ -31,6 +31,8 @@ Escuro por padrão, vidro sobre um fundo atmosférico, cor com função e movime
 | 📦 **Leve**                 | Sem dependências além do React. ESM, tree-shakeable, CSS em um arquivo. Pronto para Next (RSC).   |
 | 🤖 **Feito para IA**        | Servidor MCP, `llms.txt` e registry compatível com o shadcn: o agente gera código Sonido certo.   |
 | 🌎 **Brasil primeiro**      | Máscaras e validação de CPF, CNPJ, CEP e telefone, Pix copia e cola. i18n (pt, en, es) e RTL.     |
+| 🧱 **Telas prontas**        | Painel, login, checkout com Pix e configurações: `npx @juninmd/sonido add dashboard`.             |
+| 🎛️ **Figma e Tailwind**     | Tokens no formato W3C DTCG (Tokens Studio) e um `@theme` do Tailwind v4 que segue o tema ativo.   |
 
 ## Começar
 
@@ -58,6 +60,31 @@ export function Licao() {
 Coloque `class="sn-body"` no `<body>` para herdar fonte, cor e fundo do tema.
 
 > 💡 Não sabe qual componente usar? Abra a [documentação](https://juninmd.github.io/sonido/), edite o exemplo e clique em **Copiar código**.
+
+## Telas prontas e CLI
+
+<img src=".github/assets/blocks.png" alt="Os quatro blocos do Sonido: painel de vendas, login, checkout com Pix e configurações, em temas diferentes e no celular" width="100%" />
+
+```bash
+npx @juninmd/sonido init                  # cria src/sonido.tsx com provider, estilos e tema
+npx @juninmd/sonido add dashboard login   # copia as telas para src/blocks: o código vira seu
+npx @juninmd/sonido theme "#0ea5e9"       # tema da sua marca com contraste AA
+npx @juninmd/sonido tokens --format tailwind --out src/sonido-tailwind.css
+```
+
+| Bloco          | O que tem                                                                          |
+| -------------- | ---------------------------------------------------------------------------------- |
+| `dashboard`    | Navegação lateral, indicadores, receita por dia, tendência e últimos pedidos       |
+| `login`        | Validação no envio, lembrar de mim, esqueci a senha e carregamento no botão        |
+| `checkout-pix` | 3 passos: nome e CPF validado, cobrança Pix (BR Code com CRC16) e confirmação      |
+| `settings`     | Perfil, notificações, aparência com os 8 temas e exclusão de conta com confirmação |
+
+Os blocos só usam componentes e tokens do Sonido, então seguem o tema, o idioma e o RTL. Também saem no registry do shadcn (`npx shadcn add https://juninmd.github.io/sonido/r/block-dashboard.json`) e no MCP (`get_block`). Cada um passa pelo axe nos 8 temas e tem [captura no desktop e no celular](docs/blocos.md).
+
+## Figma e Tailwind
+
+- **Figma:** `@juninmd/sonido/tokens.json` está no formato W3C DTCG, com um conjunto por tema. Importe no Tokens Studio ou converta com o Style Dictionary.
+- **Tailwind v4:** `@import "@juninmd/sonido/tailwind.css";` depois do `tailwindcss` libera `bg-sn-surface`, `text-sn-text-dim`, `rounded-sn`, `shadow-sn-card` e `font-sn-display`. As classes apontam para as variáveis `--sn-*`, então trocam junto com o `data-theme`.
 
 ## Componentes
 
@@ -111,6 +138,8 @@ O Sonido entrega o catálogo real (props, tipos, exemplos e tokens) para o seu a
 | `get_component`     | Props com tipo e obrigatoriedade, import e exemplo pronto                    |
 | `list_components`   | Catálogo por grupo                                                           |
 | `get_tokens`        | Tokens `--sn-*` de qualquer um dos 8 temas                                   |
+| `list_blocks`       | Telas prontas para partir delas em vez de montar do zero                     |
+| `get_block`         | Código completo de um bloco, com ícones e CSS                                |
 | `create_theme`      | Tema a partir de uma cor, com contraste AA garantido                         |
 | `validate_usage`    | Revisa o TSX gerado: import inexistente, prop obrigatória faltando, cor crua |
 

@@ -65,6 +65,9 @@ describe("servidor MCP", () => {
       call(6, "get_component", { name: "Botao" }),
       call(7, "get_tokens", { theme: "light", filter: "--sn-color-accent" }),
       { id: 8, method: "nao/existe" },
+      call(9, "list_blocks", {}),
+      call(10, "get_block", { name: "checkout-pix" }),
+      { id: 11, method: "resources/read", params: { uri: "sonido://block/login" } },
     ]);
     expect(r[1].result.serverInfo.name).toBe("sonido");
     expect(r[2].result.tools.map((t: { name: string }) => t.name)).toEqual([
@@ -72,6 +75,8 @@ describe("servidor MCP", () => {
       "get_component",
       "search_components",
       "get_tokens",
+      "list_blocks",
+      "get_block",
       "create_theme",
       "validate_usage",
     ]);
@@ -83,5 +88,10 @@ describe("servidor MCP", () => {
     expect(r[6].result.isError).toBe(true);
     expect(r[7].result.content[0].text).toMatch(/^--sn-color-accent: #/);
     expect(r[8].error.code).toBe(-32601);
+    expect(r[9].result.content[0].text).toContain("npx @juninmd/sonido add");
+    const block = r[10].result.content[0].text;
+    expect(block).toContain("export function CheckoutPix(");
+    expect(block).toContain("## icons.tsx");
+    expect(r[11].result.contents[0].text).toContain("export function Login(");
   });
 });
