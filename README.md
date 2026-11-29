@@ -66,22 +66,26 @@ Coloque `class="sn-body"` no `<body>` para herdar fonte, cor e fundo do tema.
 <img src=".github/assets/blocks.png" alt="Os quatro blocos do Sonido: painel de vendas, login, checkout com Pix e configurações, em temas diferentes e no celular" width="100%" />
 
 ```bash
-npx @juninmd/sonido init --theme auto     # cria src/sonido.tsx; auto segue o claro/escuro do sistema
+npx @juninmd/sonido init --theme auto     # cria src/sonido.tsx e components.json; auto segue o claro/escuro do sistema
 npx @juninmd/sonido add dashboard login   # copia as telas para src/blocks: o código vira seu
+npx @juninmd/sonido add button dialog     # copia componentes (e dependências) para components/ui
 npx @juninmd/sonido theme "#0ea5e9"       # tema da sua marca com contraste AA
 npx @juninmd/sonido tokens --format tailwind --out src/sonido-tailwind.css
 npx @juninmd/sonido lint src              # confere a UI: espaço, texto, alvos, enfeites, overflow
 ```
 
-| Bloco          | O que tem                                                                          |
-| -------------- | ---------------------------------------------------------------------------------- |
-| `dashboard`    | Navegação lateral, indicadores, receita por dia, tendência e últimos pedidos       |
-| `login`        | Validação no envio, lembrar de mim, esqueci a senha e carregamento no botão        |
-| `checkout-pix` | 3 passos: nome e CPF validado, cobrança Pix (BR Code com CRC16) e confirmação      |
-| `settings`     | Perfil, notificações, aparência com os 8 temas e exclusão de conta com confirmação |
-| `customers`    | Busca sem acento, filtro por plano, tabela ordenável, paginação e estado vazio     |
-| `pricing`      | Planos com ciclo mensal ou anual, desconto e plano em destaque                     |
-| `not-found`    | Página 404 com o endereço procurado e dois caminhos de volta                       |
+| Bloco               | O que tem                                                                          |
+| ------------------- | ---------------------------------------------------------------------------------- |
+| `dashboard`         | Navegação lateral, indicadores, receita por dia, tendência e últimos pedidos       |
+| `login`             | Validação no envio, lembrar de mim, esqueci a senha e carregamento no botão        |
+| `checkout-pix`      | 3 passos: nome e CPF validado, cobrança Pix (BR Code com CRC16) e confirmação      |
+| `settings`          | Perfil, notificações, aparência com os 8 temas e exclusão de conta com confirmação |
+| `customers`         | Busca sem acento, filtro por plano, tabela ordenável, paginação e estado vazio     |
+| `pricing`           | Planos com ciclo mensal ou anual, desconto e plano em destaque                     |
+| `not-found`         | Página 404 com o endereço procurado e dois caminhos de volta                       |
+| `data-table-recipe` | Busca, filtros, colunas visíveis, seleção em lote e paginação com `useDataTable`   |
+
+O `components.json` define onde os componentes copiados ficam (`aliases`), o prefixo das classes (`prefix`) e se o código sai em TypeScript (`tsx`).
 
 Os blocos só usam componentes e tokens do Sonido, então seguem o tema, o idioma e o RTL. Também saem no registry do shadcn (`npx shadcn add https://juninmd.github.io/sonido/r/block-dashboard.json`) e no MCP (`get_block`). Cada um passa pelo axe nos 8 temas e tem [captura no desktop e no celular](docs/blocos.md).
 

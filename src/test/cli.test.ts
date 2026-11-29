@@ -54,7 +54,7 @@ describe("CLI sonido", () => {
 
   it("lista os blocos e mostra a ajuda", () => {
     expect(run(ROOT, "list").stdout).toContain("checkout-pix");
-    expect(run(ROOT, "--help").stdout).toContain("add <bloco...>");
+    expect(run(ROOT, "--help").stdout).toContain("add <nome...>");
   });
 
   it("init cria o provider e add copia os blocos sem sobrescrever", () => {

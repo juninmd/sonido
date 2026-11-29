@@ -1,5 +1,15 @@
-import { type AnchorHTMLAttributes, type ButtonHTMLAttributes, forwardRef, type ReactNode, type Ref } from "react";
+import {
+  type AnchorHTMLAttributes,
+  type ButtonHTMLAttributes,
+  cloneElement,
+  forwardRef,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+  type Ref,
+} from "react";
 import { cx } from "../../utils/cx";
+import { Slot } from "../../utils/Slot";
 import { Spinner } from "../Spinner";
 import "./Button.css";
 
@@ -24,6 +34,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   target?: AnchorHTMLAttributes<HTMLAnchorElement>["target"];
   rel?: string;
   download?: AnchorHTMLAttributes<HTMLAnchorElement>["download"];
+  /**
+   * Passa o visual e o comportamento para o único filho em vez de renderizar o próprio botão.
+   * Ex.: `<Button asChild><Link href="/docs">Docs</Link></Button>` vira um link do Next com cara de botão.
+   */
+  asChild?: boolean;
 }
 
 /** Botão base do Sonido. Para ícone sozinho, use `size="icon"` e `aria-label`. */
@@ -44,6 +59,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
     target,
     rel,
     download,
+    asChild = false,
     ...rest
   },
   ref,
@@ -63,6 +79,29 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
       {iconEnd}
     </>
   );
+  if (asChild && isValidElement(children)) {
+    const child = children as ReactElement<{ children?: ReactNode }>;
+    const { type: _type, ...slotRest } = { type, ...rest };
+    return (
+      <Slot
+        ref={ref as Ref<HTMLElement>}
+        className={classes}
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || loading || undefined}
+        {...(slotRest as object)}
+      >
+        {cloneElement(
+          child,
+          undefined,
+          <>
+            {loading ? <Spinner size={16} /> : iconStart}
+            {child.props.children != null && <span className="sn-button__label">{child.props.children}</span>}
+            {iconEnd}
+          </>,
+        )}
+      </Slot>
+    );
+  }
   if (href != null) {
     const inert = disabled || loading;
     return (

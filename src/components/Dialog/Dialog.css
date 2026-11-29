@@ -80,3 +80,18 @@
     transform: translateX(100%);
   }
 }
+
+/* Partes (Dialog.Content): o X fica no canto e o cabeçalho empilha título e descrição. */
+.sn-dialog__panel:has(> .sn-dialog__close--corner) {
+  position: relative;
+}
+.sn-dialog__close--corner {
+  position: absolute;
+  inset-block-start: var(--sn-space-4);
+  inset-inline-end: var(--sn-space-4);
+}
+.sn-dialog__heading {
+  display: grid;
+  gap: var(--sn-space-1);
+  padding-inline-end: var(--sn-hit); /* sonido-lint-ignore: espaço do botão fechar */
+}

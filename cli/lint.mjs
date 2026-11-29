@@ -37,7 +37,9 @@ const RULES = [
     id: "min-font-size",
     level: "error",
     test: (src, isCss) => {
-      const re = isCss ? /font-size:\s*(\d+(?:\.\d+)?)(px|rem)/g : /fontSize:\s*"?(\d+(?:\.\d+)?)(px|rem)?"?/g;
+      const re = isCss
+        ? /font(?:-size)?:[^;{}]*?(?<![\w.-])(\d+(?:\.\d+)?)(px|rem)(?=[\s;/]|$)/g
+        : /fontSize:\s*"?(\d+(?:\.\d+)?)(px|rem)?"?/g;
       return [...src.matchAll(re)]
         .filter((m) => (m[2] === "rem" ? +m[1] * 16 : +m[1]) < 13)
         .map((m) => ({
@@ -128,7 +130,9 @@ const RULES = [
     id: "fixed-width",
     level: "warn",
     test: (src, isCss) => {
-      const re = isCss ? /(?<![-\w])(width|min-width):\s*(\d{3,})px/g : /\b(width|minWidth):\s*"?(\d{3,})(px)?"?/g;
+      const re = isCss
+        ? /(?<![-\w(])(width|min-width):\s*(\d{3,})px(?!\s*\))/g
+        : /(?<![-\w(])(width|minWidth):\s*"?(\d{3,})(px)?"?(?!\s*\))/g;
       return [...src.matchAll(re)]
         .filter((m) => +m[2] > 360)
         .map((m) => ({
@@ -144,7 +148,7 @@ const RULES = [
       if (isCss) return [];
       const out = [];
       let depth = 0;
-      for (const m of src.matchAll(/<Card\b((?:=>|[^>])*?)(\/?)>|<\/Card>/g)) {
+      for (const m of src.matchAll(/<Card(?![.\w])((?:=>|[^>])*?)(\/?)>|<\/Card>/g)) {
         if (m[0] === "</Card>") depth = Math.max(0, depth - 1);
         else if (!m[2]) {
           if (depth > 0)

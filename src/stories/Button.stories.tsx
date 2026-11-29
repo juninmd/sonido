@@ -61,6 +61,12 @@ const code = `function Demo() {
           Excluir
         </Button>
       </Stack>
+      <Stack direction="row" gap="md" align="center" wrap>
+        {/* asChild: o visual e o comportamento vão para o filho (aqui um <a>; no Next, o <Link>). */}
+        <Button asChild variant="primary" iconEnd={<Icon name="play" />}>
+          <a href="#docs">Ler a documentação</a>
+        </Button>
+      </Stack>
     </Stack>
   );
 }
@@ -75,7 +81,7 @@ const meta: Meta<typeof Button> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Botão base para toda ação. Use um \`primary\` por área; \`press\` dá a sombra tátil para CTAs de jogo/lição; \`loading\` desabilita e anuncia \`aria-busy\`. Combine com \`burst()\` para celebrar uma conquista. Com \`href\` (e \`target\`, \`rel\`, \`download\`) vira um \`<a>\` com o mesmo visual; desabilitado ou carregando, perde o \`href\` e ganha \`aria-disabled\`.`,
+        component: `Com \`asChild\`, o Button passa classes, eventos e ref para o único filho, sem criar outro elemento: \`<Button asChild><Link href="/docs">Docs</Link></Button>\` vira um link do seu router com cara de botão. Botão base para toda ação. Use um \`primary\` por área; \`press\` dá a sombra tátil para CTAs de jogo/lição; \`loading\` desabilita e anuncia \`aria-busy\`. Combine com \`burst()\` para celebrar uma conquista. Com \`href\` (e \`target\`, \`rel\`, \`download\`) vira um \`<a>\` com o mesmo visual; desabilitado ou carregando, perde o \`href\` e ganha \`aria-disabled\`.`,
       },
     },
   },

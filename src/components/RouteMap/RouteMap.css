@@ -83,7 +83,7 @@
 }
 .sn-map__pin > text {
   fill: var(--sn-color-on-accent);
-  font: 700 3px / 1 var(--sn-font);
+  font: 700 3px / 1 var(--sn-font); /* sonido-lint-ignore: unidade do viewBox */
   pointer-events: none;
 }
 .sn-map__pin:hover > path,

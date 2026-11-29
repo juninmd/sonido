@@ -3,6 +3,7 @@
 export { CheckoutPix, type CheckoutPixProps } from "./CheckoutPix";
 export { type Customer, Customers, type CustomersProps } from "./Customers";
 export { Dashboard, type DashboardProps } from "./Dashboard";
+export { type ComponentRow, DataTableRecipe, type DataTableRecipeProps } from "./DataTableRecipe";
 export { Login, type LoginProps } from "./Login";
 export { NotFound, type NotFoundProps } from "./NotFound";
 export { Pricing, type PricingPlan, type PricingProps } from "./Pricing";

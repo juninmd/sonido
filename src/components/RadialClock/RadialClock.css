@@ -37,17 +37,17 @@
 }
 .sn-rclock__label {
   fill: var(--sn-color-text-faint);
-  font: 600 3.6px var(--sn-font);
+  font: 600 3.6px var(--sn-font); /* sonido-lint-ignore: unidade do viewBox, escala com o relógio */
   font-variant-numeric: tabular-nums;
 }
 .sn-rclock__center {
   fill: var(--sn-color-text);
-  font: 800 9px var(--sn-font-display);
+  font: 800 9px var(--sn-font-display); /* sonido-lint-ignore: unidade do viewBox, escala com o relógio */
   letter-spacing: -0.03em;
 }
 .sn-rclock__sub {
   fill: var(--sn-color-text-dim);
-  font: 500 3.4px var(--sn-font);
+  font: 500 3.4px var(--sn-font); /* sonido-lint-ignore: unidade do viewBox */
   font-variant-numeric: tabular-nums;
 }
 .sn-rclock figcaption {

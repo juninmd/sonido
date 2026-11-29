@@ -1,12 +1,62 @@
 .sn-toasts {
   position: fixed;
-  inset-inline-end: max(20px, env(safe-area-inset-right, 0px));
-  bottom: max(20px, env(safe-area-inset-bottom, 0px));
   z-index: 60;
   display: grid;
-  gap: var(--sn-space-2);
   width: min(380px, calc(100vw - 40px));
   pointer-events: none;
+}
+/* Pilha: todos na mesma célula; o deslocamento vem do style de cada toast. */
+.sn-toasts > .sn-toast {
+  grid-area: 1 / 1;
+  align-self: end;
+  transition:
+    transform var(--sn-dur-slow) var(--sn-ease),
+    opacity var(--sn-dur-slow) var(--sn-ease);
+}
+.sn-toasts--top-right > .sn-toast,
+.sn-toasts--top-left > .sn-toast,
+.sn-toasts--top-center > .sn-toast {
+  align-self: start;
+}
+.sn-toast[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+/* Atrás da pilha fechada só aparece a borda; o conteúdo volta ao abrir. */
+.sn-toast > * {
+  transition: opacity var(--sn-dur) var(--sn-ease);
+}
+.sn-toast--behind > * {
+  opacity: 0;
+}
+.sn-toasts--open .sn-toast__drain {
+  animation-play-state: paused;
+}
+.sn-toasts--bottom-right {
+  inset-inline-end: max(20px, env(safe-area-inset-right, 0px));
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+}
+.sn-toasts--bottom-left {
+  inset-inline-start: max(20px, env(safe-area-inset-left, 0px));
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+}
+.sn-toasts--bottom-center {
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+}
+.sn-toasts--top-right {
+  inset-inline-end: max(20px, env(safe-area-inset-right, 0px));
+  top: max(20px, env(safe-area-inset-top, 0px));
+}
+.sn-toasts--top-left {
+  inset-inline-start: max(20px, env(safe-area-inset-left, 0px));
+  top: max(20px, env(safe-area-inset-top, 0px));
+}
+.sn-toasts--top-center {
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  top: max(20px, env(safe-area-inset-top, 0px));
 }
 .sn-toast {
   --sn-toast-c: var(--sn-gradient-signature);
@@ -38,6 +88,20 @@
 }
 .sn-toast--danger {
   --sn-toast-c: var(--sn-color-danger);
+}
+.sn-toast--info {
+  --sn-toast-c: var(--sn-color-info);
+}
+.sn-toast--warning {
+  --sn-toast-c: var(--sn-color-warning);
+}
+.sn-toast--loading {
+  --sn-toast-c: var(--sn-color-accent-2);
+}
+.sn-toast__ic {
+  flex: none;
+  display: grid;
+  color: var(--sn-toast-c);
 }
 .sn-toast__text {
   flex: 1;

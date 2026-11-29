@@ -49,6 +49,13 @@
       "description": "Página não encontrada com o endereço procurado, link para o início e botão de voltar.",
       "file": "NotFound.tsx",
       "export": "NotFound"
+    },
+    {
+      "name": "data-table-recipe",
+      "title": "Tabela de dados",
+      "description": "Receita de tabela com busca, filtro por status, ordenação, seleção com ação em massa, colunas visíveis e paginação.",
+      "file": "DataTableRecipe.tsx",
+      "export": "DataTableRecipe"
     }
   ],
   "shared": ["icons.tsx", "blocks.css"]

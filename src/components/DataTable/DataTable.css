@@ -95,3 +95,18 @@
 .sn-table__skeleton:nth-child(3n) .sn-table__bone {
   width: min(100%, 11rem);
 }
+
+/* Seleção (selected + onSelectedChange). */
+.sn-table__select {
+  width: 44px;
+}
+.sn-table__check {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--sn-color-accent);
+  cursor: pointer;
+}
+.sn-table__row--selected {
+  background: var(--sn-gradient-soft);
+}
