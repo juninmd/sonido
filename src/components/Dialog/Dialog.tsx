@@ -283,7 +283,7 @@ function DialogFooter({ className, ...rest }: HTMLAttributes<HTMLElement>) {
  *   <Dialog.Title/><Dialog.Description/></Dialog.Header>...<Dialog.Footer><Dialog.Close asChild/></Dialog.Footer>
  *   </Dialog.Content></Dialog>`.
  */
-export const Dialog = Object.assign(
+export const Dialog = /* @__PURE__ */ Object.assign(
   function Dialog(props: DialogProps) {
     return props.title === undefined ? <DialogRoot {...props} /> : <DialogClassic {...props} title={props.title} />;
   },

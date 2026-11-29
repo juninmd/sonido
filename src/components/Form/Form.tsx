@@ -276,4 +276,8 @@ function FormSubmit(props: ButtonProps) {
 }
 
 /** Formulário ligado ao `useForm`: `Form.Field`, `Form.Message` e `Form.Submit`. */
-export const Form = Object.assign(FormRoot, { Field: FormField, Message: FormMessage, Submit: FormSubmit });
+export const Form = /* @__PURE__ */ Object.assign(FormRoot, {
+  Field: FormField,
+  Message: FormMessage,
+  Submit: FormSubmit,
+});

@@ -250,7 +250,7 @@ function SidebarInset({ className, ...rest }: HTMLAttributes<HTMLElement>) {
  * `Sidebar.Footer`, `Sidebar.Trigger` e `Sidebar.Inset`. Recolhe para só ícones (Ctrl+B) e vira gaveta no celular.
  * Use dentro de `<SidebarProvider>`.
  */
-export const Sidebar = Object.assign(SidebarRoot, {
+export const Sidebar = /* @__PURE__ */ Object.assign(SidebarRoot, {
   Header: SidebarHeader,
   Content: SidebarContent,
   Group: SidebarGroup,

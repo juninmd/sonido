@@ -243,7 +243,7 @@ function DrawerDescription({ className, ...rest }: HTMLAttributes<HTMLParagraphE
   return <p className={cx("sn-drawer__desc", className)} {...rest} />;
 }
 
-export const Drawer = Object.assign(DrawerRoot, {
+export const Drawer = /* @__PURE__ */ Object.assign(DrawerRoot, {
   Trigger: DrawerTrigger,
   Content: DrawerContent,
   Handle: DrawerHandle,

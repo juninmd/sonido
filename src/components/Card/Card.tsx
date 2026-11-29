@@ -105,7 +105,7 @@ export function CardMedia({ src, alt = "", height = 120, className, style, child
  * Contêiner de conteúdo, montado em partes: `Card.Media`, `Card.Header`, `Card.Title`, `Card.Description`,
  * `Card.Body` e `Card.Footer` (também exportadas como `CardHeader`, `CardTitle`...). Use só as que precisar.
  */
-export const Card = Object.assign(CardRoot, {
+export const Card = /* @__PURE__ */ Object.assign(CardRoot, {
   Media: CardMedia,
   Header: CardHeader,
   Title: CardTitle,
