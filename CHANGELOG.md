@@ -1,3 +1,10 @@
+# [2.13.0](https://github.com/juninmd/sonido/compare/v2.12.0...v2.13.0) (2026-11-29)
+
+
+### Features
+
+* asChild, Sidebar, Drawer, gráficos, Form, receita de tabela, editor de tema e add por componente ([#28](https://github.com/juninmd/sonido/issues/28)) ([a3d1086](https://github.com/juninmd/sonido/commit/a3d1086285b1cddc0267b98cae06e64a608aecc7))
+
 # [2.12.0](https://github.com/juninmd/sonido/compare/v2.11.0...v2.12.0) (2026-11-29)
 
 
