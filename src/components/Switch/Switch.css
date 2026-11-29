@@ -32,7 +32,7 @@
   transition: transform var(--sn-dur) var(--sn-ease-spring);
 }
 .sn-switch__input:checked + .sn-switch__track {
-  background: var(--sn-gradient);
+  background: var(--sn-color-accent-solid, var(--sn-color-accent));
   border-color: transparent;
 }
 .sn-switch__input:checked + .sn-switch__track .sn-switch__thumb {

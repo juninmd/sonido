@@ -78,9 +78,9 @@
 .sn-badge--solid.sn-badge--violet {
   background: var(--sn-color-accent-2-solid);
 }
-/* Coral puro com branco não passa 4.5:1: o sólido usa o gradiente da marca, já escurecido. */
+/* Coral puro com branco não passa 4.5:1: o sólido usa o tom `accent-solid`, já escurecido. */
 .sn-badge--solid.sn-badge--accent {
-  background: var(--sn-gradient);
+  background: var(--sn-color-accent-solid, var(--sn-color-accent));
 }
 .sn-badge__dot {
   position: relative;

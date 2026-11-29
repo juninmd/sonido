@@ -33,8 +33,11 @@
 }
 .sn-chip[aria-pressed="true"] {
   color: var(--sn-color-on-accent);
-  background: var(--sn-gradient);
+  background: var(--sn-color-accent-solid, var(--sn-color-accent));
   border-color: transparent;
+}
+.sn-chip[aria-pressed="true"] .sn-chip__count {
+  opacity: 1;
 }
 .sn-chip__count {
   font: 600 var(--sn-text-xs) / 1 var(--sn-font);

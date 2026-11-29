@@ -1,6 +1,6 @@
 import { type CSSProperties, type ReactNode, useEffect, useId, useMemo, useState } from "react";
 import { cx } from "../../utils/cx";
-import { contrastRatio } from "../../utils/theme";
+import { contrastRatio, ensureContrast } from "../../utils/theme";
 import { useSonido } from "../SonidoProvider";
 import "./ThemeEditor.css";
 
@@ -143,6 +143,7 @@ export function themeEditorVars({ colors: c, radius, font }: ThemeEditorState): 
     "--sn-color-surface-hover": `color-mix(in oklab, ${c.surface} 82%, ${c.text} 10%)`,
     "--sn-color-border": `color-mix(in oklab, ${c.surface} 80%, ${c.text} 14%)`,
     "--sn-color-text-dim": `color-mix(in oklab, ${c.text} 72%, ${c.bg})`,
+    "--sn-color-accent-solid": ensureContrast(c.accent, c["on-accent"]),
     "--sn-gradient": `linear-gradient(135deg, ${c.accent}, ${c["accent-2"]})`,
     "--sn-gradient-soft": `linear-gradient(135deg, color-mix(in oklab, ${c.accent} 16%, transparent), transparent)`,
     "--sn-ring": `0 0 0 4px color-mix(in oklab, ${c["accent-2"]} 30%, transparent)`,

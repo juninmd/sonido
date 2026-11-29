@@ -9,6 +9,8 @@ export const color = {
   textDim: "var(--sn-color-text-dim)",
   textFaint: "var(--sn-color-text-faint)",
   accent: "var(--sn-color-accent)",
+  /** Cor de ação sólida com 4.5:1 sobre `--sn-color-on-accent`: fundo de checkbox, switch, aba e botão pequeno. */
+  accentSolid: "var(--sn-color-accent-solid)",
   accent2: "var(--sn-color-accent-2)",
   /** Fundo de selo sólido violeta, com 4.5:1 sobre `--sn-color-on-accent`. */
   accent2Solid: "var(--sn-color-accent-2-solid)",

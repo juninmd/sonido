@@ -29,7 +29,7 @@
   bottom: 3px;
   width: 4px;
   border-radius: var(--sn-radius-xs);
-  background: var(--sn-gradient);
+  background: var(--sn-color-accent-solid, var(--sn-color-accent));
 }
 .sn-carousel__nav {
   display: flex;

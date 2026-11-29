@@ -25,7 +25,11 @@
   height: 6px;
   border-radius: var(--sn-radius-pill);
   background:
-    linear-gradient(90deg, var(--sn-sig-1), var(--sn-sig-2) 60%, var(--sn-sig-3)) 0 0 / var(--sn-pct) 100% no-repeat,
+    linear-gradient(
+      var(--sn-color-accent-solid, var(--sn-color-accent)),
+      var(--sn-color-accent-solid, var(--sn-color-accent))
+    )
+    0 0 / var(--sn-pct) 100% no-repeat,
     var(--sn-color-surface-hover);
 }
 .sn-slider__input::-moz-range-track {
@@ -36,7 +40,7 @@
 .sn-slider__input::-moz-range-progress {
   height: 6px;
   border-radius: var(--sn-radius-pill);
-  background: var(--sn-gradient-signature);
+  background: var(--sn-color-accent-solid, var(--sn-color-accent));
 }
 .sn-slider__input::-webkit-slider-thumb {
   appearance: none;

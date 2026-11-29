@@ -27,7 +27,7 @@
   position: absolute;
   inset: 4px;
   border-radius: 50%;
-  background: var(--sn-gradient);
+  background: var(--sn-color-accent-solid, var(--sn-color-accent));
   transform: scale(0);
   transition: transform var(--sn-dur) var(--sn-ease-spring);
 }

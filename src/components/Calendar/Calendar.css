@@ -68,7 +68,7 @@
   box-shadow: inset 0 0 0 1.5px var(--sn-color-accent-2);
 }
 .sn-calendar__day.is-selected {
-  background: var(--sn-gradient);
+  background: var(--sn-color-accent-solid, var(--sn-color-accent));
   color: var(--sn-color-on-accent);
 }
 .sn-calendar__day:disabled {

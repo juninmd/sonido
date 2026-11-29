@@ -46,7 +46,7 @@
   bottom: -1px;
   height: 3px;
   border-radius: 3px 3px 0 0;
-  background: var(--sn-gradient);
+  background: var(--sn-color-accent-solid, var(--sn-color-accent));
   transform: scaleX(0);
   transition: transform var(--sn-dur) var(--sn-ease-spring);
 }
