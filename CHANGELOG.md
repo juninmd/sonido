@@ -1,3 +1,10 @@
+## [2.10.1](https://github.com/juninmd/sonido/compare/v2.10.0...v2.10.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **a11y:** contrast of link Button and solid neutral/danger Badges ([#26](https://github.com/juninmd/sonido/issues/26)) ([29f56de](https://github.com/juninmd/sonido/commit/29f56de460345eec21f1ae0791f06f348842e092))
+
 # [2.10.0](https://github.com/juninmd/sonido/compare/v2.9.0...v2.10.0) (2026-11-29)
 
 
