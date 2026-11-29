@@ -1,3 +1,10 @@
+# [2.12.0](https://github.com/juninmd/sonido/compare/v2.11.0...v2.12.0) (2026-11-29)
+
+
+### Features
+
+* blocos de clientes, preços e 404, tema do sistema e orçamento de tamanho ([#27](https://github.com/juninmd/sonido/issues/27)) ([174b603](https://github.com/juninmd/sonido/commit/174b603d7c5bd4110b5b8a0bc77f255164059d0c))
+
 # [2.11.0](https://github.com/juninmd/sonido/compare/v2.10.1...v2.11.0) (2026-11-29)
 
 
