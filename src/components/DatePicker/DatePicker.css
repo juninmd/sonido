@@ -1,0 +1,19 @@
+.sn-datepicker__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sn-space-2);
+  text-align: start;
+  cursor: pointer;
+}
+.sn-datepicker__trigger svg {
+  flex: none;
+  color: var(--sn-color-text-dim);
+}
+.sn-datepicker__trigger:focus-visible {
+  border-color: var(--sn-color-accent-2);
+  box-shadow: var(--sn-ring);
+}
+.sn-datepicker__placeholder {
+  color: var(--sn-color-text-faint);
+}

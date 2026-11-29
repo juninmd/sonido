@@ -34,7 +34,7 @@ export const palette = {
     bg: "#0c0d10",
     surface: "#15161a",
     accent: "#ff3d6e",
-    accent2: "#7c5cff",
+    accent2: "#7f60ff",
     aqua: "#3fe3d3",
     gold: "#f5b73d",
     text: "#f1f2f8",

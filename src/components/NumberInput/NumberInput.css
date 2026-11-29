@@ -1,0 +1,37 @@
+.sn-number__box {
+  gap: 0;
+}
+.sn-number__input {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  padding-inline: 48px;
+}
+.sn-number__btn {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--sn-radius-sm);
+  background: var(--sn-color-surface-hover);
+  color: var(--sn-color-text);
+  cursor: pointer;
+}
+.sn-number__btn:first-child {
+  inset-inline-start: 4px;
+}
+.sn-number__btn:last-child {
+  inset-inline-end: 4px;
+}
+.sn-number__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-number__btn:active:not(:disabled) {
+    transform: scale(0.92);
+    transition: transform var(--sn-dur-fast) var(--sn-ease);
+  }
+}

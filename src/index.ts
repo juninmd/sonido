@@ -17,18 +17,22 @@ export * from "./components/Bento";
 export * from "./components/BlackHole";
 export * from "./components/Breadcrumb";
 export * from "./components/Button";
+export * from "./components/Calendar";
 export * from "./components/Card";
 export * from "./components/Carousel";
 export * from "./components/Checkbox";
+export * from "./components/Combobox";
 export * from "./components/CommandPalette";
 export * from "./components/ConfirmButton";
 export * from "./components/CountUp";
 export * from "./components/DataTable";
+export * from "./components/DatePicker";
 export * from "./components/Dialog";
 export * from "./components/Dock";
 export * from "./components/Duel";
 export * from "./components/EmojiBurst";
 export * from "./components/EmptyState";
+export * from "./components/FileUpload";
 export * from "./components/FilterChips";
 export * from "./components/Heatmap";
 export * from "./components/Hero";
@@ -36,14 +40,18 @@ export * from "./components/HourlyForecast";
 export * from "./components/Kbd";
 export * from "./components/Legend";
 export * from "./components/LiveBadge";
+export * from "./components/MaskedField";
 export * from "./components/Menu";
 export * from "./components/MeterCard";
 export * from "./components/Motion";
 export * from "./components/NavRail";
+export * from "./components/NumberInput";
 export * from "./components/Odometer";
 export * from "./components/OmniSearch";
 export * from "./components/PageHeader";
 export * from "./components/Pagination";
+export * from "./components/PixCard";
+export * from "./components/Popover";
 export * from "./components/PresenceOrb";
 export * from "./components/ProgressBar";
 export * from "./components/ProgressRing";
@@ -59,6 +67,7 @@ export * from "./components/SegmentedBar";
 export * from "./components/Select";
 export * from "./components/Skeleton";
 export * from "./components/Slider";
+export * from "./components/SonidoProvider";
 export * from "./components/Sparkline";
 export * from "./components/SpeechBubble";
 export * from "./components/Spinner";
@@ -72,6 +81,7 @@ export * from "./components/Sunburst";
 export * from "./components/Switch";
 export * from "./components/Tabs";
 export * from "./components/TextField";
+export * from "./components/ThemeGenerator";
 export * from "./components/ThemeSwitcher";
 export * from "./components/Thinking";
 export * from "./components/Timeline";
@@ -80,17 +90,30 @@ export * from "./components/ToggleCard";
 export * from "./components/Tooltip";
 export * from "./components/Tray";
 export * from "./components/Treemap";
+export * from "./components/TreeView";
+export * from "./components/VirtualList";
 export * from "./components/WeatherIcon";
 export * from "./components/WeatherSky";
 export * from "./components/WeekStrip";
 export { accentStyle } from "./utils/accent";
+export { BR_MASK_LENGTH, type BrMask, formatBrl, isValidCnpj, isValidCpf, maskBr } from "./utils/br";
 export { burst } from "./utils/confetti";
 export { cx } from "./utils/cx";
 export { countValue, easeOutCubic } from "./utils/ease";
 export { type FlyToOptions, flyTo } from "./utils/flyTo";
 export { baseName, formatAge, formatBytes, formatCount, formatElapsed, splitBytes } from "./utils/format";
 export { hueFrom, initials } from "./utils/hue";
+export { crc16, type PixPayloadOptions, pixPayload } from "./utils/pix";
 export { squarify, type TileRect } from "./utils/squarify";
+export {
+  contrastRatio,
+  createTheme,
+  ensureContrast,
+  hexToRgb,
+  rgbToHex,
+  type ThemeOptions,
+  themeToCss,
+} from "./utils/theme";
 export { SERIES_TONES, seriesTone, type Tone, toneVar } from "./utils/tone";
 export { isRelated, type SizedNode, sizeTree, type TreeNode } from "./utils/tree";
 export { useCanvasLoop } from "./utils/useCanvasLoop";
@@ -102,5 +125,6 @@ export {
   shouldAnimate,
   useMotionPref,
 } from "./utils/useMotionPref";
+export { type Placement, usePopoverPosition } from "./utils/usePopoverPosition";
 export { useReducedMotion } from "./utils/useReducedMotion";
 export { type Size, useSize } from "./utils/useSize";

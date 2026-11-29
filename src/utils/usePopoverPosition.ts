@@ -1,0 +1,48 @@
+import { type RefObject, useLayoutEffect, useState } from "react";
+
+export type Placement = "bottom-start" | "bottom-end" | "top-start" | "top-end";
+
+/**
+ * Posição fixa de uma camada em relação ao gatilho. Vira para cima/baixo
+ * quando falta espaço e não sai da tela. Recalcula em scroll e resize.
+ */
+export function usePopoverPosition(
+  open: boolean,
+  anchor: RefObject<HTMLElement | null>,
+  layer: RefObject<HTMLElement | null>,
+  placement: Placement = "bottom-start",
+  offset = 8,
+) {
+  const [pos, setPos] = useState<{ top: number; left: number; side: "top" | "bottom" }>({
+    top: 0,
+    left: 0,
+    side: "bottom",
+  });
+  useLayoutEffect(() => {
+    if (!open) return;
+    const update = () => {
+      const a = anchor.current?.getBoundingClientRect();
+      const l = layer.current?.getBoundingClientRect();
+      if (!a || !l) return;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      let side: "top" | "bottom" = placement.startsWith("top") ? "top" : "bottom";
+      if (side === "bottom" && a.bottom + offset + l.height > vh && a.top - offset - l.height > 0) side = "top";
+      if (side === "top" && a.top - offset - l.height < 0) side = "bottom";
+      const top = side === "bottom" ? a.bottom + offset : a.top - offset - l.height;
+      const rtl = getComputedStyle(anchor.current as Element).direction === "rtl";
+      const end = placement.endsWith("end") !== rtl;
+      let left = end ? a.right - l.width : a.left;
+      left = Math.max(8, Math.min(left, vw - l.width - 8));
+      setPos({ top, left, side });
+    };
+    update();
+    window.addEventListener("resize", update);
+    window.addEventListener("scroll", update, true);
+    return () => {
+      window.removeEventListener("resize", update);
+      window.removeEventListener("scroll", update, true);
+    };
+  }, [open, anchor, layer, placement, offset]);
+  return pos;
+}

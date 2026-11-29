@@ -4,14 +4,18 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react()],
+  // public/ é da documentação (llms.txt, registry); não vai para o pacote.
+  publicDir: false,
   build: {
     lib: {
-      entry: { index: "src/index.ts", tokens: "src/tokens/index.ts" },
+      entry: { index: "src/index.ts", tokens: "src/tokens/index.ts", theme: "src/utils/theme.ts" },
       formats: ["es"],
       cssFileName: "sonido",
     },
     rollupOptions: {
       external: ["react", "react-dom", "react/jsx-runtime", "react-dom/client"],
+      // Componentes usam hooks e eventos: no App Router do Next (RSC) o pacote é cliente.
+      output: { banner: (chunk) => (chunk.name === "index" ? '"use client";' : "") },
     },
     sourcemap: true,
     emptyOutDir: true,

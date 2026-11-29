@@ -1,7 +1,7 @@
 {
   "name": "@juninmd/sonido",
   "version": "2.6.1",
-  "description": "Design system e biblioteca de componentes React do juninmd: 84 componentes, 8 temas e animações.",
+  "description": "Design system React do juninmd: mais de 90 componentes, 8 temas, animações, i18n, utilitários do Brasil e servidor MCP para agentes.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -11,21 +11,30 @@
   "homepage": "https://juninmd.github.io/sonido/",
   "bugs": "https://github.com/juninmd/sonido/issues",
   "keywords": [
-    "react",
-    "design-system",
+    "animation",
     "components",
-    "ui",
-    "tokens",
+    "cpf",
+    "design-system",
+    "i18n",
+    "llms-txt",
+    "mcp",
+    "pix",
+    "react",
+    "rtl",
+    "shadcn-registry",
     "storybook",
     "themes",
-    "animation"
+    "tokens",
+    "ui"
   ],
   "sideEffects": [
     "**/*.css"
   ],
   "files": [
     "dist",
+    "mcp",
     "README.md",
+    "README.en.md",
     "LICENSE"
   ],
   "main": "./dist/index.js",
@@ -44,6 +53,12 @@
       "import": "./dist/tokens.js",
       "default": "./dist/tokens.js"
     },
+    "./theme": {
+      "types": "./dist/utils/theme.d.ts",
+      "import": "./dist/theme.js",
+      "default": "./dist/theme.js"
+    },
+    "./registry.json": "./dist/registry.json",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -55,8 +70,8 @@
   },
   "scripts": {
     "dev": "storybook dev -p 6006",
-    "build": "vite build && tsc -p tsconfig.build.json && cp src/tokens/tokens.css dist/tokens.css",
-    "build:docs": "storybook build -o storybook-static",
+    "build": "vite build && tsc -p tsconfig.build.json && cp src/tokens/tokens.css dist/tokens.css && node scripts/build-registry.mjs",
+    "build:docs": "node scripts/build-registry.mjs && storybook build -o storybook-static",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
@@ -65,7 +80,11 @@
     "audit:ds": "node scripts/audit.mjs",
     "check": "npm run lint && npm run typecheck && npm run audit:ds && npm run test",
     "prepare": "husky || true",
-    "release": "semantic-release"
+    "release": "semantic-release",
+    "registry": "node scripts/build-registry.mjs",
+    "mcp": "node mcp/server.mjs",
+    "test:visual": "playwright test -c visual/playwright.config.ts",
+    "a11y:report": "node scripts/a11y-report.mjs"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -75,6 +94,9 @@
     "@biomejs/biome": "^2.6.8",
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@playwright/test": "^1.63.0",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/git": "^11.0.1",
     "@storybook/addon-a11y": "^10.6.8",
@@ -83,6 +105,7 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
+    "@types/node": "^22.20.7",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
@@ -100,5 +123,8 @@
     "vite": "^8.3.8",
     "vitest": "^5.1.1"
   },
-  "author": "juninmd"
+  "author": "juninmd",
+  "bin": {
+    "sonido-mcp": "./mcp/server.mjs"
+  }
 }

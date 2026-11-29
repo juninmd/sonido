@@ -42,7 +42,7 @@
 }
 .sn-omni__chip small {
   font: 600 var(--sn-text-xs) / 1 var(--sn-font);
-  color: var(--sn-color-text-dim);
+  color: var(--sn-color-text);
 }
 .sn-omni__chip button {
   display: grid;

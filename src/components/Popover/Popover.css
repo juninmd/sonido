@@ -1,0 +1,36 @@
+.sn-popover {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  min-width: 200px;
+  max-width: min(360px, calc(100vw - 16px));
+  padding: var(--sn-space-3);
+  border-radius: var(--sn-radius-lg);
+  background: var(--sn-glass-strong);
+  border: 1px solid var(--sn-glass-edge);
+  box-shadow: var(--sn-shadow-pop);
+  color: var(--sn-color-text);
+  font: 500 var(--sn-text-sm) / 1.45 var(--sn-font);
+  outline: none;
+  backdrop-filter: blur(var(--sn-blur));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-popover {
+    animation: sn-popover-in var(--sn-dur) var(--sn-ease);
+  }
+  .sn-popover--top {
+    animation-name: sn-popover-in-top;
+  }
+}
+@keyframes sn-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+@keyframes sn-popover-in-top {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}

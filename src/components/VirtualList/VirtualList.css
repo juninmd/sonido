@@ -1,0 +1,26 @@
+.sn-vlist {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface);
+  border: 1px solid var(--sn-color-border-soft);
+  outline: none;
+}
+.sn-vlist:focus-visible {
+  box-shadow: var(--sn-ring);
+}
+.sn-vlist__inner {
+  position: relative;
+}
+.sn-vlist__row {
+  position: absolute;
+  inset-inline: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--sn-space-3);
+  border-bottom: 1px solid var(--sn-color-border-soft);
+  color: var(--sn-color-text);
+  font-size: var(--sn-text-sm);
+}
