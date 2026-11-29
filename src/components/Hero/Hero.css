@@ -10,7 +10,7 @@
   gap: var(--sn-space-5);
   min-height: 420px;
   padding: clamp(28px, 5vw, 64px);
-  border-radius: 32px;
+  border-radius: var(--sn-radius-xl);
   border: 1px solid var(--sn-glass-edge);
   background: var(--sn-color-surface);
 }
@@ -75,7 +75,7 @@
 .sn-hero__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
+  gap: var(--sn-space-1) 14px;
   font-size: var(--sn-text-sm);
   color: var(--sn-color-text-dim);
 }

@@ -19,14 +19,14 @@
   align-items: flex-end;
   width: 100%;
   height: var(--sn-chart-h);
-  border-radius: 10px;
+  border-radius: var(--sn-radius-control);
   background: repeating-linear-gradient(to top, var(--sn-color-border-soft) 0 1px, transparent 1px 25%);
 }
 .sn-chart--columns .sn-chart__bar {
   width: 100%;
   height: calc(var(--sn-v) * 100%);
   min-height: 3px;
-  border-radius: 10px 10px 4px 4px;
+  border-radius: var(--sn-radius-control) var(--sn-radius-control) var(--sn-radius-xs) var(--sn-radius-xs);
   background: var(--sn-gradient-signature);
   transform-origin: bottom;
   animation: sn-grow-y 700ms var(--sn-ease) both;

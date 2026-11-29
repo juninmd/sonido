@@ -64,10 +64,10 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .sn-save {
-    animation: sn-save-in 0.22s var(--sn-ease) backwards;
+    animation: sn-save-in var(--sn-dur) var(--sn-ease) backwards;
   }
   .sn-save[data-state="saved"] {
-    animation: sn-save-pop 0.32s var(--sn-ease-spring) backwards;
+    animation: sn-save-pop var(--sn-dur-slow) var(--sn-ease-spring) backwards;
   }
   .sn-save[data-state="saving"] > i {
     animation: sn-m-spin 0.8s linear infinite;

@@ -1,7 +1,7 @@
 .sn-stamp {
   --sn-st: var(--sn-color-text-dim);
   display: inline-block;
-  padding: 4px 8px;
+  padding: var(--sn-space-1) var(--sn-space-2);
   border: 2px solid currentColor;
   border-radius: 3px;
   color: var(--sn-st);
@@ -38,7 +38,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .sn-stamp[data-slam] {
-    animation: sn-slam 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+    animation: sn-slam 0.45s var(--sn-ease-spring) backwards;
   }
   .sn-stamp[data-tone="winner"] {
     animation:

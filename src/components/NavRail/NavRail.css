@@ -13,7 +13,7 @@
   align-items: center;
 }
 .sn-navrail__brand {
-  padding: 4px 10px 8px;
+  padding: var(--sn-space-1) 10px var(--sn-space-2);
   font: 800 var(--sn-text-lg) / 1 var(--sn-font-display);
   letter-spacing: -0.03em;
 }
@@ -29,8 +29,8 @@
   display: none;
 }
 .sn-navrail__title {
-  margin: 0 0 4px;
-  padding: 0 12px;
+  margin: 0 0 var(--sn-space-1);
+  padding: 0 var(--sn-space-3);
   font: 700 var(--sn-text-xs) / 1 var(--sn-font);
   color: var(--sn-color-text-faint);
 }
@@ -38,7 +38,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--sn-space-2);
   width: 100%;
   min-height: 28px;
   border: 0;
@@ -70,11 +70,11 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--sn-space-3);
   min-height: 42px;
-  padding: 0 12px;
+  padding: 0 var(--sn-space-3);
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--sn-radius-control);
   background: none;
   color: var(--sn-color-text-dim);
   font: 600 var(--sn-text-sm) / 1 var(--sn-font);
@@ -96,7 +96,7 @@
   top: 8px;
   bottom: 8px;
   width: 4px;
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 var(--sn-radius-xs) var(--sn-radius-xs) 0;
   background: var(--sn-gradient);
   transform: scaleY(0);
   transition: transform var(--sn-dur) var(--sn-ease-spring);

@@ -21,8 +21,8 @@
 .sn-palette__in {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px 20px;
+  gap: var(--sn-space-3);
+  padding: var(--sn-space-4) 20px;
   border-bottom: 1px solid var(--sn-color-border-soft);
   color: var(--sn-color-text-faint);
 }
@@ -41,17 +41,17 @@
 .sn-palette kbd {
   padding: 2px 6px;
   border: 1px solid var(--sn-color-border);
-  border-radius: 6px;
+  border-radius: var(--sn-radius-sm);
   font: 600 var(--sn-text-xs) / 1.2 var(--sn-font-mono);
   color: var(--sn-color-text-faint);
 }
 .sn-palette__list {
   max-height: min(56vh, 420px);
   overflow-y: auto;
-  padding-bottom: 8px;
+  padding-bottom: var(--sn-space-2);
 }
 .sn-palette__group {
-  padding: 12px 20px 6px;
+  padding: var(--sn-space-3) 20px 6px;
   font: 800 var(--sn-text-xs) / 1 var(--sn-font);
   color: var(--sn-color-text-faint);
 }
@@ -76,7 +76,7 @@
   flex: none;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: var(--sn-radius-control);
   background: var(--sn-color-surface-2);
   color: var(--sn-color-text-dim);
 }
@@ -95,12 +95,12 @@
 }
 .sn-palette__empty {
   margin: 0;
-  padding: 24px 20px;
+  padding: var(--sn-space-5) 20px;
   color: var(--sn-color-text-dim);
 }
 .sn-palette__foot {
   display: flex;
-  gap: 16px;
+  gap: var(--sn-space-4);
   padding: 10px 20px;
   border-top: 1px solid var(--sn-color-border-soft);
   font-size: var(--sn-text-xs);

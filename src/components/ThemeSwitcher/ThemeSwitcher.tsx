@@ -7,7 +7,7 @@ import "./ThemeSwitcher.css";
 export interface ThemeOption {
   id: string;
   label: string;
-  /** Três cores para a amostra: fundo, superfície, destaque. */
+  /** Três cores para a amostra: fundo, superfície, destaque. Fundo e destaque seguem `--sn-color-bg` e `--sn-color-accent` do tema. */
   swatch: [string, string, string];
 }
 
@@ -15,12 +15,12 @@ export interface ThemeOption {
 export const SONIDO_THEMES: ThemeOption[] = [
   { id: "dark", label: "Sonido escuro", swatch: ["#0c0d10", "#1b1c21", "#ff3d6e"] },
   { id: "light", label: "Sonido claro", swatch: ["#eeedf6", "#ffffff", "#c81e45"] },
-  { id: "hueco-mundo", label: "Hueco Mundo", swatch: ["#050506", "#ede9e0", "#e11d48"] },
+  { id: "hueco-mundo", label: "Hueco Mundo", swatch: ["#050506", "#ede9e0", "#f6506d"] },
   { id: "canto", label: "Canto", swatch: ["#0b0f16", "#111826", "#4ade80"] },
   { id: "canto-claro", label: "Canto claro", swatch: ["#f1f5f9", "#ffffff", "#166534"] },
   { id: "dracula", label: "Drácula", swatch: ["#21222c", "#44475a", "#bd93f9"] },
-  { id: "glass", label: "Glass", swatch: ["#0c1017", "#273142", "#0a84ff"] },
-  { id: "aurora", label: "Aurora", swatch: ["#0c0a1e", "#2f2866", "#ff7ad9"] },
+  { id: "glass", label: "Glass", swatch: ["#0c1017", "#273142", "#409cff"] },
+  { id: "aurora", label: "Aurora", swatch: ["#0c0a1e", "#2f2866", "#ff9be4"] },
 ];
 
 export interface ThemeSwitcherProps {

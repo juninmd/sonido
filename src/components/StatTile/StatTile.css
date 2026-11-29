@@ -53,7 +53,7 @@
   letter-spacing: -0.03em;
 }
 .sn-stattile__hint {
-  margin-top: 4px;
+  margin-top: var(--sn-space-1);
   font-size: var(--sn-text-xs);
   color: var(--sn-color-text-dim);
 }
@@ -72,7 +72,7 @@ button.sn-stattile:hover {
     scale: 0.97;
   }
   .sn-stattile__value {
-    animation: sn-st-in 0.3s var(--sn-ease) backwards;
+    animation: sn-st-in var(--sn-dur-slow) var(--sn-ease) backwards;
   }
 }
 @keyframes sn-st-in {

@@ -78,7 +78,7 @@
   color: var(--sn-color-accent-2);
 }
 .sn-combobox__empty {
-  padding: 12px;
+  padding: var(--sn-space-3);
   color: var(--sn-color-text-dim);
   font-size: var(--sn-text-sm);
 }

@@ -11,7 +11,7 @@
   display: grid;
   grid-template-columns: 16px minmax(0, 1fr);
   gap: var(--sn-space-2);
-  padding-block: 4px;
+  padding-block: var(--sn-space-1);
 }
 .sn-agenda__row::before {
   content: "";
@@ -40,7 +40,7 @@
   z-index: 1;
   width: 12px;
   height: 12px;
-  margin: 12px 0 0 2px;
+  margin: var(--sn-space-3) 0 0 2px;
   border: 2px solid var(--sn-ag-c);
   border-radius: 50%;
   background: var(--sn-color-surface);
@@ -60,7 +60,7 @@
   display: flex;
   align-items: center;
   gap: var(--sn-space-3);
-  padding: 10px 12px;
+  padding: 10px var(--sn-space-3);
   border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius);
   background: var(--sn-color-surface);

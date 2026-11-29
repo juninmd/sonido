@@ -57,7 +57,7 @@
   height: var(--sn-hit-min);
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--sn-radius-sm);
   background: transparent;
   color: var(--sn-color-text-faint);
   font-size: var(--sn-text-md);
@@ -77,7 +77,7 @@
   margin-top: var(--sn-space-1);
   padding: 0 var(--sn-space-3);
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--sn-radius-control);
   font: 600 var(--sn-text-sm) / 1 var(--sn-font);
   cursor: pointer;
 }

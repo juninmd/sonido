@@ -29,7 +29,7 @@
   flex: none;
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: var(--sn-radius-control);
   background: var(--sn-color-surface-2);
   color: var(--sn-color-text-dim);
   transition:
@@ -49,7 +49,7 @@
 .sn-togglecard__body {
   display: grid;
   flex: 1;
-  gap: 4px;
+  gap: var(--sn-space-1);
   min-width: 0;
 }
 .sn-togglecard__head {
@@ -101,7 +101,7 @@
 }
 .sn-togglecard[aria-pressed="true"] .sn-togglecard__check path {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.3s var(--sn-ease) 0.05s;
+  transition: stroke-dashoffset var(--sn-dur-slow) var(--sn-ease) 0.05s;
 }
 @media (prefers-reduced-motion: no-preference) {
   .sn-togglecard:active {

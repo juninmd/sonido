@@ -48,9 +48,9 @@
   cursor: pointer;
 }
 .sn-search__kbd {
-  padding: 2px 8px;
+  padding: 2px var(--sn-space-2);
   border: 1px solid var(--sn-color-border);
-  border-radius: 6px;
+  border-radius: var(--sn-radius-sm);
   font: 600 var(--sn-text-xs) / 1.4 var(--sn-font-mono);
   color: var(--sn-color-text-faint);
 }

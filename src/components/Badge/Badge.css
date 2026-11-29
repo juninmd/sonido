@@ -52,6 +52,14 @@
 .sn-badge--solid:is(.sn-badge--gold, .sn-badge--aqua, .sn-badge--warning, .sn-badge--success) {
   color: var(--sn-color-on-tint, #14110a);
 }
+/* Vermelho claro dos temas escuros com branco fica em 2,76:1: usa a tinta própria do perigo. */
+.sn-badge--solid.sn-badge--danger {
+  color: var(--sn-color-on-danger);
+}
+/* Neutro sólido pinta com o texto secundário: a tinta é o fundo do tema, que contrasta com ele em qualquer tema. */
+.sn-badge--solid.sn-badge--neutral {
+  color: var(--sn-color-bg);
+}
 /* Contador compacto: bloco com fundo elevado, sem borda (vibe-code). */
 .sn-badge--count {
   display: inline-grid;
@@ -84,7 +92,7 @@
     inset: 0;
     border-radius: 50%;
     background: currentColor;
-    animation: sn-badge-ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+    animation: sn-badge-ping 1.4s var(--sn-ease) infinite;
   }
 }
 @keyframes sn-badge-ping {

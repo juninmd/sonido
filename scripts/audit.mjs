@@ -16,8 +16,6 @@ const stories = readdirSync(STORIES)
 // Cores fixas de propósito (dados ou superfícies que não mudam com o tema).
 const RAW_COLOR_OK = {
   AlertCard: "céu padrão da cena, sobrescrito pela prop sky",
-  Avatar: "texto branco sobre gradiente de matiz fixo",
-  Dock: "sombra preta e contador branco sobre o gradiente assinatura",
   RouteMap: "escala de trânsito",
   WeatherSky: "céu do clima",
 };
@@ -68,6 +66,14 @@ for (const name of folders) {
   // 6. Cor crua no CSS do componente (use tokens --sn-*)
   const hex = [...css.replace(/var\([^)]*\)/g, "").matchAll(/#[0-9a-fA-F]{3,8}\b/g)].map((m) => m[0]);
   if (hex.length && !RAW_COLOR_OK[name]) warn(name, `cores cruas no CSS: ${[...new Set(hex)].slice(0, 5).join(", ")}`);
+
+  // 6b. Raio e sombra de elevação fixos (use --sn-radius-* e --sn-shadow-*). Até 3px conta como detalhe.
+  const radii = [...css.matchAll(/border-radius:\s*([^;]+);/g)]
+    .map((m) => m[1])
+    .filter((v) => !v.includes("var(") && /\b([4-9]|[1-9]\d+)(px|rem)\b/.test(v));
+  if (radii.length) warn(name, `raio fixo: ${[...new Set(radii)].slice(0, 3).join(", ")} (use --sn-radius-*)`);
+  const shadows = [...css.matchAll(/box-shadow:\s*([^;]+);/g)].filter((m) => /rgba?\(\s*0 0 0|#000\b/.test(m[1]));
+  if (shadows.length) warn(name, "sombra preta fixa (use --sn-shadow-*, que muda no tema claro)");
 
   // 7. Animação com duração fixa precisa respeitar prefers-reduced-motion
   const fixedAnim = /animation:\s*[\w-]+\s+[\d.]+m?s/.test(css);

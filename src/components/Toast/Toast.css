@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   gap: var(--sn-space-3);
-  padding: 12px 12px 12px 20px;
+  padding: var(--sn-space-3) var(--sn-space-3) var(--sn-space-3) 20px;
   border-radius: var(--sn-radius);
   border: 1px solid var(--sn-glass-edge);
   background: var(--sn-glass-strong);
@@ -85,7 +85,7 @@
   border-radius: var(--sn-radius-pill);
   background: transparent;
   color: var(--sn-color-text-dim);
-  font-size: 18px;
+  font-size: var(--sn-text-lg);
   cursor: pointer;
 }
 .sn-toast__close:hover {

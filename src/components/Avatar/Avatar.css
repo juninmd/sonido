@@ -13,7 +13,7 @@
   overflow: hidden;
   border-radius: 50%;
   background: linear-gradient(140deg, hsl(var(--sn-av-h) 70% 55%), hsl(calc(var(--sn-av-h) - 40) 65% 35%));
-  color: #fff;
+  color: var(--sn-color-on-accent);
   font: 700 calc(var(--sn-av-size) * 0.38) / 1 var(--sn-font-display);
   letter-spacing: -0.02em;
 }

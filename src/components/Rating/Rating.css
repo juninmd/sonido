@@ -20,7 +20,7 @@
   display: grid;
   padding: 2px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--sn-radius-sm);
   background: none;
   cursor: pointer;
   transition: transform var(--sn-dur-fast) var(--sn-ease-spring);
