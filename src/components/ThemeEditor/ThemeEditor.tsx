@@ -337,7 +337,8 @@ export function ThemeEditor({
           )}
         </section>
         <div className="sn-themeed__css">
-          <pre>
+          {/* biome-ignore lint/a11y/noNoninteractiveTabindex: bloco rolável precisa ser alcançável pelo teclado */}
+          <pre tabIndex={0} role="region" aria-label={messages.themeCss}>
             <code>{css}</code>
           </pre>
           <button

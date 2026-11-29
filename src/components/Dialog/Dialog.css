@@ -93,5 +93,5 @@
 .sn-dialog__heading {
   display: grid;
   gap: var(--sn-space-1);
-  padding-inline-end: 44px;
+  padding-inline-end: var(--sn-hit); /* sonido-lint-ignore: espaço do botão fechar */
 }

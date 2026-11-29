@@ -15,21 +15,21 @@ const code = `function Demo() {
     requestAnimationFrame(passo);
   };
   return (
-    <div style={{ display: "grid", gap: 16, maxWidth: 420 }}>
+    <Stack gap="lg" style={{ maxWidth: 420 }}>
       <RadioGroup
         label="Movimento"
         value={pref}
         onChange={setPref}
         options={Object.entries(MOTION_PREF_LABELS).map(([value, label]) => ({ value, label }))}
       />
-      <div style={{ font: "800 40px/1 var(--sn-font-display)", fontVariantNumeric: "tabular-nums" }}>
+      <div style={{ font: "800 var(--sn-text-display) / 1 var(--sn-font-display)", fontVariantNumeric: "tabular-nums" }}>
         {Math.round(n).toLocaleString("pt-BR")}
       </div>
-      <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+      <Stack direction="row" wrap={false}>
         <Button size="sm" onClick={contar}>Contar com easeOutCubic</Button>
-        <span style={{ color: "var(--sn-color-text-dim)", fontSize: 13 }}>{animate ? "Animando" : "Sem animação"}</span>
-      </div>
-    </div>
+        <Text tone="dim" size="xs">{animate ? "Animando" : "Sem animação"}</Text>
+      </Stack>
+    </Stack>
   );
 }
 

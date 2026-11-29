@@ -1,6 +1,7 @@
 .sn-alert {
   --sn-alert-c: var(--sn-color-info);
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: var(--sn-space-3);
   padding: var(--sn-space-3) var(--sn-space-4);
@@ -23,7 +24,7 @@
   color: var(--sn-alert-c);
 }
 .sn-alert__text {
-  flex: 1;
+  flex: 1 1 14rem;
   min-width: 0;
 }
 .sn-alert__title {
@@ -38,4 +39,5 @@
 .sn-alert__action {
   flex: none;
   align-self: center;
+  margin-inline-start: auto;
 }

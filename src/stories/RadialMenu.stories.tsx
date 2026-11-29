@@ -4,11 +4,11 @@ import { RadialMenu } from "../index";
 
 const code = `function Demo() {
   const [open, setOpen] = useState(true);
-  const [lValue, setLValue] = useState("—");
+  const [lValue, setLValue] = useState("nada ainda");
   const it = (k, lb, i, t, a) => ({
     key: k,
     label: lb,
-    icon: <Icon name="i" />,
+    icon: <Icon name={i} />,
     tone: t,
     active: a,
     onSelect: () => {
@@ -16,16 +16,11 @@ const code = `function Demo() {
     },
   });
   return (
-    <div
-      style={{
-        display: "flex",
-        flexWrap: "wrap",
-        gap: 12,
-        alignItems: "center",
-        justifyContent: "center",
-        position: "relative",
-      }}
-    >
+    <Stack gap="lg" align="center">
+      <Text tone="dim" size="xs">
+        {"Clique no orbe. Escolhido: "}
+        <b>{lValue}</b>
+      </Text>
       <RadialMenu
         open={open}
         onClose={() => {
@@ -51,19 +46,7 @@ const code = `function Demo() {
           it("prefs", "Ajustes", "gear", "violet"),
         ]}
       />
-      <span
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          fontSize: 13,
-          color: "var(--sn-color-text-dim)",
-        }}
-      >
-        {"Clique no orbe. Escolhido: "}
-        <b>{lValue}</b>
-      </span>
-    </div>
+    </Stack>
   );
 }
 

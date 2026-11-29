@@ -13,7 +13,7 @@
   align-items: center;
 }
 .sn-navrail__brand {
-  padding: var(--sn-space-1) 10px var(--sn-space-2);
+  padding: var(--sn-space-1) var(--sn-space-2-5) var(--sn-space-2);
   font: 800 var(--sn-text-lg) / 1 var(--sn-font-display);
   letter-spacing: -0.03em;
 }
@@ -120,7 +120,7 @@
   flex: 1;
 }
 .sn-navrail__badge {
-  padding: 1px 7px;
+  padding: 1px var(--sn-space-1-5);
   border-radius: var(--sn-radius-pill);
   background: var(--sn-color-surface-hover);
   font: 600 var(--sn-text-xs) / 1.4 var(--sn-font);

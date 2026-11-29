@@ -8,8 +8,8 @@
   z-index: 20;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
+  gap: var(--sn-space-1-5);
+  padding: var(--sn-space-1-5) var(--sn-space-2-5);
   border-radius: var(--sn-radius-control);
   background: var(--sn-color-text);
   color: var(--sn-color-bg);

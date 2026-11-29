@@ -1,0 +1,47 @@
+.sn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sn-stack-gap, var(--sn-space-3));
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sn-stack[data-direction="row"] {
+  flex-direction: row;
+  align-items: center;
+}
+.sn-stack[data-wrap] {
+  flex-wrap: wrap;
+}
+.sn-stack[data-align="start"] {
+  align-items: flex-start;
+}
+.sn-stack[data-align="center"] {
+  align-items: center;
+}
+.sn-stack[data-align="end"] {
+  align-items: flex-end;
+}
+.sn-stack[data-align="stretch"] {
+  align-items: stretch;
+}
+.sn-stack[data-align="baseline"] {
+  align-items: baseline;
+}
+.sn-stack[data-justify="start"] {
+  justify-content: flex-start;
+}
+.sn-stack[data-justify="center"] {
+  justify-content: center;
+}
+.sn-stack[data-justify="end"] {
+  justify-content: flex-end;
+}
+.sn-stack[data-justify="between"] {
+  justify-content: space-between;
+}
+/* Filhos de uma coluna nunca forçam a largura do pai (texto longo, pre, tabela). */
+.sn-stack[data-direction="column"] > * {
+  min-width: 0;
+}

@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
+import { formatFindings, lintSource } from "../cli/lint.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const REGISTRY = process.env.SONIDO_REGISTRY ?? join(here, "../dist/registry.json");
@@ -257,7 +258,38 @@ const TOOLS = [
   },
 ];
 
+const RULES = readFileSync(join(here, "../cli/ui-rules.md"), "utf8");
+
+TOOLS.push(
+  {
+    name: "get_guidelines",
+    description:
+      "Regras de UI do Sonido: layout com Stack/Grid/Container/Section, escala de espaço e tipografia, estados obrigatórios, acessibilidade, movimento e o que evitar. Leia antes de montar uma tela.",
+    inputSchema: { type: "object", properties: {} },
+    run: () => RULES,
+  },
+  {
+    name: "review_ui",
+    description:
+      "Revisa um trecho TSX ou CSS contra as regras de UI (espaço fora da escala, texto < 13px, transition: all, botão sem type, div clicável, Card dentro de Card, larguras que vazam no celular, sobrelinhas) e também confere o uso dos componentes. Rode antes de entregar.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        code: { type: "string" },
+        filename: { type: "string", description: "Nome do arquivo; .css ativa as regras de CSS. Padrão: tela.tsx." },
+      },
+      required: ["code"],
+    },
+    run: ({ code, filename = "tela.tsx" }) => {
+      const ui = formatFindings(lintSource(code, filename));
+      const usage = /\.css$/.test(filename) ? [] : validate(code);
+      return usage.length ? `${ui}\n\nUso dos componentes:\n${usage.map((i) => `- ${i}`).join("\n")}` : ui;
+    },
+  },
+);
+
 const RESOURCES = [
+  { uri: "sonido://guidelines", name: "Regras de UI", mimeType: "text/markdown" },
   { uri: "sonido://llms-full", name: "Catálogo completo", mimeType: "text/markdown" },
   ...reg.components.map((c) => ({ uri: `sonido://component/${c.name}`, name: c.name, mimeType: "text/markdown" })),
   ...blocks.blocks.map((b) => ({
@@ -276,7 +308,7 @@ async function handle(msg) {
         capabilities: { tools: {}, resources: {} },
         serverInfo: { name: "sonido", version: reg.version },
         instructions:
-          "Use o Sonido (@juninmd/sonido) para UI React. Antes de escrever um componente, chame search_components ou get_component para pegar as props reais; depois rode validate_usage no código gerado.",
+          "Use o Sonido (@juninmd/sonido) para UI React. Fluxo: 1) get_guidelines (regras de layout, espaço, tipografia e estados); 2) para uma tela, comece por list_blocks/get_block e adapte; 3) search_components ou get_component para as props reais; 4) monte o layout com Container, Section, Stack e Grid (nunca div com gap em px) e envolva dados com DataState; 5) rode review_ui no código gerado e corrija tudo antes de entregar.",
       };
     case "ping":
       return {};
@@ -298,11 +330,13 @@ async function handle(msg) {
       const tool = (n) => TOOLS.find((t) => t.name === n);
       const last = uri.split("/").pop();
       const text =
-        uri === "sonido://llms-full"
-          ? tool("list_components").run({})
-          : uri.startsWith("sonido://block/")
-            ? tool("get_block").run({ name: last })
-            : tool("get_component").run({ name: last });
+        uri === "sonido://guidelines"
+          ? RULES
+          : uri === "sonido://llms-full"
+            ? tool("list_components").run({})
+            : uri.startsWith("sonido://block/")
+              ? tool("get_block").run({ name: last })
+              : tool("get_component").run({ name: last });
       return { contents: [{ uri, mimeType: "text/markdown", text }] };
     }
     default:

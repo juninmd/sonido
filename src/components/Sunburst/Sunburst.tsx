@@ -1,7 +1,9 @@
+import type { ReactNode } from "react";
 import { useMemo, useState } from "react";
 import { cx } from "../../utils/cx";
 import { formatBytes } from "../../utils/format";
 import { type SizedNode, sizeTree, TREE_PALETTE, type TreeNode } from "../../utils/tree";
+import { DataState } from "../DataState/DataState";
 import "./Sunburst.css";
 
 export interface SunburstProps {
@@ -16,6 +18,14 @@ export interface SunburstProps {
   formatValue?: (value: number) => string;
   /** Chamado ao entrar num anel. */
   onOpen?: (node: TreeNode) => void;
+  /** Carregando: mostra o esqueleto no lugar do conteúdo. */
+  loading?: boolean;
+  /** Erro ao carregar: `true` ou o texto do erro. */
+  error?: boolean | ReactNode;
+  /** Mostra "Tentar de novo" no estado de erro. */
+  onRetry?: () => void;
+  /** Título do estado vazio (sem dados). */
+  emptyTitle?: string;
   className?: string;
 }
 
@@ -44,6 +54,10 @@ export function Sunburst({
   depth = 2,
   formatValue = formatBytes,
   onOpen,
+  loading,
+  error,
+  onRetry,
+  emptyTitle,
   className,
 }: SunburstProps) {
   const root = useMemo(() => sizeTree(data), [data]);
@@ -86,46 +100,55 @@ export function Sunburst({
   };
 
   return (
-    <div className={cx("sn-sunburst", className)} style={{ maxWidth: size }}>
-      <svg viewBox="-162 -162 324 324" role="group" aria-label={label}>
-        {slices.map((s) => (
-          <path
-            key={s.n.path}
-            d={s.d}
-            fill={s.color}
-            fillOpacity={s.shade}
-            className={cx("sn-sunburst__slice", !s.n.children.length && "sn-sunburst__slice--leaf")}
-            role="button"
-            tabIndex={s.n.children.length ? 0 : -1}
-            aria-label={`${s.n.name}, ${formatValue(s.n.value)}`}
-            onClick={() => enter(s.n)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                enter(s.n);
-              }
-            }}
-            onMouseEnter={() => setHover(s.n)}
-            onMouseLeave={() => setHover(null)}
-            onFocus={() => setHover(s.n)}
-            onBlur={() => setHover(null)}
-          >
-            <title>{`${s.n.name} · ${formatValue(s.n.value)}`}</title>
-          </path>
-        ))}
-      </svg>
-      <button
-        type="button"
-        className="sn-sunburst__center"
-        onClick={() => node.parent && setOpen(node.parent)}
-        disabled={!node.parent}
-        aria-label={node.parent ? `Voltar para ${node.parent.name}` : node.name}
-      >
-        <strong aria-live="polite">{formatValue(shown.value)}</strong>
-        <span>{shown.name}</span>
-        {node.parent && !hover && <small>voltar</small>}
-      </button>
-    </div>
+    <DataState
+      loading={loading}
+      error={error}
+      onRetry={onRetry}
+      empty={!data.children?.length && !data.value}
+      emptyTitle={emptyTitle}
+      className={className}
+    >
+      <div className={cx("sn-sunburst", className)} style={{ maxWidth: size }}>
+        <svg viewBox="-162 -162 324 324" role="group" aria-label={label}>
+          {slices.map((s) => (
+            <path
+              key={s.n.path}
+              d={s.d}
+              fill={s.color}
+              fillOpacity={s.shade}
+              className={cx("sn-sunburst__slice", !s.n.children.length && "sn-sunburst__slice--leaf")}
+              role="button"
+              tabIndex={s.n.children.length ? 0 : -1}
+              aria-label={`${s.n.name}, ${formatValue(s.n.value)}`}
+              onClick={() => enter(s.n)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  enter(s.n);
+                }
+              }}
+              onMouseEnter={() => setHover(s.n)}
+              onMouseLeave={() => setHover(null)}
+              onFocus={() => setHover(s.n)}
+              onBlur={() => setHover(null)}
+            >
+              <title>{`${s.n.name} · ${formatValue(s.n.value)}`}</title>
+            </path>
+          ))}
+        </svg>
+        <button
+          type="button"
+          className="sn-sunburst__center"
+          onClick={() => node.parent && setOpen(node.parent)}
+          disabled={!node.parent}
+          aria-label={node.parent ? `Voltar para ${node.parent.name}` : node.name}
+        >
+          <strong aria-live="polite">{formatValue(shown.value)}</strong>
+          <span>{shown.name}</span>
+          {node.parent && !hover && <small>voltar</small>}
+        </button>
+      </div>
+    </DataState>
   );
 }
 

@@ -32,21 +32,21 @@ function Receita() {
   const many = Array.from({ length: 23 }, (_, i) => ({ ...rows[i % 4], id: String(i + 1), t: rows[i % 4].t + " " + (i + 1) }));
   const t = useDataTable({ rows: many, columns: cols, rowKey: (r) => r.id, pageSize: 5 });
   return (
-    <div style={{ display: "grid", gap: 12 }}>
+    <Stack gap="md">
       <SearchField label="Filtrar jogos" value={t.query} onChange={t.setQuery} />
       <DataTable label="Jogos (receita)" {...t.tableProps} rowName={(r) => r.t} />
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-        <span>
+      <Stack direction="row" gap="md" align="center" justify="between" wrap>
+        <Text size="xs" tone="dim" numeric>
           {t.from}–{t.to} de {t.total} · {t.selected.size} selecionado(s)
-        </span>
+        </Text>
         <Pagination page={t.page} pages={t.pages} onChange={t.setPage} />
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }
 function Demo() {
   return (
-    <div style={{ display: "grid", gap: 16 }}>
+    <Stack gap="lg">
       <Receita />
       <DataTable
         label="Jogos"
@@ -56,7 +56,7 @@ function Demo() {
         columns={cols}
       />
       <DataTable label="Sem jogos" rows={[]} rowKey={(r) => r.id} empty="Nenhum jogo no filtro." columns={cols} />
-    </div>
+    </Stack>
   );
 }
 

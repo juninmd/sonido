@@ -4,7 +4,7 @@ import { Alert } from "../index";
 
 const code = `function Demo() {
   return (
-    <div style={{ display: "grid", gap: 14 }}>
+    <Stack>
       <Alert title="Nova versão disponível" tone="info">
         Reinicie o app para atualizar para a 2.4.
       </Alert>
@@ -23,7 +23,7 @@ const code = `function Demo() {
       >
         Verifique sua conexão.
       </Alert>
-    </div>
+    </Stack>
   );
 }
 

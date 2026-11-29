@@ -4,19 +4,11 @@ import { Spinner } from "../index";
 
 const code = `function Demo() {
   return (
-    <div
-      style={{
-        display: "flex",
-        flexWrap: "wrap",
-        gap: 12,
-        alignItems: "center",
-        color: "var(--sn-color-accent-2)",
-      }}
-    >
+    <Stack direction="row" style={{ color: "var(--sn-color-accent-2)" }}>
       <Spinner size={16} />
       <Spinner size={24} />
       <Spinner size={32} label="Carregando" />
-    </div>
+    </Stack>
   );
 }
 

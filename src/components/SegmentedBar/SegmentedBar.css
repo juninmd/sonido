@@ -28,7 +28,7 @@
 }
 /* Selo com fundo de superfície: o texto tem o contraste do tema sobre qualquer tom. */
 .sn-segbar__pct {
-  padding: 2px 6px;
+  padding: 2px var(--sn-space-1-5);
   border-radius: var(--sn-radius-pill);
   background: var(--sn-color-surface);
   color: var(--sn-color-text);

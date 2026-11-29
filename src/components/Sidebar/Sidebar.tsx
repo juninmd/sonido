@@ -140,6 +140,7 @@ function SidebarRoot({ label, className, children, ...rest }: SidebarProps) {
         {children}
       </aside>
       {s.isMobile && (
+        // sonido-lint-ignore: o véu só fecha com clique; Esc e o botão já fecham pelo teclado
         <div
           className={cx("sn-sidebar__scrim", s.mobileOpen && "sn-sidebar__scrim--on")}
           aria-hidden

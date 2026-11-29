@@ -22,7 +22,7 @@
 }
 .sn-areachart__tick {
   fill: var(--sn-color-text-faint);
-  font: 11px var(--sn-font);
+  font: var(--sn-text-xs) var(--sn-font);
   font-variant-numeric: tabular-nums;
 }
 .sn-areachart__line {
@@ -43,7 +43,7 @@
   display: grid;
   gap: 3px;
   min-width: 140px;
-  padding: var(--sn-space-2) 10px;
+  padding: var(--sn-space-2) var(--sn-space-2-5);
   border: 1px solid var(--sn-glass-edge);
   border-radius: var(--sn-radius-control);
   background: var(--sn-glass-strong);

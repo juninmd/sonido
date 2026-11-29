@@ -39,25 +39,37 @@ function Demo() {
   const [tab, setTab] = useState("Button");
   const [copied, setCopied] = useState("");
   return (
-    <div style={{ display: "grid", gap: 16 }}>
+    <Stack gap="lg">
       <Tabs
-        label="Componente"
         variant="pill"
         value={tab}
         onChange={setTab}
         items={Object.keys(V).map((k) => ({ key: k, label: k + " · " + V[k].length }))}
       />
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 12 }}>
+      <Grid min="220px" gap="md">
         {V[tab].map(([label, el, snippet]) => (
           <div
             key={label}
             style={{ border: "1px solid var(--sn-color-border)", borderRadius: "var(--sn-radius)", overflow: "hidden" }}
           >
-            <div style={{ minHeight: 110, display: "grid", placeItems: "center", padding: 16, background: "var(--sn-color-bg)" }}>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center", width: "100%" }}>{el}</div>
-            </div>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 12px" }}>
-              <b style={{ fontSize: 13 }}>{label}</b>
+            <Stack
+              direction="row"
+              gap="sm"
+              align="center"
+              justify="center"
+              wrap
+              style={{ minHeight: 110, padding: "var(--sn-space-4)", background: "var(--sn-color-bg)" }}
+            >
+              {el}
+            </Stack>
+            <Stack
+              direction="row"
+              gap="sm"
+              align="center"
+              justify="between"
+              style={{ padding: "var(--sn-space-2) var(--sn-space-3)" }}
+            >
+              <Text size="xs" weight="strong">{label}</Text>
               <Button
                 size="xs"
                 variant="ghost"
@@ -68,11 +80,11 @@ function Demo() {
               >
                 {copied === label ? "Copiado" : "Copiar"}
               </Button>
-            </div>
+            </Stack>
           </div>
         ))}
-      </div>
-    </div>
+      </Grid>
+    </Stack>
   );
 }
 

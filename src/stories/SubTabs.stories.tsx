@@ -5,7 +5,7 @@ import { SubTabs } from "../index";
 const code = `function Demo() {
   const [value, setValue] = useState("desejos");
   return (
-    <div style={{ display: "grid", gap: 14 }}>
+    <Stack>
       <SubTabs
         label="Seções da Steam"
         value={value}
@@ -28,7 +28,7 @@ const code = `function Demo() {
           { key: "jogos", label: "Jogos" },
         ]}
       />
-    </div>
+    </Stack>
   );
 }
 

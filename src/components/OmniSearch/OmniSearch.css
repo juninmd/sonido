@@ -31,9 +31,9 @@
   --sn-omni-chip: var(--sn-color-accent);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sn-space-1-5);
   min-height: 28px;
-  padding: 0 var(--sn-space-1) 0 10px;
+  padding: 0 var(--sn-space-1) 0 var(--sn-space-2-5);
   border: 1px solid color-mix(in srgb, var(--sn-omni-chip) 45%, transparent);
   border-radius: var(--sn-radius-pill);
   background: color-mix(in srgb, var(--sn-omni-chip) 16%, transparent);
@@ -47,8 +47,8 @@
 .sn-omni__chip button {
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: var(--sn-hit-min);
+  height: var(--sn-hit-min);
   border: 0;
   border-radius: var(--sn-radius-pill);
   background: transparent;
@@ -100,7 +100,7 @@
   z-index: 20;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--sn-space-1-5);
   padding: var(--sn-space-3);
   border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius);

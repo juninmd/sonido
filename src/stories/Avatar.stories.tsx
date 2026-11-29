@@ -12,7 +12,7 @@ const code = `function Demo() {
     "Fábio Nunes",
   ];
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 24 }}>
+    <Stack direction="row" gap="xl">
       <Avatar name="Antonio Junior" size={56} status="online" ring />
       <Avatar name="Ana Lima" status="away" />
       <Avatar name="Bruno Reis" status="busy" />
@@ -21,7 +21,7 @@ const code = `function Demo() {
           <Avatar key={x} name={x} />
         ))}
       </AvatarGroup>
-    </div>
+    </Stack>
   );
 }
 

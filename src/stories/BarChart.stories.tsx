@@ -19,14 +19,7 @@ const G = [
 ];
 function Demo() {
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))",
-        gap: 28,
-        alignItems: "end",
-      }}
-    >
+    <Grid min="260px" gap="xl" align="end">
       <BarChart
         label="Horas jogadas por dia"
         data={W}
@@ -39,7 +32,7 @@ function Demo() {
         data={G}
         format={(n) => n + "h"}
       />
-    </div>
+    </Grid>
   );
 }
 

@@ -5,10 +5,7 @@ import { Stamp } from "../index";
 const code = `function Demo() {
   const [kValue, setKValue] = useState(0);
   return (
-    <div
-      key={kValue}
-      style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 18 }}
-    >
+    <Stack direction="row" gap="lg" key={kValue}>
       <Stamp tone="true">Verdadeiro</Stamp>
       <Stamp tone="false">Falso</Stamp>
       <Stamp tone="misleading">Enganoso</Stamp>
@@ -25,7 +22,7 @@ const code = `function Demo() {
       >
         Carimbar de novo
       </Button>
-    </div>
+    </Stack>
   );
 }
 

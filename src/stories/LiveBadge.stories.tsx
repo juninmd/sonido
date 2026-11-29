@@ -5,22 +5,18 @@ import { LiveBadge } from "../index";
 const code = `function Demo() {
   const [live, setLive] = useState(true);
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 18 }}>
+    <Stack direction="row" gap="lg">
       <LiveBadge live={live} />
-      <span
-        style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14 }}
-      >
+      <Stack direction="row" gap="sm" wrap={false}>
         Ana falando
         <Equalizer active={live} color="var(--sn-color-aqua)" />
-      </span>
-      <span
-        style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14 }}
-      >
+      </Stack>
+      <Stack direction="row" gap="sm" wrap={false}>
         Bruno
         <Equalizer active={live} color="var(--sn-color-accent-2)" />
-      </span>
+      </Stack>
       <Switch checked={live} onChange={setLive} label="Transmitindo" />
-    </div>
+    </Stack>
   );
 }
 

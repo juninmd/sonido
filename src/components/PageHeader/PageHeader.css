@@ -48,11 +48,16 @@
   min-width: 0;
   flex: 1;
 }
+.sn-pagehead__titlerow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sn-space-1-5) var(--sn-space-2);
+}
 .sn-pagehead__pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 6px;
+  gap: var(--sn-space-1-5);
 }
 .sn-pagehead__title {
   margin: 0;

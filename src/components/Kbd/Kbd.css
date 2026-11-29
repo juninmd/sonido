@@ -3,7 +3,7 @@
   place-items: center;
   min-width: 22px;
   height: 22px;
-  padding: 0 6px;
+  padding: 0 var(--sn-space-1-5);
   border: 1px solid var(--sn-color-border);
   border-bottom-width: 2px;
   border-radius: var(--sn-radius-sm);

@@ -92,7 +92,7 @@
   opacity: 0.6;
 }
 .sn-orb__label {
-  padding: 3px 9px;
+  padding: 3px var(--sn-space-2);
   border: 1px solid var(--sn-glass-edge);
   border-radius: var(--sn-radius-pill);
   background: var(--sn-glass);

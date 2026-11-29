@@ -1,5 +1,6 @@
 .sn-themegen {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sn-space-4);
   max-width: 560px;
   color: var(--sn-color-text);
@@ -43,7 +44,7 @@
 }
 .sn-themegen__mode label {
   position: relative;
-  padding: var(--sn-space-2) 14px;
+  padding: var(--sn-space-2) var(--sn-space-3);
   border-radius: var(--sn-radius-pill);
   font-size: var(--sn-text-sm);
   font-weight: 600;
@@ -84,7 +85,7 @@
   gap: var(--sn-space-2);
 }
 .sn-themegen__btn {
-  padding: 10px 18px;
+  padding: var(--sn-space-2-5) var(--sn-space-4);
   border-radius: var(--sn-radius-pill);
   background: var(--sn-color-accent);
   color: var(--sn-color-on-accent);
@@ -98,7 +99,7 @@
 }
 .sn-themegen__checks {
   display: grid;
-  gap: 6px;
+  gap: var(--sn-space-1-5);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -147,7 +148,7 @@
   top: 8px;
   inset-inline-end: 8px;
   min-height: 36px;
-  padding: 0 14px;
+  padding: 0 var(--sn-space-3);
   border: 0;
   border-radius: var(--sn-radius-sm);
   background: var(--sn-gradient);

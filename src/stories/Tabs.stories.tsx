@@ -6,7 +6,7 @@ const code = `function Demo() {
   const [value, setValue] = useState("lib");
   const [value2, setValue2] = useState("grid");
   return (
-    <div style={{ display: "grid", gap: 14 }}>
+    <Stack>
       <Tabs
         label="Seções"
         value={value}
@@ -28,7 +28,7 @@ const code = `function Demo() {
           { key: "table", label: "Tabela" },
         ]}
       />
-    </div>
+    </Stack>
   );
 }
 

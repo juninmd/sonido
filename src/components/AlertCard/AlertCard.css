@@ -55,6 +55,7 @@
 .sn-alertcard__body {
   display: grid;
   flex: 1;
+  align-content: start;
   gap: var(--sn-space-1);
   min-width: 0;
 }

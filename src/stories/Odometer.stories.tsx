@@ -5,11 +5,11 @@ import { Odometer } from "../index";
 const code = `function Demo() {
   const [value, setValue] = useState(1284530);
   return (
-    <div style={{ display: "grid", gap: 14 }}>
-      <div style={{ font: "800 48px/1 var(--sn-font-display)" }}>
+    <Stack>
+      <div style={{ font: "800 var(--sn-text-display) / 1 var(--sn-font-display)" }}>
         <Odometer value={value} />
       </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+      <Stack direction="row">
         <Button
           size="sm"
           onClick={() => {
@@ -27,8 +27,8 @@ const code = `function Demo() {
         >
           Aleatório
         </Button>
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }
 

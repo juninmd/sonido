@@ -35,8 +35,8 @@ function Demo() {
       ? "warning"
       : "accent";
   return (
-    <div style={{ display: "grid", gap: 14 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+    <Stack>
+      <Stack direction="row">
         <Select
           label="Tipo"
           value={kValue}
@@ -56,7 +56,7 @@ function Demo() {
         >
           Reenviar
         </Button>
-      </div>
+      </Stack>
       <AlertCard
         key={kValue + nValue + checked}
         title={T[kValue][0]}
@@ -78,13 +78,7 @@ function Demo() {
       >
         {T[kValue][1]}
       </AlertCard>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))",
-          gap: 12,
-        }}
-      >
+      <Grid min="240px" gap="md">
         {["meeting", "approved", "wind", "flood"].map((x, i) => {
           const q = ALERT_PRESETS[x];
           return (
@@ -101,8 +95,8 @@ function Demo() {
             </AlertCard>
           );
         })}
-      </div>
-    </div>
+      </Grid>
+    </Stack>
   );
 }
 

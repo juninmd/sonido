@@ -33,8 +33,8 @@
   place-items: center;
   flex: none;
   transition:
-    scale 0.25s var(--sn-ease-spring),
-    rotate 0.25s var(--sn-ease-spring);
+    scale var(--sn-dur-slow) var(--sn-ease-spring),
+    rotate var(--sn-dur-slow) var(--sn-ease-spring);
 }
 .sn-meter__ring svg {
   rotate: -90deg;
@@ -68,7 +68,7 @@
 }
 .sn-meter__row {
   display: grid;
-  gap: 6px;
+  gap: var(--sn-space-1-5);
 }
 .sn-meter__rowhead {
   display: flex;

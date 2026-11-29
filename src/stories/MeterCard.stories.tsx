@@ -3,15 +3,9 @@ import { LiveExample } from "../../.storybook/live";
 import { MeterCard } from "../index";
 
 const code = `function Demo() {
-  const logo = (t) => <b style={{ fontSize: 11 }}>{t}</b>;
+  const logo = (t) => <Text size="xs" weight="strong">{t}</Text>;
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))",
-        gap: 14,
-      }}
-    >
+    <Grid min="240px" gap="md">
       <MeterCard
         index={0}
         title="Claude"
@@ -57,7 +51,7 @@ const code = `function Demo() {
         ]}
         note="Limite quase esgotado"
       />
-    </div>
+    </Grid>
   );
 }
 

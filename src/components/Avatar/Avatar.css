@@ -14,7 +14,7 @@
   border-radius: 50%;
   background: linear-gradient(140deg, hsl(var(--sn-av-h) 70% 55%), hsl(calc(var(--sn-av-h) - 40) 65% 35%));
   color: var(--sn-color-on-accent);
-  font: 700 calc(var(--sn-av-size) * 0.38) / 1 var(--sn-font-display);
+  font: 700 max(var(--sn-text-xs), calc(var(--sn-av-size) * 0.38)) / 1 var(--sn-font-display);
   letter-spacing: -0.02em;
 }
 .sn-avatar__img img {
@@ -75,5 +75,5 @@
   height: var(--sn-av-size);
   background: var(--sn-color-surface-hover);
   color: var(--sn-color-text);
-  font: 700 calc(var(--sn-av-size) * 0.34) / 1 var(--sn-font);
+  font: 700 max(var(--sn-text-xs), calc(var(--sn-av-size) * 0.34)) / 1 var(--sn-font);
 }

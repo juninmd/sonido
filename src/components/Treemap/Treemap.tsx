@@ -1,9 +1,11 @@
+import type { ReactNode } from "react";
 import { type KeyboardEvent, useMemo, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { formatBytes } from "../../utils/format";
 import { squarify } from "../../utils/squarify";
 import { ancestry, isRelated, type SizedNode, sizeTree, TREE_PALETTE, type TreeNode } from "../../utils/tree";
 import { useSize } from "../../utils/useSize";
+import { DataState } from "../DataState/DataState";
 import "./Treemap.css";
 import { useSonido } from "../SonidoProvider";
 
@@ -21,6 +23,14 @@ export interface TreemapProps {
   onSelect?: (node: TreeNode) => void;
   /** Mostra o caminho com links para voltar. */
   breadcrumb?: boolean;
+  /** Carregando: mostra o esqueleto no lugar do conteúdo. */
+  loading?: boolean;
+  /** Erro ao carregar: `true` ou o texto do erro. */
+  error?: boolean | ReactNode;
+  /** Mostra "Tentar de novo" no estado de erro. */
+  onRetry?: () => void;
+  /** Título do estado vazio (sem dados). */
+  emptyTitle?: string;
   className?: string;
 }
 
@@ -43,6 +53,10 @@ export function Treemap({
   onOpen,
   onSelect,
   breadcrumb = true,
+  loading,
+  error,
+  onRetry,
+  emptyTitle,
   className,
 }: TreemapProps) {
   const { messages: msg } = useSonido();
@@ -109,73 +123,87 @@ export function Treemap({
   };
 
   return (
-    <div className={cx("sn-treemap", className)}>
-      {breadcrumb && (
-        <nav className="sn-treemap__crumbs" aria-label={msg.path}>
-          {ancestry(current).map((n, i, all) => (
-            <span key={n.path} className="sn-treemap__crumb">
-              {i > 0 && <span aria-hidden="true">›</span>}
-              <button type="button" onClick={() => go(n)} aria-current={i === all.length - 1 ? "location" : undefined}>
-                {n.name} · {formatValue(n.value)}
+    <DataState
+      loading={loading}
+      error={error}
+      onRetry={onRetry}
+      empty={!data.children?.length && !data.value}
+      emptyTitle={emptyTitle}
+      className={className}
+      minHeight={`${height}px`}
+    >
+      <div className={cx("sn-treemap", className)}>
+        {breadcrumb && (
+          <nav className="sn-treemap__crumbs" aria-label={msg.path}>
+            {ancestry(current).map((n, i, all) => (
+              <span key={n.path} className="sn-treemap__crumb">
+                {i > 0 && <span aria-hidden="true">›</span>}
+                <button
+                  type="button"
+                  onClick={() => go(n)}
+                  aria-current={i === all.length - 1 ? "location" : undefined}
+                >
+                  {n.name} · {formatValue(n.value)}
+                </button>
+              </span>
+            ))}
+          </nav>
+        )}
+        <div
+          ref={ref}
+          className={cx("sn-treemap__map", hover && "sn-treemap__map--focus")}
+          style={{ height }}
+          role="group"
+          aria-label={label}
+          onKeyDown={onKeyDown}
+          onMouseLeave={() => setHover(null)}
+        >
+          {rects.map((r, i) => {
+            const n = r.item;
+            const pct = current.value ? (n.value / current.value) * 100 : 0;
+            const pctText = pct.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+            const roomy = r.w > 64 && r.h > 36;
+            return (
+              <button
+                key={n.path}
+                ref={(el) => {
+                  tiles.current[i] = el;
+                }}
+                type="button"
+                tabIndex={i === focus ? 0 : -1}
+                className={cx(
+                  "sn-treemap__tile",
+                  hover && isRelated(n.path, hover) && "sn-treemap__tile--lit",
+                  !n.children.length && "sn-treemap__tile--leaf",
+                )}
+                style={{
+                  left: r.x,
+                  top: r.y,
+                  width: r.w,
+                  height: r.h,
+                  ["--sn-tile" as string]: n.color ?? TREE_PALETTE[i % TREE_PALETTE.length],
+                }}
+                aria-label={`${n.name}, ${formatValue(n.value)}, ${pctText}%${n.children.length ? ", abrir" : ""}`}
+                onClick={() => activate(n)}
+                onFocus={() => {
+                  setFocus(i);
+                  setHover(n.path);
+                }}
+                onMouseEnter={() => setHover(n.path)}
+              >
+                {roomy && (
+                  <>
+                    <span className="sn-treemap__name">{n.name}</span>
+                    <span className="sn-treemap__value">
+                      {formatValue(n.value)} · {pctText}%
+                    </span>
+                  </>
+                )}
               </button>
-            </span>
-          ))}
-        </nav>
-      )}
-      <div
-        ref={ref}
-        className={cx("sn-treemap__map", hover && "sn-treemap__map--focus")}
-        style={{ height }}
-        role="group"
-        aria-label={label}
-        onKeyDown={onKeyDown}
-        onMouseLeave={() => setHover(null)}
-      >
-        {rects.map((r, i) => {
-          const n = r.item;
-          const pct = current.value ? (n.value / current.value) * 100 : 0;
-          const pctText = pct.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
-          const roomy = r.w > 64 && r.h > 36;
-          return (
-            <button
-              key={n.path}
-              ref={(el) => {
-                tiles.current[i] = el;
-              }}
-              type="button"
-              tabIndex={i === focus ? 0 : -1}
-              className={cx(
-                "sn-treemap__tile",
-                hover && isRelated(n.path, hover) && "sn-treemap__tile--lit",
-                !n.children.length && "sn-treemap__tile--leaf",
-              )}
-              style={{
-                left: r.x,
-                top: r.y,
-                width: r.w,
-                height: r.h,
-                ["--sn-tile" as string]: n.color ?? TREE_PALETTE[i % TREE_PALETTE.length],
-              }}
-              aria-label={`${n.name}, ${formatValue(n.value)}, ${pctText}%${n.children.length ? ", abrir" : ""}`}
-              onClick={() => activate(n)}
-              onFocus={() => {
-                setFocus(i);
-                setHover(n.path);
-              }}
-              onMouseEnter={() => setHover(n.path)}
-            >
-              {roomy && (
-                <>
-                  <span className="sn-treemap__name">{n.name}</span>
-                  <span className="sn-treemap__value">
-                    {formatValue(n.value)} · {pctText}%
-                  </span>
-                </>
-              )}
-            </button>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
-    </div>
+    </DataState>
   );
 }

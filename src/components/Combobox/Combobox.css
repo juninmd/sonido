@@ -1,4 +1,5 @@
 .sn-combobox__input {
+  /* sonido-lint-ignore: espaço reservado para os botões limpar e abrir */
   padding-inline-end: 64px;
 }
 .sn-combobox__chev {
@@ -34,7 +35,7 @@
   inset-inline: 0;
   max-height: 260px;
   overflow-y: auto;
-  padding: 6px;
+  padding: var(--sn-space-1-5);
   border-radius: var(--sn-radius);
   background: var(--sn-glass-strong);
   border: 1px solid var(--sn-glass-edge);
@@ -49,7 +50,7 @@
   align-items: center;
   gap: var(--sn-space-2);
   min-height: 44px;
-  padding: 6px 10px;
+  padding: var(--sn-space-1-5) var(--sn-space-2-5);
   border-radius: var(--sn-radius-sm);
   color: var(--sn-color-text);
   font-size: var(--sn-text-sm);

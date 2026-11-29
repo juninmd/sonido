@@ -4,7 +4,7 @@ import { Popover } from "../index";
 
 const code = `function Demo() {
   return (
-    <div style={{ display: "flex", gap: 12 }}>
+    <Stack direction="row" wrap={false} align="stretch">
       <Popover
         label="Compartilhar"
         trigger={(p) => (
@@ -14,11 +14,11 @@ const code = `function Demo() {
         )}
       >
         {(close) => (
-          <div style={{ display: "grid", gap: 10 }}>
+          <Stack gap="sm">
             <strong>Compartilhar lista</strong>
             <TextField label="Link" defaultValue="https://sonido.dev/l/42" />
             <Button onClick={close}>Copiar e fechar</Button>
-          </div>
+          </Stack>
         )}
       </Popover>
       <Popover
@@ -30,9 +30,9 @@ const code = `function Demo() {
           </Button>
         )}
       >
-        <p style={{ margin: 0 }}>Alinha pelo fim do gatilho com placement="bottom-end".</p>
+        <Text as="p">Alinha pelo fim do gatilho com placement="bottom-end".</Text>
       </Popover>
-    </div>
+    </Stack>
   );
 }
 

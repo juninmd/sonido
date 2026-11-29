@@ -5,7 +5,7 @@ import { AgendaRail } from "../index";
 const code = `function Demo() {
   const [now, setNow] = useState(615);
   return (
-    <div style={{ display: "grid", gap: 14 }}>
+    <Stack>
       <AgendaRail
         now={now}
         events={[
@@ -26,7 +26,7 @@ const code = `function Demo() {
         step={5}
         format={hhmm}
       />
-    </div>
+    </Stack>
   );
 }
 

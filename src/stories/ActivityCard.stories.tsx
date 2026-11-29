@@ -5,7 +5,7 @@ import { ActivityCard } from "../index";
 const code = `function Demo() {
   const [dnd, setDnd] = useState(true);
   return (
-    <div style={{ display: "grid", gap: 12, maxWidth: 420 }}>
+    <Stack style={{ maxWidth: 420 }}>
       <ActivityCard
         tone="success"
         leading={<ActivityIcon><Icon name="user" /></ActivityIcon>}
@@ -32,7 +32,7 @@ const code = `function Demo() {
         title="Bateria fraca"
         trailing={<BatteryMeter level={0.2} />}
       />
-    </div>
+    </Stack>
   );
 }
 

@@ -1,8 +1,12 @@
 .sn-hourly {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(48px, 1fr);
-  gap: var(--sn-space-2);
+  grid-auto-columns: minmax(44px, 1fr);
+  gap: var(--sn-space-1);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -11,9 +15,10 @@
   display: grid;
   justify-items: center;
   align-content: start;
-  gap: 6px;
+  gap: var(--sn-space-1-5);
   padding: var(--sn-space-2) var(--sn-space-1);
   border-radius: var(--sn-radius);
+  scroll-snap-align: start;
   font-variant-numeric: tabular-nums;
 }
 .sn-hourly__item[data-now] {

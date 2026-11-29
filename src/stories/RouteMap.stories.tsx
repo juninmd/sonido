@@ -5,14 +5,8 @@ import { RouteMap } from "../index";
 const code = `function Demo() {
   const [selected, setSelected] = useState("w");
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "minmax(0,1fr) auto",
-        gap: 16,
-        alignItems: "center",
-      }}
-    >
+    <Stack direction="row" gap="lg" align="center">
+      <div style={{ flex: "1 1 280px", minWidth: 0 }}>
       <RouteMap
         live
         me={[18, 38.5]}
@@ -59,11 +53,12 @@ const code = `function Demo() {
         ]}
         height={260}
       />
-      <div style={{ display: "grid", gap: 14, justifyItems: "center" }}>
+      </div>
+      <Stack gap="md" align="center">
         <TrafficGauge delay={9} eta="32 min" />
         <TrafficGauge delay={1} eta="18 min" label="Volta" />
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }
 

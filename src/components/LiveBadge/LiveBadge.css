@@ -1,8 +1,8 @@
 .sn-live {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 9px;
+  gap: var(--sn-space-1-5);
+  padding: var(--sn-space-1) var(--sn-space-2);
   border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius-xs);
   color: var(--sn-color-text-dim);

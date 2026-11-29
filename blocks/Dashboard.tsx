@@ -50,7 +50,7 @@ const WEEK = [
 
 /** R$ 3,2 mil: cabe sobre a barra até no celular. */
 const compactBrl = (n: number) =>
-  n >= 1000 ? `R$ ${(n / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mil` : formatBrl(n);
+  n >= 1000 ? `${(n / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mil` : n.toLocaleString("pt-BR");
 
 const TONE = { Pago: "success", Pendente: "warning", Estornado: "danger" } as const;
 
@@ -137,7 +137,7 @@ export function Dashboard({ brand = "Loja Sonido", orders = ORDERS, week = WEEK 
           <div className="sn-blk-split">
             <section className="sn-blk-panel" aria-labelledby="sn-blk-week">
               <h2 className="sn-blk-h" id="sn-blk-week">
-                Receita por dia
+                Receita por dia (R$)
               </h2>
               <BarChart label="Receita por dia" data={week} height={180} format={compactBrl} />
             </section>

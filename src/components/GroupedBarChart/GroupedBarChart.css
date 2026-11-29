@@ -20,6 +20,6 @@
 }
 .sn-gbar__tick {
   fill: var(--sn-color-text-faint);
-  font: 11px var(--sn-font);
+  font: var(--sn-text-xs) var(--sn-font);
   font-variant-numeric: tabular-nums;
 }

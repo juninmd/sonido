@@ -45,7 +45,7 @@
 }
 .sn-blk-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: var(--sn-space-4);
 }
 .sn-blk-panel {
@@ -118,6 +118,9 @@
   justify-content: space-between;
 }
 .sn-blk-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--sn-hit-min);
   color: var(--sn-color-accent);
   font-size: var(--sn-text-sm);
   font-weight: 600;
@@ -189,6 +192,11 @@
 .sn-blk-danger {
   border-color: rgb(from var(--sn-color-danger) r g b / 0.45);
 }
+/* Título da página: um passo acima dos títulos de seção. */
+h1.sn-blk-h {
+  font-size: var(--sn-text-xl);
+  letter-spacing: -0.02em;
+}
 
 /* Tabela de dados (receita) */
 .sn-blk-table {
@@ -205,7 +213,7 @@
   background: var(--sn-gradient-soft);
 }
 .sn-blk-mono {
-  font: 600 12.5px var(--sn-font-mono);
+  font: 600 var(--sn-text-xs) var(--sn-font-mono);
 }
 
 /* Barra inferior do painel no celular */
@@ -277,13 +285,6 @@
   gap: var(--sn-space-3);
   justify-items: center;
   text-align: center;
-}
-.sn-blk-eyebrow {
-  margin: 0;
-  color: var(--sn-color-accent);
-  font: 700 var(--sn-text-xs) / 1 var(--sn-font);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 .sn-blk-title {
   margin: 0;

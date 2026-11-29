@@ -75,7 +75,7 @@
 .sn-hero__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sn-space-1) 14px;
+  gap: var(--sn-space-1) var(--sn-space-3);
   font-size: var(--sn-text-sm);
   color: var(--sn-color-text-dim);
 }

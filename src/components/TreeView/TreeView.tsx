@@ -103,7 +103,7 @@ export function TreeView({ label, items, selected = null, onSelect, defaultExpan
             aria-selected={selected === f.item.id}
             tabIndex={focus === f.item.id ? 0 : -1}
             className={cx("sn-tree__item", selected === f.item.id && "is-selected")}
-            style={{ paddingInlineStart: `${(f.level - 1) * 20 + 8}px` }}
+            style={{ paddingInlineStart: `calc(var(--sn-space-2) + ${f.level - 1} * var(--sn-tree-indent, 20px))` }}
             onKeyDown={(e) => onKey(e, f, idx)}
             onFocus={() => setFocus(f.item.id)}
             onClick={() => {

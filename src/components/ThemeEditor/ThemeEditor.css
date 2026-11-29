@@ -33,23 +33,23 @@
 }
 .sn-themeed__label code,
 .sn-themeed__color code {
-  font: 11.5px var(--sn-font-mono);
+  font: var(--sn-text-xs) var(--sn-font-mono);
   color: var(--sn-color-text-faint);
 }
 .sn-themeed__bases {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  gap: var(--sn-space-1-5);
 }
 .sn-themeed__base {
   display: grid;
   gap: var(--sn-space-1);
-  padding: 6px;
+  padding: var(--sn-space-1-5);
   border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius-control);
   background: var(--sn-color-surface-2);
   color: var(--sn-color-text-dim);
-  font: 500 10.5px / 1.2 var(--sn-font);
+  font: 500 var(--sn-text-xs) / 1.2 var(--sn-font);
   cursor: pointer;
 }
 .sn-themeed__base i {
@@ -70,7 +70,7 @@
 .sn-themeed__color {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--sn-space-2-5);
   min-height: 36px;
   font-size: var(--sn-text-xs);
 }
@@ -89,7 +89,7 @@
 }
 .sn-themeed__select {
   min-height: 40px;
-  padding: 0 12px;
+  padding: 0 var(--sn-space-3);
   border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius-control);
   background: var(--sn-color-surface-2);
@@ -122,20 +122,22 @@
 .sn-themeed__pairs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--sn-space-1-5);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .sn-themeed__pairs li {
-  padding: 2px 10px;
+  padding: 2px var(--sn-space-2-5);
   border-radius: var(--sn-radius-pill);
   font: 600 var(--sn-text-xs) / 1.6 var(--sn-font);
-  color: var(--sn-color-danger);
+  /* O texto usa a cor de texto da prévia: o tom vem da borda e do fundo, então o contraste vale em qualquer tema base. */
+  border: 1px solid var(--sn-color-danger);
+  color: var(--sn-color-text);
   background: color-mix(in oklab, var(--sn-color-danger) 16%, transparent);
 }
 .sn-themeed__pairs li[data-ok] {
-  color: var(--sn-color-success);
+  border-color: var(--sn-color-success);
   background: color-mix(in oklab, var(--sn-color-success) 16%, transparent);
 }
 .sn-themeed__demo {
@@ -163,7 +165,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 36px;
-  padding: 0 14px;
+  padding: 0 var(--sn-space-3);
   border-radius: var(--sn-radius-control);
   background: var(--sn-gradient);
   color: var(--sn-color-on-accent);
@@ -197,7 +199,7 @@
   border: 1px solid var(--sn-color-border-soft);
   border-radius: var(--sn-radius);
   background: var(--sn-color-surface-2);
-  font: 12px / 1.6 var(--sn-font-mono);
+  font: var(--sn-text-xs) / 1.6 var(--sn-font-mono);
   color: var(--sn-color-text-dim);
 }
 .sn-themeed__css > button {

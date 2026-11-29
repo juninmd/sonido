@@ -55,7 +55,6 @@ export function Pricing({ plans = PLANS, yearlyDiscount = 0.2, onChoose }: Prici
     <div className="sn-blk">
       <div className="sn-blk-pricing">
         <header className="sn-blk-center">
-          <p className="sn-blk-eyebrow">Preços</p>
           <h1 className="sn-blk-title">Um plano para cada fase</h1>
           <p className="sn-blk-dim">Comece grátis. Mude de plano quando quiser, sem multa.</p>
           <Tabs
@@ -84,12 +83,12 @@ export function Pricing({ plans = PLANS, yearlyDiscount = 0.2, onChoose }: Prici
                   </div>
                   <p className="sn-blk-dim">{p.description}</p>
                   <p className="sn-blk-price">
-                    <strong>{p.monthly === 0 ? "Grátis" : formatBrl(price(p))}</strong>
-                    {p.monthly > 0 && <span className="sn-blk-dim">/mês</span>}
+                    <strong>{formatBrl(price(p))}</strong>
+                    <span className="sn-blk-dim">/mês</span>
                   </p>
                   <p className="sn-blk-dim sn-blk-note">
                     {p.monthly === 0
-                      ? "Para sempre."
+                      ? "Grátis para sempre, sem cartão."
                       : cycle === "yearly"
                         ? `${formatBrl(price(p) * 12)} cobrados por ano`
                         : "Cobrado todo mês"}

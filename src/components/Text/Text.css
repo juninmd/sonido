@@ -1,0 +1,55 @@
+.sn-text {
+  margin: 0;
+  font-family: var(--sn-font);
+  font-size: var(--sn-text-sm);
+  line-height: 1.5;
+  color: var(--sn-color-text);
+}
+p.sn-text {
+  max-width: var(--sn-measure);
+  text-wrap: pretty;
+}
+.sn-text[data-size="xs"] {
+  font-size: var(--sn-text-xs);
+  line-height: 1.4;
+}
+.sn-text[data-size="lg"] {
+  font-size: var(--sn-text-lg);
+  line-height: 1.4;
+}
+.sn-text[data-tone="dim"] {
+  color: var(--sn-color-text-dim);
+}
+.sn-text[data-tone="faint"] {
+  color: var(--sn-color-text-faint);
+}
+.sn-text[data-tone="accent"] {
+  color: var(--sn-color-accent);
+}
+.sn-text[data-tone="success"] {
+  color: var(--sn-color-success);
+}
+.sn-text[data-tone="warning"] {
+  color: var(--sn-color-warning);
+}
+.sn-text[data-tone="danger"] {
+  color: var(--sn-color-danger);
+}
+.sn-text[data-weight="regular"] {
+  font-weight: 400;
+}
+.sn-text[data-weight="medium"] {
+  font-weight: 500;
+}
+.sn-text[data-weight="strong"] {
+  font-weight: 600;
+}
+.sn-text[data-numeric] {
+  font-variant-numeric: tabular-nums;
+}
+.sn-text[data-truncate] {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}

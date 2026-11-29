@@ -5,14 +5,14 @@ import { TimerCard } from "../index";
 const code = `function Demo() {
   const [log, setLog] = useState("rodando");
   return (
-    <div style={{ display: "grid", gap: 12, maxWidth: 400 }}>
+    <Stack style={{ maxWidth: 400 }}>
       <TimerCard duration={10} onDone={() => setLog("acabou!")} onStop={() => setLog("parado")} />
       <TimerCard duration={25 * 60} label="Foco" tone="accent" autoStart={false} />
       <TimerCard label="Gravando tela" startAt={51} onStop={() => {}} />
       <TimerCard wave startAt={89} onStop={() => {}} />
       <TimerCard wave label="Nota de voz" tone="aqua" />
-      <p style={{ margin: 0, color: "var(--sn-color-text-dim)" }}>Primeiro timer: {log}</p>
-    </div>
+      <Text as="p" tone="dim">Primeiro timer: {log}</Text>
+    </Stack>
   );
 }
 

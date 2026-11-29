@@ -1,0 +1,12 @@
+.sn-datastate {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+}
+.sn-datastate[data-state="loading"] {
+  align-content: start;
+}
+.sn-datastate__error .sn-empty__icon {
+  color: var(--sn-color-danger);
+  background: color-mix(in srgb, var(--sn-color-danger) 14%, transparent);
+}

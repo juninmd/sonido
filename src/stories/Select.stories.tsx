@@ -6,7 +6,7 @@ const code = `function Demo() {
   const [value, setValue] = useState("pt");
   const [status, setStatus] = useState("playing");
   return (
-    <div style={{ display: "grid", gap: 16, maxWidth: 320 }}>
+    <Stack gap="lg" style={{ maxWidth: 320 }}>
       <Select
         label="Idioma"
         value={value}
@@ -31,7 +31,7 @@ const code = `function Demo() {
           { value: "done", label: "Zerado" },
         ]}
       />
-    </div>
+    </Stack>
   );
 }
 

@@ -16,10 +16,10 @@ const code = `function Demo() {
       }}
     >
       <AmbientBackdrop position="absolute" colors={P[cValue] || undefined} />
-      <div style={{ position: "relative", padding: 24, display: "grid", gap: 12 }}>
+      <Stack gap="md" style={{ position: "relative", padding: "var(--sn-space-5)" }}>
         <div
           style={{
-            font: "800 32px/1 var(--sn-font-display)",
+            font: "800 var(--sn-text-xl) / 1 var(--sn-font-display)",
             letterSpacing: "-0.02em",
           }}
         >
@@ -36,7 +36,7 @@ const code = `function Demo() {
             Trocar cores
           </Button>
         </div>
-      </div>
+      </Stack>
     </div>
   );
 }

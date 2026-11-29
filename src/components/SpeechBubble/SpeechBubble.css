@@ -2,10 +2,10 @@
   --sn-sp-accent: var(--sn-color-accent-2);
   position: relative;
   display: grid;
-  gap: 6px;
+  gap: var(--sn-space-1-5);
   width: max-content;
   min-width: 160px;
-  padding: 10px 14px var(--sn-space-3);
+  padding: var(--sn-space-2-5) var(--sn-space-3) var(--sn-space-3);
   border: 1px solid var(--sn-glass-edge);
   border-radius: var(--sn-radius-lg);
   background: var(--sn-glass-strong);

@@ -11,7 +11,7 @@
 }
 .sn-chart--columns .sn-chart__item {
   display: grid;
-  gap: 6px;
+  gap: var(--sn-space-1-5);
   justify-items: center;
 }
 .sn-chart--columns .sn-chart__track {
@@ -29,7 +29,7 @@
   border-radius: var(--sn-radius-control) var(--sn-radius-control) var(--sn-radius-xs) var(--sn-radius-xs);
   background: var(--sn-gradient-signature);
   transform-origin: bottom;
-  animation: sn-grow-y 700ms var(--sn-ease) both;
+  animation: sn-grow-y var(--sn-dur-data) var(--sn-ease) both;
 }
 .sn-chart--columns .sn-chart__value {
   order: -1;
@@ -89,5 +89,14 @@
 @media (prefers-reduced-motion: reduce) {
   .sn-chart__bar {
     animation: none !important;
+  }
+}
+/* Coluna estreita: o valor sai de cima da barra (continua na dica e na tabela oculta) em vez de quebrar em duas linhas. */
+.sn-chart--columns {
+  container-type: inline-size;
+}
+@container (max-width: 420px) {
+  .sn-chart--columns .sn-chart__value {
+    visibility: hidden;
   }
 }

@@ -5,7 +5,7 @@ import { Dock } from "../index";
 const code = `function Demo() {
   const [value, setValue] = useState("home");
   return (
-    <div style={{ paddingTop: 60 }}>
+    <div style={{ paddingTop: "var(--sn-space-7)" }}>
       <Dock
         position="inline"
         value={value}

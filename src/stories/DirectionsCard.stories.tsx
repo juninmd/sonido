@@ -12,14 +12,14 @@ const code = `const steps = [
 function Demo() {
   const [i, setI] = useState(0);
   return (
-    <div style={{ display: "grid", gap: 12, maxWidth: 420 }}>
+    <Stack style={{ maxWidth: 420 }}>
       <DirectionsCard {...steps[i]} arrival="12:08" remaining="6 min" />
       <div>
         <Button size="sm" variant="secondary" onClick={() => setI((i + 1) % steps.length)}>
           Próxima manobra
         </Button>
       </div>
-    </div>
+    </Stack>
   );
 }
 

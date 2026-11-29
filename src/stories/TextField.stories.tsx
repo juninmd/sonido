@@ -5,13 +5,7 @@ import { TextField } from "../index";
 const code = `function Demo() {
   const [value, setValue] = useState("juninmd@");
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))",
-        gap: 16,
-      }}
-    >
+    <Grid min="240px">
       <TextField
         label="Nome da coleção"
         placeholder="Ex.: Zerar em 2027"
@@ -32,7 +26,7 @@ const code = `function Demo() {
       />
       <TextField multiline label="Anotações" placeholder="O que você achou do final?" />
       <TextField compact hideLabel label="Nova tag" placeholder="+ tag (Enter)" style={{ width: 144 }} />
-    </div>
+    </Grid>
   );
 }
 

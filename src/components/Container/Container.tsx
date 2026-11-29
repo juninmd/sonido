@@ -1,0 +1,28 @@
+import type { ElementType, HTMLAttributes, ReactNode } from "react";
+import { cx } from "../../utils/cx";
+import "./Container.css";
+
+export interface ContainerProps extends HTMLAttributes<HTMLElement> {
+  /** Largura máxima: `sm` 640px (formulário, leitura), `md` 960px, `lg` 1200px (padrão), `full` sem limite. */
+  size?: "sm" | "md" | "lg" | "full";
+  /** Margem lateral responsiva (16px no celular, até 32px). Padrão `true`. */
+  gutter?: boolean;
+  as?: ElementType;
+  children?: ReactNode;
+}
+
+/** Centraliza o conteúdo da página com largura máxima e margem lateral. Uma por região da página. */
+export function Container({
+  size = "lg",
+  gutter = true,
+  as: Tag = "div",
+  className,
+  children,
+  ...rest
+}: ContainerProps) {
+  return (
+    <Tag className={cx("sn-container", className)} data-size={size} data-gutter={gutter || undefined} {...rest}>
+      {children}
+    </Tag>
+  );
+}

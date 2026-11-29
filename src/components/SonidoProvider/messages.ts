@@ -34,6 +34,12 @@ export interface SonidoMessages {
   route: string;
   traffic: string;
   loading: string;
+  /** Título padrão do estado vazio (DataState e componentes de dados). */
+  emptyTitle: string;
+  /** Título padrão do estado de erro. */
+  errorTitle: string;
+  /** Botão de tentar de novo no estado de erro. */
+  retry: string;
   notifications: string;
   duel: string;
   commandPalette: string;
@@ -151,6 +157,9 @@ export const ptBR: SonidoMessages = {
   route: "Trajeto",
   traffic: "Trânsito",
   loading: "Carregando…",
+  emptyTitle: "Nada por aqui ainda",
+  errorTitle: "Não foi possível carregar",
+  retry: "Tentar de novo",
   notifications: "Notificações",
   duel: "Duelo",
   commandPalette: "Paleta de comandos",
@@ -268,6 +277,9 @@ export const en: SonidoMessages = {
   route: "Route",
   traffic: "Traffic",
   loading: "Loading…",
+  emptyTitle: "Nothing here yet",
+  errorTitle: "Couldn't load",
+  retry: "Try again",
   notifications: "Notifications",
   duel: "Matchup",
   commandPalette: "Command palette",
@@ -385,6 +397,9 @@ export const es: SonidoMessages = {
   route: "Trayecto",
   traffic: "Tráfico",
   loading: "Cargando…",
+  emptyTitle: "Nada por aquí todavía",
+  errorTitle: "No se pudo cargar",
+  retry: "Reintentar",
   notifications: "Notificaciones",
   duel: "Duelo",
   commandPalette: "Paleta de comandos",

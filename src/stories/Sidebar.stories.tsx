@@ -11,11 +11,11 @@ const code = `function Demo() {
     ["relatorios", "Relatórios", "chart", "novo"],
   ];
   return (
-    <div style={{ height: 420, "--sn-sidebar-height": "420px", border: "1px solid var(--sn-color-border)", borderRadius: 16, overflow: "hidden" }}>
+    <div style={{ height: 420, "--sn-sidebar-height": "420px", border: "1px solid var(--sn-color-border)", borderRadius: "var(--sn-radius-lg)", overflow: "hidden" }}>
       <SidebarProvider breakpoint={520} style={{ height: "100%" }}>
-        <Sidebar style={{ height: "100%", position: "relative" }}>
+        <Sidebar style={{ height: "100%" }}>
           <Sidebar.Header>
-            <strong style={{ padding: "0 10px" }}>Sonido</strong>
+            <Text weight="strong" style={{ paddingInline: "var(--sn-space-2-5)" }}>Sonido</Text>
           </Sidebar.Header>
           <Sidebar.Content>
             <Sidebar.Group label="Menu">
@@ -42,12 +42,14 @@ const code = `function Demo() {
             </Sidebar.Item>
           </Sidebar.Footer>
         </Sidebar>
-        <Sidebar.Inset style={{ padding: 20 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <Sidebar.Trigger />
-            <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>
-          </div>
-          <h3>Página: {page}</h3>
+        <Sidebar.Inset style={{ padding: "var(--sn-space-5)" }}>
+          <Stack gap="md">
+            <Stack direction="row" gap="sm" align="center">
+              <Sidebar.Trigger />
+              <Text size="xs" tone="dim"><Kbd>Ctrl</Kbd> + <Kbd>B</Kbd></Text>
+            </Stack>
+            <Text as="h3" size="lg" weight="strong">Página: {page}</Text>
+          </Stack>
         </Sidebar.Inset>
       </SidebarProvider>
     </div>

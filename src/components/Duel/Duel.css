@@ -13,7 +13,7 @@
 .sn-duel__side {
   display: grid;
   justify-items: center;
-  gap: 6px;
+  gap: var(--sn-space-1-5);
   text-align: center;
 }
 .sn-duel__side strong {
