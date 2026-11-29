@@ -28,6 +28,27 @@
       "description": "Perfil, notificações, aparência com os 8 temas e zona de perigo com confirmação.",
       "file": "Settings.tsx",
       "export": "Settings"
+    },
+    {
+      "name": "customers",
+      "title": "Lista de clientes",
+      "description": "Busca sem acento, filtro por plano com contagem, tabela ordenável, paginação e estado vazio.",
+      "file": "Customers.tsx",
+      "export": "Customers"
+    },
+    {
+      "name": "pricing",
+      "title": "Preços",
+      "description": "Planos com ciclo mensal ou anual, desconto, plano em destaque e lista do que cada um inclui.",
+      "file": "Pricing.tsx",
+      "export": "Pricing"
+    },
+    {
+      "name": "not-found",
+      "title": "Página 404",
+      "description": "Página não encontrada com o endereço procurado, link para o início e botão de voltar.",
+      "file": "NotFound.tsx",
+      "export": "NotFound"
     }
   ],
   "shared": ["icons.tsx", "blocks.css"]

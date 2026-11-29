@@ -107,7 +107,7 @@ test("SonidoProvider em RTL espelha o calendário e o NumberInput", async ({ pag
 });
 
 // Blocos: telas inteiras, no desktop (2 temas) e no celular.
-const BLOCKS = ["painel", "entrar", "checkout-com-pix", "configuracoes"];
+const BLOCKS = ["painel", "entrar", "checkout-com-pix", "configuracoes", "clientes", "precos", "pagina-404"];
 for (const id of BLOCKS) {
   for (const [name, viewport, theme] of [
     ["dark", { width: 1280, height: 820 }, "dark"],

@@ -10,7 +10,7 @@ import {
   Sparkline,
   StatTile,
 } from "@juninmd/sonido";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Icon } from "./icons";
 import "./blocks.css";
 
@@ -70,6 +70,13 @@ const COLUMNS: Column<Order>[] = [
 ];
 
 type Section = "overview" | "orders" | "customers" | "settings";
+
+const NAV: { key: Section; label: string; icon: ReactNode }[] = [
+  { key: "overview", label: "Visão geral", icon: <Icon name="home" /> },
+  { key: "orders", label: "Pedidos", icon: <Icon name="bag" /> },
+  { key: "customers", label: "Clientes", icon: <Icon name="users" /> },
+  { key: "settings", label: "Ajustes", icon: <Icon name="gear" /> },
+];
 
 /** Painel de vendas: navegação lateral, indicadores, gráfico da semana e últimos pedidos. */
 export function Dashboard({ brand = "Loja Sonido", orders = ORDERS, week = WEEK }: DashboardProps) {
@@ -157,6 +164,21 @@ export function Dashboard({ brand = "Loja Sonido", orders = ORDERS, week = WEEK 
             </div>
           </section>
         </main>
+        {/* No celular a navegação lateral some e vira esta barra inferior. */}
+        <nav className="sn-blk-tabbar" aria-label="Navegação principal">
+          {NAV.map((n) => (
+            <button
+              key={n.key}
+              type="button"
+              className="sn-blk-tab"
+              aria-current={section === n.key ? "page" : undefined}
+              onClick={() => setSection(n.key)}
+            >
+              {n.icon}
+              <span>{n.label}</span>
+            </button>
+          ))}
+        </nav>
       </div>
     </div>
   );

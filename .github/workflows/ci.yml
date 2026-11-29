@@ -29,6 +29,8 @@ jobs:
       - run: npm run audit:ds
       - run: npm test
       - run: npm run build
+      - name: Orçamento de tamanho (gzip)
+        run: npm run size
       - run: npm run build:docs
 
   visual:

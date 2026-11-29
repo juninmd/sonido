@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CheckoutPix, Dashboard, Login, Settings } from "../../../blocks";
+import { CheckoutPix, Customers, Dashboard, Login, NotFound, Pricing, Settings } from "../../../blocks";
 import checkoutSrc from "../../../blocks/CheckoutPix.tsx?raw";
+import customersSrc from "../../../blocks/Customers.tsx?raw";
 import dashboardSrc from "../../../blocks/Dashboard.tsx?raw";
 import loginSrc from "../../../blocks/Login.tsx?raw";
+import notFoundSrc from "../../../blocks/NotFound.tsx?raw";
+import pricingSrc from "../../../blocks/Pricing.tsx?raw";
 import settingsSrc from "../../../blocks/Settings.tsx?raw";
 
 const meta: Meta = {
@@ -35,3 +38,6 @@ export const Painel = story("dashboard", dashboardSrc, () => <Dashboard />);
 export const Entrar = story("login", loginSrc, () => <Login />);
 export const CheckoutComPix = story("checkout-pix", checkoutSrc, () => <CheckoutPix />);
 export const Configuracoes = story("settings", settingsSrc, () => <Settings />);
+export const Clientes = story("customers", customersSrc, () => <Customers />);
+export const Precos = story("pricing", pricingSrc, () => <Pricing />);
+export const Pagina404 = story("not-found", notFoundSrc, () => <NotFound path="/loja/produto-antigo" />);

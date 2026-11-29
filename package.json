@@ -94,7 +94,8 @@
     "mcp": "node mcp/server.mjs",
     "test:visual": "playwright test -c visual/playwright.config.ts",
     "a11y:report": "node scripts/a11y-report.mjs",
-    "tokens": "node scripts/build-tokens.mjs"
+    "tokens": "node scripts/build-tokens.mjs",
+    "size": "node scripts/size.mjs"
   },
   "peerDependencies": {
     "react": ">=18",
