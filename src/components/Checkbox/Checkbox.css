@@ -40,7 +40,7 @@
 }
 .sn-check__input:checked + .sn-check__box,
 .sn-check__input:indeterminate + .sn-check__box {
-  background: var(--sn-gradient);
+  background: var(--sn-color-accent-solid, var(--sn-color-accent));
   border-color: transparent;
 }
 .sn-check__input:checked + .sn-check__box .sn-check__mark,

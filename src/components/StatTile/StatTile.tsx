@@ -24,7 +24,6 @@ export function StatTile({ label, value, hint, icon, tone = "neutral", onClick, 
       className={cx("sn-stattile", className)}
       data-tone={tone}
       onClick={onClick}
-      aria-label={plain ? `${label}: ${value}` : undefined}
     >
       <span className="sn-stattile__label">
         {icon}

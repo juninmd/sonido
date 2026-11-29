@@ -97,7 +97,7 @@
   bottom: 8px;
   width: 4px;
   border-radius: 0 var(--sn-radius-xs) var(--sn-radius-xs) 0;
-  background: var(--sn-gradient);
+  background: var(--sn-color-accent-solid, var(--sn-color-accent));
   transform: scaleY(0);
   transition: transform var(--sn-dur) var(--sn-ease-spring);
 }

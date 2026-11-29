@@ -23,6 +23,7 @@
   --sn-color-accent: #ff3d6e;
   --sn-color-accent-2: #7f60ff;
   --sn-color-accent-2-solid: #6d4ef5;
+  --sn-color-accent-solid: #d92a5c;
   --sn-color-aqua: #3fe3d3;
   --sn-color-gold: #f5b73d;
   --sn-color-success: #34d399;
@@ -131,6 +132,7 @@
   --sn-color-accent: #c81e45;
   --sn-color-accent-2: #5b3fd9;
   --sn-color-accent-2-solid: var(--sn-color-accent-2);
+  --sn-color-accent-solid: var(--sn-color-accent);
   --sn-color-aqua: #0b766c;
   --sn-color-gold: #8f5c12;
   --sn-color-success: #166534;
@@ -176,6 +178,7 @@
   --sn-color-accent: #f6506d;
   --sn-color-accent-2: #d6d0c4;
   --sn-color-accent-2-solid: #6b6457;
+  --sn-color-accent-solid: #be123c;
   --sn-color-aqua: #86efac;
   --sn-color-gold: #fcd34d;
   --sn-color-success: #86efac;
@@ -219,6 +222,7 @@
   --sn-color-accent: #4ade80;
   --sn-color-accent-2: #38bdf8;
   --sn-color-accent-2-solid: var(--sn-color-accent-2);
+  --sn-color-accent-solid: var(--sn-color-accent);
   --sn-color-aqua: #2dd4bf;
   --sn-color-gold: #fbbf24;
   --sn-color-success: #4ade80;
@@ -263,6 +267,7 @@
   --sn-color-accent: #166534;
   --sn-color-accent-2: #0369a1;
   --sn-color-accent-2-solid: var(--sn-color-accent-2);
+  --sn-color-accent-solid: var(--sn-color-accent);
   --sn-color-aqua: #0f766e;
   --sn-color-gold: #92400e;
   --sn-color-success: #166534;
@@ -307,6 +312,7 @@
   --sn-color-accent: #bd93f9;
   --sn-color-accent-2: #ff79c6;
   --sn-color-accent-2-solid: var(--sn-color-accent-2);
+  --sn-color-accent-solid: var(--sn-color-accent);
   --sn-color-aqua: #8be9fd;
   --sn-color-gold: #ffb86c;
   --sn-color-success: #50fa7b;
@@ -350,6 +356,7 @@
   --sn-color-accent: #409cff;
   --sn-color-accent-2: #64d2ff;
   --sn-color-accent-2-solid: var(--sn-color-accent-2);
+  --sn-color-accent-solid: var(--sn-color-accent);
   --sn-color-aqua: #64d2ff;
   --sn-color-gold: #ffd60a;
   --sn-color-success: #32d74b;
@@ -393,6 +400,7 @@
   --sn-color-accent: #ff9be4;
   --sn-color-accent-2: #8b7bff;
   --sn-color-accent-2-solid: var(--sn-color-accent-2);
+  --sn-color-accent-solid: var(--sn-color-accent);
   --sn-color-aqua: #5eead4;
   --sn-color-gold: #fcd34d;
   --sn-color-success: #5eead4;

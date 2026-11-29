@@ -98,6 +98,7 @@
 }
 .sn-themeed input[type="range"] {
   width: 100%;
+  min-height: 24px;
   accent-color: var(--sn-color-accent);
 }
 .sn-themeed__actions {

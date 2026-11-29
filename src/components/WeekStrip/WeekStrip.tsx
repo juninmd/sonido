@@ -88,17 +88,21 @@ export function WeekStrip({
             type="button"
             className={cx("sn-week__day", on && "sn-week__day--on", c.isToday && "sn-week__day--today")}
             aria-pressed={on}
-            aria-label={dayLabel(c)}
             aria-current={c.isToday ? "date" : undefined}
             tabIndex={i === stop ? 0 : -1}
             onFocus={() => setFocused(c.iso)}
             onClick={() => onChange(on && deselectable ? null : c.iso)}
           >
-            <span className="sn-week__weekday">
+            <span className="sn-visually-hidden">{dayLabel(c)}</span>
+            <span className="sn-week__weekday" aria-hidden>
               {c.isToday ? todayLabel : c.date.toLocaleDateString(locale, { weekday: "short" }).replace(".", "")}
             </span>
-            <span className="sn-week__num">{c.date.getDate()}</span>
-            <span className="sn-week__count">{c.count > 0 ? c.count : ""}</span>
+            <span className="sn-week__num" aria-hidden>
+              {c.date.getDate()}
+            </span>
+            <span className="sn-week__count" aria-hidden>
+              {c.count > 0 ? c.count : ""}
+            </span>
           </button>
         );
       })}

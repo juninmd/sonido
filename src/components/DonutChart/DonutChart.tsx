@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { seriesTone, type Tone, toneVar } from "../../utils/tone";
+import { DataState } from "../DataState/DataState";
 import { Legend } from "../Legend";
 import "./DonutChart.css";
 
@@ -25,11 +26,19 @@ export interface DonutChartProps {
   /** Mostra a legenda com percentuais. */
   legend?: boolean;
   format?: (value: number, share: number) => string;
+  /** Carregando: mostra o esqueleto no lugar do gráfico. */
+  loading?: boolean;
+  /** Erro ao carregar: `true` ou o texto do erro. */
+  error?: boolean | ReactNode;
+  /** Mostra "Tentar de novo" no estado de erro. */
+  onRetry?: () => void;
+  /** Título do estado vazio (sem dados). */
+  emptyTitle?: string;
   className?: string;
 }
 
 /** Gráfico de rosca: fatias com respiro entre si, valor no centro e legenda com percentuais. */
-export function DonutChart({
+function DonutChartBody({
   label,
   data,
   size = 220,
@@ -39,7 +48,7 @@ export function DonutChart({
   legend = true,
   format = (_v, share) => `${Math.round(share * 100)}%`,
   className,
-}: DonutChartProps) {
+}: Omit<DonutChartProps, "loading" | "error" | "onRetry" | "emptyTitle">) {
   const total = data.reduce((a, d) => a + Math.max(0, d.value), 0) || 1;
   const R = size / 2 - 2;
   const r = R * (1 - thickness);
@@ -94,5 +103,21 @@ export function DonutChart({
         </tbody>
       </table>
     </figure>
+  );
+}
+
+/** DonutChart com estados de carregando, erro e vazio (mesmo contrato do BarChart). */
+export function DonutChart({ loading, error, onRetry, emptyTitle, ...rest }: DonutChartProps) {
+  return (
+    <DataState
+      loading={loading}
+      error={error}
+      onRetry={onRetry}
+      empty={rest.data.length === 0}
+      emptyTitle={emptyTitle}
+      className={rest.className}
+    >
+      <DonutChartBody {...rest} />
+    </DataState>
   );
 }

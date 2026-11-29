@@ -26,7 +26,7 @@
   color: var(--sn-color-text);
 }
 .sn-pagination__btn[aria-current="page"] {
-  background: var(--sn-gradient);
+  background: var(--sn-color-accent-solid, var(--sn-color-accent));
   color: var(--sn-color-on-accent);
   box-shadow: var(--sn-shadow-glow);
 }

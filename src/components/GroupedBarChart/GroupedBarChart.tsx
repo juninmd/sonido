@@ -1,8 +1,10 @@
+import type { ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { seriesTone, toneVar } from "../../utils/tone";
 import { useSize } from "../../utils/useSize";
 import type { ChartSeries } from "../AreaChart";
 import { niceMax } from "../AreaChart/chartUtils";
+import { DataState } from "../DataState/DataState";
 import { Legend } from "../Legend";
 import "./GroupedBarChart.css";
 
@@ -17,13 +19,21 @@ export interface GroupedBarChartProps {
   height?: number;
   ticks?: number;
   legend?: boolean;
+  /** Carregando: mostra o esqueleto no lugar do gráfico. */
+  loading?: boolean;
+  /** Erro ao carregar: `true` ou o texto do erro. */
+  error?: boolean | ReactNode;
+  /** Mostra "Tentar de novo" no estado de erro. */
+  onRetry?: () => void;
+  /** Título do estado vazio (sem dados). */
+  emptyTitle?: string;
   className?: string;
 }
 
 const PAD = { l: 48, r: 8, t: 12, b: 26 };
 
 /** Colunas agrupadas para comparar séries por categoria. Dica nativa em cada coluna e tabela oculta. */
-export function GroupedBarChart({
+function GroupedBarChartBody({
   label,
   labels,
   series,
@@ -32,7 +42,7 @@ export function GroupedBarChart({
   ticks = 4,
   legend = true,
   className,
-}: GroupedBarChartProps) {
+}: Omit<GroupedBarChartProps, "loading" | "error" | "onRetry" | "emptyTitle">) {
   const [ref, { width: w }] = useSize<HTMLDivElement>();
   const W = Math.max(240, w);
   const iw = W - PAD.l - PAD.r;
@@ -95,7 +105,7 @@ export function GroupedBarChart({
         <caption>{label}</caption>
         <thead>
           <tr>
-            <th scope="col" />
+            <th scope="col">{label}</th>
             {series.map((s) => (
               <th key={s.name} scope="col">
                 {s.name}
@@ -116,5 +126,21 @@ export function GroupedBarChart({
         </tbody>
       </table>
     </figure>
+  );
+}
+
+/** GroupedBarChart com estados de carregando, erro e vazio (mesmo contrato do BarChart). */
+export function GroupedBarChart({ loading, error, onRetry, emptyTitle, ...rest }: GroupedBarChartProps) {
+  return (
+    <DataState
+      loading={loading}
+      error={error}
+      onRetry={onRetry}
+      empty={rest.labels.length === 0 || rest.series.length === 0}
+      emptyTitle={emptyTitle}
+      className={rest.className}
+    >
+      <GroupedBarChartBody {...rest} />
+    </DataState>
   );
 }

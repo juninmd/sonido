@@ -89,7 +89,7 @@
   height: 17px;
   padding: 0 var(--sn-space-1);
   border-radius: var(--sn-radius-control);
-  background: var(--sn-gradient-signature);
+  background: var(--sn-color-accent-solid, var(--sn-color-accent));
   color: var(--sn-color-on-accent);
   font: 700 var(--sn-text-xs) / 17px var(--sn-font);
   font-variant-numeric: tabular-nums;

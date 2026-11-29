@@ -25,6 +25,12 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+  /* Tabelas ignoram width: sem isto a tabela oculta alarga a página e cria rolagem horizontal. */
+  contain: paint;
+}
+table.sn-visually-hidden th,
+table.sn-visually-hidden td {
+  white-space: normal;
 }
 
 /* Ícones de direção (setas, chevrons) espelham em RTL. */

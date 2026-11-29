@@ -59,7 +59,7 @@
   top: max(20px, env(safe-area-inset-top, 0px));
 }
 .sn-toast {
-  --sn-toast-c: var(--sn-gradient-signature);
+  --sn-toast-c: var(--sn-color-accent-solid, var(--sn-color-accent));
   position: relative;
   display: flex;
   align-items: center;

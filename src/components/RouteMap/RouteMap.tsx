@@ -90,6 +90,8 @@ export function RouteMap({
             onClick={() => onSelectPin?.(p.id)}
             onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onSelectPin?.(p.id)}
           >
+            {/* Área de toque maior que o desenho: alvo de pelo menos 24px mesmo com o mapa reduzido no celular. */}
+            <circle cy="-4.5" r="6" fill="transparent" />
             <path d="M0 0 C -3.2 -3.6 -3.6 -5 -3.6 -6.4 A 3.6 3.6 0 1 1 3.6 -6.4 C 3.6 -5 3.2 -3.6 0 0 Z" />
             <text y="-5.3" textAnchor="middle">
               {PIN_ICON[p.kind ?? "place"]}

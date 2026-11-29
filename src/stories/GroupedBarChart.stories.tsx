@@ -35,3 +35,18 @@ const meta: Meta<typeof GroupedBarChart> = {
 export default meta;
 
 export const Exemplo: StoryObj<typeof GroupedBarChart> = { render: () => <LiveExample code={code} /> };
+
+export const Erro: StoryObj<typeof GroupedBarChart> = {
+  render: () => (
+    <GroupedBarChart
+      label="Vendas"
+      labels={[]}
+      series={[]}
+      error="Não deu para carregar as vendas."
+      onRetry={() => {}}
+    />
+  ),
+};
+export const Carregando: StoryObj<typeof GroupedBarChart> = {
+  render: () => <GroupedBarChart label="Vendas" labels={[]} series={[]} loading />,
+};

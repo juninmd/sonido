@@ -77,12 +77,19 @@ export function Dock<K extends string>({
             <button
               type="button"
               className="sn-dock__item"
-              aria-label={shortcuts && i < 9 ? `${it.label} (tecla ${i + 1})` : it.label}
+              aria-keyshortcuts={shortcuts && i < 9 ? String(i + 1) : undefined}
               aria-current={it.key === value ? "page" : undefined}
               onClick={() => onChange(it.key)}
             >
-              <span className="sn-dock__icon">{it.icon}</span>
-              {it.count ? <span className="sn-dock__count">{it.count > 99 ? "99+" : it.count}</span> : null}
+              <span className="sn-visually-hidden">{it.count ? `${it.label}, ${it.count}` : it.label}</span>
+              <span className="sn-dock__icon" aria-hidden>
+                {it.icon}
+              </span>
+              {it.count ? (
+                <span className="sn-dock__count" aria-hidden>
+                  {it.count > 99 ? "99+" : it.count}
+                </span>
+              ) : null}
               <span className="sn-dock__label" aria-hidden>
                 {it.label}
                 {shortcuts && i < 9 && <kbd>{i + 1}</kbd>}

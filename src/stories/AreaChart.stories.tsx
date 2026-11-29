@@ -38,3 +38,21 @@ const meta: Meta<typeof AreaChart> = {
 export default meta;
 
 export const Exemplo: StoryObj<typeof AreaChart> = { render: () => <LiveExample code={code} /> };
+
+export const Erro: StoryObj<typeof AreaChart> = {
+  render: () => (
+    <AreaChart
+      label="Ouvintes por dia"
+      labels={[]}
+      series={[]}
+      error="Não deu para carregar os ouvintes. A conexão caiu às 14h32."
+      onRetry={() => {}}
+    />
+  ),
+};
+export const Carregando: StoryObj<typeof AreaChart> = {
+  render: () => <AreaChart label="Ouvintes por dia" labels={[]} series={[]} loading />,
+};
+export const Vazio: StoryObj<typeof AreaChart> = {
+  render: () => <AreaChart label="Ouvintes por dia" labels={[]} series={[]} emptyTitle="Nenhum ouvinte ainda" />,
+};

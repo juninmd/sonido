@@ -39,7 +39,7 @@
 }
 .sn-stepper__step[data-state="done"] .sn-stepper__dot {
   border-color: transparent;
-  background: var(--sn-gradient);
+  background: var(--sn-color-accent-solid, var(--sn-color-accent));
   color: var(--sn-color-on-accent);
 }
 .sn-stepper__step[data-state="current"] .sn-stepper__dot {

@@ -118,7 +118,7 @@ describe("Treemap", () => {
   afterEach(() => vi.unstubAllGlobals());
   it("abre pasta e volta pelo caminho", () => {
     render(<Treemap data={disco} label="Disco" formatValue={(v) => `${v} u`} />);
-    fireEvent.click(screen.getByRole("button", { name: /Users, 30 u/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Users 30 u/ }));
     expect(screen.getByRole("button", { name: "Users · 30 u" })).toHaveAttribute("aria-current", "location");
     fireEvent.click(screen.getByRole("button", { name: "C: · 35 u" }));
     expect(screen.getByRole("button", { name: "C: · 35 u" })).toHaveAttribute("aria-current", "location");
@@ -129,9 +129,9 @@ describe("Sunburst", () => {
   it("entra no anel e volta pelo centro", () => {
     render(<Sunburst data={disco} label="Anéis" formatValue={(v) => `${v} u`} />);
     fireEvent.click(screen.getByRole("button", { name: "Users, 30 u" }));
-    const back = screen.getByRole("button", { name: "Voltar para C:" });
+    const back = screen.getByRole("button", { name: /voltar para C:/ });
     fireEvent.click(back);
-    expect(screen.getByRole("button", { name: "C:" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /C:$/ })).toBeDisabled();
   });
 });
 

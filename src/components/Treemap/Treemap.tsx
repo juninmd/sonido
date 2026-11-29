@@ -183,7 +183,7 @@ export function Treemap({
                   height: r.h,
                   ["--sn-tile" as string]: n.color ?? TREE_PALETTE[i % TREE_PALETTE.length],
                 }}
-                aria-label={`${n.name}, ${formatValue(n.value)}, ${pctText}%${n.children.length ? ", abrir" : ""}`}
+                aria-label={`${n.name} ${formatValue(n.value)} · ${pctText}%${n.children.length ? ", abrir" : ""}`}
                 onClick={() => activate(n)}
                 onFocus={() => {
                   setFocus(i);
@@ -193,7 +193,7 @@ export function Treemap({
               >
                 {roomy && (
                   <>
-                    <span className="sn-treemap__name">{n.name}</span>
+                    <span className="sn-treemap__name">{n.name}</span>{" "}
                     <span className="sn-treemap__value">
                       {formatValue(n.value)} · {pctText}%
                     </span>

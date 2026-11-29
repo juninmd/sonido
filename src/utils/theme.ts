@@ -98,6 +98,7 @@ export function createTheme({ accent, mode = "dark" }: ThemeOptions): Record<str
     "--sn-color-text-faint": ensureContrast(fromHsl(h, 0.06, dark ? 0.6 : 0.45), surface2),
     "--sn-color-accent": act,
     "--sn-color-on-accent": onAccent,
+    "--sn-color-accent-solid": ensureContrast(act, onAccent),
     "--sn-color-accent-2": focus,
     "--sn-gradient": `linear-gradient(135deg, ${act}, ${focus})`,
     "--sn-amb-2": act,

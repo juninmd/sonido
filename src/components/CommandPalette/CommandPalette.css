@@ -81,7 +81,7 @@
   color: var(--sn-color-text-dim);
 }
 .sn-palette__opt[aria-selected="true"] .sn-palette__ic {
-  background: var(--sn-gradient);
+  background: var(--sn-color-accent-solid, var(--sn-color-accent));
   color: var(--sn-color-on-accent);
 }
 .sn-palette__label {

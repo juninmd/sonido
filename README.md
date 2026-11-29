@@ -117,7 +117,7 @@ Os grupos são os mesmos da barra lateral da documentação.
 
 Componentes com a prop `tone` usam o mesmo vocabulário: `accent` (ação), `violet` (foco), `aqua` (progresso), `gold` (destaque), `success`, `warning`, `danger`, `info` e `neutral`. Cada componente aceita o subconjunto que faz sentido para ele. `ProgressBar` e `Sparkline` têm também `signature`, o gradiente de conquista.
 
-Gaste o destaque num lugar só. `BarChart` aceita `highlight` (o rótulo da barra que importa; as outras ficam neutras), `PageHeader` tem `variant="plain"` para o cabeçalho sem caixa no fluxo da página, e `Sparkline` tem `fluid` para ocupar a largura do pai. Os blocos `Dashboard` e `Customers` aceitam `status` (`ready`, `loading`, `error`) e `onRetry`.
+Gradiente só no botão principal, no progresso e no avatar. Controles pequenos (checkbox, switch, abas, paginação, chips) usam `--sn-color-accent-solid`, a cor de ação já escurecida para passar 4,5:1 com `--sn-color-on-accent` em todos os temas (`createTheme` e o editor de tema geram o seu). Gaste o destaque num lugar só. `BarChart` aceita `highlight` (o rótulo da barra que importa; as outras ficam neutras), `PageHeader` tem `variant="plain"` para o cabeçalho sem caixa no fluxo da página, e `Sparkline` tem `fluid` para ocupar a largura do pai. Os blocos `Dashboard` e `Customers` aceitam `status` (`ready`, `loading`, `error`) e `onRetry`. `AreaChart`, `GroupedBarChart`, `DonutChart` e `BarChart` aceitam `loading`, `error`, `onRetry` e `emptyTitle`.
 
 ### Utilitários
 
