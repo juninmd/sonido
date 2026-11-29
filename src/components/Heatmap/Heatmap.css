@@ -25,7 +25,7 @@
   aspect-ratio: 1;
   border-radius: 3px;
   background: color-mix(in srgb, var(--sn-color-text) 7%, transparent);
-  transition: background-color 120ms;
+  transition: background-color var(--sn-dur-fast);
 }
 .sn-heat__cell:hover {
   outline: 2px solid var(--sn-color-text);

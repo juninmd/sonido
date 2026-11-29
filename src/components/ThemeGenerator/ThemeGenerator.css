@@ -34,16 +34,16 @@
 }
 .sn-themegen__mode {
   display: flex;
-  gap: 4px;
+  gap: var(--sn-space-1);
   margin: 0;
-  padding: 4px;
+  padding: var(--sn-space-1);
   border: 0;
   border-radius: var(--sn-radius-pill);
   background: var(--sn-color-surface-2);
 }
 .sn-themegen__mode label {
   position: relative;
-  padding: 8px 14px;
+  padding: var(--sn-space-2) 14px;
   border-radius: var(--sn-radius-pill);
   font-size: var(--sn-text-sm);
   font-weight: 600;

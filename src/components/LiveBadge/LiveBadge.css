@@ -4,7 +4,7 @@
   gap: 6px;
   padding: 5px 9px;
   border: 1px solid var(--sn-color-border);
-  border-radius: 4px;
+  border-radius: var(--sn-radius-xs);
   color: var(--sn-color-text-dim);
   font: 600 var(--sn-text-xs) / 1 var(--sn-font);
   font-variant-numeric: tabular-nums;

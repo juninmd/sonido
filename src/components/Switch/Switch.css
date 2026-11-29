@@ -28,7 +28,7 @@
   height: 20px;
   border-radius: 50%;
   background: var(--sn-color-text);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  box-shadow: var(--sn-shadow-thumb);
   transition: transform var(--sn-dur) var(--sn-ease-spring);
 }
 .sn-switch__input:checked + .sn-switch__track {

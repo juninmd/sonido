@@ -46,7 +46,7 @@
   border: 3px solid var(--sn-color-text);
   border-radius: 50%;
   background: var(--sn-color-bg);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+  box-shadow: var(--sn-shadow-thumb);
   transition: transform var(--sn-dur-fast) var(--sn-ease-spring);
 }
 .sn-slider__input::-moz-range-thumb {

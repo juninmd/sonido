@@ -61,7 +61,7 @@
   transition: filter var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-stacked__seg--cap {
-  border-radius: 4px 4px 0 0;
+  border-radius: var(--sn-radius-xs) var(--sn-radius-xs) 0 0;
 }
 .sn-stacked__seg:hover {
   filter: brightness(1.15);

@@ -9,7 +9,7 @@
   background: var(--sn-wx-sky);
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
   box-shadow:
-    0 10px 30px -12px rgb(0 0 0 / 0.55),
+    var(--sn-shadow-glow),
     inset 0 1px 0 rgb(255 255 255 / 0.18);
 }
 .sn-wx[data-sky="clear"] {

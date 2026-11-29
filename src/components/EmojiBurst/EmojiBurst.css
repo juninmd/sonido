@@ -25,7 +25,7 @@
   font-size: 22px;
   line-height: 1;
   translate: -50% -50%;
-  animation: sn-burst-bit 1.2s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+  animation: sn-burst-bit 1.2s var(--sn-ease-spring) forwards;
 }
 @keyframes sn-burst-ring {
   from {

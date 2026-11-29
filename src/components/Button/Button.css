@@ -10,7 +10,7 @@
   min-height: 40px;
   padding: 0 var(--sn-space-4);
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: var(--sn-radius-control);
   background: var(--sn-btn-bg);
   color: var(--sn-btn-fg);
   font: 600 var(--sn-text-sm) / 1 var(--sn-font);

@@ -9,7 +9,7 @@
   min-height: 40px;
   padding: 0 var(--sn-space-3);
   border: 1px solid var(--sn-color-border);
-  border-radius: 12px;
+  border-radius: var(--sn-radius-control);
   background: var(--sn-color-surface-2);
   color: var(--sn-color-text);
   font: 600 var(--sn-text-sm) / 1 var(--sn-font);
@@ -49,7 +49,7 @@
   min-height: 36px;
   padding: 0 10px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--sn-radius-control);
   background: none;
   color: var(--sn-color-text);
   font: 500 var(--sn-text-sm) / 1 var(--sn-font);
@@ -82,7 +82,7 @@
   color: var(--sn-color-text-faint);
 }
 .sn-menu__sep {
-  margin: 6px 4px;
+  margin: 6px var(--sn-space-1);
   border: 0;
   border-top: 1px solid var(--sn-color-border-soft);
 }

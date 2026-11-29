@@ -21,7 +21,7 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 10px;
+  border-radius: var(--sn-radius-control);
   background: var(--sn-gradient-soft);
   color: var(--sn-color-accent);
 }
@@ -39,7 +39,7 @@
 .sn-stat__delta {
   flex: none;
   white-space: nowrap;
-  padding: 2px 8px;
+  padding: 2px var(--sn-space-2);
   border-radius: var(--sn-radius-pill);
   font: 700 var(--sn-text-xs) / 1.5 var(--sn-font);
 }
