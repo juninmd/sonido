@@ -150,6 +150,12 @@ describe("Select, Accordion e imagens", () => {
       ["a", false],
     ]);
   });
+  it("Accordion usa o nível de título pedido e h3 por padrão", () => {
+    const { rerender } = render(<Accordion items={[{ key: "a", title: "Fontes", content: "..." }]} />);
+    expect(screen.getByRole("heading", { level: 3, name: "Fontes" })).toBeTruthy();
+    rerender(<Accordion headingAs="h2" items={[{ key: "a", title: "Fontes", content: "..." }]} />);
+    expect(screen.getByRole("heading", { level: 2, name: "Fontes" })).toBeTruthy();
+  });
   it("Artwork e Avatar repassam referrerPolicy ao img", () => {
     render(
       <>
