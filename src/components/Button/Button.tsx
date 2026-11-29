@@ -8,8 +8,8 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { Slot } from "../../utils/Slot";
 import { cx } from "../../utils/cx";
+import { Slot } from "../../utils/Slot";
 import { Spinner } from "../Spinner";
 import "./Button.css";
 
@@ -35,7 +35,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   rel?: string;
   download?: AnchorHTMLAttributes<HTMLAnchorElement>["download"];
   /**
-   * Passa o visual e o comportamento para o único filho em vez de renderizar `<button>`.
+   * Passa o visual e o comportamento para o único filho em vez de renderizar o próprio botão.
    * Ex.: `<Button asChild><Link href="/docs">Docs</Link></Button>` vira um link do Next com cara de botão.
    */
   asChild?: boolean;

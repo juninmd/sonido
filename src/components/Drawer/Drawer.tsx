@@ -108,7 +108,11 @@ function DrawerTrigger({ asChild, onClick, ...rest }: AsChildProps) {
       if (!e.defaultPrevented) c.setOpen(true);
     },
   };
-  return asChild ? <Slot {...props} /> : <button type="button" className="sn-button sn-button--secondary sn-button--md" {...props} />;
+  return asChild ? (
+    <Slot {...props} />
+  ) : (
+    <button type="button" className="sn-button sn-button--secondary sn-button--md" {...props} />
+  );
 }
 function DrawerClose({ asChild, onClick, ...rest }: AsChildProps) {
   const c = useDrawer("Drawer.Close");
@@ -119,7 +123,11 @@ function DrawerClose({ asChild, onClick, ...rest }: AsChildProps) {
       if (!e.defaultPrevented) c.setOpen(false);
     },
   };
-  return asChild ? <Slot {...props} /> : <button type="button" className="sn-button sn-button--ghost sn-button--md" {...props} />;
+  return asChild ? (
+    <Slot {...props} />
+  ) : (
+    <button type="button" className="sn-button sn-button--ghost sn-button--md" {...props} />
+  );
 }
 
 const SPEED = 0.6; // px/ms: acima disso conta como gesto rápido

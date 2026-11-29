@@ -30,15 +30,12 @@
       "export": "Settings"
     },
     {
-      "name": "data-table",
+      "name": "data-table-recipe",
       "title": "Tabela de dados",
       "description": "Receita de tabela com busca, filtro por status, ordenação, seleção com ação em massa, colunas visíveis e paginação.",
       "file": "DataTableRecipe.tsx",
       "export": "DataTableRecipe"
     }
   ],
-  "shared": [
-    "icons.tsx",
-    "blocks.css"
-  ]
+  "shared": ["icons.tsx", "blocks.css"]
 }

@@ -28,9 +28,26 @@ const cols = [
     sort: (r) => r.h,
   },
 ];
+function Receita() {
+  const many = Array.from({ length: 23 }, (_, i) => ({ ...rows[i % 4], id: String(i + 1), t: rows[i % 4].t + " " + (i + 1) }));
+  const t = useDataTable({ rows: many, columns: cols, rowKey: (r) => r.id, pageSize: 5 });
+  return (
+    <div style={{ display: "grid", gap: 12 }}>
+      <SearchField label="Filtrar jogos" value={t.query} onChange={t.setQuery} />
+      <DataTable label="Jogos (receita)" {...t.tableProps} rowName={(r) => r.t} />
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+        <span>
+          {t.from}–{t.to} de {t.total} · {t.selected.size} selecionado(s)
+        </span>
+        <Pagination page={t.page} pages={t.pages} onChange={t.setPage} />
+      </div>
+    </div>
+  );
+}
 function Demo() {
   return (
     <div style={{ display: "grid", gap: 16 }}>
+      <Receita />
       <DataTable
         label="Jogos"
         rows={rows}
@@ -53,7 +70,7 @@ const meta: Meta<typeof DataTable> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Tabela com cabeçalho fixo e ordenação por coluna (asc → desc → nenhuma), anunciada via \`aria-sort\`. Colunas declaram \`render\` e opcionalmente \`sort\`.`,
+        component: `Tabela com cabeçalho fixo e ordenação por coluna (asc → desc → nenhuma), anunciada via \`aria-sort\`. Colunas declaram \`render\` e opcionalmente \`sort\`. Com \`selected\` e \`onSelectedChange\` ganha a coluna de seleção; \`sort\`/\`onSortChange\` deixam a ordenação controlada. A receita \`useDataTable\` junta filtro de texto sem acento, filtros por campo, ordenação, paginação, seleção e colunas visíveis, e devolve \`tableProps\` prontas. Tela completa: \`npx @juninmd/sonido add data-table-recipe\`.`,
       },
     },
   },

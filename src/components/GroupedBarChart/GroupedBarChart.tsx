@@ -64,6 +64,7 @@ export function GroupedBarChart({
               const cx0 = PAD.l + band * i + band / 2;
               const groupW = series.length * (bw + 3) - 3;
               return (
+                // biome-ignore lint/suspicious/noArrayIndexKey: rótulos do eixo podem repetir; a ordem é fixa
                 <g key={`${l}-${i}`}>
                   {series.map((s, si) => {
                     const v = s.values[i] ?? 0;
@@ -104,6 +105,7 @@ export function GroupedBarChart({
         </thead>
         <tbody>
           {labels.map((l, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: rótulos do eixo podem repetir; a ordem é fixa
             <tr key={`${l}-${i}`}>
               <th scope="row">{l}</th>
               {series.map((s) => (

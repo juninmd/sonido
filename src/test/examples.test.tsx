@@ -2,6 +2,7 @@ import { render } from "@testing-library/react";
 import * as React from "react";
 import { transform } from "sucrase";
 import { describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 import * as Sonido from "..";
 
 // Cada exemplo da documentação precisa montar sem erro (o mesmo código que vai para "Copiar código").
@@ -14,7 +15,7 @@ const stories = import.meta.glob<{ default: { parameters?: { sonido?: { code: st
 
 const pick = (o: object) => Object.entries(o).filter(([k]) => /^[A-Za-z_$][\w$]*$/.test(k) && k !== "default");
 const Icon = () => null;
-const scope = Object.fromEntries([["React", React], ...pick(React), ...pick(Sonido), ["Icon", Icon]]);
+const scope = Object.fromEntries([["React", React], ...pick(React), ...pick(Sonido), ["Icon", Icon], ["z", z]]);
 
 function mount(code: string) {
   let element: React.ReactElement | null = null;

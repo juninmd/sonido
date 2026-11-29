@@ -16,7 +16,7 @@
   flex-direction: column;
   gap: var(--sn-space-3);
   width: 260px;
-  height: 100dvh;
+  height: var(--sn-sidebar-height, 100dvh);
   padding: var(--sn-space-4) var(--sn-space-3);
   overflow: hidden;
   background: var(--sn-color-surface);

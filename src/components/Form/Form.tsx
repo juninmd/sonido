@@ -119,7 +119,9 @@ export function useForm<V extends Record<string, unknown>, T = V>({
         const first = String(r.error.issues[0]?.path[0] ?? "");
         if (typeof document !== "undefined" && first) {
           requestAnimationFrame(() => {
-            const el = document.querySelector<HTMLElement>(`[data-sn-field="${first}"] :is(input,select,textarea,button)`);
+            const el = document.querySelector<HTMLElement>(
+              `[data-sn-field="${first}"] :is(input,select,textarea,button)`,
+            );
             el?.focus();
           });
         }
@@ -235,9 +237,13 @@ function FormField({ name, label, hint, children, className, ...rest }: FormFiel
   const native = typeof children !== "function" && isValidElement(children) && typeof children.type === "string";
   return (
     <FieldCtx.Provider value={{ name, id, msgId }}>
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: só escuta o blur que sobe do controle de dentro */}
       <div className={cx("sn-form__field", className)} data-sn-field={name} onBlur={onBlur} {...rest}>
         {label && (
-          <label className="sn-form__label" htmlFor={native ? ((children as ReactElement<{ id?: string }>).props.id ?? id) : undefined}>
+          <label
+            className="sn-form__label"
+            htmlFor={native ? ((children as ReactElement<{ id?: string }>).props.id ?? id) : undefined}
+          >
             {label}
           </label>
         )}

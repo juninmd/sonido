@@ -1,4 +1,12 @@
-import { Children, cloneElement, forwardRef, type HTMLAttributes, isValidElement, type ReactNode, type Ref } from "react";
+import {
+  Children,
+  cloneElement,
+  forwardRef,
+  type HTMLAttributes,
+  isValidElement,
+  type ReactNode,
+  type Ref,
+} from "react";
 import { cx } from "./cx";
 
 type AnyProps = Record<string, unknown>;
@@ -45,9 +53,7 @@ export const Slot = forwardRef<HTMLElement, SlotProps>(function Slot({ children,
   const childProps = child.props as AnyProps;
   // React 19 guarda a ref em props; o 18, no próprio elemento.
   const childRef =
-    "ref" in childProps
-      ? (childProps.ref as Ref<HTMLElement>)
-      : (child as unknown as { ref?: Ref<HTMLElement> }).ref;
+    "ref" in childProps ? (childProps.ref as Ref<HTMLElement>) : (child as unknown as { ref?: Ref<HTMLElement> }).ref;
   return cloneElement(child, {
     ...mergeProps(props as AnyProps, childProps),
     ref: ref ? mergeRefs(ref, childRef) : childRef,

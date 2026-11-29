@@ -49,12 +49,31 @@ const code = `function Inner() {
       >
         Com mídia
       </Button>
+      <Button
+        variant="secondary"
+        onClick={() => {
+          t.success("3 faixas arquivadas", { action: { label: "Desfazer", onClick: () => {} }, duration: 7000 });
+        }}
+      >
+        Com desfazer
+      </Button>
+      <Button
+        onClick={() => {
+          t.promise(new Promise((ok) => setTimeout(() => ok(97), 1800)), {
+            loading: "Enviando build…",
+            success: (n) => \`Build enviado: \${n} componentes\`,
+            error: "Build falhou",
+          });
+        }}
+      >
+        Promessa
+      </Button>
     </div>
   );
 }
 function Demo() {
   return (
-    <ToastProvider>
+    <ToastProvider position="bottom-right" visibleToasts={3}>
       <Inner />
     </ToastProvider>
   );
@@ -70,7 +89,7 @@ const meta: Meta<typeof ToastProvider> = {
     sonido: { code },
     docs: {
       description: {
-        component: `\`ToastProvider\` uma vez no app e \`useToast()\` para disparar. Até 4 na pilha, somem em 4,5s (uma barra esvazia no rodapé e pausa no hover/foco, como no mika), com tom, descrição e ação opcionais. Anunciados por \`aria-live\`.`,
+        component: `\`ToastProvider\` uma vez no app (escolha \`position\`, \`visibleToasts\` e \`expand\`) e \`useToast()\` para disparar: \`toast({...})\`, \`toast.success\`, \`toast.error\`, \`toast.info\`, \`toast.warning\`, \`toast.promise\` (carregando e depois sucesso ou erro), \`toast.update\` e \`toast.dismiss\`. Os toasts se empilham; passe o mouse ou foque para abrir a pilha, o que também pausa o tempo (a barra do rodapé). Com tom, descrição, mídia e ação opcionais. Anunciados por \`aria-live\`.`,
       },
     },
   },

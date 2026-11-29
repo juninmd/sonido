@@ -74,6 +74,26 @@ const code = `function Demo() {
       >
         <p style={{ margin: 0, fontSize: 13 }}>Sem estado controlado: abrir, Esc e o X fecham sozinhos.</p>
       </Dialog>
+      <Dialog>
+        <Dialog.Trigger asChild>
+          <Button variant="danger">Excluir projeto</Button>
+        </Dialog.Trigger>
+        <Dialog.Content>
+          <Dialog.Header>
+            <Dialog.Title>Excluir “sonido-site”?</Dialog.Title>
+            <Dialog.Description>Isso apaga 14 páginas e o histórico.</Dialog.Description>
+          </Dialog.Header>
+          <TextField label="Digite o nome para confirmar" placeholder="sonido-site" />
+          <Dialog.Footer>
+            <Dialog.Close asChild>
+              <Button variant="ghost">Cancelar</Button>
+            </Dialog.Close>
+            <Dialog.Close asChild>
+              <Button variant="danger">Excluir</Button>
+            </Dialog.Close>
+          </Dialog.Footer>
+        </Dialog.Content>
+      </Dialog>
     </div>
   );
 }
@@ -88,7 +108,7 @@ const meta: Meta<typeof Dialog> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Diálogo sobre \`<dialog>\` nativo (foco preso, Esc e clique no fundo fecham). \`drawer\` desliza da direita para detalhes.`,
+        component: `Pronto (\`title\`, \`footer\`, \`trigger\`) ou em partes, quando \`title\` é omitido: \`Dialog.Trigger\` e \`Dialog.Close\` (com \`asChild\`), \`Dialog.Content\`, \`Dialog.Header\`, \`Dialog.Title\`, \`Dialog.Description\` e \`Dialog.Footer\`. Diálogo sobre \`<dialog>\` nativo (foco preso, Esc e clique no fundo fecham). \`drawer\` desliza da direita para detalhes.`,
       },
     },
   },

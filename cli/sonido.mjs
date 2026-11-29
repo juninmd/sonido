@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 // CLI do Sonido (sem dependências). Rode: npx @juninmd/sonido <comando>
 import { spawn } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const PKG = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BLOCKS = join(PKG, "blocks");
 const DIST = join(PKG, "dist");
+const COMPONENTS = join(PKG, "src/components");
+const UTILS = join(PKG, "src/utils");
 const manifest = JSON.parse(readFileSync(join(BLOCKS, "blocks.json"), "utf8"));
 const version = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8")).version;
 
@@ -15,15 +18,16 @@ const HELP = `sonido ${version}
 
 Uso: npx @juninmd/sonido <comando> [opções]
 
-  init                    Cria src/sonido.tsx com o provider, os estilos e o tema.
-  add <bloco...>          Copia blocos prontos para src/blocks (o código vira seu).
-  list                    Lista os blocos.
+  init                    Cria src/sonido.tsx (provider, estilos, tema) e o components.json.
+  add <nome...>           Copia componentes (button, dialog, data-table...) ou blocos prontos
+                          para o seu projeto, com as dependências. O código vira seu.
+  list                    Lista os blocos e os componentes.
   theme <#hex>            Gera um tema com contraste AA a partir da cor da marca.
   tokens                  Exporta os tokens (dtcg para Figma, tailwind ou css).
   mcp                     Inicia o servidor MCP para agentes.
 
 Opções:
-  --dir <pasta>           Pasta de destino (init: src, add: src/blocks).
+  --dir <pasta>           Pasta de destino (init: src, add: src/blocks; componentes: aliases.ui).
   --force                 Sobrescreve arquivos que já existem.
   --theme <id>            Tema inicial do init (padrão: dark).
   --locale <id>           Idioma do init: pt-BR, en-US ou es (padrão: pt-BR).
@@ -72,24 +76,168 @@ function out(text, file) {
   process.stdout.write(`criado ${file}\n`);
 }
 
+const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+const componentNames = () =>
+  existsSync(COMPONENTS)
+    ? readdirSync(COMPONENTS, { withFileTypes: true })
+        .filter((d) => d.isDirectory())
+        .map((d) => d.name)
+        .sort()
+    : [];
+const findBlockOrNull = (name) =>
+  manifest.blocks.find((x) => x.name === name || x.export.toLowerCase() === name.toLowerCase()) ?? null;
+const findComponent = (name) => componentNames().find((c) => c === name || kebab(c) === name.toLowerCase()) ?? null;
+
 function findBlock(name) {
-  const b = manifest.blocks.find((x) => x.name === name || x.export.toLowerCase() === name.toLowerCase());
+  const b = findBlockOrNull(name);
   if (!b) fail(`o bloco "${name}" não existe. Blocos: ${manifest.blocks.map((x) => x.name).join(", ")}.`);
   return b;
+}
+
+// ---- components.json ------------------------------------------------------------------------------
+const CONFIG_FILE = "components.json";
+const DEFAULT_CONFIG = {
+  $schema: "https://juninmd.github.io/sonido/schema.json",
+  style: "default",
+  tsx: true,
+  prefix: "sn-",
+  theme: "dark",
+  css: "src/styles/sonido.css",
+  aliases: { components: "@/components", ui: "@/components/ui", hooks: "@/hooks", utils: "@/lib/sonido" },
+};
+function readConfig() {
+  const f = join(cwd, CONFIG_FILE);
+  if (!existsSync(f)) return null;
+  try {
+    const c = JSON.parse(readFileSync(f, "utf8"));
+    return { ...DEFAULT_CONFIG, ...c, aliases: { ...DEFAULT_CONFIG.aliases, ...c.aliases } };
+  } catch (e) {
+    fail(`${CONFIG_FILE} inválido: ${e.message}`);
+  }
+}
+/** "@/components/ui" → src/components/ui (o "@/" e o "~/" apontam para src, como no tsconfig do shadcn). */
+const aliasDir = (alias) => resolve(cwd, alias.replace(/^[@~]\//, "src/"));
+const isAlias = (alias) => /^[@~]\//.test(alias);
+
+// ---- Dependências de um componente -----------------------------------------------------------------
+function scanImports(file) {
+  const src = readFileSync(file, "utf8");
+  return [...src.matchAll(/from "([^"]+)"|import "([^"]+)"/g)].map((m) => m[1] ?? m[2]);
+}
+function resolveComponents(names) {
+  const comps = new Set();
+  const utils = new Set();
+  const npm = new Set();
+  const visitUtil = (u) => {
+    if (utils.has(u)) return;
+    utils.add(u);
+    const f = [".ts", ".tsx"].map((e) => join(UTILS, u + e)).find(existsSync);
+    if (!f) return;
+    for (const i of scanImports(f)) if (i.startsWith("./")) visitUtil(i.slice(2));
+  };
+  const visit = (c) => {
+    if (comps.has(c)) return;
+    comps.add(c);
+    for (const f of readdirSync(join(COMPONENTS, c)).filter((n) => /\.tsx?$/.test(n))) {
+      for (const i of scanImports(join(COMPONENTS, c, f))) {
+        if (i.startsWith("../../utils/")) visitUtil(i.slice("../../utils/".length));
+        else if (i.startsWith("../../")) continue;
+        else if (i.startsWith("../")) visit(i.slice(3).split("/")[0]);
+        else if (!i.startsWith(".") && !/^react(-dom)?(\/|$)/.test(i)) npm.add(i);
+      }
+    }
+  };
+  for (const n of names) visit(n);
+  return { comps: [...comps], utils: [...utils], npm: [...npm] };
+}
+
+const KEEP = /^sn-(visually-hidden|theme-|m-)/;
+function rewrite(src, { utilsImport, prefix }) {
+  let out = src.replace(/(["'])\.\.\/\.\.\/utils\/([\w-]+)\1/g, (_m, q, u) => `${q}${utilsImport(u)}${q}`);
+  if (prefix && prefix !== "sn-") {
+    // Troca o prefixo das classes (".sn-x", "sn-x"), mas não dos tokens (--sn-*) nem dos utilitários globais.
+    out = out.replace(/(?<![-\w])sn-([a-z][\w-]*)/g, (m, rest) => (KEEP.test(m) ? m : `${prefix}${rest}`));
+  }
+  return out;
+}
+
+async function toJs(file, src) {
+  let ts;
+  try {
+    ts = createRequire(join(cwd, "package.json"))("typescript");
+  } catch {
+    fail('"tsx": false precisa do pacote typescript no projeto para converter os arquivos (npm i -D typescript).');
+  }
+  const r = ts.transpileModule(src, {
+    compilerOptions: { jsx: ts.JsxEmit.Preserve, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
+    fileName: file,
+  });
+  return r.outputText;
+}
+
+async function addComponents(names, opts, log) {
+  const cfg = readConfig() ?? DEFAULT_CONFIG;
+  const ui = opts.dir ? resolve(opts.dir) : aliasDir(cfg.aliases.ui);
+  const utilsDir = aliasDir(cfg.aliases.utils);
+  const { comps, utils, npm } = resolveComponents(names);
+  const utilsImport = (u) =>
+    isAlias(cfg.aliases.utils)
+      ? `${cfg.aliases.utils}/${u}`
+      : relative(join(ui, "X"), join(utilsDir, u)).replace(/\\/g, "/");
+  const ext = (f) => (cfg.tsx === false ? f.replace(/\.tsx$/, ".jsx").replace(/\.ts$/, ".js") : f);
+  for (const c of comps) {
+    for (const f of readdirSync(join(COMPONENTS, c))) {
+      let src = rewrite(readFileSync(join(COMPONENTS, c, f), "utf8"), { utilsImport, prefix: cfg.prefix });
+      if (cfg.tsx === false && /\.tsx?$/.test(f)) src = await toJs(f, src);
+      write(join(ui, c, ext(f)), src, opts.force, log);
+    }
+  }
+  for (const u of utils) {
+    const f = [".ts", ".tsx"].map((e) => u + e).find((n) => existsSync(join(UTILS, n)));
+    if (!f) continue;
+    let src = rewrite(readFileSync(join(UTILS, f), "utf8"), { utilsImport: (x) => `./${x}`, prefix: cfg.prefix });
+    if (cfg.tsx === false) src = await toJs(f, src);
+    write(join(utilsDir, ext(f)), src, opts.force, log);
+  }
+  return { comps, utils, npm, ui, cfg };
 }
 
 const commands = {
   list() {
     const w = Math.max(...manifest.blocks.map((b) => b.name.length));
-    for (const b of manifest.blocks) process.stdout.write(`${b.name.padEnd(w)}  ${b.title}: ${b.description}\n`);
-    process.stdout.write(`\nCopie com: npx @juninmd/sonido add ${manifest.blocks[0].name}\n`);
+    process.stdout.write("Blocos (telas prontas):\n");
+    for (const b of manifest.blocks) process.stdout.write(`  ${b.name.padEnd(w)}  ${b.title}: ${b.description}\n`);
+    const comps = componentNames().map(kebab);
+    if (comps.length) process.stdout.write(`\nComponentes (${comps.length}):\n  ${comps.join(", ")}\n`);
+    process.stdout.write(`\nCopie com: npx @juninmd/sonido add ${manifest.blocks[0].name} button dialog\n`);
   },
 
-  add(names, opts) {
-    if (!names.length) fail("diga quais blocos. Ex.: sonido add dashboard login (veja: sonido list)");
+  async add(names, opts) {
+    if (!names.length)
+      fail("diga o que copiar. Ex.: sonido add button dialog ou sonido add dashboard (veja: sonido list)");
+    const asBlocks = [];
+    const asComps = [];
+    for (const n of names) {
+      if (n === "all") asBlocks.push(...manifest.blocks.map((b) => b.name));
+      else if (findBlockOrNull(n)) asBlocks.push(n);
+      else if (findComponent(n)) asComps.push(findComponent(n));
+      else
+        fail(
+          `"${n}" não é bloco nem componente. Blocos: ${manifest.blocks.map((x) => x.name).join(", ")}. Componentes: sonido list.`,
+        );
+    }
+    if (asComps.length) {
+      const log = [];
+      const { comps, npm, ui, cfg } = await addComponents(asComps, opts, log);
+      const extra = comps.filter((c) => !asComps.includes(c));
+      process.stdout.write(
+        `${log.join("\n")}\n\n${comps.length} componente(s)${extra.length ? ` (dependências: ${extra.map(kebab).join(", ")})` : ""} em ${rel(ui)}.${npm.length ? `\nInstale também: npm i ${npm.join(" ")}` : ""}\n${readConfig() ? "" : "Sem components.json: usei o padrão. Rode sonido init para criar um.\n"}Use:\n  import { ${asComps[0]} } from "${cfg.aliases.ui}/${asComps[0]}";\n`,
+      );
+    }
+    if (!asBlocks.length) return;
     const dir = resolve(opts.dir ?? "src/blocks");
     const log = [];
-    const blocks = (names.includes("all") ? manifest.blocks.map((b) => b.name) : names).map(findBlock);
+    const blocks = asBlocks.map(findBlock);
     for (const f of manifest.shared) write(join(dir, f), readFileSync(join(BLOCKS, f), "utf8"), opts.force, log);
     for (const b of blocks) write(join(dir, b.file), readFileSync(join(BLOCKS, b.file), "utf8"), opts.force, log);
     const first = blocks[0];
@@ -121,11 +269,21 @@ export function Sonido({ children }: { children: ReactNode }) {
       opts.force,
       log,
     );
+    const cfg = { ...DEFAULT_CONFIG, theme };
+    write(join(cwd, CONFIG_FILE), `${JSON.stringify(cfg, null, 2)}\n`, opts.force, log);
+    const tokens = join(DIST, "tokens.css");
+    if (existsSync(tokens))
+      write(
+        resolve(cwd, cfg.css),
+        `/* Tokens e os 8 temas do Sonido. Usados pelos componentes copiados com "sonido add". */\n${readFileSync(tokens, "utf8")}`,
+        opts.force,
+        log,
+      );
     const pkgFile = join(cwd, "package.json");
     const deps = existsSync(pkgFile) ? JSON.parse(readFileSync(pkgFile, "utf8")) : {};
     const has = { ...deps.dependencies, ...deps.devDependencies }["@juninmd/sonido"];
     process.stdout.write(
-      `${log.join("\n")}\n\n${has ? "" : "Instale o pacote: npm i @juninmd/sonido\n"}Envolva o app com <Sonido> e use os componentes:\n  import { Button } from "@juninmd/sonido";\n\nPróximos passos:\n  npx @juninmd/sonido add dashboard    tela pronta\n  npx @juninmd/sonido theme "#0ea5e9"  tema da sua marca\n`,
+      `${log.join("\n")}\n\n${has ? "" : "Instale o pacote: npm i @juninmd/sonido\n"}Envolva o app com <Sonido> e use os componentes:\n  import { Button } from "@juninmd/sonido";\n\nPróximos passos:\n  npx @juninmd/sonido add button dialog  código dos componentes no seu projeto\n  npx @juninmd/sonido add dashboard    tela pronta\n  npx @juninmd/sonido theme "#0ea5e9"  tema da sua marca\n`,
     );
   },
 

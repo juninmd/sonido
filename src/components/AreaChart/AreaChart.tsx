@@ -87,6 +87,7 @@ export function AreaChart({
             })}
             {labels.map((l, i) =>
               i % every === 0 ? (
+                // biome-ignore lint/suspicious/noArrayIndexKey: rótulos do eixo podem repetir; a ordem é fixa
                 <text key={`${l}-${i}`} className="sn-areachart__tick" x={x(i)} y={height - 6} textAnchor="middle">
                   {l}
                 </text>
@@ -177,6 +178,7 @@ export function AreaChart({
         </thead>
         <tbody>
           {labels.map((l, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: rótulos do eixo podem repetir; a ordem é fixa
             <tr key={`${l}-${i}`}>
               <th scope="row">{l}</th>
               {series.map((s) => (

@@ -9,9 +9,9 @@ import {
   useRef,
   useState,
 } from "react";
-import { Slot } from "../../utils/Slot";
 import { createPortal } from "react-dom";
 import { cx } from "../../utils/cx";
+import { Slot } from "../../utils/Slot";
 import { useSonido } from "../SonidoProvider";
 import "./Dialog.css";
 
@@ -184,7 +184,11 @@ function DialogTrigger({ asChild, onClick, ...rest }: AsChildProps) {
       if (!e.defaultPrevented) c.setOpen(true);
     },
   };
-  return asChild ? <Slot {...props} /> : <button type="button" className="sn-button sn-button--secondary sn-button--md" {...props} />;
+  return asChild ? (
+    <Slot {...props} />
+  ) : (
+    <button type="button" className="sn-button sn-button--secondary sn-button--md" {...props} />
+  );
 }
 
 /** Fecha o diálogo. Com `asChild`, usa o seu próprio botão. */
@@ -197,7 +201,11 @@ function DialogClose({ asChild, onClick, ...rest }: AsChildProps) {
       if (!e.defaultPrevented) c.setOpen(false);
     },
   };
-  return asChild ? <Slot {...props} /> : <button type="button" className="sn-button sn-button--ghost sn-button--md" {...props} />;
+  return asChild ? (
+    <Slot {...props} />
+  ) : (
+    <button type="button" className="sn-button sn-button--ghost sn-button--md" {...props} />
+  );
 }
 
 export interface DialogContentProps extends HTMLAttributes<HTMLDivElement> {

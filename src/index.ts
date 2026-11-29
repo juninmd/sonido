@@ -87,6 +87,7 @@ export * from "./components/Sunburst";
 export * from "./components/Switch";
 export * from "./components/Tabs";
 export * from "./components/TextField";
+export * from "./components/ThemeEditor";
 export * from "./components/ThemeGenerator";
 export * from "./components/ThemeSwitcher";
 export * from "./components/Thinking";
