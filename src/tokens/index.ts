@@ -10,6 +10,8 @@ export const color = {
   textFaint: "var(--sn-color-text-faint)",
   accent: "var(--sn-color-accent)",
   accent2: "var(--sn-color-accent-2)",
+  /** Fundo de selo sólido violeta, com 4.5:1 sobre `--sn-color-on-accent`. */
+  accent2Solid: "var(--sn-color-accent-2-solid)",
   aqua: "var(--sn-color-aqua)",
   gold: "var(--sn-color-gold)",
   success: "var(--sn-color-success)",

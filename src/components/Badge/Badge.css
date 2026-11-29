@@ -66,6 +66,10 @@
   font-variant-numeric: tabular-nums;
   vertical-align: middle;
 }
+/* Violeta puro com branco fica abaixo de 4.5:1 em alguns temas: o sólido usa a variante própria. */
+.sn-badge--solid.sn-badge--violet {
+  background: var(--sn-color-accent-2-solid);
+}
 /* Coral puro com branco não passa 4.5:1: o sólido usa o gradiente da marca, já escurecido. */
 .sn-badge--solid.sn-badge--accent {
   background: var(--sn-gradient);
