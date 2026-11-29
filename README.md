@@ -150,7 +150,7 @@ O `ThemeGenerator` faz o mesmo na documentação, com o contraste de cada par na
 ## Qualidade
 
 - **Acessibilidade**: [relatório axe](docs/a11y.md) com todos os componentes nos 8 temas.
-- **Regressão visual**: `npm run test:visual` compara capturas dos componentes (Playwright).
+- **Regressão visual**: `npm run test:visual` compara capturas dos componentes (Playwright). As imagens de referência são geradas no CI, na imagem oficial do Playwright: para atualizá-las, faça um commit com `[visual:update]` na mensagem.
 - **Exemplos testados**: os testes montam todos os exemplos da documentação.
 
 ## Cards de atividade

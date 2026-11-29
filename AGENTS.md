@@ -27,7 +27,7 @@ Rode `npm run check` antes de todo push.
 - `scripts/audit.mjs`: auditoria do design system (`npm run audit:ds`).
 - `.claude/skills/`: skills `sonido-audit`, `sonido-a11y` e `sonido-component`.
 - `mcp/server.mjs`: servidor MCP sem dependências (`bin: sonido-mcp`). Lê `dist/registry.json`, gerado por `scripts/build-registry.mjs` a partir dos tipos e das histórias: documente props com JSDoc, que viram a resposta do `get_component`.
-- `visual/`: regressão visual com Playwright; imagens de referência em `visual/__screenshots__`.
+- `visual/`: regressão visual com Playwright; imagens de referência em `visual/__screenshots__`, geradas no CI (imagem oficial do Playwright). Para regenerar, commit com `[visual:update]` na mensagem.
 - Textos internos dos componentes vêm de `useSonido().messages` (`SonidoProvider`), não de strings fixas. Prefira propriedades lógicas (`inset-inline-*`, `padding-inline-*`) para funcionar em RTL.
 
 ## Regras
