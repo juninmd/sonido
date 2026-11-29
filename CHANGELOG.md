@@ -1,3 +1,10 @@
+# [2.8.0](https://github.com/juninmd/sonido/compare/v2.7.0...v2.8.0) (2026-11-29)
+
+
+### Features
+
+* **i18n:** todos os componentes traduzíveis e espelhados em RTL ([#22](https://github.com/juninmd/sonido/issues/22)) ([26c491e](https://github.com/juninmd/sonido/commit/26c491e9b68fe67ffef17eeba5b4b8f1d073316e)), closes [#7c5cff](https://github.com/juninmd/sonido/issues/7c5cff) [#7f60ff](https://github.com/juninmd/sonido/issues/7f60ff)
+
 # [2.7.0](https://github.com/juninmd/sonido/compare/v2.6.1...v2.7.0) (2026-11-29)
 
 
