@@ -131,11 +131,13 @@
   padding: 2px var(--sn-space-2-5);
   border-radius: var(--sn-radius-pill);
   font: 600 var(--sn-text-xs) / 1.6 var(--sn-font);
-  color: var(--sn-color-danger);
+  /* O texto usa a cor de texto da prévia: o tom vem da borda e do fundo, então o contraste vale em qualquer tema base. */
+  border: 1px solid var(--sn-color-danger);
+  color: var(--sn-color-text);
   background: color-mix(in oklab, var(--sn-color-danger) 16%, transparent);
 }
 .sn-themeed__pairs li[data-ok] {
-  color: var(--sn-color-success);
+  border-color: var(--sn-color-success);
   background: color-mix(in oklab, var(--sn-color-success) 16%, transparent);
 }
 .sn-themeed__demo {
