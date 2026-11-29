@@ -1,3 +1,10 @@
+# [2.7.0](https://github.com/juninmd/sonido/compare/v2.6.1...v2.7.0) (2026-11-29)
+
+
+### Features
+
+* roadmap para competir com shadcn/MUI (componentes, i18n, Brasil, MCP, a11y) ([#21](https://github.com/juninmd/sonido/issues/21)) ([e578bb4](https://github.com/juninmd/sonido/commit/e578bb4b1c2a281fbce9ffa2e721dfa0133dd6e5)), closes [#7c5cff](https://github.com/juninmd/sonido/issues/7c5cff) [#7f60ff](https://github.com/juninmd/sonido/issues/7f60ff)
+
 ## [2.6.1](https://github.com/juninmd/sonido/compare/v2.6.0...v2.6.1) (2026-11-28)
 
 
