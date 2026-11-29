@@ -1,3 +1,10 @@
+# [2.15.0](https://github.com/juninmd/sonido/compare/v2.14.0...v2.15.0) (2026-11-29)
+
+
+### Features
+
+* aplica as skills frontend-design e senior-frontend ([#30](https://github.com/juninmd/sonido/issues/30)) ([4b0cbd1](https://github.com/juninmd/sonido/commit/4b0cbd16fa56dd7413b3b8160101cc8c274125f3))
+
 # [2.14.0](https://github.com/juninmd/sonido/compare/v2.13.0...v2.14.0) (2026-11-29)
 
 
