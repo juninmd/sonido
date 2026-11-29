@@ -5,5 +5,7 @@ const config: StorybookConfig = {
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y"],
   framework: { name: "@storybook/react-vite", options: {} },
   core: { disableTelemetry: true },
+  // llms.txt, registry.json e r/*.json gerados por scripts/build-registry.mjs
+  staticDirs: [{ from: "../public", to: "/" }],
 };
 export default config;

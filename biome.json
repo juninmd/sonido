@@ -1,7 +1,17 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "includes": ["**", "!dist", "!storybook-static", "!coverage", "!CHANGELOG.md", "!package-lock.json"]
+    "includes": [
+      "**",
+      "!dist",
+      "!storybook-static",
+      "!coverage",
+      "!CHANGELOG.md",
+      "!package-lock.json",
+      "!public",
+      "!visual/report",
+      "!visual/results"
+    ]
   },
   "formatter": {
     "indentStyle": "space",
