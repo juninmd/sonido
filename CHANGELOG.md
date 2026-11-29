@@ -1,3 +1,10 @@
+# [2.10.0](https://github.com/juninmd/sonido/compare/v2.9.0...v2.10.0) (2026-11-29)
+
+
+### Features
+
+* **tokens:** alinha componentes à identidade visual do Sonido ([#24](https://github.com/juninmd/sonido/issues/24)) ([f2434c6](https://github.com/juninmd/sonido/commit/f2434c65f15693ada421bc86b5b3986cd06ef1e3))
+
 # [2.9.0](https://github.com/juninmd/sonido/compare/v2.8.0...v2.9.0) (2026-11-29)
 
 
