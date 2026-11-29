@@ -1,4 +1,15 @@
-import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
+import {
+  createContext,
+  type HTMLAttributes,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
+import { Slot } from "../../utils/Slot";
 import { createPortal } from "react-dom";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
@@ -22,7 +33,8 @@ export interface DialogProps {
   trigger?: (props: DialogTriggerProps) => ReactNode;
   /** Monta o `<dialog>` em `document.body` (evita clipping por `overflow`/`transform`). */
   portal?: boolean;
-  title: string;
+  /** Título do diálogo. Sem ele, o Dialog vira raiz das partes (`Dialog.Trigger`, `Dialog.Content`...). */
+  title?: string;
   description?: ReactNode;
   children?: ReactNode;
   /** Rodapé, normalmente botões. */
@@ -32,8 +44,7 @@ export interface DialogProps {
   className?: string;
 }
 
-/** Diálogo sobre `<dialog>` nativo: foco preso, Esc e clique no fundo fecham. */
-export function Dialog({
+function DialogClassic({
   open,
   defaultOpen = false,
   onOpenChange,
@@ -46,7 +57,7 @@ export function Dialog({
   footer,
   variant = "modal",
   className,
-}: DialogProps) {
+}: DialogProps & { title: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const { messages } = useSonido();
   const titleId = useId();
@@ -114,3 +125,167 @@ export function Dialog({
     </>
   );
 }
+
+// ---- Partes --------------------------------------------------------------------------------------
+
+interface DialogCtx {
+  open: boolean;
+  setOpen: (v: boolean) => void;
+  titleId: string;
+  descId: string;
+  variant: "modal" | "drawer";
+  portal: boolean;
+}
+const Ctx = createContext<DialogCtx | null>(null);
+const useDialog = (part: string) => {
+  const c = useContext(Ctx);
+  if (!c) throw new Error(`${part} precisa estar dentro de <Dialog>`);
+  return c;
+};
+
+function DialogRoot({
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  onClose,
+  variant = "modal",
+  portal = false,
+  children,
+}: DialogProps) {
+  const [inner, setInner] = useState(defaultOpen);
+  const isOpen = open ?? inner;
+  const titleId = useId();
+  const descId = useId();
+  const setOpen = useCallback(
+    (next: boolean) => {
+      if (open === undefined) setInner(next);
+      onOpenChange?.(next);
+      if (!next) onClose?.();
+    },
+    [open, onOpenChange, onClose],
+  );
+  return <Ctx.Provider value={{ open: isOpen, setOpen, titleId, descId, variant, portal }}>{children}</Ctx.Provider>;
+}
+
+interface AsChildProps extends HTMLAttributes<HTMLElement> {
+  /** Passa o comportamento para o único filho (por exemplo um `<Button>`), sem criar outro botão. */
+  asChild?: boolean;
+}
+
+/** Abre o diálogo. Com `asChild`, usa o seu próprio botão. */
+function DialogTrigger({ asChild, onClick, ...rest }: AsChildProps) {
+  const c = useDialog("Dialog.Trigger");
+  const props = {
+    ...rest,
+    "aria-haspopup": "dialog" as const,
+    "aria-expanded": c.open,
+    onClick: (e: React.MouseEvent<HTMLElement>) => {
+      onClick?.(e);
+      if (!e.defaultPrevented) c.setOpen(true);
+    },
+  };
+  return asChild ? <Slot {...props} /> : <button type="button" className="sn-button sn-button--secondary sn-button--md" {...props} />;
+}
+
+/** Fecha o diálogo. Com `asChild`, usa o seu próprio botão. */
+function DialogClose({ asChild, onClick, ...rest }: AsChildProps) {
+  const c = useDialog("Dialog.Close");
+  const props = {
+    ...rest,
+    onClick: (e: React.MouseEvent<HTMLElement>) => {
+      onClick?.(e);
+      if (!e.defaultPrevented) c.setOpen(false);
+    },
+  };
+  return asChild ? <Slot {...props} /> : <button type="button" className="sn-button sn-button--ghost sn-button--md" {...props} />;
+}
+
+export interface DialogContentProps extends HTMLAttributes<HTMLDivElement> {
+  /** Mostra o X de fechar no canto. */
+  showClose?: boolean;
+}
+
+/** O painel em si, sobre `<dialog>` nativo (foco preso, Esc e clique no fundo fecham). */
+function DialogContent({ className, children, showClose = true, ...rest }: DialogContentProps) {
+  const c = useDialog("Dialog.Content");
+  const { messages } = useSonido();
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (c.open && !d.open) d.showModal?.();
+    if (!c.open && d.open) d.close?.();
+  }, [c.open]);
+  const dialog = (
+    // biome-ignore lint/a11y/useKeyWithClickEvents: clique no fundo fecha; o Esc já é tratado pelo <dialog>
+    <dialog
+      ref={ref}
+      className={cx("sn-dialog", `sn-dialog--${c.variant}`, className)}
+      aria-labelledby={c.titleId}
+      aria-describedby={c.descId}
+      onCancel={(e) => {
+        e.preventDefault();
+        c.setOpen(false);
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) c.setOpen(false);
+      }}
+    >
+      <div className="sn-dialog__panel" {...rest}>
+        {showClose && (
+          <button
+            type="button"
+            className="sn-dialog__close sn-dialog__close--corner"
+            aria-label={messages.close}
+            onClick={() => c.setOpen(false)}
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden>
+              <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            </svg>
+          </button>
+        )}
+        {children}
+      </div>
+    </dialog>
+  );
+  return c.portal && typeof document !== "undefined" ? createPortal(dialog, document.body) : dialog;
+}
+
+function DialogHeader({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
+  return <div className={cx("sn-dialog__heading", className)} {...rest} />;
+}
+function DialogTitle({ className, ...rest }: HTMLAttributes<HTMLHeadingElement>) {
+  const c = useDialog("Dialog.Title");
+  return <h2 id={c.titleId} className={cx("sn-dialog__title", className)} {...rest} />;
+}
+function DialogDescription({ className, ...rest }: HTMLAttributes<HTMLParagraphElement>) {
+  const c = useDialog("Dialog.Description");
+  return <p id={c.descId} className={cx("sn-dialog__desc", className)} {...rest} />;
+}
+function DialogFooter({ className, ...rest }: HTMLAttributes<HTMLElement>) {
+  return <footer className={cx("sn-dialog__footer", className)} {...rest} />;
+}
+
+/**
+ * Diálogo sobre `<dialog>` nativo: foco preso, Esc e clique no fundo fecham.
+ *
+ * Dois jeitos de usar:
+ * - pronto: `<Dialog title="..." footer={...} trigger={...}>`;
+ * - em partes: `<Dialog><Dialog.Trigger asChild>...</Dialog.Trigger><Dialog.Content><Dialog.Header>
+ *   <Dialog.Title/><Dialog.Description/></Dialog.Header>...<Dialog.Footer><Dialog.Close asChild/></Dialog.Footer>
+ *   </Dialog.Content></Dialog>`.
+ */
+export const Dialog = Object.assign(
+  function Dialog(props: DialogProps) {
+    return props.title === undefined ? <DialogRoot {...props} /> : <DialogClassic {...props} title={props.title} />;
+  },
+  {
+    Trigger: DialogTrigger,
+    Content: DialogContent,
+    Header: DialogHeader,
+    Title: DialogTitle,
+    Description: DialogDescription,
+    Footer: DialogFooter,
+    Close: DialogClose,
+  },
+);

@@ -1,10 +1,12 @@
 import { type HTMLAttributes, type ReactNode, useMemo, useState } from "react";
 import { cx } from "../../utils/cx";
+import { useSonido } from "../SonidoProvider";
 import "./DataTable.css";
 
 export interface Column<T> {
   key: string;
-  label: string;
+  /** Cabeçalho. Texto ou qualquer nó. */
+  label: ReactNode;
   align?: "start" | "end" | "center";
   render: (row: T) => ReactNode;
   /** Valor para ordenação. Ausente = coluna não ordenável. */
@@ -23,6 +25,19 @@ export interface DataTableProps<T> {
   /** Conteúdo quando não há linhas (uma célula ocupando todas as colunas). */
   empty?: ReactNode;
   className?: string;
+  /** Ordenação controlada (para ordenar fora, por exemplo antes de paginar com `useDataTable`). */
+  sort?: DataTableSort | null;
+  onSortChange?: (sort: DataTableSort | null) => void;
+  /** Liga a coluna de seleção com checkboxes. Passe as chaves selecionadas. */
+  selected?: ReadonlySet<string>;
+  onSelectedChange?: (keys: Set<string>) => void;
+  /** Nome da linha para o leitor de tela no checkbox ("Selecionar Button"). Padrão: a chave. */
+  rowName?: (row: T) => string;
+}
+
+export interface DataTableSort {
+  key: string;
+  dir: "ascending" | "descending";
 }
 
 type Dir = "ascending" | "descending";
@@ -37,12 +52,21 @@ export function DataTable<T>({
   rowProps,
   empty,
   className,
+  sort: sortProp,
+  onSortChange,
+  selected,
+  onSelectedChange,
+  rowName,
 }: DataTableProps<T>) {
-  const [sort, setSort] = useState<{ key: string; dir: Dir } | null>(null);
+  const { messages } = useSonido();
+  const [sortInner, setSortInner] = useState<{ key: string; dir: Dir } | null>(null);
+  const controlled = sortProp !== undefined;
+  const sort = controlled ? sortProp : sortInner;
+  const selectable = selected != null && onSelectedChange != null;
 
   const sorted = useMemo(() => {
     const col = sort && columns.find((c) => c.key === sort.key);
-    if (!col?.sort || !sort) return rows;
+    if (controlled || !col?.sort || !sort) return rows;
     const get = col.sort;
     const m = sort.dir === "ascending" ? 1 : -1;
     return [...rows].sort((a, b) => {
@@ -50,12 +74,33 @@ export function DataTable<T>({
       const y = get(b);
       return (x < y ? -1 : x > y ? 1 : 0) * m;
     });
-  }, [rows, columns, sort]);
+  }, [rows, columns, sort, controlled]);
 
-  const cycle = (key: string) =>
-    setSort((s) =>
-      s?.key !== key ? { key, dir: "ascending" } : s.dir === "ascending" ? { key, dir: "descending" } : null,
-    );
+  const cycle = (key: string) => {
+    const next: DataTableSort | null =
+      sort?.key !== key ? { key, dir: "ascending" } : sort.dir === "ascending" ? { key, dir: "descending" } : null;
+    if (!controlled) setSortInner(next);
+    onSortChange?.(next);
+  };
+  const keys = sorted.map(rowKey);
+  const allOn = selectable && keys.length > 0 && keys.every((k) => selected.has(k));
+  const someOn = selectable && keys.some((k) => selected.has(k));
+  const toggleAll = () => {
+    if (!selectable) return;
+    const next = new Set(selected);
+    for (const k of keys) {
+      if (allOn) next.delete(k);
+      else next.add(k);
+    }
+    onSelectedChange(next);
+  };
+  const toggleOne = (k: string) => {
+    if (!selectable) return;
+    const next = new Set(selected);
+    if (next.has(k)) next.delete(k);
+    else next.add(k);
+    onSelectedChange(next);
+  };
 
   return (
     <div className={cx("sn-table-wrap", className)}>
@@ -63,6 +108,20 @@ export function DataTable<T>({
         <caption className="sn-visually-hidden">{label}</caption>
         <thead>
           <tr>
+            {selectable && (
+              <th scope="col" className="sn-table__select">
+                <input
+                  type="checkbox"
+                  className="sn-table__check"
+                  aria-label={messages.selectAll}
+                  checked={allOn}
+                  ref={(el) => {
+                    if (el) el.indeterminate = !allOn && someOn;
+                  }}
+                  onChange={toggleAll}
+                />
+              </th>
+            )}
             {columns.map((c) => {
               const active = sort?.key === c.key;
               return (
@@ -88,20 +147,35 @@ export function DataTable<T>({
         <tbody>
           {sorted.length === 0 && empty && (
             <tr>
-              <td className="sn-table__empty" colSpan={columns.length}>
+              <td className="sn-table__empty" colSpan={columns.length + (selectable ? 1 : 0)}>
                 {empty}
               </td>
             </tr>
           )}
           {sorted.map((r) => {
             const extra = rowProps?.(r);
+            const k = rowKey(r);
+            const on = selectable && selected.has(k);
             return (
               <tr
-                key={rowKey(r)}
+                key={k}
+                aria-selected={selectable ? on : undefined}
                 {...extra}
-                className={cx(onRowClick && "sn-table__row--click", extra?.className)}
+                className={cx(onRowClick && "sn-table__row--click", on && "sn-table__row--selected", extra?.className)}
                 onClick={onRowClick ? () => onRowClick(r) : extra?.onClick}
               >
+                {selectable && (
+                  <td className="sn-table__select">
+                    <input
+                      type="checkbox"
+                      className="sn-table__check"
+                      aria-label={messages.selectRow(rowName?.(r) ?? k)}
+                      checked={on}
+                      onClick={(e) => e.stopPropagation()}
+                      onChange={() => toggleOne(k)}
+                    />
+                  </td>
+                )}
                 {columns.map((c) => (
                   <td key={c.key} className={`sn-table__cell--${c.align ?? "start"}`}>
                     {c.render(r)}

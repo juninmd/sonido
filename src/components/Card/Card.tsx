@@ -20,8 +20,7 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
 
 const MAX_TILT = 6;
 
-/** Contêiner de conteúdo. Combine com `CardHeader`, `CardBody`, `CardFooter`. */
-export function Card({
+function CardRoot({
   surface = "glass",
   interactive = false,
   tilt = false,
@@ -83,3 +82,34 @@ export function CardBody({ className, ...rest }: HTMLAttributes<HTMLDivElement>)
 export function CardFooter({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cx("sn-card__footer", className)} {...rest} />;
 }
+export function CardDescription({ className, ...rest }: HTMLAttributes<HTMLParagraphElement>) {
+  return <p className={cx("sn-card__desc", className)} {...rest} />;
+}
+export interface CardMediaProps extends HTMLAttributes<HTMLDivElement> {
+  /** Imagem de capa. Sem `src`, mostra o gradiente de assinatura do tema. */
+  src?: string;
+  /** Texto alternativo da imagem. Vazio = decorativa. */
+  alt?: string;
+  /** Altura da faixa de mídia. */
+  height?: number | string;
+}
+export function CardMedia({ src, alt = "", height = 120, className, style, children, ...rest }: CardMediaProps) {
+  return (
+    <div className={cx("sn-card__media", className)} style={{ height, ...style }} {...rest}>
+      {src ? <img src={src} alt={alt} /> : children}
+    </div>
+  );
+}
+
+/**
+ * Contêiner de conteúdo, montado em partes: `Card.Media`, `Card.Header`, `Card.Title`, `Card.Description`,
+ * `Card.Body` e `Card.Footer` (também exportadas como `CardHeader`, `CardTitle`...). Use só as que precisar.
+ */
+export const Card = Object.assign(CardRoot, {
+  Media: CardMedia,
+  Header: CardHeader,
+  Title: CardTitle,
+  Description: CardDescription,
+  Body: CardBody,
+  Footer: CardFooter,
+});

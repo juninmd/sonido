@@ -109,3 +109,15 @@
 .sn-palette__foot kbd {
   margin-inline-end: 3px;
 }
+
+/* Letras encontradas pela busca difusa e atalhos à direita. */
+.sn-palette__label mark {
+  background: none;
+  color: var(--sn-color-accent);
+  font-weight: 700;
+}
+.sn-palette__keys {
+  display: flex;
+  gap: var(--sn-space-1);
+  margin-inline-start: auto;
+}

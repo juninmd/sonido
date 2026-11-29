@@ -1,0 +1,118 @@
+import { cx } from "../../utils/cx";
+import { seriesTone, toneVar } from "../../utils/tone";
+import { useSize } from "../../utils/useSize";
+import type { ChartSeries } from "../AreaChart";
+import { niceMax } from "../AreaChart/chartUtils";
+import { Legend } from "../Legend";
+import "./GroupedBarChart.css";
+
+export interface GroupedBarChartProps {
+  /** Título acessível. */
+  label: string;
+  /** Uma categoria por grupo de colunas (ex.: dias da semana). */
+  labels: string[];
+  /** Cada série vira uma coluna dentro do grupo (ex.: esta semana e a passada). */
+  series: ChartSeries[];
+  format?: (n: number) => string;
+  height?: number;
+  ticks?: number;
+  legend?: boolean;
+  className?: string;
+}
+
+const PAD = { l: 48, r: 8, t: 12, b: 26 };
+
+/** Colunas agrupadas para comparar séries por categoria. Dica nativa em cada coluna e tabela oculta. */
+export function GroupedBarChart({
+  label,
+  labels,
+  series,
+  format = (n) => n.toLocaleString(),
+  height = 260,
+  ticks = 4,
+  legend = true,
+  className,
+}: GroupedBarChartProps) {
+  const [ref, { width: w }] = useSize<HTMLDivElement>();
+  const W = Math.max(240, w);
+  const iw = W - PAD.l - PAD.r;
+  const ih = height - PAD.t - PAD.b;
+  const max = niceMax(Math.max(0, ...series.flatMap((s) => s.values)));
+  const y = (v: number) => PAD.t + ih - (v / max) * ih;
+  const band = iw / Math.max(1, labels.length);
+  const bw = Math.max(4, Math.min(22, (band * 0.7) / Math.max(1, series.length) - 3));
+  return (
+    <figure className={cx("sn-gbar", className)}>
+      {legend && series.length > 1 && (
+        <Legend className="sn-gbar__legend" items={series.map((s) => ({ label: s.name, tone: s.tone }))} />
+      )}
+      <div ref={ref} className="sn-gbar__box">
+        {w > 0 && (
+          <svg viewBox={`0 0 ${W} ${height}`} width={W} height={height} aria-hidden className="sn-gbar__svg">
+            {Array.from({ length: ticks + 1 }, (_, t) => {
+              const v = (max / ticks) * t;
+              return (
+                <g key={v}>
+                  <line className="sn-gbar__grid" x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} />
+                  <text className="sn-gbar__tick" x={PAD.l - 8} y={y(v) + 4} textAnchor="end">
+                    {format(v)}
+                  </text>
+                </g>
+              );
+            })}
+            {labels.map((l, i) => {
+              const cx0 = PAD.l + band * i + band / 2;
+              const groupW = series.length * (bw + 3) - 3;
+              return (
+                <g key={`${l}-${i}`}>
+                  {series.map((s, si) => {
+                    const v = s.values[i] ?? 0;
+                    return (
+                      <rect
+                        key={s.name}
+                        x={cx0 - groupW / 2 + si * (bw + 3)}
+                        y={y(v)}
+                        width={bw}
+                        height={Math.max(0, PAD.t + ih - y(v))}
+                        rx={Math.min(6, bw / 2)}
+                        style={{ fill: toneVar(seriesTone(si, s.tone)) }}
+                      >
+                        <title>{`${s.name}, ${l}: ${format(v)}`}</title>
+                      </rect>
+                    );
+                  })}
+                  <text className="sn-gbar__tick" x={cx0} y={height - 6} textAnchor="middle">
+                    {l}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        )}
+      </div>
+      <table className="sn-visually-hidden">
+        <caption>{label}</caption>
+        <thead>
+          <tr>
+            <th scope="col" />
+            {series.map((s) => (
+              <th key={s.name} scope="col">
+                {s.name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {labels.map((l, i) => (
+            <tr key={`${l}-${i}`}>
+              <th scope="row">{l}</th>
+              {series.map((s) => (
+                <td key={s.name}>{format(s.values[i] ?? 0)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </figure>
+  );
+}

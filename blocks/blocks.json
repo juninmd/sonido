@@ -28,7 +28,17 @@
       "description": "Perfil, notificações, aparência com os 8 temas e zona de perigo com confirmação.",
       "file": "Settings.tsx",
       "export": "Settings"
+    },
+    {
+      "name": "data-table",
+      "title": "Tabela de dados",
+      "description": "Receita de tabela com busca, filtro por status, ordenação, seleção com ação em massa, colunas visíveis e paginação.",
+      "file": "DataTableRecipe.tsx",
+      "export": "DataTableRecipe"
     }
   ],
-  "shared": ["icons.tsx", "blocks.css"]
+  "shared": [
+    "icons.tsx",
+    "blocks.css"
+  ]
 }

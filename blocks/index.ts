@@ -4,3 +4,4 @@ export { CheckoutPix, type CheckoutPixProps } from "./CheckoutPix";
 export { Dashboard, type DashboardProps } from "./Dashboard";
 export { Login, type LoginProps } from "./Login";
 export { Settings, type SettingsProps } from "./Settings";
+export { type ComponentRow, DataTableRecipe, type DataTableRecipeProps } from "./DataTableRecipe";
