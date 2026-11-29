@@ -70,6 +70,7 @@ npx @juninmd/sonido init                  # cria src/sonido.tsx com provider, es
 npx @juninmd/sonido add dashboard login   # copia as telas para src/blocks: o código vira seu
 npx @juninmd/sonido theme "#0ea5e9"       # tema da sua marca com contraste AA
 npx @juninmd/sonido tokens --format tailwind --out src/sonido-tailwind.css
+npx @juninmd/sonido lint src              # confere a UI: espaço, texto, alvos, enfeites, overflow
 ```
 
 | Bloco          | O que tem                                                                          |
@@ -90,10 +91,11 @@ Os blocos só usam componentes e tokens do Sonido, então seguem o tema, o idiom
 
 | Grupo           | Componentes                                                                                                                                                                                 |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Layout**      | Container, Grid, Section, Stack, Text                                                                                                                                                       |
 | **Ações**       | Button, ConfirmButton, Tray                                                                                                                                                                 |
 | **Formulários** | Calendar, Checkbox, Combobox, DatePicker, FileUpload, FilterChips, MaskedField, NumberInput, OmniSearch, RadioGroup, Rating, SearchField, Select, Slider, Switch, TextField, ToggleCard     |
 | **Exibição**    | Avatar, Badge, Kbd, Tooltip                                                                                                                                                                 |
-| **Feedback**    | Alert, EmptyState, LiveBadge, SaveIndicator, ScanProgress, Skeleton, Spinner, Stamp, Toast                                                                                                  |
+| **Feedback**    | Alert, DataState, EmptyState, LiveBadge, SaveIndicator, ScanProgress, Skeleton, Spinner, Stamp, Toast                                                                                       |
 | **Superfícies** | Accordion, AmbientBackdrop, Artwork, Bento, Card, Carousel, Dialog (modal e drawer), Hero, PageHeader, Popover                                                                              |
 | **Navegação**   | Breadcrumb, CommandPalette, Dock, Menu, NavRail, Pagination, Stepper, SubTabs, Tabs, TreeView                                                                                               |
 | **Dados**       | BatteryMeter, BarChart, CountUp, DataTable, Duel, Heatmap, MeterCard, Odometer, ProgressBar, ProgressRing, RadialClock, Sparkline, Stat, StatTile, Sunburst, Timeline, Treemap, VirtualList |
@@ -142,8 +144,12 @@ O Sonido entrega o catálogo real (props, tipos, exemplos e tokens) para o seu a
 | `get_block`         | Código completo de um bloco, com ícones e CSS                                |
 | `create_theme`      | Tema a partir de uma cor, com contraste AA garantido                         |
 | `validate_usage`    | Revisa o TSX gerado: import inexistente, prop obrigatória faltando, cor crua |
+| `get_guidelines`    | Regras de UI: layout, escala de espaço e tipo, estados, acessibilidade       |
+| `review_ui`         | Revisa TSX ou CSS contra as regras de UI antes de entregar                   |
 
 No Claude Code: `claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp`.
+
+**Regras de UI para o seu app**: `npx @juninmd/sonido rules --out AGENTS.md` grava as regras (layout com `Stack`/`Grid`/`Container`/`Section`, escala de espaço e tipo, estados obrigatórios) para o agente seguir, e `npx @juninmd/sonido lint src` confere o código: espaço fora da escala, texto abaixo de 13px, `transition: all`, botão sem `type`, `div` clicável, Card dentro de Card e larguras que vazam no celular.
 
 **llms.txt**: [`/llms.txt`](https://juninmd.github.io/sonido/llms.txt) e [`/llms-full.txt`](https://juninmd.github.io/sonido/llms-full.txt) na documentação.
 

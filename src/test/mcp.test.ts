@@ -68,6 +68,10 @@ describe("servidor MCP", () => {
       call(9, "list_blocks", {}),
       call(10, "get_block", { name: "checkout-pix" }),
       { id: 11, method: "resources/read", params: { uri: "sonido://block/login" } },
+      call(12, "get_guidelines", {}),
+      call(13, "review_ui", { code: '<div style={{ display: "flex", gap: 14 }}><button>ok</button></div>' }),
+      call(14, "review_ui", { code: ".a { transition: all 200ms; }", filename: "a.css" }),
+      call(15, "review_ui", { code: '<Stack gap="md"><Button>ok</Button></Stack>' }),
     ]);
     expect(r[1].result.serverInfo.name).toBe("sonido");
     expect(r[2].result.tools.map((t: { name: string }) => t.name)).toEqual([
@@ -79,6 +83,8 @@ describe("servidor MCP", () => {
       "get_block",
       "create_theme",
       "validate_usage",
+      "get_guidelines",
+      "review_ui",
     ]);
     expect(r[3].result.content[0].text).toContain("- options: ComboboxOption[]");
     expect(r[4].result.content[0].text).toContain("PixCard");
@@ -93,5 +99,11 @@ describe("servidor MCP", () => {
     expect(block).toContain("export function CheckoutPix(");
     expect(block).toContain("## icons.tsx");
     expect(r[11].result.contents[0].text).toContain("export function Login(");
+    expect(r[12].result.content[0].text).toContain("# Regras de UI do Sonido");
+    const ui = r[13].result.content[0].text;
+    expect(ui).toContain("spacing-scale");
+    expect(ui).toContain("button-type");
+    expect(r[14].result.content[0].text).toContain("transition-all");
+    expect(r[15].result.content[0].text).toBe("Nenhum problema de UI encontrado.");
   });
 });

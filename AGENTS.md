@@ -16,6 +16,8 @@ Guia para agentes (Claude Code, Codex, etc.) que trabalham no **Sonido**, o desi
 | Relatório de acessibilidade    | `npm run a11y:report` (depois do build:docs)      |
 | Regressão visual               | `npm run test:visual` (depois do build:docs)      |
 | CLI local                      | `node cli/sonido.mjs <comando>` (depois do build) |
+| Lint de UI                     | `node cli/sonido.mjs lint src blocks`             |
+| Layout em 390, 768 e 1280px    | `npm run test:layout` (depois do build:docs)      |
 
 Rode `npm run check` antes de todo push.
 
@@ -26,7 +28,9 @@ Rode `npm run check` antes de todo push.
 - `src/stories/<Nome>.stories.tsx`: a constante `code` é o exemplo do editor ao vivo e do botão "Copiar código". Ela é montada pelos testes.
 - `src/test/`: testes Vitest. `examples.test.tsx` monta todos os exemplos da documentação.
 - `scripts/audit.mjs`: auditoria do design system (`npm run audit:ds`).
-- `.claude/skills/`: skills `sonido-audit`, `sonido-a11y` e `sonido-component`.
+- `.claude/skills/`: skills `sonido-audit`, `sonido-a11y`, `sonido-component` e `sonido-ui-review`.
+- `cli/ui-rules.md`: regras de UI (fonte única do `sonido rules`, do `llms.txt` e da ferramenta MCP `get_guidelines`). `cli/lint.mjs`: as regras checáveis, usadas pelo `sonido lint`, pela auditoria e pela ferramenta MCP `review_ui`.
+- `visual/layout.spec.ts`: toda história em 390, 768 e 1280px sem rolagem lateral, sem texto abaixo de 13px e sem alvo abaixo de 24px.
 - `mcp/server.mjs`: servidor MCP sem dependências (`bin: sonido-mcp`). Lê `dist/registry.json`, gerado por `scripts/build-registry.mjs` a partir dos tipos e das histórias: documente props com JSDoc, que viram a resposta do `get_component`.
 - `blocks/`: telas prontas (`blocks.json` é o manifesto). Importam só de `"@juninmd/sonido"` (alias para `src/index.ts` no Vite e no tsconfig), `react` e `./icons`, porque a CLI copia o arquivo como está para o app de quem usa. CSS em `blocks.css`, com classes `sn-blk-*`.
 - `cli/sonido.mjs`: CLI sem dependências (`bin: sonido`): `init`, `add`, `list`, `theme`, `tokens`, `mcp`.
@@ -51,6 +55,20 @@ Rode `npm run check` antes de todo push.
 - **Componentes:** cada componente novo precisa de história em `src/stories` com editor ao vivo. A auditoria falha sem ela.
 - **Lint:** `biome-ignore` só com motivo concreto.
 - **Testes:** nunca desative ou pule um teste para o CI passar.
+
+## Qualidade de UI
+
+Leia `cli/ui-rules.md` antes de mexer em qualquer tela. O essencial:
+
+- **Layout:** monte com `Container`, `Section`, `Stack` e `Grid`. Espaço só da escala (`gap="xs|sm|md|lg|xl|2xl|3xl"` ou `var(--sn-space-*)`); os meios-passos `--sn-space-1-5` e `--sn-space-2-5` são só para controles densos. Nada vaza em 390px: filhos de grid e flex com `min-width: 0`, colunas com `minmax(0, 1fr)`.
+- **Tipo:** corpo em 3 tamanhos (`--sn-text-xs` 13px, `-sm` 15px, `-lg` 18px), nada menor que 13px, sem CAIXA ALTA espaçada. Em exemplo, use `Text`.
+- **Estados:** componente de dados aceita `loading`, `error` e `onRetry` e mostra o vazio sozinho (via `DataState`).
+- **Sem enfeite:** sem sobrelinha ou selo acima do título, sem Card dentro de Card, sem numeração decorativa, uma ação primária por seção.
+- **Alvos:** controle médio usa `--sn-control-h` (40px com mouse, 44px no toque); nada clicável abaixo de 24px.
+- **Movimento:** interações com `--sn-dur-fast|--sn-dur|--sn-dur-slow`; dados que se movem com `--sn-dur-data`. Os tokens zeram com movimento reduzido.
+- **Exemplos das histórias** são o material que os agentes copiam: seguem as mesmas regras (a auditoria roda o lint neles).
+
+Antes de abrir PR: rode a skill `sonido-ui-review`.
 
 ## Commits e releases
 

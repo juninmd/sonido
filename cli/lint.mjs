@@ -16,7 +16,7 @@ const RULES = [
     test: (src, isCss) => {
       const out = [];
       const re = isCss
-        ? /^\s*(padding|margin|gap|row-gap|column-gap)[a-z-]*:\s*([^;]+);/gm
+        ? /(?<![\w-])(padding|margin|gap|row-gap|column-gap)[a-z-]*:\s*([^;}]+)/g
         : /\b(padding|margin|gap|rowGap|columnGap)[A-Za-z]*:\s*("?)([^,}\n]+)\2/g;
       for (const m of src.matchAll(re)) {
         const value = isCss ? m[2] : m[3];

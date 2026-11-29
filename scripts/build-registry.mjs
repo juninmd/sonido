@@ -13,6 +13,7 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SRC = join(ROOT, "src");
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 const HOME = pkg.homepage.replace(/\/$/, "");
+const RULES_MD = readFileSync(join(ROOT, "cli/ui-rules.md"), "utf8");
 
 const program = ts.createProgram([join(SRC, "index.ts")], {
   jsx: ts.JsxEmit.ReactJSX,
@@ -203,6 +204,16 @@ const short = [
   "Servidor MCP para agentes: `npx -y -p @juninmd/sonido sonido-mcp`. CLI: `npx @juninmd/sonido init | add <bloco> | theme <#hex> | tokens`.",
   'Tokens para Figma (W3C DTCG): `@juninmd/sonido/tokens.json`. Tailwind v4: `@import "@juninmd/sonido/tailwind.css"`.',
   "",
+  "## Regras de UI (resumo)",
+  "",
+  '- Layout com `Container`, `Section`, `Stack` e `Grid`; espaço só da escala (`gap="sm|md|lg|xl"`), nunca `gap` em px.',
+  "- Texto em 3 tamanhos com `Text` (13, 15 e 18px), nada abaixo de 13px, rótulos em frase normal.",
+  "- Toda região de dados com carregando, erro e vazio (`DataState`, ou `loading`/`error`/`onRetry` em tabela, lista e gráficos).",
+  "- Sem sobrelinha ou selo acima do título, sem Card dentro de Card, uma ação primária por seção.",
+  "- Sem rolagem lateral em 390px. Alvos de toque de 24px ou mais. Movimento de 140 a 240ms, nunca `transition: all`.",
+  "- Comece pelos blocos prontos e confira com `npx @juninmd/sonido lint src` (ou a ferramenta MCP `review_ui`).",
+  `- [Regras completas](${HOME}/ui-rules.md)`,
+  "",
   "## Blocos (telas prontas)",
   "",
   ...blocks.map((b) => `- ${b.title} (\`${b.add}\`): ${b.description} Usa ${b.uses.join(", ")}.`),
@@ -220,6 +231,9 @@ const short = [
 
 const full = [
   short,
+  "---",
+  "",
+  RULES_MD,
   "---",
   "",
   ...blocks.flatMap((b) => [
@@ -255,6 +269,7 @@ const full = [
 const pub = join(ROOT, "public");
 mkdirSync(join(pub, "r"), { recursive: true });
 writeFileSync(join(pub, "llms.txt"), short);
+writeFileSync(join(pub, "ui-rules.md"), RULES_MD);
 writeFileSync(join(pub, "llms-full.txt"), full);
 
 // ---- Registry no formato do shadcn -----------------------------------------------------------

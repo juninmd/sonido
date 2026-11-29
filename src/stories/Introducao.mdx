@@ -20,15 +20,20 @@ npm install @juninmd/sonido
 Importe o CSS uma vez e coloque a classe `sn-body` no `<body>` para herdar fonte, cor e fundo do tema.
 
 ```tsx
-import { Button, Card, CardTitle } from "@juninmd/sonido";
+import { Button, Container, Grid, Section, Stat } from "@juninmd/sonido";
 import "@juninmd/sonido/styles.css";
 
 export function App() {
   return (
-    <Card>
-      <CardTitle>Olá, Sonido</CardTitle>
-      <Button>Começar</Button>
-    </Card>
+    <Container>
+      <Section title="Sua semana" action={<Button>Nova meta</Button>}>
+        <Grid min="200px" max={3}>
+          <Stat label="Horas" value={86} />
+          <Stat label="Lições" value={42} />
+          <Stat label="Sequência" value={12} />
+        </Grid>
+      </Section>
+    </Container>
   );
 }
 ```
@@ -42,10 +47,10 @@ export function App() {
     <Card>
       <CardTitle>Você tem {n} lições hoje</CardTitle>
       <ProgressBar value={n / 10} label="Meta do dia" />
-      <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
+      <Stack direction="row" gap="sm" style={{ marginTop: "var(--sn-space-3)" }}>
         <Button press onClick={(e) => { setN(n + 1); burst(e.currentTarget); }}>Concluir lição</Button>
         <Button variant="ghost" onClick={() => setN(0)}>Zerar</Button>
-      </div>
+      </Stack>
     </Card>
   );
 }
@@ -59,4 +64,6 @@ render(<Demo />);
 - **Cor com função.** Coral é ação, violeta é foco, água é progresso, ouro é destaque.
 - **Vidro com propósito.** Superfícies translúcidas só sobre fundos ricos; o resto é sólido.
 - **Movimento que informa.** Toda animação tem motivo e some com `prefers-reduced-motion`.
-- **Acessível por padrão.** Alvos de 44px, foco visível e contraste AA nos 8 temas, auditados com axe.
+- **Acessível por padrão.** Alvos de 44px no toque, foco visível e contraste AA nos 8 temas, auditados com axe.
+- **Layout que não erra.** `Container`, `Section`, `Stack` e `Grid` com espaço só da escala: sem buracos, sem rolagem lateral no celular. O `sonido lint` e o teste de layout em 390, 768 e 1280px barram o que escapar.
+- **Todo dado tem estado.** Carregando, erro e vazio já vêm desenhados (`DataState`).

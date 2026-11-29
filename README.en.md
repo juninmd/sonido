@@ -64,6 +64,7 @@ npx @juninmd/sonido init                  # creates src/sonido.tsx with provider
 npx @juninmd/sonido add dashboard login   # copies screens into src/blocks: the code is yours
 npx @juninmd/sonido theme "#0ea5e9"       # brand theme with AA contrast
 npx @juninmd/sonido tokens --format dtcg --out tokens.json
+npx @juninmd/sonido lint src              # UI check: spacing, text size, targets, clutter, overflow
 ```
 
 Blocks are also on the shadcn registry (`npx shadcn add https://juninmd.github.io/sonido/r/block-login.json`) and in the MCP server (`get_block`).
@@ -86,6 +87,8 @@ Blocks are also on the shadcn registry (`npx shadcn add https://juninmd.github.i
 | `get_tokens`        | `--sn-*` tokens for any theme                                              |
 | `create_theme`      | Brand theme from one color, AA contrast guaranteed                         |
 | `validate_usage`    | Reviews generated TSX: unknown imports, missing required props, raw colors |
+| `get_guidelines`    | UI rules: layout, spacing and type scale, states, accessibility            |
+| `review_ui`         | Reviews TSX or CSS against the UI rules before you ship                    |
 
 Also: [`llms.txt`](https://juninmd.github.io/sonido/llms.txt), [`llms-full.txt`](https://juninmd.github.io/sonido/llms-full.txt) and `npx shadcn add https://juninmd.github.io/sonido/r/date-picker.json`.
 
@@ -108,7 +111,7 @@ const css = themeToCss(createTheme({ accent: "#0ea5e9", mode: "light" }), ':root
 
 ## Components
 
-Actions, Forms, Display, Feedback, Surfaces, Navigation, Data, Widgets, Assistant, Motion and Themes. See the [Portuguese README](README.md#componentes) for the full table, or the [live docs](https://juninmd.github.io/sonido/) for every component with a live editor and "Copy code".
+Layout, Actions, Forms, Display, Feedback, Surfaces, Navigation, Data, Widgets, Assistant, Motion and Themes. See the [Portuguese README](README.md#componentes) for the full table, or the [live docs](https://juninmd.github.io/sonido/) for every component with a live editor and "Copy code".
 
 ## Development
 
