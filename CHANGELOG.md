@@ -1,3 +1,10 @@
+# [2.11.0](https://github.com/juninmd/sonido/compare/v2.10.1...v2.11.0) (2026-11-29)
+
+
+### Features
+
+* telas prontas, CLI sonido e tokens para Figma e Tailwind ([#25](https://github.com/juninmd/sonido/issues/25)) ([e1ad1bb](https://github.com/juninmd/sonido/commit/e1ad1bbf66b94ab61db7a7bef1d8d7f06c4eeddb))
+
 ## [2.10.1](https://github.com/juninmd/sonido/compare/v2.10.0...v2.10.1) (2026-11-29)
 
 
