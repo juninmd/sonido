@@ -1,3 +1,15 @@
+# Changelog
+
+Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
+
+# [2.20.0](https://github.com/juninmd/sonido/compare/v2.19.0...v2.20.0) (2026-11-30)
+
+
+### Features
+
+* **dados:** adiciona ActivityCalendar, SortableList, KeyValueList e AnnotatedText ([#41](https://github.com/juninmd/sonido/issues/41)) ([fd12e3a](https://github.com/juninmd/sonido/commit/fd12e3a8b3b0a79f3b72c9603343b69d49d241c3))
+* **midia:** adiciona MediaControls, Lyrics, Captions e AudioClipPlayer ([#39](https://github.com/juninmd/sonido/issues/39)) ([580035a](https://github.com/juninmd/sonido/commit/580035a80fa94488c667bbd4bddd730b2cd6f4c4)), closes [#28](https://github.com/juninmd/sonido/issues/28)
+
 # [2.19.0](https://github.com/juninmd/sonido/compare/v2.18.1...v2.19.0) (2026-11-30)
 
 

@@ -13,8 +13,9 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const KB = 1024;
 // Limites com folga de ~15% sobre o tamanho atual. Subir um limite pede motivo no PR.
 const BUDGET = {
-  // 78 kB: +Sidebar, Drawer, Form, 3 gráficos, ThemeEditor, useDataTable e toasts empilhados (PR #28).
-  "dist/index.js": 78 * KB,
+  // 80 kB: +MediaControls, Lyrics, Captions e AudioClipPlayer (onda 1), com os ícones do transporte.
+  // 82 kB: +ActivityCalendar, SortableList, KeyValueList e AnnotatedText (#41), somados à onda de mídia (#39).
+  "dist/index.js": 82 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   "dist/sonido.css": 35 * KB,
   "dist/tokens.css": 6 * KB,

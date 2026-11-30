@@ -1,0 +1,69 @@
+import { type ReactNode, useEffect, useRef } from "react";
+import { cx } from "../../utils/cx";
+import { useSonido } from "../SonidoProvider";
+import "./Lyrics.css";
+
+export interface LyricLine {
+  /** Identificador estável, se a letra puder repetir o mesmo tempo. */
+  id?: string | number;
+  /** Segundo em que a linha começa. Sem tempo, a linha é texto puro. */
+  time?: number;
+  text: ReactNode;
+}
+
+export interface LyricsProps {
+  lines: LyricLine[];
+  /** Índice da linha ativa. `-1` = nenhuma. */
+  activeIndex?: number;
+  /** Com `onSeek` e `time`, cada linha vira botão que busca aquele segundo. */
+  onSeek?: (seconds: number) => void;
+  /** Fonte da letra (ex.: "LRCLIB", "texto oficial"). */
+  source?: ReactNode;
+  /** `panel` para a lateral; `cinema` para a tela cheia. */
+  variant?: "panel" | "cinema";
+  label?: string;
+  className?: string;
+}
+
+/**
+ * Letra sincronizada (LyricsPanel do ytm-desktop): a linha ativa fica centralizada e clicável.
+ * Sem `time`, mostra o texto como veio, sem fingir sincronia.
+ */
+export function Lyrics({ lines, activeIndex = -1, onSeek, source, variant = "panel", label, className }: LyricsProps) {
+  const { messages } = useSonido();
+  const activeRef = useRef<HTMLLIElement | null>(null);
+
+  useEffect(() => {
+    if (activeIndex < 0) return;
+    activeRef.current?.scrollIntoView?.({ block: "center" });
+  }, [activeIndex]);
+
+  return (
+    <section className={cx("sn-lyrics", `sn-lyrics--${variant}`, className)} aria-label={label ?? messages.lyrics}>
+      <ol className="sn-lyrics__list">
+        {lines.map((line, index) => {
+          const active = index === activeIndex;
+          const text = <span className="sn-lyrics__text">{line.text}</span>;
+          const time = line.time;
+          return (
+            <li
+              // biome-ignore lint/suspicious/noArrayIndexKey: letra sem id estável; passe `id` para evitar o índice
+              key={`${line.id ?? time ?? "free"}-${index}`}
+              ref={active ? activeRef : undefined}
+              aria-current={active ? "true" : undefined}
+            >
+              {onSeek && time != null ? (
+                <button type="button" className="sn-lyrics__line" onClick={() => onSeek(time)}>
+                  {text}
+                </button>
+              ) : (
+                <p className="sn-lyrics__line">{text}</p>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      {source && <p className="sn-lyrics__source">{source}</p>}
+    </section>
+  );
+}
