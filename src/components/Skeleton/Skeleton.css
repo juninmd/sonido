@@ -18,6 +18,25 @@
   height: 56px;
   border-radius: var(--sn-radius);
 }
+.sn-skeleton--shape {
+  display: block;
+}
+.sn-skeleton__media--poster,
+.sn-skeleton__media--wide,
+.sn-skeleton__media--square {
+  width: 100%;
+  height: auto;
+  border-radius: var(--sn-radius-control);
+}
+.sn-skeleton__media--poster {
+  aspect-ratio: 2 / 3;
+}
+.sn-skeleton__media--wide {
+  aspect-ratio: 16 / 9;
+}
+.sn-skeleton__media--square {
+  aspect-ratio: 1;
+}
 .sn-shimmer {
   background: linear-gradient(
     90deg,

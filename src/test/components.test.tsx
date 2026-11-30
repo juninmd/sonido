@@ -14,8 +14,10 @@ import {
   FilterChips,
   hueFrom,
   initials,
+  MediaShelf,
   NavRail,
   PageHeader,
+  PosterCard,
   SubTabs,
   Switch,
   Tabs,
@@ -417,5 +419,76 @@ describe("NavRail grupos", () => {
     expect(screen.queryByRole("button", { name: "A" })).toBeNull();
     fireEvent.click(toggle);
     expect(screen.getByRole("button", { name: "A" })).toBeInTheDocument();
+  });
+});
+
+describe("PosterCard", () => {
+  it("vira link e anuncia título, estado e progresso", () => {
+    render(
+      <PosterCard
+        title="Horizonte Vermelho"
+        meta="2026 · Filme"
+        href="/titulo/1"
+        score={8.4}
+        progress={0.42}
+        progressLabel="42% assistido"
+        watched
+        watchedLabel="Assistido"
+      />,
+    );
+    const link = screen.getByRole("link", { name: "Horizonte Vermelho · Assistido" });
+    expect(link).toHaveAttribute("href", "/titulo/1");
+    const bar = screen.getByRole("progressbar", { name: "42% assistido" });
+    expect(bar).toHaveAttribute("aria-valuenow", "42");
+    expect(screen.getByText("2026 · Filme")).toBeInTheDocument();
+  });
+
+  it("sem href é um botão que abre", () => {
+    const onOpen = vi.fn();
+    render(<PosterCard title="Duas Luas" onOpen={onOpen} badge="Novo" />);
+    fireEvent.click(screen.getByRole("button", { name: "Duas Luas" }));
+    expect(onOpen).toHaveBeenCalledOnce();
+    expect(screen.getByText("Novo")).toBeInTheDocument();
+  });
+});
+
+describe("MediaShelf", () => {
+  it("carrega com esqueletos e sem os cartões", () => {
+    const { container } = render(
+      <MediaShelf title="Continuar assistindo" loading skeletonCount={3} itemWidth={150}>
+        <PosterCard title="Horizonte Vermelho" onOpen={() => {}} />
+      </MediaShelf>,
+    );
+    expect(screen.queryByText("Horizonte Vermelho")).toBeNull();
+    expect(container.querySelectorAll(".sn-media-shelf__ghost")).toHaveLength(3);
+    expect(screen.getByRole("region", { name: "Continuar assistindo" })).toBeInTheDocument();
+  });
+
+  it("mostra o erro com tentar de novo e o vazio com ação", () => {
+    const onRetry = vi.fn();
+    const { rerender } = render(
+      <MediaShelf title="Próximos episódios" error="Servidor fora do ar" onRetry={onRetry} />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Tentar de novo/i }));
+    expect(onRetry).toHaveBeenCalledOnce();
+    rerender(
+      <MediaShelf
+        title="Próximos episódios"
+        empty
+        emptyTitle="Nada em andamento"
+        emptyDescription="Marque um título como assistindo."
+      />,
+    );
+    expect(screen.getByText("Nada em andamento")).toBeInTheDocument();
+    expect(screen.getByText("Marque um título como assistindo.")).toBeInTheDocument();
+  });
+
+  it("no estado pronto entrega os cartões", () => {
+    render(
+      <MediaShelf title="Dos seus addons">
+        <PosterCard title="Horizonte Vermelho" onOpen={() => {}} />
+      </MediaShelf>,
+    );
+    expect(screen.getByRole("button", { name: "Horizonte Vermelho" })).toBeInTheDocument();
   });
 });

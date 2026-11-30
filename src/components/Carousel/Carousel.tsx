@@ -13,11 +13,16 @@ export interface CarouselProps {
   children: ReactNode;
   /** Largura de cada item. */
   itemWidth?: number;
+  /**
+   * Mostra o conteúdo em bloco, sem trilho nem setas. Use quando o conteúdo é um único estado
+   * (vazio, erro, esqueleto) que precisa ocupar a largura toda.
+   */
+  fill?: boolean;
   className?: string;
 }
 
 /** Faixa horizontal com scroll-snap e setas que rolam uma página (nerd-watch). */
-export function Carousel({ title, icon, action, children, itemWidth = 160, className }: CarouselProps) {
+export function Carousel({ title, icon, action, children, itemWidth = 160, fill = false, className }: CarouselProps) {
   const { messages: msg } = useSonido();
   const rail = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
@@ -62,56 +67,62 @@ export function Carousel({ title, icon, action, children, itemWidth = 160, class
           {title}
         </h3>
         {action}
-        <div className="sn-carousel__nav">
-          <button
-            type="button"
-            className="sn-carousel__btn"
-            aria-label={msg.previous}
-            disabled={edges.start}
-            onClick={() => page(-1)}
-          >
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden className="sn-flip-rtl">
-              <path
-                d="m15 6-6 6 6 6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-          <button
-            type="button"
-            className="sn-carousel__btn"
-            aria-label={msg.next}
-            disabled={edges.end}
-            onClick={() => page(1)}
-          >
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden className="sn-flip-rtl">
-              <path
-                d="m9 6 6 6-6 6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-        </div>
+        {!fill && (
+          <div className="sn-carousel__nav">
+            <button
+              type="button"
+              className="sn-carousel__btn"
+              aria-label={msg.previous}
+              disabled={edges.start}
+              onClick={() => page(-1)}
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden className="sn-flip-rtl">
+                <path
+                  d="m15 6-6 6 6 6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="sn-carousel__btn"
+              aria-label={msg.next}
+              disabled={edges.end}
+              onClick={() => page(1)}
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden className="sn-flip-rtl">
+                <path
+                  d="m9 6 6 6-6 6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        )}
       </header>
-      <div
-        ref={rail}
-        className="sn-carousel__rail"
-        onScroll={update}
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: trilho rolável precisa de foco pelo teclado (axe)
-        tabIndex={0}
-        role="group"
-        aria-label={`${title}: role com as setas`}
-      >
-        {children}
-      </div>
+      {fill ? (
+        <div className="sn-carousel__fill">{children}</div>
+      ) : (
+        <div
+          ref={rail}
+          className="sn-carousel__rail"
+          onScroll={update}
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: trilho rolável precisa de foco pelo teclado (axe)
+          tabIndex={0}
+          role="group"
+          aria-label={`${title}: role com as setas`}
+        >
+          {children}
+        </div>
+      )}
     </section>
   );
 }

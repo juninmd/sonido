@@ -2,19 +2,34 @@ import { cx } from "../../utils/cx";
 import "./Skeleton.css";
 import { useSonido } from "../SonidoProvider";
 
+export type SkeletonShape = "text" | "poster" | "wide" | "square";
+
 export interface SkeletonProps {
   /** Texto anunciado aos leitores de tela. */
   label?: string;
   rows?: number;
   /** Mostra um bloco de mídia (capa/avatar) à esquerda. */
   media?: boolean;
+  /**
+   * Desenha só um bloco de mídia no formato pedido, sem linhas de texto. `poster` (2:3) e `wide`
+   * (16:9) reservam o lugar de capas em prateleiras e grades.
+   */
+  shape?: SkeletonShape;
   className?: string;
 }
 
 /** Placeholder com brilho enquanto o conteúdo carrega. */
-export function Skeleton({ label: labelProp, rows = 3, media = false, className }: SkeletonProps) {
+export function Skeleton({ label: labelProp, rows = 3, media = false, shape = "text", className }: SkeletonProps) {
   const { messages: msg } = useSonido();
   const label = labelProp ?? msg.loading;
+  if (shape !== "text") {
+    return (
+      <div role="status" aria-busy="true" className={cx("sn-skeleton", "sn-skeleton--shape", className)}>
+        <span className="sn-visually-hidden">{label}</span>
+        <div className={cx("sn-skeleton__media", "sn-shimmer", `sn-skeleton__media--${shape}`)} />
+      </div>
+    );
+  }
   return (
     <div role="status" aria-busy="true" className={cx("sn-skeleton", className)}>
       <span className="sn-visually-hidden">{label}</span>
