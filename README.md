@@ -109,20 +109,20 @@ Os blocos só usam componentes e tokens do Sonido, então seguem o tema, o idiom
 
 ## Componentes
 
-| Grupo           | Componentes                                                                                                                                                                                 |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Layout**      | Container, Grid, Section, Stack, Text                                                                                                                                                       |
-| **Ações**       | Button, ConfirmButton, Tray                                                                                                                                                                 |
-| **Formulários** | Calendar, Checkbox, Combobox, DatePicker, FileUpload, FilterChips, MaskedField, NumberInput, OmniSearch, RadioGroup, Rating, SearchField, Select, Slider, Switch, TextField, ToggleCard     |
-| **Exibição**    | Avatar, Badge, Kbd, Tooltip                                                                                                                                                                 |
-| **Feedback**    | Alert, DataState, EmptyState, LiveBadge, SaveIndicator, ScanProgress, Skeleton, Spinner, Stamp, Toast                                                                                       |
-| **Superfícies** | Accordion, AmbientBackdrop, Artwork, Bento, Card, Carousel, Dialog (modal e drawer), Hero, PageHeader, Popover                                                                              |
-| **Navegação**   | Breadcrumb, CommandPalette, Dock, Menu, NavRail, Pagination, Stepper, SubTabs, Tabs, TreeView                                                                                               |
-| **Dados**       | BatteryMeter, BarChart, CountUp, DataTable, Duel, Heatmap, MeterCard, Odometer, ProgressBar, ProgressRing, RadialClock, Sparkline, Stat, StatTile, Sunburst, Timeline, Treemap, VirtualList |
-| **Widgets**     | ActivityCard, AgendaRail, AlertCard, CallCard, DirectionsCard, HourlyForecast, PixCard, PlayerCard, RouteMap, TimerCard, WeatherIcon, WeatherSky                                            |
-| **Assistente**  | EmojiBurst, PresenceOrb, RadialMenu, SpeechBubble, ThinkingBubble                                                                                                                           |
-| **Movimento**   | BlackHole, Motion                                                                                                                                                                           |
-| **Temas**       | SonidoProvider, ThemeGenerator, ThemeSwitcher                                                                                                                                               |
+| Grupo           | Componentes                                                                                                                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Layout**      | Container, Grid, Section, Stack, Text                                                                                                                                                                              |
+| **Ações**       | Button, ConfirmButton, Tray                                                                                                                                                                                        |
+| **Formulários** | Calendar, Checkbox, Combobox, DatePicker, FileUpload, FilterChips, MaskedField, NumberInput, OmniSearch, RadioGroup, Rating, SearchField, Select, Slider, Switch, TextField, ToggleCard                            |
+| **Exibição**    | Avatar, Badge, Kbd, Tooltip                                                                                                                                                                                        |
+| **Feedback**    | Alert, DataState, EmptyState, LiveBadge, SaveIndicator, ScanProgress, ScrollProgress, Skeleton, Spinner, Stamp, Toast                                                                                              |
+| **Superfícies** | Accordion, AmbientBackdrop, Artwork, Bento, Card, Carousel, Dialog (modal e drawer), Hero, Lightbox (e ImageGallery), PageHeader, Popover                                                                          |
+| **Navegação**   | Breadcrumb, CommandPalette, Dock, Menu, NavRail, Pagination, Stepper, SubTabs, Tabs, TreeView                                                                                                                      |
+| **Dados**       | BatteryMeter, BarChart, CountUp, DataTable, Duel, ForceGraph, Heatmap, MeterCard, Odometer, ProgressBar, ProgressRing, RadialClock, Sparkline, Stat, StatTile, Sunburst, Timeline, Treemap, VirtualList, WordWheel |
+| **Widgets**     | ActivityCard, AgendaRail, AlertCard, CallCard, DirectionsCard, HourlyForecast, PixCard, PlayerCard, RouteMap, TimerCard, WeatherIcon, WeatherSky                                                                   |
+| **Assistente**  | EmojiBurst, PresenceOrb, RadialMenu, SpeechBubble, ThinkingBubble                                                                                                                                                  |
+| **Movimento**   | BlackHole, Motion                                                                                                                                                                                                  |
+| **Temas**       | SonidoProvider, ThemeGenerator, ThemeSwitcher                                                                                                                                                                      |
 
 Os grupos são os mesmos da barra lateral da documentação.
 
