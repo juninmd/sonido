@@ -126,8 +126,8 @@
 .sn-sidebar__trigger {
   display: inline-grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: var(--sn-control-h);
+  height: var(--sn-control-h);
   border: 0;
   border-radius: var(--sn-radius-control);
   background: transparent;
@@ -152,13 +152,19 @@
   width: min(300px, 86vw);
   box-shadow: var(--sn-shadow-pop);
   transform: translateX(-105%);
-  transition: transform var(--sn-dur-slow) var(--sn-ease);
+  /* Fechada, sai da ordem do Tab e do leitor de tela; o visibility espera o deslize terminar. */
+  visibility: hidden;
+  transition:
+    transform var(--sn-dur-slow) var(--sn-ease),
+    visibility 0s linear var(--sn-dur-slow);
 }
 [dir="rtl"] .sn-sidebar--mobile {
   transform: translateX(105%);
 }
 .sn-sidebar--mobile.sn-sidebar--open {
   transform: none;
+  visibility: visible;
+  transition: transform var(--sn-dur-slow) var(--sn-ease);
 }
 .sn-sidebar__scrim {
   position: fixed;

@@ -44,8 +44,9 @@
   padding: 0;
 }
 .sn-calendar__day {
-  width: clamp(36px, 10.5vw, 44px);
-  height: clamp(36px, 10.5vw, 44px);
+  /* Encolhe com a tela: os 7 dias cabem num Card em 320px. */
+  width: clamp(30px, 9.5vw, 44px);
+  height: clamp(30px, 9.5vw, 44px);
   border: 0;
   border-radius: var(--sn-radius-sm);
   background: transparent;

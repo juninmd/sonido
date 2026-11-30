@@ -6,7 +6,9 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import { cx } from "../../utils/cx";
@@ -26,6 +28,8 @@ interface SidebarState {
   /** Recolhe/expande no desktop e abre/fecha no celular. */
   toggle: () => void;
 }
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const Ctx = createContext<SidebarState | null>(null);
 
@@ -64,10 +68,15 @@ export function SidebarProvider({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
-  useEffect(() => {
+  // Antes da pintura: no celular a barra já nasce gaveta, sem piscar aberta.
+  useIsoLayoutEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
     const mq = window.matchMedia(`(max-width: ${breakpoint}px)`);
-    const on = () => setIsMobile(mq.matches);
+    const on = () => {
+      setIsMobile(mq.matches);
+      // Ao alargar a janela com a gaveta aberta, ela fecha (o véu não fica preso na tela).
+      if (!mq.matches) setMobileOpen(false);
+    };
     on();
     mq.addEventListener?.("change", on);
     return () => mq.removeEventListener?.("change", on);
@@ -124,9 +133,24 @@ export interface SidebarProps extends HTMLAttributes<HTMLElement> {
 function SidebarRoot({ label, className, children, ...rest }: SidebarProps) {
   const s = useSidebar();
   const { messages } = useSonido();
+  const ref = useRef<HTMLElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const drawerOpen = s.isMobile && s.mobileOpen;
+  // Gaveta aberta: o foco entra nela; ao fechar, volta para quem abriu (o botão do menu).
+  useEffect(() => {
+    if (drawerOpen) {
+      opener.current = document.activeElement as HTMLElement | null;
+      ref.current?.querySelector<HTMLElement>("a[href], button, [tabindex]:not([tabindex='-1'])")?.focus();
+    } else if (opener.current) {
+      if (ref.current?.contains(document.activeElement) || document.activeElement === document.body)
+        opener.current.focus();
+      opener.current = null;
+    }
+  }, [drawerOpen]);
   return (
     <>
       <aside
+        ref={ref}
         className={cx(
           "sn-sidebar",
           s.collapsed && !s.isMobile && "sn-sidebar--collapsed",
