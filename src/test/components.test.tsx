@@ -23,6 +23,7 @@ import {
   PosterCard,
   ScrollProgress,
   Skeleton,
+  SourceStack,
   SubTabs,
   Switch,
   Tabs,
@@ -613,5 +614,27 @@ describe("ScrollProgress", () => {
       fireEvent.scroll(window);
     });
     expect(screen.getByRole("progressbar", { name: "Leitura" })).toHaveAttribute("aria-valuenow", "50");
+  });
+});
+
+describe("SourceStack", () => {
+  const links = [
+    { id: "1", source: "Folha", title: "T1", url: "https://a.test" },
+    { id: "2", source: "Valor", title: "T2", url: "https://b.test" },
+  ];
+  it("some com menos de duas fontes", () => {
+    const { container } = render(<SourceStack source="G1" count={1} links={links} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+  it("expande a lista com links seguros e mostra +N", () => {
+    render(<SourceStack source="G1" count={5} links={links} />);
+    const btn = screen.getByRole("button", { name: "5 fontes" });
+    expect(btn).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText("+2")).toBeInTheDocument();
+    fireEvent.click(btn);
+    expect(btn).toHaveAttribute("aria-expanded", "true");
+    const a = screen.getByRole("link", { name: /T1/ });
+    expect(a).toHaveAttribute("rel", "noopener noreferrer");
+    expect(a).toHaveAttribute("target", "_blank");
   });
 });

@@ -1,0 +1,91 @@
+.sn-srcstack {
+  max-width: 100%;
+  color: var(--sn-color-text-dim);
+  font-size: var(--sn-text-xs);
+}
+.sn-srcstack__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sn-space-1) var(--sn-space-2);
+}
+.sn-srcstack__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sn-space-1);
+  min-height: 44px;
+  padding: 0 var(--sn-space-2);
+  border: 0;
+  border-radius: var(--sn-radius-xs);
+  background: color-mix(in srgb, var(--sn-color-accent) 12%, transparent);
+  color: var(--sn-color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sn-srcstack__toggle:hover {
+  background: color-mix(in srgb, var(--sn-color-accent) 22%, transparent);
+}
+.sn-srcstack__toggle:focus-visible {
+  outline: 2px solid var(--sn-color-accent);
+  outline-offset: 2px;
+}
+.sn-srcstack__chev {
+  width: 6px;
+  height: 6px;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.sn-srcstack__chev[data-open="true"] {
+  transform: translateY(1px) rotate(-135deg);
+}
+.sn-srcstack__list {
+  margin: var(--sn-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--sn-color-border);
+  border-radius: var(--sn-radius-sm);
+  background: var(--sn-color-surface);
+}
+.sn-srcstack__list li + li {
+  border-top: 1px solid var(--sn-color-border-soft);
+}
+.sn-srcstack__list a {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sn-space-3);
+  min-height: 44px;
+  padding: var(--sn-space-2) var(--sn-space-3);
+  color: var(--sn-color-text);
+  text-decoration: none;
+}
+.sn-srcstack__list a:hover {
+  background: var(--sn-color-surface-hover);
+}
+.sn-srcstack__list a:focus-visible {
+  outline: 2px solid var(--sn-color-accent);
+  outline-offset: -2px;
+}
+.sn-srcstack__src {
+  flex: none;
+  width: 7rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--sn-color-text-dim);
+}
+.sn-srcstack__title {
+  flex: 1;
+  min-width: 0;
+}
+.sn-srcstack__meta {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--sn-color-text-dim);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-srcstack__toggle {
+    transition: background var(--sn-dur-fast);
+  }
+}

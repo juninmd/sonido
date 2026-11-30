@@ -83,6 +83,7 @@ export * from "./components/Sidebar";
 export * from "./components/Skeleton";
 export * from "./components/Slider";
 export * from "./components/SonidoProvider";
+export * from "./components/SourceStack";
 export * from "./components/Sparkline";
 export * from "./components/SpeechBubble";
 export * from "./components/Spinner";
