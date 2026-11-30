@@ -1,3 +1,10 @@
+## [2.18.1](https://github.com/juninmd/sonido/compare/v2.18.0...v2.18.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* largura da barra NavRail volta a ser a de antes no desktop ([#35](https://github.com/juninmd/sonido/issues/35)) ([991fc87](https://github.com/juninmd/sonido/commit/991fc87bc6a0fe6effe3bba617646a773b2a1be6))
+
 # [2.18.0](https://github.com/juninmd/sonido/compare/v2.17.1...v2.18.0) (2026-11-30)
 
 
