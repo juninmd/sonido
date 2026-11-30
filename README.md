@@ -224,17 +224,20 @@ Algo em andamento (chamada, música, timer, gravação, rota, entrega) num card 
 
 ## Temas
 
-<img src=".github/assets/themes.png" alt="O mesmo card em seis temas: Sonido escuro, Sonido claro, Hueco Mundo, Canto, Drácula e Aurora" width="100%" />
+<img src=".github/assets/themes.png" alt="O mesmo card em seis temas: Brasa, Alvorada, Hueco Mundo, Canto, Drácula e Aurora" width="100%" />
 
-| Tema                   | Ativar                                            |
-| ---------------------- | ------------------------------------------------- |
-| Sonido escuro (padrão) | nada, é o `:root`                                 |
-| Sonido claro           | `data-theme="light"`                              |
-| Hueco Mundo            | `data-theme="hueco-mundo"`                        |
-| Canto · Canto claro    | `data-theme="canto"` · `data-theme="canto-claro"` |
-| Drácula                | `data-theme="dracula"`                            |
-| Glass                  | `data-theme="glass"`                              |
-| Aurora                 | `data-theme="aurora"`                             |
+| Tema           | Ativar                     | Clima                                    |
+| -------------- | -------------------------- | ---------------------------------------- |
+| Brasa (padrão) | nada, é o `:root`          | escuro, coral aceso sobre carvão         |
+| Alvorada       | `data-theme="light"`       | claro, céu lilás de manhã cedo           |
+| Hueco Mundo    | `data-theme="hueco-mundo"` | escuro, osso e vermelho                  |
+| Canto          | `data-theme="canto"`       | escuro, verde de terminal                |
+| Orvalho        | `data-theme="canto-claro"` | claro, o verde do Canto em folha molhada |
+| Drácula        | `data-theme="dracula"`     | escuro, roxo e rosa                      |
+| Glass          | `data-theme="glass"`       | escuro, vidro fosco azul                 |
+| Aurora         | `data-theme="aurora"`      | escuro, rosa e violeta                   |
+
+Os ids (`light`, `canto-claro` etc.) não mudaram: só os nomes exibidos.
 
 ```ts
 document.documentElement.dataset.theme = "aurora";
