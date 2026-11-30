@@ -15,7 +15,8 @@ const KB = 1024;
 const BUDGET = {
   // 78 kB: +Sidebar, Drawer, Form, 3 gráficos, ThemeEditor, useDataTable e toasts empilhados (PR #28).
   "dist/index.js": 78 * KB,
-  "dist/sonido.css": 33 * KB,
+  // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
+  "dist/sonido.css": 35 * KB,
   "dist/tokens.css": 6 * KB,
   "só o Button (JS no app)": 4 * KB,
 };
