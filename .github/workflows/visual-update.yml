@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   update:
@@ -34,3 +35,23 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "test(visual): atualiza imagens de referência no ambiente do CI"
           git push
+          echo "pushed=1" >> "$GITHUB_OUTPUT"
+        id: commit
+      # O GitHub não roda (ou pede aprovação para) workflows de pull_request vindos de um push do
+      # GITHUB_TOKEN. workflow_dispatch é a exceção: dispara o CI e o Validate na branch, e os checks
+      # aparecem no PR sem ninguém precisar aprovar.
+      - name: Rodar CI no commit novo
+        if: steps.commit.outputs.pushed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in ci.yml validate.yml; do
+            node -e '
+              const [wf, ref] = process.argv.slice(1);
+              fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/workflows/${wf}/dispatches`, {
+                method: "POST",
+                headers: { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: "application/vnd.github+json" },
+                body: JSON.stringify({ ref }),
+              }).then(async (r) => { if (!r.ok) { console.error(wf, r.status, await r.text()); process.exit(1); } console.log(wf, "disparado"); });
+            ' "$wf" "${{ github.ref_name }}"
+          done

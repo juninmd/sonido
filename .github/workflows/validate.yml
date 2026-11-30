@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Disparado pelo visual-update.yml (ver ci.yml).
+  workflow_dispatch:
 
 concurrency:
   group: validate-${{ github.ref }}
