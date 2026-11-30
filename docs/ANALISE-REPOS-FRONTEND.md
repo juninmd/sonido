@@ -38,7 +38,7 @@ Critério de candidato: comportamento apresentacional reutilizável com pelo men
 
 ## 3. O Sonido 2.19.0 já absorveu a maior parte
 
-Entre 2.6.0 e 2.19.0 o design system cresceu de 81 para 113 componentes. **Dez dos candidatos da primeira análise já existem** e não devem ser repropostos:
+Entre 2.6.0 e 2.19.0 o design system cresceu de 81 para 113 componentes. **Onze dos candidatos da primeira análise já existem** e não devem ser repropostos:
 
 | Candidato original | O que existe hoje em `origin/main`                                                    |
 | ------------------ | ------------------------------------------------------------------------------------- |
@@ -52,10 +52,11 @@ Entre 2.6.0 e 2.19.0 o design system cresceu de 81 para 113 componentes. **Dez d
 | `TrendChart`       | `AreaChart` (`area`/`line`, tooltip, legenda, estados)                                |
 | `BarList`          | `BarChart` com `orientation="bars"`                                                   |
 | `GoalRing`         | `ProgressRing` (evolução de `caption`/`reached`, não componente novo)                 |
+| `Equalizer`        | já existe em `LiveBadge` e é exportado como `Equalizer`                               |
 
 Também já existem `Container`, `Stack`, `Grid`, `Text`, `DataState`, `Form`, `FileUpload`, `TreeView`, `Sidebar`, `MediaShelf`, `PosterCard`, `Lightbox`, `SourceStack`, `DatePicker`, `NumberInput`, `MaskedField` e `WordWheel`.
 
-Conclusão: **12 lacunas reais** restam, concentradas em mídia e aprendizagem.
+Conclusão: **11 lacunas reais** restam, concentradas em mídia e aprendizagem.
 
 ## 4. Uso real do Sonido
 
@@ -76,7 +77,7 @@ Imports em `nerd-watch-cinematic` (o `vibe-code/packages/web` soma 8: `Button`, 
 
 `vibe-code/packages/web/src/sonido-bridge.css` reduz `--sn-text-sm/md` (15px → 14px), encolhe `.sn-button` em barras específicas (`min-height: 30px` escopado em `.rw-pr-actions`, voltando a 44px no mobile) e reaponta `--sn-color-accent`/`--sn-gradient` no `body`. O `Button` já tem `size` de `xs` a `icon`; falta um contrato de densidade e de acento por app, não tamanhos.
 
-## 5. Lacunas reais (12)
+## 5. Lacunas reais (11)
 
 Esforço: **S** ≤ 1 dia, **M** 2–3 dias, **L** 4+ dias (inclui história, lint de UI, axe nos 8 temas e testes).
 
@@ -87,25 +88,24 @@ Esforço: **S** ≤ 1 dia, **M** 2–3 dias, **L** 4+ dias (inclui história, li
 | 1   | `MediaControls`   | `ytm-desktop/src/components/PlayerBar.tsx`, `MiniPlayer.tsx`; `nerd-watch-cinematic/src/client/player/player-page-controls.tsx`; `pobre-lingo/src/components/listening-lab/MediaPlayerControls.tsx` (auxiliares) | transporte, seek com buffer, volume/mute, shuffle/repeat, slot de ações, variante compacta | nenhum       | L       |
 | 2   | `Lyrics`          | `ytm-desktop/src/components/LyricsPanel.tsx`, `LyricsCinema.tsx`                                                                                                                                                 | linha ativa centralizada, clique busca o tempo, fallback sem sincronia, modo cinema        | nenhum       | M       |
 | 3   | `Captions`        | `nerd-watch-cinematic/src/client/player/player-captions-view.tsx`; `pobre-lingo/src/components/listening-lab/MediaSubtitleTab.tsx`                                                                               | faixa ativa, offset ±ms, tamanho/cor/fundo, importar `.srt/.vtt`                           | nenhum       | M       |
-| 4   | `Equalizer`       | `ytm-desktop/src/components/ui/Eq.tsx`                                                                                                                                                                           | 3 barras animadas, `paused`, reduced-motion                                                | nenhum       | S       |
-| 5   | `AudioClipPlayer` | `pobre-lingo/src/components/listening-lab/SentenceAudioPlayer.tsx`                                                                                                                                               | trecho com velocidade 1×/0.75× e atribuição                                                | nenhum       | S       |
+| 4   | `AudioClipPlayer` | `pobre-lingo/src/components/listening-lab/SentenceAudioPlayer.tsx`                                                                                                                                               | trecho com velocidade 1×/0.75× e atribuição                                                | nenhum       | S       |
 
 ### Onda 2 — dados e interação (P2)
 
 | #   | Componente         | Evidência                                                                 | Comportamento a portar                                       | Sobreposição                | Esforço |
 | --- | ------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------ | --------------------------- | ------- |
-| 6   | `ActivityCalendar` | `franca-segura/src/web/components/charts/CalendarHeatmap.tsx`             | ano em 53×7, foco único com setas, quantis, scroll para hoje | `Calendar`, `Heatmap`       | M       |
-| 7   | `SortableList`     | `ytm-desktop/src/components/QueuePanel.tsx` + `hooks/useDragReorder.ts`   | arrastar para reordenar, mover cima/baixo, remover           | `VirtualList` (sem reorder) | M       |
-| 8   | `KeyValueList`     | `mika/packages/sdk-ui/src/components/InfoRow.tsx`                         | rótulo/valor, `mono`, empilhado no mobile                    | nenhum                      | S       |
-| 9   | `AnnotatedText`    | `pobre-lingo/src/components/input/InteractiveText.tsx`, `WordPopover.tsx` | texto tokenizado com ação por palavra e um popover ancorado  | `Popover` (base)            | L       |
+| 5   | `ActivityCalendar` | `franca-segura/src/web/components/charts/CalendarHeatmap.tsx`             | ano em 53×7, foco único com setas, quantis, scroll para hoje | `Calendar`, `Heatmap`       | M       |
+| 6   | `SortableList`     | `ytm-desktop/src/components/QueuePanel.tsx` + `hooks/useDragReorder.ts`   | arrastar para reordenar, mover cima/baixo, remover           | `VirtualList` (sem reorder) | M       |
+| 7   | `KeyValueList`     | `mika/packages/sdk-ui/src/components/InfoRow.tsx`                         | rótulo/valor, `mono`, empilhado no mobile                    | nenhum                      | S       |
+| 8   | `AnnotatedText`    | `pobre-lingo/src/components/input/InteractiveText.tsx`, `WordPopover.tsx` | texto tokenizado com ação por palavra e um popover ancorado  | `Popover` (base)            | L       |
 
 ### Onda 3 — aprendizagem (P3)
 
 | #   | Componente    | Evidência                                                            | Comportamento a portar                                           | Sobreposição        | Esforço |
 | --- | ------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------- | ------- |
-| 10  | `Flashcard`   | `pobre-lingo/src/pages/games/FlashcardsPage.tsx` + `hooks/useSrs.ts` | frente/verso, flip acessível, "Ainda não"/"Já sei!" com callback | `ToggleCard`        | M       |
-| 11  | `StreakFlame` | `pobre-lingo/src/components/streaks/LearningStreakDisplay.tsx`       | default/compact, contador e marco aos 7 dias                     | `Stat`              | S       |
-| 12  | `LevelBadge`  | `pobre-lingo/src/components/common/CefrBadge.tsx`                    | nível (A1–C2), descrição em tooltip, genérico para tier          | `Badge` + `Tooltip` | S       |
+| 9   | `Flashcard`   | `pobre-lingo/src/pages/games/FlashcardsPage.tsx` + `hooks/useSrs.ts` | frente/verso, flip acessível, "Ainda não"/"Já sei!" com callback | `ToggleCard`        | M       |
+| 10  | `StreakFlame` | `pobre-lingo/src/components/streaks/LearningStreakDisplay.tsx`       | default/compact, contador e marco aos 7 dias                     | `Stat`              | S       |
+| 11  | `LevelBadge`  | `pobre-lingo/src/components/common/CefrBadge.tsx`                    | nível (A1–C2), descrição em tooltip, genérico para tier          | `Badge` + `Tooltip` | S       |
 
 ## 6. Sketches de API
 
@@ -180,7 +180,7 @@ Esforço: **S** ≤ 1 dia, **M** 2–3 dias, **L** 4+ dias (inclui história, li
 
 ## 7. Roadmap
 
-1. **PR 1 — mídia:** `MediaControls`, `Lyrics`, `Captions`, `Equalizer`, `AudioClipPlayer`.
+1. **PR 1 — mídia:** `MediaControls`, `Lyrics`, `Captions`, `AudioClipPlayer`.
 2. **PR 2 — dados:** `ActivityCalendar`, `SortableList`, `KeyValueList`, `AnnotatedText`.
 3. **PR 3 — aprendizagem:** `Flashcard`, `StreakFlame`, `LevelBadge`.
 
@@ -200,7 +200,7 @@ Cada componente entra somente com:
 ## 8. Como cada repo colabora
 
 - **pobre-lingo** — maior acervo (320 `.tsx`); doa `Flashcard`, `AnnotatedText`, `StreakFlame`, `LevelBadge`, `AudioClipPlayer`.
-- **ytm-desktop** — único player de música; doa `MediaControls`, `Lyrics`, `Equalizer`, `SortableList`.
+- **ytm-desktop** — único player de música; doa `MediaControls`, `Lyrics` e `SortableList`.
 - **franca-segura** — doa `ActivityCalendar`; já cedeu `Heatmap` e `RadialClock`.
 - **mika** — restam `KeyValueList` e as variantes de status.
 - **nerd-watch-cinematic** — doa `Captions` e valida `MediaControls` em uso real.
