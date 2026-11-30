@@ -26,7 +26,7 @@ const code = `function Demo() {
           key: "c",
           title: "Quais temas existem?",
           content:
-            "Oito: Sonido escuro e claro, Hueco Mundo, Canto, Canto claro, Drácula, Glass e Aurora.",
+            "Oito: Brasa, Alvorada, Hueco Mundo, Canto, Orvalho, Drácula, Glass e Aurora.",
         },
       ]}
     />

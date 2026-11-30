@@ -1,14 +1,14 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-// Barreira de layout: toda história (componentes e telas prontas) em 5 larguras (celular pequeno a desktop), sem imagem de referência.
+// Barreira de layout: toda história (componentes e telas prontas) em 7 larguras (celular pequeno a monitor ultrawide), sem imagem de referência.
 // Falha quando a página rola para o lado, quando há texto abaixo de 13px ou alvo clicável abaixo de 24px.
 // Roda com o Storybook já construído (npm run build:docs), no mesmo job da regressão visual.
 const index = JSON.parse(readFileSync(new URL("../storybook-static/index.json", import.meta.url), "utf8"));
 const STORIES: string[] = Object.values(index.entries as Record<string, { id: string; type: string }>)
   .filter((e) => e.type === "story")
   .map((e) => e.id);
-const WIDTHS = [320, 390, 768, 1024, 1280];
+const WIDTHS = [320, 390, 768, 1024, 1280, 1920, 3440];
 
 test.describe.configure({ mode: "parallel" });
 

@@ -1,0 +1,25 @@
+.sn-clip {
+  display: grid;
+  gap: var(--sn-space-2);
+  min-width: 0;
+  padding: var(--sn-space-3);
+  border: 1px solid var(--sn-color-border-soft);
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface);
+}
+.sn-clip__audio {
+  width: 100%;
+  min-width: 0;
+}
+.sn-clip__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sn-space-2);
+}
+.sn-clip__attribution {
+  min-width: 0;
+  flex: 1;
+  color: var(--sn-color-text-faint);
+  font: var(--sn-text-xs) / 1.4 var(--sn-font);
+}

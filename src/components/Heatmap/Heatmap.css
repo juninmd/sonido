@@ -1,6 +1,9 @@
 .sn-heat {
   --sn-heat: var(--sn-color-accent);
+  /* Célula até 44px: em tela wide o mapa não vira um painel gigante. */
+  --sn-heat-cell-max: 44px;
   display: grid;
+  max-inline-size: calc(40px + var(--cols) * (var(--sn-heat-cell-max) + 3px));
   gap: var(--sn-space-2);
   margin: 0;
 }

@@ -249,7 +249,7 @@
   --sn-ring: 0 0 0 4px rgb(74 222 128 / 0.3);
 }
 
-/* Canto claro (canto-widget) */
+/* Orvalho: Canto no claro (canto-widget) */
 :root[data-theme="canto-claro"],
 .sn-theme-canto-claro {
   color-scheme: light;
