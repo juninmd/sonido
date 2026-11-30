@@ -1,3 +1,10 @@
+## [2.17.1](https://github.com/juninmd/sonido/compare/v2.17.0...v2.17.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* harden MediaShelf states and Carousel fill ([#33](https://github.com/juninmd/sonido/issues/33)) ([0eb2665](https://github.com/juninmd/sonido/commit/0eb2665690d837f1cbb7be7a35c5e745dfd1ad9f))
+
 # [2.17.0](https://github.com/juninmd/sonido/compare/v2.16.0...v2.17.0) (2026-11-30)
 
 
