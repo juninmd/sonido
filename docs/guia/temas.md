@@ -1,0 +1,103 @@
+# Temas e tokens
+
+[← Documentação](../README.md)
+
+![O mesmo card nos 8 temas](../../.github/assets/themes.png)
+
+## Os 8 temas
+
+| Tema                   | Ativar                     | Base   |
+| ---------------------- | -------------------------- | ------ |
+| Sonido escuro (padrão) | nada, é o `:root`          | escuro |
+| Sonido claro           | `data-theme="light"`       | claro  |
+| Hueco Mundo            | `data-theme="hueco-mundo"` | escuro |
+| Canto                  | `data-theme="canto"`       | escuro |
+| Canto claro            | `data-theme="canto-claro"` | claro  |
+| Drácula                | `data-theme="dracula"`     | escuro |
+| Glass                  | `data-theme="glass"`       | escuro |
+| Aurora                 | `data-theme="aurora"`      | escuro |
+
+```ts
+document.documentElement.dataset.theme = "aurora";
+```
+
+Ou deixe o usuário escolher com a lavada circular do `ThemeSwitcher`:
+
+```tsx
+import { ThemeSwitcher } from "@juninmd/sonido";
+
+<ThemeSwitcher value={tema} onChange={setTema} />;
+```
+
+A lista de temas está exportada como `SONIDO_THEMES`. Um tema também vale só para um trecho da página: use `.sn-theme-<id>` em qualquer elemento.
+
+## Seguir o sistema
+
+```ts
+import { followSystemTheme } from "@juninmd/sonido";
+
+followSystemTheme(); // escuro ou claro do Sonido conforme o sistema
+followSystemTheme({ dark: "dracula", light: "canto-claro" });
+```
+
+A função devolve outra para parar de seguir.
+
+## Tokens
+
+Todo valor visual vem de uma variável `--sn-*`, definida nos 8 temas:
+
+| Família   | Exemplos                                                                                     |
+| --------- | -------------------------------------------------------------------------------------------- |
+| Cor       | `--sn-color-bg`, `--sn-color-surface`, `--sn-color-text`, `--sn-color-accent`                |
+| Espaço    | `--sn-space-1` a `--sn-space-8`, com meios-passos `-1-5` e `-2-5` para controles densos      |
+| Tipo      | `--sn-text-xs` (13px), `--sn-text-sm` (15px), `--sn-text-lg` (18px), `--sn-font-display`     |
+| Raio      | `--sn-radius-xs` a `--sn-radius-xl`, `--sn-radius-control`, `--sn-radius-pill`               |
+| Sombra    | `--sn-shadow-card`, `--sn-shadow-lift`, `--sn-shadow-pop`, `--sn-shadow-glow`                |
+| Movimento | `--sn-dur-fast`, `--sn-dur`, `--sn-dur-slow`, `--sn-dur-data` (zeram com movimento reduzido) |
+
+Em JS:
+
+```ts
+import { color, duration, space } from "@juninmd/sonido/tokens";
+```
+
+Só as variáveis, sem os componentes: `@juninmd/sonido/tokens.css`.
+
+### Cor com função
+
+A cor diz o que o elemento faz: **coral** é ação, **violeta** é foco, **aqua** é progresso e **dourado** é destaque. Os componentes com a prop `tone` usam o mesmo vocabulário: `accent`, `violet`, `aqua`, `gold`, `success`, `warning`, `danger`, `info` e `neutral`.
+
+O gradiente de assinatura aparece só no botão principal, no progresso e no avatar. Controles pequenos (checkbox, switch, abas, paginação, chips) usam `--sn-color-accent-solid`, que passa 4,5:1 com `--sn-color-on-accent` em todos os temas.
+
+## Tema da sua marca
+
+```ts
+import { createTheme, themeToCss } from "@juninmd/sonido/theme";
+
+const tema = createTheme({ accent: "#0ea5e9", mode: "light" });
+const css = themeToCss(tema, ':root[data-theme="marca"]');
+```
+
+`createTheme` ajusta as cores até todo par de texto e fundo passar no contraste AA. Também estão exportados `contrastRatio` e `ensureContrast`.
+
+Sem código:
+
+- **CLI:** `npx @juninmd/sonido theme "#0ea5e9" --mode light --name marca --out src/marca.css`
+- **Na documentação:** o [`ThemeGenerator`](https://juninmd.github.io/sonido/?path=/docs/temas-themegenerator--docs) e o [`ThemeEditor`](https://juninmd.github.io/sonido/?path=/docs/temas-themeeditor--docs) mostram o contraste de cada par na tela e copiam o CSS.
+
+## Figma
+
+`@juninmd/sonido/tokens.json` está no formato [W3C DTCG](https://design-tokens.github.io/community-group/format/), com um conjunto por tema. Importe no Tokens Studio ou converta com o Style Dictionary.
+
+```bash
+npx @juninmd/sonido tokens --format dtcg --out tokens.json
+```
+
+## Tailwind v4
+
+```css
+@import "tailwindcss";
+@import "@juninmd/sonido/tailwind.css";
+```
+
+Libera `bg-sn-surface`, `text-sn-text-dim`, `rounded-sn`, `shadow-sn-card`, `font-sn-display` e as outras classes. Elas apontam para as variáveis `--sn-*`, então trocam junto com o `data-theme`.

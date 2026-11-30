@@ -1,0 +1,53 @@
+name: 🐞 Bug
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Obrigado por relatar! Quanto mais fácil de reproduzir, mais rápido sai a correção.
+  - type: input
+    id: version
+    attributes:
+      label: Versão do @juninmd/sonido
+      placeholder: "2.19.0"
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Componente, tela ou comando
+      placeholder: "DatePicker, bloco dashboard, sonido create..."
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: O que aconteceu
+      description: Inclua capturas de tela se for visual.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: O que você esperava
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Como reproduzir
+      description: Código mínimo, link do exemplo na documentação ou um repositório.
+      render: tsx
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Tema
+      multiple: true
+      options: [dark, light, hueco-mundo, canto, canto-claro, dracula, glass, aurora, tema próprio]
+  - type: input
+    id: env
+    attributes:
+      label: Ambiente
+      placeholder: "React 19, Next 16, Chrome 142, iOS 19..."

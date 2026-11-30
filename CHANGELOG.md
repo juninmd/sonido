@@ -1,3 +1,7 @@
+# Changelog
+
+Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
+
 # [2.19.0](https://github.com/juninmd/sonido/compare/v2.18.1...v2.19.0) (2026-11-30)
 
 
