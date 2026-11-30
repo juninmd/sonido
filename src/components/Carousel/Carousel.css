@@ -76,6 +76,9 @@
 .sn-carousel__rail > * {
   scroll-snap-align: start;
 }
+.sn-carousel__fill {
+  min-width: 0;
+}
 .sn-carousel__icon {
   display: inline-grid;
   place-items: center;

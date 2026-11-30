@@ -1,0 +1,147 @@
+.sn-poster-card {
+  display: grid;
+  gap: var(--sn-space-2);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  border-radius: var(--sn-radius-control);
+  transition: transform var(--sn-dur) var(--sn-ease);
+}
+
+.sn-poster-card:is(a, button) {
+  cursor: pointer;
+}
+
+/* O realce da arte é a única sombra que muda no hover: o resto da prateleira fica parado. */
+.sn-poster-card__art {
+  position: relative;
+  display: block;
+  border-radius: var(--sn-radius-control);
+  isolation: isolate;
+  box-shadow: var(--sn-shadow-card);
+  transition:
+    box-shadow var(--sn-dur) var(--sn-ease),
+    transform var(--sn-dur) var(--sn-ease);
+}
+
+.sn-poster-card__art .sn-artwork {
+  border-radius: inherit;
+}
+
+.sn-poster-card:is(a, button):hover .sn-poster-card__art {
+  transform: translateY(-2px);
+  box-shadow:
+    var(--sn-shadow-lift),
+    0 0 0 1px var(--sn-color-border);
+}
+
+.sn-poster-card:is(a, button):focus-visible {
+  outline: none;
+}
+
+.sn-poster-card:is(a, button):focus-visible .sn-poster-card__art {
+  outline: 2px solid var(--sn-color-accent-2);
+  outline-offset: 3px;
+}
+
+.sn-poster-card:is(a, button):active .sn-poster-card__art {
+  transform: translateY(0) scale(0.99);
+}
+
+.sn-poster-card__veil {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--sn-color-bg) 55%, transparent);
+  pointer-events: none;
+}
+
+.sn-poster-card__badge {
+  position: absolute;
+  inset-block-start: var(--sn-space-2);
+  inset-inline-start: var(--sn-space-2);
+  z-index: 1;
+}
+
+.sn-poster-card__score {
+  position: absolute;
+  inset-block-end: var(--sn-space-2);
+  inset-inline-start: var(--sn-space-2);
+  z-index: 1;
+  padding: 2px var(--sn-space-1-5);
+  border-radius: var(--sn-radius-sm);
+  background: color-mix(in srgb, var(--sn-color-bg) 78%, transparent);
+  color: var(--sn-color-gold);
+  font: 700 var(--sn-text-xs) / 1.4 var(--sn-font);
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(6px);
+}
+
+.sn-poster-card__progress {
+  position: absolute;
+  inset-inline: var(--sn-space-2);
+  inset-block-end: var(--sn-space-2);
+  z-index: 1;
+  display: block;
+  block-size: 4px;
+  overflow: hidden;
+  border-radius: var(--sn-radius-pill);
+  background: color-mix(in srgb, var(--sn-color-bg) 70%, transparent);
+}
+
+.sn-poster-card__progress-fill {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--sn-color-accent);
+}
+
+/* Com barra de progresso, a nota sobe para não disputar o mesmo canto. */
+.sn-poster-card__art:has(.sn-poster-card__progress) .sn-poster-card__score {
+  inset-block-end: calc(var(--sn-space-2) + var(--sn-space-2-5));
+}
+
+.sn-poster-card__body {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  padding-inline: 2px;
+}
+
+.sn-poster-card__title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font: 600 var(--sn-text-sm) / 1.3 var(--sn-font);
+  color: var(--sn-color-text);
+  text-wrap: balance;
+}
+
+.sn-poster-card__meta {
+  overflow: hidden;
+  font: 400 var(--sn-text-xs) / 1.4 var(--sn-font);
+  color: var(--sn-color-text-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sn-poster-card--watched .sn-poster-card__title {
+  color: var(--sn-color-text-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-poster-card,
+  .sn-poster-card__art {
+    transition: none;
+  }
+
+  .sn-poster-card:is(a, button):hover .sn-poster-card__art {
+    transform: none;
+  }
+}

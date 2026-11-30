@@ -1,0 +1,15 @@
+/* A prateleira herda o desenho do Carousel; aqui só o que é próprio dela. */
+.sn-media-shelf .sn-carousel__rail {
+  /* Uma sombra de cartão na primeira posição não pode ser cortada pelo trilho. */
+  padding-inline: 3px;
+}
+
+.sn-media-shelf__ghost {
+  display: grid;
+  gap: var(--sn-space-2);
+  min-width: 0;
+}
+
+.sn-media-shelf__ghost .sn-skeleton--shape {
+  display: block;
+}
