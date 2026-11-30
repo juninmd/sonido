@@ -1,6 +1,8 @@
 .sn-search {
   position: relative;
   display: flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   align-items: center;
   min-height: 44px;
   padding: 0 var(--sn-space-2) 0 var(--sn-space-3);
@@ -23,6 +25,8 @@
 .sn-search__input {
   flex: 1;
   min-width: 0;
+  /* Largura em %: o campo não impõe a largura padrão do <input> (~20 letras) e cabe em 320px. */
+  inline-size: 100%;
   height: 42px;
   border: 0;
   background: none;

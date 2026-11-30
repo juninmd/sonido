@@ -34,7 +34,7 @@ const code = `function Demo() {
     },
   ];
   return (
-    <Stack direction="row" wrap={false} gap="lg" align="start">
+    <Stack direction="row" gap="lg" align="start">
       <NavRail
         groups={G}
         value={value}

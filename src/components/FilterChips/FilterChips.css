@@ -1,4 +1,5 @@
 .sn-chips {
+  min-inline-size: 0;
   display: flex;
   flex-wrap: wrap;
   gap: var(--sn-space-2);

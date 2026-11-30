@@ -36,6 +36,17 @@ Escuro por padrão, vidro sobre um fundo atmosférico, cor com função e movime
 
 ## Começar
 
+**App novo do zero** (Vite, React, TypeScript, rotas e casca responsiva):
+
+```bash
+npx @juninmd/sonido create meu-app --title "Minha Loja"
+cd meu-app && npm install && npm run dev
+```
+
+Sai pronto: barra lateral que vira gaveta no celular e no tablet em pé e fica só com ícones no tablet deitado, rotas (`/`, `/clientes`, `/checkout`, `/precos`, `/configuracoes`, `/entrar` e 404), telas copiadas para `src/blocks` (o código é seu) e o `AGENTS.md` com as regras de UI. O CI cria esse app a cada PR e o testa em 12 larguras, de 320px a 1920px, em 7 celulares e tablets e redimensionando a janela.
+
+**Em um app que já existe:**
+
 ```bash
 npm install @juninmd/sonido
 ```
@@ -66,6 +77,8 @@ Coloque `class="sn-body"` no `<body>` para herdar fonte, cor e fundo do tema.
 <img src=".github/assets/blocks.png" alt="Os quatro blocos do Sonido: painel de vendas, login, checkout com Pix e configurações, em temas diferentes e no celular" width="100%" />
 
 ```bash
+npx @juninmd/sonido create meu-app          # app completo do zero: casca responsiva, rotas e telas
+npx @juninmd/sonido add app-shell           # só a casca: barra lateral, gaveta no celular, barra do topo
 npx @juninmd/sonido init --theme auto     # cria src/sonido.tsx e components.json; auto segue o claro/escuro do sistema
 npx @juninmd/sonido add dashboard login   # copia as telas para src/blocks: o código vira seu
 npx @juninmd/sonido add button dialog     # copia componentes (e dependências) para components/ui
@@ -196,6 +209,7 @@ O `ThemeGenerator` faz o mesmo na documentação, com o contraste de cada par na
 - **Acessibilidade**: [relatório axe](docs/a11y.md) com todos os componentes nos 8 temas.
 - **Regressão visual**: `npm run test:visual` compara capturas dos componentes (Playwright). As imagens de referência são geradas no CI, na imagem oficial do Playwright: para atualizá-las, faça um commit com `[visual:update]` na mensagem.
 - **Exemplos testados**: os testes montam todos os exemplos da documentação.
+- **App de ponta a ponta**: `npm run test:app` empacota a biblioteca, cria um app com `sonido create`, confere tipos, build e lint, e testa todas as rotas em 12 larguras (320px a 1920px), em 7 aparelhos e redimensionando a janela: sem rolagem lateral, sem texto abaixo de 13px e com a navegação certa em cada tamanho.
 - **Tamanho**: `npm run size` roda no CI com orçamento em gzip. Quem importa só o `Button` leva 2 kB de JS: o resto some no tree-shaking.
 
 ## Cards de atividade

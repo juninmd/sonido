@@ -1,11 +1,13 @@
 #!/usr/bin/env node
-// Servidor estático mínimo para storybook-static (a11y e regressão visual). Uso: node scripts/serve-static.mjs [dir] [porta]
+// Servidor estático mínimo para storybook-static (a11y e regressão visual) e para o app de teste (e2e).
+// Uso: node scripts/serve-static.mjs [dir] [porta] [--spa]. Com --spa, rota sem arquivo devolve o index.html.
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 
 const dir = process.argv[2] ?? "storybook-static";
 const port = Number(process.argv[3] ?? 6007);
+const spa = process.argv.includes("--spa");
 const TYPES = {
   ".html": "text/html",
   ".js": "text/javascript",
@@ -21,6 +23,7 @@ export const server = createServer((req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");
   let file = join(dir, path);
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
+  if (!existsSync(file) && spa && !extname(path)) file = join(dir, "index.html");
   if (!existsSync(file)) {
     res.writeHead(404).end("not found");
     return;

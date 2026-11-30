@@ -9,13 +9,18 @@ export interface NotFoundProps {
   onBack?: () => void;
   /** Endereço que não existe, mostrado para quem procurou. */
   path?: string;
+  /** Navegação no cliente para o início (seu roteador). Sem ela, o link recarrega a página. */
+  onHome?: () => void;
+  /** Dentro de uma casca de app (bloco `app-shell`): sem `<main>` próprio e sem ocupar a tela toda. */
+  embedded?: boolean;
 }
 
 /** Página 404: explica o que houve e dá dois caminhos de volta. */
-export function NotFound({ homeHref = "/", onBack, path }: NotFoundProps) {
+export function NotFound({ homeHref = "/", onBack, path, onHome, embedded = false }: NotFoundProps) {
+  const Root = embedded ? "div" : "main";
   return (
     <div className="sn-blk">
-      <main className="sn-blk-auth">
+      <Root className="sn-blk-auth" data-embedded={embedded || undefined}>
         <div className="sn-blk-center sn-blk-404">
           <p className="sn-blk-code" aria-hidden="true">
             404
@@ -31,7 +36,15 @@ export function NotFound({ homeHref = "/", onBack, path }: NotFoundProps) {
             )}
           </p>
           <div className="sn-blk-actions">
-            <Button href={homeHref} iconStart={<Icon name="home" size={16} />}>
+            <Button
+              href={homeHref}
+              iconStart={<Icon name="home" size={16} />}
+              onClick={(e) => {
+                if (!onHome || e.metaKey || e.ctrlKey || e.shiftKey) return;
+                e.preventDefault();
+                onHome();
+              }}
+            >
               Ir para o início
             </Button>
             <Button variant="ghost" onClick={() => (onBack ? onBack() : history.back())}>
@@ -39,7 +52,7 @@ export function NotFound({ homeHref = "/", onBack, path }: NotFoundProps) {
             </Button>
           </div>
         </div>
-      </main>
+      </Root>
     </div>
   );
 }

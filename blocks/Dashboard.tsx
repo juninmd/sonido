@@ -29,6 +29,11 @@ export interface DashboardProps {
   onRetry?: () => void;
   /** Nome do produto, mostrado no topo da navegação. */
   brand?: string;
+  /**
+   * Mostra a navegação própria do painel (barra lateral e, no celular, barra inferior).
+   * Use `false` dentro de um app com casca própria (bloco `app-shell`).
+   */
+  nav?: boolean;
   orders?: Order[];
   /** Vendas dos últimos 7 dias, em reais. */
   week?: { label: string; value: number }[];
@@ -99,35 +104,40 @@ export function Dashboard({
   week = WEEK,
   status = "ready",
   onRetry,
+  nav = true,
 }: DashboardProps) {
   const [section, setSection] = useState<Section>("overview");
   const revenue = week.reduce((s, d) => s + d.value, 0);
   const best = week.reduce((a, b) => (b.value > a.value ? b : a), week[0] ?? { label: "", value: 0 });
   const bestFull = { ...best, full: DAY_NAMES[best.label] ?? best.label };
+  // Dentro da casca do app quem dá o <main> é ela; sozinho, o painel tem o seu.
+  const Main = nav ? "main" : "div";
   const paid = orders.filter((o) => o.status === "Pago");
   const ticket = paid.length ? paid.reduce((s, o) => s + o.total, 0) / paid.length : 0;
 
   return (
     <div className="sn-blk">
-      <div className="sn-blk-dash">
-        <div className="sn-blk-dash-rail">
-          <NavRail
-            brand={<strong>{brand}</strong>}
-            value={section}
-            onChange={setSection}
-            groups={[
-              {
-                items: [
-                  { key: "overview", label: "Visão geral", icon: <Icon name="home" /> },
-                  { key: "orders", label: "Pedidos", icon: <Icon name="bag" />, badge: orders.length },
-                  { key: "customers", label: "Clientes", icon: <Icon name="users" /> },
-                  { key: "settings", label: "Ajustes", icon: <Icon name="gear" /> },
-                ],
-              },
-            ]}
-          />
-        </div>
-        <main className="sn-blk-dash-main">
+      <div className="sn-blk-dash" data-nav={nav ? undefined : "off"}>
+        {nav && (
+          <div className="sn-blk-dash-rail">
+            <NavRail
+              brand={<strong>{brand}</strong>}
+              value={section}
+              onChange={setSection}
+              groups={[
+                {
+                  items: [
+                    { key: "overview", label: "Visão geral", icon: <Icon name="home" /> },
+                    { key: "orders", label: "Pedidos", icon: <Icon name="bag" />, badge: orders.length },
+                    { key: "customers", label: "Clientes", icon: <Icon name="users" /> },
+                    { key: "settings", label: "Ajustes", icon: <Icon name="gear" /> },
+                  ],
+                },
+              ]}
+            />
+          </div>
+        )}
+        <Main className="sn-blk-dash-main">
           <PageHeader
             variant="plain"
             titleAs="h1"
@@ -213,22 +223,24 @@ export function Dashboard({
               </DataState>
             </div>
           </section>
-        </main>
+        </Main>
         {/* No celular a navegação lateral some e vira esta barra inferior. */}
-        <nav className="sn-blk-tabbar" aria-label="Navegação principal">
-          {NAV.map((n) => (
-            <button
-              key={n.key}
-              type="button"
-              className="sn-blk-tab"
-              aria-current={section === n.key ? "page" : undefined}
-              onClick={() => setSection(n.key)}
-            >
-              {n.icon}
-              <span>{n.label}</span>
-            </button>
-          ))}
-        </nav>
+        {nav && (
+          <nav className="sn-blk-tabbar" aria-label="Navegação principal">
+            {NAV.map((n) => (
+              <button
+                key={n.key}
+                type="button"
+                className="sn-blk-tab"
+                aria-current={section === n.key ? "page" : undefined}
+                onClick={() => setSection(n.key)}
+              >
+                {n.icon}
+                <span>{n.label}</span>
+              </button>
+            ))}
+          </nav>
+        )}
       </div>
     </div>
   );

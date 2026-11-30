@@ -60,6 +60,7 @@ Add `class="sn-body"` to `<body>` to inherit the theme's font, color and backgro
 <img src=".github/assets/blocks.png" alt="Sonido blocks: sales dashboard, login, Pix checkout and settings, in different themes and on mobile" width="100%" />
 
 ```bash
+npx @juninmd/sonido create my-app          # full app from scratch: responsive shell, routes and screens
 npx @juninmd/sonido init --theme auto     # creates src/sonido.tsx; auto follows the OS light/dark setting
 npx @juninmd/sonido add dashboard login   # copies screens into src/blocks: the code is yours
 npx @juninmd/sonido theme "#0ea5e9"       # brand theme with AA contrast

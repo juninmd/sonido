@@ -26,6 +26,7 @@
     "react",
     "rtl",
     "shadcn-registry",
+    "starter",
     "storybook",
     "tailwind",
     "themes",
@@ -40,6 +41,7 @@
     "mcp",
     "cli",
     "blocks",
+    "templates",
     "src/components",
     "src/utils",
     "README.md",
@@ -98,7 +100,8 @@
     "test:layout": "playwright test -c visual/playwright.config.ts layout.spec.ts",
     "a11y:report": "node scripts/a11y-report.mjs",
     "tokens": "node scripts/build-tokens.mjs",
-    "size": "node scripts/size.mjs"
+    "size": "node scripts/size.mjs",
+    "test:app": "node scripts/e2e-app.mjs && playwright test -c e2e/playwright.config.ts"
   },
   "peerDependencies": {
     "react": ">=18",

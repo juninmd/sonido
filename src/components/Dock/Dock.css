@@ -145,3 +145,18 @@
     transition: none;
   }
 }
+
+/* Celular estreito: ícones menores e menos espaço para os 6 itens caberem em 320px. */
+@media (max-width: 480px) {
+  .sn-dock {
+    gap: 2px;
+    padding: var(--sn-space-1-5);
+  }
+  .sn-dock__item {
+    width: 40px;
+    height: 40px;
+  }
+  .sn-dock__sep {
+    margin-inline: var(--sn-space-1);
+  }
+}

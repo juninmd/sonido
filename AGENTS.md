@@ -17,7 +17,8 @@ Guia para agentes (Claude Code, Codex, etc.) que trabalham no **Sonido**, o desi
 | Regressão visual               | `npm run test:visual` (depois do build:docs)      |
 | CLI local                      | `node cli/sonido.mjs <comando>` (depois do build) |
 | Lint de UI                     | `node cli/sonido.mjs lint src blocks`             |
-| Layout em 390, 768 e 1280px    | `npm run test:layout` (depois do build:docs)      |
+| Layout em 320 a 1280px         | `npm run test:layout` (depois do build:docs)      |
+| App do zero, ponta a ponta     | `npm run test:app` (create + build + Playwright)  |
 
 Rode `npm run check` antes de todo push.
 
@@ -30,10 +31,12 @@ Rode `npm run check` antes de todo push.
 - `scripts/audit.mjs`: auditoria do design system (`npm run audit:ds`).
 - `.claude/skills/`: skills `sonido-audit`, `sonido-a11y`, `sonido-component` e `sonido-ui-review`.
 - `cli/ui-rules.md`: regras de UI (fonte única do `sonido rules`, do `llms.txt` e da ferramenta MCP `get_guidelines`). `cli/lint.mjs`: as regras checáveis, usadas pelo `sonido lint`, pela auditoria e pela ferramenta MCP `review_ui`.
-- `visual/layout.spec.ts`: toda história em 390, 768 e 1280px sem rolagem lateral, sem texto abaixo de 13px e sem alvo abaixo de 24px.
+- `templates/app/`: modelo do `sonido create` (Vite + React + TS, roteador mínimo em `src/router.tsx`, rotas em `src/App.tsx`). Placeholders `{{name}}` e `{{title}}`; o `index.html` é HTML válido e a CLI troca `lang` e `data-theme`.
+- `e2e/`: `scripts/e2e-app.mjs` cria o app com o pacote recém-empacotado e `e2e/app.spec.ts` testa rotas, gaveta, tablet e redimensionamento em 12 larguras e 7 aparelhos (job `app` do CI).
+- `visual/layout.spec.ts`: toda história em 320, 390, 768, 1024 e 1280px sem rolagem lateral, sem texto abaixo de 13px e sem alvo abaixo de 24px.
 - `mcp/server.mjs`: servidor MCP sem dependências (`bin: sonido-mcp`). Lê `dist/registry.json`, gerado por `scripts/build-registry.mjs` a partir dos tipos e das histórias: documente props com JSDoc, que viram a resposta do `get_component`.
 - `blocks/`: telas prontas (`blocks.json` é o manifesto). Importam só de `"@juninmd/sonido"` (alias para `src/index.ts` no Vite e no tsconfig), `react` e `./icons`, porque a CLI copia o arquivo como está para o app de quem usa. CSS em `blocks.css`, com classes `sn-blk-*`.
-- `cli/sonido.mjs`: CLI sem dependências (`bin: sonido`): `init`, `add`, `list`, `theme`, `tokens`, `mcp`.
+- `cli/sonido.mjs`: CLI sem dependências (`bin: sonido`): `create`, `init`, `add`, `list`, `theme`, `tokens`, `mcp`, `lint`, `rules`.
 - `scripts/build-tokens.mjs`: gera `dist/tokens.json` (DTCG) e `dist/tailwind.css` a partir de `tokens.css`.
 - `visual/`: regressão visual com Playwright; imagens de referência em `visual/__screenshots__`, geradas no CI (imagem oficial do Playwright). Para regenerar, commit com `[visual:update]` na mensagem.
 - Textos internos dos componentes vêm de `useSonido().messages` (`SonidoProvider`), não de strings fixas. Prefira propriedades lógicas (`inset-inline-*`, `padding-inline-*`) para funcionar em RTL.
