@@ -258,6 +258,8 @@ Sonido junta o melhor dos apps do juninmd:
 | franca-segura · eleicoes-radar · treta-aovivo | Heatmap, RadialClock, Odometer, Stamp, LiveBadge, Duel                                                                    |
 | faxina                                        | Treemap, Sunburst, ScanProgress, BlackHole, Tray, formatadores pt-BR e o release com semantic-release e commitlint        |
 
+O que ainda falta portar, com a evidência de cada repo, está em [`docs/ANALISE-REPOS-FRONTEND.md`](docs/ANALISE-REPOS-FRONTEND.md).
+
 ## Desenvolvimento
 
 ```bash
