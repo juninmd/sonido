@@ -111,6 +111,9 @@ export interface SonidoMessages {
   pixTitle: string;
   pixTo: string;
   pixKey: string;
+  moveUp: string;
+  moveDown: string;
+  removeItem: string;
   toggleSidebar: string;
   sidebar: string;
   drawerHandle: string;
@@ -248,6 +251,9 @@ export const ptBR: SonidoMessages = {
   pixTitle: "Pague com Pix",
   pixTo: "Para",
   pixKey: "Chave",
+  moveUp: "Mover para cima",
+  moveDown: "Mover para baixo",
+  removeItem: "Remover",
   toggleSidebar: "Mostrar ou recolher a barra lateral",
   sidebar: "Barra lateral",
   drawerHandle: "Arraste para mudar o tamanho",
@@ -385,6 +391,9 @@ export const en: SonidoMessages = {
   pixTitle: "Pay with Pix",
   pixTo: "To",
   pixKey: "Key",
+  moveUp: "Move up",
+  moveDown: "Move down",
+  removeItem: "Remove",
   toggleSidebar: "Show or collapse the sidebar",
   sidebar: "Sidebar",
   drawerHandle: "Drag to resize",
@@ -522,6 +531,9 @@ export const es: SonidoMessages = {
   pixTitle: "Paga con Pix",
   pixTo: "Para",
   pixKey: "Clave",
+  moveUp: "Mover arriba",
+  moveDown: "Mover abajo",
+  removeItem: "Quitar",
   toggleSidebar: "Mostrar u ocultar la barra lateral",
   sidebar: "Barra lateral",
   drawerHandle: "Arrastra para cambiar el tamaño",
