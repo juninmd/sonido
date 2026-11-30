@@ -53,7 +53,7 @@
 }
 .sn-srcstack__list a {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--sn-space-3);
   min-height: 44px;
   padding: var(--sn-space-2) var(--sn-space-3);
