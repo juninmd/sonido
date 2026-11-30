@@ -53,7 +53,7 @@ export function Carousel({ title, icon, action, children, itemWidth = 160, fill 
 
   return (
     <section
-      className={cx("sn-carousel", className)}
+      className={cx("sn-carousel", fill && "sn-carousel--fill", className)}
       aria-label={title}
       style={{ ["--sn-item-w" as string]: `${itemWidth}px` }}
     >

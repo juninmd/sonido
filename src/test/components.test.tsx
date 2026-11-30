@@ -7,6 +7,7 @@ import {
   Badge,
   Button,
   Card,
+  Carousel,
   Checkbox,
   ConfirmButton,
   DataTable,
@@ -18,6 +19,7 @@ import {
   NavRail,
   PageHeader,
   PosterCard,
+  Skeleton,
   SubTabs,
   Switch,
   Tabs,
@@ -490,5 +492,36 @@ describe("MediaShelf", () => {
       </MediaShelf>,
     );
     expect(screen.getByRole("button", { name: "Horizonte Vermelho" })).toBeInTheDocument();
+  });
+});
+
+describe("Carousel fill", () => {
+  it("sem trilho nem setas, mantém a ação e o conteúdo", () => {
+    const { container } = render(
+      <Carousel title="Vazio" action={<a href="#tudo">Ver tudo</a>} fill>
+        <p>Nada por aqui</p>
+      </Carousel>,
+    );
+    expect(screen.getByText("Nada por aqui")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ver tudo" })).toBeInTheDocument();
+    expect(container.querySelector(".sn-carousel__rail")).toBeNull();
+    expect(screen.queryByRole("button", { name: /próximo|next/i })).toBeNull();
+    expect(container.querySelector(".sn-carousel--fill")).not.toBeNull();
+  });
+});
+
+describe("Skeleton shape", () => {
+  it("poster reserva a área 2:3 sem linhas de texto", () => {
+    const { container } = render(<Skeleton label="Carregando capas" shape="poster" />);
+    expect(container.querySelector(".sn-skeleton__media--poster")).not.toBeNull();
+    expect(container.querySelector(".sn-skeleton__rows")).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent("Carregando capas");
+  });
+});
+
+describe("MediaShelf anuncia a carga", () => {
+  it("estado de carregamento tem um status para o leitor de tela", () => {
+    render(<MediaShelf title="Continuar assistindo" loading skeletonCount={2} />);
+    expect(screen.getByRole("status")).toBeInTheDocument();
   });
 });

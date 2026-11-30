@@ -124,11 +124,12 @@
 }
 
 .sn-poster-card__meta {
+  display: -webkit-box;
   overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font: 400 var(--sn-text-xs) / 1.4 var(--sn-font);
   color: var(--sn-color-text-dim);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .sn-poster-card--watched .sn-poster-card__title {
@@ -143,5 +144,16 @@
 
   .sn-poster-card:is(a, button):hover .sn-poster-card__art {
     transform: none;
+  }
+}
+
+/* forced-colors zera fundos: o véu viraria uma caixa opaca e esconderia a arte. */
+@media (forced-colors: active) {
+  .sn-poster-card__veil {
+    background: none;
+  }
+
+  .sn-poster-card--watched .sn-poster-card__art {
+    opacity: 0.6;
   }
 }

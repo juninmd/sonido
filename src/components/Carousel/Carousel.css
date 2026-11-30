@@ -1,5 +1,7 @@
 .sn-carousel {
   display: grid;
+  /* Trilho de rolagem não pode alargar a coluna do layout que o contém. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sn-space-3);
   min-width: 0;
 }
@@ -83,4 +85,8 @@
   display: inline-grid;
   place-items: center;
   color: var(--sn-color-accent);
+}
+/* Sem as setas (fill), a ação do cabeçalho continua colada à direita. */
+.sn-carousel--fill .sn-carousel__head > :not(.sn-carousel__title) {
+  margin-inline-start: auto;
 }
