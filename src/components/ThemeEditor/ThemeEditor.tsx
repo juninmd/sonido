@@ -10,7 +10,7 @@ type ColorKey = "accent" | "accent-2" | "aqua" | "gold" | "bg" | "surface" | "te
 /** Cores-base dos 8 temas (espelham tokens.css; um teste garante que não divergem). */
 export const THEME_BASES: Record<ThemeBase, { label: string; colors: Record<ColorKey, string> }> = {
   dark: {
-    label: "Escuro",
+    label: "Brasa",
     colors: {
       accent: "#ff3d6e",
       "accent-2": "#7f60ff",
@@ -23,7 +23,7 @@ export const THEME_BASES: Record<ThemeBase, { label: string; colors: Record<Colo
     },
   },
   light: {
-    label: "Claro",
+    label: "Alvorada",
     colors: {
       accent: "#c81e45",
       "accent-2": "#5b3fd9",
@@ -62,7 +62,7 @@ export const THEME_BASES: Record<ThemeBase, { label: string; colors: Record<Colo
     },
   },
   "canto-claro": {
-    label: "Canto claro",
+    label: "Orvalho",
     colors: {
       accent: "#166534",
       "accent-2": "#0369a1",

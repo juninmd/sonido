@@ -14,7 +14,7 @@ const ROUTES = [
 ];
 
 // Celulares (320 a 430), tablets em pé e deitados (600 a 1180) e desktops.
-const WIDTHS = [320, 360, 390, 430, 600, 768, 820, 1024, 1180, 1280, 1440, 1920];
+const WIDTHS = [320, 360, 390, 430, 600, 768, 820, 1024, 1180, 1280, 1440, 1920, 2560, 3440, 3840];
 
 /** Problemas de layout na tela: rolagem lateral, elemento fora da tela, texto < 13px e alvo < 24px. */
 async function layoutIssues(page: Page) {

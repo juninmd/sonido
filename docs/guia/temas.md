@@ -6,20 +6,22 @@
 
 ## Os 8 temas
 
-| Tema                   | Ativar                     | Base   |
-| ---------------------- | -------------------------- | ------ |
-| Sonido escuro (padrão) | nada, é o `:root`          | escuro |
-| Sonido claro           | `data-theme="light"`       | claro  |
-| Hueco Mundo            | `data-theme="hueco-mundo"` | escuro |
-| Canto                  | `data-theme="canto"`       | escuro |
-| Canto claro            | `data-theme="canto-claro"` | claro  |
-| Drácula                | `data-theme="dracula"`     | escuro |
-| Glass                  | `data-theme="glass"`       | escuro |
-| Aurora                 | `data-theme="aurora"`      | escuro |
+| Tema           | Ativar                     | Base   |
+| -------------- | -------------------------- | ------ |
+| Brasa (padrão) | nada, é o `:root`          | escuro |
+| Alvorada       | `data-theme="light"`       | claro  |
+| Hueco Mundo    | `data-theme="hueco-mundo"` | escuro |
+| Canto          | `data-theme="canto"`       | escuro |
+| Orvalho        | `data-theme="canto-claro"` | claro  |
+| Drácula        | `data-theme="dracula"`     | escuro |
+| Glass          | `data-theme="glass"`       | escuro |
+| Aurora         | `data-theme="aurora"`      | escuro |
 
 ```ts
 document.documentElement.dataset.theme = "aurora";
 ```
+
+Os ids (`light`, `canto-claro` etc.) são fixos; os nomes exibidos (Brasa, Alvorada, Orvalho) podem mudar sem quebrar nada.
 
 Ou deixe o usuário escolher com a lavada circular do `ThemeSwitcher`:
 

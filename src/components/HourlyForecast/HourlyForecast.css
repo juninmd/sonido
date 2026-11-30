@@ -1,7 +1,7 @@
 .sn-hourly {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(44px, 1fr);
+  grid-auto-columns: minmax(44px, 96px);
   gap: var(--sn-space-1);
   overflow-x: auto;
   overscroll-behavior-x: contain;

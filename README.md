@@ -138,7 +138,7 @@ Veja o [catálogo completo](docs/componentes.md), organizado como a barra latera
 
 ## 8 temas, um atributo
 
-<img src=".github/assets/themes.png" alt="O mesmo card nos 8 temas: Sonido escuro, Sonido claro, Hueco Mundo, Canto, Canto claro, Drácula, Glass e Aurora" width="100%" />
+<img src=".github/assets/themes.png" alt="O mesmo card nos 8 temas: Brasa, Alvorada, Hueco Mundo, Canto, Orvalho, Drácula, Glass e Aurora" width="100%" />
 
 ```ts
 document.documentElement.dataset.theme = "aurora";
