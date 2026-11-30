@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   Artwork,
   accentStyle,
@@ -13,18 +13,23 @@ import {
   DataTable,
   Dialog,
   FilterChips,
+  ForceGraph,
   hueFrom,
+  ImageGallery,
   initials,
   MediaShelf,
   NavRail,
   PageHeader,
   PosterCard,
+  ScrollProgress,
   Skeleton,
+  SourceStack,
   SubTabs,
   Switch,
   Tabs,
   ToastProvider,
   useToast,
+  WordWheel,
 } from "..";
 
 describe("Button", () => {
@@ -523,5 +528,113 @@ describe("MediaShelf anuncia a carga", () => {
   it("estado de carregamento tem um status para o leitor de tela", () => {
     render(<MediaShelf title="Continuar assistindo" loading skeletonCount={2} />);
     expect(screen.getByRole("status")).toBeInTheDocument();
+  });
+});
+
+describe("WordWheel", () => {
+  const items = [
+    { id: "a", label: "alfa", score: 9 },
+    { id: "b", label: "beta", score: 5 },
+    { id: "c", label: "gama", score: 7 },
+  ];
+  const still = () =>
+    vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+  afterEach(() => vi.unstubAllGlobals());
+  it("ordena por peso e ativa a palavra sob o ponteiro com Enter", () => {
+    still();
+    const onActivate = vi.fn();
+    render(<WordWheel items={items} onActivate={onActivate} />);
+    const box = screen.getByRole("listbox");
+    expect(screen.getAllByRole("option")).toHaveLength(3);
+    fireEvent.keyDown(box, { key: "Enter" });
+    expect(onActivate.mock.calls[0]?.[0].item.id).toBe("a");
+  });
+  it("seta para a direita traz a próxima palavra ao ponteiro (sem animação)", () => {
+    still();
+    const onFocusChange = vi.fn();
+    render(<WordWheel items={items} onFocusChange={onFocusChange} />);
+    fireEvent.keyDown(screen.getByRole("listbox"), { key: "ArrowRight" });
+    expect(onFocusChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ item: expect.objectContaining({ id: "c" }) }),
+      1,
+    );
+  });
+  it("vazio mostra o rótulo e não quebra", () => {
+    render(<WordWheel items={[]} emptyLabel="Nada" />);
+    expect(screen.getByRole("listbox")).toHaveTextContent("Nada");
+  });
+});
+
+describe("ForceGraph", () => {
+  it("vazio mostra o texto; com nós oferece lista acessível por teclado", () => {
+    const { rerender } = render(<ForceGraph label="g" nodes={[]} edges={[]} emptyLabel="Sem nós" />);
+    expect(screen.getByText("Sem nós")).toBeInTheDocument();
+    const onNodeClick = vi.fn();
+    rerender(
+      <ForceGraph label="g" nodes={[{ id: "1", label: "Um", group: "x" }]} edges={[]} onNodeClick={onNodeClick} />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Um" }));
+    expect(onNodeClick).toHaveBeenCalledWith(expect.objectContaining({ id: "1" }));
+  });
+});
+
+describe("ImageGallery e Lightbox", () => {
+  const images = [{ url: "a.png", alt: "A" }, { url: "b.png", alt: "B" }, { url: "c.png" }];
+  it("some com menos de duas imagens", () => {
+    const { container } = render(<ImageGallery images={images.slice(0, 1)} label="g" />);
+    expect(container).toBeEmptyDOMElement();
+  });
+  it("abre na imagem clicada, navega com setas e Esc fecha só o visualizador", () => {
+    const outer = vi.fn();
+    window.addEventListener("keydown", outer);
+    render(<ImageGallery images={images} label="Galeria" />);
+    fireEvent.click(screen.getByRole("button", { name: /Ver imagem 2 de 3/ }));
+    const dialog = screen.getByRole("dialog", { name: "Galeria" });
+    expect(dialog).toHaveTextContent("2 / 3");
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    expect(dialog).toHaveTextContent("3 / 3");
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    expect(dialog).toHaveTextContent("1 / 3");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(outer).not.toHaveBeenCalled();
+    window.removeEventListener("keydown", outer);
+  });
+});
+
+describe("ScrollProgress", () => {
+  it("aparece depois de 5% de rolagem com o valor em aria-valuenow", () => {
+    Object.defineProperty(document.documentElement, "scrollHeight", { configurable: true, value: 2000 });
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: 1000 });
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
+    render(<ScrollProgress label="Leitura" />);
+    expect(screen.queryByRole("progressbar")).toBeNull();
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 500 });
+    act(() => {
+      fireEvent.scroll(window);
+    });
+    expect(screen.getByRole("progressbar", { name: "Leitura" })).toHaveAttribute("aria-valuenow", "50");
+  });
+});
+
+describe("SourceStack", () => {
+  const links = [
+    { id: "1", source: "Folha", title: "T1", url: "https://a.test" },
+    { id: "2", source: "Valor", title: "T2", url: "https://b.test" },
+  ];
+  it("some com menos de duas fontes", () => {
+    const { container } = render(<SourceStack source="G1" count={1} links={links} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+  it("expande a lista com links seguros e mostra +N", () => {
+    render(<SourceStack source="G1" count={5} links={links} />);
+    const btn = screen.getByRole("button", { name: "5 fontes" });
+    expect(btn).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText("+2")).toBeInTheDocument();
+    fireEvent.click(btn);
+    expect(btn).toHaveAttribute("aria-expanded", "true");
+    const a = screen.getByRole("link", { name: /T1/ });
+    expect(a).toHaveAttribute("rel", "noopener noreferrer");
+    expect(a).toHaveAttribute("target", "_blank");
   });
 });

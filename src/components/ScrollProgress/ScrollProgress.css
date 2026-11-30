@@ -1,0 +1,16 @@
+.sn-scrollprog {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: 3px;
+  pointer-events: none;
+}
+.sn-scrollprog__bar {
+  height: 100%;
+  background: var(--sn-color-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-scrollprog__bar {
+    transition: width var(--sn-dur-fast) ease-out;
+  }
+}
