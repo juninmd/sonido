@@ -1,3 +1,10 @@
+# [2.18.0](https://github.com/juninmd/sonido/compare/v2.17.1...v2.18.0) (2026-11-30)
+
+
+### Features
+
+* sonido create monta um app completo e responsivo do zero ([#34](https://github.com/juninmd/sonido/issues/34)) ([fe3464c](https://github.com/juninmd/sonido/commit/fe3464c674c780405547a7be7519caa05f907afa))
+
 ## [2.17.1](https://github.com/juninmd/sonido/compare/v2.17.0...v2.17.1) (2026-11-30)
 
 
