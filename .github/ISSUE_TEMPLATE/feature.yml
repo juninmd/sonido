@@ -1,0 +1,30 @@
+name: ✨ Proposta
+description: Componente novo, prop nova ou melhoria
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Que problema isso resolve
+      description: Conte o caso de uso real antes da solução.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+      description: API sugerida (props, exemplo de uso) e comportamento esperado.
+      render: tsx
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas
+      description: O que você tentou com os componentes que já existem? Outra biblioteca faz parecido?
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribuição
+      options:
+        - label: Quero abrir o PR com essa mudança

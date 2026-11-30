@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📚 Documentação ao vivo
+    url: https://juninmd.github.io/sonido/
+    about: Exemplos editáveis, props e o botão Copiar código de cada componente.
+  - name: 🔒 Falha de segurança
+    url: https://github.com/juninmd/sonido/security/advisories/new
+    about: Relate vulnerabilidades em particular, nunca em issue pública.
