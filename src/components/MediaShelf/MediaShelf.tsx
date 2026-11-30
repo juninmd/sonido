@@ -3,6 +3,7 @@ import { cx } from "../../utils/cx";
 import { Carousel } from "../Carousel/Carousel";
 import { DataState } from "../DataState/DataState";
 import { Skeleton } from "../Skeleton/Skeleton";
+import { useSonido } from "../SonidoProvider";
 import "./MediaShelf.css";
 
 export interface MediaShelfProps {
@@ -58,40 +59,48 @@ export function MediaShelf({
   itemWidth = 156,
   className,
 }: MediaShelfProps) {
+  const { messages: msg } = useSonido();
   const state = loading ? "loading" : error ? "error" : empty ? "empty" : "ready";
   return (
-    <Carousel
-      className={cx("sn-media-shelf", className)}
-      title={title}
-      icon={icon}
-      action={action}
-      itemWidth={itemWidth}
-      fill={state === "error" || state === "empty"}
-    >
-      {state === "loading" ? (
-        // Os esqueletos são decorativos: um único anúncio de "carregando" já vem do DataState.
-        Array.from({ length: skeletonCount }, (_, i) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: esqueletos estáticos, sem estado próprio
-          <div key={i} className="sn-media-shelf__ghost" aria-hidden>
-            <Skeleton label="" shape="poster" />
-            <Skeleton label="" rows={1} />
-          </div>
-        ))
-      ) : state === "ready" ? (
-        children
-      ) : (
-        <div>
-          <DataState
-            error={error}
-            onRetry={onRetry}
-            empty={empty}
-            emptyTitle={emptyTitle}
-            emptyDescription={emptyDescription}
-            emptyAction={emptyAction}
-            emptyIcon={emptyIcon}
-          />
-        </div>
+    <>
+      {state === "loading" && (
+        <span role="status" className="sn-visually-hidden">
+          {msg.loading}
+        </span>
       )}
-    </Carousel>
+      <Carousel
+        className={cx("sn-media-shelf", className)}
+        title={title}
+        icon={icon}
+        action={action}
+        itemWidth={itemWidth}
+        fill={state === "error" || state === "empty"}
+      >
+        {state === "loading" ? (
+          // Os esqueletos são decorativos: um único anúncio de "carregando" já vem do DataState.
+          Array.from({ length: skeletonCount }, (_, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: esqueletos estáticos, sem estado próprio
+            <div key={i} className="sn-media-shelf__ghost" aria-hidden>
+              <Skeleton label="" shape="poster" />
+              <Skeleton label="" rows={1} />
+            </div>
+          ))
+        ) : state === "ready" ? (
+          children
+        ) : (
+          <div>
+            <DataState
+              error={error}
+              onRetry={onRetry}
+              empty={empty}
+              emptyTitle={emptyTitle}
+              emptyDescription={emptyDescription}
+              emptyAction={emptyAction}
+              emptyIcon={emptyIcon}
+            />
+          </div>
+        )}
+      </Carousel>
+    </>
   );
 }

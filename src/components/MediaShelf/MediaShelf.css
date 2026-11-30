@@ -8,6 +8,9 @@
   display: grid;
   gap: var(--sn-space-2);
   min-width: 0;
+  /* Sem isso, o esqueleto com aspect-ratio dentro de um trilho em colunas vaza a largura
+     para a raiz da página (Chromium) e o layout ganha rolagem lateral falsa. */
+  contain: paint;
 }
 
 .sn-media-shelf__ghost .sn-skeleton--shape {

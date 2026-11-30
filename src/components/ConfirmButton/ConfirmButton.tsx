@@ -102,7 +102,9 @@ export function ConfirmButton({
         }
       }}
     >
-      <span className="sn-confirm__ask">{ask}</span>
+      <span className="sn-confirm__ask" role="alert">
+        {ask}
+      </span>
       {appearance === "inline" ? (
         <>
           <button
