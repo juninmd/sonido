@@ -149,7 +149,7 @@
   align-items: start;
   min-height: max(600px, 100dvh);
   padding: var(--sn-space-5);
-  padding-inline: max(var(--sn-space-5), (100% - 1200px) / 2);
+  padding-inline: max(var(--sn-space-5), (100% - var(--sn-blk-checkout-max, 1200px)) / 2);
   background: var(--sn-color-bg);
 }
 .sn-blk-aside {
