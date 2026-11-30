@@ -1,3 +1,10 @@
+# [2.17.0](https://github.com/juninmd/sonido/compare/v2.16.0...v2.17.0) (2026-11-30)
+
+
+### Features
+
+* add PosterCard and MediaShelf for media rails ([#32](https://github.com/juninmd/sonido/issues/32)) ([0b6596f](https://github.com/juninmd/sonido/commit/0b6596f6ba639bf8282344a42712f43c29c084c6))
+
 # [2.16.0](https://github.com/juninmd/sonido/compare/v2.15.0...v2.16.0) (2026-11-29)
 
 
