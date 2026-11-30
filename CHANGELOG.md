@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.20.1](https://github.com/juninmd/sonido/compare/v2.20.0...v2.20.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* telas em ultrawide e TV + temas Brasa, Alvorada e Orvalho ([#40](https://github.com/juninmd/sonido/issues/40)) ([1b6821f](https://github.com/juninmd/sonido/commit/1b6821f2aa8b28ffe2ef6f4ad0bf2f0e665684ee))
+
 # [2.20.0](https://github.com/juninmd/sonido/compare/v2.19.0...v2.20.0) (2026-11-30)
 
 
