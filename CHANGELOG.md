@@ -1,3 +1,10 @@
+# [2.19.0](https://github.com/juninmd/sonido/compare/v2.18.1...v2.19.0) (2026-11-30)
+
+
+### Features
+
+* extrai WordWheel, ForceGraph, Lightbox e ScrollProgress do fast-news ([#36](https://github.com/juninmd/sonido/issues/36)) ([039319c](https://github.com/juninmd/sonido/commit/039319cbc0d5ef75ffd7a0df750d19f71d0b0b29))
+
 ## [2.18.1](https://github.com/juninmd/sonido/compare/v2.18.0...v2.18.1) (2026-11-30)
 
 
