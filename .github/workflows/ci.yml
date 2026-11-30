@@ -55,3 +55,25 @@ jobs:
         with:
           name: visual-report
           path: visual/report
+
+  app:
+    # App do zero: empacota o Sonido, roda `sonido create`, instala, confere tipos, build e lint de UI, e testa
+    # o app em 12 larguras (320px a 1920px), em 7 aparelhos (celular e tablet, em pé e deitado) e redimensionando.
+    runs-on: ubuntu-latest
+    needs: check
+    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:app -- --trace off
+        env:
+          HOME: /root
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-report
+          path: e2e/report

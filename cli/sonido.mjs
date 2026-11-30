@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // CLI do Sonido (sem dependências). Rode: npx @juninmd/sonido <comando>
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const PKG = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -18,6 +18,9 @@ const HELP = `sonido ${version}
 
 Uso: npx @juninmd/sonido <comando> [opções]
 
+  create <pasta>          Cria um app completo (Vite + React + TS): casca responsiva com barra
+                          lateral, rotas, painel, clientes, checkout, preços, configurações,
+                          login e 404. Pronto para npm install && npm run dev.
   init                    Cria src/sonido.tsx (provider, estilos, tema) e o components.json.
   add <nome...>           Copia componentes (button, dialog, data-table...) ou blocos prontos
                           para o seu projeto, com as dependências. O código vira seu.
@@ -32,8 +35,9 @@ Uso: npx @juninmd/sonido <comando> [opções]
 Opções:
   --dir <pasta>           Pasta de destino (init: src, add: src/blocks; componentes: aliases.ui).
   --force                 Sobrescreve arquivos que já existem.
-  --theme <id>            Tema inicial do init: um dos 8 temas ou auto (segue o sistema). Padrão: dark.
-  --locale <id>           Idioma do init: pt-BR, en-US ou es (padrão: pt-BR).
+  --title <texto>         create: nome do app na barra lateral e no título (padrão: a pasta).
+  --theme <id>            Tema inicial do create/init: um dos 8 temas ou auto (segue o sistema). Padrão: dark.
+  --locale <id>           Idioma do create/init: pt-BR, en-US ou es (padrão: pt-BR).
   --mode dark|light       Base do tema gerado (padrão: dark).
   --name <id>             Nome do tema gerado (padrão: minha-marca).
   --format dtcg|tailwind|css   Formato dos tokens (padrão: dtcg).
@@ -100,6 +104,9 @@ function findBlock(name) {
   if (!b) fail(`o bloco "${name}" não existe. Blocos: ${manifest.blocks.map((x) => x.name).join(", ")}.`);
   return b;
 }
+
+/** Telas que o create copia para o app. */
+const APP_BLOCKS = ["app-shell", "dashboard", "customers", "checkout-pix", "pricing", "settings", "login", "not-found"];
 
 // ---- components.json ------------------------------------------------------------------------------
 const CONFIG_FILE = "components.json";
@@ -253,6 +260,65 @@ const commands = {
     );
   },
 
+  create([name], opts) {
+    if (!name) fail("passe a pasta do app. Ex.: npx @juninmd/sonido create meu-app");
+    const target = resolve(name);
+    if (existsSync(target) && readdirSync(target).length && !opts.force)
+      fail(`${rel(target)} já existe e não está vazia. Use outra pasta ou --force.`);
+    const theme = opts.theme ?? "dark";
+    const locale = opts.locale ?? "pt-BR";
+    const slug =
+      basename(target)
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .replace(/[^a-z0-9-]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "meu-app";
+    const vars = {
+      name: slug,
+      title: (opts.title ?? basename(target)).replace(/[<>"`{}\\]/g, ""),
+      lang: locale,
+      themeAttr: theme === "auto" ? "" : ` data-theme="${theme}"`,
+    };
+    const fill = (text, file) => {
+      const out = text.replace(/\{\{(\w+)\}\}/g, (m, k) => vars[k] ?? m);
+      // O index.html do modelo é HTML válido (passa no lint): idioma e tema trocados aqui.
+      return file === "index.html"
+        ? out.replace('lang="pt-BR"', `lang="${vars.lang}"`).replace(' data-theme="dark"', vars.themeAttr)
+        : out;
+    };
+    const log = [];
+    const copyDir = (from, to) => {
+      for (const d of readdirSync(from, { withFileTypes: true })) {
+        const src = join(from, d.name);
+        const dest = join(to, d.name === "gitignore" ? ".gitignore" : d.name);
+        if (d.isDirectory()) copyDir(src, dest);
+        else write(dest, fill(readFileSync(src, "utf8"), d.name), true, log);
+      }
+    };
+    copyDir(join(PKG, "templates/app"), target);
+
+    // Versões das dependências: as mesmas com que o Sonido é testado.
+    const own = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
+    const pick = (names) => Object.fromEntries(names.map((n) => [n, own.devDependencies[n]]));
+    const appPkg = JSON.parse(readFileSync(join(target, "package.json"), "utf8"));
+    appPkg.dependencies = { "@juninmd/sonido": `^${version}`, ...pick(["react", "react-dom"]) };
+    appPkg.devDependencies = pick(["@types/react", "@types/react-dom", "@vitejs/plugin-react", "typescript", "vite"]);
+    writeFileSync(join(target, "package.json"), `${JSON.stringify(appPkg, null, 2)}\n`);
+
+    const self = fileURLToPath(import.meta.url);
+    const sub = (...a) => {
+      const r = spawnSync(process.execPath, [self, ...a, "--force"], { cwd: target, encoding: "utf8" });
+      if (r.status !== 0) fail(r.stderr || `falhou: sonido ${a.join(" ")}`);
+    };
+    sub("init", "--theme", theme, "--locale", locale);
+    sub("add", ...APP_BLOCKS);
+    write(join(target, "AGENTS.md"), readFileSync(join(PKG, "cli/ui-rules.md"), "utf8"), true, log);
+    process.stdout.write(
+      `${log.join("\n")}\n  criado   ${rel(join(target, "src/sonido.tsx"))}, components.json e ${APP_BLOCKS.length} telas em ${rel(join(target, "src/blocks"))}\n\nApp pronto. Rode:\n  cd ${rel(target)}\n  npm install\n  npm run dev\n\nRotas: / (painel), /clientes, /checkout, /precos, /configuracoes, /entrar e 404.\nTela nova: uma linha em ROUTES e outra em LINKS, em src/App.tsx.\n`,
+    );
+  },
+
   init(_args, opts) {
     const dir = resolve(opts.dir ?? "src");
     const theme = opts.theme ?? "dark";
@@ -291,7 +357,7 @@ export function Sonido({ children }: { children: ReactNode }) {
     if (existsSync(tokens))
       write(
         resolve(cwd, cfg.css),
-        `/* Tokens e os 8 temas do Sonido. Usados pelos componentes copiados com "sonido add". */\n${readFileSync(tokens, "utf8")}`,
+        `/* Tokens e os 8 temas do Sonido. Usados pelos componentes copiados com "sonido add". sonido-lint-ignore-file: as cores cruas dos temas moram aqui. */\n${readFileSync(tokens, "utf8")}`,
         opts.force,
         log,
       );

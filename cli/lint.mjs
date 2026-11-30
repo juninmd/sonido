@@ -208,7 +208,9 @@ export function lintPaths(paths) {
     if (st.isDirectory()) {
       for (const f of readdirSync(p)) if (!SKIP.has(f) && !f.startsWith(".")) walk(join(p, f));
     } else if (EXT.has(extname(p)) && !/\.(test|spec|stories|d)\.[jt]sx?$/.test(p)) {
-      findings.push(...lintSource(readFileSync(p, "utf8"), p));
+      const text = readFileSync(p, "utf8");
+      // Arquivo que é a fonte dos valores crus (ex.: os tokens dos temas copiados pelo init) pula inteiro.
+      if (!/^[^\n]*sonido-lint-ignore-file/.test(text)) findings.push(...lintSource(text, p));
     }
   };
   for (const p of paths) walk(p);

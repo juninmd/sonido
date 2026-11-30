@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { CheckoutPix, Customers, Dashboard, Login, NotFound, Pricing, Settings } from "../../blocks";
+import { AppShell, CheckoutPix, Customers, Dashboard, Login, NotFound, Pricing, Settings } from "../../blocks";
 import manifest from "../../blocks/blocks.json";
 
 describe("blocos", () => {
@@ -24,6 +24,35 @@ describe("blocos", () => {
     expect(screen.getByText("Ana Souza")).toBeInTheDocument();
     expect(screen.getByText("Receita da semana")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Sábado foi o melhor dia" })).toBeInTheDocument();
+  });
+
+  it("Casca do app marca o link atual, navega no cliente e tem um só <main>", () => {
+    const onNavigate = vi.fn();
+    render(
+      <AppShell
+        brand="Loja"
+        current="/clientes/42"
+        onNavigate={onNavigate}
+        links={[
+          { href: "/", label: "Início" },
+          { href: "/clientes", label: "Clientes" },
+        ]}
+      >
+        <Dashboard nav={false} />
+        <NotFound embedded />
+      </AppShell>,
+    );
+    const nav = screen.getByRole("complementary", { name: "Navegação principal" });
+    expect(within(nav).getByRole("link", { name: "Clientes" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getByRole("link", { name: "Início" })).not.toHaveAttribute("aria-current");
+    fireEvent.click(within(nav).getByRole("link", { name: "Início" }));
+    expect(onNavigate).toHaveBeenCalledWith("/");
+    // Ctrl+clique abre em nova aba: não passa pelo roteador.
+    fireEvent.click(within(nav).getByRole("link", { name: "Início" }), { ctrlKey: true });
+    expect(onNavigate).toHaveBeenCalledTimes(1);
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+    // Dentro da casca, o painel não traz a navegação própria.
+    expect(screen.queryByRole("navigation", { name: "Navegação principal" })).toBeNull();
   });
 
   it("Painel mostra o erro dos pedidos e tenta de novo", () => {

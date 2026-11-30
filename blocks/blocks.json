@@ -2,6 +2,13 @@
   "$comment": "Manifesto dos blocos. A CLI (sonido add) e o servidor MCP leem este arquivo.",
   "blocks": [
     {
+      "name": "app-shell",
+      "title": "Casca de app",
+      "description": "Barra lateral com links, barra do topo e conteúdo. Desktop aberta, tablet só ícones, celular em gaveta; acompanha o redimensionamento.",
+      "file": "AppShell.tsx",
+      "export": "AppShell"
+    },
+    {
       "name": "dashboard",
       "title": "Painel de vendas",
       "description": "Navegação lateral, indicadores, gráfico da semana, tendência e tabela dos últimos pedidos.",
