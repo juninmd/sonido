@@ -1,0 +1,31 @@
+.sn-annotated {
+  min-width: 0;
+  margin: 0;
+  color: var(--sn-color-text);
+  font: var(--sn-text-md) / 1.75 var(--sn-font);
+}
+.sn-annotated__word {
+  display: inline;
+  padding: 2px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--sn-color-accent);
+  font: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.sn-annotated__word:hover {
+  background: color-mix(in srgb, var(--sn-color-accent) 14%, transparent);
+}
+.sn-annotated__word[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--sn-color-accent) 22%, transparent);
+  color: var(--sn-color-text);
+}
+.sn-annotated__panel {
+  display: grid;
+  gap: var(--sn-space-2);
+  min-width: 220px;
+  max-width: 300px;
+}
