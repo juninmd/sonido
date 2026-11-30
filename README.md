@@ -132,6 +132,7 @@ Veja o [catálogo completo](docs/componentes.md), organizado como a barra latera
 | **Navegação**   | `Sidebar` · `CommandPalette` (Ctrl+K) · `Tabs` · `Stepper` · `TreeView` · `Dock`              |
 | **Superfícies** | `Card` · `Dialog` · `Drawer` · `Popover` · `Carousel` · `Lightbox` · `Accordion`              |
 | **Feedback**    | `Toast` empilhado · `Alert` · `DataState` · `Skeleton` · `EmptyState` · `SaveIndicator`       |
+| **Mídia**       | `MediaControls` · `Lyrics` · `Captions` · `AudioClipPlayer`                                   |
 | **Widgets**     | `WeatherSky` · `AlertCard` · `CallCard` · `TimerCard` · `PlayerCard` · `PixCard`              |
 | **Assistente**  | `ThinkingBubble` · `SpeechBubble` · `PresenceOrb` · `RadialMenu` · `EmojiBurst`               |
 

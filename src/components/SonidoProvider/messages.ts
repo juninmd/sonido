@@ -49,6 +49,23 @@ export interface SonidoMessages {
   play: string;
   pause: string;
   resume: string;
+  mute: string;
+  unmute: string;
+  volume: string;
+  seek: string;
+  shuffle: string;
+  repeat: string;
+  captions: string;
+  lyrics: string;
+  earlier: string;
+  later: string;
+  reset: string;
+  flip: string;
+  known: string;
+  learning: string;
+  dayStreak: (n: number) => string;
+  level: string;
+  speed: string;
   timer: string;
   call: string;
   joinedCall: string;
@@ -94,6 +111,9 @@ export interface SonidoMessages {
   pixTitle: string;
   pixTo: string;
   pixKey: string;
+  moveUp: string;
+  moveDown: string;
+  removeItem: string;
   toggleSidebar: string;
   sidebar: string;
   drawerHandle: string;
@@ -169,6 +189,23 @@ export const ptBR: SonidoMessages = {
   play: "Tocar",
   pause: "Pausar",
   resume: "Continuar",
+  mute: "Silenciar",
+  unmute: "Ativar som",
+  volume: "Volume",
+  seek: "Posição",
+  shuffle: "Aleatório",
+  repeat: "Repetir",
+  captions: "Legendas",
+  lyrics: "Letra",
+  earlier: "Antes",
+  later: "Depois",
+  reset: "Zerar",
+  flip: "Virar",
+  known: "Aprendi",
+  learning: "Ainda não",
+  dayStreak: (n) => `${n} dia${n === 1 ? "" : "s"}`,
+  level: "Nível",
+  speed: "Velocidade",
   timer: "Timer",
   call: "Chamada",
   joinedCall: "Entrou na chamada",
@@ -214,6 +251,9 @@ export const ptBR: SonidoMessages = {
   pixTitle: "Pague com Pix",
   pixTo: "Para",
   pixKey: "Chave",
+  moveUp: "Mover para cima",
+  moveDown: "Mover para baixo",
+  removeItem: "Remover",
   toggleSidebar: "Mostrar ou recolher a barra lateral",
   sidebar: "Barra lateral",
   drawerHandle: "Arraste para mudar o tamanho",
@@ -289,6 +329,23 @@ export const en: SonidoMessages = {
   play: "Play",
   pause: "Pause",
   resume: "Resume",
+  mute: "Mute",
+  unmute: "Unmute",
+  volume: "Volume",
+  seek: "Seek",
+  shuffle: "Shuffle",
+  repeat: "Repeat",
+  captions: "Captions",
+  lyrics: "Lyrics",
+  earlier: "Earlier",
+  later: "Later",
+  reset: "Reset",
+  flip: "Flip",
+  known: "Got it",
+  learning: "Still learning",
+  dayStreak: (n) => `${n} day${n === 1 ? "" : "s"}`,
+  level: "Level",
+  speed: "Speed",
   timer: "Timer",
   call: "Call",
   joinedCall: "Joined the call",
@@ -334,6 +391,9 @@ export const en: SonidoMessages = {
   pixTitle: "Pay with Pix",
   pixTo: "To",
   pixKey: "Key",
+  moveUp: "Move up",
+  moveDown: "Move down",
+  removeItem: "Remove",
   toggleSidebar: "Show or collapse the sidebar",
   sidebar: "Sidebar",
   drawerHandle: "Drag to resize",
@@ -409,6 +469,23 @@ export const es: SonidoMessages = {
   play: "Reproducir",
   pause: "Pausar",
   resume: "Continuar",
+  mute: "Silenciar",
+  unmute: "Activar sonido",
+  volume: "Volumen",
+  seek: "Posición",
+  shuffle: "Aleatorio",
+  repeat: "Repetir",
+  captions: "Subtítulos",
+  lyrics: "Letra",
+  earlier: "Antes",
+  later: "Después",
+  reset: "Restablecer",
+  flip: "Girar",
+  known: "Lo sé",
+  learning: "Aún no",
+  dayStreak: (n) => `${n} día${n === 1 ? "" : "s"}`,
+  level: "Nivel",
+  speed: "Velocidad",
   timer: "Temporizador",
   call: "Llamada",
   joinedCall: "Se unió a la llamada",
@@ -454,6 +531,9 @@ export const es: SonidoMessages = {
   pixTitle: "Paga con Pix",
   pixTo: "Para",
   pixKey: "Clave",
+  moveUp: "Mover arriba",
+  moveDown: "Mover abajo",
+  removeItem: "Quitar",
   toggleSidebar: "Mostrar u ocultar la barra lateral",
   sidebar: "Barra lateral",
   drawerHandle: "Arrastra para cambiar el tamaño",
