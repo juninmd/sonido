@@ -49,6 +49,23 @@ export interface SonidoMessages {
   play: string;
   pause: string;
   resume: string;
+  mute: string;
+  unmute: string;
+  volume: string;
+  seek: string;
+  shuffle: string;
+  repeat: string;
+  captions: string;
+  lyrics: string;
+  earlier: string;
+  later: string;
+  reset: string;
+  flip: string;
+  known: string;
+  learning: string;
+  dayStreak: (n: number) => string;
+  level: string;
+  speed: string;
   timer: string;
   call: string;
   joinedCall: string;
@@ -169,6 +186,23 @@ export const ptBR: SonidoMessages = {
   play: "Tocar",
   pause: "Pausar",
   resume: "Continuar",
+  mute: "Silenciar",
+  unmute: "Ativar som",
+  volume: "Volume",
+  seek: "Posição",
+  shuffle: "Aleatório",
+  repeat: "Repetir",
+  captions: "Legendas",
+  lyrics: "Letra",
+  earlier: "Antes",
+  later: "Depois",
+  reset: "Zerar",
+  flip: "Virar",
+  known: "Aprendi",
+  learning: "Ainda não",
+  dayStreak: (n) => `${n} dia${n === 1 ? "" : "s"}`,
+  level: "Nível",
+  speed: "Velocidade",
   timer: "Timer",
   call: "Chamada",
   joinedCall: "Entrou na chamada",
@@ -289,6 +323,23 @@ export const en: SonidoMessages = {
   play: "Play",
   pause: "Pause",
   resume: "Resume",
+  mute: "Mute",
+  unmute: "Unmute",
+  volume: "Volume",
+  seek: "Seek",
+  shuffle: "Shuffle",
+  repeat: "Repeat",
+  captions: "Captions",
+  lyrics: "Lyrics",
+  earlier: "Earlier",
+  later: "Later",
+  reset: "Reset",
+  flip: "Flip",
+  known: "Got it",
+  learning: "Still learning",
+  dayStreak: (n) => `${n} day${n === 1 ? "" : "s"}`,
+  level: "Level",
+  speed: "Speed",
   timer: "Timer",
   call: "Call",
   joinedCall: "Joined the call",
@@ -409,6 +460,23 @@ export const es: SonidoMessages = {
   play: "Reproducir",
   pause: "Pausar",
   resume: "Continuar",
+  mute: "Silenciar",
+  unmute: "Activar sonido",
+  volume: "Volumen",
+  seek: "Posición",
+  shuffle: "Aleatorio",
+  repeat: "Repetir",
+  captions: "Subtítulos",
+  lyrics: "Letra",
+  earlier: "Antes",
+  later: "Después",
+  reset: "Restablecer",
+  flip: "Girar",
+  known: "Lo sé",
+  learning: "Aún no",
+  dayStreak: (n) => `${n} día${n === 1 ? "" : "s"}`,
+  level: "Nivel",
+  speed: "Velocidad",
   timer: "Temporizador",
   call: "Llamada",
   joinedCall: "Se unió a la llamada",
