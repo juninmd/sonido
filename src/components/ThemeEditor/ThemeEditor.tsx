@@ -147,7 +147,7 @@ export function themeEditorVars({ colors: c, radius, font }: ThemeEditorState): 
     "--sn-color-accent-solid": ensureContrast(c.accent, c["on-accent"]),
     "--sn-gradient": `linear-gradient(135deg, ${c.accent}, ${c["accent-2"]})`,
     "--sn-gradient-soft": `linear-gradient(135deg, color-mix(in oklab, ${c.accent} 16%, transparent), transparent)`,
-    "--sn-ring": `0 0 0 4px color-mix(in oklab, ${c["accent-2"]} 30%, transparent)`,
+    "--sn-ring": `0 0 0 2px ${c["accent-2"]}, 0 0 0 5px color-mix(in oklab, ${c["accent-2"]} 30%, transparent)`,
     "--sn-radius-sm": `${Math.round(radius * 0.57)}px`,
     "--sn-radius-control": `${Math.round(radius * 0.86)}px`,
     "--sn-radius": `${radius}px`,

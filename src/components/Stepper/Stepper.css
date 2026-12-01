@@ -53,8 +53,8 @@
   content: "";
   position: absolute;
   top: 15px;
-  right: calc(50% + 22px);
-  left: calc(-50% + 22px);
+  inset-inline-end: calc(50% + 22px);
+  inset-inline-start: calc(-50% + 22px);
   height: 2px;
   border-radius: 2px;
   background: linear-gradient(90deg, var(--sn-color-accent) var(--fill, 0%), var(--sn-color-border) var(--fill, 0%));

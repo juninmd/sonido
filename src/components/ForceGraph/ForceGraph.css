@@ -52,3 +52,28 @@
   height: 8px;
   border-radius: 50%;
 }
+/* Atalhos de teclado para os nós: ocultos até receberem foco, aí aparecem sobre o gráfico. */
+.sn-fgraph__keys {
+  position: absolute;
+  inset-block-end: var(--sn-space-2);
+  inset-inline-start: var(--sn-space-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sn-space-1);
+  max-width: calc(100% - var(--sn-space-4));
+  margin: 0;
+  padding: var(--sn-space-2);
+  list-style: none;
+  border-radius: var(--sn-radius-sm);
+  background: var(--sn-glass-strong);
+}
+.sn-fgraph__keys button {
+  min-height: var(--sn-hit-min);
+  padding: 0 var(--sn-space-2);
+  border: 1px solid var(--sn-color-border);
+  border-radius: var(--sn-radius-xs);
+  background: var(--sn-color-surface);
+  color: var(--sn-color-text);
+  font: 500 var(--sn-text-xs) / 1 var(--sn-font);
+  cursor: pointer;
+}
