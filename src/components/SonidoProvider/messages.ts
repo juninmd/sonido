@@ -140,6 +140,20 @@ export interface SonidoMessages {
   colorSurface: string;
   colorText: string;
   colorOnAccent: string;
+  commandPlaceholder: string;
+  commandEmpty: string;
+  graphEmpty: string;
+  previousImage: string;
+  nextImage: string;
+  toggleOn: string;
+  toggleOff: string;
+  today: string;
+  wordWheelLabel: string;
+  wordWheelEmpty: string;
+  wordWheelPosition: (position: number, total: number) => string;
+  selectedItems: string;
+  emptyTray: string;
+  confirmItems: (n: number) => string;
 }
 
 export const ptBR: SonidoMessages = {
@@ -280,6 +294,20 @@ export const ptBR: SonidoMessages = {
   colorSurface: "Superfície",
   colorText: "Texto",
   colorOnAccent: "Texto sobre ação",
+  commandPlaceholder: "O que você quer fazer?",
+  commandEmpty: "Nenhum comando encontrado.",
+  graphEmpty: "Nada para desenhar ainda.",
+  previousImage: "Imagem anterior",
+  nextImage: "Próxima imagem",
+  toggleOn: "Ativo",
+  toggleOff: "Inativo",
+  today: "hoje",
+  wordWheelLabel: "Roda de palavras",
+  wordWheelEmpty: "Sem itens",
+  wordWheelPosition: (p, n) => `#${p} de ${n}`,
+  selectedItems: "Selecionados",
+  emptyTray: "Nada marcado ainda",
+  confirmItems: (n) => `Confirmar ${n} ${n === 1 ? "item" : "itens"}`,
 };
 
 export const en: SonidoMessages = {
@@ -420,6 +448,20 @@ export const en: SonidoMessages = {
   colorSurface: "Surface",
   colorText: "Text",
   colorOnAccent: "Text on action",
+  commandPlaceholder: "What do you want to do?",
+  commandEmpty: "No command found.",
+  graphEmpty: "Nothing to draw yet.",
+  previousImage: "Previous image",
+  nextImage: "Next image",
+  toggleOn: "On",
+  toggleOff: "Off",
+  today: "today",
+  wordWheelLabel: "Word wheel",
+  wordWheelEmpty: "No items",
+  wordWheelPosition: (p, n) => `#${p} of ${n}`,
+  selectedItems: "Selected",
+  emptyTray: "Nothing selected yet",
+  confirmItems: (n) => `Confirm ${n} ${n === 1 ? "item" : "items"}`,
 };
 
 export const es: SonidoMessages = {
@@ -560,4 +602,18 @@ export const es: SonidoMessages = {
   colorSurface: "Superficie",
   colorText: "Texto",
   colorOnAccent: "Texto sobre acción",
+  commandPlaceholder: "¿Qué quieres hacer?",
+  commandEmpty: "No se encontró ningún comando.",
+  graphEmpty: "Aún no hay nada que dibujar.",
+  previousImage: "Imagen anterior",
+  nextImage: "Imagen siguiente",
+  toggleOn: "Activo",
+  toggleOff: "Inactivo",
+  today: "hoy",
+  wordWheelLabel: "Rueda de palabras",
+  wordWheelEmpty: "Sin elementos",
+  wordWheelPosition: (p, n) => `#${p} de ${n}`,
+  selectedItems: "Seleccionados",
+  emptyTray: "Aún no hay nada marcado",
+  confirmItems: (n) => `Confirmar ${n} ${n === 1 ? "elemento" : "elementos"}`,
 };
