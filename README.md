@@ -113,6 +113,14 @@ export function Licao() {
 }
 ```
 
+**CSS só do que você usa.** O `styles.css` traz os 118 componentes (~35 kB gzip). Para carregar menos, importe a base e cada componente; o arquivo do componente já inclui o que ele usa por dentro (o `PosterCard` leva o `Artwork`, o `Dialog` leva o `Button`):
+
+```tsx
+import "@juninmd/sonido/css/base.css"; // tokens, temas, foco e motion
+import "@juninmd/sonido/css/Button.css";
+import "@juninmd/sonido/css/Card.css";
+```
+
 Coloque `class="sn-body"` no `<body>` para herdar fonte, cor e fundo do tema. O passo a passo para Vite e Next.js está em [Começar](docs/guia/comecar.md).
 
 > [!TIP]

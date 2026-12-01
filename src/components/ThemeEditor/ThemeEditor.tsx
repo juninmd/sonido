@@ -3,6 +3,7 @@ import { cx } from "../../utils/cx";
 import { contrastRatio, ensureContrast } from "../../utils/theme";
 import { useCopy } from "../../utils/useCopy";
 import { useSonido } from "../SonidoProvider";
+import "../Button/Button.css";
 import "./ThemeEditor.css";
 
 export type ThemeBase = "dark" | "light" | "hueco-mundo" | "canto" | "canto-claro" | "dracula" | "glass" | "aurora";

@@ -36,7 +36,7 @@ export function ImageGallery({
               onClick={() => setOpen(i)}
               aria-label={formatThumb(i + 1, images.length, image.alt)}
             >
-              <img src={image.url} alt="" loading="lazy" referrerPolicy="no-referrer" />
+              <img src={image.url} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
             </button>
           </li>
         ))}

@@ -34,7 +34,7 @@ export function Avatar({ name, src, size = 40, status, ring, referrerPolicy, cla
     <span className={cx("sn-avatar", ring && "sn-avatar--ring", className)} style={style}>
       <span className="sn-avatar__img">
         {src && !failed ? (
-          <img src={src} alt={name} referrerPolicy={referrerPolicy} onError={() => setFailed(true)} />
+          <img src={src} alt={name} decoding="async" referrerPolicy={referrerPolicy} onError={() => setFailed(true)} />
         ) : (
           <span role="img" aria-label={name}>
             {initials(name)}

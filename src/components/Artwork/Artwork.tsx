@@ -66,6 +66,7 @@ export function Artwork({
           src={current}
           alt={decorative ? "" : title}
           loading="lazy"
+          decoding="async"
           referrerPolicy={referrerPolicy}
           onLoad={() => setChain((c) => ({ ...c, loaded: true }))}
           onError={() =>
