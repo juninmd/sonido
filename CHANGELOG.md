@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.23.0](https://github.com/juninmd/sonido/compare/v2.22.0...v2.23.0) (2026-12-01)
+
+
+### Features
+
+* **i18n:** rotulos de ARIA de Carousel, Rating, Tray, Sunburst e Treemap no idioma ([#48](https://github.com/juninmd/sonido/issues/48)) ([50bdb24](https://github.com/juninmd/sonido/commit/50bdb244c8ebc880aaa756cee1e3ecae5797de33))
+
 # [2.22.0](https://github.com/juninmd/sonido/compare/v2.21.0...v2.22.0) (2026-12-01)
 
 
