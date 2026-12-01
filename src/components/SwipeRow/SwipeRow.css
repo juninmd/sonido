@@ -1,0 +1,81 @@
+.sn-swipe {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface);
+}
+.sn-swipe__actions {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: flex;
+}
+.sn-swipe__action {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sn-space-1);
+  width: 84px;
+  border: 0;
+  background: color-mix(in srgb, var(--sn-swipe-tone) 26%, var(--sn-color-surface));
+  color: var(--sn-color-text);
+  font: inherit;
+  font-size: var(--sn-text-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+.sn-swipe__action:hover {
+  background: color-mix(in srgb, var(--sn-swipe-tone) 36%, var(--sn-color-surface));
+}
+.sn-swipe__action:focus-visible {
+  outline: 2px solid var(--sn-color-accent-2);
+  outline-offset: -4px;
+}
+.sn-swipe__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sn-space-3);
+  min-height: 60px;
+  padding: var(--sn-space-3);
+  padding-inline-end: var(--sn-space-2);
+  border: 1px solid var(--sn-color-border-soft);
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface-2);
+  touch-action: pan-y;
+  transform: translateX(var(--sn-swipe-dx));
+  transition: transform var(--sn-dur) var(--sn-ease);
+}
+[dir="rtl"] .sn-swipe__row {
+  transform: translateX(calc(var(--sn-swipe-dx) * -1));
+}
+.sn-swipe--dragging .sn-swipe__row {
+  transition: none;
+}
+.sn-swipe__content {
+  flex: 1;
+  min-width: 0;
+}
+.sn-swipe__more {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--sn-hit);
+  height: var(--sn-hit);
+  border: 0;
+  border-radius: var(--sn-radius-control);
+  background: none;
+  color: var(--sn-color-text-dim);
+  cursor: pointer;
+}
+.sn-swipe__more:hover,
+.sn-swipe__more[aria-expanded="true"] {
+  color: var(--sn-color-text);
+  background: var(--sn-color-surface-hover);
+}
+@media (forced-colors: active) {
+  .sn-swipe__action {
+    border-inline-start: 1px solid ButtonText;
+  }
+}

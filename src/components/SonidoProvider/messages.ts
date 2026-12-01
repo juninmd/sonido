@@ -166,6 +166,18 @@ export interface SonidoMessages {
   back: string;
   openItem: string;
   carouselHint: string;
+  mainNav: string;
+  lensLabel: string;
+  lensZoom: (zoom: number) => string;
+  moreActionsFor: (name: string) => string;
+  cardSave: string;
+  cardSkip: string;
+  undo: string;
+  cardSaved: (name: string) => string;
+  cardSkipped: (name: string) => string;
+  cardRestored: (name: string) => string;
+  cardsDone: string;
+  cardsHint: string;
 }
 
 export const ptBR: SonidoMessages = {
@@ -332,6 +344,18 @@ export const ptBR: SonidoMessages = {
   back: "Voltar",
   openItem: "abrir",
   carouselHint: "Use as setas para navegar",
+  mainNav: "Principal",
+  lensLabel: "Lupa. Arraste ou use as setas para mover; + e − mudam o zoom.",
+  lensZoom: (zoom) => `Zoom ${zoom}x`,
+  moreActionsFor: (name) => `Mais ações para ${name}`,
+  cardSave: "Salvar",
+  cardSkip: "Pular",
+  undo: "Desfazer",
+  cardSaved: (name) => `Salvo: ${name}`,
+  cardSkipped: (name) => `Pulado: ${name}`,
+  cardRestored: (name) => `Voltou: ${name}`,
+  cardsDone: "Você viu todos os cartões.",
+  cardsHint: "Use os botões ou as setas esquerda e direita com o cartão em foco.",
 };
 
 export const en: SonidoMessages = {
@@ -498,6 +522,18 @@ export const en: SonidoMessages = {
   back: "Back",
   openItem: "open",
   carouselHint: "Use the arrow keys to scroll",
+  mainNav: "Main",
+  lensLabel: "Magnifier. Drag or use the arrow keys to move; + and − change the zoom.",
+  lensZoom: (zoom) => `Zoom ${zoom}x`,
+  moreActionsFor: (name) => `More actions for ${name}`,
+  cardSave: "Save",
+  cardSkip: "Skip",
+  undo: "Undo",
+  cardSaved: (name) => `Saved: ${name}`,
+  cardSkipped: (name) => `Skipped: ${name}`,
+  cardRestored: (name) => `Restored: ${name}`,
+  cardsDone: "You have seen every card.",
+  cardsHint: "Use the buttons, or the left and right arrow keys while the card has focus.",
 };
 
 export const es: SonidoMessages = {
@@ -664,4 +700,16 @@ export const es: SonidoMessages = {
   back: "Volver",
   openItem: "abrir",
   carouselHint: "Usa las flechas para navegar",
+  mainNav: "Principal",
+  lensLabel: "Lupa. Arrastra o usa las flechas para moverla; + y − cambian el zoom.",
+  lensZoom: (zoom) => `Zoom ${zoom}x`,
+  moreActionsFor: (name) => `Más acciones para ${name}`,
+  cardSave: "Guardar",
+  cardSkip: "Omitir",
+  undo: "Deshacer",
+  cardSaved: (name) => `Guardado: ${name}`,
+  cardSkipped: (name) => `Omitido: ${name}`,
+  cardRestored: (name) => `Recuperado: ${name}`,
+  cardsDone: "Ya viste todas las tarjetas.",
+  cardsHint: "Usa los botones, o las flechas izquierda y derecha con la tarjeta enfocada.",
 };

@@ -1,0 +1,53 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { LiveExample } from "../../.storybook/live";
+import { Surface } from "../index";
+
+const code = `function Demo() {
+  return (
+    <Grid min="160px" gap="sm">
+      <Surface depth="raised">
+        <Stack gap="xs">
+          <Text weight="strong">raised</Text>
+          <Text size="xs" tone="dim">Cartões e menus sobre o fundo</Text>
+        </Stack>
+      </Surface>
+      <Surface depth="flat">
+        <Stack gap="xs">
+          <Text weight="strong">flat</Text>
+          <Text size="xs" tone="dim">Barras e faixas</Text>
+        </Stack>
+      </Surface>
+      <Surface depth="recessed">
+        <Stack gap="xs">
+          <Text weight="strong">recessed</Text>
+          <Text size="xs" tone="dim">Campos e poços de dados</Text>
+        </Stack>
+      </Surface>
+      <Surface depth="raised" tone="aqua">
+        <Stack gap="xs">
+          <Text weight="strong">tone="aqua"</Text>
+          <Text size="xs" tone="dim">Tinta funcional: progresso</Text>
+        </Stack>
+      </Surface>
+    </Grid>
+  );
+}
+
+render(<Demo />);
+`;
+
+const meta: Meta<typeof Surface> = {
+  title: "Superfícies/Surface",
+  component: Surface,
+  parameters: {
+    sonido: { code },
+    docs: {
+      description: {
+        component: `Material de vidro do Sonido como bloco simples. \`raised\` flutua, \`flat\` é vidro sem sombra e \`recessed\` afunda, para campos e áreas de leitura. Com transparência reduzida vira superfície opaca.`,
+      },
+    },
+  },
+};
+export default meta;
+
+export const Exemplo: StoryObj<typeof Surface> = { render: () => <LiveExample code={code} /> };
