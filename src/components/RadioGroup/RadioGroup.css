@@ -63,3 +63,9 @@
     linear-gradient(var(--sn-color-surface), var(--sn-color-surface)) padding-box,
     var(--sn-gradient-soft);
 }
+.sn-radio-group__error {
+  margin: 0;
+  font-size: var(--sn-text-xs);
+  font-weight: 600;
+  color: var(--sn-color-danger);
+}
