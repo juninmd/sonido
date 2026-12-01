@@ -7,6 +7,7 @@ import {
   Duel,
   ForceGraph,
   LiveBadge,
+  Odometer,
   Pagination,
   ScanProgress,
   SearchField,
@@ -68,6 +69,7 @@ describe("textos internos", () => {
         <WordWheel items={[]} />
         <Tray items={[]} />
         <WeekStrip value={null} onChange={() => {}} label="Next 7 days" />
+        <Odometer value={1234} />
       </SonidoProvider>,
     );
     expect(screen.getByText("Nothing to draw yet.")).toBeInTheDocument();
@@ -76,6 +78,7 @@ describe("textos internos", () => {
     expect(screen.getByText("Selected")).toBeInTheDocument();
     expect(screen.getByText("Nothing selected yet")).toBeInTheDocument();
     expect(screen.getByText("today")).toBeInTheDocument();
+    expect(screen.getByLabelText("1,234")).toBeInTheDocument();
   });
 
   it("prop explícita vence o texto do provider", () => {

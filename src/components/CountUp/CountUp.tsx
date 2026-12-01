@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "../../utils/useReducedMotion";
+import { useSonido } from "../SonidoProvider";
 
 export interface CountUpProps {
   value: number;
   /** Duração em ms. */
   duration?: number;
-  /** Formatação final (padrão: Intl pt-BR). */
+  /** Formatação final (padrão: `Intl` no locale do provider). */
   format?: (n: number) => string;
+  /** Locale de formatação. Padrão: o do `SonidoProvider`. */
   locale?: string;
   className?: string;
 }
@@ -14,7 +16,9 @@ export interface CountUpProps {
 const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t));
 
 /** Número que anima até o valor (rAF, easeOutExpo). Instantâneo com reduced-motion. */
-export function CountUp({ value, duration = 900, format, locale = "pt-BR", className }: CountUpProps) {
+export function CountUp({ value, duration = 900, format, locale: localeProp, className }: CountUpProps) {
+  const { locale: ctxLocale } = useSonido();
+  const locale = localeProp ?? ctxLocale;
   const reduced = useReducedMotion();
   const [shown, setShown] = useState(reduced ? value : 0);
   const from = useRef(shown);
