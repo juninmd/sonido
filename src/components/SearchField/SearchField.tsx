@@ -25,11 +25,13 @@ export function SearchField({
   clearLabel: clearLabelProp,
   className,
   onKeyDown,
+  id: idProp,
   ...rest
 }: SearchFieldProps) {
   const { messages: msg } = useSonido();
   const clearLabel = clearLabelProp ?? msg.clearSearch;
-  const id = useId();
+  const auto = useId();
+  const id = idProp ?? auto;
   const key = (e: KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(e);
     if (e.key === "Escape" && value) {

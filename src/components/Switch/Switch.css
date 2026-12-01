@@ -59,3 +59,12 @@
   font-size: var(--sn-text-xs);
   color: var(--sn-color-text-dim);
 }
+.sn-switch__error {
+  font-size: var(--sn-text-xs);
+  font-weight: 600;
+  color: var(--sn-color-danger);
+}
+.sn-switch:has(.sn-switch__input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

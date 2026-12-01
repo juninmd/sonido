@@ -26,6 +26,7 @@ const code = `function Demo() {
           { value: "free", label: "Grátis", description: "1 perfil" },
           { value: "pro", label: "Pro", description: "Perfis ilimitados" },
         ]}
+        error="Escolha um plano para continuar."
       />
     </Grid>
   );

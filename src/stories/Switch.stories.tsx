@@ -14,6 +14,12 @@ const code = `function Demo() {
         description="Toca um efeito ao acertar um exercício."
       />
       <Switch checked={checked2} onChange={setChecked2} label="Modo TV" />
+      <Switch
+        checked={false}
+        onChange={() => {}}
+        label="Compartilhar progresso"
+        error="Conecte uma conta para compartilhar."
+      />
     </Stack>
   );
 }
