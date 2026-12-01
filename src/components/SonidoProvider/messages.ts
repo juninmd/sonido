@@ -127,19 +127,6 @@ export interface SonidoMessages {
   all: string;
   clearSelection: string;
   themeColors: string;
-  themeRadius: string;
-  themeHeadingFont: string;
-  themeApply: string;
-  themeReset: string;
-  themePreview: string;
-  colorAccent: string;
-  colorFocus: string;
-  colorProgress: string;
-  colorHighlight: string;
-  colorBg: string;
-  colorSurface: string;
-  colorText: string;
-  colorOnAccent: string;
   commandPlaceholder: string;
   commandEmpty: string;
   graphEmpty: string;
@@ -154,6 +141,19 @@ export interface SonidoMessages {
   selectedItems: string;
   emptyTray: string;
   confirmItems: (n: number) => string;
+  themeRadius: string;
+  themeHeadingFont: string;
+  themeApply: string;
+  themeReset: string;
+  themePreview: string;
+  colorAccent: string;
+  colorFocus: string;
+  colorProgress: string;
+  colorHighlight: string;
+  colorBg: string;
+  colorSurface: string;
+  colorText: string;
+  colorOnAccent: string;
 }
 
 export const ptBR: SonidoMessages = {
@@ -281,19 +281,6 @@ export const ptBR: SonidoMessages = {
   all: "Todos",
   clearSelection: "Limpar seleção",
   themeColors: "Cores",
-  themeRadius: "Raio",
-  themeHeadingFont: "Fonte de títulos",
-  themeApply: "Aplicar na página",
-  themeReset: "Restaurar",
-  themePreview: "Prévia ao vivo",
-  colorAccent: "Ação",
-  colorFocus: "Foco",
-  colorProgress: "Progresso",
-  colorHighlight: "Destaque",
-  colorBg: "Fundo",
-  colorSurface: "Superfície",
-  colorText: "Texto",
-  colorOnAccent: "Texto sobre ação",
   commandPlaceholder: "O que você quer fazer?",
   commandEmpty: "Nenhum comando encontrado.",
   graphEmpty: "Nada para desenhar ainda.",
@@ -308,6 +295,19 @@ export const ptBR: SonidoMessages = {
   selectedItems: "Selecionados",
   emptyTray: "Nada marcado ainda",
   confirmItems: (n) => `Confirmar ${n} ${n === 1 ? "item" : "itens"}`,
+  themeRadius: "Raio",
+  themeHeadingFont: "Fonte de títulos",
+  themeApply: "Aplicar na página",
+  themeReset: "Restaurar",
+  themePreview: "Prévia ao vivo",
+  colorAccent: "Ação",
+  colorFocus: "Foco",
+  colorProgress: "Progresso",
+  colorHighlight: "Destaque",
+  colorBg: "Fundo",
+  colorSurface: "Superfície",
+  colorText: "Texto",
+  colorOnAccent: "Texto sobre ação",
 };
 
 export const en: SonidoMessages = {
@@ -435,19 +435,6 @@ export const en: SonidoMessages = {
   all: "All",
   clearSelection: "Clear selection",
   themeColors: "Colors",
-  themeRadius: "Radius",
-  themeHeadingFont: "Heading font",
-  themeApply: "Apply to page",
-  themeReset: "Reset",
-  themePreview: "Live preview",
-  colorAccent: "Action",
-  colorFocus: "Focus",
-  colorProgress: "Progress",
-  colorHighlight: "Highlight",
-  colorBg: "Background",
-  colorSurface: "Surface",
-  colorText: "Text",
-  colorOnAccent: "Text on action",
   commandPlaceholder: "What do you want to do?",
   commandEmpty: "No command found.",
   graphEmpty: "Nothing to draw yet.",
@@ -462,6 +449,19 @@ export const en: SonidoMessages = {
   selectedItems: "Selected",
   emptyTray: "Nothing selected yet",
   confirmItems: (n) => `Confirm ${n} ${n === 1 ? "item" : "items"}`,
+  themeRadius: "Radius",
+  themeHeadingFont: "Heading font",
+  themeApply: "Apply to page",
+  themeReset: "Reset",
+  themePreview: "Live preview",
+  colorAccent: "Action",
+  colorFocus: "Focus",
+  colorProgress: "Progress",
+  colorHighlight: "Highlight",
+  colorBg: "Background",
+  colorSurface: "Surface",
+  colorText: "Text",
+  colorOnAccent: "Text on action",
 };
 
 export const es: SonidoMessages = {
@@ -589,19 +589,6 @@ export const es: SonidoMessages = {
   all: "Todos",
   clearSelection: "Limpiar selección",
   themeColors: "Colores",
-  themeRadius: "Radio",
-  themeHeadingFont: "Fuente de títulos",
-  themeApply: "Aplicar a la página",
-  themeReset: "Restablecer",
-  themePreview: "Vista previa",
-  colorAccent: "Acción",
-  colorFocus: "Foco",
-  colorProgress: "Progreso",
-  colorHighlight: "Destacado",
-  colorBg: "Fondo",
-  colorSurface: "Superficie",
-  colorText: "Texto",
-  colorOnAccent: "Texto sobre acción",
   commandPlaceholder: "¿Qué quieres hacer?",
   commandEmpty: "No se encontró ningún comando.",
   graphEmpty: "Aún no hay nada que dibujar.",
@@ -616,4 +603,17 @@ export const es: SonidoMessages = {
   selectedItems: "Seleccionados",
   emptyTray: "Aún no hay nada marcado",
   confirmItems: (n) => `Confirmar ${n} ${n === 1 ? "elemento" : "elementos"}`,
+  themeRadius: "Radio",
+  themeHeadingFont: "Fuente de títulos",
+  themeApply: "Aplicar a la página",
+  themeReset: "Restablecer",
+  themePreview: "Vista previa",
+  colorAccent: "Acción",
+  colorFocus: "Foco",
+  colorProgress: "Progreso",
+  colorHighlight: "Destacado",
+  colorBg: "Fondo",
+  colorSurface: "Superficie",
+  colorText: "Texto",
+  colorOnAccent: "Texto sobre acción",
 };
