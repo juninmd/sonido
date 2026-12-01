@@ -15,7 +15,8 @@ const KB = 1024;
 const BUDGET = {
   // 80 kB: +MediaControls, Lyrics, Captions e AudioClipPlayer (onda 1), com os ícones do transporte.
   // 82 kB: +ActivityCalendar, SortableList, KeyValueList e AnnotatedText (#41), somados à onda de mídia (#39).
-  "dist/index.js": 82 * KB,
+  // 83 kB: +i18n de PresenceOrb, SaveIndicator e ScanProgress (#52): 433 testes e ~0,2 kB de mensagens.
+  "dist/index.js": 83 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   "dist/sonido.css": 35 * KB,
   "dist/tokens.css": 6 * KB,
