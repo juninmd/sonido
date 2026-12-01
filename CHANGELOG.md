@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.27.0](https://github.com/juninmd/sonido/compare/v2.26.0...v2.27.0) (2026-12-01)
+
+
+### Features
+
+* **i18n:** estado do orbe, do salvamento e da varredura no idioma ([#52](https://github.com/juninmd/sonido/issues/52)) ([afa6a18](https://github.com/juninmd/sonido/commit/afa6a18caeae3bf9599fe8a82c0db766cc219528))
+
 # [2.26.0](https://github.com/juninmd/sonido/compare/v2.25.0...v2.26.0) (2026-12-01)
 
 
