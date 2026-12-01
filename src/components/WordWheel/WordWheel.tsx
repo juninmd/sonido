@@ -12,6 +12,7 @@ import {
 import { cx } from "../../utils/cx";
 import { toneVar } from "../../utils/tone";
 import { useReducedMotion } from "../../utils/useReducedMotion";
+import { useSonido } from "../SonidoProvider";
 import {
   clockwiseOrder,
   distanceFromTop,
@@ -60,11 +61,15 @@ export function WordWheel({
   onFocusChange,
   onActivate,
   max = 24,
-  label = "Roda de palavras",
-  emptyLabel = "Sem itens",
-  formatPosition = (p, n) => `#${p} de ${n}`,
+  label,
+  emptyLabel,
+  formatPosition,
   className,
 }: WordWheelProps) {
+  const { messages } = useSonido();
+  const wheelLabel = label ?? messages.wordWheelLabel;
+  const empty = emptyLabel ?? messages.wordWheelEmpty;
+  const position = formatPosition ?? messages.wordWheelPosition;
   const words = useMemo(() => layoutWheel(items, max), [items, max]);
   const order = useMemo(() => clockwiseOrder(words), [words]);
   const reduced = useReducedMotion();
@@ -225,7 +230,7 @@ export function WordWheel({
       ref={boxRef}
       className={cx("sn-wheel", className)}
       role="listbox"
-      aria-label={label}
+      aria-label={wheelLabel}
       aria-activedescendant={current ? `${uid}-${focus}` : undefined}
       tabIndex={0}
       onKeyDown={onKeyDown}
@@ -269,11 +274,11 @@ export function WordWheel({
       <div className="sn-wheel__hub" aria-hidden>
         {current ? (
           <>
-            <small>{formatPosition(focus + 1, words.length)}</small>
+            <small>{position(focus + 1, words.length)}</small>
             <b key={current.item.id}>{titleCase(current.item.label)}</b>
           </>
         ) : (
-          <small>{emptyLabel}</small>
+          <small>{empty}</small>
         )}
       </div>
     </div>

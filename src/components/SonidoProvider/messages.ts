@@ -127,6 +127,20 @@ export interface SonidoMessages {
   all: string;
   clearSelection: string;
   themeColors: string;
+  commandPlaceholder: string;
+  commandEmpty: string;
+  graphEmpty: string;
+  previousImage: string;
+  nextImage: string;
+  toggleOn: string;
+  toggleOff: string;
+  today: string;
+  wordWheelLabel: string;
+  wordWheelEmpty: string;
+  wordWheelPosition: (position: number, total: number) => string;
+  selectedItems: string;
+  emptyTray: string;
+  confirmItems: (n: number) => string;
   themeRadius: string;
   themeHeadingFont: string;
   themeApply: string;
@@ -267,6 +281,20 @@ export const ptBR: SonidoMessages = {
   all: "Todos",
   clearSelection: "Limpar seleção",
   themeColors: "Cores",
+  commandPlaceholder: "O que você quer fazer?",
+  commandEmpty: "Nenhum comando encontrado.",
+  graphEmpty: "Nada para desenhar ainda.",
+  previousImage: "Imagem anterior",
+  nextImage: "Próxima imagem",
+  toggleOn: "Ativo",
+  toggleOff: "Inativo",
+  today: "hoje",
+  wordWheelLabel: "Roda de palavras",
+  wordWheelEmpty: "Sem itens",
+  wordWheelPosition: (p, n) => `#${p} de ${n}`,
+  selectedItems: "Selecionados",
+  emptyTray: "Nada marcado ainda",
+  confirmItems: (n) => `Confirmar ${n} ${n === 1 ? "item" : "itens"}`,
   themeRadius: "Raio",
   themeHeadingFont: "Fonte de títulos",
   themeApply: "Aplicar na página",
@@ -407,6 +435,20 @@ export const en: SonidoMessages = {
   all: "All",
   clearSelection: "Clear selection",
   themeColors: "Colors",
+  commandPlaceholder: "What do you want to do?",
+  commandEmpty: "No command found.",
+  graphEmpty: "Nothing to draw yet.",
+  previousImage: "Previous image",
+  nextImage: "Next image",
+  toggleOn: "On",
+  toggleOff: "Off",
+  today: "today",
+  wordWheelLabel: "Word wheel",
+  wordWheelEmpty: "No items",
+  wordWheelPosition: (p, n) => `#${p} of ${n}`,
+  selectedItems: "Selected",
+  emptyTray: "Nothing selected yet",
+  confirmItems: (n) => `Confirm ${n} ${n === 1 ? "item" : "items"}`,
   themeRadius: "Radius",
   themeHeadingFont: "Heading font",
   themeApply: "Apply to page",
@@ -547,6 +589,20 @@ export const es: SonidoMessages = {
   all: "Todos",
   clearSelection: "Limpiar selección",
   themeColors: "Colores",
+  commandPlaceholder: "¿Qué quieres hacer?",
+  commandEmpty: "No se encontró ningún comando.",
+  graphEmpty: "Aún no hay nada que dibujar.",
+  previousImage: "Imagen anterior",
+  nextImage: "Imagen siguiente",
+  toggleOn: "Activo",
+  toggleOff: "Inactivo",
+  today: "hoy",
+  wordWheelLabel: "Rueda de palabras",
+  wordWheelEmpty: "Sin elementos",
+  wordWheelPosition: (p, n) => `#${p} de ${n}`,
+  selectedItems: "Seleccionados",
+  emptyTray: "Aún no hay nada marcado",
+  confirmItems: (n) => `Confirmar ${n} ${n === 1 ? "elemento" : "elementos"}`,
   themeRadius: "Radio",
   themeHeadingFont: "Fuente de títulos",
   themeApply: "Aplicar a la página",
