@@ -61,6 +61,7 @@ function DialogClassic({
   const ref = useRef<HTMLDialogElement>(null);
   const { messages } = useSonido();
   const titleId = useId();
+  const descId = useId();
   const [inner, setInner] = useState(defaultOpen);
   const isOpen = open ?? inner;
 
@@ -86,6 +87,7 @@ function DialogClassic({
       ref={ref}
       className={cx("sn-dialog", `sn-dialog--${variant}`, className)}
       aria-labelledby={titleId}
+      aria-describedby={description ? descId : undefined}
       onCancel={(e) => {
         e.preventDefault();
         setOpen(false);
@@ -105,7 +107,11 @@ function DialogClassic({
             </svg>
           </button>
         </header>
-        {description && <p className="sn-dialog__desc">{description}</p>}
+        {description && (
+          <p id={descId} className="sn-dialog__desc">
+            {description}
+          </p>
+        )}
         {children && <div className="sn-dialog__body">{children}</div>}
         {footer && <footer className="sn-dialog__footer">{footer}</footer>}
       </div>

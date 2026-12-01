@@ -34,6 +34,10 @@
 .sn-table__row--click {
   cursor: pointer;
 }
+.sn-table__row--click:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--sn-color-accent-2);
+}
 .sn-table__cell--start {
   text-align: start;
 }

@@ -23,6 +23,7 @@ interface DrawerCtx {
   snap: number;
   setSnap: (i: number) => void;
   titleId: string;
+  descId: string;
   responsive: boolean;
   portal: boolean;
 }
@@ -72,6 +73,7 @@ function DrawerRoot({
   const [snap, setSnapState] = useState(defaultSnap);
   const isOpen = open ?? inner;
   const titleId = useId();
+  const descId = useId();
   const setOpen = useCallback(
     (v: boolean) => {
       if (open === undefined) setInner(v);
@@ -88,7 +90,7 @@ function DrawerRoot({
     [onSnapChange],
   );
   return (
-    <Ctx.Provider value={{ open: isOpen, setOpen, snapPoints, snap, setSnap, titleId, responsive, portal }}>
+    <Ctx.Provider value={{ open: isOpen, setOpen, snapPoints, snap, setSnap, titleId, descId, responsive, portal }}>
       {children}
     </Ctx.Provider>
   );
@@ -189,6 +191,7 @@ function DrawerContent({ className, children, ...rest }: HTMLAttributes<HTMLDivE
       ref={ref}
       className={cx("sn-drawer", c.responsive && "sn-drawer--responsive", className)}
       aria-labelledby={c.titleId}
+      aria-describedby={c.descId}
       onCancel={(e) => {
         e.preventDefault();
         c.setOpen(false);
@@ -240,7 +243,8 @@ function DrawerTitle({ className, ...rest }: HTMLAttributes<HTMLHeadingElement>)
   return <h2 id={c.titleId} className={cx("sn-drawer__title", className)} {...rest} />;
 }
 function DrawerDescription({ className, ...rest }: HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cx("sn-drawer__desc", className)} {...rest} />;
+  const c = useDrawer("Drawer.Description");
+  return <p id={c.descId} className={cx("sn-drawer__desc", className)} {...rest} />;
 }
 
 export const Drawer = /* @__PURE__ */ Object.assign(DrawerRoot, {
