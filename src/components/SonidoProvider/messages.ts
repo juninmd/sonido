@@ -119,6 +119,11 @@ export interface SonidoMessages {
   drawerHandle: string;
   selectAll: string;
   selectRow: (name: string) => string;
+  statusOnline: string;
+  statusAway: string;
+  statusBusy: string;
+  statusOffline: string;
+  moreAvatars: (n: number) => string;
   columns: string;
   rowsPerPage: string;
   rowsSelected: (n: number) => string;
@@ -273,6 +278,11 @@ export const ptBR: SonidoMessages = {
   drawerHandle: "Arraste para mudar o tamanho",
   selectAll: "Selecionar todas as linhas da página",
   selectRow: (name) => `Selecionar ${name}`,
+  statusOnline: "disponível",
+  statusAway: "ausente",
+  statusBusy: "ocupado",
+  statusOffline: "offline",
+  moreAvatars: (n) => (n === 1 ? "1 pessoa a mais" : `${n} pessoas a mais`),
   columns: "Colunas",
   rowsPerPage: "Por página",
   rowsSelected: (n) => (n === 1 ? "1 selecionada" : `${n} selecionadas`),
@@ -427,6 +437,11 @@ export const en: SonidoMessages = {
   drawerHandle: "Drag to resize",
   selectAll: "Select all rows on this page",
   selectRow: (name) => `Select ${name}`,
+  statusOnline: "online",
+  statusAway: "away",
+  statusBusy: "busy",
+  statusOffline: "offline",
+  moreAvatars: (n) => (n === 1 ? "1 more person" : `${n} more people`),
   columns: "Columns",
   rowsPerPage: "Per page",
   rowsSelected: (n) => (n === 1 ? "1 selected" : `${n} selected`),
@@ -581,6 +596,11 @@ export const es: SonidoMessages = {
   drawerHandle: "Arrastra para cambiar el tamaño",
   selectAll: "Seleccionar todas las filas de la página",
   selectRow: (name) => `Seleccionar ${name}`,
+  statusOnline: "en línea",
+  statusAway: "ausente",
+  statusBusy: "ocupado",
+  statusOffline: "desconectado",
+  moreAvatars: (n) => (n === 1 ? "1 persona más" : `${n} personas más`),
   columns: "Columnas",
   rowsPerPage: "Por página",
   rowsSelected: (n) => (n === 1 ? "1 seleccionada" : `${n} seleccionadas`),
