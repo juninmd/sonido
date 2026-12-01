@@ -111,6 +111,14 @@ export function App() {
 }
 ```
 
+**Only the CSS you use.** `styles.css` ships all 118 components (~35 kB gzip). To load less, import the base and each component; a component file already includes what it uses inside (`PosterCard` brings `Artwork`, `Dialog` brings `Button`):
+
+```tsx
+import "@juninmd/sonido/css/base.css"; // tokens, themes, focus and motion
+import "@juninmd/sonido/css/Button.css";
+import "@juninmd/sonido/css/Card.css";
+```
+
 Add `class="sn-body"` to `<body>` to inherit the theme's font, color and background.
 
 > [!TIP]

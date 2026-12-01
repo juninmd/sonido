@@ -14,6 +14,8 @@ import { createPortal } from "react-dom";
 import { cx } from "../../utils/cx";
 import { Slot } from "../../utils/Slot";
 import { useSonido } from "../SonidoProvider";
+// Os botões de rodapé usam as classes do Button sem importar o componente.
+import "../Button/Button.css";
 import "./Drawer.css";
 
 interface DrawerCtx {

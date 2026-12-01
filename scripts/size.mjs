@@ -20,6 +20,8 @@ const BUDGET = {
   "dist/sonido.css": 35 * KB,
   "dist/tokens.css": 6 * KB,
   "só o Button (JS no app)": 4 * KB,
+  // CSS por componente: base (tokens + base + motion) + Button, no lugar do styles.css inteiro.
+  "só o Button (CSS no app)": 6 * KB,
 };
 
 const gz = (buf) => gzipSync(buf, { level: 9 }).length;
@@ -27,6 +29,10 @@ const sizes = {};
 for (const f of ["dist/index.js", "dist/sonido.css", "dist/tokens.css"]) sizes[f] = gz(readFileSync(join(ROOT, f)));
 
 // App mínimo que importa só o Button: o resto da biblioteca precisa sumir do bundle.
+sizes["só o Button (CSS no app)"] = gz(
+  Buffer.concat(["dist/css/base.css", "dist/css/Button.css"].map((f) => readFileSync(join(ROOT, f)))),
+);
+
 const dir = mkdtempSync(join(tmpdir(), "sonido-size-"));
 try {
   writeFileSync(

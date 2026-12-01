@@ -59,6 +59,7 @@
     },
     "./styles.css": "./dist/sonido.css",
     "./tokens.css": "./dist/tokens.css",
+    "./css/*": "./dist/css/*",
     "./tokens": {
       "types": "./dist/tokens/index.d.ts",
       "import": "./dist/tokens.js",
@@ -84,7 +85,7 @@
   },
   "scripts": {
     "dev": "storybook dev -p 6006",
-    "build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-tokens.mjs && node scripts/build-tokens.mjs && node scripts/build-registry.mjs",
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-tokens.mjs && node scripts/build-tokens.mjs && node scripts/build-css.mjs && node scripts/build-registry.mjs",
     "build:docs": "node scripts/build-registry.mjs && storybook build -o storybook-static",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
@@ -129,6 +130,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "husky": "^9.1.7",
     "jsdom": "^31.0.1",
+    "lightningcss": "^1.33.0",
     "prettier": "^3.10.1",
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",

@@ -463,3 +463,13 @@
     --sn-color-border: var(--sn-color-text-faint);
   }
 }
+
+/* Transparência reduzida (Media Queries 5): vidro vira superfície opaca, sem desfoque. */
+@media (prefers-reduced-transparency: reduce) {
+  html:root,
+  html:root[data-theme] {
+    --sn-glass: var(--sn-color-surface);
+    --sn-glass-strong: var(--sn-color-surface);
+    --sn-blur: 0px;
+  }
+}

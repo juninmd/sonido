@@ -61,3 +61,10 @@ table.sn-visually-hidden td {
   white-space: nowrap;
   border: 0;
 }
+
+/* Transparência reduzida: tira o desfoque de fundo (painéis já ficam opacos pelos tokens). */
+@media (prefers-reduced-transparency: reduce) {
+  :is([class^="sn-"], [class*=" sn-"]) {
+    backdrop-filter: none !important;
+  }
+}
