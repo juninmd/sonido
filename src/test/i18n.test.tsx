@@ -3,7 +3,18 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Duel, LiveBadge, Pagination, ScanProgress, SearchField, SonidoProvider, Stepper, Switch } from "..";
+import {
+  Avatar,
+  AvatarGroup,
+  Duel,
+  LiveBadge,
+  Pagination,
+  ScanProgress,
+  SearchField,
+  SonidoProvider,
+  Stepper,
+  Switch,
+} from "..";
 import { en, es, ptBR } from "../components/SonidoProvider";
 
 describe("textos internos", () => {
@@ -44,6 +55,21 @@ describe("textos internos", () => {
     expect(screen.getByText("Ana leads by 2")).toBeInTheDocument();
     expect(screen.getByText("(done)", { exact: false })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Scan again" })).toBeInTheDocument();
+  });
+
+  it("status do Avatar e contador do AvatarGroup seguem o idioma", () => {
+    render(
+      <SonidoProvider locale="en-US">
+        <Avatar name="Ana Lima" status="away" />
+        <AvatarGroup max={1}>
+          <Avatar name="Ana Lima" />
+          <Avatar name="Bruno Reis" />
+          <Avatar name="Caio Souza" />
+        </AvatarGroup>
+      </SonidoProvider>,
+    );
+    expect(screen.getByText("away")).toBeInTheDocument();
+    expect(screen.getByText("2 more people")).toBeInTheDocument();
   });
 
   it("prop explícita vence o texto do provider", () => {
