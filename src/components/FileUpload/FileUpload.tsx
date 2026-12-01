@@ -15,6 +15,8 @@ export interface FileUploadProps {
   /** Tamanho máximo por arquivo, em bytes. Os maiores são recusados com aviso. */
   maxSize?: number;
   hint?: ReactNode;
+  /** Erro de validação externo: marca `aria-invalid` e entra em `aria-describedby`. */
+  error?: string;
   disabled?: boolean;
   className?: string;
 }
@@ -28,10 +30,14 @@ export function FileUpload({
   multiple = true,
   maxSize,
   hint,
+  error,
   disabled,
   className,
 }: FileUploadProps) {
   const id = useId();
+  const labelId = `${id}-label`;
+  const hintId = `${id}-hint`;
+  const errorId = `${id}-error`;
   const { locale, messages } = useSonido();
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
@@ -72,11 +78,17 @@ export function FileUpload({
             strokeLinejoin="round"
           />
         </svg>
-        <span className="sn-upload__label">{label}</span>
+        <span id={labelId} className="sn-upload__label">
+          {label}
+        </span>
         <span className="sn-upload__hint">
           {messages.dropFiles} {messages.browseFiles}
         </span>
-        {hint && <span className="sn-upload__hint">{hint}</span>}
+        {hint && (
+          <span id={hintId} className="sn-upload__hint">
+            {hint}
+          </span>
+        )}
         <input
           ref={input}
           id={id}
@@ -85,12 +97,20 @@ export function FileUpload({
           accept={accept}
           multiple={multiple}
           disabled={disabled}
+          aria-invalid={error ? true : undefined}
+          aria-labelledby={labelId}
+          aria-describedby={[hint && hintId, error && errorId].filter(Boolean).join(" ") || undefined}
           onChange={(e) => {
             add(e.target.files);
             e.target.value = "";
           }}
         />
       </label>
+      {error && (
+        <p id={errorId} className="sn-upload__error">
+          {error}
+        </p>
+      )}
       {rejected.length > 0 && (
         <p className="sn-upload__error" role="alert">
           {rejected.join(" · ")}

@@ -1,6 +1,7 @@
 import { type CSSProperties, type HTMLAttributeReferrerPolicy, type ReactNode, useState } from "react";
 import { cx } from "../../utils/cx";
 import { hueFrom, initials } from "../../utils/hue";
+import { useSonido } from "../SonidoProvider";
 import "./Avatar.css";
 
 export interface AvatarProps {
@@ -16,12 +17,19 @@ export interface AvatarProps {
   className?: string;
 }
 
-const STATUS_LABEL = { online: "online", away: "ausente", busy: "ocupado", offline: "offline" };
+const STATUS_LABEL = {
+  online: "statusOnline",
+  away: "statusAway",
+  busy: "statusBusy",
+  offline: "statusOffline",
+} as const;
 
 /** Foto ou iniciais com cor estável derivada do nome. */
 export function Avatar({ name, src, size = 40, status, ring, referrerPolicy, className }: AvatarProps) {
+  const { messages } = useSonido();
   const [failed, setFailed] = useState(false);
   const style = { "--sn-av-size": `${size}px`, "--sn-av-h": hueFrom(name) } as CSSProperties;
+  const statusLabel = status ? messages[STATUS_LABEL[status]] : undefined;
   return (
     <span className={cx("sn-avatar", ring && "sn-avatar--ring", className)} style={style}>
       <span className="sn-avatar__img">
@@ -33,7 +41,11 @@ export function Avatar({ name, src, size = 40, status, ring, referrerPolicy, cla
           </span>
         )}
       </span>
-      {status && <span className={`sn-avatar__status sn-avatar__status--${status}`} title={STATUS_LABEL[status]} />}
+      {status && (
+        <span className={`sn-avatar__status sn-avatar__status--${status}`} title={statusLabel}>
+          <span className="sn-visually-hidden">{statusLabel}</span>
+        </span>
+      )}
     </span>
   );
 }
@@ -48,12 +60,18 @@ export interface AvatarGroupProps {
 
 /** Avatares sobrepostos com contador do excedente. */
 export function AvatarGroup({ children, max = 4, size = 36, className }: AvatarGroupProps) {
+  const { messages } = useSonido();
   const list = (Array.isArray(children) ? children : [children]).filter(Boolean);
   const extra = list.length - max;
   return (
     <span className={cx("sn-avatar-group", className)} style={{ ["--sn-av-size" as string]: `${size}px` }}>
       {list.slice(0, max)}
-      {extra > 0 && <span className="sn-avatar-group__more">+{extra}</span>}
+      {extra > 0 && (
+        <span className="sn-avatar-group__more">
+          <span aria-hidden>+{extra}</span>
+          <span className="sn-visually-hidden">{messages.moreAvatars(extra)}</span>
+        </span>
+      )}
     </span>
   );
 }

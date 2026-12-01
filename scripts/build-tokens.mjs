@@ -3,7 +3,7 @@
 //   dist/tokens.json → formato W3C DTCG em conjuntos por tema (Tokens Studio para Figma, Style Dictionary)
 //   dist/tailwind.css → @theme do Tailwind v4 apontando para as variáveis --sn-*
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** Lê os tokens de cada tema: { dark: {...todos}, light: {...todos com a troca}, ... }. */
@@ -87,7 +87,7 @@ ${lines.join("\n")}
 `;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const ROOT = fileURLToPath(new URL("..", import.meta.url));
   const OUT = join(ROOT, "dist");
   const themes = parseThemes(readFileSync(join(ROOT, "src/tokens/tokens.css"), "utf8"));

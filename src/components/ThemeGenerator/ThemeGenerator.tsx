@@ -1,6 +1,7 @@
 import { type CSSProperties, useId, useMemo, useState } from "react";
 import { cx } from "../../utils/cx";
 import { contrastRatio, createTheme, themeToCss } from "../../utils/theme";
+import { useCopy } from "../../utils/useCopy";
 import { useSonido } from "../SonidoProvider";
 import "./ThemeGenerator.css";
 
@@ -24,7 +25,7 @@ export function ThemeGenerator({
   const { messages } = useSonido();
   const [color, setColor] = useState(defaultColor);
   const [mode, setMode] = useState(defaultMode);
-  const [copied, setCopied] = useState(false);
+  const { state: copyState, copy } = useCopy(1500);
   const vars = useMemo(() => createTheme({ accent: color, mode }), [color, mode]);
   const css = themeToCss(vars);
   const pairs: [string, string, string, number][] = [
@@ -106,17 +107,12 @@ export function ThemeGenerator({
         >
           <code>{css}</code>
         </pre>
-        <button
-          type="button"
-          className="sn-themegen__copy"
-          onClick={() => {
-            navigator.clipboard?.writeText(css).catch(() => {});
-            setCopied(true);
-            setTimeout(() => setCopied(false), 1500);
-          }}
-        >
-          {copied ? messages.copied : messages.copy}
+        <button type="button" className="sn-themegen__copy" onClick={() => copy(css)}>
+          {copyState === "copied" ? messages.copied : messages.copy}
         </button>
+        <span className="sn-visually-hidden" role="status">
+          {copyState === "copied" ? messages.copied : copyState === "failed" ? messages.copyFailed : ""}
+        </span>
       </div>
     </div>
   );

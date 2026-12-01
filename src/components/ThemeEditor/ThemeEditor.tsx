@@ -1,6 +1,7 @@
 import { type CSSProperties, type ReactNode, useEffect, useId, useMemo, useState } from "react";
 import { cx } from "../../utils/cx";
 import { contrastRatio, ensureContrast } from "../../utils/theme";
+import { useCopy } from "../../utils/useCopy";
 import { useSonido } from "../SonidoProvider";
 import "./ThemeEditor.css";
 
@@ -207,7 +208,7 @@ export function ThemeEditor({
     radius: 14,
     font: "bricolage",
   });
-  const [copied, setCopied] = useState(false);
+  const { state: copyState, copy } = useCopy(1600);
   const vars = useMemo(() => themeEditorVars(state), [state]);
   const css = useMemo(() => themeEditorCss(state, name), [state, name]);
   useEffect(() => onChange?.(state, vars), [state, vars, onChange]);
@@ -342,19 +343,12 @@ export function ThemeEditor({
           <pre tabIndex={0} role="region" aria-label={messages.themeCss}>
             <code>{css}</code>
           </pre>
-          <button
-            type="button"
-            className="sn-button sn-button--secondary sn-button--sm"
-            onClick={() => {
-              navigator.clipboard?.writeText(css).then(
-                () => setCopied(true),
-                () => setCopied(false),
-              );
-              setTimeout(() => setCopied(false), 1600);
-            }}
-          >
-            {copied ? messages.copied : messages.copy}
+          <button type="button" className="sn-button sn-button--secondary sn-button--sm" onClick={() => copy(css)}>
+            {copyState === "copied" ? messages.copied : messages.copy}
           </button>
+          <span className="sn-visually-hidden" role="status">
+            {copyState === "copied" ? messages.copied : copyState === "failed" ? messages.copyFailed : ""}
+          </span>
         </div>
       </div>
     </div>

@@ -304,7 +304,6 @@ describe("Form com zod", () => {
         <Form.Field name="termos">
           <Checkbox label="Aceito" checked={false} onChange={() => {}} />
         </Form.Field>
-        <Form.Message name="termos" />
         <Form.Submit>Enviar</Form.Submit>
       </Form>
     );

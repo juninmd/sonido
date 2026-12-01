@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import {
+  Avatar,
+  AvatarGroup,
   Carousel,
   CountdownRing,
   Duel,
@@ -79,6 +81,21 @@ describe("textos internos", () => {
     expect(screen.getByRole("img", { name: "Score: 4 of 5" })).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "3 of 5" })).toBeInTheDocument();
     expect(screen.getByRole("timer", { name: "6 minutes left" })).toBeInTheDocument();
+  });
+
+  it("status do Avatar e contador do AvatarGroup seguem o idioma", () => {
+    render(
+      <SonidoProvider locale="en-US">
+        <Avatar name="Ana Lima" status="away" />
+        <AvatarGroup max={1}>
+          <Avatar name="Ana Lima" />
+          <Avatar name="Bruno Reis" />
+          <Avatar name="Caio Souza" />
+        </AvatarGroup>
+      </SonidoProvider>,
+    );
+    expect(screen.getByText("away")).toBeInTheDocument();
+    expect(screen.getByText("2 more people")).toBeInTheDocument();
   });
 
   it("padrões de texto acompanham o idioma do provider", () => {

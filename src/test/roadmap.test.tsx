@@ -64,11 +64,16 @@ describe("Pix", () => {
     expect(p.slice(-4)).toBe(crc16(p.slice(0, -4)));
   });
   it("PixCard mostra valor e copia o código", async () => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: () => Promise.resolve() },
+    });
     const onCopy = vi.fn();
     render(<PixCard pixKey="a@b.com" name="Loja" city="Recife" amount={49.9} onCopy={onCopy} />);
     expect(screen.getByText(/49,90/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Copiar" }));
     await waitFor(() => expect(onCopy).toHaveBeenCalledWith(expect.stringContaining("br.gov.bcb.pix")));
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
   });
 });
 

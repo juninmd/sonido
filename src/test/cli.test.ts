@@ -1,5 +1,5 @@
 /// <reference types="node" />
-import { execFileSync, spawnSync } from "node:child_process";
+import { execSync, spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -49,7 +49,8 @@ describe("tokens exportados", () => {
 
 describe("CLI sonido", () => {
   beforeAll(() => {
-    if (!existsSync(join(ROOT, "dist/theme.js"))) execFileSync("npm", ["run", "build"], { cwd: ROOT });
+    // execSync usa o shell do host: `npm` e `npm.cmd` funcionam no Windows e no POSIX.
+    if (!existsSync(join(ROOT, "dist/theme.js"))) execSync("npm run build", { cwd: ROOT, stdio: "ignore" });
   }, 120_000);
 
   it("lista os blocos e mostra a ajuda", () => {

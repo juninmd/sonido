@@ -31,6 +31,17 @@ const code = `function Demo() {
           { value: "done", label: "Zerado" },
         ]}
       />
+      <Select
+        label="Região de cobrança"
+        value=""
+        onChange={() => {}}
+        options={[
+          { value: "", label: "Selecione" },
+          { value: "br", label: "Brasil" },
+          { value: "pt", label: "Portugal" },
+        ]}
+        error="Escolha a região para calcular o imposto."
+      />
     </Stack>
   );
 }
