@@ -119,12 +119,6 @@ export interface SonidoMessages {
   drawerHandle: string;
   selectAll: string;
   selectRow: (name: string) => string;
-  minutesLeft: (n: number) => string;
-  ratingValue: (value: number, max: number) => string;
-  backTo: (name: string) => string;
-  back: string;
-  openItem: string;
-  carouselHint: string;
   columns: string;
   rowsPerPage: string;
   rowsSelected: (n: number) => string;
@@ -146,6 +140,12 @@ export interface SonidoMessages {
   colorSurface: string;
   colorText: string;
   colorOnAccent: string;
+  minutesLeft: (n: number) => string;
+  ratingValue: (value: number, max: number) => string;
+  backTo: (name: string) => string;
+  back: string;
+  openItem: string;
+  carouselHint: string;
 }
 
 export const ptBR: SonidoMessages = {
@@ -265,12 +265,6 @@ export const ptBR: SonidoMessages = {
   drawerHandle: "Arraste para mudar o tamanho",
   selectAll: "Selecionar todas as linhas da página",
   selectRow: (name) => `Selecionar ${name}`,
-  minutesLeft: (n) => `${n} minutos restantes`,
-  ratingValue: (value, max) => `${value} de ${max}`,
-  backTo: (name) => `voltar para ${name}`,
-  back: "Voltar",
-  openItem: "abrir",
-  carouselHint: "Use as setas para navegar",
   columns: "Colunas",
   rowsPerPage: "Por página",
   rowsSelected: (n) => (n === 1 ? "1 selecionada" : `${n} selecionadas`),
@@ -292,6 +286,12 @@ export const ptBR: SonidoMessages = {
   colorSurface: "Superfície",
   colorText: "Texto",
   colorOnAccent: "Texto sobre ação",
+  minutesLeft: (n) => `${n} minutos restantes`,
+  ratingValue: (value, max) => `${value} de ${max}`,
+  backTo: (name) => `voltar para ${name}`,
+  back: "Voltar",
+  openItem: "abrir",
+  carouselHint: "Use as setas para navegar",
 };
 
 export const en: SonidoMessages = {
@@ -411,12 +411,6 @@ export const en: SonidoMessages = {
   drawerHandle: "Drag to resize",
   selectAll: "Select all rows on this page",
   selectRow: (name) => `Select ${name}`,
-  minutesLeft: (n) => (n === 1 ? "1 minute left" : `${n} minutes left`),
-  ratingValue: (value, max) => `${value} of ${max}`,
-  backTo: (name) => `back to ${name}`,
-  back: "Back",
-  openItem: "open",
-  carouselHint: "Use the arrow keys to scroll",
   columns: "Columns",
   rowsPerPage: "Per page",
   rowsSelected: (n) => (n === 1 ? "1 selected" : `${n} selected`),
@@ -438,6 +432,12 @@ export const en: SonidoMessages = {
   colorSurface: "Surface",
   colorText: "Text",
   colorOnAccent: "Text on action",
+  minutesLeft: (n) => (n === 1 ? "1 minute left" : `${n} minutes left`),
+  ratingValue: (value, max) => `${value} of ${max}`,
+  backTo: (name) => `back to ${name}`,
+  back: "Back",
+  openItem: "open",
+  carouselHint: "Use the arrow keys to scroll",
 };
 
 export const es: SonidoMessages = {
@@ -557,12 +557,6 @@ export const es: SonidoMessages = {
   drawerHandle: "Arrastra para cambiar el tamaño",
   selectAll: "Seleccionar todas las filas de la página",
   selectRow: (name) => `Seleccionar ${name}`,
-  minutesLeft: (n) => (n === 1 ? "queda 1 minuto" : `quedan ${n} minutos`),
-  ratingValue: (value, max) => `${value} de ${max}`,
-  backTo: (name) => `volver a ${name}`,
-  back: "Volver",
-  openItem: "abrir",
-  carouselHint: "Usa las flechas para navegar",
   columns: "Columnas",
   rowsPerPage: "Por página",
   rowsSelected: (n) => (n === 1 ? "1 seleccionada" : `${n} seleccionadas`),
@@ -584,4 +578,10 @@ export const es: SonidoMessages = {
   colorSurface: "Superficie",
   colorText: "Texto",
   colorOnAccent: "Texto sobre acción",
+  minutesLeft: (n) => (n === 1 ? "queda 1 minuto" : `quedan ${n} minutos`),
+  ratingValue: (value, max) => `${value} de ${max}`,
+  backTo: (name) => `volver a ${name}`,
+  back: "Volver",
+  openItem: "abrir",
+  carouselHint: "Usa las flechas para navegar",
 };
