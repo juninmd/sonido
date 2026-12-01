@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.25.0](https://github.com/juninmd/sonido/compare/v2.24.0...v2.25.0) (2026-12-01)
+
+
+### Features
+
+* **a11y:** foco visivel em WCAG 2.2 e alto contraste, tokens DTCG estritos e RTL ([#53](https://github.com/juninmd/sonido/issues/53)) ([9611efb](https://github.com/juninmd/sonido/commit/9611efb8511f873ffca0f2ad7dd39d037317d4a9))
+
 # [2.24.0](https://github.com/juninmd/sonido/compare/v2.23.0...v2.24.0) (2026-12-01)
 
 
