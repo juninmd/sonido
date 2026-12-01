@@ -14,6 +14,7 @@ export interface SonidoMessages {
   fileTooLarge: (name: string, max: string) => string;
   copy: string;
   copied: string;
+  copyFailed: string;
   invalid: (what: string) => string;
   pagination: string;
   previousPage: string;
@@ -176,6 +177,7 @@ export const ptBR: SonidoMessages = {
   fileTooLarge: (n, m) => `${n} passa de ${m}`,
   copy: "Copiar",
   copied: "Copiado",
+  copyFailed: "Não foi possível copiar",
   invalid: (w) => `${w} inválido`,
   pagination: "Paginação",
   previousPage: "Página anterior",
@@ -335,6 +337,7 @@ export const en: SonidoMessages = {
   fileTooLarge: (n, m) => `${n} is larger than ${m}`,
   copy: "Copy",
   copied: "Copied",
+  copyFailed: "Couldn't copy",
   invalid: (w) => `Invalid ${w}`,
   pagination: "Pagination",
   previousPage: "Previous page",
@@ -494,6 +497,7 @@ export const es: SonidoMessages = {
   fileTooLarge: (n, m) => `${n} supera ${m}`,
   copy: "Copiar",
   copied: "Copiado",
+  copyFailed: "No se pudo copiar",
   invalid: (w) => `${w} no válido`,
   pagination: "Paginación",
   previousPage: "Página anterior",
