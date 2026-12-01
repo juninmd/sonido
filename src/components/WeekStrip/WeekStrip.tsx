@@ -1,5 +1,6 @@
 import { type CSSProperties, type KeyboardEvent, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { useSonido } from "../SonidoProvider";
 import { localIsoDate, rovingIndex, type WeekDay, weekDays } from "./weekDays";
 import "./WeekStrip.css";
 
@@ -44,11 +45,15 @@ export function WeekStrip({
   counts,
   deselectable = true,
   today,
-  locale = "pt-BR",
-  todayLabel = "hoje",
-  dayLabel = defaultDayLabel(locale, todayLabel),
+  locale: localeProp,
+  todayLabel: todayLabelProp,
+  dayLabel,
   className,
 }: WeekStripProps) {
+  const { locale: ctxLocale, messages } = useSonido();
+  const locale = localeProp ?? ctxLocale;
+  const todayLabel = todayLabelProp ?? messages.today;
+  const labelDay = dayLabel ?? defaultDayLabel(locale, todayLabel);
   const now = today ?? localIsoDate(new Date());
   const cells = weekDays(start ?? now, days, counts, now);
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -93,7 +98,7 @@ export function WeekStrip({
             onFocus={() => setFocused(c.iso)}
             onClick={() => onChange(on && deselectable ? null : c.iso)}
           >
-            <span className="sn-visually-hidden">{dayLabel(c)}</span>
+            <span className="sn-visually-hidden">{labelDay(c)}</span>
             <span className="sn-week__weekday" aria-hidden>
               {c.isToday ? todayLabel : c.date.toLocaleDateString(locale, { weekday: "short" }).replace(".", "")}
             </span>

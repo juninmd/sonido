@@ -2,6 +2,7 @@ import { type MouseEvent, useRef } from "react";
 import { cx } from "../../utils/cx";
 import { seriesTone, type Tone, toneVar } from "../../utils/tone";
 import { useCanvasLoop } from "../../utils/useCanvasLoop";
+import { useSonido } from "../SonidoProvider";
 import { hitTest, type SimNode, seedPositions, tick } from "./forceModel";
 import "./ForceGraph.css";
 
@@ -52,11 +53,13 @@ export function ForceGraph({
   groupTones,
   height = 400,
   label,
-  emptyLabel = "Nada para desenhar ainda.",
+  emptyLabel,
   noEdgesLabel,
   legend = true,
   className,
 }: ForceGraphProps) {
+  const { messages } = useSonido();
+  const empty = emptyLabel ?? messages.graphEmpty;
   const ref = useRef<HTMLCanvasElement>(null);
   const pos = useRef<Map<string, SimNode>>(new Map());
   const hover = useRef<string | null>(null);
@@ -128,7 +131,7 @@ export function ForceGraph({
   if (nodes.length === 0) {
     return (
       <div className={cx("sn-fgraph", "sn-fgraph--empty", className)} style={{ minHeight: height }}>
-        {emptyLabel}
+        {empty}
       </div>
     );
   }

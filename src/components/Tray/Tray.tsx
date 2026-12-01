@@ -37,16 +37,19 @@ export interface TrayProps {
  */
 export function Tray({
   items,
-  title = "Selecionados",
+  title,
   formatValue = formatBytes,
   onRemove,
   onConfirm,
-  confirmLabel = (n) => `Confirmar ${n} ${n === 1 ? "item" : "itens"}`,
-  empty = "Nada marcado ainda",
+  confirmLabel,
+  empty,
   tone = "danger",
   className,
 }: TrayProps) {
   const { messages } = useSonido();
+  const heading = title ?? messages.selectedItems;
+  const confirm = confirmLabel ?? messages.confirmItems;
+  const emptyText = empty ?? messages.emptyTray;
   const total = items.reduce((a, c) => a + c.value, 0);
   const prev = useRef(items.length);
   const [pulse, setPulse] = useState(0);
@@ -56,8 +59,8 @@ export function Tray({
   }, [items.length]);
 
   return (
-    <aside className={cx("sn-tray", className)} data-sn-fly-target="" aria-label={title}>
-      <span className="sn-tray__title">{title}</span>
+    <aside className={cx("sn-tray", className)} data-sn-fly-target="" aria-label={heading}>
+      <span className="sn-tray__title">{heading}</span>
       <strong key={pulse} className={cx("sn-tray__total", pulse > 0 && "sn-tray__total--bump")} aria-live="polite">
         {formatValue(total)}
       </strong>
@@ -82,7 +85,7 @@ export function Tray({
           ))}
         </ul>
       ) : (
-        <p className="sn-tray__empty">{empty}</p>
+        <p className="sn-tray__empty">{emptyText}</p>
       )}
       {onConfirm && (
         <button
@@ -91,7 +94,7 @@ export function Tray({
           onClick={onConfirm}
           disabled={!items.length}
         >
-          {confirmLabel(items.length)}
+          {confirm(items.length)}
         </button>
       )}
     </aside>

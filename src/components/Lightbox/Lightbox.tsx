@@ -26,16 +26,10 @@ export interface LightboxProps {
 const SWIPE_PX = 50;
 
 /** Visualizador em tela cheia: ← → e deslize para navegar, Esc fecha só ele (não o diálogo por baixo). */
-export function Lightbox({
-  images,
-  start = 0,
-  label,
-  onClose,
-  previousLabel = "Imagem anterior",
-  nextLabel = "Próxima imagem",
-  className,
-}: LightboxProps) {
+export function Lightbox({ images, start = 0, label, onClose, previousLabel, nextLabel, className }: LightboxProps) {
   const { messages } = useSonido();
+  const previous = previousLabel ?? messages.previousImage;
+  const next = nextLabel ?? messages.nextImage;
   const count = images.length;
   const [index, setIndex] = useState(Math.min(Math.max(0, start), Math.max(0, count - 1)));
   const dialog = useRef<HTMLDivElement>(null);
@@ -109,7 +103,7 @@ export function Lightbox({
           <button
             type="button"
             className="sn-lightbox__btn sn-lightbox__nav sn-lightbox__nav--prev"
-            aria-label={previousLabel}
+            aria-label={previous}
             onClick={(e) => {
               e.stopPropagation();
               go(-1);
@@ -130,7 +124,7 @@ export function Lightbox({
           <button
             type="button"
             className="sn-lightbox__btn sn-lightbox__nav sn-lightbox__nav--next"
-            aria-label={nextLabel}
+            aria-label={next}
             onClick={(e) => {
               e.stopPropagation();
               go(1);
