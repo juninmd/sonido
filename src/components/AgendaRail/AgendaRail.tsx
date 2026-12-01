@@ -96,6 +96,7 @@ export interface CountdownRingProps {
 
 /** Anel de reunião em andamento: o arco esvazia até o fim e mostra os minutos restantes. */
 export function CountdownRing({ start, end, now, size = 40 }: CountdownRingProps) {
+  const { messages } = useSonido();
   const left = Math.max(0, end - now);
   const k = Math.min(1, Math.max(0, left / (end - start)));
   const r = 15;
@@ -104,7 +105,7 @@ export function CountdownRing({ start, end, now, size = 40 }: CountdownRingProps
     <span
       className="sn-countdown"
       role="timer"
-      aria-label={`${left} minutos restantes`}
+      aria-label={messages.minutesLeft(left)}
       style={{ width: size, height: size }}
     >
       <svg viewBox="0 0 36 36" aria-hidden>

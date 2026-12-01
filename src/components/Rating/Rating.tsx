@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { cx } from "../../utils/cx";
+import { useSonido } from "../SonidoProvider";
 import "./Rating.css";
 
 export interface RatingProps {
@@ -16,11 +17,16 @@ const STAR = "M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7
 
 /** Avaliação em estrelas (gold = avaliação). Interativa como radiogroup. */
 export function Rating({ value, max = 5, onChange, label, size = 20, className }: RatingProps) {
+  const { messages } = useSonido();
   const [hover, setHover] = useState<number | null>(null);
   const shown = hover ?? value;
   if (!onChange) {
     return (
-      <span className={cx("sn-rating", className)} role="img" aria-label={`${label}: ${value} de ${max}`}>
+      <span
+        className={cx("sn-rating", className)}
+        role="img"
+        aria-label={`${label}: ${messages.ratingValue(value, max)}`}
+      >
         {Array.from({ length: max }, (_, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: estrelas fixas
           <Star key={i} fill={Math.min(1, Math.max(0, value - i))} size={size} />
@@ -42,7 +48,7 @@ export function Rating({ value, max = 5, onChange, label, size = 20, className }
           type="button"
           role="radio"
           aria-checked={value === i + 1}
-          aria-label={`${i + 1} de ${max}`}
+          aria-label={messages.ratingValue(i + 1, max)}
           tabIndex={value === i + 1 || (value === 0 && i === 0) ? 0 : -1}
           onPointerEnter={() => setHover(i + 1)}
           onClick={() => onChange(i + 1)}

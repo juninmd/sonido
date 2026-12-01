@@ -4,6 +4,7 @@ import { cx } from "../../utils/cx";
 import { formatBytes } from "../../utils/format";
 import { type SizedNode, sizeTree, TREE_PALETTE, type TreeNode } from "../../utils/tree";
 import { DataState } from "../DataState/DataState";
+import { useSonido } from "../SonidoProvider";
 import "./Sunburst.css";
 
 export interface SunburstProps {
@@ -60,6 +61,7 @@ export function Sunburst({
   emptyTitle,
   className,
 }: SunburstProps) {
+  const { messages } = useSonido();
   const root = useMemo(() => sizeTree(data), [data]);
   const [open, setOpen] = useState<SizedNode>(root);
   const [hover, setHover] = useState<SizedNode | null>(null);
@@ -141,10 +143,10 @@ export function Sunburst({
           className="sn-sunburst__center"
           onClick={() => node.parent && setOpen(node.parent)}
           disabled={!node.parent}
-          aria-label={`${formatValue(shown.value)} ${shown.name}${node.parent ? `, voltar para ${node.parent.name}` : ""}`}
+          aria-label={`${formatValue(shown.value)} ${shown.name}${node.parent ? `, ${messages.backTo(node.parent.name)}` : ""}`}
         >
           <strong aria-live="polite">{formatValue(shown.value)}</strong> <span>{shown.name}</span>
-          {node.parent && !hover && <small>voltar</small>}
+          {node.parent && !hover && <small>{messages.back}</small>}
         </button>
       </div>
     </DataState>

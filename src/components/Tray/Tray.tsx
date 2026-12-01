@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { formatBytes } from "../../utils/format";
+import { useSonido } from "../SonidoProvider";
 import "./Tray.css";
 
 export interface TrayItem {
@@ -45,6 +46,7 @@ export function Tray({
   tone = "danger",
   className,
 }: TrayProps) {
+  const { messages } = useSonido();
   const total = items.reduce((a, c) => a + c.value, 0);
   const prev = useRef(items.length);
   const [pulse, setPulse] = useState(0);
@@ -71,7 +73,7 @@ export function Tray({
                   type="button"
                   className="sn-tray__remove"
                   onClick={() => onRemove(it.id)}
-                  aria-label={`Tirar ${it.label}`}
+                  aria-label={`${messages.removeItem} ${it.label}`}
                 >
                   ×
                 </button>

@@ -183,7 +183,7 @@ export function Treemap({
                   height: r.h,
                   ["--sn-tile" as string]: n.color ?? TREE_PALETTE[i % TREE_PALETTE.length],
                 }}
-                aria-label={`${n.name} ${formatValue(n.value)} · ${pctText}%${n.children.length ? ", abrir" : ""}`}
+                aria-label={`${n.name} ${formatValue(n.value)} · ${pctText}%${n.children.length ? `, ${msg.openItem}` : ""}`}
                 onClick={() => activate(n)}
                 onFocus={() => {
                   setFocus(i);
