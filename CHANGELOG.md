@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.28.0](https://github.com/juninmd/sonido/compare/v2.27.0...v2.28.0) (2026-12-01)
+
+
+### Features
+
+* rodada vidro com 10 componentes novos ([62e7615](https://github.com/juninmd/sonido/commit/62e761553f589730160f95ea957d446327a9907d))
+
 # [2.27.0](https://github.com/juninmd/sonido/compare/v2.26.0...v2.27.0) (2026-12-01)
 
 
