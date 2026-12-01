@@ -13,7 +13,9 @@ import {
   LiveBadge,
   Odometer,
   Pagination,
+  PresenceOrb,
   Rating,
+  SaveIndicator,
   ScanProgress,
   SearchField,
   SonidoProvider,
@@ -116,6 +118,19 @@ describe("textos internos", () => {
     expect(screen.getByText("Nothing selected yet")).toBeInTheDocument();
     expect(screen.getByText("today")).toBeInTheDocument();
     expect(screen.getByLabelText("1,234")).toBeInTheDocument();
+  });
+
+  it("estado do orbe, do salvamento e da varredura seguem o idioma", () => {
+    render(
+      <SonidoProvider locale="en-US">
+        <PresenceOrb state="listening" />
+        <SaveIndicator state="saved" />
+        <ScanProgress count={10} elapsed={2} rate={5} state="done" onRestart={() => {}} />
+      </SonidoProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Listening" })).toBeInTheDocument();
+    expect(screen.getByText("Saved")).toBeInTheDocument();
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuetext", "10 items");
   });
 
   it("prop explícita vence o texto do provider", () => {

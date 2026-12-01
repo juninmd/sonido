@@ -132,6 +132,19 @@ export interface SonidoMessages {
   filter: string;
   all: string;
   clearSelection: string;
+  presenceIdle: string;
+  presenceListening: string;
+  presenceThinking: string;
+  presenceSpeaking: string;
+  presenceConfirming: string;
+  presenceError: string;
+  presenceOffline: string;
+  presenceMuted: string;
+  saveDirty: string;
+  saveSaving: string;
+  saveSaved: string;
+  saveError: string;
+  itemsCount: (count: string) => string;
   themeColors: string;
   commandPlaceholder: string;
   commandEmpty: string;
@@ -298,6 +311,19 @@ export const ptBR: SonidoMessages = {
   filter: "Filtrar…",
   all: "Todos",
   clearSelection: "Limpar seleção",
+  presenceIdle: "Pronta",
+  presenceListening: "Ouvindo",
+  presenceThinking: "Pensando",
+  presenceSpeaking: "Falando",
+  presenceConfirming: "Confirmando",
+  presenceError: "Erro",
+  presenceOffline: "Offline",
+  presenceMuted: "Microfone desligado",
+  saveDirty: "Não salvo",
+  saveSaving: "Salvando.",
+  saveSaved: "Salvo",
+  saveError: "Erro ao salvar",
+  itemsCount: (count) => `${count} itens`,
   themeColors: "Cores",
   commandPlaceholder: "O que você quer fazer?",
   commandEmpty: "Nenhum comando encontrado.",
@@ -464,6 +490,19 @@ export const en: SonidoMessages = {
   filter: "Filter…",
   all: "All",
   clearSelection: "Clear selection",
+  presenceIdle: "Ready",
+  presenceListening: "Listening",
+  presenceThinking: "Thinking",
+  presenceSpeaking: "Speaking",
+  presenceConfirming: "Confirming",
+  presenceError: "Error",
+  presenceOffline: "Offline",
+  presenceMuted: "Microphone off",
+  saveDirty: "Unsaved",
+  saveSaving: "Saving.",
+  saveSaved: "Saved",
+  saveError: "Couldn't save",
+  itemsCount: (count) => `${count} items`,
   themeColors: "Colors",
   commandPlaceholder: "What do you want to do?",
   commandEmpty: "No command found.",
@@ -630,6 +669,19 @@ export const es: SonidoMessages = {
   filter: "Filtrar…",
   all: "Todos",
   clearSelection: "Limpiar selección",
+  presenceIdle: "Lista",
+  presenceListening: "Escuchando",
+  presenceThinking: "Pensando",
+  presenceSpeaking: "Hablando",
+  presenceConfirming: "Confirmando",
+  presenceError: "Error",
+  presenceOffline: "Sin conexión",
+  presenceMuted: "Micrófono apagado",
+  saveDirty: "Sin guardar",
+  saveSaving: "Guardando.",
+  saveSaved: "Guardado",
+  saveError: "Error al guardar",
+  itemsCount: (count) => `${count} elementos`,
   themeColors: "Colores",
   commandPlaceholder: "¿Qué quieres hacer?",
   commandEmpty: "No se encontró ningún comando.",

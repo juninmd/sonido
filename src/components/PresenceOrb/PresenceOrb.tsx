@@ -1,5 +1,6 @@
 import { type CSSProperties, useEffect, useRef } from "react";
 import { cx } from "../../utils/cx";
+import { useSonido } from "../SonidoProvider";
 import "./PresenceOrb.css";
 
 export type PresenceState =
@@ -24,16 +25,6 @@ export interface PresenceOrbProps {
   className?: string;
 }
 
-const LABEL: Record<PresenceState, string> = {
-  idle: "Pronta",
-  listening: "Ouvindo",
-  thinking: "Pensando",
-  speaking: "Falando",
-  confirming: "Confirmando",
-  error: "Erro",
-  offline: "Offline",
-  muted: "Microfone desligado",
-};
 const BARS = [0.55, 0.85, 1, 0.75, 0.5];
 
 /**
@@ -50,6 +41,7 @@ export function PresenceOrb({
   className,
 }: PresenceOrbProps) {
   const ref = useRef<HTMLButtonElement>(null);
+  const { messages } = useSonido();
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -68,7 +60,18 @@ export function PresenceOrb({
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [level]);
-  const text = label ?? LABEL[state];
+  const text =
+    label ??
+    {
+      idle: messages.presenceIdle,
+      listening: messages.presenceListening,
+      thinking: messages.presenceThinking,
+      speaking: messages.presenceSpeaking,
+      confirming: messages.presenceConfirming,
+      error: messages.presenceError,
+      offline: messages.presenceOffline,
+      muted: messages.presenceMuted,
+    }[state];
   return (
     <span className={cx("sn-orb-wrap", className)}>
       <button
