@@ -1,7 +1,8 @@
-import { type ReactNode, useState } from "react";
+import type { ReactNode } from "react";
 import { formatBrl } from "../../utils/br";
 import { cx } from "../../utils/cx";
 import { type PixPayloadOptions, pixPayload } from "../../utils/pix";
+import { useCopy } from "../../utils/useCopy";
 import { useSonido } from "../SonidoProvider";
 import "./PixCard.css";
 
@@ -23,17 +24,7 @@ export function PixCard({ title: titleProp, qr, onCopy, className, pixKey, ...re
   const { messages, locale } = useSonido();
   const title = titleProp ?? messages.pixTitle;
   const payload = pixPayload(pix);
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard?.writeText(payload);
-    } catch {
-      // Sem permissão de área de transferência: o código continua selecionável na tela.
-    }
-    setCopied(true);
-    onCopy?.(payload);
-    setTimeout(() => setCopied(false), 1800);
-  };
+  const { state, copy } = useCopy(1800);
   return (
     <section className={cx("sn-pix", className)} aria-label={title}>
       <header className="sn-pix__head">
@@ -60,9 +51,12 @@ export function PixCard({ title: titleProp, qr, onCopy, className, pixKey, ...re
       {qr && <div className="sn-pix__qr">{qr(payload)}</div>}
       <div className="sn-pix__code">
         <code>{payload}</code>
-        <button type="button" className="sn-pix__copy" onClick={copy} aria-live="polite">
-          {copied ? messages.copied : messages.copy}
+        <button type="button" className="sn-pix__copy" onClick={() => copy(payload, () => onCopy?.(payload))}>
+          {state === "copied" ? messages.copied : messages.copy}
         </button>
+        <span className="sn-visually-hidden" role="status">
+          {state === "copied" ? messages.copied : state === "failed" ? messages.copyFailed : ""}
+        </span>
       </div>
     </section>
   );

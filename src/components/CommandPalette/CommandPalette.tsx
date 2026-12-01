@@ -111,13 +111,15 @@ export function CommandPalette({
   commands,
   filter = defaultCommandFilter,
   limit,
-  placeholder = "O que você quer fazer?",
+  placeholder,
   label,
-  emptyText = "Nenhum comando encontrado.",
+  emptyText,
   onOpen,
   fuzzy = true,
 }: CommandPaletteProps) {
   const { messages: msg } = useSonido();
+  const hint = placeholder ?? msg.commandPlaceholder;
+  const empty = emptyText ?? msg.commandEmpty;
   const ref = useRef<HTMLDialogElement>(null);
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
@@ -204,8 +206,8 @@ export function CommandPalette({
           aria-expanded="true"
           aria-controls={listId}
           aria-activedescendant={activeId}
-          aria-label={label ?? placeholder}
-          placeholder={placeholder}
+          aria-label={label ?? hint}
+          placeholder={hint}
           value={q}
           onChange={(e) => {
             setQ(e.target.value);
@@ -228,9 +230,7 @@ export function CommandPalette({
         <kbd className="sn-palette__esc">Esc</kbd>
       </div>
       <div id={listId} role="listbox" className="sn-palette__list">
-        {results.length === 0 && (
-          <p className="sn-palette__empty">{typeof emptyText === "function" ? emptyText(q) : emptyText}</p>
-        )}
+        {results.length === 0 && <p className="sn-palette__empty">{typeof empty === "function" ? empty(q) : empty}</p>}
         {results.map((c, i) => {
           const head = c.group && c.group !== lastGroup ? c.group : null;
           lastGroup = c.group;

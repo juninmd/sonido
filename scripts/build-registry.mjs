@@ -11,6 +11,9 @@ import ts from "typescript";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SRC = join(ROOT, "src");
+// O TypeScript devolve caminhos com "/" mesmo no Windows; compare sempre normalizado.
+const norm = (p) => p.replaceAll("\\", "/");
+const SRC_PREFIX = `${norm(SRC)}/`;
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 const HOME = pkg.homepage.replace(/\/$/, "");
 const RULES_MD = readFileSync(join(ROOT, "cli/ui-rules.md"), "utf8");
@@ -29,7 +32,7 @@ const moduleSym = checker.getSymbolAtLocation(indexFile);
 const exportsList = checker.getExportsOfModule(moduleSym);
 
 const doc = (sym) => ts.displayPartsToString(sym.getDocumentationComment(checker)).trim();
-const inSrc = (decl) => decl.getSourceFile().fileName.startsWith(SRC);
+const inSrc = (decl) => norm(decl.getSourceFile().fileName).startsWith(SRC_PREFIX);
 
 // ---- Histórias: grupo, descrição e exemplo ao vivo -------------------------------------------
 const stories = {};
@@ -107,7 +110,7 @@ for (const sym of exportsList) {
   const target = sym.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(sym) : sym;
   const decl = target.valueDeclaration ?? target.declarations?.[0];
   if (!decl || !(target.flags & (ts.SymbolFlags.Function | ts.SymbolFlags.Variable))) continue;
-  const file = relative(ROOT, decl.getSourceFile().fileName);
+  const file = relative(ROOT, decl.getSourceFile().fileName).replaceAll("\\", "/");
   const isComponent = /^[A-Z]/.test(sym.name) && file.startsWith("src/components/") && !/^[A-Z0-9_]+$/.test(sym.name);
   const story = stories[sym.name];
   if (isComponent) {

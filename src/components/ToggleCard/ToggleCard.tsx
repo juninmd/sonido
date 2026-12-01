@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../../utils/cx";
+import { useSonido } from "../SonidoProvider";
 import "./ToggleCard.css";
 
 export interface ToggleCardProps {
@@ -24,10 +25,11 @@ export function ToggleCard({
   checked,
   onChange,
   detail,
-  onLabel = "Ativo",
-  offLabel = "Inativo",
+  onLabel,
+  offLabel,
   className,
 }: ToggleCardProps) {
+  const { messages } = useSonido();
   return (
     <button
       type="button"
@@ -41,7 +43,9 @@ export function ToggleCard({
       <span className="sn-togglecard__body">
         <span className="sn-togglecard__head">
           <strong>{title}</strong>
-          <span className="sn-togglecard__state">{checked ? onLabel : offLabel}</span>
+          <span className="sn-togglecard__state">
+            {checked ? (onLabel ?? messages.toggleOn) : (offLabel ?? messages.toggleOff)}
+          </span>
         </span>
         {description && <span className="sn-togglecard__desc">{description}</span>}
         {detail && <code className="sn-togglecard__detail">{detail}</code>}

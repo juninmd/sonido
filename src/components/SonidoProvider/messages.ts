@@ -14,6 +14,7 @@ export interface SonidoMessages {
   fileTooLarge: (name: string, max: string) => string;
   copy: string;
   copied: string;
+  copyFailed: string;
   invalid: (what: string) => string;
   pagination: string;
   previousPage: string;
@@ -119,6 +120,11 @@ export interface SonidoMessages {
   drawerHandle: string;
   selectAll: string;
   selectRow: (name: string) => string;
+  statusOnline: string;
+  statusAway: string;
+  statusBusy: string;
+  statusOffline: string;
+  moreAvatars: (n: number) => string;
   columns: string;
   rowsPerPage: string;
   rowsSelected: (n: number) => string;
@@ -127,6 +133,20 @@ export interface SonidoMessages {
   all: string;
   clearSelection: string;
   themeColors: string;
+  commandPlaceholder: string;
+  commandEmpty: string;
+  graphEmpty: string;
+  previousImage: string;
+  nextImage: string;
+  toggleOn: string;
+  toggleOff: string;
+  today: string;
+  wordWheelLabel: string;
+  wordWheelEmpty: string;
+  wordWheelPosition: (position: number, total: number) => string;
+  selectedItems: string;
+  emptyTray: string;
+  confirmItems: (n: number) => string;
   themeRadius: string;
   themeHeadingFont: string;
   themeApply: string;
@@ -157,6 +177,7 @@ export const ptBR: SonidoMessages = {
   fileTooLarge: (n, m) => `${n} passa de ${m}`,
   copy: "Copiar",
   copied: "Copiado",
+  copyFailed: "Não foi possível copiar",
   invalid: (w) => `${w} inválido`,
   pagination: "Paginação",
   previousPage: "Página anterior",
@@ -259,6 +280,11 @@ export const ptBR: SonidoMessages = {
   drawerHandle: "Arraste para mudar o tamanho",
   selectAll: "Selecionar todas as linhas da página",
   selectRow: (name) => `Selecionar ${name}`,
+  statusOnline: "disponível",
+  statusAway: "ausente",
+  statusBusy: "ocupado",
+  statusOffline: "offline",
+  moreAvatars: (n) => (n === 1 ? "1 pessoa a mais" : `${n} pessoas a mais`),
   columns: "Colunas",
   rowsPerPage: "Por página",
   rowsSelected: (n) => (n === 1 ? "1 selecionada" : `${n} selecionadas`),
@@ -267,6 +293,20 @@ export const ptBR: SonidoMessages = {
   all: "Todos",
   clearSelection: "Limpar seleção",
   themeColors: "Cores",
+  commandPlaceholder: "O que você quer fazer?",
+  commandEmpty: "Nenhum comando encontrado.",
+  graphEmpty: "Nada para desenhar ainda.",
+  previousImage: "Imagem anterior",
+  nextImage: "Próxima imagem",
+  toggleOn: "Ativo",
+  toggleOff: "Inativo",
+  today: "hoje",
+  wordWheelLabel: "Roda de palavras",
+  wordWheelEmpty: "Sem itens",
+  wordWheelPosition: (p, n) => `#${p} de ${n}`,
+  selectedItems: "Selecionados",
+  emptyTray: "Nada marcado ainda",
+  confirmItems: (n) => `Confirmar ${n} ${n === 1 ? "item" : "itens"}`,
   themeRadius: "Raio",
   themeHeadingFont: "Fonte de títulos",
   themeApply: "Aplicar na página",
@@ -297,6 +337,7 @@ export const en: SonidoMessages = {
   fileTooLarge: (n, m) => `${n} is larger than ${m}`,
   copy: "Copy",
   copied: "Copied",
+  copyFailed: "Couldn't copy",
   invalid: (w) => `Invalid ${w}`,
   pagination: "Pagination",
   previousPage: "Previous page",
@@ -399,6 +440,11 @@ export const en: SonidoMessages = {
   drawerHandle: "Drag to resize",
   selectAll: "Select all rows on this page",
   selectRow: (name) => `Select ${name}`,
+  statusOnline: "online",
+  statusAway: "away",
+  statusBusy: "busy",
+  statusOffline: "offline",
+  moreAvatars: (n) => (n === 1 ? "1 more person" : `${n} more people`),
   columns: "Columns",
   rowsPerPage: "Per page",
   rowsSelected: (n) => (n === 1 ? "1 selected" : `${n} selected`),
@@ -407,6 +453,20 @@ export const en: SonidoMessages = {
   all: "All",
   clearSelection: "Clear selection",
   themeColors: "Colors",
+  commandPlaceholder: "What do you want to do?",
+  commandEmpty: "No command found.",
+  graphEmpty: "Nothing to draw yet.",
+  previousImage: "Previous image",
+  nextImage: "Next image",
+  toggleOn: "On",
+  toggleOff: "Off",
+  today: "today",
+  wordWheelLabel: "Word wheel",
+  wordWheelEmpty: "No items",
+  wordWheelPosition: (p, n) => `#${p} of ${n}`,
+  selectedItems: "Selected",
+  emptyTray: "Nothing selected yet",
+  confirmItems: (n) => `Confirm ${n} ${n === 1 ? "item" : "items"}`,
   themeRadius: "Radius",
   themeHeadingFont: "Heading font",
   themeApply: "Apply to page",
@@ -437,6 +497,7 @@ export const es: SonidoMessages = {
   fileTooLarge: (n, m) => `${n} supera ${m}`,
   copy: "Copiar",
   copied: "Copiado",
+  copyFailed: "No se pudo copiar",
   invalid: (w) => `${w} no válido`,
   pagination: "Paginación",
   previousPage: "Página anterior",
@@ -539,6 +600,11 @@ export const es: SonidoMessages = {
   drawerHandle: "Arrastra para cambiar el tamaño",
   selectAll: "Seleccionar todas las filas de la página",
   selectRow: (name) => `Seleccionar ${name}`,
+  statusOnline: "en línea",
+  statusAway: "ausente",
+  statusBusy: "ocupado",
+  statusOffline: "desconectado",
+  moreAvatars: (n) => (n === 1 ? "1 persona más" : `${n} personas más`),
   columns: "Columnas",
   rowsPerPage: "Por página",
   rowsSelected: (n) => (n === 1 ? "1 seleccionada" : `${n} seleccionadas`),
@@ -547,6 +613,20 @@ export const es: SonidoMessages = {
   all: "Todos",
   clearSelection: "Limpiar selección",
   themeColors: "Colores",
+  commandPlaceholder: "¿Qué quieres hacer?",
+  commandEmpty: "No se encontró ningún comando.",
+  graphEmpty: "Aún no hay nada que dibujar.",
+  previousImage: "Imagen anterior",
+  nextImage: "Imagen siguiente",
+  toggleOn: "Activo",
+  toggleOff: "Inactivo",
+  today: "hoy",
+  wordWheelLabel: "Rueda de palabras",
+  wordWheelEmpty: "Sin elementos",
+  wordWheelPosition: (p, n) => `#${p} de ${n}`,
+  selectedItems: "Seleccionados",
+  emptyTray: "Aún no hay nada marcado",
+  confirmItems: (n) => `Confirmar ${n} ${n === 1 ? "elemento" : "elementos"}`,
   themeRadius: "Radio",
   themeHeadingFont: "Fuente de títulos",
   themeApply: "Aplicar a la página",

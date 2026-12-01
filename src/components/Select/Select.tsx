@@ -15,6 +15,8 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
   value: string;
   onChange: (value: string) => void;
   hint?: string;
+  /** Mensagem de erro: marca `aria-invalid` e substitui a dica. */
+  error?: string;
   /** Versão compacta (32px) para uso em linha, como o status num card. */
   compact?: boolean;
   /** Esconde o rótulo visualmente; ele continua lido por leitores de tela. */
@@ -28,6 +30,7 @@ export function Select({
   value,
   onChange,
   hint,
+  error,
   compact,
   hideLabel,
   className,
@@ -36,8 +39,9 @@ export function Select({
 }: SelectProps) {
   const auto = useId();
   const sid = id ?? auto;
+  const describedBy = [rest["aria-describedby"], error || hint ? `${sid}-msg` : null].filter(Boolean).join(" ");
   return (
-    <div className={cx("sn-field", compact && "sn-field--compact", className)}>
+    <div className={cx("sn-field", compact && "sn-field--compact", error && "sn-field--error", className)}>
       <label htmlFor={sid} className={hideLabel ? "sn-visually-hidden" : "sn-field__label"}>
         {label}
       </label>
@@ -47,8 +51,9 @@ export function Select({
           className="sn-field__control sn-select__control"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          aria-describedby={hint ? `${sid}-msg` : undefined}
           {...rest}
+          aria-invalid={rest["aria-invalid"] ?? (error ? true : undefined)}
+          aria-describedby={describedBy || undefined}
         >
           {options.map((o) => (
             <option key={o.value} value={o.value} disabled={o.disabled}>
@@ -67,9 +72,9 @@ export function Select({
           />
         </svg>
       </div>
-      {hint && (
+      {(error || hint) && (
         <p id={`${sid}-msg`} className="sn-field__msg">
-          {hint}
+          {error ?? hint}
         </p>
       )}
     </div>

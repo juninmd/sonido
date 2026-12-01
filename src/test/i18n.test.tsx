@@ -3,7 +3,24 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Duel, LiveBadge, Pagination, ScanProgress, SearchField, SonidoProvider, Stepper, Switch } from "..";
+import {
+  Avatar,
+  AvatarGroup,
+  Duel,
+  ForceGraph,
+  LiveBadge,
+  Odometer,
+  Pagination,
+  ScanProgress,
+  SearchField,
+  SonidoProvider,
+  Stepper,
+  Switch,
+  ToggleCard,
+  Tray,
+  WeekStrip,
+  WordWheel,
+} from "..";
 import { en, es, ptBR } from "../components/SonidoProvider";
 
 describe("textos internos", () => {
@@ -44,6 +61,41 @@ describe("textos internos", () => {
     expect(screen.getByText("Ana leads by 2")).toBeInTheDocument();
     expect(screen.getByText("(done)", { exact: false })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Scan again" })).toBeInTheDocument();
+  });
+
+  it("status do Avatar e contador do AvatarGroup seguem o idioma", () => {
+    render(
+      <SonidoProvider locale="en-US">
+        <Avatar name="Ana Lima" status="away" />
+        <AvatarGroup max={1}>
+          <Avatar name="Ana Lima" />
+          <Avatar name="Bruno Reis" />
+          <Avatar name="Caio Souza" />
+        </AvatarGroup>
+      </SonidoProvider>,
+    );
+    expect(screen.getByText("away")).toBeInTheDocument();
+    expect(screen.getByText("2 more people")).toBeInTheDocument();
+  });
+
+  it("padrões de texto acompanham o idioma do provider", () => {
+    render(
+      <SonidoProvider locale="en-US">
+        <ForceGraph label="Net" nodes={[]} edges={[]} />
+        <ToggleCard title="Wi-Fi" checked onChange={() => {}} />
+        <WordWheel items={[]} />
+        <Tray items={[]} />
+        <WeekStrip value={null} onChange={() => {}} label="Next 7 days" />
+        <Odometer value={1234} />
+      </SonidoProvider>,
+    );
+    expect(screen.getByText("Nothing to draw yet.")).toBeInTheDocument();
+    expect(screen.getByText("On")).toBeInTheDocument();
+    expect(screen.getByRole("listbox", { name: "Word wheel" })).toHaveTextContent("No items");
+    expect(screen.getByText("Selected")).toBeInTheDocument();
+    expect(screen.getByText("Nothing selected yet")).toBeInTheDocument();
+    expect(screen.getByText("today")).toBeInTheDocument();
+    expect(screen.getByLabelText("1,234")).toBeInTheDocument();
   });
 
   it("prop explícita vence o texto do provider", () => {

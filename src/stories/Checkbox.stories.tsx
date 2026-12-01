@@ -24,6 +24,12 @@ const code = `function Demo() {
         onChange={() => {}}
         label="Selecionar todos"
       />
+      <Checkbox
+        checked={false}
+        onChange={() => {}}
+        label="Aceitar os termos de uso"
+        error="É obrigatório aceitar para continuar."
+      />
     </Stack>
   );
 }

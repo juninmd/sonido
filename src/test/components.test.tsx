@@ -13,6 +13,7 @@ import {
   DataTable,
   Dialog,
   Drawer,
+  FileUpload,
   FilterChips,
   ForceGraph,
   hueFrom,
@@ -22,7 +23,10 @@ import {
   NavRail,
   PageHeader,
   PosterCard,
+  RadioGroup,
   ScrollProgress,
+  SearchField,
+  Select,
   Skeleton,
   SourceStack,
   SubTabs,
@@ -103,6 +107,86 @@ describe("Switch e Checkbox", () => {
   it("Checkbox aceita estado indeterminado", () => {
     render(<Checkbox checked={false} indeterminate onChange={() => {}} label="Todos" />);
     expect((screen.getByRole("checkbox", { name: "Todos" }) as HTMLInputElement).indeterminate).toBe(true);
+  });
+});
+
+describe("Campos de formulário", () => {
+  it("Checkbox liga descrição e erro ao input por aria-describedby", () => {
+    render(
+      <Checkbox
+        checked={false}
+        onChange={() => {}}
+        label="Aceitar termos"
+        description="Você pode mudar depois."
+        error="É obrigatório aceitar."
+      />,
+    );
+    const box = screen.getByRole("checkbox", { name: "Aceitar termos" });
+    expect(box).toHaveAttribute("aria-invalid", "true");
+    expect(box).toHaveAccessibleDescription("Você pode mudar depois. É obrigatório aceitar.");
+  });
+
+  it("Switch mantém a descrição no nome acessível fora do label", () => {
+    render(<Switch checked onChange={() => {}} label="Modo TV" description="Abre em tela cheia." />);
+    const sw = screen.getByRole("switch", { name: "Modo TV" });
+    expect(sw).toHaveAccessibleDescription("Abre em tela cheia.");
+    expect(sw).not.toHaveAttribute("aria-invalid");
+  });
+
+  it("Select marca o erro e descreve o campo", () => {
+    render(
+      <Select
+        label="Estado"
+        value="sp"
+        onChange={() => {}}
+        options={[{ value: "sp", label: "São Paulo" }]}
+        error="Escolha um estado atendido."
+      />,
+    );
+    const select = screen.getByRole("combobox", { name: "Estado" });
+    expect(select).toHaveAttribute("aria-invalid", "true");
+    expect(select).toHaveAccessibleDescription("Escolha um estado atendido.");
+  });
+
+  it("RadioGroup nomeia cada opção e descreve com a dica e o erro", () => {
+    render(
+      <RadioGroup
+        label="Plano"
+        value="pro"
+        onChange={() => {}}
+        error="Escolha um plano."
+        options={[
+          { value: "free", label: "Grátis", description: "1 perfil" },
+          { value: "pro", label: "Pro", description: "Perfis ilimitados" },
+        ]}
+      />,
+    );
+    const free = screen.getByRole("radio", { name: "Grátis" });
+    expect(free).toHaveAttribute("aria-invalid", "true");
+    expect(free).toHaveAccessibleDescription("1 perfil Escolha um plano.");
+    expect(screen.getByRole("radio", { name: "Pro" })).toHaveAccessibleDescription(
+      "Perfis ilimitados Escolha um plano.",
+    );
+  });
+
+  it("FileUpload descreve o input com a dica e o erro externo", () => {
+    render(
+      <FileUpload
+        label="Comprovantes"
+        files={[]}
+        onChange={() => {}}
+        hint="PDF ou imagem, até 5 MB."
+        error="Envie o comprovante do mês."
+      />,
+    );
+    const input = screen.getByLabelText("Comprovantes");
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(input).toHaveAccessibleDescription("PDF ou imagem, até 5 MB. Envie o comprovante do mês.");
+  });
+
+  it("SearchField respeita o id do consumidor para o rótulo", () => {
+    render(<SearchField id="busca-jogos" label="Buscar jogos" value="" onChange={() => {}} />);
+    expect(screen.getByLabelText("Buscar jogos")).toHaveAttribute("id", "busca-jogos");
   });
 });
 
