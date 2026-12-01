@@ -165,7 +165,7 @@ describe("Tray", () => {
       />,
     );
     expect(screen.getByText("2 KB")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Tirar Temp" }));
+    fireEvent.click(screen.getByRole("button", { name: "Remover Temp" }));
     expect(removed).toBe("b");
     act(() => fireEvent.click(screen.getByRole("button", { name: "Confirmar 2 itens" })));
     expect(confirmed).toBe(true);

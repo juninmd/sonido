@@ -6,11 +6,14 @@ import { describe, expect, it } from "vitest";
 import {
   Avatar,
   AvatarGroup,
+  Carousel,
+  CountdownRing,
   Duel,
   ForceGraph,
   LiveBadge,
   Odometer,
   Pagination,
+  Rating,
   ScanProgress,
   SearchField,
   SonidoProvider,
@@ -61,6 +64,23 @@ describe("textos internos", () => {
     expect(screen.getByText("Ana leads by 2")).toBeInTheDocument();
     expect(screen.getByText("(done)", { exact: false })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Scan again" })).toBeInTheDocument();
+  });
+
+  it("rótulos de navegação e avaliação seguem o idioma", () => {
+    render(
+      <SonidoProvider locale="en-US">
+        <Carousel title="Watchlist">
+          <div>Item</div>
+        </Carousel>
+        <Rating label="Score" value={4} max={5} />
+        <Rating label="Your score" value={2} max={5} onChange={() => {}} />
+        <CountdownRing start={0} end={10} now={4} />
+      </SonidoProvider>,
+    );
+    expect(screen.getByRole("group", { name: "Watchlist: Use the arrow keys to scroll" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Score: 4 of 5" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "3 of 5" })).toBeInTheDocument();
+    expect(screen.getByRole("timer", { name: "6 minutes left" })).toBeInTheDocument();
   });
 
   it("status do Avatar e contador do AvatarGroup seguem o idioma", () => {

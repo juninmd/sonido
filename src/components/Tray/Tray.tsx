@@ -76,7 +76,7 @@ export function Tray({
                   type="button"
                   className="sn-tray__remove"
                   onClick={() => onRemove(it.id)}
-                  aria-label={`Tirar ${it.label}`}
+                  aria-label={`${messages.removeItem} ${it.label}`}
                 >
                   ×
                 </button>

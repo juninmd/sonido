@@ -1,5 +1,6 @@
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { useReducedMotion } from "../../utils/useReducedMotion";
 import "./Carousel.css";
 import { useSonido } from "../SonidoProvider";
 
@@ -24,6 +25,7 @@ export interface CarouselProps {
 /** Faixa horizontal com scroll-snap e setas que rolam uma página (nerd-watch). */
 export function Carousel({ title, icon, action, children, itemWidth = 160, fill = false, className }: CarouselProps) {
   const { messages: msg } = useSonido();
+  const reduced = useReducedMotion();
   const rail = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
 
@@ -48,7 +50,10 @@ export function Carousel({ title, icon, action, children, itemWidth = 160, fill 
     const el = rail.current;
     if (!el) return;
     const rtl = getComputedStyle(el).direction === "rtl" ? -1 : 1;
-    el.scrollBy({ left: rtl * dir * Math.max(itemWidth, el.clientWidth * 0.85), behavior: "smooth" });
+    el.scrollBy({
+      left: rtl * dir * Math.max(itemWidth, el.clientWidth * 0.85),
+      behavior: reduced ? "auto" : "smooth",
+    });
   };
 
   return (
@@ -118,7 +123,7 @@ export function Carousel({ title, icon, action, children, itemWidth = 160, fill 
           // biome-ignore lint/a11y/noNoninteractiveTabindex: trilho rolável precisa de foco pelo teclado (axe)
           tabIndex={0}
           role="group"
-          aria-label={`${title}: role com as setas`}
+          aria-label={`${title}: ${msg.carouselHint}`}
         >
           {children}
         </div>
