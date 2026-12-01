@@ -147,6 +147,7 @@ export {
 export { SERIES_TONES, seriesTone, type Tone, toneVar } from "./utils/tone";
 export { isRelated, type SizedNode, sizeTree, type TreeNode } from "./utils/tree";
 export { useCanvasLoop } from "./utils/useCanvasLoop";
+export { type CopyState, useCopy } from "./utils/useCopy";
 export {
   getMotionPref,
   MOTION_PREF_LABELS,
