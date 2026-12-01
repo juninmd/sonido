@@ -191,13 +191,30 @@ export function DataTable<T>({
             const extra = rowProps?.(r);
             const k = rowKey(r);
             const on = selectable && selected.has(k);
+            const clickable = Boolean(onRowClick);
             return (
               <tr
                 key={k}
                 aria-selected={selectable ? on : undefined}
                 {...extra}
-                className={cx(onRowClick && "sn-table__row--click", on && "sn-table__row--selected", extra?.className)}
-                onClick={onRowClick ? () => onRowClick(r) : extra?.onClick}
+                className={cx(
+                  (clickable || extra?.onClick) && "sn-table__row--click",
+                  on && "sn-table__row--selected",
+                  extra?.className,
+                )}
+                tabIndex={extra?.tabIndex ?? (clickable ? 0 : undefined)}
+                onClick={(e) => {
+                  extra?.onClick?.(e);
+                  onRowClick?.(r);
+                }}
+                onKeyDown={(e) => {
+                  extra?.onKeyDown?.(e);
+                  if (!clickable || e.defaultPrevented || e.target !== e.currentTarget) return;
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onRowClick?.(r);
+                  }
+                }}
               >
                 {selectable && (
                   <td className="sn-table__select">

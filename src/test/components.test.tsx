@@ -12,6 +12,7 @@ import {
   ConfirmButton,
   DataTable,
   Dialog,
+  Drawer,
   FilterChips,
   ForceGraph,
   hueFrom,
@@ -317,6 +318,41 @@ describe("DataTable extras", () => {
     render(<DataTable label="Vazia" rows={[] as Row[]} rowKey={(r) => r.id} columns={columns} empty="Nada aqui" />);
     expect(screen.getByText("Nada aqui")).toBeInTheDocument();
   });
+
+  it("linha clicável responde a Enter e Espaço pelo teclado", () => {
+    const onRowClick = vi.fn();
+    render(
+      <DataTable
+        label="Itens"
+        rows={[{ id: "1", name: "A" }]}
+        rowKey={(r) => r.id}
+        columns={columns}
+        onRowClick={onRowClick}
+      />,
+    );
+    const row = screen.getByRole("row", { name: "A" });
+    expect(row).toHaveAttribute("tabindex", "0");
+    fireEvent.keyDown(row, { key: "Enter" });
+    fireEvent.keyDown(row, { key: " " });
+    expect(onRowClick).toHaveBeenCalledTimes(2);
+  });
+
+  it("tecla dentro de um controle da linha não ativa a linha", () => {
+    const onRowClick = vi.fn();
+    render(
+      <DataTable
+        label="Itens"
+        rows={[{ id: "1", name: "A" }]}
+        rowKey={(r) => r.id}
+        columns={columns}
+        onRowClick={onRowClick}
+        selected={new Set<string>()}
+        onSelectedChange={() => {}}
+      />,
+    );
+    fireEvent.keyDown(screen.getByRole("checkbox", { name: "Selecionar 1" }), { key: " " });
+    expect(onRowClick).not.toHaveBeenCalled();
+  });
 });
 
 describe("FilterChips", () => {
@@ -400,6 +436,29 @@ describe("Dialog trigger e portal", () => {
     const { container } = render(<Dialog defaultOpen portal title="Portal" />);
     expect(container.querySelector("dialog")).toBeNull();
     expect(document.body.querySelector("dialog")).not.toBeNull();
+  });
+
+  it("liga a descrição por aria-describedby", () => {
+    const { container } = render(<Dialog defaultOpen title="Excluir título" description="Some da sua lista." />);
+    const dialog = container.querySelector("dialog");
+    const desc = container.querySelector(".sn-dialog__desc");
+    expect(dialog?.getAttribute("aria-describedby")).toBe(desc?.id);
+  });
+});
+
+describe("Drawer descrição", () => {
+  it("liga Drawer.Description ao dialog por aria-describedby", () => {
+    const { container } = render(
+      <Drawer defaultOpen>
+        <Drawer.Content>
+          <Drawer.Title>Filtros</Drawer.Title>
+          <Drawer.Description>Ajuste o período.</Drawer.Description>
+        </Drawer.Content>
+      </Drawer>,
+    );
+    const dialog = container.querySelector("dialog");
+    const desc = container.querySelector(".sn-drawer__desc");
+    expect(dialog?.getAttribute("aria-describedby")).toBe(desc?.id);
   });
 });
 
