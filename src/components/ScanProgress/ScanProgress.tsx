@@ -55,7 +55,7 @@ export function ScanProgress({
         role="progressbar"
         aria-label={STATUS[state]}
         aria-busy={live}
-        aria-valuetext={`${formatCount(count)} itens`}
+        aria-valuetext={msg.itemsCount(formatCount(count))}
       >
         <i />
       </div>
