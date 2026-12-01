@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.24.0](https://github.com/juninmd/sonido/compare/v2.23.0...v2.24.0) (2026-12-01)
+
+
+### Features
+
+* **a11y:** teclado nas linhas da tabela e descricao no Dialog e Drawer ([#45](https://github.com/juninmd/sonido/issues/45)) ([045ca58](https://github.com/juninmd/sonido/commit/045ca58a880513c072066d2eaf725629db2afbe8))
+
 # [2.23.0](https://github.com/juninmd/sonido/compare/v2.22.0...v2.23.0) (2026-12-01)
 
 
