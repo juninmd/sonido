@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.26.0](https://github.com/juninmd/sonido/compare/v2.25.0...v2.26.0) (2026-12-01)
+
+
+### Features
+
+* **css:** CSS por componente, transparência reduzida e imagens assíncronas ([#54](https://github.com/juninmd/sonido/issues/54)) ([79f5ed7](https://github.com/juninmd/sonido/commit/79f5ed7ba11cd523fd138fa8b52895a65aa0ccb3))
+
 # [2.25.0](https://github.com/juninmd/sonido/compare/v2.24.0...v2.25.0) (2026-12-01)
 
 
