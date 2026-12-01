@@ -1,17 +1,19 @@
 import type { CSSProperties } from "react";
 import { cx } from "../../utils/cx";
+import { useSonido } from "../SonidoProvider";
 import "./Odometer.css";
 
 export interface OdometerProps {
   value: number;
-  /** Formatação: padrão pt-BR com separador de milhar. */
+  /** Formatação com separador de milhar. Padrão: o locale do `SonidoProvider`. */
   locale?: string;
   className?: string;
 }
 
 /** Odômetro do eleicoes-radar: cada dígito é uma coluna 0–9 que rola até o valor novo. */
-export function Odometer({ value, locale = "pt-BR", className }: OdometerProps) {
-  const text = Math.max(0, Math.round(value)).toLocaleString(locale);
+export function Odometer({ value, locale: localeProp, className }: OdometerProps) {
+  const { locale: ctxLocale } = useSonido();
+  const text = Math.max(0, Math.round(value)).toLocaleString(localeProp ?? ctxLocale);
   return (
     <span className={cx("sn-odo", className)} role="img" aria-label={text}>
       {[...text].map((ch, i) =>
