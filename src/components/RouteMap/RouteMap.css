@@ -106,7 +106,7 @@
 .sn-map__live {
   position: absolute;
   top: var(--sn-space-2);
-  left: var(--sn-space-2);
+  inset-inline-start: var(--sn-space-2);
   display: inline-flex;
   align-items: center;
   gap: var(--sn-space-1-5);

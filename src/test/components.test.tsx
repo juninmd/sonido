@@ -586,7 +586,7 @@ describe("PosterCard", () => {
         watchedLabel="Assistido"
       />,
     );
-    const link = screen.getByRole("link", { name: "Horizonte Vermelho · Assistido" });
+    const link = screen.getByRole("link", { name: /Horizonte Vermelho.*· Assistido/ });
     expect(link).toHaveAttribute("href", "/titulo/1");
     const bar = screen.getByRole("progressbar", { name: "42% assistido" });
     expect(bar).toHaveAttribute("aria-valuenow", "42");
@@ -596,7 +596,7 @@ describe("PosterCard", () => {
   it("sem href é um botão que abre", () => {
     const onOpen = vi.fn();
     render(<PosterCard title="Duas Luas" onOpen={onOpen} badge="Novo" />);
-    fireEvent.click(screen.getByRole("button", { name: "Duas Luas" }));
+    fireEvent.click(screen.getByRole("button", { name: /Duas Luas/ }));
     expect(onOpen).toHaveBeenCalledOnce();
     expect(screen.getByText("Novo")).toBeInTheDocument();
   });

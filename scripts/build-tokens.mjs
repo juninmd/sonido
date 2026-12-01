@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Exporta os tokens de src/tokens/tokens.css para outras ferramentas:
 //   dist/tokens.json → formato W3C DTCG em conjuntos por tema (Tokens Studio para Figma, Style Dictionary)
+//   dist/tokens.dtcg.json → W3C DTCG estrito (Format Module 2025.10), um conjunto por tema
 //   dist/tailwind.css → @theme do Tailwind v4 apontando para as variáveis --sn-*
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -61,6 +62,154 @@ export function buildDtcg(themes) {
   return out;
 }
 
+// ---- Formato estrito do W3C DTCG (Format Module 2025.10) --------------------------------------
+// tokens.json acima segue o dialeto do Tokens Studio (valores como texto CSS). Este segue a
+// especificação estável: cor como objeto sRGB, dimensão e duração como { value, unit }, curva como
+// 4 números, fonte como lista, sombra e gradiente como objetos. O que o formato não descreve
+// (clamp(), ch) fica fora e é listado em $extensions.
+
+const num = (v) => Number.parseFloat(v);
+const hex2 = (n) =>
+  Math.round(n * 255)
+    .toString(16)
+    .padStart(2, "0");
+
+/** "#7f60ff" | "rgb(1 2 3 / 0.4)" → objeto de cor DTCG, ou null. */
+export function dtcgColor(raw) {
+  const v = raw.trim();
+  let rgb;
+  let alpha = 1;
+  const h = v.match(/^#([0-9a-f]{3,8})$/i)?.[1];
+  if (h) {
+    const full = h.length <= 4 ? [...h].map((c) => c + c).join("") : h;
+    rgb = [0, 2, 4].map((i) => Number.parseInt(full.slice(i, i + 2), 16) / 255);
+    if (full.length === 8) alpha = Number.parseInt(full.slice(6, 8), 16) / 255;
+  } else {
+    const m = v.match(/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:\s*[/,]\s*([\d.]+%?))?\s*\)$/);
+    if (!m) return null;
+    rgb = [m[1], m[2], m[3]].map((x) => num(x) / 255);
+    if (m[4]) alpha = m[4].endsWith("%") ? num(m[4]) / 100 : num(m[4]);
+  }
+  const round = (x) => Math.round(x * 10000) / 10000;
+  const out = { colorSpace: "srgb", components: rgb.map(round), hex: `#${rgb.map(hex2).join("")}` };
+  if (alpha < 1) out.alpha = round(alpha);
+  return out;
+}
+
+export function dtcgDimension(raw) {
+  const m = raw.trim().match(/^(-?[\d.]+)(px|rem)$/);
+  if (m) return { value: num(m[1]), unit: m[2] };
+  return raw.trim() === "0" ? { value: 0, unit: "px" } : null;
+}
+
+/** Divide no nível de cima: vírgulas dentro de parênteses não contam. */
+function splitTop(v, sep = ",") {
+  const parts = [];
+  let depth = 0;
+  let cur = "";
+  for (const ch of v) {
+    if (ch === "(") depth++;
+    if (ch === ")") depth--;
+    if (depth === 0 && (sep === " " ? /\s/.test(ch) : ch === sep)) {
+      if (cur.trim()) parts.push(cur.trim());
+      cur = "";
+    } else cur += ch;
+  }
+  if (cur.trim()) parts.push(cur.trim());
+  return parts;
+}
+
+export function dtcgShadow(raw, resolve) {
+  const layers = splitTop(raw).map((layer) => {
+    const bits = splitTop(layer, " ");
+    const inset = bits[0] === "inset";
+    if (inset) bits.shift();
+    const colorRaw = bits.find((b) => !/^-?[\d.]+(px)?$/.test(b));
+    const lens = bits.filter((b) => b !== colorRaw).map((b) => dtcgDimension(b === "0" ? "0px" : b));
+    const color = colorRaw ? dtcgColor(resolve(colorRaw)) : null;
+    if (!color || lens.length < 2 || lens.some((l) => !l)) return null;
+    const [offsetX, offsetY, blur = { value: 0, unit: "px" }, spread = { value: 0, unit: "px" }] = lens;
+    return { color, offsetX, offsetY, blur, spread, ...(inset ? { inset: true } : {}) };
+  });
+  if (layers.some((l) => !l)) return null;
+  return layers.length === 1 ? layers[0] : layers;
+}
+
+export function dtcgGradient(raw, resolve) {
+  const m = raw.match(/^linear-gradient\((.*)\)$/);
+  if (!m) return null;
+  const parts = splitTop(m[1]);
+  const angle = /deg$/.test(parts[0]) ? num(parts.shift()) : 180;
+  const stops = parts.map((p, i) => {
+    const bits = splitTop(p, " ");
+    const color = dtcgColor(resolve(bits[0]));
+    const pos = bits[1]?.endsWith("%") ? num(bits[1]) / 100 : i / Math.max(1, parts.length - 1);
+    return color ? { color, position: pos } : null;
+  });
+  return stops.some((s) => !s) ? null : { stops, angle };
+}
+
+export function buildDtcgStrict(themes) {
+  const out = {};
+  for (const [t, vars] of Object.entries(themes)) {
+    const resolve = (v) => {
+      let cur = v.trim();
+      for (let i = 0; i < 6; i++) {
+        const r = cur.match(/^var\(--sn-([\w-]+)\)$/);
+        if (!r) break;
+        cur = vars[r[1]] ?? cur;
+      }
+      return cur;
+    };
+    const set = {};
+    const skipped = [];
+    for (const [name, raw] of Object.entries(vars)) {
+      const [g, key] = path(name);
+      const ref = raw.match(/^var\(--sn-([\w-]+)\)$/);
+      const value = resolve(raw);
+      const kind = type(path(ref?.[1] ?? name)[0], value);
+      let token = null;
+      if (kind === "color") token = { $type: "color", $value: dtcgColor(value) };
+      else if (kind === "dimension") token = { $type: "dimension", $value: dtcgDimension(value) };
+      else if (kind === "duration") token = { $type: "duration", $value: { value: num(value), unit: "ms" } };
+      else if (kind === "cubicBezier")
+        token = {
+          $type: "cubicBezier",
+          $value: value
+            .slice(value.indexOf("(") + 1, -1)
+            .split(",")
+            .map(num),
+        };
+      else if (kind === "fontFamily")
+        token = {
+          $type: "fontFamily",
+          $value: splitTop(value)
+            .flatMap((f) => splitTop(resolve(f)))
+            .map((f) => f.replace(/^"|"$/g, "")),
+        };
+      else if (kind === "shadow") token = { $type: "shadow", $value: dtcgShadow(value, resolve) };
+      else if (kind === "gradient") {
+        const gr = dtcgGradient(value, resolve);
+        if (gr)
+          token = {
+            $type: "gradient",
+            $value: gr.stops,
+            $extensions: { "io.github.juninmd.sonido": { angle: gr.angle } },
+          };
+      }
+      if (!token?.$value) {
+        skipped.push(name);
+        continue;
+      }
+      if (ref) token.$value = `{${path(ref[1]).join(".")}}`;
+      set[g] = { ...set[g], [key]: token };
+    }
+    set.$extensions = { "io.github.juninmd.sonido": { cssOnly: skipped } };
+    out[t] = set;
+  }
+  return out;
+}
+
 const TW = [
   ["color-", "color-sn-"],
   ["radius", "radius-sn"],
@@ -93,7 +242,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const themes = parseThemes(readFileSync(join(ROOT, "src/tokens/tokens.css"), "utf8"));
   mkdirSync(OUT, { recursive: true });
   writeFileSync(join(OUT, "tokens.json"), `${JSON.stringify(buildDtcg(themes), null, 2)}\n`);
+  writeFileSync(join(OUT, "tokens.dtcg.json"), `${JSON.stringify(buildDtcgStrict(themes), null, 2)}\n`);
   writeFileSync(join(OUT, "tailwind.css"), buildTailwind(Object.assign({}, ...Object.values(themes))));
   const n = Object.keys(themes.dark).length;
-  console.log(`tokens: ${n} tokens × ${Object.keys(themes).length} temas → dist/tokens.json, dist/tailwind.css`);
+  console.log(
+    `tokens: ${n} tokens × ${Object.keys(themes).length} temas → dist/tokens.json, dist/tokens.dtcg.json, dist/tailwind.css`,
+  );
 }

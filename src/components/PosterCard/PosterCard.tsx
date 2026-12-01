@@ -93,28 +93,23 @@ export function PosterCard({
       <span className="sn-poster-card__body">
         <span className="sn-poster-card__title">{title}</span>
         {meta && <span className="sn-poster-card__meta">{meta}</span>}
+        {watched && watchedLabel && <span className="sn-visually-hidden"> · {watchedLabel}</span>}
       </span>
     </>
   );
   const rootClass = cx("sn-poster-card", `sn-poster-card--${ratio}`, watched && "sn-poster-card--watched", className);
-  const label = [title, watched ? watchedLabel : null].filter(Boolean).join(" · ");
+  // Sem aria-label: o nome vem do texto visível (WCAG 2.5.3, rótulo no nome), e "assistido" entra oculto.
 
   if (href) {
     return (
-      <a className={rootClass} href={href} aria-label={label} data-watched={watched || undefined}>
+      <a className={rootClass} href={href} data-watched={watched || undefined}>
         {content}
       </a>
     );
   }
   if (onOpen) {
     return (
-      <button
-        className={rootClass}
-        type="button"
-        onClick={onOpen}
-        aria-label={label}
-        data-watched={watched || undefined}
-      >
+      <button className={rootClass} type="button" onClick={onOpen} data-watched={watched || undefined}>
         {content}
       </button>
     );

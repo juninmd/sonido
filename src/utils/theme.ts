@@ -104,7 +104,7 @@ export function createTheme({ accent, mode = "dark" }: ThemeOptions): Record<str
     "--sn-amb-2": act,
     "--sn-glass": `${surface}99`,
     "--sn-glass-strong": `${surface}f0`,
-    "--sn-ring": `0 0 0 4px ${focus}47`,
+    "--sn-ring": `0 0 0 2px ${focus}, 0 0 0 5px ${focus}47`,
   };
 }
 

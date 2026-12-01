@@ -157,7 +157,7 @@ export function ForceGraph({
         }}
       />
       {onNodeClick && (
-        <ul className="sn-visually-hidden">
+        <ul className="sn-visually-hidden-focusable sn-fgraph__keys">
           {nodes.map((n) => (
             <li key={n.id}>
               <button type="button" onClick={() => onNodeClick(n)}>

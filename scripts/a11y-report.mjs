@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Relatório de acessibilidade publicado: axe-core (WCAG 2.1 A/AA) em toda história *--exemplo e todo bloco × 8 temas.
+// Relatório de acessibilidade publicado: axe-core (WCAG 2.2 A/AA) em toda história *--exemplo e todo bloco × 8 temas.
 // Gera docs/a11y.md (no repositório) e public/a11y.json (na documentação). Sai com erro se houver violação.
 // Pré-requisito: npm run build:docs
 import { spawn } from "node:child_process";
@@ -41,7 +41,9 @@ for (const s of stories) {
     await page.waitForTimeout(150);
     await page.addScriptTag({ content: axe });
     const v = await page.evaluate(async () => {
-      const r = await window.axe.run("#storybook-root", { runOnly: ["wcag2a", "wcag2aa", "wcag21aa"] });
+      const r = await window.axe.run("#storybook-root", {
+        runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+      });
       return r.violations.map((x) => ({ id: x.id, impact: x.impact, nodes: x.nodes.length, help: x.help }));
     });
     row.themes[theme] = v;
@@ -64,7 +66,7 @@ const date = new Date().toISOString().slice(0, 10);
 const md = [
   "# Relatório de acessibilidade",
   "",
-  `Gerado em ${date} por \`npm run a11y:report\`: axe-core ${JSON.parse(readFileSync(join(ROOT, "node_modules/axe-core/package.json"), "utf8")).version}, tags wcag2a, wcag2aa e wcag21aa (as mesmas da skill sonido-a11y), com movimento reduzido.`,
+  `Gerado em ${date} por \`npm run a11y:report\`: axe-core ${JSON.parse(readFileSync(join(ROOT, "node_modules/axe-core/package.json"), "utf8")).version}, tags wcag2a, wcag2aa, wcag21a, wcag21aa e wcag22aa (as mesmas da skill sonido-a11y), com movimento reduzido.`,
   "",
   `**${results.length} componentes e blocos × ${THEMES.length} temas = ${total} verificações. ${failing.length ? `${failing.length} componente(s) com violação.` : "Zero violações."}**`,
   "",

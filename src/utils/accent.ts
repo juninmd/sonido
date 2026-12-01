@@ -10,7 +10,7 @@ export function accentStyle(hue: number, saturation = 85, lightness = 62): CSSPr
     "--sn-color-accent": c,
     "--sn-color-accent-2": `hsl(${(hue + 40) % 360} ${saturation}% ${lightness}%)`,
     "--sn-gradient": `linear-gradient(135deg, hsl(${hue} ${saturation}% ${lightness - 12}%), hsl(${(hue + 40) % 360} ${saturation}% ${lightness - 16}%))`,
-    "--sn-ring": `0 0 0 4px hsl(${hue} ${saturation}% ${lightness}% / 0.35)`,
+    "--sn-ring": `0 0 0 2px hsl(${(hue + 40) % 360} ${saturation}% ${lightness}%), 0 0 0 5px hsl(${hue} ${saturation}% ${lightness}% / 0.35)`,
     "--sn-shadow-glow": `0 0 24px hsl(${hue} ${saturation}% ${lightness}% / 0.35)`,
   } as CSSProperties;
 }
