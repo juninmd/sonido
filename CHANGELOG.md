@@ -2,6 +2,20 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.22.0](https://github.com/juninmd/sonido/compare/v2.21.0...v2.22.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* **scripts:** build e testes rodam no Windows ([#47](https://github.com/juninmd/sonido/issues/47)) ([7e15233](https://github.com/juninmd/sonido/commit/7e1523367df5c7d1dd92bfdba558abfcf21e8718))
+
+
+### Features
+
+* **avatar:** status e contador do grupo com texto acessivel e i18n ([#46](https://github.com/juninmd/sonido/issues/46)) ([7eab8c1](https://github.com/juninmd/sonido/commit/7eab8c1a0daa4b0da400979e0af6abf70ed29d86))
+* **copy:** estado real da area de transferencia em PixCard e temas ([#50](https://github.com/juninmd/sonido/issues/50)) ([8d619c7](https://github.com/juninmd/sonido/commit/8d619c78782a69d8f313dc6111521c7187314c85))
+* **forms:** erro e descricao acessiveis em Checkbox, Switch, RadioGroup, Select e FileUpload ([#44](https://github.com/juninmd/sonido/issues/44)) ([4763d7b](https://github.com/juninmd/sonido/commit/4763d7b39bf74a637c17f82a9e543e212e3d4e5a))
+
 # [2.21.0](https://github.com/juninmd/sonido/compare/v2.20.1...v2.21.0) (2026-12-01)
 
 
