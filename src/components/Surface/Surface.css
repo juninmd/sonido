@@ -1,0 +1,59 @@
+.sn-surface {
+  position: relative;
+  color: var(--sn-color-text);
+  border-radius: var(--sn-radius);
+}
+.sn-surface--raised {
+  background: var(--sn-glass-fill), var(--sn-glass);
+  border: 1px solid var(--sn-glass-edge);
+  backdrop-filter: blur(var(--sn-blur)) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 var(--sn-glass-edge),
+    var(--sn-shadow-card);
+}
+.sn-surface--flat {
+  background: var(--sn-glass);
+  border: 1px solid var(--sn-glass-edge);
+  backdrop-filter: blur(var(--sn-blur));
+}
+/* Afundado: mais escuro que o fundo, sombra para dentro. */
+.sn-surface--recessed {
+  background: color-mix(in srgb, var(--sn-color-bg) 72%, transparent);
+  border: 1px solid var(--sn-color-border-soft);
+  box-shadow:
+    inset 0 2px 6px color-mix(in srgb, var(--sn-color-bg) 60%, transparent),
+    inset 0 -1px 0 var(--sn-glass-edge);
+}
+.sn-surface--tinted {
+  background-image: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--sn-surface-tone) 18%, transparent),
+    transparent 70%
+  );
+}
+.sn-surface--pad-none {
+  padding: 0;
+}
+.sn-surface--pad-sm {
+  padding: var(--sn-space-3);
+}
+.sn-surface--pad-md {
+  padding: var(--sn-space-4);
+}
+.sn-surface--pad-lg {
+  padding: var(--sn-space-5);
+}
+.sn-surface--r-control {
+  border-radius: var(--sn-radius-control);
+}
+.sn-surface--r-lg {
+  border-radius: var(--sn-radius-lg);
+}
+.sn-surface--r-pill {
+  border-radius: var(--sn-radius-pill);
+}
+@media (forced-colors: active) {
+  .sn-surface {
+    border: 1px solid CanvasText;
+  }
+}

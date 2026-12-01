@@ -16,11 +16,15 @@ const BUDGET = {
   // 80 kB: +MediaControls, Lyrics, Captions e AudioClipPlayer (onda 1), com os ícones do transporte.
   // 82 kB: +ActivityCalendar, SortableList, KeyValueList e AnnotatedText (#41), somados à onda de mídia (#39).
   // 83 kB: +i18n de PresenceOrb, SaveIndicator e ScanProgress (#52): 433 testes e ~0,2 kB de mensagens.
-  "dist/index.js": 83 * KB,
+  // 92 kB: +rodada vidro, 10 componentes (~5 kB).
+  "dist/index.js": 92 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
-  "dist/sonido.css": 35 * KB,
+  // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
+  // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
+  "dist/sonido.css": 40 * KB,
   "dist/tokens.css": 6 * KB,
-  "só o Button (JS no app)": 4 * KB,
+  // 4,5 kB: o Button leva as mensagens pt-BR do SonidoProvider; a rodada vidro somou 13 textos (~0,1 kB).
+  "só o Button (JS no app)": 4.5 * KB,
   // CSS por componente: base (tokens + base + motion) + Button, no lugar do styles.css inteiro.
   "só o Button (CSS no app)": 6 * KB,
 };

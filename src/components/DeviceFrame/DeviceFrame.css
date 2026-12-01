@@ -1,0 +1,84 @@
+.sn-device {
+  margin: 0;
+  max-width: 100%;
+}
+.sn-device__screen {
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+  background: var(--sn-color-bg);
+}
+.sn-device__screen > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Notebook */
+.sn-device--laptop {
+  width: min(100%, 560px);
+  padding-inline: 6%;
+}
+.sn-device__lid {
+  padding: 2.4% 2.4% 3.2%;
+  border-radius: var(--sn-radius) var(--sn-radius) var(--sn-radius-xs) var(--sn-radius-xs);
+  border: 1px solid var(--sn-color-border);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--sn-color-text) 12%, var(--sn-color-surface-2)),
+    var(--sn-color-surface-2)
+  );
+}
+.sn-device__screen--laptop {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--sn-radius-xs);
+}
+.sn-device__base {
+  position: relative;
+  height: 12px;
+  margin-inline: -7%;
+  border: 1px solid var(--sn-color-border);
+  border-radius: 0 0 var(--sn-radius) var(--sn-radius);
+  background: linear-gradient(180deg, var(--sn-color-surface-hover), var(--sn-color-surface-2));
+}
+.sn-device__base::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 18%;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 0 0 var(--sn-radius-xs) var(--sn-radius-xs);
+  background: var(--sn-color-border);
+}
+
+/* Celular */
+.sn-device--phone {
+  width: min(100%, 220px);
+  padding: 3.5%;
+  border-radius: var(--sn-radius-xl);
+  border: 1px solid var(--sn-color-border);
+  background: var(--sn-color-surface-2);
+  box-shadow:
+    inset 0 0 0 2px var(--sn-glass-edge),
+    var(--sn-shadow-pop);
+}
+.sn-device__screen--phone {
+  aspect-ratio: 9 / 19.5;
+  border-radius: calc(var(--sn-radius-xl) - 6px);
+}
+/* Ilha da câmera. */
+.sn-device__screen--phone::before {
+  content: "";
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  z-index: 1;
+  width: 32%;
+  height: 3.4%;
+  transform: translateX(-50%);
+  border-radius: var(--sn-radius-pill);
+  background: var(--sn-color-surface-2);
+}

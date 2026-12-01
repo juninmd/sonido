@@ -1,0 +1,176 @@
+import { type CSSProperties, Fragment, type KeyboardEvent, type ReactNode, useEffect, useId, useRef } from "react";
+import { cx } from "../../utils/cx";
+import { useReducedMotion } from "../../utils/useReducedMotion";
+import "./WheelPicker.css";
+
+export interface WheelOption {
+  value: string;
+  label?: string;
+}
+
+export interface WheelColumn {
+  /** Rótulo acessível da coluna (ex.: "Hora"). */
+  label: string;
+  options: Array<string | WheelOption>;
+}
+
+export interface WheelPickerProps {
+  columns: WheelColumn[];
+  /** Um valor por coluna. */
+  value: string[];
+  onChange: (value: string[]) => void;
+  /** Rótulo do grupo. */
+  label: string;
+  /** Entre colunas (ex.: ":"). */
+  separator?: ReactNode;
+  /** Linhas visíveis (ímpar). */
+  rows?: 3 | 5 | 7;
+  className?: string;
+}
+
+const ROW = 40;
+const norm = (o: string | WheelOption): WheelOption => (typeof o === "string" ? { value: o } : o);
+
+interface ColumnProps {
+  column: WheelColumn;
+  value: string;
+  onPick: (v: string) => void;
+}
+
+function Column({ column, value, onPick }: ColumnProps) {
+  const reduced = useReducedMotion();
+  const id = useId();
+  const ul = useRef<HTMLDivElement>(null);
+  const opts = column.options.map(norm);
+  const idx = Math.max(
+    0,
+    opts.findIndex((o) => o.value === value),
+  );
+  const settle = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const typed = useRef({ text: "", at: 0 });
+  const lock = useRef(false);
+
+  const centerOf = (i: number) => {
+    const el = ul.current;
+    const li = el?.children[i] as HTMLElement | undefined;
+    return el && li ? li.offsetTop + li.offsetHeight / 2 - el.clientHeight / 2 : 0;
+  };
+
+  // Mantém a roda no valor (inclusive quando ele muda por fora).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: centerOf lê o DOM.
+  useEffect(() => {
+    const el = ul.current;
+    if (!el) return;
+    const top = centerOf(idx);
+    if (Math.abs(el.scrollTop - top) < 2) return;
+    lock.current = true;
+    el.scrollTo?.({ top, behavior: reduced ? "instant" : "smooth" });
+    setTimeout(() => (lock.current = false), reduced ? 0 : 320);
+  }, [idx, reduced]);
+
+  useEffect(() => () => clearTimeout(settle.current), []);
+
+  const onScroll = () => {
+    if (lock.current) return;
+    clearTimeout(settle.current);
+    settle.current = setTimeout(() => {
+      const el = ul.current;
+      if (!el) return;
+      const c = el.scrollTop + el.clientHeight / 2;
+      let best = 0;
+      let dist = Number.POSITIVE_INFINITY;
+      Array.from(el.children).forEach((li, k) => {
+        const h = li as HTMLElement;
+        const d = Math.abs(h.offsetTop + h.offsetHeight / 2 - c);
+        if (d < dist) {
+          dist = d;
+          best = k;
+        }
+      });
+      if (opts[best] && opts[best].value !== value) onPick(opts[best].value);
+    }, 90);
+  };
+
+  const go = (i: number) => {
+    const o = opts[Math.max(0, Math.min(opts.length - 1, i))];
+    if (o && o.value !== value) onPick(o.value);
+  };
+
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const step: Record<string, number> = { ArrowDown: 1, ArrowUp: -1, PageDown: 5, PageUp: -5 };
+    if (e.key in step) {
+      e.preventDefault();
+      go(idx + (step[e.key] as number));
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      go(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      go(opts.length - 1);
+    } else if (e.key.length === 1 && /\S/.test(e.key)) {
+      const now = Date.now();
+      const t = now - typed.current.at < 900 ? typed.current.text + e.key : e.key;
+      typed.current = { text: t, at: now };
+      const hit = opts.findIndex((o) => (o.label ?? o.value).toLowerCase().startsWith(t.toLowerCase()));
+      if (hit >= 0) go(hit);
+    }
+  };
+
+  return (
+    <div
+      ref={ul}
+      role="listbox"
+      tabIndex={0}
+      aria-label={column.label}
+      aria-activedescendant={`${id}-${idx}`}
+      className="sn-wheelpicker__column"
+      onScroll={onScroll}
+      onKeyDown={onKey}
+    >
+      {opts.map((o, i) => (
+        // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/useFocusableInteractive: o foco fica no listbox (aria-activedescendant).
+        <div
+          key={o.value}
+          id={`${id}-${i}`}
+          role="option"
+          aria-selected={i === idx}
+          className="sn-wheelpicker__option"
+          onClick={() => go(i)}
+        >
+          {o.label ?? o.value}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Roda de seleção com scroll-snap nativo (horário, quantidade, data curta). Uma ou mais colunas. */
+export function WheelPicker({ columns, value, onChange, label, separator, rows = 5, className }: WheelPickerProps) {
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className={cx("sn-wheelpicker", className)}
+      style={{ "--sn-wheelpicker-rows": rows, "--sn-wheelpicker-row": `${ROW}px` } as CSSProperties}
+    >
+      {columns.map((c, i) => (
+        <Fragment key={c.label}>
+          {i > 0 && separator != null && (
+            <span className="sn-wheelpicker__sep" aria-hidden="true">
+              {separator}
+            </span>
+          )}
+          <Column
+            column={c}
+            value={value[i] ?? norm(c.options[0] ?? "").value}
+            onPick={(v) => {
+              const next = columns.map((col, k) => value[k] ?? norm(col.options[0] ?? "").value);
+              next[i] = v;
+              onChange(next);
+            }}
+          />
+        </Fragment>
+      ))}
+    </div>
+  );
+}

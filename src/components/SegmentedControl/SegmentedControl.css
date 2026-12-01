@@ -1,0 +1,83 @@
+.sn-segmented {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(var(--sn-seg-n), minmax(0, 1fr));
+  padding: var(--sn-space-1);
+  border-radius: var(--sn-radius-pill);
+  background: var(--sn-glass-fill), var(--sn-glass);
+  border: 1px solid var(--sn-glass-edge);
+  backdrop-filter: blur(var(--sn-blur));
+  touch-action: pan-y;
+  user-select: none;
+}
+.sn-segmented--block {
+  display: grid;
+  width: 100%;
+}
+.sn-segmented__thumb {
+  position: absolute;
+  inset-block: var(--sn-space-1);
+  inset-inline-start: var(--sn-space-1);
+  width: calc((100% - 2 * var(--sn-space-1)) / var(--sn-seg-n));
+  border-radius: var(--sn-radius-pill);
+  background: var(--sn-color-surface-hover);
+  box-shadow:
+    var(--sn-shadow-thumb),
+    inset 0 1px 0 var(--sn-glass-edge);
+  transform: translateX(calc(var(--sn-seg-i) * 100% + var(--sn-seg-drag)));
+  transition: transform var(--sn-dur) var(--sn-ease-spring);
+}
+[dir="rtl"] .sn-segmented__thumb {
+  transform: translateX(calc(var(--sn-seg-i) * -100% - var(--sn-seg-drag)));
+}
+.sn-segmented--dragging .sn-segmented__thumb {
+  transition: none;
+}
+.sn-segmented__option {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sn-space-2);
+  min-height: var(--sn-control-h);
+  min-width: 0;
+  padding-inline: var(--sn-space-4);
+  border: 0;
+  border-radius: var(--sn-radius-pill);
+  background: none;
+  color: var(--sn-color-text-dim);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--sn-dur-fast) var(--sn-ease);
+}
+.sn-segmented__option span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sn-segmented--sm .sn-segmented__option {
+  min-height: 32px;
+  padding-inline: var(--sn-space-3);
+  font-size: var(--sn-text-xs);
+}
+.sn-segmented__option:hover {
+  color: var(--sn-color-text);
+}
+.sn-segmented__option[aria-checked="true"] {
+  color: var(--sn-color-text);
+}
+.sn-segmented__option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.sn-segmented__option:focus-visible {
+  outline: 2px solid var(--sn-color-accent-2);
+  outline-offset: -2px;
+}
+@media (forced-colors: active) {
+  .sn-segmented__thumb {
+    border: 2px solid Highlight;
+  }
+}

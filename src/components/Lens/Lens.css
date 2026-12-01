@@ -1,0 +1,62 @@
+.sn-lens {
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.sn-lens__glass {
+  position: absolute;
+  left: calc(var(--sn-lens-x) - var(--sn-lens-r));
+  top: calc(var(--sn-lens-y) - var(--sn-lens-r));
+  width: calc(var(--sn-lens-r) * 2);
+  height: calc(var(--sn-lens-r) * 2);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sn-color-surface);
+  cursor: grab;
+  touch-action: none;
+  box-shadow:
+    0 0 0 1px var(--sn-glass-edge),
+    inset 0 0 0 3px var(--sn-glass-edge),
+    var(--sn-shadow-pop);
+}
+.sn-lens__glass:active {
+  cursor: grabbing;
+}
+/* Reflexo no topo do aro. */
+.sn-lens__glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    60% 40% at 35% 20%,
+    color-mix(in srgb, var(--sn-color-text) 20%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+.sn-lens__glass:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring), var(--sn-shadow-pop);
+}
+.sn-lens__zoomed {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  text-align: start;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transform: translate(
+      calc(var(--sn-lens-r) - var(--sn-lens-x) * var(--sn-lens-z)),
+      calc(var(--sn-lens-r) - var(--sn-lens-y) * var(--sn-lens-z))
+    )
+    scale(var(--sn-lens-z));
+}
+@media (forced-colors: active) {
+  .sn-lens__glass {
+    border: 2px solid CanvasText;
+  }
+}
