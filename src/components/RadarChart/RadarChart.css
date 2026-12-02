@@ -1,0 +1,57 @@
+.sn-radar {
+  margin: 0;
+  display: grid;
+  gap: var(--sn-space-3);
+  justify-items: center;
+}
+.sn-radar svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.sn-radar__grid {
+  fill: none;
+  stroke: var(--sn-color-border);
+  stroke-width: 1;
+}
+.sn-radar__axis {
+  stroke: var(--sn-color-border);
+  stroke-width: 1;
+}
+.sn-radar__label {
+  font: 600 13px / 1 var(--sn-font);
+  fill: var(--sn-color-text-faint);
+}
+.sn-radar__area {
+  fill-opacity: 0.18;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.sn-radar__dot {
+  stroke: none;
+}
+.sn-radar__hint {
+  margin: 0;
+  font-size: var(--sn-text-sm);
+  color: var(--sn-color-text-faint);
+}
+.sn-radar__values {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sn-space-1-5) var(--sn-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sn-text-xs);
+  color: var(--sn-color-text-dim);
+}
+.sn-radar__values li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sn-space-1-5);
+}
+.sn-radar__values b {
+  color: var(--sn-color-text);
+  font-variant-numeric: tabular-nums;
+}
