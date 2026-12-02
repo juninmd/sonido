@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.37.1](https://github.com/juninmd/sonido/compare/v2.37.0...v2.37.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **dropoverlay:** clear drag state when listening stops ([#75](https://github.com/juninmd/sonido/issues/75)) ([bbb4afe](https://github.com/juninmd/sonido/commit/bbb4afe4c4f759a7e9d3817c344f83825f04c607))
+
 # [2.37.0](https://github.com/juninmd/sonido/compare/v2.36.0...v2.37.0) (2026-12-02)
 
 
