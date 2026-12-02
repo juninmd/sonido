@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.40.2](https://github.com/juninmd/sonido/compare/v2.40.1...v2.40.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* **ui:** polish shadcn components, focus rings, blur tokens and full a11y [visual:update] ([25b6e47](https://github.com/juninmd/sonido/commit/25b6e47c5b224b6f37758ca964477d7dd0f202ff))
+
 ## [2.40.1](https://github.com/juninmd/sonido/compare/v2.40.0...v2.40.1) (2026-12-02)
 
 
