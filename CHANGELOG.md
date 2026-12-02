@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.37.0](https://github.com/juninmd/sonido/compare/v2.36.0...v2.37.0) (2026-12-02)
+
+
+### Features
+
+* port ErrorBoundary, StatusBanner, TitleBar, DropOverlay, FacetList and Case3D from games-gallery ([#74](https://github.com/juninmd/sonido/issues/74)) ([33cadb9](https://github.com/juninmd/sonido/commit/33cadb951cbc79ec39fed2bb5ad5757aeadcebbf))
+
 # [2.36.0](https://github.com/juninmd/sonido/compare/v2.35.2...v2.36.0) (2026-12-02)
 
 
