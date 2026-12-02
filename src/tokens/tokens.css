@@ -14,6 +14,7 @@
   --sn-color-surface-hover: #232632;
   --sn-color-border: #282b36;
   --sn-color-border-soft: #1d1f28;
+  --sn-color-border-control: #646770;
   /* Texto */
   --sn-color-text: #f1f2f8;
   --sn-color-text-dim: #a6a8b2;
@@ -158,6 +159,7 @@
   --sn-color-surface-hover: #dfddf0;
   --sn-color-border: #d5d3e6;
   --sn-color-border-soft: #e6e4f2;
+  --sn-color-border-control: #848297;
   --sn-color-text: #14122b;
   --sn-color-text-dim: #4a4770;
   --sn-color-text-faint: #5c5980;
@@ -222,6 +224,7 @@
   --sn-color-surface-hover: #1e1e24;
   --sn-color-border: #33302b;
   --sn-color-border-soft: #1e1c1a;
+  --sn-color-border-control: #67645e;
   --sn-color-text: #ede9e0;
   --sn-color-text-dim: #a8a29e;
   --sn-color-text-faint: #948e86;
@@ -296,6 +299,7 @@
   --sn-color-surface-hover: #212e45;
   --sn-color-border: #233148;
   --sn-color-border-soft: #192335;
+  --sn-color-border-control: #646f81;
   --sn-color-text: #e2e8f0;
   --sn-color-text-dim: #94a3b8;
   --sn-color-text-faint: #8491a7;
@@ -370,6 +374,7 @@
   --sn-color-surface-hover: #e8eef4;
   --sn-color-border: #cbd5e1;
   --sn-color-border-soft: #e2e8f0;
+  --sn-color-border-control: #848d9b;
   --sn-color-text: #0f172a;
   --sn-color-text-dim: #475569;
   --sn-color-text-faint: #556173;
@@ -444,6 +449,7 @@
   --sn-color-surface-hover: #3e4154;
   --sn-color-border: #44475a;
   --sn-color-border-soft: #363848;
+  --sn-color-border-control: #81838e;
   --sn-color-text: #f8f8f2;
   --sn-color-text-dim: #b6b8c8;
   --sn-color-text-faint: #9ba6cf;
@@ -518,6 +524,7 @@
   --sn-color-surface-hover: #253249;
   --sn-color-border: #2d3c57;
   --sn-color-border-soft: #202b40;
+  --sn-color-border-control: #657084;
   --sn-color-text: #f5f5f7;
   --sn-color-text-dim: #a1abbc;
   --sn-color-text-faint: #8894a8;
@@ -598,6 +605,7 @@
   --sn-color-surface-hover: #272152;
   --sn-color-border: #38307a;
   --sn-color-border-soft: #241e54;
+  --sn-color-border-control: #68619c;
   --sn-color-text: #f1eefc;
   --sn-color-text-dim: #b0a9d6;
   --sn-color-text-faint: #9b94c4;

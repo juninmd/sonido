@@ -19,7 +19,7 @@
   width: 22px;
   height: 22px;
   margin-top: 1px;
-  border: 1.5px solid var(--sn-color-border);
+  border: 1.5px solid var(--sn-color-border-control);
   border-radius: var(--sn-radius-sm);
   background: var(--sn-color-surface-2);
   color: var(--sn-color-on-accent);
