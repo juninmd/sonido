@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.31.0](https://github.com/juninmd/sonido/compare/v2.30.1...v2.31.0) (2026-12-02)
+
+
+### Features
+
+* **css:** camadas [@layer](https://github.com/layer), escala --sn-z-*, tokens sem cores cruas e lint nos blocos ([1d5cd28](https://github.com/juninmd/sonido/commit/1d5cd2871f8bf3426f2590a066d57da8217ebcd1))
+
 ## [2.30.1](https://github.com/juninmd/sonido/compare/v2.30.0...v2.30.1) (2026-12-02)
 
 
