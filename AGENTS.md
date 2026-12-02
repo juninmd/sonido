@@ -38,7 +38,7 @@ Rode `npm run check` antes de todo push.
 - `blocks/`: telas prontas (`blocks.json` é o manifesto). Importam só de `"@juninmd/sonido"` (alias para `src/index.ts` no Vite e no tsconfig), `react` e `./icons`, porque a CLI copia o arquivo como está para o app de quem usa. CSS em `blocks.css`, com classes `sn-blk-*`.
 - `cli/sonido.mjs`: CLI sem dependências (`bin: sonido`): `create`, `init`, `add`, `list`, `theme`, `tokens`, `mcp`, `lint`, `rules`.
 - `scripts/build-tokens.mjs`: gera `dist/tokens.json` (DTCG) e `dist/tailwind.css` a partir de `tokens.css`.
-- `visual/`: regressão visual com Playwright; imagens de referência em `visual/__screenshots__`, geradas no CI (imagem oficial do Playwright). Para regenerar, commit com `[visual:update]` na mensagem.
+- `visual/`: regressão visual com Playwright; imagens de referência em `visual/__screenshots__`, geradas no CI (imagem oficial do Playwright). Para regenerar, commit com `[visual:update]` na mensagem. O workflow dá push na própria branch: não empurre outro commit enquanto ele roda, senão o push dele é rejeitado e as imagens não são atualizadas (dispare de novo com outro commit `[visual:update]`).
 - Textos internos dos componentes vêm de `useSonido().messages` (`SonidoProvider`), não de strings fixas. Prefira propriedades lógicas (`inset-inline-*`, `padding-inline-*`) para funcionar em RTL.
 
 ## Regras
