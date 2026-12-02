@@ -121,6 +121,14 @@ describe("DropOverlay", () => {
     rerender(<DropOverlay active onDrop={onDrop} label="Solte a ROM" />);
     expect(screen.getByText("Solte a ROM")).toBeTruthy();
   });
+  it("does not stay stuck on after being disabled mid-drag", () => {
+    const { rerender } = render(<DropOverlay />);
+    drag("dragenter");
+    expect(screen.getByText("Solte os arquivos aqui")).toBeTruthy();
+    rerender(<DropOverlay disabled />);
+    rerender(<DropOverlay />);
+    expect(screen.queryByText("Solte os arquivos aqui")).toBeNull();
+  });
 });
 
 describe("Case3D", () => {
