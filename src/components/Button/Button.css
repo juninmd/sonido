@@ -129,7 +129,7 @@
 /* Contorno compacto: só borda e texto, no tom da variante. */
 .sn-button--outline {
   --sn-btn-bg: transparent;
-  --sn-btn-border: var(--sn-color-border);
+  --sn-btn-border: var(--sn-color-btn-secondary-border);
   --sn-btn-fg: var(--sn-color-text-dim);
   --sn-btn-shadow: none;
 }

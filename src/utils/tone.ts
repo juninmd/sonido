@@ -17,14 +17,15 @@ const TONE_VAR: Record<Tone, string> = {
 export const toneVar = (tone: Tone) => TONE_VAR[tone];
 
 /** Ordem padrão de tons para séries de gráfico sem `tone` explícito. */
+/** Ordem pensada para daltonismo: tons vizinhos diferem em luminância e em matiz (rosa, azul, amarelo, teal), sem verde ao lado de vermelho. */
 export const SERIES_TONES: readonly Tone[] = [
   "accent",
-  "violet",
   "aqua",
   "gold",
+  "violet",
   "info",
-  "success",
   "warning",
+  "success",
   "danger",
 ];
 

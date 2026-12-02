@@ -2,6 +2,35 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.35.2](https://github.com/juninmd/sonido/compare/v2.35.1...v2.35.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* **button:** garantir contraste 3:1 da borda e do contorno em todos os temas ([ec5bff8](https://github.com/juninmd/sonido/commit/ec5bff8fb9368bfe4e9b88f2a44de5049013c2c8))
+* **tokens:** borda de controle 3:1 e ordem de séries para daltonismo ([d524881](https://github.com/juninmd/sonido/commit/d52488127c6b836eb75c9aaab122a12e9c632878))
+
+## [2.35.1](https://github.com/juninmd/sonido/compare/v2.35.0...v2.35.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **forms:** contraste de 3:1 nas bordas de Checkbox, Radio, Switch, Input e Chip ([00f17d9](https://github.com/juninmd/sonido/commit/00f17d98ec8dd84ed93a7c89dd51d1b1d208cb2a))
+
+# [2.35.0](https://github.com/juninmd/sonido/compare/v2.34.0...v2.35.0) (2026-12-02)
+
+
+### Features
+
+* **css:** modernizar estilos dos componentes com CSS nativo ([#69](https://github.com/juninmd/sonido/issues/69)) ([189ab91](https://github.com/juninmd/sonido/commit/189ab91b9d3cedc4cc1ddc70304c11ca6f270843))
+
+# [2.34.0](https://github.com/juninmd/sonido/compare/v2.33.1...v2.34.0) (2026-12-02)
+
+
+### Features
+
+* **components:** novas capacidades em Alert, Badge, TextField, Switch e Checkbox ([#71](https://github.com/juninmd/sonido/issues/71)) ([61f47e6](https://github.com/juninmd/sonido/commit/61f47e620aaa0ed9783584d84fcbd9c66f2d5ba3))
+
 ## [2.33.1](https://github.com/juninmd/sonido/compare/v2.33.0...v2.33.1) (2026-12-02)
 
 

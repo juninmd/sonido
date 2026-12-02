@@ -1,4 +1,5 @@
 .sn-stat {
+  container-type: inline-size;
   display: grid;
   gap: var(--sn-space-2);
   padding: var(--sn-space-5);
@@ -32,6 +33,8 @@
   font-variant-numeric: tabular-nums;
   color: var(--sn-color-text);
   letter-spacing: -0.03em;
+  /* Com container query: escala pela largura do card (fallback: vw acima). */
+  font-size: clamp(28px, 13cqi, 38px);
 }
 .sn-stat__foot {
   display: flex;

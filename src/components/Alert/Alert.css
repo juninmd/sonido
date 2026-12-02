@@ -1,4 +1,5 @@
 .sn-alert {
+  container-type: inline-size;
   --sn-alert-c: var(--sn-color-info);
   display: flex;
   flex-wrap: wrap;
@@ -40,4 +41,36 @@
   flex: none;
   align-self: center;
   margin-inline-start: auto;
+}
+
+@container (max-width: 320px) {
+  .sn-alert__action {
+    margin-inline-start: 0;
+    width: 100%;
+  }
+}
+
+.sn-alert__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  margin: -12px -12px -12px 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sn-radius-control);
+  background: transparent;
+  color: var(--sn-color-text-dim);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .sn-alert__close:hover {
+    color: var(--sn-color-text);
+    background: var(--sn-color-surface-hover);
+  }
+}
+.sn-alert__close:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
 }

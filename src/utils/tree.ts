@@ -46,13 +46,13 @@ export function isRelated(path: string, focus: string): boolean {
 /** Cores da paleta, em ordem, como variáveis do tema. */
 export const TREE_PALETTE = [
   "var(--sn-color-accent)",
-  "var(--sn-color-accent-2)",
   "var(--sn-color-aqua)",
   "var(--sn-color-gold)",
+  "var(--sn-color-accent-2)",
   "var(--sn-color-info)",
-  "var(--sn-color-success)",
   "var(--sn-sig-1)",
-  "var(--sn-sig-2)",
+  "var(--sn-color-success)",
+  "var(--sn-color-danger)",
 ];
 
 /** Do mais próximo da raiz para o nó. */

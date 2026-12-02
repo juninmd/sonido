@@ -74,9 +74,6 @@
   pointer-events: auto;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .sn-toast {
-    animation: sn-toast-in var(--sn-dur-slow) var(--sn-ease) both;
-  }
   @starting-style {
     .sn-toast {
       opacity: 0;
@@ -166,12 +163,6 @@
 @media (hover: hover) {
   .sn-toast__close:hover {
     background: var(--sn-color-surface-hover);
-  }
-}
-@keyframes sn-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.97);
   }
 }
 .sn-toast {

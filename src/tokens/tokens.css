@@ -14,6 +14,7 @@
   --sn-color-surface-hover: #232632;
   --sn-color-border: #282b36;
   --sn-color-border-soft: #1d1f28;
+  --sn-color-border-control: #646770;
   /* Texto */
   --sn-color-text: #f1f2f8;
   --sn-color-text-dim: #a6a8b2;
@@ -35,13 +36,13 @@
   --sn-color-info: #60a5fa;
   --sn-gradient: linear-gradient(135deg, #d92a5c, #6d4ef5);
   /* Botões: cada tema define todas as variantes (zero cores fixas no componente). */
-  --sn-color-btn-primary-bg: linear-gradient(180deg, #e02e5e, #c41e4d);
+  --sn-color-btn-primary-bg: linear-gradient(180deg, #dc2d5c, #c41e4d);
   --sn-color-btn-primary-fg: #ffffff;
   --sn-color-btn-primary-border: #f45b84;
   --sn-color-btn-primary-press: #7d1130;
   --sn-color-btn-secondary-bg: #1b1d26;
   --sn-color-btn-secondary-fg: #f1f2f8;
-  --sn-color-btn-secondary-border: #2e3242;
+  --sn-color-btn-secondary-border: #65666c;
   --sn-color-btn-secondary-hover: #242734;
   --sn-color-btn-ghost-fg: #a6a8b2;
   --sn-color-btn-ghost-hover: #232632;
@@ -161,6 +162,7 @@
   --sn-color-surface-hover: #dfddf0;
   --sn-color-border: #d5d3e6;
   --sn-color-border-soft: #e6e4f2;
+  --sn-color-border-control: #848297;
   --sn-color-text: #14122b;
   --sn-color-text-dim: #4a4770;
   --sn-color-text-faint: #5c5980;
@@ -183,7 +185,7 @@
   --sn-color-btn-primary-press: #730f25;
   --sn-color-btn-secondary-bg: #ffffff;
   --sn-color-btn-secondary-fg: #14122b;
-  --sn-color-btn-secondary-border: #cfcce2;
+  --sn-color-btn-secondary-border: #8e8d99;
   --sn-color-btn-secondary-hover: #f0eff8;
   --sn-color-btn-ghost-fg: #4a4770;
   --sn-color-btn-ghost-hover: #dfddf0;
@@ -225,6 +227,7 @@
   --sn-color-surface-hover: #1e1e24;
   --sn-color-border: #33302b;
   --sn-color-border-soft: #1e1c1a;
+  --sn-color-border-control: #67645e;
   --sn-color-text: #ede9e0;
   --sn-color-text-dim: #a8a29e;
   --sn-color-text-faint: #948e86;
@@ -248,7 +251,7 @@
   --sn-color-btn-primary-press: #59081e;
   --sn-color-btn-secondary-bg: #141418;
   --sn-color-btn-secondary-fg: #ede9e0;
-  --sn-color-btn-secondary-border: #3a352f;
+  --sn-color-btn-secondary-border: #646261;
   --sn-color-btn-secondary-hover: #211f24;
   --sn-color-btn-ghost-fg: #a8a29e;
   --sn-color-btn-ghost-hover: #1e1e24;
@@ -299,6 +302,7 @@
   --sn-color-surface-hover: #212e45;
   --sn-color-border: #233148;
   --sn-color-border-soft: #192335;
+  --sn-color-border-control: #646f81;
   --sn-color-text: #e2e8f0;
   --sn-color-text-dim: #94a3b8;
   --sn-color-text-faint: #8491a7;
@@ -327,7 +331,7 @@
   --sn-color-btn-primary-press: #14532d;
   --sn-color-btn-secondary-bg: #182233;
   --sn-color-btn-secondary-fg: #e2e8f0;
-  --sn-color-btn-secondary-border: #2a3b57;
+  --sn-color-btn-secondary-border: #636975;
   --sn-color-btn-secondary-hover: #212e45;
   --sn-color-btn-ghost-fg: #94a3b8;
   --sn-color-btn-ghost-hover: #212e45;
@@ -373,6 +377,7 @@
   --sn-color-surface-hover: #e8eef4;
   --sn-color-border: #cbd5e1;
   --sn-color-border-soft: #e2e8f0;
+  --sn-color-border-control: #848d9b;
   --sn-color-text: #0f172a;
   --sn-color-text-dim: #475569;
   --sn-color-text-faint: #556173;
@@ -401,7 +406,7 @@
   --sn-color-btn-primary-press: #0a2e18;
   --sn-color-btn-secondary-bg: #ffffff;
   --sn-color-btn-secondary-fg: #0f172a;
-  --sn-color-btn-secondary-border: #cbd5e1;
+  --sn-color-btn-secondary-border: #8c9099;
   --sn-color-btn-secondary-hover: #f1f5f9;
   --sn-color-btn-ghost-fg: #475569;
   --sn-color-btn-ghost-hover: #e2e8f0;
@@ -447,6 +452,7 @@
   --sn-color-surface-hover: #3e4154;
   --sn-color-border: #44475a;
   --sn-color-border-soft: #363848;
+  --sn-color-border-control: #81838e;
   --sn-color-text: #f8f8f2;
   --sn-color-text-dim: #b6b8c8;
   --sn-color-text-faint: #9ba6cf;
@@ -475,7 +481,7 @@
   --sn-color-btn-primary-press: #6d48a8;
   --sn-color-btn-secondary-bg: #343746;
   --sn-color-btn-secondary-fg: #f8f8f2;
-  --sn-color-btn-secondary-border: #4e5268;
+  --sn-color-btn-secondary-border: #77787d;
   --sn-color-btn-secondary-hover: #404457;
   --sn-color-btn-ghost-fg: #b6b8c8;
   --sn-color-btn-ghost-hover: #3e4154;
@@ -521,6 +527,7 @@
   --sn-color-surface-hover: #253249;
   --sn-color-border: #2d3c57;
   --sn-color-border-soft: #202b40;
+  --sn-color-border-control: #657084;
   --sn-color-text: #f5f5f7;
   --sn-color-text-dim: #a1abbc;
   --sn-color-text-faint: #8894a8;
@@ -549,7 +556,7 @@
   --sn-color-btn-primary-press: #134685;
   --sn-color-btn-secondary-bg: rgb(255 255 255 / 0.08);
   --sn-color-btn-secondary-fg: #f5f5f7;
-  --sn-color-btn-secondary-border: rgb(255 255 255 / 0.18);
+  --sn-color-btn-secondary-border: #676c76;
   --sn-color-btn-secondary-hover: rgb(255 255 255 / 0.14);
   --sn-color-btn-ghost-fg: #b8c2d4;
   --sn-color-btn-ghost-hover: rgb(255 255 255 / 0.1);
@@ -601,6 +608,7 @@
   --sn-color-surface-hover: #272152;
   --sn-color-border: #38307a;
   --sn-color-border-soft: #241e54;
+  --sn-color-border-control: #68619c;
   --sn-color-text: #f1eefc;
   --sn-color-text-dim: #b0a9d6;
   --sn-color-text-faint: #9b94c4;
@@ -629,7 +637,7 @@
   --sn-color-btn-primary-press: #7c2a70;
   --sn-color-btn-secondary-bg: #1c173d;
   --sn-color-btn-secondary-fg: #f1eefc;
-  --sn-color-btn-secondary-border: #3f3688;
+  --sn-color-btn-secondary-border: #67647a;
   --sn-color-btn-secondary-hover: #272152;
   --sn-color-btn-ghost-fg: #b0a9d6;
   --sn-color-btn-ghost-hover: #272152;
