@@ -17,7 +17,7 @@
   height: 26px;
   border-radius: var(--sn-radius-pill);
   background: var(--sn-color-surface-hover);
-  border: 1px solid var(--sn-color-border-control);
+  border: 1px solid color-mix(in srgb, var(--sn-color-text) 50%, var(--sn-color-surface-2));
   transition: background var(--sn-dur) var(--sn-ease);
 }
 .sn-switch__thumb {

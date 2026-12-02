@@ -26,7 +26,7 @@
   width: 100%;
   min-height: var(--sn-control-h);
   padding: var(--sn-space-2-5) var(--sn-space-3);
-  border: 1px solid var(--sn-color-border-control);
+  border: 1px solid color-mix(in srgb, var(--sn-color-text) 50%, var(--sn-color-surface-2));
   border-radius: var(--sn-radius-control);
   background: var(--sn-color-surface-2);
   color: var(--sn-color-text);
@@ -80,6 +80,19 @@
 }
 .sn-field--compact .sn-field__icon + .sn-field__control {
   padding-inline-start: var(--sn-space-6);
+}
+
+/* Textarea cresce com o texto (CSS puro); sem suporte a field-sizing, segue redimensionável. */
+textarea.sn-field__control {
+  min-height: calc(3lh + var(--sn-space-2-5) * 2);
+  max-height: min(60vh, 480px);
+  overflow-y: auto;
+}
+@supports (field-sizing: content) {
+  textarea.sn-field__control {
+    field-sizing: content;
+    resize: none;
+  }
 }
 .sn-field__icon--end {
   inset-inline-start: auto;
