@@ -1,0 +1,41 @@
+.sn-drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--sn-z-overlay);
+  display: grid;
+  place-items: center;
+  padding: var(--sn-space-6);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--sn-dur-fast) var(--sn-ease);
+}
+.sn-drop-overlay--on {
+  opacity: 1;
+  background: var(--sn-scrim-soft);
+  backdrop-filter: blur(var(--sn-blur));
+}
+.sn-drop-overlay__target {
+  display: grid;
+  justify-items: center;
+  gap: var(--sn-space-2);
+  inline-size: min(100%, 32rem);
+  padding: var(--sn-space-8) var(--sn-space-6);
+  border: 2px dashed var(--sn-color-accent);
+  border-radius: var(--sn-radius-xl);
+  background: color-mix(in srgb, var(--sn-color-accent) 10%, var(--sn-color-surface));
+  text-align: center;
+}
+.sn-drop-overlay__icon {
+  display: inline-flex;
+  color: var(--sn-color-accent);
+}
+.sn-drop-overlay__label {
+  margin: 0;
+  font: 700 var(--sn-text-lg) / 1.3 var(--sn-font-display);
+  color: var(--sn-color-text);
+}
+.sn-drop-overlay__hint {
+  margin: 0;
+  font-size: var(--sn-text-sm);
+  color: var(--sn-color-text-dim);
+}

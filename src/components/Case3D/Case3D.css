@@ -1,0 +1,84 @@
+.sn-case {
+  --sn-case-tint: var(--sn-color-surface-2);
+  display: inline-grid;
+  place-items: center;
+  inline-size: calc(var(--sn-case-w) + var(--sn-case-d) * 2);
+  max-inline-size: 100%;
+  block-size: calc(var(--sn-case-h) + var(--sn-space-6));
+  perspective: 900px;
+  border-radius: var(--sn-radius);
+}
+.sn-case--interactive {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.sn-case--interactive:active {
+  cursor: grabbing;
+}
+.sn-case--interactive:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--sn-ring);
+}
+.sn-case__body {
+  position: relative;
+  inline-size: var(--sn-case-w);
+  block-size: var(--sn-case-h);
+  transform-style: preserve-3d;
+  transform: rotateX(-6deg) rotateY(var(--sn-case-angle));
+  transition: transform var(--sn-dur-slow) var(--sn-ease);
+}
+.sn-case__body--drag {
+  transition: none;
+}
+.sn-case__face {
+  position: absolute;
+  overflow: hidden;
+  background: var(--sn-case-tint);
+  backface-visibility: hidden;
+}
+.sn-case__face > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.sn-case__face--front,
+.sn-case__face--back {
+  inset: 0;
+  border-radius: var(--sn-radius-xs);
+  box-shadow: inset 0 0 0 1px var(--sn-glass-edge);
+}
+.sn-case__face--front {
+  transform: translateZ(calc(var(--sn-case-d) / 2));
+}
+.sn-case__face--back {
+  transform: rotateY(180deg) translateZ(calc(var(--sn-case-d) / 2));
+}
+.sn-case__face--left,
+.sn-case__face--right {
+  top: 0;
+  left: calc(50% - var(--sn-case-d) / 2);
+  inline-size: var(--sn-case-d);
+  block-size: 100%;
+  filter: brightness(0.82);
+}
+.sn-case__face--left {
+  transform: rotateY(-90deg) translateZ(calc(var(--sn-case-w) / 2));
+}
+.sn-case__face--right {
+  transform: rotateY(90deg) translateZ(calc(var(--sn-case-w) / 2));
+}
+.sn-case__face--top,
+.sn-case__face--bottom {
+  top: calc(50% - var(--sn-case-d) / 2);
+  left: 0;
+  inline-size: 100%;
+  block-size: var(--sn-case-d);
+  filter: brightness(0.7);
+}
+.sn-case__face--top {
+  transform: rotateX(90deg) translateZ(calc(var(--sn-case-h) / 2));
+}
+.sn-case__face--bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--sn-case-h) / 2));
+}

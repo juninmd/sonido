@@ -13,6 +13,11 @@ export interface ArtworkProps {
   fallbackSrc?: string | string[];
   /** Proporção da capa. */
   ratio?: "poster" | "square" | "wide";
+  /**
+   * `contain` mostra a arte inteira, sem cortar, sobre uma cópia desfocada dela mesma
+   * (bom para capas de proporções variadas, como caixas de jogos de cada console).
+   */
+  fit?: "cover" | "contain";
   /** Selo no canto (ex.: plataforma, nota). */
   badge?: ReactNode;
   /** Repassado ao `<img>`, ex.: `"no-referrer"` para CDNs que bloqueiam hotlink. */
@@ -36,6 +41,7 @@ export function Artwork({
   src,
   fallbackSrc,
   ratio = "poster",
+  fit = "cover",
   badge,
   referrerPolicy,
   decorative = false,
@@ -54,11 +60,17 @@ export function Artwork({
   const style = { "--sn-artwork-h": hueFrom(title) } as CSSProperties;
   const showImg = Boolean(current);
   return (
-    <div className={cx("sn-artwork", `sn-artwork--${ratio}`, className)} style={style}>
+    <div
+      className={cx("sn-artwork", `sn-artwork--${ratio}`, fit === "contain" && "sn-artwork--contain", className)}
+      style={style}
+    >
       {(!showImg || !chain.loaded) && (
         <div className="sn-artwork__placeholder" aria-hidden>
           <span className="sn-artwork__initials">{initials(title)}</span>
         </div>
+      )}
+      {showImg && fit === "contain" && chain.loaded && (
+        <img className="sn-artwork__backdrop" src={current} alt="" aria-hidden decoding="async" />
       )}
       {showImg && (
         <img

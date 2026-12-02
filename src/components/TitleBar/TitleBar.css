@@ -1,0 +1,121 @@
+.sn-titlebar {
+  display: flex;
+  align-items: center;
+  gap: var(--sn-space-3);
+  min-width: 0;
+  block-size: var(--sn-control-h);
+  padding-inline-start: var(--sn-space-3);
+  background: var(--sn-color-bg);
+  border-block-end: 1px solid var(--sn-color-border-soft);
+  user-select: none;
+}
+.sn-titlebar__title {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--sn-space-2);
+  min-width: 0;
+  overflow: hidden;
+  font: 600 var(--sn-text-xs) / 1 var(--sn-font);
+  color: var(--sn-color-text-dim);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sn-titlebar__icon {
+  display: inline-flex;
+  flex: none;
+}
+.sn-titlebar__middle {
+  flex: 0 1 28rem;
+  min-width: 0;
+}
+.sn-titlebar__controls {
+  display: flex;
+  flex: none;
+  align-self: stretch;
+}
+.sn-titlebar__btn {
+  display: grid;
+  place-items: center;
+  inline-size: 46px;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sn-color-text-dim);
+  cursor: pointer;
+  transition:
+    background var(--sn-dur-fast) var(--sn-ease),
+    color var(--sn-dur-fast) var(--sn-ease);
+}
+@media (hover: hover) {
+  .sn-titlebar__btn:hover {
+    background: var(--sn-color-surface-hover);
+    color: var(--sn-color-text);
+  }
+}
+.sn-titlebar__btn:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--sn-ring);
+}
+@media (hover: hover) {
+  .sn-titlebar__btn--close:hover {
+    background: var(--sn-color-btn-danger-bg);
+    color: var(--sn-color-btn-danger-fg);
+  }
+}
+.sn-titlebar__edge {
+  position: fixed;
+  z-index: var(--sn-z-top);
+}
+.sn-titlebar__edge--north,
+.sn-titlebar__edge--south {
+  inset-inline: 8px;
+  block-size: 4px;
+  cursor: ns-resize;
+}
+.sn-titlebar__edge--north {
+  top: 0;
+}
+.sn-titlebar__edge--south {
+  bottom: 0;
+}
+.sn-titlebar__edge--east,
+.sn-titlebar__edge--west {
+  inset-block: 8px;
+  inline-size: 4px;
+  cursor: ew-resize;
+}
+.sn-titlebar__edge--east {
+  right: 0;
+}
+.sn-titlebar__edge--west {
+  left: 0;
+}
+.sn-titlebar__edge--northeast,
+.sn-titlebar__edge--northwest,
+.sn-titlebar__edge--southeast,
+.sn-titlebar__edge--southwest {
+  inline-size: 8px;
+  block-size: 8px;
+}
+.sn-titlebar__edge--northeast {
+  top: 0;
+  right: 0;
+  cursor: nesw-resize;
+}
+.sn-titlebar__edge--southwest {
+  bottom: 0;
+  left: 0;
+  cursor: nesw-resize;
+}
+.sn-titlebar__edge--northwest {
+  top: 0;
+  left: 0;
+  cursor: nwse-resize;
+}
+.sn-titlebar__edge--southeast {
+  bottom: 0;
+  right: 0;
+  cursor: nwse-resize;
+}
