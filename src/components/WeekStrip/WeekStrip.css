@@ -5,6 +5,7 @@
   /* Cada dia até ~120px: em monitor wide a faixa não espalha os dias pela tela toda. */
   max-inline-size: calc(var(--sn-week-days) * 128px);
   font-family: var(--sn-font);
+  container-type: inline-size;
 }
 .sn-week__day {
   display: grid;
@@ -26,6 +27,12 @@
 @media (hover: hover) {
   .sn-week__day:hover {
     background: var(--sn-color-surface-hover);
+  }
+}
+/* Container estreito: os dias encolhem em vez de estourar; a altura de 44px fica. */
+@container (max-width: 420px) {
+  .sn-week__day {
+    min-width: 0;
   }
 }
 .sn-week__day:focus-visible {

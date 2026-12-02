@@ -1,0 +1,130 @@
+/* A casca é o contêiner: as regras de estreito valem para a largura da barra, não da janela. */
+.sn-appheader {
+  container-type: inline-size;
+  min-width: 0;
+}
+.sn-appheader__bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--sn-space-2);
+  min-width: 0;
+  padding: var(--sn-space-2) var(--sn-space-4);
+  border-bottom: 1px solid var(--sn-color-border-soft);
+}
+.sn-appheader__brand {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--sn-space-2);
+  min-width: 44px;
+  position: relative;
+  min-height: 44px;
+  justify-content: center;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--sn-radius-sm);
+}
+.sn-appheader__icon {
+  display: none;
+  flex: none;
+}
+.sn-appheader__word {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sn-color-text);
+  font: 700 var(--sn-text-md) / 1.2 var(--sn-font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sn-appheader__nav {
+  flex: none;
+}
+.sn-appheader__links {
+  display: flex;
+  gap: var(--sn-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sn-appheader__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--sn-space-3);
+  border-radius: var(--sn-radius-pill);
+  color: var(--sn-color-text-dim);
+  font: 600 var(--sn-text-sm) / 1 var(--sn-font);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sn-appheader__links a[aria-current="page"] {
+  background: var(--sn-color-surface-hover);
+  color: var(--sn-color-text);
+}
+.sn-appheader__links a:focus-visible,
+.sn-appheader__brand:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .sn-appheader__links a:hover {
+    color: var(--sn-color-text);
+  }
+}
+.sn-appheader__tail {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--sn-space-2);
+  min-width: 0;
+  margin-inline-start: auto;
+}
+.sn-appheader__search {
+  flex: 0 1 320px;
+  min-width: 0;
+}
+.sn-appheader__search-compact {
+  display: none;
+  flex: none;
+}
+.sn-appheader__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sn-space-2);
+}
+.sn-appheader .sn-appheader__menu {
+  flex: none;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+}
+
+/* Estreito (celular): marca em ícone, links no menu, busca compacta. Nada quebra de linha. */
+@container (max-width: 560px) {
+  .sn-appheader__bar {
+    padding-inline: var(--sn-space-3);
+  }
+  .sn-appheader__nav {
+    display: none;
+  }
+  .sn-appheader--has-icon .sn-appheader__icon {
+    display: inline-flex;
+  }
+  /* Some visualmente mas fica no nome acessível do link da marca. */
+  .sn-appheader--has-icon .sn-appheader__word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .sn-appheader--has-compact .sn-appheader__search {
+    display: none;
+  }
+  .sn-appheader--has-compact .sn-appheader__search-compact {
+    display: inline-flex;
+  }
+}

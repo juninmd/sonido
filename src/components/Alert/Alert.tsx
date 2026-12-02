@@ -1,9 +1,9 @@
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "./Alert.css";
 
-export interface AlertProps {
+export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   tone?: "info" | "success" | "warning" | "danger";
   title?: string;
   children?: ReactNode;
@@ -24,10 +24,14 @@ const ICON: Record<NonNullable<AlertProps["tone"]>, string> = {
 };
 
 /** Mensagem em linha. `danger` usa `role="alert"`; os demais, `role="status"`. */
-export function Alert({ tone = "info", title, children, action, icon, onDismiss, className }: AlertProps) {
+export function Alert({ tone = "info", title, children, action, icon, onDismiss, className, ...rest }: AlertProps) {
   const { messages } = useSonido();
   return (
-    <div role={tone === "danger" ? "alert" : "status"} className={cx("sn-alert", `sn-alert--${tone}`, className)}>
+    <div
+      {...rest}
+      role={tone === "danger" ? "alert" : "status"}
+      className={cx("sn-alert", `sn-alert--${tone}`, className)}
+    >
       {icon ? (
         <span className="sn-alert__icon">{icon}</span>
       ) : (

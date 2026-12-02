@@ -10,6 +10,9 @@
 .sn-section > * {
   min-width: 0;
 }
+.sn-section[hidden] {
+  display: none;
+}
 .sn-section[data-spacing="none"] {
   --sn-section-pad: 0px;
 }

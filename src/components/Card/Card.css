@@ -131,3 +131,40 @@
   align-items: flex-start;
   gap: var(--sn-space-1);
 }
+
+/* fieldset traz borda, margem e largura mínima do navegador; o cartão já define a própria superfície. */
+fieldset.sn-card {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+/* Cartão como link: o <a> cobre a superfície inteira e herda a cor; o foco aparece no cartão. */
+.sn-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+.sn-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.sn-card--linked {
+  cursor: pointer;
+}
+.sn-card--linked:has(.sn-card__link:focus-visible) {
+  outline: 2px solid var(--sn-color-accent-2);
+  outline-offset: 3px;
+}
+.sn-card__link:focus-visible {
+  outline: none;
+}
+/* Ações acima do link: clicam nelas, não no cartão. */
+.sn-card__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sn-space-2);
+  min-width: 0;
+}

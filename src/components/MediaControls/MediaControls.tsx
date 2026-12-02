@@ -15,28 +15,39 @@ export interface MediaTime {
 export interface MediaControlsProps {
   /** `buffering` mostra o spinner no lugar do play. */
   status: "playing" | "paused" | "buffering";
+  /** Nome da faixa; também é o nome acessível do bloco. */
   title: string;
+  /** Linha de apoio (artista, série). */
   subtitle?: string;
   /** Capa. Sem `src`, o Artwork desenha o gradiente com as iniciais. */
   artwork?: { src?: string };
   time: MediaTime;
+  /** Pedido de posição, em segundos (arraste da busca). */
   onSeek: (seconds: number) => void;
   onPlayPause: () => void;
+  /** Sem esta função, o botão de próxima faixa não aparece. */
   onNext?: () => void;
+  /** Sem esta função, o botão de faixa anterior não aparece. */
   onPrevious?: () => void;
   /** 0 a 1. Sem `onVolumeChange`, o volume não aparece. */
   volume?: number;
   onVolumeChange?: (volume: number) => void;
+  /** Mudo ligado. Mostra o ícone de som cortado. */
   muted?: boolean;
+  /** Sem esta função, o botão de mudo não aparece. */
   onMuteToggle?: () => void;
+  /** Aleatório ligado. Sem `onShuffleToggle`, o botão não aparece. */
   shuffle?: boolean;
   onShuffleToggle?: () => void;
+  /** Repetição: `off` desligada, `all` a fila toda, `one` a faixa atual. */
   repeat?: "off" | "all" | "one";
+  /** Avança o modo de repetição (off, all, one). Sem ela, o botão não aparece. */
   onRepeatCycle?: () => void;
   /** Ações extras à direita (curtir, fila, letra). */
   actions?: ReactNode;
   /** Versão de uma linha, para o mini player. */
   compact?: boolean;
+  /** Classe extra no bloco raiz. */
   className?: string;
 }
 

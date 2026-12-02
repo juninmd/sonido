@@ -6,8 +6,10 @@ import { useSonido } from "../SonidoProvider";
 
 export interface DockItem<K extends string> {
   key: K;
+  /** Rótulo visível e acessível. */
   label: string;
   icon: ReactNode;
+  /** Contador (badge). Acima de 99 mostra "99+". */
   count?: number;
   /** Inicia um novo grupo (separador antes). */
   group?: boolean;
@@ -15,12 +17,14 @@ export interface DockItem<K extends string> {
 
 export interface DockProps<K extends string> {
   items: DockItem<K>[];
+  /** Chave do item atual (`aria-current`). */
   value: K;
   onChange: (value: K) => void;
+  /** Nome da navegação. Padrão: mensagem `mainNavigation`. */
   label?: string;
   /** Teclas 1–9 trocam de item (fora de campos de texto). */
   shortcuts?: boolean;
-  /** `fixed` flutua no rodapé da viewport; `inline` fica no fluxo. */
+  /** `fixed` flutua no rodapé da viewport, centralizado no espaço à direita de `--sn-sidebar-w` (opcional); `inline` fica no fluxo. */
   position?: "fixed" | "inline";
   className?: string;
 }

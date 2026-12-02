@@ -31,3 +31,12 @@
 .sn-grid[data-align="end"] {
   align-items: end;
 }
+.sn-grid[hidden] {
+  display: none;
+}
+/* Item que ocupa N colunas; só a partir de 640px, abaixo disso volta a 1 coluna. */
+@media (min-width: 640px) {
+  .sn-grid__item[data-span] {
+    grid-column: span var(--sn-grid-span, 1);
+  }
+}

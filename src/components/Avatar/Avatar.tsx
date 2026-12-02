@@ -14,6 +14,8 @@ export interface AvatarProps {
   ring?: boolean;
   /** Repassado ao `<img>`, ex.: `"no-referrer"` para CDNs que bloqueiam hotlink. */
   referrerPolicy?: HTMLAttributeReferrerPolicy;
+  /** Sem foto e sem iniciais úteis (nome vazio ou só símbolos), mostra este ícone, ex.: logo de addon. */
+  icon?: ReactNode;
   className?: string;
 }
 
@@ -25,11 +27,13 @@ const STATUS_LABEL = {
 } as const;
 
 /** Foto ou iniciais com cor estável derivada do nome. */
-export function Avatar({ name, src, size = 40, status, ring, referrerPolicy, className }: AvatarProps) {
+export function Avatar({ name, src, size = 40, status, ring, referrerPolicy, icon, className }: AvatarProps) {
   const { messages } = useSonido();
   const [failed, setFailed] = useState(false);
   const style = { "--sn-av-size": `${size}px`, "--sn-av-h": hueFrom(name) } as CSSProperties;
   const statusLabel = status ? messages[STATUS_LABEL[status]] : undefined;
+  const letters = initials(name).replace(/[^\p{L}\p{N}]/gu, "");
+  const fallback = icon && !letters ? icon : initials(name);
   return (
     <span className={cx("sn-avatar", ring && "sn-avatar--ring", className)} style={style}>
       <span className="sn-avatar__img">
@@ -37,7 +41,7 @@ export function Avatar({ name, src, size = 40, status, ring, referrerPolicy, cla
           <img src={src} alt={name} decoding="async" referrerPolicy={referrerPolicy} onError={() => setFailed(true)} />
         ) : (
           <span role="img" aria-label={name}>
-            {initials(name)}
+            {fallback}
           </span>
         )}
       </span>

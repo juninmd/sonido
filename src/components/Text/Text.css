@@ -53,3 +53,16 @@ p.sn-text {
   text-overflow: ellipsis;
   min-width: 0;
 }
+.sn-text[data-tone="inherit"] {
+  color: inherit;
+}
+/* Corte por linhas: o número vem de --sn-text-lines (1 a 6), definido pelo componente. */
+.sn-text[data-clamp] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--sn-text-lines, 1);
+  overflow: hidden;
+}
+.sn-text[data-wrap="anywhere"] {
+  overflow-wrap: anywhere;
+}

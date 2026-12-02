@@ -48,7 +48,17 @@ const code = `function Demo() {
       </Card>
       <Card as="section" aria-label="Resumo da semana">
         <CardTitle>Seção semântica</CardTitle>
-        <CardBody>Com a prop as, a superfície vira section, article, form ou li sem perder o estilo.</CardBody>
+        <CardBody>Com a prop as, a superfície vira section, article, form, li ou fieldset sem perder o estilo.</CardBody>
+      </Card>
+      <Card href="#licao-3" padding="sm" surface="solid" actions={<Button size="sm" variant="ghost">Remover</Button>}>
+        <CardTitle>Lição 3</CardTitle>
+        <CardBody>Com href o cartão inteiro vira link; as ações ficam fora dele, sem botão aninhado.</CardBody>
+      </Card>
+      <Card as="fieldset" padding="sm" surface="solid">
+        <legend>Lembretes</legend>
+        <label>
+          <input type="checkbox" defaultChecked /> Revisão diária
+        </label>
       </Card>
     </Grid>
   );
@@ -64,7 +74,7 @@ const meta: Meta<typeof Card> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Contêiner de conteúdo em vidro (\`glass\`) ou sólido. \`interactive\` eleva no hover; \`tilt\` adiciona inclinação 3D e spotlight (só com mouse e sem reduced-motion). Montado em partes: \`Card.Media\`, \`Card.Header\`, \`Card.Title\`, \`Card.Description\`, \`Card.Body\` e \`Card.Footer\` (também como \`CardHeader\`, \`CardTitle\`...). Use só as que precisar.`,
+        component: `Contêiner de conteúdo em vidro (\`glass\`) ou sólido. \`interactive\` eleva no hover; \`tilt\` adiciona inclinação 3D e spotlight (só com mouse e sem reduced-motion). Montado em partes: \`Card.Media\`, \`Card.Header\`, \`Card.Title\`, \`Card.Description\`, \`Card.Body\` e \`Card.Footer\` (também como \`CardHeader\`, \`CardTitle\`...). Use só as que precisar. \`href\` torna o cartão inteiro um link com foco visível, e \`actions\` põe botões fora do link; \`as="fieldset"\` agrupa campos com o reset do navegador já tirado.`,
       },
     },
   },

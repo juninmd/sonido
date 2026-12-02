@@ -5,6 +5,7 @@ import { EmptyState } from "../index";
 const code = `function Demo() {
   return (
     <EmptyState
+      id="vazio-biblioteca"
       icon={
         <svg viewBox="0 0 24 24" width={26} height={26}>
           <path
@@ -33,7 +34,7 @@ const meta: Meta<typeof EmptyState> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Estado vazio ou de erro recuperável: ícone, título, descrição e uma ação. O título é um parágrafo; \`titleAs\` troca por um heading quando o estado ocupa a página ou a seção.`,
+        component: `Estado vazio ou de erro recuperável: ícone, título, descrição e uma ação. O título é um parágrafo; \`titleAs\` troca por um heading quando o estado ocupa a página ou a seção. \`id\`, \`className\` e \`aria-*\` vão para o elemento raiz.`,
       },
     },
   },

@@ -1,4 +1,4 @@
-import type { ElementType, HTMLAttributes, ReactNode } from "react";
+import { type ElementType, forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import "./Container.css";
 
@@ -12,17 +12,19 @@ export interface ContainerProps extends HTMLAttributes<HTMLElement> {
 }
 
 /** Centraliza o conteúdo da página com largura máxima e margem lateral. Uma por região da página. */
-export function Container({
-  size = "lg",
-  gutter = true,
-  as: Tag = "div",
-  className,
-  children,
-  ...rest
-}: ContainerProps) {
+export const Container = /* @__PURE__ */ forwardRef<HTMLElement, ContainerProps>(function Container(
+  { size = "lg", gutter = true, as: Tag = "div", className, children, ...rest },
+  ref,
+) {
   return (
-    <Tag className={cx("sn-container", className)} data-size={size} data-gutter={gutter || undefined} {...rest}>
+    <Tag
+      ref={ref}
+      className={cx("sn-container", className)}
+      data-size={size}
+      data-gutter={gutter || undefined}
+      {...rest}
+    >
       {children}
     </Tag>
   );
-}
+});

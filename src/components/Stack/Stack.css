@@ -45,3 +45,12 @@
 .sn-stack[data-direction="column"] > * {
   min-width: 0;
 }
+/* hidden tem que vencer o display: flex da regra acima (senão `<Stack hidden>` aparece). */
+.sn-stack[hidden] {
+  display: none;
+}
+/* Campo que cresce ao lado de botões. flex-basis auto (não 0) para a linha ainda quebrar no celular. */
+.sn-stack > .sn-stack__grow {
+  flex: 1 1 auto;
+  min-width: 0;
+}

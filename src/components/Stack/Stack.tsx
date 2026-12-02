@@ -1,4 +1,4 @@
-import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from "react";
+import { type CSSProperties, type ElementType, forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import "./Stack.css";
 
@@ -19,6 +19,12 @@ export const SPACE_VAR: Record<Space, string> = {
   "3xl": "var(--sn-space-7)",
 };
 
+/**
+ * Classe para o filho que ocupa o espaço que sobra numa linha (ex.: um campo ao lado de um botão).
+ * Vai no `className` do filho, não é prop do Stack: `<Stack direction="row"><input className={STACK_GROW_CLASS} /></Stack>`.
+ */
+export const STACK_GROW_CLASS = "sn-stack__grow";
+
 export interface StackProps extends Omit<HTMLAttributes<HTMLElement>, "style"> {
   /** `column` empilha (padrão); `row` alinha na horizontal. */
   direction?: "column" | "row";
@@ -32,6 +38,8 @@ export interface StackProps extends Omit<HTMLAttributes<HTMLElement>, "style"> {
   wrap?: boolean;
   /** Elemento renderizado: `div`, `ul`, `form`, `nav`... */
   as?: ElementType;
+  /** Só com `as="form"`: desliga a validação nativa do navegador. */
+  noValidate?: boolean;
   style?: CSSProperties;
   children?: ReactNode;
 }
@@ -40,21 +48,14 @@ export interface StackProps extends Omit<HTMLAttributes<HTMLElement>, "style"> {
  * Empilha ou alinha filhos com espaço da escala. Use no lugar de `div` com `display: flex` e `gap` em px:
  * o espaço fica consistente entre telas e a linha quebra no celular em vez de vazar.
  */
-export function Stack({
-  direction = "column",
-  gap = "md",
-  align,
-  justify,
-  wrap,
-  as: Tag = "div",
-  className,
-  style,
-  children,
-  ...rest
-}: StackProps) {
+export const Stack = /* @__PURE__ */ forwardRef<HTMLElement, StackProps>(function Stack(
+  { direction = "column", gap = "md", align, justify, wrap, as: Tag = "div", className, style, children, ...rest },
+  ref,
+) {
   const wraps = wrap ?? direction === "row";
   return (
     <Tag
+      ref={ref}
       className={cx("sn-stack", className)}
       data-direction={direction}
       data-align={align}
@@ -66,4 +67,4 @@ export function Stack({
       {children}
     </Tag>
   );
-}
+});

@@ -24,6 +24,8 @@ export interface ArtworkProps {
   referrerPolicy?: HTMLAttributeReferrerPolicy;
   /** A imagem só ilustra um nome que já está escrito ao lado: o leitor de tela pula a imagem (`alt=""`). */
   decorative?: boolean;
+  /** Largura fixa (miniatura): número em px ou valor CSS, ex.: `64` ou `"4.5rem"`. A altura segue `ratio`. */
+  width?: number | string;
   className?: string;
 }
 
@@ -45,6 +47,7 @@ export function Artwork({
   badge,
   referrerPolicy,
   decorative = false,
+  width,
   className,
 }: ArtworkProps) {
   const sources = useMemo(() => {
@@ -57,7 +60,11 @@ export function Artwork({
   if (chain.src !== src) setChain({ src, index: 0, loaded: false, exhausted: false });
 
   const current = chain.exhausted ? undefined : sources[chain.index];
-  const style = { "--sn-artwork-h": hueFrom(title) } as CSSProperties;
+  // Largura fixa não encolhe em flex: a miniatura mantém o tamanho pedido.
+  const style = {
+    "--sn-artwork-h": hueFrom(title),
+    ...(width !== undefined && { width: typeof width === "number" ? `${width}px` : width, flex: "none" }),
+  } as CSSProperties;
   const showImg = Boolean(current);
   return (
     <div

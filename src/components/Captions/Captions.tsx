@@ -11,17 +11,23 @@ export interface CaptionCue {
 }
 
 export interface CaptionsProps {
+  /** Falas em ordem de tempo. Só a de `activeIndex` aparece. */
   cues: CaptionCue[];
-  /** Índice da faixa ativa. */
+  /** Índice da fala a mostrar. Padrão: 0. */
   activeIndex?: number;
-  /** Deslocamento aplicado à legenda, em ms. */
+  /** Deslocamento aplicado à legenda, em ms. Só informativo sem `onOffsetChange`. */
   offsetMs?: number;
-  /** Com `onOffsetChange`, mostra os botões de ajuste fino. */
+  /** Com `onOffsetChange`, mostra os botões de ajuste fino (passos de 100 ms e zerar). */
   onOffsetChange?: (offsetMs: number) => void;
+  /** Tamanho do texto. Padrão: "md". */
   size?: "sm" | "md" | "lg";
-  /** Opacidade do fundo, de 0 a 100. */
+  /** Opacidade do fundo da fala, de 0 a 100. Padrão: 60. */
   background?: number;
+  /** Cor do texto. Padrão: "white" (texto do tema). */
   color?: "white" | "yellow";
+  /** Estilo extra aplicado à fala (ex.: fonte ou cor própria do app). Sobrescreve os ajustes acima. */
+  captionsStyle?: CSSProperties;
+  /** Nome do bloco de legendas. Padrão: mensagem `captions`. */
   label?: string;
   className?: string;
 }
@@ -40,6 +46,7 @@ export function Captions({
   size = "md",
   background = 60,
   color = "white",
+  captionsStyle,
   label,
   className,
 }: CaptionsProps) {
@@ -55,7 +62,7 @@ export function Captions({
       data-color={color}
       style={{ "--sn-caption-bg": `${bg}%` } as CSSProperties}
     >
-      <figcaption className="sn-captions__cue" aria-live="off">
+      <figcaption className="sn-captions__cue" style={captionsStyle} aria-live="off">
         {cue?.text ?? ""}
       </figcaption>
       {onOffsetChange && (

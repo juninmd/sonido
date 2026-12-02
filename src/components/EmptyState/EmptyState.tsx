@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import "./EmptyState.css";
 
-export interface EmptyStateProps {
+export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   icon?: ReactNode;
   title: string;
   description?: ReactNode;
@@ -14,9 +14,17 @@ export interface EmptyStateProps {
 }
 
 /** Estado vazio ou de erro recuperável, com ação opcional. */
-export function EmptyState({ icon, title, description, action, titleAs: Title = "p", className }: EmptyStateProps) {
+export function EmptyState({
+  icon,
+  title,
+  description,
+  action,
+  titleAs: Title = "p",
+  className,
+  ...rest
+}: EmptyStateProps) {
   return (
-    <div className={cx("sn-empty", className)}>
+    <div {...rest} className={cx("sn-empty", className)}>
       {icon && (
         <div className="sn-empty__icon" aria-hidden>
           {icon}

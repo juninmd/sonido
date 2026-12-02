@@ -1,10 +1,10 @@
-import { createElement, type ElementType, type HTMLAttributes, type PointerEvent, useRef } from "react";
+import { createElement, type ElementType, type HTMLAttributes, type PointerEvent, type ReactNode, useRef } from "react";
 import { cx } from "../../utils/cx";
 import { useReducedMotion } from "../../utils/useReducedMotion";
 import "./Card.css";
 
-/** Tags seguras para a superfície (formulário, seção, artigo, item de lista). */
-export type CardAs = "div" | "section" | "article" | "form" | "li";
+/** Tags seguras para a superfície (formulário, seção, artigo, item de lista, grupo de campos). */
+export type CardAs = "div" | "section" | "article" | "form" | "li" | "fieldset";
 
 export interface CardProps extends HTMLAttributes<HTMLElement> {
   /** `glass` = vidro com blur (games-gallery); `solid` = superfície opaca. */
@@ -14,8 +14,15 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
   /** Inclinação 3D + spotlight seguindo o ponteiro (games-gallery / nerd-watch). */
   tilt?: boolean;
   padding?: "none" | "sm" | "md" | "lg";
-  /** Elemento da superfície. Use `form`/`section` quando a semântica importa. */
+  /** Elemento da superfície. Use `form`/`section`/`fieldset` quando a semântica importa. */
   as?: CardAs;
+  /**
+   * Torna o cartão inteiro um link para `href`: o conteúdo vira o link e cobre a superfície, com foco visível.
+   * `actions` fica fora do link, então botões dentro dele não aninham.
+   */
+  href?: string;
+  /** Botões do cartão (ex.: remover, marcar). Ficam acima do link, fora dele. */
+  actions?: ReactNode;
 }
 
 const MAX_TILT = 6;
@@ -26,6 +33,9 @@ function CardRoot({
   tilt = false,
   padding = "md",
   as = "div",
+  href,
+  actions,
+  children,
   className,
   onPointerMove,
   onPointerLeave,
@@ -34,6 +44,7 @@ function CardRoot({
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const canTilt = tilt && !reduced;
+  const linked = href !== undefined;
 
   const move = (e: PointerEvent<HTMLElement>) => {
     onPointerMove?.(e);
@@ -54,20 +65,42 @@ function CardRoot({
     for (const p of ["--sn-rx", "--sn-ry", "--sn-mx", "--sn-my"]) el.style.removeProperty(p);
   };
 
-  return createElement(as as ElementType, {
-    ...rest,
-    ref,
-    className: cx(
-      "sn-card",
-      `sn-card--${surface}`,
-      `sn-card--pad-${padding}`,
-      (interactive || canTilt) && "sn-card--interactive",
-      canTilt && "sn-card--tilt",
-      className,
-    ),
-    onPointerMove: move,
-    onPointerLeave: leave,
-  });
+  // O link cobre o cartão (::after no CSS); as ações ficam irmãs dele, acima, sem aninhar interativo.
+  const body =
+    linked || actions ? (
+      <>
+        {linked ? (
+          <a className="sn-card__link" href={href}>
+            {children}
+          </a>
+        ) : (
+          children
+        )}
+        {actions && <div className="sn-card__actions">{actions}</div>}
+      </>
+    ) : (
+      children
+    );
+
+  return createElement(
+    as as ElementType,
+    {
+      ...rest,
+      ref,
+      className: cx(
+        "sn-card",
+        `sn-card--${surface}`,
+        `sn-card--pad-${padding}`,
+        (interactive || canTilt || linked) && "sn-card--interactive",
+        linked && "sn-card--linked",
+        canTilt && "sn-card--tilt",
+        className,
+      ),
+      onPointerMove: move,
+      onPointerLeave: leave,
+    },
+    body,
+  );
 }
 
 export function CardHeader({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {

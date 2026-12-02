@@ -80,6 +80,15 @@
 .sn-carousel__rail > * {
   scroll-snap-align: start;
 }
+/* Itens de alturas diferentes não se esticam até a mais alta. */
+.sn-carousel__rail--auto {
+  align-items: start;
+}
+.sn-carousel__empty {
+  margin: 0;
+  color: var(--sn-color-text-dim);
+  font-size: var(--sn-text-sm);
+}
 .sn-carousel__fill {
   min-width: 0;
 }

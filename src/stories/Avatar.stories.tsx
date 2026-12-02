@@ -15,6 +15,14 @@ const code = `function Demo() {
     <Stack direction="row" gap="xl">
       <Avatar name="Antonio Junior" size={56} status="online" ring />
       <Avatar name="Ana Lima" status="away" />
+      <Avatar
+        name="—"
+        icon={
+          <svg viewBox="0 0 24 24" width={20} height={20} aria-hidden>
+            <path d="M8 4v6m8-6v6M6 10h12v3a6 6 0 0 1-12 0z" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" />
+          </svg>
+        }
+      />
       <Avatar name="Bruno Reis" status="busy" />
       <AvatarGroup max={4}>
         {n.map((x) => (
@@ -35,7 +43,7 @@ const meta: Meta<typeof Avatar> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Foto ou iniciais com cor estável derivada do nome, status e anel. \`referrerPolicy\` vai para o \`<img>\`. \`AvatarGroup\` empilha e mostra +N.`,
+        component: `Foto ou iniciais com cor estável derivada do nome, status e anel. \`referrerPolicy\` vai para o \`<img>\`. \`AvatarGroup\` empilha e mostra +N. \`icon\` substitui as iniciais quando não há foto nem iniciais úteis (ex.: logo de addon sem nome).`,
       },
     },
   },

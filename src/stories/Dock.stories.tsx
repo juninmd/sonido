@@ -39,7 +39,7 @@ const meta: Meta<typeof Dock> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Dock flutuante de navegação principal: ampliação sob o ponteiro, contadores, rótulo com tecla e atalhos 1–9. \`position="fixed"\` no app, \`inline\` em docs.`,
+        component: `Dock flutuante de navegação principal: ampliação sob o ponteiro, contadores, rótulo com tecla e atalhos 1–9. \`position="fixed"\` fica no rodapé e, com o token \`--sn-sidebar-w\` (largura de uma barra lateral), centraliza no espaço à direita dela; \`inline\` fica no fluxo, em docs. Nos alvos de 44px do celular os seis itens cabem em 320px.`,
       },
     },
   },

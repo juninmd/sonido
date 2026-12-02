@@ -15,6 +15,7 @@ const code = `function Demo() {
         Reinicie o app para atualizar para a 2.4.
       </Alert>
       <Alert tone="success" title="Biblioteca sincronizada" icon={<span aria-hidden>✓</span>} />
+      <Alert id="sincronia" aria-label="Estado da sincronização" tone="info" title="Sincronizando" />
       <Alert tone="warning" title="Pouco espaço em disco">
         Restam 2 GB na unidade D:.
       </Alert>
@@ -43,7 +44,7 @@ const meta: Meta<typeof Alert> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Mensagem em linha. \`danger\` usa \`role=alert\`; os outros, \`role=status\`. Diga o que aconteceu e como resolver; \`action\` para o próximo passo.`,
+        component: `Mensagem em linha. \`danger\` usa \`role=alert\`; os outros, \`role=status\`. Diga o que aconteceu e como resolver; \`action\` para o próximo passo. \`id\`, \`className\` e \`aria-*\` vão para o elemento raiz.`,
       },
     },
   },
