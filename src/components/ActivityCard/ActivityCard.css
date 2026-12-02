@@ -95,6 +95,7 @@
 .sn-activity__value {
   color: var(--sn-activity-tone);
   font: 700 var(--sn-text-lg) / 1.1 var(--sn-font-display);
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
 .sn-activity__label {

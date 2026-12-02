@@ -123,6 +123,8 @@
 }
 .sn-navrail__label {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .sn-navrail__badge {
   padding: 1px var(--sn-space-1-5);

@@ -74,7 +74,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
   );
   const content = (
     <>
-      {loading ? <Spinner size={16} /> : iconStart}
+      {loading ? <Spinner size={16} className={iconStart ? undefined : "sn-button__spinner--solo"} /> : iconStart}
       {children != null && <span className="sn-button__label">{children}</span>}
       {iconEnd}
     </>
@@ -94,7 +94,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
           child,
           undefined,
           <>
-            {loading ? <Spinner size={16} /> : iconStart}
+            {loading ? <Spinner size={16} className={iconStart ? undefined : "sn-button__spinner--solo"} /> : iconStart}
             {child.props.children != null && <span className="sn-button__label">{child.props.children}</span>}
             {iconEnd}
           </>,

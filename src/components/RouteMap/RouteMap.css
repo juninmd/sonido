@@ -175,6 +175,7 @@
 }
 .sn-gauge__value strong {
   font: 800 var(--sn-text-md) / 1 var(--sn-font-display);
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
 .sn-gauge__value small {

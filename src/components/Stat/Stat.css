@@ -26,7 +26,10 @@
   color: var(--sn-color-accent);
 }
 .sn-stat__value {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font: 800 clamp(28px, 4vw, 38px) / 1 var(--sn-font-display);
+  font-variant-numeric: tabular-nums;
   color: var(--sn-color-text);
   letter-spacing: -0.03em;
 }
@@ -42,6 +45,7 @@
   padding: 2px var(--sn-space-2);
   border-radius: var(--sn-radius-pill);
   font: 700 var(--sn-text-xs) / 1.5 var(--sn-font);
+  font-variant-numeric: tabular-nums;
 }
 .sn-stat__delta--up {
   color: var(--sn-color-success);

@@ -19,6 +19,7 @@
   display: grid;
   place-items: center;
   font: 800 var(--sn-text-lg) / 1 var(--sn-font-display);
+  font-variant-numeric: tabular-nums;
   color: var(--sn-color-text);
   letter-spacing: -0.02em;
 }

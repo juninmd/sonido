@@ -82,6 +82,8 @@
 }
 .sn-menu__label {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .sn-menu__kbd {
   font: 600 var(--sn-text-xs) / 1 var(--sn-font-mono);

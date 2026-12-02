@@ -25,6 +25,15 @@
     background-color var(--sn-dur) var(--sn-ease),
     border-color var(--sn-dur) var(--sn-ease);
 }
+/* Carregando sem ícone: o spinner sobrepõe o rótulo (invisível, mas ocupando o espaço) e o botão não muda de tamanho. */
+.sn-button__spinner--solo {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.sn-button:has(> .sn-button__spinner--solo) > .sn-button__label {
+  visibility: hidden;
+}
 @media (hover: hover) {
   .sn-button:hover:not(:disabled, [aria-disabled="true"]) {
     transform: translateY(-1px);

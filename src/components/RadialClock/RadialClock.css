@@ -44,6 +44,7 @@
   fill: var(--sn-color-text);
   font: 800 9px var(--sn-font-display); /* sonido-lint-ignore: unidade do viewBox, escala com o relógio */
   letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
 .sn-rclock__sub {
   fill: var(--sn-color-text-dim);
