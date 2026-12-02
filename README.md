@@ -10,12 +10,12 @@
 # Sonido
 
 **Design system React com 8 identidades visuais, botões por tema e blocos prontos.**<br />
-155 componentes no registry · 117 tokens × 8 temas · 0 violações axe · 40,6 kB CSS completo / 6,9 kB CSS + 4,4 kB JS só do `Button` (gzip).
+270 componentes no registry (163 pastas) · 121 tokens × 8 temas · 0 violações WCAG 2.2 AA (1440 checks) · 47,5 kB CSS completo / 7,0 kB CSS + 4,7 kB JS só do `Button` (gzip).
 
 [![npm](https://img.shields.io/npm/v/@juninmd/sonido?style=flat-square&color=ff3d6e&label=npm)](https://www.npmjs.com/package/@juninmd/sonido)
 [![CI](https://img.shields.io/github/actions/workflow/status/juninmd/sonido/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/juninmd/sonido/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/github/actions/workflow/status/juninmd/sonido/docs.yml?branch=main&style=flat-square&label=docs&color=3fe3d3)](https://juninmd.github.io/sonido/)
-[![WCAG 2.1 AA](https://img.shields.io/badge/WCAG%202.1-AA-2fbf71?style=flat-square)](docs/a11y.md)
+[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA-2fbf71?style=flat-square)](docs/a11y.md)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![MIT](https://img.shields.io/badge/license-MIT-f5b73d?style=flat-square)](LICENSE)
 
@@ -32,9 +32,10 @@
 
 O escopo é direto: **UI React enxuta com tokens CSS reais**. Sem engine CSS-in-JS em runtime e sem classes utilitárias obrigatórias.
 
-- 🎨 **8 temas com identidade distinta.** `dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass` e `aurora` controlam superfície, raio, desfoque e cores de botões (`--sn-color-btn-*`).
-- 🧱 **9 blocos prontos + CLI.** `sonido create` e `sonido add` copiam telas completas (`Dashboard`, `Customers`, `CheckoutPix`, `Pricing`, `Settings`, `Login`, `AppShell`, `DataTableRecipe`, `NotFound`) direto para o seu projeto.
-- ♿ **Acessível por construção.** Contraste verificado com `axe-core` nos 8 temas ([relatório](docs/a11y.md)), propriedades lógicas RTL, alvos táteis de 44 px no toque e pistas não cromáticas no `RouteMap`.
+- 🎨 **8 temas com identidade distinta.** `dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass` e `aurora` controlam superfície, raio, desfoque (`--sn-blur`) e cores de botões (`--sn-color-btn-*`).
+- 🧱 **9 blocos prontos + 175 itens compatíveis com shadcn.** `sonido create` e `sonido add` copiam telas completas (`Dashboard`, `Customers`, `CheckoutPix`, `Pricing`, `Settings`, `Login`, `AppShell`, `DataTableRecipe`, `NotFound`) e primitivos `data-slot` direto para o seu projeto.
+- ♿ **WCAG 2.2 AA verificado por construção.** 1440 verificações `axe-core` nos 8 temas sem violações ([relatório](docs/a11y.md)), propriedades lógicas RTL, alvos de 44 px no toque e `@media (forced-colors: active)` em alto contraste.
+- 📐 **Densidade adaptativa e CSS moderno.** Alterne `data-density="compact|default|comfortable"` em runtime, com animações de entrada `@starting-style` sob `prefers-reduced-motion: no-preference`.
 - 🤖 **Pronto para agentes de IA.** Servidor MCP (`sonido-mcp`), registry compatível com `shadcn`, `llms.txt` e linter de UI (`sonido lint`) evitam props inventadas.
 
 ## Tour
@@ -101,6 +102,7 @@ Troque de tema em runtime ou gere o tema da marca com contraste AA verificado:
 import { createTheme, themeToCss } from "@juninmd/sonido/theme";
 
 document.documentElement.dataset.theme = "aurora";
+document.documentElement.dataset.density = "compact"; // "compact" | "default" | "comfortable"
 const css = themeToCss(createTheme({ accent: "#0ea5e9", mode: "light" }), ':root[data-theme="marca"]');
 ```
 
@@ -126,6 +128,7 @@ flowchart LR
 
 - **Cascade Layers explícitas:** `scripts/build-css.mjs` e o plugin do `vite.config.ts` aplicam `@layer sonido.tokens,sonido.base,sonido.components,sonido.motion;` depois da minificação para evitar conflitos com CSS do app consumidor.
 - **Botões e superfícies por tema:** nenhum botão principal recorre a cor fixa; cada um dos 8 temas define `--sn-color-btn-{primary,secondary,danger}-*` e `--sn-card-*`.
+- **Densidade adaptativa, `data-slot` e alto contraste:** controles e tabelas escalam com `data-density` (`--sn-cell-py`, `--sn-cell-px`, `--sn-control-h`), expõem contratos `data-slot`, suportam `@starting-style` com movimento reduzido e `@media (forced-colors: active)`.
 - **Tree-shaking real em CSS e JS:** importar um componente pelo subcaminho `./css/<Nome>.css` inclui apenas o base compartilhado e as dependências internas daquele componente.
 - **Registry único como fonte da verdade:** a CLI (`cli/sonido.mjs`) e o servidor MCP (`mcp/server.mjs`) leem `dist/registry.json`, gerado a partir dos tipos TypeScript e das histórias reais.
 

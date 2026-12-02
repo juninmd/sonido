@@ -10,12 +10,12 @@
 # Sonido
 
 **React design system with 8 distinct visual identities, per-theme buttons, and ready-made blocks.**<br />
-155 registry components · 117 tokens × 8 themes · 0 axe violations · 40.6 kB full CSS / 6.9 kB CSS + 4.4 kB JS for `Button` alone (gzip).
+270 registry components (163 folders) · 121 tokens × 8 themes · 0 WCAG 2.2 AA violations (1440 checks) · 47.5 kB full CSS / 7.0 kB CSS + 4.7 kB JS for `Button` alone (gzip).
 
 [![npm](https://img.shields.io/npm/v/@juninmd/sonido?style=flat-square&color=ff3d6e&label=npm)](https://www.npmjs.com/package/@juninmd/sonido)
 [![CI](https://img.shields.io/github/actions/workflow/status/juninmd/sonido/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/juninmd/sonido/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/github/actions/workflow/status/juninmd/sonido/docs.yml?branch=main&style=flat-square&label=docs&color=3fe3d3)](https://juninmd.github.io/sonido/)
-[![WCAG 2.1 AA](https://img.shields.io/badge/WCAG%202.1-AA-2fbf71?style=flat-square)](docs/a11y.md)
+[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA-2fbf71?style=flat-square)](docs/a11y.md)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![MIT](https://img.shields.io/badge/license-MIT-f5b73d?style=flat-square)](LICENSE)
 
@@ -32,9 +32,10 @@
 
 Scope stays focused: **lean React UI backed by real CSS tokens**. No runtime CSS-in-JS overhead and no mandatory utility-class framework.
 
-- 🎨 **8 themes with distinct identities.** `dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass`, and `aurora` each define their own surface textures, radii, blur, and button palettes (`--sn-color-btn-*`).
-- 🧱 **9 ready-made blocks + CLI.** `sonido create` and `sonido add` copy responsive screens (`Dashboard`, `Customers`, `CheckoutPix`, `Pricing`, `Settings`, `Login`, `AppShell`, `DataTableRecipe`, `NotFound`) straight into your app.
-- ♿ **Accessible by default.** Audited with `axe-core` across all 8 themes ([report](docs/a11y.md)), built with RTL logical CSS properties, 44 px touch targets, and non-color traffic cues on `RouteMap`.
+- 🎨 **8 themes with distinct identities.** `dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass`, and `aurora` each define their own surface textures, radii, blur (`--sn-blur`), and button palettes (`--sn-color-btn-*`).
+- 🧱 **9 ready-made blocks + 175 shadcn-compatible items.** `sonido create` and `sonido add` copy responsive screens (`Dashboard`, `Customers`, `CheckoutPix`, `Pricing`, `Settings`, `Login`, `AppShell`, `DataTableRecipe`, `NotFound`) and `data-slot` primitives straight into your app.
+- ♿ **WCAG 2.2 AA audited by default.** 1440 `axe-core` checks across all 8 themes with zero violations ([report](docs/a11y.md)), RTL logical CSS properties, 44 px touch targets, and `@media (forced-colors: active)` support.
+- 📐 **Adaptive density & 2026 CSS.** Switch `data-density="compact|default|comfortable"` at runtime, paired with `@starting-style` entry transitions guarded by `prefers-reduced-motion: no-preference`.
 - 🤖 **Built for AI coding agents.** An MCP server (`sonido-mcp`), shadcn-compatible registry, `llms.txt`, and UI linter (`sonido lint`) keep agents grounded in real component props.
 
 ## Tour
@@ -101,6 +102,7 @@ Switch themes at runtime or generate an AA-compliant brand theme from one color:
 import { createTheme, themeToCss } from "@juninmd/sonido/theme";
 
 document.documentElement.dataset.theme = "aurora";
+document.documentElement.dataset.density = "compact"; // "compact" | "default" | "comfortable"
 const css = themeToCss(createTheme({ accent: "#0ea5e9", mode: "light" }), ':root[data-theme="brand"]');
 ```
 
@@ -126,6 +128,7 @@ flowchart LR
 
 - **Explicit CSS Cascade Layers:** `scripts/build-css.mjs` and the `vite.config.ts` build hook prepend `@layer sonido.tokens,sonido.base,sonido.components,sonido.motion;` after minification so consumer overrides stay predictable.
 - **Per-theme button and surface tokens:** primary and secondary buttons consume `--sn-color-btn-{primary,secondary,danger}-*` tokens across all 8 themes instead of hardcoded hex or fixed gradients.
+- **Adaptive density, `data-slot`, and high contrast:** controls and tables respond to `data-density` (`--sn-cell-py`, `--sn-cell-px`, `--sn-control-h`), expose semantic `data-slot` attributes, use reduced-motion-safe `@starting-style`, and honor `@media (forced-colors: active)`.
 - **Per-component CSS graph:** importing `./css/<Name>.css` bundles shared base tokens once alongside only the CSS dependencies that component actually renders.
 - **Single registry source of truth:** `cli/sonido.mjs` and `mcp/server.mjs` both read `dist/registry.json`, extracted directly from TypeScript props and live stories.
 
