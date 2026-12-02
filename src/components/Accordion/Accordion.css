@@ -30,6 +30,10 @@
     background: var(--sn-color-surface-hover);
   }
 }
+.sn-accordion__trigger:focus-visible {
+  outline: 2px solid var(--sn-color-accent-2);
+  outline-offset: -2px;
+}
 .sn-accordion__chev {
   flex: none;
   color: var(--sn-color-text-dim);

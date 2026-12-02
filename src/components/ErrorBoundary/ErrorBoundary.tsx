@@ -35,7 +35,7 @@ function DefaultFallback({
 }) {
   const { messages } = useSonido();
   return (
-    <div className="sn-error-boundary">
+    <div data-slot="error-boundary" className="sn-error-boundary">
       <Alert
         tone="danger"
         title={title ?? messages.renderError}

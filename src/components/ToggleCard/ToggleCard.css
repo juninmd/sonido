@@ -21,6 +21,10 @@
     border-color: color-mix(in srgb, var(--sn-color-text) 25%, var(--sn-color-border));
   }
 }
+.sn-togglecard:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
 .sn-togglecard[aria-pressed="true"] {
   border-color: color-mix(in srgb, var(--sn-color-accent) 45%, transparent);
   background: color-mix(in srgb, var(--sn-color-accent) 7%, var(--sn-color-surface));

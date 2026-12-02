@@ -7,7 +7,17 @@
   font-size: var(--sn-text-md);
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
+  accent-color: var(--sn-color-accent);
+  scrollbar-color: var(--sn-color-border-control) transparent;
+  scrollbar-width: thin;
   -webkit-font-smoothing: antialiased;
+}
+:where(.sn-root, body.sn-body) ::selection {
+  background: color-mix(in oklab, var(--sn-color-accent) 28%, transparent);
+  color: var(--sn-color-text);
+}
+:where(.sn-root, body.sn-body) :is(input, textarea) {
+  caret-color: var(--sn-color-accent);
 }
 
 /* Ritmo tipográfico: títulos equilibrados, parágrafos sem linha órfã. */

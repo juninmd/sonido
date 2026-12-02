@@ -43,6 +43,10 @@
     background: var(--sn-color-surface-hover);
   }
 }
+.sn-breadcrumb :is(a, button):focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
 .sn-breadcrumb [aria-current] {
   padding: 2px var(--sn-space-1-5);
   color: var(--sn-color-text);
