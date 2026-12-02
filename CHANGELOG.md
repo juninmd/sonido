@@ -2,6 +2,14 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.35.2](https://github.com/juninmd/sonido/compare/v2.35.1...v2.35.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* **button:** garantir contraste 3:1 da borda e do contorno em todos os temas ([ec5bff8](https://github.com/juninmd/sonido/commit/ec5bff8fb9368bfe4e9b88f2a44de5049013c2c8))
+* **tokens:** borda de controle 3:1 e ordem de séries para daltonismo ([d524881](https://github.com/juninmd/sonido/commit/d52488127c6b836eb75c9aaab122a12e9c632878))
+
 ## [2.35.1](https://github.com/juninmd/sonido/compare/v2.35.0...v2.35.1) (2026-12-02)
 
 
