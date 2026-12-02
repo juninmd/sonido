@@ -14,6 +14,7 @@ const code = `function Demo() {
         description="Toca um efeito ao acertar um exercício."
       />
       <Switch checked={checked2} onChange={setChecked2} label="Modo TV" />
+      <Switch defaultChecked label="Sem estado externo" description="Não controlado: o estado fica no componente." />
       <Switch
         checked={false}
         onChange={() => {}}
@@ -34,7 +35,7 @@ const meta: Meta<typeof Switch> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Interruptor binário com efeito imediato. Para escolhas que precisam de "Salvar", use checkbox.`,
+        component: `Interruptor binário com efeito imediato. Para escolhas que precisam de "Salvar", use checkbox. Sem \`checked\`, usa \`defaultChecked\` e guarda o estado sozinho.`,
       },
     },
   },

@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.34.0](https://github.com/juninmd/sonido/compare/v2.33.1...v2.34.0) (2026-12-02)
+
+
+### Features
+
+* **components:** novas capacidades em Alert, Badge, TextField, Switch e Checkbox ([#71](https://github.com/juninmd/sonido/issues/71)) ([61f47e6](https://github.com/juninmd/sonido/commit/61f47e620aaa0ed9783584d84fcbd9c66f2d5ba3))
+
 ## [2.33.1](https://github.com/juninmd/sonido/compare/v2.33.0...v2.33.1) (2026-12-02)
 
 
