@@ -284,3 +284,6 @@ export function CommandPalette({
     </dialog>
   );
 }
+
+/** `Command` do shadcn = `CommandPalette` (o tipo `Command` continua sendo o item da lista). */
+export const Command = CommandPalette;

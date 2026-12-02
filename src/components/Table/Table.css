@@ -1,0 +1,49 @@
+/* Nome de bloco `sn-tbl` (e não `sn-table`) para não colidir com o CSS do DataTable. */
+.sn-tbl-wrap {
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--sn-color-border);
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface);
+}
+.sn-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--sn-color-text);
+  font-size: var(--sn-text-sm);
+}
+.sn-tbl__caption {
+  caption-side: bottom;
+  padding: var(--sn-space-3);
+  color: var(--sn-color-text-dim);
+  font-size: var(--sn-text-sm);
+}
+.sn-tbl__head {
+  padding: var(--sn-space-2) var(--sn-space-3);
+  border-bottom: 1px solid var(--sn-color-border);
+  color: var(--sn-color-text-dim);
+  font-size: var(--sn-text-xs);
+  font-weight: 600;
+  text-align: start;
+  white-space: nowrap;
+}
+.sn-tbl__cell {
+  padding: var(--sn-space-3);
+  border-bottom: 1px solid var(--sn-color-border-soft);
+  vertical-align: middle;
+}
+.sn-tbl__footer {
+  background: var(--sn-color-surface-2);
+  font-weight: 600;
+}
+.sn-tbl__footer > tr > * {
+  border-top: 1px solid var(--sn-color-border);
+}
+.sn-tbl__row[data-state="selected"] {
+  background: var(--sn-color-surface-2);
+}
+@media (hover: hover) {
+  .sn-tbl__row:hover {
+    background: var(--sn-color-surface-hover);
+  }
+}

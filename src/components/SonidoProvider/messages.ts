@@ -1,6 +1,9 @@
 /** Textos internos dos componentes. Passe um objeto parcial ao `SonidoProvider` para traduzir. */
 export interface SonidoMessages {
   close: string;
+  resizePanels: string;
+  rangeStart: string;
+  rangeEnd: string;
   clear: string;
   increment: string;
   decrement: string;
@@ -215,6 +218,9 @@ export interface SonidoMessages {
 
 export const ptBR: SonidoMessages = {
   close: "Fechar",
+  resizePanels: "Redimensionar painéis",
+  rangeStart: "Início",
+  rangeEnd: "Fim",
   clear: "Limpar",
   increment: "Aumentar",
   decrement: "Diminuir",
@@ -423,6 +429,9 @@ export const ptBR: SonidoMessages = {
 
 export const en: SonidoMessages = {
   close: "Close",
+  resizePanels: "Resize panels",
+  rangeStart: "Start",
+  rangeEnd: "End",
   clear: "Clear",
   increment: "Increase",
   decrement: "Decrease",
@@ -631,6 +640,9 @@ export const en: SonidoMessages = {
 
 export const es: SonidoMessages = {
   close: "Cerrar",
+  resizePanels: "Redimensionar paneles",
+  rangeStart: "Inicio",
+  rangeEnd: "Fin",
   clear: "Borrar",
   increment: "Aumentar",
   decrement: "Disminuir",

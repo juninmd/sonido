@@ -1,0 +1,13 @@
+.sn-separator {
+  flex: none;
+  background: var(--sn-color-border);
+}
+.sn-separator--horizontal {
+  width: 100%;
+  height: 1px;
+}
+.sn-separator--vertical {
+  align-self: stretch;
+  width: 1px;
+  height: auto;
+}

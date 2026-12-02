@@ -1,5 +1,7 @@
 .sn-dialog {
   overscroll-behavior: contain;
+  /* O preflight do Tailwind zera margin e o <dialog> iria para o canto: auto centraliza. */
+  margin: auto;
   padding: 0;
   border: 0;
   background: transparent;

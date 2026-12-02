@@ -5,6 +5,7 @@ import { Slider } from "../index";
 const code = `function Demo() {
   const [value, setValue] = useState(70);
   const [value2, setValue2] = useState(2);
+  const [faixa, setFaixa] = useState([20, 70]);
   return (
     <Stack style={{ maxWidth: 420 }}>
       <Slider
@@ -22,6 +23,15 @@ const code = `function Demo() {
         step={0.25}
         format={(n) => n + "×"}
       />
+      <Slider
+        label="Faixa de preço"
+        value={faixa}
+        onChange={setFaixa}
+        min={0}
+        max={100}
+        step={5}
+        format={(n) => "R$ " + n}
+      />
     </Stack>
   );
 }
@@ -36,7 +46,7 @@ const meta: Meta<typeof Slider> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Faixa nativa com trilho preenchido pelo gradiente de assinatura e o valor formatado ao lado.`,
+        component: `Faixa nativa com trilho preenchido pelo gradiente de assinatura e o valor formatado ao lado. Com \`value\` em array (\`[inicio, fim]\`) vira uma faixa de dois polegares, com o trecho entre eles preenchido.`,
       },
     },
   },
