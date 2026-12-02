@@ -47,7 +47,7 @@ for (const name of folders) {
   if (!index.includes(`./components/${name}"`)) err(name, "não é exportado em src/index.ts");
 
   // 2. Documentado com exemplo ao vivo
-  const exported = [...source.matchAll(/export (?:function|const) ([A-Z][A-Za-z0-9]*)/g)].map((m) => m[1]);
+  const exported = [...source.matchAll(/export (?:function|const|class) ([A-Z][A-Za-z0-9]*)/g)].map((m) => m[1]);
   const documented = stories.some((s) =>
     exported.some((e) => new RegExp(`import \\{[^}]*\\b${e}\\b[^}]*\\} from "\\.\\./index"`).test(s)),
   );
