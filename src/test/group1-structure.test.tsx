@@ -286,3 +286,76 @@ describe("Resizable", () => {
     expect(Resizable).toBe(ResizablePanelGroup);
   });
 });
+
+describe("Resizable onLayout", () => {
+  const handle = () => screen.getByRole("separator");
+
+  it("é chamada com os tamanhos em % a cada mudança pelo teclado, e não na montagem", () => {
+    const onLayout = vi.fn();
+    render(
+      <ResizablePanelGroup onLayout={onLayout}>
+        <ResizablePanel defaultSize={50}>A</ResizablePanel>
+        <ResizableHandle />
+        <ResizablePanel defaultSize={50}>B</ResizablePanel>
+      </ResizablePanelGroup>,
+    );
+    expect(onLayout).not.toHaveBeenCalled();
+    fireEvent.keyDown(handle(), { key: "ArrowRight" });
+    expect(onLayout).toHaveBeenCalledTimes(1);
+    expect(onLayout).toHaveBeenLastCalledWith([55, 45]);
+  });
+
+  it("é chamada com os tamanhos de todos os painéis, na ordem, em três painéis", () => {
+    const onLayout = vi.fn();
+    render(
+      <ResizablePanelGroup onLayout={onLayout}>
+        <ResizablePanel>1</ResizablePanel>
+        <ResizableHandle />
+        <ResizablePanel>2</ResizablePanel>
+        <ResizableHandle />
+        <ResizablePanel>3</ResizablePanel>
+      </ResizablePanelGroup>,
+    );
+    const [, h2] = screen.getAllByRole("separator");
+    fireEvent.keyDown(h2 as HTMLElement, { key: "ArrowLeft" });
+    const last = onLayout.mock.lastCall?.[0] as number[];
+    expect(last).toHaveLength(3);
+    expect(last[0]).toBeCloseTo(100 / 3, 5);
+    expect(last[1]).toBeCloseTo(100 / 3 - 5, 5);
+    expect(last[2]).toBeCloseTo(100 / 3 + 5, 5);
+  });
+
+  it("não é chamada quando o limite impede a mudança", () => {
+    const onLayout = vi.fn();
+    render(
+      <ResizablePanelGroup onLayout={onLayout}>
+        <ResizablePanel defaultSize={50} minSize={45}>
+          A
+        </ResizablePanel>
+        <ResizableHandle />
+        <ResizablePanel defaultSize={50}>B</ResizablePanel>
+      </ResizablePanelGroup>,
+    );
+    fireEvent.keyDown(handle(), { key: "ArrowLeft" });
+    fireEvent.keyDown(handle(), { key: "ArrowLeft" });
+    expect(onLayout).toHaveBeenCalledTimes(1);
+    expect(onLayout).toHaveBeenLastCalledWith([45, 55]);
+  });
+
+  it("é chamada durante o arraste com o ponteiro", () => {
+    const onLayout = vi.fn();
+    const { container } = render(
+      <ResizablePanelGroup onLayout={onLayout}>
+        <ResizablePanel defaultSize={50}>A</ResizablePanel>
+        <ResizableHandle />
+        <ResizablePanel defaultSize={50}>B</ResizablePanel>
+      </ResizablePanelGroup>,
+    );
+    const group = container.querySelector<HTMLElement>('[data-slot="resizable-panel-group"]') as HTMLElement;
+    vi.spyOn(group, "getBoundingClientRect").mockReturnValue({ width: 200, height: 200 } as DOMRect);
+    fireEvent.pointerDown(handle(), { button: 0, clientX: 100, pointerId: 1 });
+    fireEvent.pointerMove(handle(), { clientX: 120, pointerId: 1 });
+    expect(onLayout).toHaveBeenLastCalledWith([60, 40]);
+    fireEvent.pointerUp(handle(), { pointerId: 1 });
+  });
+});

@@ -31,7 +31,7 @@ const meta: Meta<typeof ToggleGroup> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Conjunto de botões ligado/desligado. \`type="single"\` deixa uma opção ligada por vez (clicar na ligada a desliga); \`type="multiple"\` liga várias. Cada item é \`ToggleGroup.Item\` com \`value\`.`,
+        component: `Conjunto de botões ligado/desligado. \`type="single"\` deixa uma opção ligada por vez (clicar na ligada a desliga); \`type="multiple"\` liga várias. Cada item é \`ToggleGroup.Item\` com \`value\`. Teclado: Tab entra no item ligado (ou no primeiro); setas movem entre os itens com volta, Home e End vão às pontas, e itens desabilitados são pulados.`,
       },
     },
   },

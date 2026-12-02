@@ -4,6 +4,8 @@ import { Menubar } from "../index";
 
 const code = `function Demo() {
   const [last, setLast] = useState("nada ainda");
+  const [wrap, setWrap] = useState(true);
+  const [density, setDensity] = useState("confortavel");
   const pick = (label) => () => setLast(label);
   return (
     <Stack gap="md">
@@ -17,6 +19,14 @@ const code = `function Demo() {
             </Menubar.Item>
             <Menubar.Item onSelect={pick("Abrir")}>Abrir</Menubar.Item>
             <Menubar.Separator />
+            <Menubar.Sub>
+              <Menubar.SubTrigger>Exportar como</Menubar.SubTrigger>
+              <Menubar.SubContent>
+                <Menubar.Item onSelect={pick("PDF")}>PDF</Menubar.Item>
+                <Menubar.Item onSelect={pick("Markdown")}>Markdown</Menubar.Item>
+              </Menubar.SubContent>
+            </Menubar.Sub>
+            <Menubar.Separator />
             <Menubar.Item onSelect={pick("Salvar")}>
               Salvar
               <Menubar.Shortcut>⌘S</Menubar.Shortcut>
@@ -28,6 +38,19 @@ const code = `function Demo() {
           <Menubar.Content>
             <Menubar.Item onSelect={pick("Desfazer")}>Desfazer</Menubar.Item>
             <Menubar.Item onSelect={pick("Refazer")}>Refazer</Menubar.Item>
+          </Menubar.Content>
+        </Menubar.Menu>
+        <Menubar.Menu value="ver">
+          <Menubar.Trigger>Ver</Menubar.Trigger>
+          <Menubar.Content>
+            <Menubar.CheckboxItem checked={wrap} onCheckedChange={setWrap}>
+              Quebrar linha
+            </Menubar.CheckboxItem>
+            <Menubar.Separator />
+            <Menubar.RadioGroup value={density} onValueChange={setDensity}>
+              <Menubar.RadioItem value="confortavel">Confortável</Menubar.RadioItem>
+              <Menubar.RadioItem value="compacta">Compacta</Menubar.RadioItem>
+            </Menubar.RadioGroup>
           </Menubar.Content>
         </Menubar.Menu>
       </Menubar>

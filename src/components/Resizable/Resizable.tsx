@@ -7,6 +7,7 @@ import {
   type PointerEvent,
   type ReactNode,
   useContext,
+  useEffect,
   useRef,
   useState,
 } from "react";
@@ -19,6 +20,11 @@ type Direction = "horizontal" | "vertical";
 export interface ResizablePanelGroupProps extends HTMLAttributes<HTMLDivElement> {
   /** `horizontal` (padrão) põe os painéis lado a lado; `vertical` empilha. */
   direction?: Direction;
+  /**
+   * Chamada a cada mudança de tamanho, por arraste ou teclado, com os tamanhos em % dos painéis, na ordem.
+   * Não é chamada na montagem: os tamanhos iniciais são os `defaultSize`.
+   */
+  onLayout?: (sizes: number[]) => void;
 }
 
 export interface ResizablePanelProps extends HTMLAttributes<HTMLDivElement> {
@@ -75,9 +81,11 @@ function initialSizes(specs: PanelSpec[]): number[] {
 /**
  * Grupo de painéis redimensionáveis. Os painéis e divisórias devem ser filhos diretos.
  * Arraste a divisória ou use as setas (Home e End vão aos limites). Respeita `minSize` e `maxSize`.
+ * `onLayout` recebe os tamanhos em % a cada mudança.
  */
 function ResizablePanelGroupRoot({
   direction = "horizontal",
+  onLayout,
   className,
   children,
   style,
@@ -89,6 +97,14 @@ function ResizablePanelGroupRoot({
   const [sizes, setSizes] = useState(() => initialSizes(specs));
   const limits = specs.map((s) => ({ min: s.minSize ?? 0, max: s.maxSize ?? 100 }));
 
+  // Avisa só quando os tamanhos mudam de fato (o estado anterior é comparado por referência).
+  const reported = useRef(sizes);
+  useEffect(() => {
+    if (reported.current === sizes) return;
+    reported.current = sizes;
+    onLayout?.(sizes);
+  }, [sizes, onLayout]);
+
   const commit = (index: number, a: number, b: number, delta: number) => {
     const la = limits[index];
     const lb = limits[index + 1];
@@ -99,9 +115,12 @@ function ResizablePanelGroupRoot({
     const d = Math.min(Math.max(delta, lo), hi);
     setSizes((prev) => {
       if (index + 1 >= prev.length) return prev;
+      const nextA = a + d;
+      const nextB = b - d;
+      if (prev[index] === nextA && prev[index + 1] === nextB) return prev;
       const next = [...prev];
-      next[index] = a + d;
-      next[index + 1] = b - d;
+      next[index] = nextA;
+      next[index + 1] = nextB;
       return next;
     });
   };

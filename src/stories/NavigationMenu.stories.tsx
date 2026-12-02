@@ -30,6 +30,8 @@ const code = `function Demo() {
           </NavigationMenu.Link>
         </NavigationMenu.Item>
       </NavigationMenu.List>
+      <NavigationMenu.Viewport />
+      <NavigationMenu.Indicator />
     </NavigationMenu>
   );
 }
@@ -45,7 +47,7 @@ const meta: Meta<typeof NavigationMenu> = {
     docs: {
       description: {
         component:
-          "Navegação com painéis: clique abre o painel de um item, hover troca entre itens abertos, setas vão entre gatilhos, Esc fecha e devolve o foco. `NavigationMenu.Link` com `active` marca a página atual.",
+          "Navegação com painéis: clique abre o painel de um item, hover troca entre itens abertos, setas vão entre gatilhos, Esc fecha e devolve o foco. `NavigationMenu.Viewport` (opcional) mostra o painel aberto num lugar só, sob a barra, e `NavigationMenu.Indicator` (opcional) marca o item aberto. `NavigationMenu.Link` com `active` marca a página atual.",
       },
     },
   },

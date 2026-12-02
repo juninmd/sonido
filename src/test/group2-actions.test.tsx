@@ -206,3 +206,94 @@ describe("Dialog centralizado", () => {
     expect(base).toMatch(/margin:\s*auto;/);
   });
 });
+
+describe("ToggleGroup teclado (roving tabindex)", () => {
+  function Abc({
+    value,
+    dir,
+    disabledB,
+    onValueChange,
+  }: {
+    value?: string;
+    dir?: "ltr" | "rtl";
+    disabledB?: boolean;
+    onValueChange?: (v: string) => void;
+  }) {
+    return (
+      <div dir={dir}>
+        <ToggleGroup type="single" value={value} onValueChange={onValueChange} aria-label="Eixo">
+          <ToggleGroupItem value="a">A</ToggleGroupItem>
+          <ToggleGroupItem value="b" disabled={disabledB}>
+            B
+          </ToggleGroupItem>
+          <ToggleGroupItem value="c">C</ToggleGroupItem>
+        </ToggleGroup>
+      </div>
+    );
+  }
+  const btn = (name: string) => screen.getByRole("button", { name });
+  const tabStops = () => screen.getAllByRole("button").map((b) => b.getAttribute("tabindex"));
+
+  it("só um item fica no Tab: o primeiro quando nada está ligado", () => {
+    render(<Abc />);
+    expect(tabStops()).toEqual(["0", "-1", "-1"]);
+  });
+
+  it("o item ligado é o que recebe Tab", () => {
+    render(<Abc value="c" />);
+    expect(tabStops()).toEqual(["-1", "-1", "0"]);
+  });
+
+  it("setas direita e esquerda movem o foco com volta e atualizam o Tab", () => {
+    render(<Abc />);
+    btn("A").focus();
+    fireEvent.keyDown(btn("A"), { key: "ArrowRight" });
+    expect(document.activeElement).toBe(btn("B"));
+    fireEvent.keyDown(btn("B"), { key: "ArrowRight" });
+    expect(document.activeElement).toBe(btn("C"));
+    expect(tabStops()).toEqual(["-1", "-1", "0"]);
+    fireEvent.keyDown(btn("C"), { key: "ArrowRight" });
+    expect(document.activeElement).toBe(btn("A"));
+    fireEvent.keyDown(btn("A"), { key: "ArrowLeft" });
+    expect(document.activeElement).toBe(btn("C"));
+  });
+
+  it("setas cima e baixo também movem", () => {
+    render(<Abc />);
+    fireEvent.keyDown(btn("A"), { key: "ArrowDown" });
+    expect(document.activeElement).toBe(btn("B"));
+    fireEvent.keyDown(btn("B"), { key: "ArrowUp" });
+    expect(document.activeElement).toBe(btn("A"));
+  });
+
+  it("pula itens desabilitados", () => {
+    render(<Abc disabledB />);
+    fireEvent.keyDown(btn("A"), { key: "ArrowRight" });
+    expect(document.activeElement).toBe(btn("C"));
+    expect(tabStops()).toEqual(["-1", "-1", "0"]);
+  });
+
+  it("Home e End vão ao primeiro e ao último habilitado", () => {
+    render(<Abc disabledB />);
+    fireEvent.keyDown(btn("A"), { key: "End" });
+    expect(document.activeElement).toBe(btn("C"));
+    fireEvent.keyDown(btn("C"), { key: "Home" });
+    expect(document.activeElement).toBe(btn("A"));
+  });
+
+  it("em dir rtl, esquerda avança e direita volta", () => {
+    render(<Abc dir="rtl" />);
+    fireEvent.keyDown(btn("A"), { key: "ArrowLeft" });
+    expect(document.activeElement).toBe(btn("B"));
+    fireEvent.keyDown(btn("B"), { key: "ArrowRight" });
+    expect(document.activeElement).toBe(btn("A"));
+  });
+
+  it("navegar pelo teclado não liga nem desliga itens", () => {
+    const onValueChange = vi.fn();
+    render(<Abc onValueChange={onValueChange} />);
+    fireEvent.keyDown(btn("A"), { key: "ArrowRight" });
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(btn("A").getAttribute("aria-pressed")).toBe("false");
+  });
+});

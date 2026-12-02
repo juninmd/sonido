@@ -3,22 +3,26 @@ import { LiveExample } from "../../.storybook/live";
 import { Resizable } from "../index";
 
 const code = `function Demo() {
+  const [sizes, setSizes] = useState([40, 60]);
   return (
-    <div style={{ height: 220 }}>
-      <Resizable direction="horizontal">
-        <Resizable.Panel defaultSize={40} minSize={20}>
-          <Card surface="solid" padding="sm">
-            <Text tone="dim">Lista</Text>
-          </Card>
-        </Resizable.Panel>
-        <Resizable.Handle withHandle />
-        <Resizable.Panel defaultSize={60} minSize={30}>
-          <Card surface="solid" padding="sm">
-            <Text tone="dim">Detalhe</Text>
-          </Card>
-        </Resizable.Panel>
-      </Resizable>
-    </div>
+    <Stack>
+      <div style={{ height: 220 }}>
+        <Resizable direction="horizontal" onLayout={setSizes}>
+          <Resizable.Panel defaultSize={40} minSize={20}>
+            <Card surface="solid" padding="sm">
+              <Text tone="dim">Lista</Text>
+            </Card>
+          </Resizable.Panel>
+          <Resizable.Handle withHandle />
+          <Resizable.Panel defaultSize={60} minSize={30}>
+            <Card surface="solid" padding="sm">
+              <Text tone="dim">Detalhe</Text>
+            </Card>
+          </Resizable.Panel>
+        </Resizable>
+      </div>
+      <Text tone="dim">Tamanhos: {sizes.map((s) => \`\${Math.round(s)}%\`).join(" / ")}</Text>
+    </Stack>
   );
 }
 

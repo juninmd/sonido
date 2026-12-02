@@ -12,13 +12,24 @@ import { cx } from "../../utils/cx";
 import {
   type Box,
   type FocusOnOpen,
+  MenuCheckboxItem,
+  type MenuCheckboxItemProps,
   MenuItem,
+  type MenuItemProps,
   MenuLabel,
   MenuLayer,
   MenuProvider,
+  MenuRadioGroup,
+  type MenuRadioGroupProps,
+  MenuRadioItem,
+  type MenuRadioItemProps,
   type MenuScope,
   MenuSeparator,
   MenuShortcut,
+  MenuSub,
+  MenuSubContent,
+  type MenuSubProps,
+  MenuSubTrigger,
   makeSetOpen,
   type SubEntry,
   useDismissOnOutside,
@@ -193,20 +204,55 @@ function MenubarContent({ className, ...rest }: MenubarContentProps) {
 }
 
 export const MenubarItem = MenuItem;
+export const MenubarCheckboxItem = MenuCheckboxItem;
+export const MenubarRadioGroup = MenuRadioGroup;
+export const MenubarRadioItem = MenuRadioItem;
+export const MenubarSub = MenuSub;
+export const MenubarSubTrigger = MenuSubTrigger;
 export const MenubarSeparator = MenuSeparator;
 export const MenubarLabel = MenuLabel;
 export const MenubarShortcut = MenuShortcut;
+export type MenubarItemProps = MenuItemProps;
+export type MenubarCheckboxItemProps = MenuCheckboxItemProps;
+export type MenubarRadioGroupProps = MenuRadioGroupProps;
+export type MenubarRadioItemProps = MenuRadioItemProps;
+export type MenubarSubProps = MenuSubProps;
 export { MenubarContent, MenubarTrigger };
+
+export type MenubarSubContentProps = HTMLAttributes<HTMLDivElement>;
+
+/**
+ * Painel do submenu. Seta direita não tem nível abaixo: é consumida aqui para não trocar
+ * o menu da barra (a camada do menu pai veria o evento borbulhar).
+ */
+export function MenubarSubContent({ onKeyDown, ...rest }: MenubarSubContentProps) {
+  return (
+    <MenuSubContent
+      {...rest}
+      onKeyDown={(e) => {
+        onKeyDown?.(e);
+        if (e.key === "ArrowRight") e.preventDefault();
+      }}
+    />
+  );
+}
 
 /**
  * Barra de menus: `Menubar.Menu` com `Menubar.Trigger`, `Menubar.Content`, `Menubar.Item`,
- * `Menubar.Separator`. Setas entre menus, Esc devolve o foco ao título, Tab fecha.
+ * `Menubar.Separator`, além de `CheckboxItem`, `RadioGroup`/`RadioItem` e `Sub`/`SubTrigger`/`SubContent`.
+ * Setas entre menus, Esc devolve o foco ao título, Tab fecha. Submenu: ArrowRight abre, ArrowLeft fecha.
  */
 export const Menubar = /* @__PURE__ */ Object.assign(MenubarRoot, {
   Menu: MenubarMenu,
   Trigger: MenubarTrigger,
   Content: MenubarContent,
   Item: MenuItem,
+  CheckboxItem: MenuCheckboxItem,
+  RadioGroup: MenuRadioGroup,
+  RadioItem: MenuRadioItem,
+  Sub: MenuSub,
+  SubTrigger: MenuSubTrigger,
+  SubContent: MenubarSubContent,
   Separator: MenuSeparator,
   Label: MenuLabel,
   Shortcut: MenuShortcut,

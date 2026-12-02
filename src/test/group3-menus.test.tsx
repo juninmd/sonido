@@ -339,3 +339,187 @@ describe("NavigationMenu", () => {
     expect(screen.getByRole("link", { name: "Componentes" })).toHaveFocus();
   });
 });
+
+describe("Menubar (itens de marcar, rádio e submenu)", () => {
+  function Barra() {
+    const [wrap, setWrap] = useState(false);
+    const [theme, setTheme] = useState("claro");
+    return (
+      <Menubar>
+        <Menubar.Menu value="ver">
+          <Menubar.Trigger>Ver</Menubar.Trigger>
+          <Menubar.Content>
+            <Menubar.CheckboxItem checked={wrap} onCheckedChange={setWrap}>
+              Quebrar linha
+            </Menubar.CheckboxItem>
+            <Menubar.Separator />
+            <Menubar.RadioGroup value={theme} onValueChange={setTheme}>
+              <Menubar.RadioItem value="claro">Claro</Menubar.RadioItem>
+              <Menubar.RadioItem value="escuro">Escuro</Menubar.RadioItem>
+            </Menubar.RadioGroup>
+            <Menubar.Sub>
+              <Menubar.SubTrigger>Compartilhar</Menubar.SubTrigger>
+              <Menubar.SubContent>
+                <Menubar.Item>E-mail</Menubar.Item>
+                <Menubar.Item>Link</Menubar.Item>
+              </Menubar.SubContent>
+            </Menubar.Sub>
+          </Menubar.Content>
+        </Menubar.Menu>
+        <Menubar.Menu value="editar">
+          <Menubar.Trigger>Editar</Menubar.Trigger>
+          <Menubar.Content>
+            <Menubar.Item>Desfazer</Menubar.Item>
+          </Menubar.Content>
+        </Menubar.Menu>
+      </Menubar>
+    );
+  }
+
+  it("CheckboxItem e RadioItem usam os papéis e data-slot do menu, e mantêm o menu aberto", () => {
+    render(<Barra />);
+    fireEvent.click(screen.getByRole("menuitem", { name: "Ver" }));
+    const check = screen.getByRole("menuitemcheckbox", { name: "Quebrar linha" });
+    expect(check).toHaveAttribute("data-slot", "menubar-checkbox-item");
+    expect(check).toHaveAttribute("aria-checked", "false");
+    fireEvent.click(check);
+    expect(check).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+    expect(screen.getByRole("menuitemradio", { name: "Claro" })).toHaveAttribute("data-slot", "menubar-radio-item");
+    fireEvent.click(screen.getByRole("menuitemradio", { name: "Escuro" }));
+    expect(screen.getByRole("menuitemradio", { name: "Escuro" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("menuitemradio", { name: "Claro" })).toHaveAttribute("aria-checked", "false");
+    expect(screen.getByRole("group")).toHaveAttribute("data-slot", "menubar-radio-group");
+  });
+
+  it("submenu: ArrowRight no SubTrigger abre e foca o primeiro item; ArrowLeft fecha e devolve o foco ao SubTrigger", () => {
+    render(<Barra />);
+    fireEvent.click(screen.getByRole("menuitem", { name: "Ver" }));
+    const sub = screen.getByRole("menuitem", { name: "Compartilhar" });
+    expect(sub).toHaveAttribute("data-slot", "menubar-sub-trigger");
+    expect(sub).toHaveAttribute("aria-haspopup", "menu");
+    fireEvent.keyDown(sub, { key: "ArrowRight" });
+    expect(screen.getAllByRole("menu")).toHaveLength(2);
+    expect(active()).toHaveTextContent("E-mail");
+    key("ArrowLeft");
+    expect(screen.getAllByRole("menu")).toHaveLength(1);
+    expect(sub).toHaveFocus();
+  });
+
+  it("ArrowRight dentro do submenu não troca para o menu vizinho da barra", () => {
+    render(<Barra />);
+    fireEvent.click(screen.getByRole("menuitem", { name: "Ver" }));
+    fireEvent.keyDown(screen.getByRole("menuitem", { name: "Compartilhar" }), { key: "ArrowRight" });
+    expect(active()).toHaveTextContent("E-mail");
+    key("ArrowRight");
+    expect(screen.getAllByRole("menu")).toHaveLength(2);
+    expect(screen.queryByRole("menuitem", { name: "Desfazer" })).toBeNull();
+    expect(screen.getByRole("menuitem", { name: "Ver" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("menuitem", { name: "Editar" })).toBeInTheDocument();
+  });
+
+  it("clicar no submenu não fecha a barra; clique fora fecha tudo, incluindo o submenu", () => {
+    render(<Barra />);
+    fireEvent.click(screen.getByRole("menuitem", { name: "Ver" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Compartilhar" }));
+    fireEvent.pointerDown(screen.getByRole("menuitem", { name: "E-mail" }));
+    expect(screen.getAllByRole("menu")).toHaveLength(2);
+    fireEvent.pointerDown(document.body);
+    expect(screen.queryByRole("menu")).toBeNull();
+  });
+});
+
+describe("NavigationMenu (Viewport e Indicator)", () => {
+  function Nav() {
+    return (
+      <NavigationMenu>
+        <NavigationMenu.List>
+          <NavigationMenu.Item value="produtos">
+            <NavigationMenu.Trigger>Produtos</NavigationMenu.Trigger>
+            <NavigationMenu.Content>
+              <NavigationMenu.Link href="#componentes">Componentes</NavigationMenu.Link>
+            </NavigationMenu.Content>
+          </NavigationMenu.Item>
+          <NavigationMenu.Item value="recursos">
+            <NavigationMenu.Trigger>Recursos</NavigationMenu.Trigger>
+            <NavigationMenu.Content>
+              <NavigationMenu.Link href="#docs">Documentação</NavigationMenu.Link>
+            </NavigationMenu.Content>
+          </NavigationMenu.Item>
+          <NavigationMenu.Item>
+            <NavigationMenu.Link href="#precos">Preços</NavigationMenu.Link>
+          </NavigationMenu.Item>
+        </NavigationMenu.List>
+        <NavigationMenu.Viewport />
+        <NavigationMenu.Indicator />
+      </NavigationMenu>
+    );
+  }
+
+  it("sem Viewport o conteúdo continua ao lado do gatilho", () => {
+    render(
+      <NavigationMenu>
+        <NavigationMenu.List>
+          <NavigationMenu.Item value="produtos">
+            <NavigationMenu.Trigger>Produtos</NavigationMenu.Trigger>
+            <NavigationMenu.Content>
+              <NavigationMenu.Link href="#componentes">Componentes</NavigationMenu.Link>
+            </NavigationMenu.Content>
+          </NavigationMenu.Item>
+        </NavigationMenu.List>
+      </NavigationMenu>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Produtos" }));
+    const panel = screen.getByRole("region");
+    expect(panel).toHaveAttribute("data-slot", "navigation-menu-content");
+    expect(panel.closest("li")).toBeTruthy();
+    expect(document.querySelector('[data-slot="navigation-menu-viewport"]')).toBeNull();
+  });
+
+  it("o painel aberto fica no Viewport; ao trocar de item, só um painel existe e ele muda de lugar", () => {
+    const { container } = render(<Nav />);
+    const viewport = container.querySelector<HTMLElement>('[data-slot="navigation-menu-viewport"]');
+    expect(viewport).toBeTruthy();
+    expect(viewport?.childElementCount).toBe(0);
+    fireEvent.click(screen.getByRole("button", { name: "Produtos" }));
+    const link = screen.getByRole("link", { name: "Componentes" });
+    expect(viewport?.contains(link)).toBe(true);
+    expect(screen.getByRole("button", { name: "Produtos" }).closest("li")?.contains(link)).toBe(false);
+    fireEvent.pointerEnter(screen.getByRole("button", { name: "Recursos" }));
+    expect(screen.queryByRole("link", { name: "Componentes" })).toBeNull();
+    expect(viewport?.querySelectorAll('[data-slot="navigation-menu-content"]')).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "Documentação" })).toBeInTheDocument();
+  });
+
+  it("clicar dentro do painel no Viewport não fecha; Esc fecha e devolve o foco ao gatilho", () => {
+    render(<Nav />);
+    const trigger = screen.getByRole("button", { name: "Produtos" });
+    fireEvent.click(trigger);
+    const link = screen.getByRole("link", { name: "Componentes" });
+    fireEvent.pointerDown(link);
+    expect(screen.getByRole("link", { name: "Componentes" })).toBeInTheDocument();
+    fireEvent.keyDown(link, { key: "Escape" });
+    expect(screen.queryByRole("link", { name: "Componentes" })).toBeNull();
+    expect(trigger).toHaveFocus();
+  });
+
+  it("ArrowDown no gatilho abre no Viewport e foca o link; sair do painel para fora fecha", () => {
+    render(<Nav />);
+    const trigger = screen.getByRole("button", { name: "Produtos" });
+    trigger.focus();
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    expect(screen.getByRole("link", { name: "Componentes" })).toHaveFocus();
+    fireEvent.focusOut(screen.getByRole("link", { name: "Componentes" }), { relatedTarget: document.body });
+    expect(screen.queryByRole("link", { name: "Componentes" })).toBeNull();
+  });
+
+  it("Indicator aparece sob o item aberto e some quando nada está aberto", () => {
+    const { container } = render(<Nav />);
+    expect(container.querySelector('[data-slot="navigation-menu-indicator"]')).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Produtos" }));
+    const indicator = container.querySelector('[data-slot="navigation-menu-indicator"]');
+    expect(indicator).toHaveAttribute("aria-hidden", "true");
+    fireEvent.keyDown(screen.getByRole("link", { name: "Componentes" }), { key: "Escape" });
+    expect(container.querySelector('[data-slot="navigation-menu-indicator"]')).toBeNull();
+  });
+});

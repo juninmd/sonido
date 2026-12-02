@@ -7,9 +7,11 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
+import { createPortal } from "react-dom";
 import { cx } from "../../utils/cx";
 import { type Box, useDismissOnOutside } from "../DropdownMenu/menu-core";
 import "./NavigationMenu.css";
@@ -21,6 +23,9 @@ interface NavValue {
   layers: Set<HTMLElement>;
   /** Foco vai para o primeiro link ao abrir pelo teclado. */
   pending: Box<boolean>;
+  /** Elemento do `NavigationMenu.Viewport`, quando existe: o painel aberto é renderizado nele. */
+  viewport: HTMLElement | null;
+  setViewport: (el: HTMLElement | null) => void;
 }
 
 const NavCtx = createContext<NavValue | null>(null);
@@ -36,6 +41,7 @@ interface NavItemValue {
   open: boolean;
   contentId: string;
   triggerId: string;
+  liRef: Box<HTMLLIElement | null>;
 }
 const NavItemCtx = createContext<NavItemValue | null>(null);
 
@@ -72,9 +78,10 @@ function NavigationMenuRoot({
   const rootRef = useRef<HTMLElement | null>(null);
   const pending = useRef(false);
   const [layers] = useState(() => new Set<HTMLElement>());
+  const [viewport, setViewport] = useState<HTMLElement | null>(null);
   useDismissOnOutside(current !== null, layers, () => setValue(null));
   return (
-    <NavCtx.Provider value={{ value: current, setValue, rootRef, layers, pending }}>
+    <NavCtx.Provider value={{ value: current, setValue, rootRef, layers, pending, viewport, setViewport }}>
       <nav data-slot="navigation-menu" {...rest} ref={rootRef} className={cx("sn-navigation-menu", className)}>
         {children}
       </nav>
@@ -110,7 +117,7 @@ function NavigationMenuItem({ value, className, children, ...rest }: NavigationM
     };
   }, [nav.layers]);
   return (
-    <NavItemCtx.Provider value={{ value, open, contentId, triggerId }}>
+    <NavItemCtx.Provider value={{ value, open, contentId, triggerId, liRef }}>
       <li data-slot="navigation-menu-item" {...rest} ref={liRef} className={cx("sn-navigation-menu__item", className)}>
         {children}
       </li>
@@ -191,11 +198,16 @@ function NavigationMenuTrigger({
 
 export type NavigationMenuContentProps = HTMLAttributes<HTMLDivElement>;
 
-/** Painel do item aberto. Esc fecha e devolve o foco ao gatilho; sair do item fecha. */
+/**
+ * Painel do item aberto. Sem `NavigationMenu.Viewport`, fica ao lado do gatilho;
+ * com ele, é renderizado dentro do viewport compartilhado. Esc fecha e devolve o foco ao gatilho; sair do item fecha.
+ */
 function NavigationMenuContent(props: NavigationMenuContentProps) {
+  const nav = useNav();
   const item = useNavItem();
   if (!item.open) return null;
-  return <NavigationMenuPanel {...props} />;
+  const panel = <NavigationMenuPanel {...props} />;
+  return nav.viewport ? createPortal(panel, nav.viewport) : panel;
 }
 
 function NavigationMenuPanel({ className, onKeyDown, onBlur, ...rest }: NavigationMenuContentProps) {
@@ -228,9 +240,73 @@ function NavigationMenuPanel({ className, onKeyDown, onBlur, ...rest }: Navigati
       }}
       onBlur={(e) => {
         onBlur?.(e);
-        const li = e.currentTarget.closest("li");
-        if (!li?.contains(e.relatedTarget as Node | null)) nav.setValue(null);
+        const next = e.relatedTarget as Node | null;
+        if (item.liRef.current?.contains(next) || nav.viewport?.contains(next)) return;
+        nav.setValue(null);
       }}
+    />
+  );
+}
+
+export type NavigationMenuViewportProps = HTMLAttributes<HTMLDivElement>;
+
+/**
+ * Painel único compartilhado pelos itens: o `Content` do item aberto aparece aqui, sob a barra.
+ * Opcional; sem ele, cada `Content` fica ao lado do seu gatilho. Fica oculto enquanto nenhum item está aberto.
+ */
+function NavigationMenuViewport({ className, ...rest }: NavigationMenuViewportProps) {
+  const nav = useNav();
+  const { viewport, layers } = nav;
+  useEffect(() => {
+    if (!viewport) return;
+    layers.add(viewport);
+    return () => {
+      layers.delete(viewport);
+    };
+  }, [viewport, layers]);
+  return (
+    <div
+      ref={nav.setViewport}
+      data-slot="navigation-menu-viewport"
+      {...rest}
+      className={cx("sn-navigation-menu__viewport", className)}
+    />
+  );
+}
+
+export type NavigationMenuIndicatorProps = HTMLAttributes<HTMLDivElement>;
+
+/** Barra sob o gatilho do item aberto; acompanha a troca de item. Aparece só com um item aberto. */
+function NavigationMenuIndicator({ className, style, ...rest }: NavigationMenuIndicatorProps) {
+  const nav = useNav();
+  const [box, setBox] = useState<{ start: number; size: number } | null>(null);
+  const active = nav.value;
+  useLayoutEffect(() => {
+    const measure = () => {
+      const root = nav.rootRef.current;
+      const trigger =
+        active === null ? null : root?.querySelector<HTMLElement>('[data-navigation-trigger][aria-expanded="true"]');
+      if (!root || !trigger) {
+        setBox(null);
+        return;
+      }
+      const r = trigger.getBoundingClientRect();
+      const base = root.getBoundingClientRect();
+      const rtl = getComputedStyle(root).direction === "rtl";
+      setBox({ start: rtl ? base.right - r.right : r.left - base.left, size: r.width });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [active, nav.rootRef]);
+  if (!box) return null;
+  return (
+    <div
+      data-slot="navigation-menu-indicator"
+      aria-hidden="true"
+      {...rest}
+      className={cx("sn-navigation-menu__indicator", className)}
+      style={{ ...style, insetInlineStart: box.start, inlineSize: box.size }}
     />
   );
 }
@@ -253,13 +329,26 @@ function NavigationMenuLink({ active, className, ...rest }: NavigationMenuLinkPr
   );
 }
 
-export { NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger };
+export {
+  NavigationMenuContent,
+  NavigationMenuIndicator,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  NavigationMenuViewport,
+};
 
-/** Navegação com painéis: `NavigationMenu.List`, `Item`, `Trigger`, `Content` e `Link`. */
+/**
+ * Navegação com painéis: `NavigationMenu.List`, `Item`, `Trigger`, `Content` e `Link`.
+ * `NavigationMenu.Viewport` (opcional) mostra o painel aberto num lugar só; `NavigationMenu.Indicator` marca o item aberto.
+ */
 export const NavigationMenu = /* @__PURE__ */ Object.assign(NavigationMenuRoot, {
   List: NavigationMenuList,
   Item: NavigationMenuItem,
   Trigger: NavigationMenuTrigger,
   Content: NavigationMenuContent,
   Link: NavigationMenuLink,
+  Viewport: NavigationMenuViewport,
+  Indicator: NavigationMenuIndicator,
 });

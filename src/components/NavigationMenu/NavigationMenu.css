@@ -69,6 +69,35 @@
     animation: sn-navigation-menu-in var(--sn-dur) var(--sn-ease);
   }
 }
+.sn-navigation-menu__viewport {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-start: 0;
+  z-index: var(--sn-z-dropdown);
+}
+.sn-navigation-menu__viewport:empty {
+  display: none;
+}
+.sn-navigation-menu__viewport > .sn-navigation-menu__content {
+  position: relative;
+  top: auto;
+  inset-inline-start: auto;
+}
+.sn-navigation-menu__indicator {
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  border-radius: var(--sn-radius-pill);
+  background: var(--sn-color-accent);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-navigation-menu__indicator {
+    transition:
+      inset-inline-start var(--sn-dur) var(--sn-ease),
+      inline-size var(--sn-dur) var(--sn-ease);
+  }
+}
 .sn-navigation-menu__link {
   display: flex;
   align-items: center;

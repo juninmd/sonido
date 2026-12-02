@@ -1,5 +1,9 @@
 import type { ComponentProps } from "react";
+import { AreaChart } from "./components/AreaChart";
+import { BarChart } from "./components/BarChart";
+import { DonutChart } from "./components/DonutChart";
 import { EmptyState } from "./components/EmptyState";
+import { GroupedBarChart } from "./components/GroupedBarChart";
 import { ProgressBar } from "./components/ProgressBar";
 import { Select } from "./components/Select";
 import { Text } from "./components/Text";
@@ -28,3 +32,9 @@ export const Progress = ProgressBar;
 /** `Toaster`/`Sonner` do shadcn = `ToastProvider`. */
 export const Toaster = ToastProvider;
 export const Sonner = ToastProvider;
+
+/** `Chart` do shadcn, um alias por gráfico (consts soltos para o tree-shaking continuar valendo). */
+export const ChartArea = AreaChart;
+export const ChartBar = BarChart;
+export const ChartDonut = DonutChart;
+export const ChartGroupedBar = GroupedBarChart;
