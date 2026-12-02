@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.36.0](https://github.com/juninmd/sonido/compare/v2.35.2...v2.36.0) (2026-12-02)
+
+
+### Features
+
+* **ui:** adaptive density modes, per-theme controls, forced-colors, and Windows E2E fix ([#73](https://github.com/juninmd/sonido/issues/73)) ([07fae5e](https://github.com/juninmd/sonido/commit/07fae5edf3ac7d0221e710ef0553bed2bb718bd8))
+
 ## [2.35.2](https://github.com/juninmd/sonido/compare/v2.35.1...v2.35.2) (2026-12-02)
 
 
