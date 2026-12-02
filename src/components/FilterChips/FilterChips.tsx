@@ -17,6 +17,8 @@ interface BaseProps<K extends string> {
   /** Texto do chip "todos". Omitido = sem chip "todos". */
   allLabel?: string;
   allCount?: number;
+  /** Mostra um check nos chips ligados: o estado não depende só da cor. */
+  check?: boolean;
   className?: string;
 }
 
@@ -44,7 +46,7 @@ export type FilterChipsProps<K extends string> =
  * no modo `multiple`, cada chip liga/desliga sozinho e "todos" limpa a seleção.
  */
 export function FilterChips<K extends string>(props: FilterChipsProps<K>) {
-  const { chips, label, allLabel, allCount, className } = props;
+  const { chips, label, allLabel, allCount, check, className } = props;
   if (props.multiple) {
     const selected = props.values;
     const toggle = (key: K) => {
@@ -70,6 +72,7 @@ export function FilterChips<K extends string>(props: FilterChipsProps<K>) {
             label={c.label}
             count={c.count}
             icon={c.icon}
+            check={check}
           />
         ))}
       </fieldset>
@@ -94,6 +97,7 @@ export function FilterChips<K extends string>(props: FilterChipsProps<K>) {
           label={c.label}
           count={c.count}
           icon={c.icon}
+          check={check}
         />
       ))}
     </fieldset>
@@ -106,12 +110,14 @@ function ChipButton({
   label,
   count,
   icon,
+  check,
 }: {
   active: boolean;
   onClick: () => void;
   label: string;
   count?: number;
   icon?: ReactNode;
+  check?: boolean;
 }) {
   return (
     <button type="button" className="sn-chip" aria-pressed={active} onClick={onClick}>
@@ -121,6 +127,11 @@ function ChipButton({
         </span>
       )}
       {label}
+      {check && active && (
+        <svg className="sn-chip__check" viewBox="0 0 24 24" width="14" height="14" aria-hidden>
+          <path d="m5 12.5 4.5 4.5L19 7.5" />
+        </svg>
+      )}
       {count != null && <span className="sn-chip__count">{count}</span>}
     </button>
   );

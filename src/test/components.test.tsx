@@ -10,6 +10,7 @@ import {
   Carousel,
   Checkbox,
   ConfirmButton,
+  CopyField,
   DataTable,
   Dialog,
   Drawer,
@@ -24,9 +25,11 @@ import {
   PageHeader,
   PosterCard,
   RadioGroup,
+  ResultPanel,
   ScrollProgress,
   SearchField,
   Select,
+  SettingRow,
   Skeleton,
   SourceStack,
   SubTabs,
@@ -779,5 +782,71 @@ describe("SourceStack", () => {
     const a = screen.getByRole("link", { name: /T1/ });
     expect(a).toHaveAttribute("rel", "noopener noreferrer");
     expect(a).toHaveAttribute("target", "_blank");
+  });
+});
+
+describe("configuração: CopyField, SettingRow, ResultPanel e FilterChips check", () => {
+  const writeText = vi.fn(() => Promise.resolve());
+  afterEach(() => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
+  });
+
+  it("CopyField copia o valor e anuncia o resultado", async () => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    const onCopy = vi.fn();
+    render(<CopyField label="Link" value="https://x.dev/a" onCopy={onCopy} />);
+    fireEvent.click(screen.getByRole("button", { name: /Copiar/ }));
+    expect(await screen.findByRole("status")).toHaveTextContent("Copiado");
+    expect(writeText).toHaveBeenCalledWith("https://x.dev/a");
+    expect(onCopy).toHaveBeenCalledOnce();
+  });
+
+  it("CopyField avisa quando a cópia falha", async () => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
+    const onCopy = vi.fn();
+    render(<CopyField label="Link" value="x" onCopy={onCopy} />);
+    fireEvent.click(screen.getByRole("button", { name: /Copiar/ }));
+    expect(await screen.findByText("Não foi possível copiar")).toBeInTheDocument();
+    expect(onCopy).not.toHaveBeenCalled();
+  });
+
+  it("SettingRow rotula o grupo e mostra o resumo", () => {
+    render(
+      <SettingRow title="Qualidade" description="Escolha." meta="2 selecionadas">
+        <button type="button">ok</button>
+      </SettingRow>,
+    );
+    const group = screen.getByRole("group", { name: "Qualidade" });
+    expect(group).toHaveAccessibleDescription("Escolha.");
+    expect(screen.getByRole("status")).toHaveTextContent("2 selecionadas");
+  });
+
+  it("ResultPanel mostra o selo padrão e o resultado", () => {
+    render(
+      <ResultPanel title="Pronto" actions={<button type="button">Instalar</button>}>
+        <p>link</p>
+      </ResultPanel>,
+    );
+    expect(screen.getByRole("region", { name: "Pronto" })).toBeInTheDocument();
+    expect(screen.getByText("Atualizado agora")).toBeInTheDocument();
+    expect(screen.getByText("link")).toBeInTheDocument();
+  });
+
+  it("FilterChips check marca só os chips ligados", () => {
+    const { container } = render(
+      <FilterChips
+        multiple
+        check
+        label="Q"
+        chips={[
+          { key: "a", label: "A" },
+          { key: "b", label: "B" },
+        ]}
+        values={["a"]}
+        onChangeValues={() => {}}
+      />,
+    );
+    expect(container.querySelectorAll(".sn-chip__check")).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "A" })).toHaveAttribute("aria-pressed", "true");
   });
 });

@@ -49,3 +49,10 @@
   display: inline-grid;
   place-items: center;
 }
+.sn-chip__check {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
