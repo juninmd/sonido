@@ -30,8 +30,8 @@ const code = `function Demo() {
         <Badge tone="accent" live>
           Ao vivo
         </Badge>
-        <Badge tone="gold" appearance="solid">
-          ★ 4.8
+        <Badge tone="gold" appearance="solid" icon={<Icon name="star" size={14} />}>
+          4.8
         </Badge>
         <Badge tone="accent" appearance="solid">
           Novo

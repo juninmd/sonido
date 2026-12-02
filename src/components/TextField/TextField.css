@@ -94,3 +94,10 @@ textarea.sn-field__control {
     resize: none;
   }
 }
+.sn-field__icon--end {
+  inset-inline-start: auto;
+  inset-inline-end: 12px;
+}
+.sn-field__box:has(> .sn-field__icon--end) .sn-field__control {
+  padding-inline-end: var(--sn-space-6);
+}
