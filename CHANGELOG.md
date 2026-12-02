@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.41.0](https://github.com/juninmd/sonido/compare/v2.40.2...v2.41.0) (2026-12-02)
+
+
+### Features
+
+* **tailwind:** upgrade Tailwind v4 bridge with cascade layers, full tokens, variants and guide ([f096a02](https://github.com/juninmd/sonido/commit/f096a0266fa078fe325740b1fffb31269aa9052f))
+
 ## [2.40.2](https://github.com/juninmd/sonido/compare/v2.40.1...v2.40.2) (2026-12-02)
 
 
