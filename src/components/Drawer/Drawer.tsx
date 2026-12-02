@@ -256,6 +256,10 @@ function DrawerDescription({ className, ...rest }: HTMLAttributes<HTMLParagraphE
   return <p data-slot="drawer-description" id={c.descId} className={cx("sn-drawer__desc", className)} {...rest} />;
 }
 
+/**
+ * Gaveta que sobe da base da tela, com alça e pontos de parada (`snapPoints`).
+ * Partes: `Drawer.Trigger`, `Content`, `Handle`, `Header`, `Title`, `Description`, `Body`, `Footer`, `Close`.
+ */
 export const Drawer = /* @__PURE__ */ Object.assign(DrawerRoot, {
   Trigger: DrawerTrigger,
   Content: DrawerContent,

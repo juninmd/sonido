@@ -10,7 +10,7 @@
 # Sonido
 
 **React design system with 8 distinct visual identities, per-theme buttons, and ready-made blocks.**<br />
-270 registry components (163 folders) · 121 tokens × 8 themes · 0 WCAG 2.2 AA violations (1440 checks) · 47.5 kB full CSS / 7.0 kB CSS + 4.7 kB JS for `Button` alone (gzip).
+270 registry components (163 folders, 100% documented) · 121 tokens × 8 themes · 0 WCAG 2.2 AA violations (1440 checks) · 47.6 kB full CSS / 7.1 kB CSS + 4.7 kB JS for `Button` alone (gzip).
 
 [![npm](https://img.shields.io/npm/v/@juninmd/sonido?style=flat-square&color=ff3d6e&label=npm)](https://www.npmjs.com/package/@juninmd/sonido)
 [![CI](https://img.shields.io/github/actions/workflow/status/juninmd/sonido/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/juninmd/sonido/actions/workflows/ci.yml)
@@ -35,8 +35,8 @@ Scope stays focused: **lean React UI backed by real CSS tokens**. No runtime CSS
 - 🎨 **8 themes with distinct identities.** `dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass`, and `aurora` each define their own surface textures, radii, blur (`--sn-blur`), and button palettes (`--sn-color-btn-*`).
 - 🧱 **9 ready-made blocks + 175 shadcn-compatible items.** `sonido create` and `sonido add` copy responsive screens (`Dashboard`, `Customers`, `CheckoutPix`, `Pricing`, `Settings`, `Login`, `AppShell`, `DataTableRecipe`, `NotFound`) and `data-slot` primitives straight into your app.
 - ♿ **WCAG 2.2 AA audited by default.** 1440 `axe-core` checks across all 8 themes with zero violations ([report](docs/a11y.md)), RTL logical CSS properties, 44 px touch targets, and `@media (forced-colors: active)` support.
-- 📐 **Adaptive density & 2026 CSS.** Switch `data-density="compact|default|comfortable"` at runtime, paired with `@starting-style` entry transitions guarded by `prefers-reduced-motion: no-preference`.
-- 🤖 **Built for AI coding agents.** An MCP server (`sonido-mcp`), shadcn-compatible registry, `llms.txt`, and UI linter (`sonido lint`) keep agents grounded in real component props.
+- 📐 **Adaptive density & Tailwind v4.** Switch `data-density="compact|comfortable|spacious"` at runtime, import `@juninmd/sonido/tailwind.css` (`@layer`, `@theme inline`, `@custom-variant`, `@utility`), and rely on reduced-motion-safe `@starting-style` transitions.
+- 🤖 **Built for AI coding agents.** MCP server (`sonido-mcp` with `get_tailwind_setup`, `prompts`, and bilingual PT/EN search), decision-guide `llms.txt`, `175`-item shadcn registry, and `sonido lint`.
 
 ## Tour
 
@@ -102,7 +102,7 @@ Switch themes at runtime or generate an AA-compliant brand theme from one color:
 import { createTheme, themeToCss } from "@juninmd/sonido/theme";
 
 document.documentElement.dataset.theme = "aurora";
-document.documentElement.dataset.density = "compact"; // "compact" | "default" | "comfortable"
+document.documentElement.dataset.density = "compact"; // "compact" | "comfortable" | "spacious"
 const css = themeToCss(createTheme({ accent: "#0ea5e9", mode: "light" }), ':root[data-theme="brand"]');
 ```
 
@@ -156,7 +156,8 @@ Commits follow **Conventional Commits** (`fix:` releases a patch, `feat:` a mino
 | ------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | 🚀 [Getting started](docs/guia/comecar.md)              | Setup for Vite, Next.js (`"use client"`), fonts, and base styles                         |
 | 🧩 [Component catalog](docs/componentes.md)             | Full catalog with links to each component's live editor                                  |
-| 🎨 [Themes & tokens](docs/guia/temas.md)                | All 8 themes, `createTheme`, W3C DTCG export, and Tailwind v4 `@theme`                   |
+| 🎨 [Themes & tokens](docs/guia/temas.md)                | All 8 themes, `createTheme`, W3C DTCG export, and `--sn-*` tokens                        |
+| 💨 [Tailwind CSS v4](docs/guia/tailwind.md)             | Explicit `@layer` order, `@theme inline`, `@custom-variant`, and `@utility` helpers      |
 | 🧱 [Ready-made blocks & CLI](docs/guia/cli-e-blocos.md) | `create`, `add`, `theme`, `tokens`, `lint`, and all 9 blocks                             |
 | 🤖 [Sonido for AI](docs/guia/ia.md)                     | `sonido-mcp`, `llms.txt`, shadcn registry, and `review_ui`                               |
 | 🌎 [i18n, RTL & Brazil](docs/guia/i18n.md)              | `SonidoProvider` (pt/en/es), RTL logical properties, CPF, CNPJ, and Pix                  |

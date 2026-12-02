@@ -81,4 +81,8 @@ const GridRoot = /* @__PURE__ */ forwardRef<HTMLElement, GridProps>(function Gri
   );
 });
 
+/**
+ * Grade responsiva sem media query: colunas com largura mínima que se reorganizam de 320px a telas largas.
+ * Use `<Grid.Item span={2}>` para itens que ocupam mais de uma coluna.
+ */
 export const Grid = /* @__PURE__ */ Object.assign(GridRoot, { Item: GridItem });

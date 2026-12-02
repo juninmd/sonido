@@ -192,9 +192,13 @@ function MenubarContent({ className, ...rest }: MenubarContentProps) {
   );
 }
 
+/** Item clicável de um menu da barra (`onSelect` e `danger`). */
 export const MenubarItem = MenuItem;
+/** Linha separadora horizontal entre grupos dentro da barra de menus. */
 export const MenubarSeparator = MenuSeparator;
+/** Rótulo não interativo para agrupar opções de um menu na barra. */
 export const MenubarLabel = MenuLabel;
+/** Atalho de teclado alinhado à extremidade final do item da barra de menus. */
 export const MenubarShortcut = MenuShortcut;
 export { MenubarContent, MenubarTrigger };
 

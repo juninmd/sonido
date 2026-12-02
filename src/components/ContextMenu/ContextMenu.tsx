@@ -111,15 +111,25 @@ function ContextMenuContent({ className, ...rest }: ContextMenuContentProps) {
   );
 }
 
+/** Item clicável do menu de contexto (`onSelect` e `danger`). */
 export const ContextMenuItem = MenuItem;
+/** Item com caixa de seleção (`checked` / `onCheckedChange`) do menu de contexto. */
 export const ContextMenuCheckboxItem = MenuCheckboxItem;
+/** Grupo de escolha única (`value` / `onValueChange`) dentro do menu de contexto. */
 export const ContextMenuRadioGroup = MenuRadioGroup;
+/** Opção individual de rádio dentro de `ContextMenuRadioGroup`. */
 export const ContextMenuRadioItem = MenuRadioItem;
+/** Contêiner de submenu aninhado dentro do menu de contexto. */
 export const ContextMenuSub = MenuSub;
+/** Gatilho que abre o submenu aninhado (`ContextMenuSubContent`) via hover, clique ou seta direita. */
 export const ContextMenuSubTrigger = MenuSubTrigger;
+/** Painel flutuante de um submenu aninhado do menu de contexto. */
 export const ContextMenuSubContent = MenuSubContent;
+/** Rótulo não interativo para agrupar seções do menu de contexto. */
 export const ContextMenuLabel = MenuLabel;
+/** Linha separadora horizontal entre grupos do menu de contexto. */
 export const ContextMenuSeparator = MenuSeparator;
+/** Atalho de teclado alinhado à extremidade final do item do menu de contexto. */
 export const ContextMenuShortcut = MenuShortcut;
 export { ContextMenuContent, ContextMenuTrigger };
 

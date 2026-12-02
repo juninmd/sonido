@@ -4,7 +4,7 @@
 //   public/llms.txt      → índice para LLMs (padrão llmstxt.org)
 //   public/llms-full.txt → tudo: props e exemplos de cada componente
 //   public/r/*.json      → registry compatível com `npx shadcn add`
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
@@ -104,6 +104,29 @@ function propsOf(fnSym) {
     });
 }
 
+const folderMetaCache = new Map();
+function folderMeta(folder) {
+  if (!folder) return { cssImport: null, slots: [] };
+  if (folderMetaCache.has(folder)) return folderMetaCache.get(folder);
+  const dir = join(SRC, "components", folder);
+  let cssImport = existsSync(join(dir, `${folder}.css`)) ? `import "@juninmd/sonido/css/${folder}.css";` : null;
+  // Sheet reexporta Dialog, cujo CSS fica em dist/css/Dialog.css.
+  if (!cssImport && folder === "Sheet" && existsSync(join(SRC, "components/Dialog/Dialog.css"))) {
+    cssImport = 'import "@juninmd/sonido/css/Sheet.css";';
+  }
+  const slotSet = new Set();
+  if (existsSync(dir)) {
+    for (const f of readdirSync(dir)) {
+      if (!f.endsWith(".tsx") || /\.(test|stories)\.tsx$/.test(f)) continue;
+      const srcText = readFileSync(join(dir, f), "utf8");
+      for (const m of srcText.matchAll(/data-slot="([\w-]+)"/g)) slotSet.add(m[1]);
+    }
+  }
+  const meta = { cssImport, slots: [...slotSet].sort() };
+  folderMetaCache.set(folder, meta);
+  return meta;
+}
+
 const components = [];
 const utilities = [];
 for (const sym of exportsList) {
@@ -115,12 +138,16 @@ for (const sym of exportsList) {
   const story = stories[sym.name];
   if (isComponent) {
     const group = story?.title?.split("/")[0] ?? null;
+    const folder = file.split("/")[2];
+    const meta = folderMeta(folder);
     components.push({
       name: sym.name,
       group,
-      description: doc(target),
+      description: doc(sym) || doc(target),
       summary: story?.description ?? null,
       import: `import { ${sym.name} } from "@juninmd/sonido";`,
+      cssImport: meta.cssImport,
+      slots: meta.slots,
       props: propsOf(target),
       example: story?.code ? toCopy(story.code) : null,
       docs: story?.title
@@ -129,7 +156,7 @@ for (const sym of exportsList) {
       source: file,
     });
   } else {
-    utilities.push({ name: sym.name, description: doc(target), source: file });
+    utilities.push({ name: sym.name, description: doc(sym) || doc(target), source: file });
   }
 }
 
@@ -143,13 +170,27 @@ for (const block of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
   if (theme) themes[theme] = { ...(themes[theme] ?? {}), ...vars };
 }
 
-// Subcomponentes (CardTitle, AvatarGroup...) herdam grupo e docs do componente da mesma pasta.
+// Subcomponentes (CardTitle, AvatarGroup...) herdam grupo/docs e ganham vínculo parent/subcomponents.
 const folderOf = (c) => c.source.split("/")[2];
-const byFolder = Object.fromEntries(components.filter((c) => c.group).map((c) => [folderOf(c), c]));
+const byFolderAll = {};
 for (const c of components) {
-  if (c.group) continue;
-  const main = byFolder[folderOf(c)];
-  if (main) Object.assign(c, { group: main.group, docs: main.docs });
+  const f = folderOf(c);
+  byFolderAll[f] = [...(byFolderAll[f] ?? []), c];
+}
+const mainByFolder = {};
+for (const [f, list] of Object.entries(byFolderAll)) {
+  mainByFolder[f] = list.find((c) => c.name === f) ?? list.find((c) => c.group) ?? list[0];
+}
+for (const c of components) {
+  const f = folderOf(c);
+  const main = mainByFolder[f];
+  const siblings = (byFolderAll[f] ?? [])
+    .filter((x) => x.name !== c.name)
+    .map((x) => x.name)
+    .sort();
+  if (!c.group && main) Object.assign(c, { group: main.group, docs: main.docs });
+  if (main && main.name !== c.name) c.parent = main.name;
+  else if (siblings.length > 0) c.subcomponents = siblings;
 }
 
 const registryNames = new Set(components.map((c) => c.name));
@@ -181,6 +222,8 @@ const registry = {
     'Coloque class="sn-body" no <body>. Tema: <html data-theme="light">.',
   ],
   themes: Object.keys(themes),
+  density: ["compact", "comfortable", "spacious"],
+  tailwind: '@import "@juninmd/sonido/tailwind.css";',
   tones: ["accent", "violet", "aqua", "gold", "success", "warning", "danger", "info", "neutral"],
   components: components.sort((a, b) => a.name.localeCompare(b.name)),
   utilities: utilities.sort((a, b) => a.name.localeCompare(b.name)),
@@ -202,10 +245,24 @@ const short = [
   "",
   `> ${pkg.description} React 18+, ESM, CSS em um arquivo, sem dependências além do React.`,
   "",
-  `Instale com \`${registry.install}\`, importe \`@juninmd/sonido/styles.css\` uma vez e use os componentes.`,
-  'Temas por atributo: `<html data-theme="light">`. Tokens CSS `--sn-*`. Idioma e RTL: `<SonidoProvider locale="en-US" dir="rtl">`.',
-  "Servidor MCP para agentes: `npx -y -p @juninmd/sonido sonido-mcp`. CLI: `npx @juninmd/sonido init | add <bloco> | theme <#hex> | tokens`.",
-  'Tokens para Figma (W3C DTCG): `@juninmd/sonido/tokens.json`. Tailwind v4: `@import "@juninmd/sonido/tailwind.css"`.',
+  `Instale com \`${registry.install}\`, importe \`@juninmd/sonido/styles.css\` uma vez e use os componentes (ou por componente: \`@juninmd/sonido/css/base.css\` + \`./css/<Nome>.css\`).`,
+  'Temas por atributo: `<html data-theme="light">`. Densidade: `data-density="compact|comfortable|spacious"`. Idioma/RTL: `<SonidoProvider locale="en-US" dir="rtl" density="comfortable">`.',
+  "Servidor MCP para agentes: `npx -y -p @juninmd/sonido sonido-mcp` (tools + `get_tailwind_setup` + `prompts`). CLI: `npx @juninmd/sonido init | add <bloco> | theme <#hex> | tokens`.",
+  'Tokens para Figma (W3C DTCG): `@juninmd/sonido/tokens.json`. Tailwind v4 (`@theme inline`, `@custom-variant`, `@utility`): `@import "@juninmd/sonido/tailwind.css"`.',
+  "",
+  "## Guia de escolha rápida (Quando usar / Evitar)",
+  "",
+  "| Necessidade / Intenção | Use | Evite |",
+  "| --- | --- | --- |",
+  "| Confirmação destrutiva / modal crítico | `AlertDialog` (ou `ConfirmButton` inline) | `window.confirm` ou `Dialog` genérico sem ação explícita |",
+  "| Diálogo modal geral | `Dialog` | `<div>` com `position: fixed` manual |",
+  "| Painel lateral / gaveta mobile | `Sheet` ou `Drawer` | `Dialog` manual em canto de tela |",
+  "| Notificação temporária | `Toast` (`useToast`) | `Alert` flutuante com `position: fixed` |",
+  "| Código 2FA / OTP | `InputOTP` | Vários `<input maxLength={1}>` soltos |",
+  "| Região assíncrona (carregando/erro/vazio) | `DataState` (ou props `loading`/`error`/`onRetry` em tabelas/gráficos) | Ternário sem estado de erro ou recuperação |",
+  '| Tabelas densas e controles compactos | `DataTable` / `Table` + `data-density="compact"` | CSS ad-hoc encolhendo `font-size < 13px` |',
+  "| Escolha única de modo/opção | `SegmentedControl`, `Tabs`, `SubTabs` ou `RadioGroup` | Fileira de vários `<Button>` disputando destaque |",
+  '| Estilização customizada com Tailwind v4 | `@import "@juninmd/sonido/tailwind.css"` (`bg-sn-surface`, `sn-compact:`, `sn-focus-ring`) | Cores hex cruas (`bg-[#...]`) que quebram os 8 temas |',
   "",
   "## Regras de UI (resumo)",
   "",
@@ -257,6 +314,10 @@ const full = [
     c.description,
     "",
     c.import,
+    ...(c.cssImport ? [`\`${c.cssImport}\` (com \`@juninmd/sonido/css/base.css\`)`] : []),
+    ...(c.parent ? [`Parte de \`${c.parent}\`.`] : []),
+    ...(c.subcomponents?.length ? [`Subcomponentes: ${c.subcomponents.map((s) => `\`${s}\``).join(", ")}.`] : []),
+    ...(c.slots?.length ? [`Slots (\`data-slot\`): ${c.slots.map((s) => `\`${s}\``).join(", ")}.`] : []),
     "",
     "| Prop | Tipo | Obrigatória | Descrição |",
     "| --- | --- | --- | --- |",
