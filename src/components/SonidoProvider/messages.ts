@@ -202,6 +202,15 @@ export interface SonidoMessages {
   cardRestored: (name: string) => string;
   cardsDone: string;
   cardsHint: string;
+  /** ErrorBoundary: título padrão quando uma região falha ao renderizar. */
+  renderError: string;
+  windowMinimize: string;
+  windowMaximize: string;
+  windowRestore: string;
+  windowClose: string;
+  /** DropOverlay: texto padrão do alvo de soltar. */
+  dropHere: string;
+  facetSearch: (title: string) => string;
 }
 
 export const ptBR: SonidoMessages = {
@@ -403,6 +412,13 @@ export const ptBR: SonidoMessages = {
   cardRestored: (name) => `Voltou: ${name}`,
   cardsDone: "Você viu todos os cartões.",
   cardsHint: "Use os botões ou as setas esquerda e direita com o cartão em foco.",
+  renderError: "Esta parte não carregou.",
+  windowMinimize: "Minimizar",
+  windowMaximize: "Maximizar",
+  windowRestore: "Restaurar",
+  windowClose: "Fechar janela",
+  dropHere: "Solte os arquivos aqui",
+  facetSearch: (title) => `Buscar em ${title.toLowerCase()}`,
 };
 
 export const en: SonidoMessages = {
@@ -604,6 +620,13 @@ export const en: SonidoMessages = {
   cardRestored: (name) => `Restored: ${name}`,
   cardsDone: "You have seen every card.",
   cardsHint: "Use the buttons, or the left and right arrow keys while the card has focus.",
+  renderError: "This part failed to load.",
+  windowMinimize: "Minimize",
+  windowMaximize: "Maximize",
+  windowRestore: "Restore",
+  windowClose: "Close window",
+  dropHere: "Drop files here",
+  facetSearch: (title) => `Search ${title.toLowerCase()}`,
 };
 
 export const es: SonidoMessages = {
@@ -805,4 +828,11 @@ export const es: SonidoMessages = {
   cardRestored: (name) => `Recuperado: ${name}`,
   cardsDone: "Ya viste todas las tarjetas.",
   cardsHint: "Usa los botones, o las flechas izquierda y derecha con la tarjeta enfocada.",
+  renderError: "Esta parte no cargó.",
+  windowMinimize: "Minimizar",
+  windowMaximize: "Maximizar",
+  windowRestore: "Restaurar",
+  windowClose: "Cerrar ventana",
+  dropHere: "Suelta los archivos aquí",
+  facetSearch: (title) => `Buscar en ${title.toLowerCase()}`,
 };
