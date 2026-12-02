@@ -81,3 +81,10 @@
 .sn-field--compact .sn-field__icon + .sn-field__control {
   padding-inline-start: var(--sn-space-6);
 }
+.sn-field__icon--end {
+  inset-inline-start: auto;
+  inset-inline-end: 12px;
+}
+.sn-field__box:has(> .sn-field__icon--end) .sn-field__control {
+  padding-inline-end: var(--sn-space-6);
+}
