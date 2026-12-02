@@ -45,7 +45,7 @@
 }
 .sn-radio-group--cards .sn-radio {
   padding: var(--sn-space-4);
-  border: 1px solid var(--sn-color-border);
+  border: 1px solid var(--sn-color-border-control);
   border-radius: var(--sn-radius);
   background: var(--sn-color-surface);
   transition:

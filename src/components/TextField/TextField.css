@@ -39,7 +39,7 @@
 }
 @media (hover: hover) {
   .sn-field__control:hover:not(:focus, :disabled) {
-    border-color: color-mix(in oklab, var(--sn-color-border) 65%, var(--sn-color-text-dim));
+    border-color: color-mix(in oklab, var(--sn-color-border-control) 65%, var(--sn-color-text-dim));
   }
 }
 .sn-field__control::placeholder {
