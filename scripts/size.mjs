@@ -17,15 +17,18 @@ const BUDGET = {
   // 82 kB: +ActivityCalendar, SortableList, KeyValueList e AnnotatedText (#41), somados à onda de mídia (#39).
   // 83 kB: +i18n de PresenceOrb, SaveIndicator e ScanProgress (#52): 433 testes e ~0,2 kB de mensagens.
   // 92 kB: +rodada vidro, 10 componentes (~5 kB).
-  "dist/index.js": 92 * KB,
+  // 96 kB: +ErrorBoundary, StatusBanner, TitleBar, DropOverlay, FacetList e Case3D do games-gallery (~3 kB).
+  "dist/index.js": 96 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
   // 42 kB: +camadas @layer, escala --sn-z-*, identidade distinta nos 8 temas e tokens completos de botões.
-  "dist/sonido.css": 42 * KB,
+  // 44 kB: +CSS dos 6 componentes do games-gallery (~1,2 kB).
+  "dist/sonido.css": 44 * KB,
   "dist/tokens.css": 6 * KB,
   // 4,5 kB: o Button leva as mensagens pt-BR do SonidoProvider; a rodada vidro somou 13 textos (~0,1 kB).
-  "só o Button (JS no app)": 4.5 * KB,
+  // 4,6 kB: +7 textos dos componentes do games-gallery nas mensagens (~0,1 kB).
+  "só o Button (JS no app)": 4.6 * KB,
   // CSS por componente: base (tokens dos 8 temas + base + motion em @layer) + Button.
   "só o Button (CSS no app)": 7.5 * KB,
 };
