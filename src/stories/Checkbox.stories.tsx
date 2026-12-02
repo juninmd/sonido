@@ -7,6 +7,7 @@ const code = `function Demo() {
   const [checked2, setChecked2] = useState(false);
   return (
     <Stack>
+      <Checkbox defaultChecked label="Não controlado" description="Sem checked: o estado fica no componente." />
       <Checkbox
         checked={checked}
         onChange={setChecked}
@@ -44,7 +45,7 @@ const meta: Meta<typeof Checkbox> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Caixa de seleção com rótulo e descrição, marca que salta (canto-check) e estado \`indeterminate\`.`,
+        component: `Caixa de seleção com rótulo e descrição, marca que salta (canto-check) estado \`indeterminate\` e, sem \`checked\`, uso não controlado com \`defaultChecked\`.`,
       },
     },
   },

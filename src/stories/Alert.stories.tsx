@@ -3,12 +3,18 @@ import { LiveExample } from "../../.storybook/live";
 import { Alert } from "../index";
 
 const code = `function Demo() {
+  const [open, setOpen] = useState(true);
   return (
     <Stack>
+      {open && (
+        <Alert title="Atualização pronta" tone="success" onDismiss={() => setOpen(false)}>
+          Reinicie o app para aplicar.
+        </Alert>
+      )}
       <Alert title="Nova versão disponível" tone="info">
         Reinicie o app para atualizar para a 2.4.
       </Alert>
-      <Alert tone="success" title="Biblioteca sincronizada" />
+      <Alert tone="success" title="Biblioteca sincronizada" icon={<span aria-hidden>✓</span>} />
       <Alert tone="warning" title="Pouco espaço em disco">
         Restam 2 GB na unidade D:.
       </Alert>
