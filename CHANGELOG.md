@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.35.1](https://github.com/juninmd/sonido/compare/v2.35.0...v2.35.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **forms:** contraste de 3:1 nas bordas de Checkbox, Radio, Switch, Input e Chip ([00f17d9](https://github.com/juninmd/sonido/commit/00f17d98ec8dd84ed93a7c89dd51d1b1d208cb2a))
+
 # [2.35.0](https://github.com/juninmd/sonido/compare/v2.34.0...v2.35.0) (2026-12-02)
 
 
