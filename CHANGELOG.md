@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.33.0](https://github.com/juninmd/sonido/compare/v2.32.0...v2.33.0) (2026-12-02)
+
+
+### Features
+
+* **components:** polish 2026 controls, Badge info tone, and RouteMap cues [visual:update] ([a6da5b1](https://github.com/juninmd/sonido/commit/a6da5b1bcb092a824a4acc44b3d4f773f189ef1c))
+
 # [2.32.0](https://github.com/juninmd/sonido/compare/v2.31.0...v2.32.0) (2026-12-02)
 
 
