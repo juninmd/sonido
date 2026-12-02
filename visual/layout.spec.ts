@@ -30,7 +30,8 @@ for (const id of STORIES) {
         const name = (el: Element) =>
           `${el.tagName.toLowerCase()}${typeof el.className === "string" && el.className ? `.${el.className.trim().split(/\s+/)[0]}` : ""}`;
         for (const el of document.querySelectorAll("#storybook-root *")) {
-          if (el.closest(".sn-visually-hidden, [aria-hidden='true'], svg")) continue;
+          if (el.closest(".sn-visually-hidden, .sn-visually-hidden-focusable:not(:focus), [aria-hidden='true'], svg"))
+            continue;
           const cs = getComputedStyle(el);
           const r = el.getBoundingClientRect();
           if (cs.display === "none" || cs.visibility === "hidden" || r.width === 0 || cs.opacity === "0") continue;
