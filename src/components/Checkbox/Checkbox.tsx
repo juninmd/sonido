@@ -1,10 +1,13 @@
-import { type InputHTMLAttributes, useEffect, useId, useRef } from "react";
+import { type InputHTMLAttributes, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./Checkbox.css";
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "onChange"> {
-  checked: boolean;
-  onChange: (checked: boolean) => void;
+  /** Controlado: passe `checked` e `onChange`. Sem `checked`, o estado fica interno. */
+  checked?: boolean;
+  /** Valor inicial no modo não controlado. */
+  defaultChecked?: boolean;
+  onChange?: (checked: boolean) => void;
   label: string;
   description?: string;
   /** Mensagem de erro: marca `aria-invalid` e entra em `aria-describedby`. */
@@ -16,6 +19,7 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
 /** Caixa de seleção com traço animado. Use quando a escolha precisa de "Salvar". */
 export function Checkbox({
   checked,
+  defaultChecked = false,
   onChange,
   label,
   description,
@@ -31,6 +35,8 @@ export function Checkbox({
   const descId = `${inputId}-desc`;
   const errorId = `${inputId}-error`;
   const describedBy = [rest["aria-describedby"], description && descId, error && errorId].filter(Boolean).join(" ");
+  const [inner, setInner] = useState(defaultChecked);
+  const on = checked ?? inner;
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (ref.current) ref.current.indeterminate = !!indeterminate;
@@ -42,8 +48,11 @@ export function Checkbox({
         id={inputId}
         type="checkbox"
         className="sn-check__input"
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
+        checked={on}
+        onChange={(e) => {
+          if (checked === undefined) setInner(e.target.checked);
+          onChange?.(e.target.checked);
+        }}
         {...rest}
         aria-invalid={rest["aria-invalid"] ?? (error ? true : undefined)}
         aria-labelledby={rest["aria-labelledby"] ?? labelId}
