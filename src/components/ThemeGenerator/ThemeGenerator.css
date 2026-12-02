@@ -87,8 +87,8 @@
 .sn-themegen__btn {
   padding: var(--sn-space-2-5) var(--sn-space-4);
   border-radius: var(--sn-radius-pill);
-  background: var(--sn-color-accent);
-  color: var(--sn-color-on-accent);
+  background: var(--sn-color-btn-primary-bg);
+  color: var(--sn-color-btn-primary-fg);
   font-weight: 700;
   font-size: var(--sn-text-sm);
 }
@@ -151,8 +151,8 @@
   padding: 0 var(--sn-space-3);
   border: 0;
   border-radius: var(--sn-radius-sm);
-  background: var(--sn-gradient);
-  color: var(--sn-color-on-accent);
+  background: var(--sn-color-btn-primary-bg);
+  color: var(--sn-color-btn-primary-fg);
   font: 700 var(--sn-text-xs) / 1 var(--sn-font);
   cursor: pointer;
 }

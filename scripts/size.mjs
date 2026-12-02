@@ -21,12 +21,13 @@ const BUDGET = {
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
-  "dist/sonido.css": 40 * KB,
+  // 42 kB: +camadas @layer, escala --sn-z-*, identidade distinta nos 8 temas e tokens completos de botões.
+  "dist/sonido.css": 42 * KB,
   "dist/tokens.css": 6 * KB,
   // 4,5 kB: o Button leva as mensagens pt-BR do SonidoProvider; a rodada vidro somou 13 textos (~0,1 kB).
   "só o Button (JS no app)": 4.5 * KB,
-  // CSS por componente: base (tokens + base + motion) + Button, no lugar do styles.css inteiro.
-  "só o Button (CSS no app)": 6 * KB,
+  // CSS por componente: base (tokens dos 8 temas + base + motion em @layer) + Button.
+  "só o Button (CSS no app)": 7.5 * KB,
 };
 
 const gz = (buf) => gzipSync(buf, { level: 9 }).length;

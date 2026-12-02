@@ -13,14 +13,14 @@ export interface ThemeOption {
 
 /** Os temas que vêm no Sonido. */
 export const SONIDO_THEMES: ThemeOption[] = [
-  { id: "dark", label: "Brasa", swatch: ["#0c0d10", "#1b1c21", "#ff3d6e"] },
-  { id: "light", label: "Alvorada", swatch: ["#eeedf6", "#ffffff", "#c81e45"] },
+  { id: "dark", label: "Brasa", swatch: ["#0b0c10", "#1a1c24", "#ff3d6e"] },
+  { id: "light", label: "Alvorada", swatch: ["#f3f3f8", "#ffffff", "#c81e45"] },
   { id: "hueco-mundo", label: "Hueco Mundo", swatch: ["#050506", "#ede9e0", "#f6506d"] },
-  { id: "canto", label: "Canto", swatch: ["#0b0f16", "#111826", "#4ade80"] },
+  { id: "canto", label: "Canto", swatch: ["#0a0f16", "#111827", "#4ade80"] },
   { id: "canto-claro", label: "Orvalho", swatch: ["#f1f5f9", "#ffffff", "#166534"] },
   { id: "dracula", label: "Drácula", swatch: ["#21222c", "#44475a", "#bd93f9"] },
-  { id: "glass", label: "Glass", swatch: ["#0c1017", "#273142", "#409cff"] },
-  { id: "aurora", label: "Aurora", swatch: ["#0c0a1e", "#2f2866", "#ff9be4"] },
+  { id: "glass", label: "Glass", swatch: ["#0b1019", "#2d3c57", "#409cff"] },
+  { id: "aurora", label: "Aurora", swatch: ["#0b091c", "#38307a", "#ff9be4"] },
 ];
 
 export interface ThemeSwitcherProps {

@@ -84,12 +84,12 @@
   cursor: pointer;
 }
 .sn-tray__confirm--danger {
-  background: var(--sn-color-danger);
-  color: var(--sn-color-on-danger);
+  background: var(--sn-color-btn-danger-bg);
+  color: var(--sn-color-btn-danger-fg);
 }
 .sn-tray__confirm--accent {
-  background: var(--sn-gradient);
-  color: var(--sn-color-on-accent);
+  background: var(--sn-color-btn-primary-bg);
+  color: var(--sn-color-btn-primary-fg);
 }
 .sn-tray__confirm:disabled {
   opacity: 0.5;

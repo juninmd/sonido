@@ -3,17 +3,24 @@
   overflow: hidden;
   border-radius: inherit;
 }
+.sn-lens__frame,
 .sn-lens__glass {
   position: absolute;
   left: calc(var(--sn-lens-x) - var(--sn-lens-r));
   top: calc(var(--sn-lens-y) - var(--sn-lens-r));
   width: calc(var(--sn-lens-r) * 2);
   height: calc(var(--sn-lens-r) * 2);
-  padding: 0;
-  overflow: hidden;
-  border: 0;
   border-radius: 50%;
+}
+.sn-lens__frame {
+  overflow: hidden;
   background: var(--sn-color-surface);
+  pointer-events: none;
+}
+.sn-lens__glass {
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: grab;
   touch-action: none;
   box-shadow:

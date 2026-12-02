@@ -169,13 +169,13 @@
   min-height: 36px;
   padding: 0 var(--sn-space-3);
   border-radius: var(--sn-radius-control);
-  background: var(--sn-gradient);
-  color: var(--sn-color-on-accent);
+  background: var(--sn-color-btn-primary-bg);
+  color: var(--sn-color-btn-primary-fg);
   font: 600 var(--sn-text-xs) / 1 var(--sn-font);
 }
 .sn-themeed__btn--2 {
-  background: var(--sn-color-surface-2);
-  color: var(--sn-color-text);
+  background: var(--sn-color-btn-secondary-bg);
+  color: var(--sn-color-btn-secondary-fg);
 }
 .sn-themeed__bar {
   height: 8px;

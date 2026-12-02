@@ -12,15 +12,16 @@
 .sn-card--glass {
   background: var(--sn-glass-fill), var(--sn-glass);
   border: 1px solid var(--sn-glass-edge);
-  backdrop-filter: blur(var(--sn-blur)) saturate(150%);
+  backdrop-filter: blur(var(--sn-blur)) saturate(160%);
   box-shadow:
     inset 0 1px 0 var(--sn-specular),
     var(--sn-shadow-card);
 }
 .sn-card--solid {
-  background: var(--sn-color-surface);
-  border: 1px solid var(--sn-color-border);
-  box-shadow: var(--sn-shadow-card);
+  background: var(--sn-card-bg);
+  border: 1px solid var(--sn-card-border);
+  backdrop-filter: var(--sn-card-blur);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-card);
 }
 .sn-card--pad-none {
   padding: 0;

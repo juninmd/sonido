@@ -1,7 +1,9 @@
 .sn-button {
-  --sn-btn-bg: var(--sn-color-surface-2);
-  --sn-btn-fg: var(--sn-color-text);
+  --sn-btn-bg: var(--sn-color-btn-secondary-bg);
+  --sn-btn-fg: var(--sn-color-btn-secondary-fg);
+  --sn-btn-border: transparent;
   --sn-btn-press: var(--sn-color-surface-hover);
+  --sn-btn-shadow: none;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -9,11 +11,12 @@
   gap: var(--sn-space-2);
   min-height: var(--sn-control-h);
   padding: 0 var(--sn-space-4);
-  border: 1px solid transparent;
+  border: 1px solid var(--sn-btn-border);
   white-space: nowrap;
   border-radius: var(--sn-radius-control);
   background: var(--sn-btn-bg);
   color: var(--sn-btn-fg);
+  box-shadow: var(--sn-btn-shadow);
   font: 600 var(--sn-text-sm) / 1 var(--sn-font);
   text-decoration: none;
   cursor: pointer;
@@ -32,7 +35,7 @@
   margin: auto;
 }
 .sn-button:has(> .sn-button__spinner--solo) > .sn-button__label {
-  visibility: hidden;
+  opacity: 0;
 }
 @media (hover: hover) {
   .sn-button:hover:not(:disabled, [aria-disabled="true"]) {
@@ -48,21 +51,25 @@
 }
 .sn-button:disabled,
 .sn-button[aria-disabled="true"] {
-  opacity: 0.55;
+  opacity: 0.52;
   cursor: not-allowed;
 }
 
 .sn-button--primary {
   --sn-btn-bg: var(--sn-color-btn-primary-bg);
   --sn-btn-fg: var(--sn-color-btn-primary-fg);
+  --sn-btn-border: var(--sn-color-btn-primary-border);
   --sn-btn-press: var(--sn-color-btn-primary-press);
+  --sn-btn-shadow: inset 0 1px 0 var(--sn-specular);
 }
 @media (hover: hover) {
   .sn-button--primary:hover:not(:disabled, [aria-disabled="true"]) {
-    box-shadow: var(--sn-shadow-glow);
+    box-shadow:
+      inset 0 1px 0 var(--sn-specular-strong),
+      var(--sn-shadow-glow);
   }
 }
-/* Brilho que atravessa o botão (nerd-watch) */
+/* Brilho que atravessa o botão */
 .sn-button--primary::after {
   content: "";
   position: absolute;
@@ -79,20 +86,24 @@
 }
 
 .sn-button--secondary {
-  --sn-btn-bg: var(--sn-color-surface-2);
-  border-color: var(--sn-color-border);
+  --sn-btn-bg: var(--sn-color-btn-secondary-bg);
+  --sn-btn-fg: var(--sn-color-btn-secondary-fg);
+  --sn-btn-border: var(--sn-color-btn-secondary-border);
+  --sn-btn-shadow: inset 0 1px 0 var(--sn-specular);
 }
 @media (hover: hover) {
   .sn-button--secondary:hover:not(:disabled, [aria-disabled="true"]) {
-    --sn-btn-bg: var(--sn-color-surface-hover);
+    --sn-btn-bg: var(--sn-color-btn-secondary-hover);
   }
 }
 .sn-button--ghost {
   --sn-btn-bg: transparent;
+  --sn-btn-fg: var(--sn-color-btn-ghost-fg);
 }
 @media (hover: hover) {
   .sn-button--ghost:hover:not(:disabled, [aria-disabled="true"]) {
-    --sn-btn-bg: var(--sn-color-surface-hover);
+    --sn-btn-bg: var(--sn-color-btn-ghost-hover);
+    --sn-btn-fg: var(--sn-color-text);
   }
 }
 .sn-button--danger {
@@ -102,9 +113,7 @@
 }
 .sn-button--link {
   --sn-btn-bg: transparent;
-  /* Violeta puro fica em 4,38:1 sobre superfície escura: puxa para o texto, como o Badge soft. */
   --sn-btn-fg: color-mix(in oklab, var(--sn-color-accent-2) 70%, var(--sn-color-text));
-  /* Sem caixa, mas com altura mínima de alvo (WCAG 2.2: 24px). */
   min-height: var(--sn-hit-min);
   padding: 0;
   text-decoration: underline;
@@ -116,20 +125,20 @@
   }
 }
 
-/* Contorno compacto: só borda e texto, no tom da variante (vibe-code). */
+/* Contorno compacto: só borda e texto, no tom da variante. */
 .sn-button--outline {
   --sn-btn-bg: transparent;
-  border-color: var(--sn-color-border);
-  color: var(--sn-color-text-dim);
-  box-shadow: none;
+  --sn-btn-border: var(--sn-color-border);
+  --sn-btn-fg: var(--sn-color-text-dim);
+  --sn-btn-shadow: none;
 }
 .sn-button--outline::after {
   display: none;
 }
 @media (hover: hover) {
   .sn-button--outline:hover:not(:disabled, [aria-disabled="true"]) {
-    background: var(--sn-color-surface-hover);
-    color: var(--sn-color-text);
+    --sn-btn-bg: var(--sn-color-btn-ghost-hover);
+    --sn-btn-fg: var(--sn-color-text);
     box-shadow: none;
     transform: none;
   }
@@ -138,22 +147,23 @@
   transform: none;
 }
 .sn-button--outline.sn-button--primary {
-  border-color: var(--sn-color-accent);
-  color: var(--sn-color-accent);
+  --sn-btn-border: var(--sn-color-accent);
+  --sn-btn-fg: var(--sn-color-accent);
 }
 @media (hover: hover) {
   .sn-button--outline.sn-button--primary:hover:not(:disabled, [aria-disabled="true"]) {
-    color: var(--sn-color-accent);
+    --sn-btn-bg: color-mix(in oklab, var(--sn-color-accent) 12%, transparent);
+    --sn-btn-fg: var(--sn-color-accent);
   }
 }
 .sn-button--outline.sn-button--danger {
-  border-color: color-mix(in srgb, var(--sn-color-danger) 65%, transparent);
-  color: var(--sn-color-danger);
+  --sn-btn-border: color-mix(in oklab, var(--sn-color-danger) 65%, transparent);
+  --sn-btn-fg: var(--sn-color-danger);
 }
 @media (hover: hover) {
   .sn-button--outline.sn-button--danger:hover:not(:disabled, [aria-disabled="true"]) {
-    color: var(--sn-color-danger);
-    background: color-mix(in srgb, var(--sn-color-danger) 12%, transparent);
+    --sn-btn-fg: var(--sn-color-danger);
+    --sn-btn-bg: color-mix(in oklab, var(--sn-color-danger) 12%, transparent);
   }
 }
 
@@ -183,11 +193,11 @@
   border-radius: var(--sn-radius-pill);
 }
 
-/* Sombra tátil (pobre-lingo) */
+/* Sombra tátil */
 .sn-button--press {
-  box-shadow: 0 var(--sn-press-depth) 0 var(--sn-btn-press);
+  --sn-btn-shadow: 0 var(--sn-press-depth) 0 var(--sn-btn-press);
 }
 .sn-button--press:active:not(:disabled, [aria-disabled="true"]) {
   transform: translateY(var(--sn-press-depth));
-  box-shadow: 0 0 0 var(--sn-btn-press);
+  --sn-btn-shadow: 0 0 0 var(--sn-btn-press);
 }
