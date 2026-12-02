@@ -1,9 +1,9 @@
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "./ToggleCard.css";
 
-export interface ToggleCardProps {
+export interface ToggleCardProps extends Omit<HTMLAttributes<HTMLElement>, "title" | "onChange" | "className"> {
   title: string;
   description?: string;
   icon?: ReactNode;
@@ -28,10 +28,13 @@ export function ToggleCard({
   onLabel,
   offLabel,
   className,
+  ...rest
 }: ToggleCardProps) {
   const { messages } = useSonido();
   return (
     <button
+      data-slot="toggle-card"
+      {...rest}
       type="button"
       className={cx("sn-togglecard", className)}
       aria-pressed={checked}

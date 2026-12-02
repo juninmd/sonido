@@ -18,6 +18,7 @@ export const Container = /* @__PURE__ */ forwardRef<HTMLElement, ContainerProps>
 ) {
   return (
     <Tag
+      data-slot="container"
       ref={ref}
       className={cx("sn-container", className)}
       data-size={size}

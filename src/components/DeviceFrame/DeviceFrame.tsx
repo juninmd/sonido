@@ -22,7 +22,7 @@ export function DeviceFrame({ device = "laptop", children, label, className, ...
     </div>
   );
   return (
-    <figure className={cx("sn-device", `sn-device--${device}`, className)} {...a11y} {...rest}>
+    <figure data-slot="device-frame" className={cx("sn-device", `sn-device--${device}`, className)} {...a11y} {...rest}>
       {device === "laptop" ? (
         <>
           <div className="sn-device__lid">{screen}</div>

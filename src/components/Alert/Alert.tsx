@@ -28,6 +28,7 @@ export function Alert({ tone = "info", title, children, action, icon, onDismiss,
   const { messages } = useSonido();
   return (
     <div
+      data-slot="alert"
       {...rest}
       role={tone === "danger" ? "alert" : "status"}
       className={cx("sn-alert", `sn-alert--${tone}`, className)}

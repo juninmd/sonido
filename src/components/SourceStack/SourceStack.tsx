@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { type HTMLAttributes, useId, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./SourceStack.css";
 
@@ -12,7 +12,7 @@ export interface SourceLink {
   meta?: string;
 }
 
-export interface SourceStackProps {
+export interface SourceStackProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   /** Fonte do item principal. */
   source: string;
   /** Total de fontes distintas, incluindo `source`. */
@@ -40,6 +40,7 @@ export function SourceStack({
   formatCount = (n) => `${n} fontes`,
   label,
   className,
+  ...rest
 }: SourceStackProps) {
   const [open, setOpen] = useState(false);
   const listId = useId();
@@ -48,7 +49,7 @@ export function SourceStack({
   const extra = count - 1 - shown.length;
 
   return (
-    <div className={cx("sn-srcstack", className)}>
+    <div data-slot="source-stack" {...rest} className={cx("sn-srcstack", className)}>
       <div className="sn-srcstack__row">
         <button
           type="button"

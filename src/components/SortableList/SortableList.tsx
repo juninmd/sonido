@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from "react";
+import { type HTMLAttributes, type ReactNode, useState } from "react";
 import { cx } from "../../utils/cx";
 import { Button } from "../Button";
 import { useSonido } from "../SonidoProvider";
@@ -11,7 +11,7 @@ export interface SortableItem {
   meta?: ReactNode;
 }
 
-export interface SortableListProps {
+export interface SortableListProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   label: string;
   items: SortableItem[];
   /** Recebe as posições de origem e destino. */
@@ -24,7 +24,7 @@ export interface SortableListProps {
  * Lista com ordem ajustável (fila do ytm-desktop): arraste uma linha ou use os botões de subir e
  * descer, que também funcionam no teclado. O array é controlado pelo app.
  */
-export function SortableList({ label, items, onReorder, onRemove, className }: SortableListProps) {
+export function SortableList({ label, items, onReorder, onRemove, className, ...rest }: SortableListProps) {
   const { messages } = useSonido();
   const [dragging, setDragging] = useState<number | null>(null);
 
@@ -34,7 +34,7 @@ export function SortableList({ label, items, onReorder, onRemove, className }: S
   };
 
   return (
-    <ul className={cx("sn-sortable", className)} aria-label={label}>
+    <ul data-slot="sortable-list" {...rest} className={cx("sn-sortable", className)} aria-label={label}>
       {items.map((item, index) => (
         <li
           key={item.id}

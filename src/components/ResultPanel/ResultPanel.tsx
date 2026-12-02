@@ -1,9 +1,9 @@
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "./ResultPanel.css";
 
-export interface ResultPanelProps {
+export interface ResultPanelProps extends Omit<HTMLAttributes<HTMLElement>, "title" | "children" | "className"> {
   title: string;
   description?: string;
   /** Resumo em selos (ex.: `<Badge>4 qualidades</Badge>`). */
@@ -35,10 +35,11 @@ export function ResultPanel({
   status,
   updateKey,
   className,
+  ...rest
 }: ResultPanelProps) {
   const { messages } = useSonido();
   return (
-    <section className={cx("sn-result", className)} aria-label={title}>
+    <section data-slot="result-panel" {...rest} className={cx("sn-result", className)} aria-label={title}>
       <h2 className="sn-result__title">{title}</h2>
       {description && <p className="sn-result__desc">{description}</p>}
       {summary && <div className="sn-result__summary">{summary}</div>}

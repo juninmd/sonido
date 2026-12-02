@@ -1,4 +1,4 @@
-import { type ReactNode, useRef } from "react";
+import { type HTMLAttributes, type ReactNode, useRef } from "react";
 import { cx } from "../../utils/cx";
 import { useCanvasLoop } from "../../utils/useCanvasLoop";
 import { type AlertScene, SCENES, seedScene } from "./scenes";
@@ -41,7 +41,7 @@ export const ALERT_PRESETS = {
   fog: { scene: "fog", enter: "mist", sky: "#334155" },
 } satisfies Record<string, { scene: AlertScene; enter: AlertEnter; sky: string }>;
 
-export interface AlertCardProps {
+export interface AlertCardProps extends Omit<HTMLAttributes<HTMLElement>, "title" | "children" | "className"> {
   title: ReactNode;
   children?: ReactNode;
   /** Ícone ou emoji à esquerda. */
@@ -75,6 +75,7 @@ export function AlertCard({
   severe = false,
   actions,
   className,
+  ...rest
 }: AlertCardProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -95,6 +96,8 @@ export function AlertCard({
   }, [scene, tone, severe]);
   return (
     <div
+      data-slot="alert-card"
+      {...rest}
       ref={root}
       role={severe ? "alert" : "status"}
       className={cx("sn-alertcard", className)}

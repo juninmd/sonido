@@ -55,6 +55,7 @@ export const Stack = /* @__PURE__ */ forwardRef<HTMLElement, StackProps>(functio
   const wraps = wrap ?? direction === "row";
   return (
     <Tag
+      data-slot="stack"
       ref={ref}
       className={cx("sn-stack", className)}
       data-direction={direction}

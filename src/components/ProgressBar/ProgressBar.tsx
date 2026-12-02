@@ -1,7 +1,8 @@
+import type { HTMLAttributes } from "react";
 import { cx } from "../../utils/cx";
 import "./ProgressBar.css";
 
-export interface ProgressBarProps {
+export interface ProgressBarProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   /** 0 a 1. Omitido = indeterminado. */
   value?: number;
   label: string;
@@ -27,10 +28,13 @@ export function ProgressBar({
   size = "md",
   overlay = false,
   className,
+  ...rest
 }: ProgressBarProps) {
   const v = value == null ? undefined : Math.min(1, Math.max(0, value));
   return (
     <div
+      data-slot="progress-bar"
+      {...rest}
       className={cx(
         "sn-progress",
         `sn-progress--${tone === "brand" ? "accent" : tone}`,

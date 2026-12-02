@@ -1,8 +1,8 @@
-import { type ReactNode, useId } from "react";
+import { type HTMLAttributes, type ReactNode, useId } from "react";
 import { cx } from "../../utils/cx";
 import "./ProgressRing.css";
 
-export interface ProgressRingProps {
+export interface ProgressRingProps extends Omit<HTMLAttributes<HTMLElement>, "children" | "className"> {
   /** 0 a 1. */
   value: number;
   size?: number;
@@ -14,13 +14,23 @@ export interface ProgressRingProps {
 }
 
 /** Anel de progresso com traço em gradiente (LevelRing do games-gallery). */
-export function ProgressRing({ value, size = 72, thickness = 6, children, label, className }: ProgressRingProps) {
+export function ProgressRing({
+  value,
+  size = 72,
+  thickness = 6,
+  children,
+  label,
+  className,
+  ...rest
+}: ProgressRingProps) {
   const v = Math.min(1, Math.max(0, value));
   const r = (size - thickness) / 2;
   const c = 2 * Math.PI * r;
   const gid = `sn-ring-${useId().replace(/:/g, "")}`;
   return (
     <div
+      data-slot="progress-ring"
+      {...rest}
       className={cx("sn-ring", className)}
       style={{ width: size, height: size }}
       role="progressbar"

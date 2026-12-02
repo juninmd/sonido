@@ -1,4 +1,4 @@
-import { type MouseEvent, useState } from "react";
+import { type HTMLAttributes, type MouseEvent, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useReducedMotion } from "../../utils/useReducedMotion";
 import { Menu } from "../Menu";
@@ -23,7 +23,7 @@ export const SONIDO_THEMES: ThemeOption[] = [
   { id: "aurora", label: "Aurora", swatch: ["#0b091c", "#38307a", "#ff9be4"] },
 ];
 
-export interface ThemeSwitcherProps {
+export interface ThemeSwitcherProps extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {
   value: string;
   onChange: (id: string) => void;
   themes?: ThemeOption[];
@@ -36,7 +36,14 @@ export interface ThemeSwitcherProps {
  * Troca de tema com "lavada" circular a partir do clique (ai-session-monitor).
  * Aplica `data-theme` e chama `onChange`; a lavada some com reduced-motion.
  */
-export function ThemeSwitcher({ value, onChange, themes = SONIDO_THEMES, target, className }: ThemeSwitcherProps) {
+export function ThemeSwitcher({
+  value,
+  onChange,
+  themes = SONIDO_THEMES,
+  target,
+  className,
+  ...rest
+}: ThemeSwitcherProps) {
   const reduced = useReducedMotion();
   const [origin, setOrigin] = useState({ x: 0, y: 0 });
   const current = themes.find((t) => t.id === value) ?? themes[0];
@@ -60,6 +67,8 @@ export function ThemeSwitcher({ value, onChange, themes = SONIDO_THEMES, target,
 
   return (
     <div
+      data-slot="theme-switcher"
+      {...rest}
       className={cx("sn-theme-switcher", className)}
       onPointerDownCapture={(e: MouseEvent) => setOrigin({ x: e.clientX, y: e.clientY })}
     >

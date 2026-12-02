@@ -41,7 +41,10 @@ export function Select({
   const sid = id ?? auto;
   const describedBy = [rest["aria-describedby"], error || hint ? `${sid}-msg` : null].filter(Boolean).join(" ");
   return (
-    <div className={cx("sn-field", compact && "sn-field--compact", error && "sn-field--error", className)}>
+    <div
+      data-slot="select"
+      className={cx("sn-field", compact && "sn-field--compact", error && "sn-field--error", className)}
+    >
       <label htmlFor={sid} className={hideLabel ? "sn-visually-hidden" : "sn-field__label"}>
         {label}
       </label>

@@ -39,6 +39,7 @@ export const GridItem = /* @__PURE__ */ forwardRef<HTMLElement, GridItemProps>(f
   const n = Math.min(6, Math.max(1, Math.round(span)));
   return (
     <Tag
+      data-slot="grid-item"
       ref={ref}
       className={cx("sn-grid__item", className)}
       data-span={n > 1 ? "" : undefined}
@@ -60,6 +61,7 @@ const GridRoot = /* @__PURE__ */ forwardRef<HTMLElement, GridProps>(function Gri
 ) {
   return (
     <Tag
+      data-slot="grid"
       ref={ref}
       className={cx("sn-grid", className)}
       data-align={align}

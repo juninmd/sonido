@@ -1,10 +1,11 @@
-import { type ReactNode, useRef, useState } from "react";
+import { type HTMLAttributes, type ReactNode, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { Button } from "../Button";
 import { useSonido } from "../SonidoProvider";
 import "./AudioClipPlayer.css";
 
-export interface AudioClipPlayerProps {
+export interface AudioClipPlayerProps
+  extends Omit<HTMLAttributes<HTMLElement>, "onRateChange" | "onPlay" | "onPause" | "className"> {
   src: string;
   /** Nome acessível do áudio (ex.: "Frase em inglês: ..."). */
   label: string;
@@ -31,6 +32,7 @@ export function AudioClipPlayer({
   onPlay,
   onPause,
   className,
+  ...rest
 }: AudioClipPlayerProps) {
   const { messages } = useSonido();
   const audio = useRef<HTMLAudioElement>(null);
@@ -46,7 +48,7 @@ export function AudioClipPlayer({
   };
 
   return (
-    <div className={cx("sn-clip", className)}>
+    <div data-slot="audio-clip-player" {...rest} className={cx("sn-clip", className)}>
       {/* biome-ignore lint/a11y/useMediaCaption: trecho curto de áudio, sem faixa de legenda disponível */}
       <audio
         ref={audio}

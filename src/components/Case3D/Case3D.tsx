@@ -108,7 +108,12 @@ export function Case3D({
     : { role: "img", "aria-label": label };
 
   return (
-    <div className={cx("sn-case", interactive && "sn-case--interactive", className)} style={vars} {...a11y}>
+    <div
+      data-slot="case-3d"
+      className={cx("sn-case", interactive && "sn-case--interactive", className)}
+      style={vars}
+      {...a11y}
+    >
       <div className={cx("sn-case__body", drag.current && "sn-case__body--drag")} aria-hidden>
         <div className="sn-case__face sn-case__face--front">{front}</div>
         <div className="sn-case__face sn-case__face--back">{back}</div>

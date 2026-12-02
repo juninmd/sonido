@@ -84,6 +84,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
     const { type: _type, ...slotRest } = { type, ...rest };
     return (
       <Slot
+        data-slot="button"
         ref={ref as Ref<HTMLElement>}
         className={classes}
         aria-busy={loading || undefined}
@@ -106,6 +107,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
     const inert = disabled || loading;
     return (
       <a
+        data-slot="button"
         ref={ref as Ref<HTMLAnchorElement>}
         className={classes}
         aria-busy={loading || undefined}
@@ -125,6 +127,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
   }
   return (
     <button
+      data-slot="button"
       type={type}
       ref={ref as Ref<HTMLButtonElement>}
       className={classes}

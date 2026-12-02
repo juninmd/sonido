@@ -24,6 +24,7 @@ export const VisuallyHidden = /* @__PURE__ */ forwardRef<HTMLElement, VisuallyHi
 ) {
   return (
     <Tag
+      data-slot="visually-hidden"
       ref={ref}
       className={cx(focusable ? "sn-visually-hidden-focusable" : "sn-visually-hidden", className)}
       {...rest}

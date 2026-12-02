@@ -124,6 +124,7 @@ export function Treemap({
 
   return (
     <DataState
+      data-slot="treemap"
       loading={loading}
       error={error}
       onRetry={onRetry}

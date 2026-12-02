@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { Artwork } from "../Artwork";
 import { Button } from "../Button";
@@ -12,7 +12,8 @@ export interface MediaTime {
   duration: number;
 }
 
-export interface MediaControlsProps {
+export interface MediaControlsProps
+  extends Omit<HTMLAttributes<HTMLElement>, "title" | "onVolumeChange" | "className"> {
   /** `buffering` mostra o spinner no lugar do play. */
   status: "playing" | "paused" | "buffering";
   /** Nome da faixa; também é o nome acessível do bloco. */
@@ -146,6 +147,7 @@ export function MediaControls({
   actions,
   compact = false,
   className,
+  ...rest
 }: MediaControlsProps) {
   const { messages } = useSonido();
   const duration = Math.max(0, time.duration);
@@ -155,6 +157,8 @@ export function MediaControls({
 
   return (
     <section
+      data-slot="media-controls"
+      {...rest}
       className={cx("sn-media", compact && "sn-media--compact", className)}
       aria-label={title}
       data-status={status}

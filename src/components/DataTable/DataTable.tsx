@@ -14,7 +14,7 @@ export interface Column<T> {
   sort?: (row: T) => string | number;
 }
 
-export interface DataTableProps<T> {
+export interface DataTableProps<T> extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   /** Legenda acessível da tabela. */
   label: string;
   columns: Column<T>[];
@@ -70,6 +70,7 @@ export function DataTable<T>({
   selected,
   onSelectedChange,
   rowName,
+  ...rest
 }: DataTableProps<T>) {
   const { messages } = useSonido();
   const [sortInner, setSortInner] = useState<{ key: string; dir: Dir } | null>(null);
@@ -116,8 +117,15 @@ export function DataTable<T>({
   };
 
   return (
-    // biome-ignore lint/a11y/noNoninteractiveTabindex: região rolável precisa de foco para rolar com o teclado (WCAG 2.1.1)
-    <div className={cx("sn-table-wrap", className)} role="region" aria-label={label} tabIndex={0}>
+    <div
+      data-slot="data-table"
+      {...rest}
+      className={cx("sn-table-wrap", className)}
+      role="region"
+      aria-label={label}
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: região rolável precisa de foco para rolar com o teclado (WCAG 2.1.1)
+      tabIndex={0}
+    >
       <table className="sn-table">
         <caption className="sn-visually-hidden">
           {label}

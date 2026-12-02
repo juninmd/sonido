@@ -51,6 +51,7 @@ export function CallCard({
   const joined = variant === "joined";
   return (
     <ActivityCard
+      data-slot="call-card"
       live
       tone="success"
       className={className}
@@ -125,6 +126,7 @@ export function PlayerCard({
   };
   return (
     <ActivityCard
+      data-slot="player-card"
       size="expanded"
       tone={tone}
       className={className}
@@ -256,6 +258,7 @@ export function TimerCard({
   const level = typeof wave === "function" ? wave : undefined;
   return (
     <ActivityCard
+      data-slot="timer-card"
       tone={tone}
       className={className}
       title={
@@ -321,6 +324,7 @@ export function DirectionsCard({
 }: DirectionsCardProps) {
   return (
     <ActivityCard
+      data-slot="directions-card"
       tone={tone}
       live
       className={className}

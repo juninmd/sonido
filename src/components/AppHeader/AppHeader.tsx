@@ -1,11 +1,11 @@
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { Button } from "../Button";
 import type { HeaderLink } from "../FloatingHeader/FloatingHeader";
 import { useSonido } from "../SonidoProvider";
 import "./AppHeader.css";
 
-export interface AppHeaderProps {
+export interface AppHeaderProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   /** Marca (logo e nome). Sem `brandIcon`, o nome fica sempre à vista e trunca com reticências. */
   brand: ReactNode;
   /** Ícone da marca para o celular (abaixo de 560px de largura). O nome vira só leitura de tela. */
@@ -45,11 +45,14 @@ export function AppHeader({
   onMenu,
   menuOpen = false,
   className,
+  ...rest
 }: AppHeaderProps) {
   const { messages } = useSonido();
   const hasTail = search != null || actions != null || onMenu != null;
   return (
     <div
+      data-slot="app-header"
+      {...rest}
       className={cx(
         "sn-appheader",
         brandIcon != null && "sn-appheader--has-icon",

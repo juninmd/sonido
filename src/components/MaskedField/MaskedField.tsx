@@ -43,6 +43,7 @@ export function MaskedField({
   const own = validate && touched && value.length > 0 && !valid ? messages.invalid(NAMES[mask]) : undefined;
   return (
     <TextField
+      data-slot="masked-field"
       label={label}
       hint={hint}
       error={error ?? own}

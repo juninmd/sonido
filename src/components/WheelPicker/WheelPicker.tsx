@@ -1,4 +1,13 @@
-import { type CSSProperties, Fragment, type KeyboardEvent, type ReactNode, useEffect, useId, useRef } from "react";
+import {
+  type CSSProperties,
+  Fragment,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+} from "react";
 import { cx } from "../../utils/cx";
 import { useReducedMotion } from "../../utils/useReducedMotion";
 import "./WheelPicker.css";
@@ -14,7 +23,7 @@ export interface WheelColumn {
   options: Array<string | WheelOption>;
 }
 
-export interface WheelPickerProps {
+export interface WheelPickerProps extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {
   columns: WheelColumn[];
   /** Um valor por coluna. */
   value: string[];
@@ -145,9 +154,20 @@ function Column({ column, value, onPick }: ColumnProps) {
 }
 
 /** Roda de seleção com scroll-snap nativo (horário, quantidade, data curta). Uma ou mais colunas. */
-export function WheelPicker({ columns, value, onChange, label, separator, rows = 5, className }: WheelPickerProps) {
+export function WheelPicker({
+  columns,
+  value,
+  onChange,
+  label,
+  separator,
+  rows = 5,
+  className,
+  ...rest
+}: WheelPickerProps) {
   return (
     <div
+      data-slot="wheel-picker"
+      {...rest}
       role="group"
       aria-label={label}
       className={cx("sn-wheelpicker", className)}

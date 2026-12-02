@@ -29,6 +29,7 @@ export const Section = /* @__PURE__ */ forwardRef<HTMLElement, SectionProps>(fun
   const H = `h${level}` as const;
   return (
     <Tag
+      data-slot="section"
       ref={ref}
       className={cx("sn-section", className)}
       data-spacing={spacing}

@@ -1,5 +1,6 @@
 import {
   type CSSProperties,
+  type HTMLAttributes,
   type KeyboardEvent,
   type PointerEvent,
   type ReactNode,
@@ -12,7 +13,7 @@ import { useSize } from "../../utils/useSize";
 import { useSonido } from "../SonidoProvider";
 import "./Lens.css";
 
-export interface LensProps {
+export interface LensProps extends Omit<HTMLAttributes<HTMLElement>, "children" | "className"> {
   /**
    * Conteúdo inspecionado. A lupa mostra uma cópia do DOM já desenhado (inclusive barras animadas),
    * oculta para leitor de tela e sem foco. `<canvas>` aparece vazio na cópia.
@@ -32,7 +33,7 @@ export interface LensProps {
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
 /** Lupa arrastável com aro de vidro, para gráficos densos e mapas. Setas movem, Shift acelera, + e − mudam o zoom. */
-export function Lens({ children, zoom = 2, radius = 64, initial, label, className }: LensProps) {
+export function Lens({ children, zoom = 2, radius = 64, initial, label, className, ...rest }: LensProps) {
   const { messages } = useSonido();
   const [hostRef, size] = useSize<HTMLDivElement>();
   const [pos, setPos] = useState(initial ?? { x: radius * 2, y: radius });
@@ -112,6 +113,8 @@ export function Lens({ children, zoom = 2, radius = 64, initial, label, classNam
 
   return (
     <div
+      data-slot="lens"
+      {...rest}
       ref={hostRef}
       className={cx("sn-lens", className)}
       style={

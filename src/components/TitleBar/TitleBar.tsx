@@ -65,7 +65,7 @@ export function TitleBar({
   const { messages } = useSonido();
   return (
     <>
-      <header className={cx("sn-titlebar", className)} {...dragRegionProps}>
+      <header data-slot="title-bar" className={cx("sn-titlebar", className)} {...dragRegionProps}>
         <span className="sn-titlebar__title" {...dragRegionProps}>
           {icon && (
             <span className="sn-titlebar__icon" aria-hidden>

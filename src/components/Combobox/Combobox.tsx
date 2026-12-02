@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
+import { type HTMLAttributes, type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "../TextField/TextField.css";
@@ -13,7 +13,7 @@ export interface ComboboxOption {
   disabled?: boolean;
 }
 
-export interface ComboboxProps {
+export interface ComboboxProps extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {
   label: string;
   options: ComboboxOption[];
   /** Valor escolhido (`null` = nenhum). */
@@ -47,6 +47,7 @@ export function Combobox({
   clearable,
   hideLabel,
   className,
+  ...rest
 }: ComboboxProps) {
   const id = useId();
   const listId = `${id}-list`;
@@ -88,7 +89,11 @@ export function Combobox({
   };
 
   return (
-    <div className={cx("sn-field", "sn-combobox", error && "sn-field--error", className)}>
+    <div
+      data-slot="combobox"
+      {...rest}
+      className={cx("sn-field", "sn-combobox", error && "sn-field--error", className)}
+    >
       <label htmlFor={id} className={hideLabel ? "sn-visually-hidden" : "sn-field__label"}>
         {label}
       </label>

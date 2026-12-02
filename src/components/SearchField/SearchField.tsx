@@ -44,7 +44,7 @@ export function SearchField({
     }
   };
   return (
-    <div className={cx("sn-search", className)}>
+    <div data-slot="search-field" className={cx("sn-search", className)}>
       <label htmlFor={id} className="sn-visually-hidden">
         {label}
       </label>

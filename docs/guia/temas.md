@@ -98,8 +98,23 @@ npx @juninmd/sonido tokens --format dtcg --out tokens.json
 ## Tailwind v4
 
 ```css
+/* A ordem das camadas vem primeiro: o Sonido fica entre o preflight e as utilities. */
+@layer theme, base, sonido.tokens, sonido.base, sonido.components, sonido.motion, components, utilities;
 @import "tailwindcss";
+@import "@juninmd/sonido/styles.css";
 @import "@juninmd/sonido/tailwind.css";
 ```
 
+Sem a linha de `@layer`, o preflight do Tailwind zera botões e campos do Sonido (se o `styles.css` vier antes do `tailwindcss`) ou as utilities deixam de sobrescrever as classes `sn-` (se vier depois). Não importe o `styles.css` no JS quando usar este arquivo.
+
 Libera `bg-sn-surface`, `text-sn-text-dim`, `rounded-sn`, `shadow-sn-card`, `font-sn-display` e as outras classes. Elas apontam para as variáveis `--sn-*`, então trocam junto com o `data-theme`.
+
+### `className`, `data-slot` e atributos HTML
+
+Como no shadcn/ui, todo componente do Sonido:
+
+- expõe `data-slot="nome-do-componente"` no elemento raiz (partes usam `card-header`, `dialog-title`...), para estilizar de fora com `[data-slot=card] { ... }` ou `group-data-[slot=card]:...`;
+- aceita `className` e o junta às classes `sn-`; com a ordem de camadas acima, uma utility como `p-8` ou `bg-red-500` vence;
+- repassa os demais atributos HTML (`id`, `aria-*`, `data-*`, handlers) para a raiz.
+
+O `data-slot` e as classes `sn-` não mudam com o tema.

@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef } from "react";
+import { type HTMLAttributes, type ReactNode, useEffect, useRef } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "./Lyrics.css";
@@ -11,7 +11,7 @@ export interface LyricLine {
   text: ReactNode;
 }
 
-export interface LyricsProps {
+export interface LyricsProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   lines: LyricLine[];
   /** Índice da linha ativa. `-1` = nenhuma. */
   activeIndex?: number;
@@ -29,7 +29,16 @@ export interface LyricsProps {
  * Letra sincronizada (LyricsPanel do ytm-desktop): a linha ativa fica centralizada e clicável.
  * Sem `time`, mostra o texto como veio, sem fingir sincronia.
  */
-export function Lyrics({ lines, activeIndex = -1, onSeek, source, variant = "panel", label, className }: LyricsProps) {
+export function Lyrics({
+  lines,
+  activeIndex = -1,
+  onSeek,
+  source,
+  variant = "panel",
+  label,
+  className,
+  ...rest
+}: LyricsProps) {
   const { messages } = useSonido();
   const activeRef = useRef<HTMLLIElement | null>(null);
 
@@ -39,7 +48,12 @@ export function Lyrics({ lines, activeIndex = -1, onSeek, source, variant = "pan
   }, [activeIndex]);
 
   return (
-    <section className={cx("sn-lyrics", `sn-lyrics--${variant}`, className)} aria-label={label ?? messages.lyrics}>
+    <section
+      data-slot="lyrics"
+      {...rest}
+      className={cx("sn-lyrics", `sn-lyrics--${variant}`, className)}
+      aria-label={label ?? messages.lyrics}
+    >
       <ol className="sn-lyrics__list">
         {lines.map((line, index) => {
           const active = index === activeIndex;

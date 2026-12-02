@@ -1,9 +1,9 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type HTMLAttributes, type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "./DropOverlay.css";
 
-export interface DropOverlayProps {
+export interface DropOverlayProps extends Omit<HTMLAttributes<HTMLElement>, "onDrop" | "className"> {
   /** Arquivos soltos na janela, já filtrados por `accept`. */
   onDrop?: (files: File[]) => void;
   /** Extensões (`.zip`) ou tipos (`image/*`) aceitos. Sem ele, aceita tudo. */
@@ -46,6 +46,7 @@ export function DropOverlay({
   active,
   disabled = false,
   className,
+  ...rest
 }: DropOverlayProps) {
   const { messages } = useSonido();
   const [dragging, setDragging] = useState(false);
@@ -95,7 +96,12 @@ export function DropOverlay({
 
   const show = !disabled && (controlled ? active : dragging);
   return (
-    <div className={cx("sn-drop-overlay", show && "sn-drop-overlay--on", className)} aria-live="polite">
+    <div
+      data-slot="drop-overlay"
+      {...rest}
+      className={cx("sn-drop-overlay", show && "sn-drop-overlay--on", className)}
+      aria-live="polite"
+    >
       {show && (
         <div className="sn-drop-overlay__target">
           {icon && (

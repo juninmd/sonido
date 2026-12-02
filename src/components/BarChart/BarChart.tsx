@@ -46,6 +46,7 @@ export function BarChart({
   const max = Math.max(1, ...data.map((d) => d.value));
   return (
     <DataState
+      data-slot="bar-chart"
       loading={loading}
       error={error}
       onRetry={onRetry}

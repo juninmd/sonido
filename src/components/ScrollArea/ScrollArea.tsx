@@ -24,6 +24,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
 
   return (
     <div
+      data-slot="scroll-area"
       ref={mergeRefs(ref, local)}
       role="region"
       aria-label={label}

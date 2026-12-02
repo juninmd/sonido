@@ -35,7 +35,7 @@ export function DatePicker({
   const { locale, messages } = useSonido();
   const text = value ? new Intl.DateTimeFormat(locale, format).format(value) : "";
   return (
-    <div className={cx("sn-field", "sn-datepicker", error && "sn-field--error", className)}>
+    <div data-slot="date-picker" className={cx("sn-field", "sn-datepicker", error && "sn-field--error", className)}>
       <span id={`${id}-label`} className="sn-field__label">
         {label}
       </span>

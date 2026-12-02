@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type ReactNode, useMemo, useRef, useState } from "react";
+import { type HTMLAttributes, type KeyboardEvent, type ReactNode, useMemo, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./TreeView.css";
 
@@ -11,7 +11,7 @@ export interface TreeViewItem {
   children?: TreeViewItem[];
 }
 
-export interface TreeViewProps {
+export interface TreeViewProps extends Omit<HTMLAttributes<HTMLElement>, "onSelect" | "className"> {
   label: string;
   items: TreeViewItem[];
   selected?: string | null;
@@ -30,7 +30,15 @@ interface Flat {
 }
 
 /** Árvore (padrão tree ARIA): setas navegam e abrem/fecham, Home/End, digitar pula para o item. */
-export function TreeView({ label, items, selected = null, onSelect, defaultExpanded = [], className }: TreeViewProps) {
+export function TreeView({
+  label,
+  items,
+  selected = null,
+  onSelect,
+  defaultExpanded = [],
+  className,
+  ...rest
+}: TreeViewProps) {
   const [open, setOpen] = useState(() => new Set(defaultExpanded));
   const [focus, setFocus] = useState<string | null>(selected ?? items[0]?.id ?? null);
   const root = useRef<HTMLDivElement>(null);
@@ -87,7 +95,7 @@ export function TreeView({ label, items, selected = null, onSelect, defaultExpan
   };
 
   return (
-    <div ref={root} role="tree" aria-label={label} className={cx("sn-tree", className)}>
+    <div data-slot="tree-view" {...rest} ref={root} role="tree" aria-label={label} className={cx("sn-tree", className)}>
       {visible.map((f, idx) => {
         const hasKids = !!f.item.children?.length;
         const isOpen = open.has(f.item.id);

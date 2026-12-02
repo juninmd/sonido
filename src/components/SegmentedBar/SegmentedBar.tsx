@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, HTMLAttributes } from "react";
 import { cx } from "../../utils/cx";
 import { seriesTone, type Tone, toneVar } from "../../utils/tone";
 import { Legend } from "../Legend";
@@ -11,7 +11,7 @@ export interface Segment {
   tone?: Tone;
 }
 
-export interface SegmentedBarProps {
+export interface SegmentedBarProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   segments: Segment[];
   /** Título acessível; também vira a legenda da tabela oculta. */
   label: string;
@@ -36,6 +36,7 @@ export function SegmentedBar({
   minLabelShare = SEGMENT_LABEL_MIN_SHARE,
   legend = true,
   className,
+  ...rest
 }: SegmentedBarProps) {
   const blocks = segmentLayout(
     segments.map((s) => s.value),
@@ -43,7 +44,7 @@ export function SegmentedBar({
   );
   const tones = segments.map((s, i) => seriesTone(i, s.tone));
   return (
-    <figure className={cx("sn-segbar", className)}>
+    <figure data-slot="segmented-bar" {...rest} className={cx("sn-segbar", className)}>
       <div className="sn-segbar__track" aria-hidden>
         {blocks.map((b, i) => {
           const s = segments[b.index] as Segment;

@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type ReactNode, useRef } from "react";
+import { type HTMLAttributes, type KeyboardEvent, type ReactNode, useRef } from "react";
 import { cx } from "../../utils/cx";
 import "./Tabs.css";
 
@@ -9,7 +9,7 @@ export interface TabItem<K extends string> {
   badge?: ReactNode;
 }
 
-export interface TabsProps<K extends string> {
+export interface TabsProps<K extends string> extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {
   items: TabItem<K>[];
   value: K;
   onChange: (value: K) => void;
@@ -41,6 +41,7 @@ export function Tabs<K extends string>({
   idPrefix = "sn-tab",
   hasPanels = false,
   className,
+  ...rest
 }: TabsProps<K>) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const current = Math.max(
@@ -58,7 +59,14 @@ export function Tabs<K extends string>({
   };
 
   return (
-    <div role="tablist" aria-label={label} className={cx("sn-tabs", `sn-tabs--${variant}`, className)} onKeyDown={key}>
+    <div
+      data-slot="tabs"
+      {...rest}
+      role="tablist"
+      aria-label={label}
+      className={cx("sn-tabs", `sn-tabs--${variant}`, className)}
+      onKeyDown={key}
+    >
       {items.map((t, i) => {
         const selected = i === current;
         return (

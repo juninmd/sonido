@@ -54,7 +54,7 @@ export function FilterChips<K extends string>(props: FilterChipsProps<K>) {
       props.onChangeValues(next);
     };
     return (
-      <fieldset className={cx("sn-chips", className)}>
+      <fieldset data-slot="filter-chips" className={cx("sn-chips", className)}>
         <legend className="sn-visually-hidden">{label}</legend>
         {allLabel && (
           <ChipButton
@@ -79,7 +79,7 @@ export function FilterChips<K extends string>(props: FilterChipsProps<K>) {
     );
   }
   return (
-    <fieldset className={cx("sn-chips", className)}>
+    <fieldset data-slot="filter-chips" className={cx("sn-chips", className)}>
       <legend className="sn-visually-hidden">{label}</legend>
       {allLabel && (
         <ChipButton

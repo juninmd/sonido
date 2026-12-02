@@ -47,6 +47,7 @@ export const Text = /* @__PURE__ */ forwardRef<HTMLElement, TextProps>(function 
   const clamp = lines === undefined || Number.isNaN(lines) ? undefined : Math.min(6, Math.max(1, Math.round(lines)));
   return (
     <Tag
+      data-slot="text"
       ref={ref}
       className={cx("sn-text", className)}
       data-size={size}

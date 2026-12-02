@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { Button } from "../Button";
 import { useSonido } from "../SonidoProvider";
@@ -10,7 +10,7 @@ export interface CaptionCue {
   text: ReactNode;
 }
 
-export interface CaptionsProps {
+export interface CaptionsProps extends Omit<HTMLAttributes<HTMLElement>, "color" | "className"> {
   /** Falas em ordem de tempo. Só a de `activeIndex` aparece. */
   cues: CaptionCue[];
   /** Índice da fala a mostrar. Padrão: 0. */
@@ -49,6 +49,7 @@ export function Captions({
   captionsStyle,
   label,
   className,
+  ...rest
 }: CaptionsProps) {
   const { messages } = useSonido();
   const cue = cues[activeIndex];
@@ -56,6 +57,8 @@ export function Captions({
 
   return (
     <figure
+      data-slot="captions"
+      {...rest}
       className={cx("sn-captions", className)}
       aria-label={label ?? messages.captions}
       data-size={size}

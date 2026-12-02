@@ -1,9 +1,9 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, HTMLAttributes } from "react";
 import { Button } from "../Button";
 import { useSonido } from "../SonidoProvider";
 import { MuteIcon, VolumeIcon } from "./icons";
 
-export interface VideoVolumeProps {
+export interface VideoVolumeProps extends Omit<HTMLAttributes<HTMLElement>, "onVolumeChange"> {
   /** Volume efetivo, de 0 a 1 (zero quando mudo). */
   level: number;
   muted: boolean;
@@ -12,11 +12,11 @@ export interface VideoVolumeProps {
 }
 
 /** Mudo e barra de volume. Some no celular, onde o volume é o do aparelho (ver CSS). */
-export function VideoVolume({ level, muted, onVolumeChange, onMuteToggle }: VideoVolumeProps) {
+export function VideoVolume({ level, muted, onVolumeChange, onMuteToggle, ...rest }: VideoVolumeProps) {
   const { messages } = useSonido();
   const percent = Math.round(level * 100);
   return (
-    <div className="sn-video__volume">
+    <div data-slot="video-volume" {...rest} className="sn-video__volume">
       {onMuteToggle && (
         <Button
           variant="ghost"

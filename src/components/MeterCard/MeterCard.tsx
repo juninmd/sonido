@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import "./MeterCard.css";
 import { useSonido } from "../SonidoProvider";
@@ -18,7 +18,7 @@ export interface MeterRow {
   detail?: string;
 }
 
-export interface MeterCardProps {
+export interface MeterCardProps extends Omit<HTMLAttributes<HTMLElement>, "title" | "onClick" | "className"> {
   title: string;
   logo?: ReactNode;
   /** Leitura principal (0–100) desenhada no anel. */
@@ -36,7 +36,17 @@ export interface MeterCardProps {
 export const meterStatus = (pct: number): MeterStatus => (pct >= 90 ? "crit" : pct >= 75 ? "warn" : "ok");
 
 /** Cartão de consumo/cota (ai-session-monitor): anel, barras por janela, selo de renovação e alerta pulsante. */
-export function MeterCard({ title, logo, pct, rows = [], note, index = 0, onClick, className }: MeterCardProps) {
+export function MeterCard({
+  title,
+  logo,
+  pct,
+  rows = [],
+  note,
+  index = 0,
+  onClick,
+  className,
+  ...rest
+}: MeterCardProps) {
   const { messages: msg } = useSonido();
   const word = (st: MeterStatus) => (st === "crit" ? msg.statusCrit : st === "warn" ? msg.statusWarn : null);
   const status = meterStatus(pct);
@@ -44,6 +54,8 @@ export function MeterCard({ title, logo, pct, rows = [], note, index = 0, onClic
   const c = 2 * Math.PI * r;
   return (
     <button
+      data-slot="meter-card"
+      {...rest}
       type="button"
       className={cx("sn-meter", className)}
       data-status={status}

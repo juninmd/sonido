@@ -1,4 +1,4 @@
-import { type ReactNode, useId, useState } from "react";
+import { type HTMLAttributes, type ReactNode, useId, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./Accordion.css";
 
@@ -8,7 +8,7 @@ export interface AccordionItem {
   content: ReactNode;
 }
 
-export interface AccordionProps {
+export interface AccordionProps extends Omit<HTMLAttributes<HTMLElement>, "onToggle" | "className"> {
   items: AccordionItem[];
   /** Permite várias abertas ao mesmo tempo. */
   multiple?: boolean;
@@ -28,6 +28,7 @@ export function Accordion({
   onToggle,
   headingAs: Heading = "h3",
   className,
+  ...rest
 }: AccordionProps) {
   const [open, setOpen] = useState<string[]>(defaultOpen);
   const base = useId();
@@ -37,7 +38,7 @@ export function Accordion({
     onToggle?.(k, !wasOpen);
   };
   return (
-    <div className={cx("sn-accordion", className)}>
+    <div data-slot="accordion" {...rest} className={cx("sn-accordion", className)}>
       {items.map((it) => {
         const isOpen = open.includes(it.key);
         const id = `${base}-${it.key}`;

@@ -85,6 +85,7 @@ function CardRoot({
   return createElement(
     as as ElementType,
     {
+      "data-slot": "card",
       ...rest,
       ref,
       className: cx(
@@ -104,19 +105,19 @@ function CardRoot({
 }
 
 export function CardHeader({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cx("sn-card__header", className)} {...rest} />;
+  return <div data-slot="card-header" className={cx("sn-card__header", className)} {...rest} />;
 }
 export function CardTitle({ className, ...rest }: HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={cx("sn-card__title", className)} {...rest} />;
+  return <h3 data-slot="card-title" className={cx("sn-card__title", className)} {...rest} />;
 }
 export function CardBody({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cx("sn-card__body", className)} {...rest} />;
+  return <div data-slot="card-body" className={cx("sn-card__body", className)} {...rest} />;
 }
 export function CardFooter({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cx("sn-card__footer", className)} {...rest} />;
+  return <div data-slot="card-footer" className={cx("sn-card__footer", className)} {...rest} />;
 }
 export function CardDescription({ className, ...rest }: HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cx("sn-card__desc", className)} {...rest} />;
+  return <p data-slot="card-description" className={cx("sn-card__desc", className)} {...rest} />;
 }
 export interface CardMediaProps extends HTMLAttributes<HTMLDivElement> {
   /** Imagem de capa. Sem `src`, mostra o gradiente de assinatura do tema. */
@@ -128,7 +129,7 @@ export interface CardMediaProps extends HTMLAttributes<HTMLDivElement> {
 }
 export function CardMedia({ src, alt = "", height = 120, className, style, children, ...rest }: CardMediaProps) {
   return (
-    <div className={cx("sn-card__media", className)} style={{ height, ...style }} {...rest}>
+    <div data-slot="card-media" className={cx("sn-card__media", className)} style={{ height, ...style }} {...rest}>
       {src ? <img src={src} alt={alt} /> : children}
     </div>
   );

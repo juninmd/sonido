@@ -27,7 +27,7 @@ export function ImageGallery({
 
   return (
     <>
-      <ul className={cx("sn-gallery", className)} aria-label={label}>
+      <ul data-slot="image-gallery" className={cx("sn-gallery", className)} aria-label={label}>
         {images.map((image, i) => (
           <li key={image.url}>
             <button

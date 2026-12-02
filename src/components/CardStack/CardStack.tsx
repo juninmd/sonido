@@ -1,5 +1,6 @@
 import {
   type CSSProperties,
+  type HTMLAttributes,
   type KeyboardEvent,
   type PointerEvent,
   type ReactNode,
@@ -15,7 +16,7 @@ import "./CardStack.css";
 
 export type CardDecision = "save" | "skip";
 
-export interface CardStackProps<T> {
+export interface CardStackProps<T> extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   items: T[];
   /** Conteúdo do cartão. */
   renderItem: (item: T) => ReactNode;
@@ -52,6 +53,7 @@ export function CardStack<T>({
   saveLabel,
   skipLabel,
   className,
+  ...rest
 }: CardStackProps<T>) {
   const { messages } = useSonido();
   const reduced = useReducedMotion();
@@ -65,7 +67,7 @@ export function CardStack<T>({
   const undoRef = useRef<HTMLButtonElement>(null);
   const hintId = useId();
 
-  const rest = items.slice(pos, pos + 3);
+  const stack = items.slice(pos, pos + 3);
   const top = items[pos];
 
   const decide = (d: CardDecision) => {
@@ -121,10 +123,10 @@ export function CardStack<T>({
   const skip = skipLabel ?? messages.cardSkip;
 
   return (
-    <div className={cx("sn-cardstack", className)}>
+    <div data-slot="card-stack" {...rest} className={cx("sn-cardstack", className)}>
       <div className="sn-cardstack__deck" role="group" aria-label={label} aria-describedby={hintId}>
-        {rest.length === 0 && <div className="sn-cardstack__empty">{empty ?? messages.cardsDone}</div>}
-        {rest
+        {stack.length === 0 && <div className="sn-cardstack__empty">{empty ?? messages.cardsDone}</div>}
+        {stack
           .map((item, depth) => {
             const isTop = depth === 0;
             const tone = getTone?.(item);

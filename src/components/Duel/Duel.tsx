@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { Avatar } from "../Avatar";
 import "./Duel.css";
@@ -13,7 +13,7 @@ export interface Duelist {
   color?: string;
 }
 
-export interface DuelProps {
+export interface DuelProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   a: Duelist;
   b: Duelist;
   /** Texto do placar quando há líder. */
@@ -31,7 +31,7 @@ const Crown = () => (
 );
 
 /** Placar de duelo (treta-aovivo / eleicoes-radar): VS, coroa que cai e balança no líder, anel dourado que brilha. */
-export function Duel({ a, b, leadLabel: leadLabelProp, className }: DuelProps) {
+export function Duel({ a, b, leadLabel: leadLabelProp, className, ...rest }: DuelProps) {
   const { messages: msg } = useSonido();
   const leadLabel = leadLabelProp ?? msg.leading;
   const lead = a.score === b.score ? null : a.score > b.score ? a.id : b.id;
@@ -53,7 +53,7 @@ export function Duel({ a, b, leadLabel: leadLabelProp, className }: DuelProps) {
     </div>
   );
   return (
-    <div className={cx("sn-duel", className)} role="group" aria-label={msg.duel}>
+    <div data-slot="duel" {...rest} className={cx("sn-duel", className)} role="group" aria-label={msg.duel}>
       <span className="sn-visually-hidden" aria-live="polite">
         {lead === null ? msg.tie : msg.wins(lead === a.id ? a.name : b.name, margin)}
       </span>

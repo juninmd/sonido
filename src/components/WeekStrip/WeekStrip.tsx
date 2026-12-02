@@ -1,10 +1,10 @@
-import { type CSSProperties, type KeyboardEvent, useRef, useState } from "react";
+import { type CSSProperties, type HTMLAttributes, type KeyboardEvent, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import { localIsoDate, rovingIndex, type WeekDay, weekDays } from "./weekDays";
 import "./WeekStrip.css";
 
-export interface WeekStripProps {
+export interface WeekStripProps extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {
   /** Dia escolhido (`AAAA-MM-DD`) ou `null`. */
   value: string | null;
   /** Recebe o dia clicado; clicar no dia já escolhido envia `null` quando `deselectable`. */
@@ -49,6 +49,7 @@ export function WeekStrip({
   todayLabel: todayLabelProp,
   dayLabel,
   className,
+  ...rest
 }: WeekStripProps) {
   const { locale: ctxLocale, messages } = useSonido();
   const locale = localeProp ?? ctxLocale;
@@ -76,6 +77,8 @@ export function WeekStrip({
 
   return (
     <div
+      data-slot="week-strip"
+      {...rest}
       role="group"
       aria-label={label}
       className={cx("sn-week", className)}

@@ -21,7 +21,7 @@ export function Breadcrumb({
   const { messages: msg } = useSonido();
   const label = labelProp ?? msg.breadcrumb;
   return (
-    <nav aria-label={label} className={cx("sn-breadcrumb", className)}>
+    <nav data-slot="breadcrumb" aria-label={label} className={cx("sn-breadcrumb", className)}>
       <ol>
         {items.map((c, i) => {
           const last = i === items.length - 1;

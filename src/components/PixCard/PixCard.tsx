@@ -26,7 +26,7 @@ export function PixCard({ title: titleProp, qr, onCopy, className, pixKey, ...re
   const payload = pixPayload(pix);
   const { state, copy } = useCopy(1800);
   return (
-    <section className={cx("sn-pix", className)} aria-label={title}>
+    <section data-slot="pix-card" className={cx("sn-pix", className)} aria-label={title}>
       <header className="sn-pix__head">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden className="sn-pix__logo">
           <path

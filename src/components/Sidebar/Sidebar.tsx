@@ -150,6 +150,7 @@ function SidebarRoot({ label, className, children, ...rest }: SidebarProps) {
   return (
     <>
       <aside
+        data-slot="sidebar"
         ref={ref}
         className={cx(
           "sn-sidebar",
@@ -183,7 +184,7 @@ const SidebarHeader = part("sn-sidebar__header");
 const SidebarFooter = part("sn-sidebar__footer");
 
 function SidebarContent({ className, ...rest }: HTMLAttributes<HTMLElement>) {
-  return <nav className={cx("sn-sidebar__content", className)} {...rest} />;
+  return <nav data-slot="sidebar-content" className={cx("sn-sidebar__content", className)} {...rest} />;
 }
 
 export interface SidebarGroupProps extends HTMLAttributes<HTMLDivElement> {
@@ -192,7 +193,7 @@ export interface SidebarGroupProps extends HTMLAttributes<HTMLDivElement> {
 }
 function SidebarGroup({ label, className, children, ...rest }: SidebarGroupProps) {
   return (
-    <div className={cx("sn-sidebar__group", className)} {...rest}>
+    <div data-slot="sidebar-group" className={cx("sn-sidebar__group", className)} {...rest}>
       {label && <div className="sn-sidebar__group-label">{label}</div>}
       {children}
     </div>
@@ -224,13 +225,17 @@ function SidebarItem({ icon, badge, active, asChild, children, className, title,
   };
   if (asChild) {
     return (
-      <Slot {...(rest as HTMLAttributes<HTMLElement>)} {...(props as HTMLAttributes<HTMLElement>)}>
+      <Slot
+        data-slot="sidebar-item"
+        {...(rest as HTMLAttributes<HTMLElement>)}
+        {...(props as HTMLAttributes<HTMLElement>)}
+      >
         {children}
       </Slot>
     );
   }
   return (
-    <a {...rest} {...props}>
+    <a data-slot="sidebar-item" {...rest} {...props}>
       {icon && <span className="sn-sidebar__icon">{icon}</span>}
       <span className="sn-sidebar__label">{children}</span>
       {badge != null && <span className="sn-sidebar__badge">{badge}</span>}
@@ -248,6 +253,7 @@ function SidebarTrigger({
   const { messages } = useSonido();
   return (
     <button
+      data-slot="sidebar-trigger"
       type="button"
       className={cx("sn-sidebar__trigger", className)}
       aria-label={messages.toggleSidebar}
@@ -267,7 +273,7 @@ function SidebarTrigger({
 
 /** Área de conteúdo ao lado da barra. */
 function SidebarInset({ className, ...rest }: HTMLAttributes<HTMLElement>) {
-  return <main className={cx("sn-sidebar-inset", className)} {...rest} />;
+  return <main data-slot="sidebar-inset" className={cx("sn-sidebar-inset", className)} {...rest} />;
 }
 
 /**

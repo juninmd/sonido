@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type HTMLAttributes, type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./RadialMenu.css";
 import { useSonido } from "../SonidoProvider";
@@ -12,7 +12,7 @@ export interface RadialItem {
   onSelect: () => void;
 }
 
-export interface RadialMenuProps {
+export interface RadialMenuProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   items: RadialItem[];
   open: boolean;
   onClose: () => void;
@@ -27,7 +27,16 @@ export interface RadialMenuProps {
  * Menu radial do mika (NeuralWheel): nós de vidro num círculo, ligados ao centro por linhas finas,
  * entrada em mola girando. Setas giram o foco, Enter escolhe, Esc fecha.
  */
-export function RadialMenu({ items, open, onClose, hub, radius = 120, label: labelProp, className }: RadialMenuProps) {
+export function RadialMenu({
+  items,
+  open,
+  onClose,
+  hub,
+  radius = 120,
+  label: labelProp,
+  className,
+  ...rest
+}: RadialMenuProps) {
   const { messages: msg } = useSonido();
   const label = labelProp ?? msg.quickActions;
   const [focus, setFocus] = useState(0);
@@ -39,6 +48,8 @@ export function RadialMenu({ items, open, onClose, hub, radius = 120, label: lab
   const c = size / 2;
   return (
     <div
+      data-slot="radial-menu"
+      {...rest}
       className={cx("sn-radial", className)}
       style={{ "--sn-rad-size": `${size}px` } as CSSProperties}
       data-open={open || undefined}

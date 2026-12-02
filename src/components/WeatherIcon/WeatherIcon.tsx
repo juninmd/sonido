@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactElement } from "react";
+import type { CSSProperties, ReactElement, SVGAttributes } from "react";
 import { cx } from "../../utils/cx";
 import type { WeatherCondition } from "../WeatherSky/sky";
 import "./WeatherIcon.css";
@@ -56,7 +56,7 @@ const drop = (x: number, delay: string) => (
   />
 );
 
-export interface WeatherIconProps {
+export interface WeatherIconProps extends Omit<SVGAttributes<SVGSVGElement>, "className"> {
   condition: WeatherCondition;
   night?: boolean;
   size?: number;
@@ -66,7 +66,7 @@ export interface WeatherIconProps {
 }
 
 /** Condição do tempo como uma pequena cena animada (canto-widget). `night` troca o sol pela lua. */
-export function WeatherIcon({ condition, night = false, size = 32, label, className }: WeatherIconProps) {
+export function WeatherIcon({ condition, night = false, size = 32, label, className, ...rest }: WeatherIconProps) {
   const sky = night ? <Moon x={26} y={24} /> : <Sun x={26} y={24} r={8} />;
   let art: ReactElement;
   switch (condition) {
@@ -143,6 +143,8 @@ export function WeatherIcon({ condition, night = false, size = 32, label, classN
   }
   return (
     <svg
+      data-slot="weather-icon"
+      {...rest}
       viewBox="0 0 64 64"
       width={size}
       height={size}

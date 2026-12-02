@@ -1,8 +1,8 @@
-import { type ReactNode, useEffect, useRef } from "react";
+import { type HTMLAttributes, type ReactNode, useEffect, useRef } from "react";
 import { cx } from "../../utils/cx";
 import "./SpeechBubble.css";
 
-export interface SpeechBubbleProps {
+export interface SpeechBubbleProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   /** Texto (pode crescer enquanto chega). */
   text: string;
   /** Chegando aos pedaços: só o trecho novo aparece em fade. */
@@ -27,6 +27,7 @@ export function SpeechBubble({
   footer,
   maxWidth = 340,
   className,
+  ...rest
 }: SpeechBubbleProps) {
   const shown = useRef(0);
   const prev = shown.current;
@@ -36,6 +37,8 @@ export function SpeechBubble({
   const split = streaming && prev > 0 && prev < text.length ? prev : text.length;
   return (
     <div
+      data-slot="speech-bubble"
+      {...rest}
       className={cx("sn-speech", className)}
       data-tail={tail}
       style={{ maxWidth, ...(accent ? { "--sn-sp-accent": accent } : {}) } as React.CSSProperties}

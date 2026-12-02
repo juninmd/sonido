@@ -1,9 +1,9 @@
-import { type CSSProperties, type ReactNode, useEffect, useRef } from "react";
+import { type CSSProperties, type HTMLAttributes, type ReactNode, useEffect, useRef } from "react";
 import { cx } from "../../utils/cx";
 import { useReducedMotion } from "../../utils/useReducedMotion";
 import "./BrandReveal.css";
 
-export interface BrandRevealProps {
+export interface BrandRevealProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   /** A marca (letra, svg ou imagem). Fica oculta para leitor de tela; o nome vem de `label`. */
   mark: ReactNode;
   /** Nome da marca para leitor de tela. */
@@ -31,6 +31,7 @@ export function BrandReveal({
   playKey = 0,
   onDone,
   className,
+  ...rest
 }: BrandRevealProps) {
   const reduced = useReducedMotion();
   const done = useRef(onDone);
@@ -48,6 +49,8 @@ export function BrandReveal({
 
   return (
     <div
+      data-slot="brand-reveal"
+      {...rest}
       key={playKey}
       role="img"
       aria-label={label}

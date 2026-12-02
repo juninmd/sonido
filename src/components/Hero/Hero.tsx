@@ -1,10 +1,10 @@
-import { type ReactNode, useRef } from "react";
+import { type HTMLAttributes, type ReactNode, useRef } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import { type StickyOffset, useHeroCollapse } from "./collapse";
 import "./Hero.css";
 
-export interface HeroProps {
+export interface HeroProps extends Omit<HTMLAttributes<HTMLElement>, "title" | "children" | "className"> {
   title: string;
   /** Linha de metadados (gênero, ano, horas…). */
   meta?: ReactNode;
@@ -71,6 +71,7 @@ export function Hero({
   stickyOffset,
   titleAs: Title = "h1",
   className,
+  ...rest
 }: HeroProps) {
   const root = useRef<HTMLElement>(null);
   const collapsed = useHeroCollapse(root, collapsible, collapsedHeight, stickyOffset);
@@ -146,6 +147,8 @@ export function Hero({
   );
   return (
     <section
+      data-slot="hero"
+      {...rest}
       ref={root}
       className={cx("sn-hero", collapsible && "sn-hero--collapsible", collapsed && "sn-hero--collapsed", className)}
     >

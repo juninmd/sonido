@@ -1,4 +1,4 @@
-import { type CSSProperties, useId } from "react";
+import { type CSSProperties, type HTMLAttributes, useId } from "react";
 import { cx } from "../../utils/cx";
 import "./RouteMap.css";
 import { useSonido } from "../SonidoProvider";
@@ -18,7 +18,7 @@ export interface MapPin {
   kind?: "home" | "work" | "incident" | "place";
 }
 
-export interface RouteMapProps {
+export interface RouteMapProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   segments: RouteSegment[];
   /** Onde você está: ponto com anel pulsante. */
   me?: [number, number];
@@ -49,6 +49,7 @@ export function RouteMap({
   label: labelProp,
   height = 220,
   className,
+  ...rest
 }: RouteMapProps) {
   const { messages: msg } = useSonido();
   const label = labelProp ?? msg.route;
@@ -63,7 +64,7 @@ export function RouteMap({
   };
   const activeTraffic = (["free", "slow", "jam", "stop"] as const).filter((t) => segments.some((s) => s.traffic === t));
   return (
-    <figure className={cx("sn-map", className)} style={{ height }} aria-label={label}>
+    <figure data-slot="route-map" {...rest} className={cx("sn-map", className)} style={{ height }} aria-label={label}>
       <svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid meet" overflow="visible" role="group" aria-label={label}>
         <defs>
           <pattern id={`g${gid}`} width="8" height="8" patternUnits="userSpaceOnUse">
@@ -143,7 +144,7 @@ export function RouteMap({
   );
 }
 
-export interface TrafficGaugeProps {
+export interface TrafficGaugeProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   /** Minutos de atraso sobre o normal. */
   delay: number;
   /** Tempo total, ex.: "32 min". */
@@ -153,7 +154,7 @@ export interface TrafficGaugeProps {
 }
 
 /** Medidor de trânsito: arco que varre e muda de cor conforme o atraso (map-gauge). */
-export function TrafficGauge({ delay, eta, label: labelProp, className }: TrafficGaugeProps) {
+export function TrafficGauge({ delay, eta, label: labelProp, className, ...rest }: TrafficGaugeProps) {
   const { messages: msg } = useSonido();
   const label = labelProp ?? msg.traffic;
   const traffic: Traffic = delay < 3 ? "free" : delay < 8 ? "slow" : delay < 15 ? "jam" : "stop";
@@ -161,6 +162,8 @@ export function TrafficGauge({ delay, eta, label: labelProp, className }: Traffi
   const arc = 2 * Math.PI * 26 * 0.75;
   return (
     <div
+      data-slot="traffic-gauge"
+      {...rest}
       className={cx("sn-gauge", className)}
       data-traffic={traffic}
       role="meter"

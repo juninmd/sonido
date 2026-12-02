@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { type HTMLAttributes, type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "./FloatingHeader.css";
@@ -10,7 +10,7 @@ export interface HeaderLink {
   current?: boolean;
 }
 
-export interface FloatingHeaderProps {
+export interface FloatingHeaderProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   /** Marca à esquerda (logo e nome). */
   brand: ReactNode;
   /** Link da marca. Padrão: "/". */
@@ -40,6 +40,7 @@ export function FloatingHeader({
   sticky,
   label,
   className,
+  ...rest
 }: FloatingHeaderProps) {
   const { messages } = useSonido();
   const [open, setOpen] = useState(false);
@@ -67,7 +68,13 @@ export function FloatingHeader({
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: Esc fecha o menu compacto a partir de qualquer item dele.
-    <div ref={root} className={cx("sn-fheader", sticky && "sn-fheader--sticky", className)} onKeyDown={onKey}>
+    <div
+      data-slot="floating-header"
+      {...rest}
+      ref={root}
+      className={cx("sn-fheader", sticky && "sn-fheader--sticky", className)}
+      onKeyDown={onKey}
+    >
       <nav className="sn-fheader__bar" aria-label={label ?? messages.mainNav}>
         <a className="sn-fheader__brand" href={brandHref}>
           {brand}

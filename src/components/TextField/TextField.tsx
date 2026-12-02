@@ -51,7 +51,10 @@ export function TextField(props: TextFieldProps) {
     className: "sn-field__control",
   };
   return (
-    <div className={cx("sn-field", compact && "sn-field--compact", error && "sn-field--error", className)}>
+    <div
+      data-slot="text-field"
+      className={cx("sn-field", compact && "sn-field--compact", error && "sn-field--error", className)}
+    >
       <label htmlFor={id} className={hideLabel ? "sn-visually-hidden" : "sn-field__label"}>
         {label}
       </label>

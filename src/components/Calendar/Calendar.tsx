@@ -1,9 +1,9 @@
-import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
+import { type HTMLAttributes, type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "./Calendar.css";
 
-export interface CalendarProps {
+export interface CalendarProps extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "autoFocus" | "className"> {
   value: Date | null;
   onChange: (date: Date) => void;
   min?: Date;
@@ -38,6 +38,7 @@ export function Calendar({
   weekStartsOn = 0,
   autoFocus,
   className,
+  ...rest
 }: CalendarProps) {
   const { locale, messages } = useSonido();
   const [focus, setFocus] = useState(() => startOfDay(value ?? new Date()));
@@ -94,7 +95,7 @@ export function Calendar({
   };
 
   return (
-    <div className={cx("sn-calendar", className)}>
+    <div data-slot="calendar" {...rest} className={cx("sn-calendar", className)}>
       <div className="sn-calendar__head">
         <button
           type="button"

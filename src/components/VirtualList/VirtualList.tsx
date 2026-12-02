@@ -64,6 +64,7 @@ export function VirtualList<T>({
   }
   return (
     <DataState
+      data-slot="virtual-list"
       loading={loading}
       error={error}
       onRetry={onRetry}
