@@ -275,6 +275,7 @@ h1.sn-blk-h {
   flex: 1 1 260px;
 }
 .sn-blk-person {
+  min-width: 8.5rem;
   max-width: 16rem;
   display: flex;
   gap: var(--sn-space-3);
