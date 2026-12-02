@@ -2,6 +2,18 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.43.0](https://github.com/juninmd/sonido/compare/v2.42.1...v2.43.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* **mcp:** ensure get_tailwind_setup resolves bridge CSS before full build ([d31425f](https://github.com/juninmd/sonido/commit/d31425f165be2e98dc0fbc852af41d0097355bf5))
+
+
+### Features
+
+* **llm:** 100% component docs, richer registry, MCP v2 tools/prompts and docs sync ([d91eae8](https://github.com/juninmd/sonido/commit/d91eae81d7407681e81cce8fbf53977190ba85c1))
+
 ## [2.42.1](https://github.com/juninmd/sonido/compare/v2.42.0...v2.42.1) (2026-12-02)
 
 
