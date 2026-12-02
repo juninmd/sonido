@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.40.1](https://github.com/juninmd/sonido/compare/v2.40.0...v2.40.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **tokens:** darken light-theme aqua to pass AA on hover surfaces ([04a64a6](https://github.com/juninmd/sonido/commit/04a64a69f5c47cc567e196db9958b7b93b6243da)), closes [#0b766c](https://github.com/juninmd/sonido/issues/0b766c) [#09685f](https://github.com/juninmd/sonido/issues/09685f)
+
 # [2.40.0](https://github.com/juninmd/sonido/compare/v2.39.0...v2.40.0) (2026-12-02)
 
 
