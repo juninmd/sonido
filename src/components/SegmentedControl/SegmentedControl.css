@@ -62,8 +62,10 @@
   padding-inline: var(--sn-space-3);
   font-size: var(--sn-text-xs);
 }
-.sn-segmented__option:hover {
-  color: var(--sn-color-text);
+@media (hover: hover) {
+  .sn-segmented__option:hover {
+    color: var(--sn-color-text);
+  }
 }
 .sn-segmented__option[aria-checked="true"] {
   color: var(--sn-color-text);

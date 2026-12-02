@@ -117,23 +117,29 @@
   .sn-m-raise {
     transition: transform 200ms var(--sn-ease);
   }
-  .sn-m-raise:hover {
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    .sn-m-raise:hover {
+      transform: translateY(-2px);
+    }
   }
   .sn-m-lift {
     transition: transform 200ms var(--sn-ease);
   }
-  .sn-m-lift:hover {
-    transform: translateX(2px);
+  @media (hover: hover) {
+    .sn-m-lift:hover {
+      transform: translateX(2px);
+    }
   }
   .sn-m-tilt {
     transition:
       transform 220ms var(--sn-ease),
       box-shadow 220ms var(--sn-ease);
   }
-  .sn-m-tilt:hover {
-    transform: perspective(300px) rotateY(-12deg) translateY(-1px) scale(1.04);
-    box-shadow: 0 6px 14px rgb(0 0 0 / 0.35);
+  @media (hover: hover) {
+    .sn-m-tilt:hover {
+      transform: perspective(300px) rotateY(-12deg) translateY(-1px) scale(1.04);
+      box-shadow: 0 6px 14px rgb(0 0 0 / 0.35);
+    }
   }
   .sn-m-shimmer {
     background-image: linear-gradient(
@@ -155,7 +161,7 @@
       border-color 350ms ease,
       color 350ms ease,
       fill 350ms ease,
-      stroke 350ms ease !important;
+      /* sonido-lint-ignore: a troca de tema vence qualquer transition do componente */ stroke 350ms ease !important;
   }
 }
 
@@ -163,6 +169,7 @@
 :root[data-paused] *,
 :root[data-paused] *::before,
 :root[data-paused] *::after {
+  /* sonido-lint-ignore: pausa global vence qualquer animação */
   animation-play-state: paused !important;
 }
 

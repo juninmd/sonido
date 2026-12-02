@@ -43,8 +43,10 @@
     background var(--sn-dur) var(--sn-ease),
     color var(--sn-dur) var(--sn-ease);
 }
-.sn-copyfield__btn:hover {
-  background: var(--sn-color-surface-hover);
+@media (hover: hover) {
+  .sn-copyfield__btn:hover {
+    background: var(--sn-color-surface-hover);
+  }
 }
 .sn-copyfield__btn svg {
   fill: none;

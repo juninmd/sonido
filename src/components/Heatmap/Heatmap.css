@@ -30,9 +30,11 @@
   background: color-mix(in srgb, var(--sn-color-text) 7%, transparent);
   transition: background-color var(--sn-dur-fast);
 }
-.sn-heat__cell:hover {
-  outline: 2px solid var(--sn-color-text);
-  outline-offset: -1px;
+@media (hover: hover) {
+  .sn-heat__cell:hover {
+    outline: 2px solid var(--sn-color-text);
+    outline-offset: -1px;
+  }
 }
 [data-l="1"]:is(.sn-heat__cell, .sn-heat__legend i) {
   background: color-mix(in srgb, var(--sn-heat) 24%, var(--sn-color-surface));

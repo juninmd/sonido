@@ -53,8 +53,10 @@
     box-shadow var(--sn-dur) var(--sn-ease),
     transform var(--sn-dur) var(--sn-ease);
 }
-.sn-radio-group--cards .sn-radio:hover {
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .sn-radio-group--cards .sn-radio:hover {
+    transform: translateY(-2px);
+  }
 }
 .sn-radio-group--cards .sn-radio[data-checked] {
   border-color: var(--sn-color-accent);

@@ -55,8 +55,10 @@
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
-.sn-calendar__day:hover:not(:disabled) {
-  background: var(--sn-color-surface-hover);
+@media (hover: hover) {
+  .sn-calendar__day:hover:not(:disabled) {
+    background: var(--sn-color-surface-hover);
+  }
 }
 .sn-calendar__day:focus-visible {
   outline: none;

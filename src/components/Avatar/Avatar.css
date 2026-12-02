@@ -64,9 +64,11 @@
 .sn-avatar-group > *:first-child {
   margin-inline-start: 0;
 }
-.sn-avatar-group > *:hover {
-  transform: translateY(-3px);
-  z-index: 1;
+@media (hover: hover) {
+  .sn-avatar-group > *:hover {
+    transform: translateY(-3px);
+    z-index: 1;
+  }
 }
 .sn-avatar-group__more {
   display: grid;

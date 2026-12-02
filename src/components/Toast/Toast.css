@@ -152,8 +152,10 @@
   font-size: var(--sn-text-lg);
   cursor: pointer;
 }
-.sn-toast__close:hover {
-  background: var(--sn-color-surface-hover);
+@media (hover: hover) {
+  .sn-toast__close:hover {
+    background: var(--sn-color-surface-hover);
+  }
 }
 @keyframes sn-toast-in {
   from {
@@ -172,6 +174,7 @@
   transform-origin: left;
   animation: sn-toast-drain linear forwards;
 }
+/* sonido-lint-ignore: :is() junta hover e foco; no toque o foco continua valendo */
 .sn-toast:is(:hover, :focus-within) .sn-toast__drain {
   animation-play-state: paused;
 }

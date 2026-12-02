@@ -19,10 +19,16 @@
 .sn-sunburst__slice--leaf {
   cursor: default;
 }
-.sn-sunburst__slice:hover,
 .sn-sunburst__slice:focus-visible {
   stroke: var(--sn-color-text);
   stroke-width: 2;
+}
+
+@media (hover: hover) {
+  .sn-sunburst__slice:hover {
+    stroke: var(--sn-color-text);
+    stroke-width: 2;
+  }
 }
 .sn-sunburst__center {
   position: absolute;

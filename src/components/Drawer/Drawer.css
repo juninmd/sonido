@@ -83,6 +83,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 0 var(--sn-space-5);
   touch-action: pan-y;
 }
@@ -102,6 +103,7 @@
     height: fit-content;
   }
   .sn-drawer--responsive .sn-drawer__panel {
+    /* sonido-lint-ignore: vence a altura inline da gaveta arrastável */
     height: auto !important;
     max-height: 85dvh;
     border-radius: var(--sn-radius-lg);

@@ -63,9 +63,11 @@
   font-size: var(--sn-text-md);
   cursor: pointer;
 }
-.sn-tray__remove:hover {
-  background: var(--sn-color-surface-hover);
-  color: var(--sn-color-text);
+@media (hover: hover) {
+  .sn-tray__remove:hover {
+    background: var(--sn-color-surface-hover);
+    color: var(--sn-color-text);
+  }
 }
 .sn-tray__empty {
   margin: 0;

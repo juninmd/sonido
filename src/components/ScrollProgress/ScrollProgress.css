@@ -8,9 +8,13 @@
 .sn-scrollprog__bar {
   height: 100%;
   background: var(--sn-color-accent);
+  transform-origin: left center;
+}
+[dir="rtl"] .sn-scrollprog__bar {
+  transform-origin: right center;
 }
 @media (prefers-reduced-motion: no-preference) {
   .sn-scrollprog__bar {
-    transition: width var(--sn-dur-fast) ease-out;
+    transition: transform var(--sn-dur-fast) ease-out;
   }
 }

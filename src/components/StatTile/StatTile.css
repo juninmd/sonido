@@ -61,8 +61,10 @@ button.sn-stattile {
     background var(--sn-dur-fast),
     scale var(--sn-dur-fast) var(--sn-ease);
 }
-button.sn-stattile:hover {
-  border-color: color-mix(in srgb, var(--sn-color-accent) 45%, transparent);
+@media (hover: hover) {
+  button.sn-stattile:hover {
+    border-color: color-mix(in srgb, var(--sn-color-accent) 45%, transparent);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   button.sn-stattile:active {

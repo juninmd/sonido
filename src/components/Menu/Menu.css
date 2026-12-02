@@ -15,15 +15,21 @@
   font: 600 var(--sn-text-sm) / 1 var(--sn-font);
   cursor: pointer;
 }
-.sn-menu__trigger:hover,
 .sn-menu__trigger[aria-expanded="true"] {
   background: var(--sn-color-surface-hover);
+}
+
+@media (hover: hover) {
+  .sn-menu__trigger:hover {
+    background: var(--sn-color-surface-hover);
+  }
 }
 .sn-menu__trigger:focus-visible {
   outline: none;
   box-shadow: var(--sn-ring);
 }
 .sn-menu__list {
+  overscroll-behavior: contain;
   position: absolute;
   top: calc(100% + 6px);
   z-index: 30;
@@ -56,7 +62,7 @@
   text-align: start;
   cursor: pointer;
 }
-.sn-menu__item:focus {
+.sn-menu__item:focus-visible {
   outline: none;
   background: var(--sn-gradient-soft);
 }

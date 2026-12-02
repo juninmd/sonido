@@ -25,9 +25,11 @@
     border-color var(--sn-dur) var(--sn-ease),
     transform var(--sn-dur-fast) var(--sn-ease);
 }
-.sn-chip:hover {
-  color: var(--sn-color-text);
-  background: var(--sn-color-surface-hover);
+@media (hover: hover) {
+  .sn-chip:hover {
+    color: var(--sn-color-text);
+    background: var(--sn-color-surface-hover);
+  }
 }
 .sn-chip:active {
   transform: scale(0.96);

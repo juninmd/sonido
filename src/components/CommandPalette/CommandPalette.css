@@ -48,6 +48,7 @@
 .sn-palette__list {
   max-height: min(56vh, 420px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding-bottom: var(--sn-space-2);
 }
 .sn-palette__group {

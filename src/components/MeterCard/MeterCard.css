@@ -161,16 +161,20 @@
     animation: sn-ring-draw 0.9s var(--sn-ease) both;
     animation-delay: calc(var(--i, 0) * 55ms + 120ms);
   }
-  .sn-meter:hover {
-    translate: 0 -2px;
-    box-shadow: var(--sn-shadow-lift);
+  @media (hover: hover) {
+    .sn-meter:hover {
+      translate: 0 -2px;
+      box-shadow: var(--sn-shadow-lift);
+    }
   }
   .sn-meter:active {
     scale: 0.98;
   }
-  .sn-meter:hover .sn-meter__ring {
-    scale: 1.15;
-    rotate: -6deg;
+  @media (hover: hover) {
+    .sn-meter:hover .sn-meter__ring {
+      scale: 1.15;
+      rotate: -6deg;
+    }
   }
   /* O ponto crítico emite um anel: o problema é visto antes de ser lido. */
   .sn-meter[data-status="crit"] .sn-meter__note > i {

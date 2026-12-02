@@ -63,8 +63,10 @@
 .sn-stacked__seg--cap {
   border-radius: var(--sn-radius-xs) var(--sn-radius-xs) 0 0;
 }
-.sn-stacked__seg:hover {
-  filter: brightness(1.15);
+@media (hover: hover) {
+  .sn-stacked__seg:hover {
+    filter: brightness(1.15);
+  }
 }
 .sn-stacked__total {
   margin-bottom: 3px;

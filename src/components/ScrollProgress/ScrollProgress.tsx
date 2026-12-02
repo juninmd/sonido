@@ -38,7 +38,7 @@ export function ScrollProgress({ label, showAfter = 5, className }: ScrollProgre
       aria-valuemax={100}
       aria-valuenow={Math.round(pct)}
     >
-      <div className="sn-scrollprog__bar" style={{ width: `${pct}%` }} />
+      <div className="sn-scrollprog__bar" style={{ transform: `scaleX(${pct / 100})` }} />
     </div>
   );
 }

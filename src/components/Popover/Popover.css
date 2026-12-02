@@ -1,4 +1,5 @@
 .sn-popover {
+  overscroll-behavior: contain;
   position: fixed;
   z-index: 1000;
   box-sizing: border-box;
