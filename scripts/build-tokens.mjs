@@ -212,12 +212,26 @@ export function buildDtcgStrict(themes) {
 
 const TW = [
   ["color-", "color-sn-"],
+  ["space-", "spacing-sn-"],
   ["radius", "radius-sn"],
   ["shadow-", "shadow-sn-"],
   ["font", "font-sn"],
   ["ease", "ease-sn"],
   ["text-", "text-sn-"],
+  ["container-", "container-sn-"],
+  ["blur", "blur-sn"],
+  ["z-", "z-sn-"],
 ];
+
+const EXTRA_THEME_LINES = [
+  "  --spacing-sn-gutter: var(--sn-gutter);",
+  "  --spacing-sn-card-pad: var(--sn-card-pad);",
+  "  --spacing-sn-control: var(--sn-control-h);",
+  "  --spacing-sn-hit: var(--sn-hit);",
+];
+
+const THEME_VARIANTS = ["aurora", "glass", "canto", "canto-claro", "dracula", "hueco-mundo"];
+
 export function buildTailwind(vars) {
   const lines = [];
   for (const name of Object.keys(vars)) {
@@ -225,13 +239,47 @@ export function buildTailwind(vars) {
     if (!hit) continue;
     lines.push(`  --${hit[1]}${name.slice(hit[0].length)}: var(--sn-${name});`);
   }
-  return `/* Sonido para Tailwind v4. Importe depois de "@juninmd/sonido/styles.css":
+  lines.push(...EXTRA_THEME_LINES);
+  const perTheme = THEME_VARIANTS.map(
+    (t) => `@custom-variant sn-theme-${t} (&:where([data-theme="${t}"], [data-theme="${t}"] *));`,
+  ).join("\n");
+  return `/* Sonido para Tailwind v4. Importe nesta ordem no CSS principal:
  *   @import "tailwindcss";
+ *   @import "@juninmd/sonido/styles.css";
  *   @import "@juninmd/sonido/tailwind.css";
- * Use: bg-sn-surface text-sn-text-dim border-sn-border rounded-sn shadow-sn-card font-sn-display.
- * As classes seguem o data-theme ativo, porque apontam para as variáveis --sn-*. */
+ * Utilitários (ex.: bg-sn-surface, p-sn-4, rounded-sn, shadow-sn-card, sn-focus-ring)
+ * preservam var(--sn-*) em runtime e reagem a data-theme e data-density. */
+@layer theme, base, sonido.tokens, sonido.base, sonido.components, sonido.motion, components, utilities;
+
 @theme inline {
 ${lines.join("\n")}
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, [data-theme="hueco-mundo"], [data-theme="hueco-mundo"] *, [data-theme="canto"], [data-theme="canto"] *, [data-theme="dracula"], [data-theme="dracula"] *, [data-theme="glass"], [data-theme="glass"] *, [data-theme="aurora"], [data-theme="aurora"] *, :root:not([data-theme="light"]):not([data-theme="canto-claro"]) *));
+@custom-variant sn-light (&:where([data-theme="light"], [data-theme="light"] *, [data-theme="canto-claro"], [data-theme="canto-claro"] *));
+@custom-variant sn-compact (&:where([data-density="compact"], [data-density="compact"] *));
+@custom-variant sn-spacious (&:where([data-density="spacious"], [data-density="spacious"] *));
+${perTheme}
+
+@utility sn-focus-ring {
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--sn-ring);
+  }
+}
+
+@utility sn-glass-surface {
+  background: var(--sn-glass);
+  backdrop-filter: blur(var(--sn-blur));
+  border: 1px solid var(--sn-glass-edge);
+}
+
+@utility sn-measure {
+  max-width: var(--sn-measure);
+}
+
+@utility sn-tabular {
+  font-variant-numeric: tabular-nums;
 }
 `;
 }
