@@ -1,10 +1,13 @@
-import { type InputHTMLAttributes, useId } from "react";
+import { type InputHTMLAttributes, useId, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./Switch.css";
 
 export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "onChange"> {
-  checked: boolean;
-  onChange: (checked: boolean) => void;
+  /** Controlado: passe `checked` e `onChange`. Sem `checked`, o estado fica interno. */
+  checked?: boolean;
+  /** Valor inicial no modo não controlado. */
+  defaultChecked?: boolean;
+  onChange?: (checked: boolean) => void;
   label: string;
   description?: string;
   /** Mensagem de erro: marca `aria-invalid` e entra em `aria-describedby`. */
@@ -12,8 +15,20 @@ export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
 }
 
 /** Interruptor liga/desliga sobre `<input type="checkbox" role="switch">`. */
-export function Switch({ checked, onChange, label, description, error, className, id, ...rest }: SwitchProps) {
+export function Switch({
+  checked,
+  defaultChecked = false,
+  onChange,
+  label,
+  description,
+  error,
+  className,
+  id,
+  ...rest
+}: SwitchProps) {
   const auto = useId();
+  const [inner, setInner] = useState(defaultChecked);
+  const on = checked ?? inner;
   const inputId = id ?? auto;
   const labelId = `${inputId}-label`;
   const descId = `${inputId}-desc`;
@@ -25,10 +40,13 @@ export function Switch({ checked, onChange, label, description, error, className
         id={inputId}
         type="checkbox"
         role="switch"
-        aria-checked={checked}
+        aria-checked={on}
         className="sn-switch__input"
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
+        checked={on}
+        onChange={(e) => {
+          if (checked === undefined) setInner(e.target.checked);
+          onChange?.(e.target.checked);
+        }}
         {...rest}
         aria-invalid={rest["aria-invalid"] ?? (error ? true : undefined)}
         aria-labelledby={rest["aria-labelledby"] ?? labelId}

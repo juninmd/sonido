@@ -9,6 +9,8 @@ interface Common {
   error?: string;
   /** Ícone à esquerda (só input). */
   icon?: ReactNode;
+  /** Ícone à direita (só input), decorativo. Para botão, use `action` ao lado do campo. */
+  iconEnd?: ReactNode;
   /** Versão compacta (32px) para uso em linha: tags, preços, contadores. */
   compact?: boolean;
   /** Esconde o rótulo visualmente; ele continua lido por leitores de tela. */
@@ -29,6 +31,7 @@ export function TextField(props: TextFieldProps) {
     hint,
     error,
     icon,
+    iconEnd,
     compact,
     hideLabel,
     className,
@@ -59,6 +62,11 @@ export function TextField(props: TextFieldProps) {
           </span>
         )}
         {multiline ? <textarea rows={3} {...shared} {...rest} /> : <input {...shared} {...rest} />}
+        {iconEnd && !multiline && (
+          <span className="sn-field__icon sn-field__icon--end" aria-hidden>
+            {iconEnd}
+          </span>
+        )}
       </div>
       {(error || hint) && (
         <p id={msgId} className="sn-field__msg">
