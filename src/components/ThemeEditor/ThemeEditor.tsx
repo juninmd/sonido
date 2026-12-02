@@ -29,7 +29,7 @@ export const THEME_BASES: Record<ThemeBase, { label: string; colors: Record<Colo
     colors: {
       accent: "#c81e45",
       "accent-2": "#5b3fd9",
-      aqua: "#0b766c",
+      aqua: "#09685f",
       gold: "#8f5c12",
       bg: "#f3f3f8",
       surface: "#ffffff",

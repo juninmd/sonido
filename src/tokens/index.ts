@@ -63,7 +63,7 @@ export const palette = {
     surface: "#ffffff",
     accent: "#c81e45",
     accent2: "#5b3fd9",
-    aqua: "#0b766c",
+    aqua: "#09685f",
     gold: "#8f5c12",
     text: "#14122b",
   },
