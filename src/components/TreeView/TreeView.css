@@ -17,8 +17,10 @@
   cursor: pointer;
   outline: none;
 }
-.sn-tree__item:hover {
-  background: var(--sn-color-surface-hover);
+@media (hover: hover) {
+  .sn-tree__item:hover {
+    background: var(--sn-color-surface-hover);
+  }
 }
 .sn-tree__item:focus-visible {
   box-shadow: var(--sn-ring);

@@ -12,10 +12,15 @@
 .sn-scroll-area--horizontal {
   overflow-y: hidden;
 }
-.sn-scroll-area:hover,
 .sn-scroll-area:focus-visible,
 .sn-scroll-area--active {
   --sn-scroll-thumb: color-mix(in srgb, var(--sn-color-text) 35%, transparent);
+}
+
+@media (hover: hover) {
+  .sn-scroll-area:hover {
+    --sn-scroll-thumb: color-mix(in srgb, var(--sn-color-text) 35%, transparent);
+  }
 }
 .sn-scroll-area::-webkit-scrollbar {
   width: 8px;

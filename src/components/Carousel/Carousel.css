@@ -54,8 +54,10 @@
     opacity var(--sn-dur) var(--sn-ease),
     transform var(--sn-dur-fast) var(--sn-ease);
 }
-.sn-carousel__btn:hover:not(:disabled) {
-  background: var(--sn-color-surface-hover);
+@media (hover: hover) {
+  .sn-carousel__btn:hover:not(:disabled) {
+    background: var(--sn-color-surface-hover);
+  }
 }
 .sn-carousel__btn:active:not(:disabled) {
   transform: scale(0.92);

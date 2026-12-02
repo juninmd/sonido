@@ -16,8 +16,10 @@
     background var(--sn-dur),
     scale var(--sn-dur-fast) var(--sn-ease);
 }
-.sn-togglecard:hover {
-  border-color: color-mix(in srgb, var(--sn-color-text) 25%, var(--sn-color-border));
+@media (hover: hover) {
+  .sn-togglecard:hover {
+    border-color: color-mix(in srgb, var(--sn-color-text) 25%, var(--sn-color-border));
+  }
 }
 .sn-togglecard[aria-pressed="true"] {
   border-color: color-mix(in srgb, var(--sn-color-accent) 45%, transparent);

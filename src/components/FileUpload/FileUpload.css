@@ -18,10 +18,16 @@
     border-color var(--sn-dur) var(--sn-ease),
     background var(--sn-dur) var(--sn-ease);
 }
-.sn-upload__zone:hover,
 .sn-upload__zone.is-over {
   border-color: var(--sn-color-accent-2);
   background: var(--sn-color-surface-hover);
+}
+
+@media (hover: hover) {
+  .sn-upload__zone:hover {
+    border-color: var(--sn-color-accent-2);
+    background: var(--sn-color-surface-hover);
+  }
 }
 .sn-upload__zone:has(input:focus-visible) {
   border-color: var(--sn-color-accent-2);
@@ -89,9 +95,11 @@
   color: var(--sn-color-text-dim);
   cursor: pointer;
 }
-.sn-upload__remove:hover {
-  background: var(--sn-color-surface-hover);
-  color: var(--sn-color-danger);
+@media (hover: hover) {
+  .sn-upload__remove:hover {
+    background: var(--sn-color-surface-hover);
+    color: var(--sn-color-danger);
+  }
 }
 .sn-upload__remove:focus-visible {
   outline: none;

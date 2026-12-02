@@ -1,0 +1,46 @@
+import { describe, expect, it } from "vitest";
+// @ts-expect-error módulo .mjs sem tipos
+import { lintCss, lintCssSource } from "../../scripts/css-rules.mjs";
+
+describe("anti-patterns de CSS", () => {
+  it("o CSS da biblioteca não tem nenhum", () => {
+    const found = lintCss("src").map(
+      (f: { rule: string; file: string; line: number }) => `${f.rule} ${f.file}:${f.line}`,
+    );
+    expect(found).toEqual([]);
+  });
+
+  it("pega hover sem guarda, !important, animação de layout, :focus e transition: all", () => {
+    const bad = `.a:hover { color: red; }
+.b { color: red !important; transition: all 1s; }
+.c { transition: width 1s; }
+.d:focus { outline: 0; }
+@keyframes k {
+  0% {
+    height: 1px;
+  }
+}`;
+    const rules = lintCssSource(bad, "x.css").map((f: { rule: string }) => f.rule);
+    expect(rules).toEqual([
+      "hover-unguarded",
+      "important",
+      "transition-all",
+      "layout-motion",
+      "focus-visible",
+      "layout-motion",
+    ]);
+  });
+
+  it("aceita hover guardado, :not(:focus) e exceção documentada", () => {
+    const ok = `@media (hover: hover) { .a:hover { color: red; } }
+.b:not(:focus, :disabled) {}
+/* sonido-lint-ignore: motivo */
+.c { color: red !important; }`;
+    expect(lintCssSource(ok, "x.css")).toEqual([]);
+  });
+
+  it("exige overscroll-behavior em camadas que rolam", () => {
+    const f = lintCssSource(".x { overflow-y: auto; }", "src/components/Drawer/Drawer.css");
+    expect(f.map((x: { rule: string }) => x.rule)).toEqual(["overscroll"]);
+  });
+});

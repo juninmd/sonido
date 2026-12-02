@@ -73,8 +73,10 @@
   color: var(--sn-color-text);
   font-variant-numeric: tabular-nums;
 }
-.sn-chart__item:hover .sn-chart__bar {
-  filter: brightness(1.15);
+@media (hover: hover) {
+  .sn-chart__item:hover .sn-chart__bar {
+    filter: brightness(1.15);
+  }
 }
 @keyframes sn-grow-y {
   from {
@@ -88,6 +90,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .sn-chart__bar {
+    /* sonido-lint-ignore: movimento reduzido vence o animation inline */
     animation: none !important;
   }
 }

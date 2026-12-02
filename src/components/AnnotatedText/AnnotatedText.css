@@ -16,8 +16,10 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.sn-annotated__word:hover {
-  background: color-mix(in srgb, var(--sn-color-accent) 14%, transparent);
+@media (hover: hover) {
+  .sn-annotated__word:hover {
+    background: color-mix(in srgb, var(--sn-color-accent) 14%, transparent);
+  }
 }
 .sn-annotated__word[aria-pressed="true"] {
   background: color-mix(in srgb, var(--sn-color-accent) 22%, transparent);

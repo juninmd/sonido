@@ -1,4 +1,5 @@
 .sn-dialog {
+  overscroll-behavior: contain;
   padding: 0;
   border: 0;
   background: transparent;

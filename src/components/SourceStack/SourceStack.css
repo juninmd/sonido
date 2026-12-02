@@ -23,8 +23,10 @@
   font-weight: 600;
   cursor: pointer;
 }
-.sn-srcstack__toggle:hover {
-  background: color-mix(in srgb, var(--sn-color-accent) 22%, transparent);
+@media (hover: hover) {
+  .sn-srcstack__toggle:hover {
+    background: color-mix(in srgb, var(--sn-color-accent) 22%, transparent);
+  }
 }
 .sn-srcstack__toggle:focus-visible {
   outline: 2px solid var(--sn-color-accent);
@@ -60,8 +62,10 @@
   color: var(--sn-color-text);
   text-decoration: none;
 }
-.sn-srcstack__list a:hover {
-  background: var(--sn-color-surface-hover);
+@media (hover: hover) {
+  .sn-srcstack__list a:hover {
+    background: var(--sn-color-surface-hover);
+  }
 }
 .sn-srcstack__list a:focus-visible {
   outline: 2px solid var(--sn-color-accent);

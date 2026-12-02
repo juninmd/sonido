@@ -23,8 +23,10 @@
     background-color var(--sn-dur-fast) var(--sn-ease),
     border-color var(--sn-dur-fast) var(--sn-ease);
 }
-.sn-week__day:hover {
-  background: var(--sn-color-surface-hover);
+@media (hover: hover) {
+  .sn-week__day:hover {
+    background: var(--sn-color-surface-hover);
+  }
 }
 .sn-week__day:focus-visible {
   outline: 2px solid var(--sn-color-accent-2);

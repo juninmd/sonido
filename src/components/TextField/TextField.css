@@ -37,12 +37,15 @@
     border-color var(--sn-dur) var(--sn-ease),
     box-shadow var(--sn-dur) var(--sn-ease);
 }
-.sn-field__control:hover:not(:focus, :disabled) {
-  border-color: color-mix(in oklab, var(--sn-color-border) 65%, var(--sn-color-text-dim));
+@media (hover: hover) {
+  .sn-field__control:hover:not(:focus, :disabled) {
+    border-color: color-mix(in oklab, var(--sn-color-border) 65%, var(--sn-color-text-dim));
+  }
 }
 .sn-field__control::placeholder {
   color: var(--sn-color-text-faint);
 }
+/* sonido-lint-ignore: campo de texto sempre casa :focus-visible; select no clique não */
 .sn-field__control:focus {
   border-color: var(--sn-color-accent-2);
   box-shadow: var(--sn-ring);
@@ -55,6 +58,7 @@
 .sn-field--error .sn-field__control {
   border-color: var(--sn-color-danger);
 }
+/* sonido-lint-ignore: idem */
 .sn-field--error .sn-field__control:focus {
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--sn-color-danger) 25%, transparent);
 }

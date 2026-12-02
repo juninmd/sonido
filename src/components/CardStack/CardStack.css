@@ -95,17 +95,21 @@
   font-weight: 600;
   cursor: pointer;
 }
-.sn-cardstack__btn:hover:not(:disabled) {
-  background: var(--sn-color-surface-hover);
+@media (hover: hover) {
+  .sn-cardstack__btn:hover:not(:disabled) {
+    background: var(--sn-color-surface-hover);
+  }
 }
 .sn-cardstack__btn--save {
   border-color: transparent;
   background: var(--sn-color-accent-solid);
   color: var(--sn-color-on-accent);
 }
-.sn-cardstack__btn--save:hover:not(:disabled) {
-  background: var(--sn-color-accent-solid);
-  filter: brightness(1.08);
+@media (hover: hover) {
+  .sn-cardstack__btn--save:hover:not(:disabled) {
+    background: var(--sn-color-accent-solid);
+    filter: brightness(1.08);
+  }
 }
 .sn-cardstack__btn--ghost {
   background: none;

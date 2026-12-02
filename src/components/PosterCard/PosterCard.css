@@ -33,11 +33,13 @@
   border-radius: inherit;
 }
 
-.sn-poster-card:is(a, button):hover .sn-poster-card__art {
-  transform: translateY(-2px);
-  box-shadow:
-    var(--sn-shadow-lift),
-    0 0 0 1px var(--sn-color-border);
+@media (hover: hover) {
+  .sn-poster-card:is(a, button):hover .sn-poster-card__art {
+    transform: translateY(-2px);
+    box-shadow:
+      var(--sn-shadow-lift),
+      0 0 0 1px var(--sn-color-border);
+  }
 }
 
 .sn-poster-card:is(a, button):focus-visible {
@@ -142,8 +144,10 @@
     transition: none;
   }
 
-  .sn-poster-card:is(a, button):hover .sn-poster-card__art {
-    transform: none;
+  @media (hover: hover) {
+    .sn-poster-card:is(a, button):hover .sn-poster-card__art {
+      transform: none;
+    }
   }
 }
 

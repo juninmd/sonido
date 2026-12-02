@@ -104,6 +104,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .sn-stepper__dot {
+    /* sonido-lint-ignore: movimento reduzido vence o animation inline */
     animation: none !important;
   }
 }

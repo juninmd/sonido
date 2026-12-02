@@ -38,9 +38,11 @@
   background: var(--sn-color-surface-hover);
   cursor: pointer;
 }
-.sn-activity-calendar__cell:hover {
-  outline: 1px solid var(--sn-color-border);
-  outline-offset: 1px;
+@media (hover: hover) {
+  .sn-activity-calendar__cell:hover {
+    outline: 1px solid var(--sn-color-border);
+    outline-offset: 1px;
+  }
 }
 .sn-activity-calendar__cell[data-level="1"],
 .sn-activity-calendar__swatch[data-level="1"] {

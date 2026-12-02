@@ -86,9 +86,14 @@
   font: 700 3px / 1 var(--sn-font); /* sonido-lint-ignore: unidade do viewBox */
   pointer-events: none;
 }
-.sn-map__pin:hover > path,
 .sn-map__pin.is-on > path {
   transform: scale(1.25);
+}
+
+@media (hover: hover) {
+  .sn-map__pin:hover > path {
+    transform: scale(1.25);
+  }
 }
 .sn-map__pin:focus-visible > path {
   stroke: var(--sn-color-text);

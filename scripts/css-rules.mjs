@@ -1,0 +1,56 @@
+// Anti-patterns de CSS que quebram o CI (checklist "UI/UX Audit & Polish").
+// Exceção legítima: `/* sonido-lint-ignore: motivo */` na mesma linha ou na linha de cima.
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+const LAYOUT = "width|height|top|left|right|bottom|margin(?:-[a-z]+)?|padding(?:-[a-z]+)?|max-height|inset(?:-[a-z]+)?";
+// Camadas que rolam dentro de modal, gaveta ou popover precisam conter a rolagem.
+const NEEDS_OVERSCROLL = /(Dialog|Drawer|Popover|Menu|Combobox|CommandPalette|Lightbox)\.css$/;
+
+export function cssFiles(dir) {
+  const out = [];
+  for (const f of readdirSync(dir)) {
+    const p = join(dir, f);
+    if (statSync(p).isDirectory()) out.push(...cssFiles(p));
+    else if (p.endsWith(".css")) out.push(p);
+  }
+  return out;
+}
+
+export function lintCssSource(src, file) {
+  const findings = [];
+  const lines = src.split("\n");
+  const add = (rule, i, message) => {
+    if (/sonido-lint-ignore/.test(lines[i]) || /sonido-lint-ignore/.test(lines[i - 1] ?? "")) return;
+    findings.push({ rule, file, line: i + 1, message });
+  };
+  let depth = 0;
+  let hoverDepth = -1;
+  let keyframes = -1;
+  lines.forEach((ln, i) => {
+    if (/@media[^{]*\(hover:\s*hover\)/.test(ln)) hoverDepth = depth;
+    if (/@keyframes/.test(ln)) keyframes = depth;
+    const code = ln.replace(/\/\*.*?\*\//g, "");
+    if (/!important/.test(code)) add("important", i, "sem !important: resolva pela ordem ou pela especificidade");
+    if (/transition(?:-property)?:\s*all\b/.test(code))
+      add("transition-all", i, "transition: all anima layout; liste as propriedades");
+    if (new RegExp(`transition[^;]*\\b(?:${LAYOUT})\\b`).test(code))
+      add("layout-motion", i, "anime só transform e opacity");
+    if (keyframes >= 0 && new RegExp(`^\\s*(?:${LAYOUT})\\s*:`).test(code))
+      add("layout-motion", i, "keyframes só com transform e opacity");
+    if (/:hover/.test(code) && !code.includes("@media") && hoverDepth < 0)
+      add("hover-unguarded", i, "envolva em @media (hover: hover)");
+    const noNot = code.replace(/:not\([^)]*\)/g, "");
+    if (/:focus(?![-\w])/.test(noNot)) add("focus-visible", i, "use :focus-visible em vez de :focus");
+    depth += (code.match(/{/g) || []).length - (code.match(/}/g) || []).length;
+    if (hoverDepth >= 0 && depth <= hoverDepth) hoverDepth = -1;
+    if (keyframes >= 0 && depth <= keyframes) keyframes = -1;
+  });
+  if (NEEDS_OVERSCROLL.test(file) && /overflow(?:-y)?:\s*(?:auto|scroll)/.test(src) && !/overscroll-behavior/.test(src))
+    findings.push({ rule: "overscroll", file, line: 1, message: "falta overscroll-behavior: contain" });
+  return findings;
+}
+
+export function lintCss(dir) {
+  return cssFiles(dir).flatMap((f) => lintCssSource(readFileSync(f, "utf8"), f));
+}

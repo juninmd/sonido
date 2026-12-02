@@ -77,6 +77,7 @@
   width: 22px;
   height: 22px;
 }
+/* sonido-lint-ignore: :is() junta hover e foco; no toque o foco continua valendo */
 .sn-radial__node:is(:hover, :focus-visible) {
   scale: 1.15;
   border-color: var(--sn-rn);
@@ -100,6 +101,7 @@
   pointer-events: none;
   transition: opacity var(--sn-dur-fast);
 }
+/* sonido-lint-ignore: :is() junta hover, foco e ativo */
 .sn-radial__node:is(:hover, :focus-visible, [data-active]) .sn-radial__label {
   opacity: 1;
 }

@@ -54,10 +54,12 @@
     background var(--sn-dur-fast) var(--sn-ease),
     color var(--sn-dur-fast) var(--sn-ease);
 }
-.sn-fheader__links a:hover,
-.sn-fheader__panel a:hover {
-  color: var(--sn-color-text);
-  background: var(--sn-color-surface-hover);
+@media (hover: hover) {
+  .sn-fheader__links a:hover,
+  .sn-fheader__panel a:hover {
+    color: var(--sn-color-text);
+    background: var(--sn-color-surface-hover);
+  }
 }
 .sn-fheader__links a[aria-current="page"],
 .sn-fheader__panel a[aria-current="page"] {
@@ -83,8 +85,10 @@
   font-weight: 600;
   cursor: pointer;
 }
-.sn-fheader__menu:hover {
-  background: var(--sn-color-surface-hover);
+@media (hover: hover) {
+  .sn-fheader__menu:hover {
+    background: var(--sn-color-surface-hover);
+  }
 }
 .sn-fheader__panel {
   display: none;

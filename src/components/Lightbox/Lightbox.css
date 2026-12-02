@@ -31,8 +31,10 @@
   line-height: 1;
   cursor: pointer;
 }
-.sn-lightbox__btn:hover {
-  background: var(--sn-color-surface-hover);
+@media (hover: hover) {
+  .sn-lightbox__btn:hover {
+    background: var(--sn-color-surface-hover);
+  }
 }
 .sn-lightbox__btn:focus-visible,
 .sn-gallery__thumb:focus-visible {
@@ -91,8 +93,10 @@
   background: var(--sn-color-surface-2);
   cursor: pointer;
 }
-.sn-gallery__thumb:hover {
-  border-color: var(--sn-color-accent);
+@media (hover: hover) {
+  .sn-gallery__thumb:hover {
+    border-color: var(--sn-color-accent);
+  }
 }
 .sn-gallery__thumb img {
   width: 100%;
@@ -106,8 +110,10 @@
   .sn-gallery__thumb img {
     transition: transform var(--sn-dur-slow);
   }
-  .sn-gallery__thumb:hover img {
-    transform: scale(1.05);
+  @media (hover: hover) {
+    .sn-gallery__thumb:hover img {
+      transform: scale(1.05);
+    }
   }
 }
 @keyframes sn-lightbox-in {

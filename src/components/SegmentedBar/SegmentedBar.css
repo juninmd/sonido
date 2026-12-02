@@ -23,8 +23,10 @@
   transform-origin: 0 50%;
   transition: filter var(--sn-dur-fast) var(--sn-ease);
 }
-.sn-segbar__seg:hover {
-  filter: brightness(1.15);
+@media (hover: hover) {
+  .sn-segbar__seg:hover {
+    filter: brightness(1.15);
+  }
 }
 /* Selo com fundo de superfície: o texto tem o contraste do tema sobre qualquer tom. */
 .sn-segbar__pct {

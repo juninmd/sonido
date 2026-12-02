@@ -34,11 +34,13 @@
 }
 .sn-battery__fill {
   display: block;
-  width: var(--sn-battery);
+  width: 100%;
   height: 100%;
+  transform: scaleX(var(--sn-battery-n));
+  transform-origin: left center;
   border-radius: 2px;
   background: var(--sn-battery-tone);
-  transition: width var(--sn-dur) var(--sn-ease);
+  transition: transform var(--sn-dur) var(--sn-ease);
 }
 .sn-battery__bolt {
   position: absolute;

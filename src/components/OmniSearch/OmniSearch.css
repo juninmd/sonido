@@ -55,9 +55,14 @@
   color: inherit;
   cursor: pointer;
 }
-.sn-omni__chip button:hover,
 .sn-omni__chip button:focus-visible {
   background: var(--sn-color-surface-hover);
+}
+
+@media (hover: hover) {
+  .sn-omni__chip button:hover {
+    background: var(--sn-color-surface-hover);
+  }
 }
 .sn-omni__input {
   flex: 1;
@@ -123,7 +128,12 @@
   font: 600 var(--sn-text-sm) / 1 var(--sn-font);
   cursor: pointer;
 }
-.sn-omni__suggest button:hover,
 .sn-omni__suggest button:focus-visible {
   background: var(--sn-color-surface-hover);
+}
+
+@media (hover: hover) {
+  .sn-omni__suggest button:hover {
+    background: var(--sn-color-surface-hover);
+  }
 }

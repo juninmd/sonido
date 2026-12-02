@@ -25,8 +25,10 @@
   font-weight: 600;
   cursor: pointer;
 }
-.sn-swipe__action:hover {
-  background: color-mix(in srgb, var(--sn-swipe-tone) 36%, var(--sn-color-surface));
+@media (hover: hover) {
+  .sn-swipe__action:hover {
+    background: color-mix(in srgb, var(--sn-swipe-tone) 36%, var(--sn-color-surface));
+  }
 }
 .sn-swipe__action:focus-visible {
   outline: 2px solid var(--sn-color-accent-2);
@@ -69,10 +71,16 @@
   color: var(--sn-color-text-dim);
   cursor: pointer;
 }
-.sn-swipe__more:hover,
 .sn-swipe__more[aria-expanded="true"] {
   color: var(--sn-color-text);
   background: var(--sn-color-surface-hover);
+}
+
+@media (hover: hover) {
+  .sn-swipe__more:hover {
+    color: var(--sn-color-text);
+    background: var(--sn-color-surface-hover);
+  }
 }
 @media (forced-colors: active) {
   .sn-swipe__action {

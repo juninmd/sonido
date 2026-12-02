@@ -32,9 +32,11 @@
 button.sn-lyrics__line {
   cursor: pointer;
 }
-button.sn-lyrics__line:hover {
-  background: var(--sn-color-surface-hover);
-  color: var(--sn-color-text);
+@media (hover: hover) {
+  button.sn-lyrics__line:hover {
+    background: var(--sn-color-surface-hover);
+    color: var(--sn-color-text);
+  }
 }
 .sn-lyrics__text {
   display: block;

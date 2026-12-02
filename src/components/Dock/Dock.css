@@ -55,9 +55,14 @@
     color var(--sn-dur) var(--sn-ease),
     background var(--sn-dur) var(--sn-ease);
 }
-.sn-dock__item:hover,
 .sn-dock__item:focus-visible {
   color: var(--sn-color-text);
+}
+
+@media (hover: hover) {
+  .sn-dock__item:hover {
+    color: var(--sn-color-text);
+  }
 }
 .sn-dock__icon {
   position: relative;
@@ -121,10 +126,16 @@
   background: rgb(0 0 0 / 0.1);
   font: 600 var(--sn-text-xs) var(--sn-font-mono);
 }
-.sn-dock__item:hover .sn-dock__label,
 .sn-dock__item:focus-visible .sn-dock__label {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+@media (hover: hover) {
+  .sn-dock__item:hover .sn-dock__label {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 @keyframes sn-dock-in {
   from {

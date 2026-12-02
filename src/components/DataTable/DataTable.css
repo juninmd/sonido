@@ -28,8 +28,10 @@
 .sn-table tbody tr {
   transition: background var(--sn-dur-fast) var(--sn-ease);
 }
-.sn-table tbody tr:hover {
-  background: var(--sn-color-surface-hover);
+@media (hover: hover) {
+  .sn-table tbody tr:hover {
+    background: var(--sn-color-surface-hover);
+  }
 }
 .sn-table__row--click {
   cursor: pointer;

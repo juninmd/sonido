@@ -132,8 +132,10 @@
   .sn-wheel__word span {
     transition: transform var(--sn-dur-slow);
   }
-  .sn-wheel__word:hover span {
-    transform: scale(1.08);
+  @media (hover: hover) {
+    .sn-wheel__word:hover span {
+      transform: scale(1.08);
+    }
   }
   .sn-wheel__word[data-focus="true"] span {
     transform: scale(1.28);

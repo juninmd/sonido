@@ -48,8 +48,10 @@
   text-align: start;
   cursor: pointer;
 }
-.sn-navrail__title--toggle:hover {
-  color: var(--sn-color-text-dim);
+@media (hover: hover) {
+  .sn-navrail__title--toggle:hover {
+    color: var(--sn-color-text-dim);
+  }
 }
 .sn-navrail__chevron {
   width: 0;
@@ -86,9 +88,11 @@
     background var(--sn-dur) var(--sn-ease),
     color var(--sn-dur) var(--sn-ease);
 }
-.sn-navrail__link:hover {
-  background: var(--sn-color-surface-hover);
-  color: var(--sn-color-text);
+@media (hover: hover) {
+  .sn-navrail__link:hover {
+    background: var(--sn-color-surface-hover);
+    color: var(--sn-color-text);
+  }
 }
 .sn-navrail__link::before {
   content: "";

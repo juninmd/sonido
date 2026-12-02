@@ -21,9 +21,11 @@
     background var(--sn-dur) var(--sn-ease),
     color var(--sn-dur) var(--sn-ease);
 }
-.sn-pagination__btn:hover:not(:disabled) {
-  background: var(--sn-color-surface-hover);
-  color: var(--sn-color-text);
+@media (hover: hover) {
+  .sn-pagination__btn:hover:not(:disabled) {
+    background: var(--sn-color-surface-hover);
+    color: var(--sn-color-text);
+  }
 }
 .sn-pagination__btn[aria-current="page"] {
   background: var(--sn-color-accent-solid, var(--sn-color-accent));

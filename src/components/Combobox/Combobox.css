@@ -21,8 +21,10 @@
   color: var(--sn-color-text-dim);
   cursor: pointer;
 }
-.sn-combobox__clear:hover {
-  background: var(--sn-color-surface-hover);
+@media (hover: hover) {
+  .sn-combobox__clear:hover {
+    background: var(--sn-color-surface-hover);
+  }
 }
 .sn-combobox__clear:focus-visible {
   outline: none;
@@ -35,6 +37,7 @@
   inset-inline: 0;
   max-height: 260px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--sn-space-1-5);
   border-radius: var(--sn-radius);
   background: var(--sn-glass-strong);

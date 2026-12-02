@@ -21,8 +21,10 @@
     color var(--sn-dur) var(--sn-ease),
     background var(--sn-dur) var(--sn-ease);
 }
-.sn-tab:hover {
-  color: var(--sn-color-text);
+@media (hover: hover) {
+  .sn-tab:hover {
+    color: var(--sn-color-text);
+  }
 }
 .sn-tab[aria-selected="true"] {
   color: var(--sn-color-text);

@@ -40,9 +40,11 @@
     border-color var(--sn-dur) var(--sn-ease),
     color var(--sn-dur) var(--sn-ease);
 }
-.sn-subtab:hover {
-  background: var(--sn-color-surface-hover);
-  color: var(--sn-color-text);
+@media (hover: hover) {
+  .sn-subtab:hover {
+    background: var(--sn-color-surface-hover);
+    color: var(--sn-color-text);
+  }
 }
 .sn-subtab[aria-selected="true"] {
   border-color: var(--sn-color-border);

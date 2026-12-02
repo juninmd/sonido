@@ -29,8 +29,14 @@
   top: calc(100% + 10px);
   transform: translate(-50%, -6px);
 }
-.sn-tooltip:hover .sn-tooltip__bubble,
 .sn-tooltip:focus-within .sn-tooltip__bubble {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+@media (hover: hover) {
+  .sn-tooltip:hover .sn-tooltip__bubble {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
