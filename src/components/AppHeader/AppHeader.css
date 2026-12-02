@@ -64,8 +64,15 @@
 }
 .sn-appheader__links a:focus-visible,
 .sn-appheader__brand:focus-visible {
-  outline: 2px solid Highlight;
-  outline-offset: 2px;
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
+@media (forced-colors: active) {
+  .sn-appheader__links a:focus-visible,
+  .sn-appheader__brand:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 @media (hover: hover) {
   .sn-appheader__links a:hover {

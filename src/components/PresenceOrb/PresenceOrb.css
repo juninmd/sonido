@@ -85,7 +85,7 @@
 .sn-orb[data-state="thinking"] .sn-orb__ring {
   border-color: transparent;
   border-top-color: currentColor;
-  border-right-color: currentColor;
+  border-inline-end-color: currentColor;
 }
 .sn-orb[data-state="offline"] .sn-orb__ring {
   border-style: dashed;

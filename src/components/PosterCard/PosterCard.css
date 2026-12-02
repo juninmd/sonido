@@ -81,7 +81,7 @@
   color: var(--sn-color-gold);
   font: 700 var(--sn-text-xs) / 1.4 var(--sn-font);
   font-variant-numeric: tabular-nums;
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(calc(var(--sn-blur) * 0.35));
 }
 
 .sn-poster-card__progress {

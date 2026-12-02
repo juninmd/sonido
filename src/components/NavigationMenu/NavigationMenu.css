@@ -68,6 +68,12 @@
   .sn-navigation-menu__content {
     animation: sn-navigation-menu-in var(--sn-dur) var(--sn-ease);
   }
+  @starting-style {
+    .sn-navigation-menu__content {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
 }
 .sn-navigation-menu__link {
   display: flex;
@@ -96,5 +102,11 @@
   from {
     opacity: 0;
     transform: translateY(-4px);
+  }
+}
+@media (forced-colors: active) {
+  .sn-navigation-menu__trigger:focus-visible,
+  .sn-navigation-menu__link:focus-visible {
+    outline: 2px solid Highlight;
   }
 }

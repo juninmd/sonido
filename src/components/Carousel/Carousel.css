@@ -47,7 +47,7 @@
   border-radius: 50%;
   background: var(--sn-glass);
   color: var(--sn-color-text);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(calc(var(--sn-blur) * 0.55));
   cursor: pointer;
   transition:
     background var(--sn-dur) var(--sn-ease),

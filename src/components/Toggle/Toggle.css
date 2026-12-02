@@ -38,8 +38,8 @@
   }
 }
 .sn-toggle[data-state="on"] {
-  background: var(--sn-color-surface-hover);
-  border-color: var(--sn-color-border);
+  background: color-mix(in oklab, var(--sn-color-accent) 16%, var(--sn-color-surface-2));
+  border-color: color-mix(in oklab, var(--sn-color-accent) 48%, transparent);
   color: var(--sn-color-text);
 }
 .sn-toggle:focus-visible {
@@ -48,6 +48,7 @@
 }
 .sn-toggle:disabled {
   opacity: 0.5;
+  filter: saturate(0.35);
   cursor: not-allowed;
 }
 @media (forced-colors: active) {

@@ -1,6 +1,11 @@
 .sn-hover-card__trigger {
   display: inline;
 }
+.sn-hover-card__trigger > :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--sn-hit-min);
+}
 .sn-hover-card__content {
   position: fixed;
   z-index: var(--sn-z-popover);
@@ -19,6 +24,12 @@
 @media (prefers-reduced-motion: no-preference) {
   .sn-hover-card__content {
     animation: sn-hover-card-in var(--sn-dur) var(--sn-ease);
+  }
+  @starting-style {
+    .sn-hover-card__content {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+    }
   }
 }
 @keyframes sn-hover-card-in {

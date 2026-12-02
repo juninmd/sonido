@@ -10,7 +10,8 @@
   align-items: center;
   gap: var(--sn-space-2);
   align-self: flex-start;
-  padding: 0;
+  min-height: var(--sn-hit-min);
+  padding: var(--sn-space-1) 0;
   border: 0;
   background: none;
   color: inherit;
