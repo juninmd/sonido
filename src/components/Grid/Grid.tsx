@@ -32,7 +32,7 @@ export interface GridItemProps extends Omit<HTMLAttributes<HTMLElement>, "style"
 }
 
 /** Célula de `Grid` que ocupa mais de uma coluna: `<Grid.Item span={2}>`. */
-export const GridItem = forwardRef<HTMLElement, GridItemProps>(function GridItem(
+export const GridItem = /* @__PURE__ */ forwardRef<HTMLElement, GridItemProps>(function GridItem(
   { span = 1, as: Tag = "div", className, style, children, ...rest },
   ref,
 ) {
@@ -54,7 +54,7 @@ export const GridItem = forwardRef<HTMLElement, GridItemProps>(function GridItem
  * Grade responsiva sem media query: colunas com largura mínima, que se reorganizam sozinhas.
  * Use para cartões, indicadores e galerias no lugar de `grid-template-columns` fixo.
  */
-const GridRoot = forwardRef<HTMLElement, GridProps>(function Grid(
+const GridRoot = /* @__PURE__ */ forwardRef<HTMLElement, GridProps>(function Grid(
   { min = "240px", max, gap = "lg", align, as: Tag = "div", className, style, children, ...rest },
   ref,
 ) {
@@ -79,4 +79,4 @@ const GridRoot = forwardRef<HTMLElement, GridProps>(function Grid(
   );
 });
 
-export const Grid = Object.assign(GridRoot, { Item: GridItem });
+export const Grid = /* @__PURE__ */ Object.assign(GridRoot, { Item: GridItem });

@@ -26,7 +26,7 @@ export interface TextProps extends HTMLAttributes<HTMLElement> {
  * Texto do corpo na escala de 3 tamanhos do Sonido. Use no lugar de `style={{ fontSize, color }}`:
  * nada abaixo de 13px e a cor segue o tema.
  */
-export const Text = forwardRef<HTMLElement, TextProps>(function Text(
+export const Text = /* @__PURE__ */ forwardRef<HTMLElement, TextProps>(function Text(
   {
     size = "sm",
     tone = "default",

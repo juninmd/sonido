@@ -48,7 +48,7 @@ export interface StackProps extends Omit<HTMLAttributes<HTMLElement>, "style"> {
  * Empilha ou alinha filhos com espaço da escala. Use no lugar de `div` com `display: flex` e `gap` em px:
  * o espaço fica consistente entre telas e a linha quebra no celular em vez de vazar.
  */
-export const Stack = forwardRef<HTMLElement, StackProps>(function Stack(
+export const Stack = /* @__PURE__ */ forwardRef<HTMLElement, StackProps>(function Stack(
   { direction = "column", gap = "md", align, justify, wrap, as: Tag = "div", className, style, children, ...rest },
   ref,
 ) {

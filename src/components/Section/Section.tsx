@@ -21,7 +21,7 @@ export interface SectionProps extends Omit<HTMLAttributes<HTMLElement>, "title">
  * Bloco de página com título, descrição, ação e espaço vertical da escala. Empilhe seções
  * em vez de somar margens à mão: o ritmo entre blocos fica igual em todas as telas.
  */
-export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
+export const Section = /* @__PURE__ */ forwardRef<HTMLElement, SectionProps>(function Section(
   { title, description, action, level = 2, spacing = "md", as: Tag = "section", className, children, ...rest },
   ref,
 ) {

@@ -18,7 +18,7 @@ export interface VisuallyHiddenProps extends HTMLAttributes<HTMLElement> {
  * Texto só para leitor de tela: fica na árvore de acessibilidade e some da tela.
  * Com `focusable`, o elemento aparece ao receber foco do teclado (WCAG 2.4.1, 2.4.7). Usa as classes de base.css.
  */
-export const VisuallyHidden = forwardRef<HTMLElement, VisuallyHiddenProps>(function VisuallyHidden(
+export const VisuallyHidden = /* @__PURE__ */ forwardRef<HTMLElement, VisuallyHiddenProps>(function VisuallyHidden(
   { as: Tag = "span", focusable, className, children, ...rest },
   ref,
 ) {

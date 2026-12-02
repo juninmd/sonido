@@ -12,7 +12,7 @@ export interface ContainerProps extends HTMLAttributes<HTMLElement> {
 }
 
 /** Centraliza o conteúdo da página com largura máxima e margem lateral. Uma por região da página. */
-export const Container = forwardRef<HTMLElement, ContainerProps>(function Container(
+export const Container = /* @__PURE__ */ forwardRef<HTMLElement, ContainerProps>(function Container(
   { size = "lg", gutter = true, as: Tag = "div", className, children, ...rest },
   ref,
 ) {

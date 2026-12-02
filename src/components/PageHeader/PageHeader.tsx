@@ -26,7 +26,7 @@ export interface PageHeaderProps extends Omit<HTMLAttributes<HTMLElement>, "titl
 }
 
 /** Cabeçalho canônico de página (PageHero do mika): ícone, pílulas, título, ações e números. */
-export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(function PageHeader(
+export const PageHeader = /* @__PURE__ */ forwardRef<HTMLElement, PageHeaderProps>(function PageHeader(
   {
     title,
     icon,
