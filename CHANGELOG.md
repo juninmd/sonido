@@ -2,6 +2,19 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.38.0](https://github.com/juninmd/sonido/compare/v2.37.1...v2.38.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* give AppHeader brand a 44px target and skip hidden skip-links in layout checks [visual:update] ([49c11ed](https://github.com/juninmd/sonido/commit/49c11ed1b556fefc1412363fc40c84e99ee6a9f5))
+* keep forwardRef wrappers tree-shakeable and raise size budget for new blocks ([0f2053f](https://github.com/juninmd/sonido/commit/0f2053fa61977a88e89c41221dcd9f28b3da0bf7))
+
+
+### Features
+
+* add prop passthrough, PosterCard selection, Hero dots, VideoControls and AppHeader ([e647f3e](https://github.com/juninmd/sonido/commit/e647f3e208e9bd262c28212d4fc5b236034df9b1))
+
 ## [2.37.1](https://github.com/juninmd/sonido/compare/v2.37.0...v2.37.1) (2026-12-02)
 
 
