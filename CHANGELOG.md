@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.42.0](https://github.com/juninmd/sonido/compare/v2.41.0...v2.42.0) (2026-12-02)
+
+
+### Features
+
+* **menu:** variant ghost para o gatilho em barras de ferramentas ([#82](https://github.com/juninmd/sonido/issues/82)) ([98ac9db](https://github.com/juninmd/sonido/commit/98ac9db81a56119fe72e9d860941c5e1c68f771c))
+
 # [2.41.0](https://github.com/juninmd/sonido/compare/v2.40.2...v2.41.0) (2026-12-02)
 
 
