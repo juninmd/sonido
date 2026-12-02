@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
+import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import "./PageHeader.css";
 
-export interface PageHeaderProps {
+export interface PageHeaderProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   title: string;
   icon?: ReactNode;
   /** Estado real em Badge (ao vivo, conectado, contagem), ao lado do título. Nunca acima dele como sobrelinha. */
@@ -26,23 +26,28 @@ export interface PageHeaderProps {
 }
 
 /** Cabeçalho canônico de página (PageHero do mika): ícone, pílulas, título, ações e números. */
-export function PageHeader({
-  title,
-  icon,
-  pills,
-  description,
-  leading,
-  actions,
-  aside,
-  note,
-  children,
-  titleAs: Title = "h2",
-  accent = false,
-  variant = "card",
-  className,
-}: PageHeaderProps) {
+export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(function PageHeader(
+  {
+    title,
+    icon,
+    pills,
+    description,
+    leading,
+    actions,
+    aside,
+    note,
+    children,
+    titleAs: Title = "h2",
+    accent = false,
+    variant = "card",
+    className,
+    ...rest
+  },
+  ref,
+) {
   return (
     <section
+      ref={ref}
       className={cx(
         "sn-pagehead",
         accent && "sn-pagehead--accent",
@@ -50,6 +55,7 @@ export function PageHeader({
         className,
       )}
       aria-label={title}
+      {...rest}
     >
       <div className="sn-pagehead__top">
         <div className="sn-pagehead__id">
@@ -82,4 +88,4 @@ export function PageHeader({
       )}
     </section>
   );
-}
+});

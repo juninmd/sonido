@@ -1,0 +1,252 @@
+/* Barra sobre o palco de vídeo: texto e ícones em branco nos 8 temas, porque o fundo é sempre escuro. */
+.sn-video {
+  position: absolute;
+  inset: 0;
+  z-index: var(--sn-z-raised);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  container-type: inline-size;
+  color: var(--sn-color-on-media);
+  pointer-events: none;
+}
+.sn-video__bar {
+  display: grid;
+  gap: var(--sn-space-1);
+  min-width: 0;
+  padding: var(--sn-space-7) var(--sn-space-4) var(--sn-space-2);
+  background: linear-gradient(to top, var(--sn-scrim), transparent);
+  pointer-events: auto;
+  transition: opacity var(--sn-dur) var(--sn-ease);
+}
+/* Ocioso: a barra some, mas segue no foco de teclado (opacity, não display, para o Tab ainda chegar nela). */
+.sn-video--idle .sn-video__bar {
+  opacity: 0;
+  pointer-events: none;
+}
+.sn-video--idle:has(:focus-visible) .sn-video__bar {
+  opacity: 1;
+  pointer-events: auto;
+}
+.sn-video__track {
+  position: relative;
+  height: 44px;
+  min-width: 0;
+}
+.sn-video__rail,
+.sn-video__buffered,
+.sn-video__played,
+.sn-video__mark {
+  position: absolute;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: var(--sn-radius-pill);
+  pointer-events: none;
+}
+.sn-video__rail {
+  inset-inline: 0;
+  background: color-mix(in oklab, var(--sn-color-on-media) 22%, transparent);
+}
+.sn-video__buffered {
+  inset-inline-start: 0;
+  width: var(--sn-video-buf, 0%);
+  background: color-mix(in oklab, var(--sn-color-on-media) 50%, transparent);
+}
+.sn-video__played {
+  inset-inline-start: 0;
+  width: var(--sn-video-pct, 0%);
+  background: var(--sn-color-accent-solid, var(--sn-color-accent));
+}
+.sn-video__mark {
+  height: 8px;
+  margin-top: -4px;
+  background: var(--sn-color-gold);
+  opacity: 0.85;
+}
+.sn-video__seekbar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.sn-video__seekbar:disabled {
+  cursor: default;
+}
+/* Trilho do mesmo tamanho do polegar: o navegador centraliza os dois na área de 44px do range. */
+.sn-video__seekbar::-webkit-slider-runnable-track {
+  height: 16px;
+  background: transparent;
+}
+.sn-video__seekbar::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sn-color-on-media);
+  box-shadow: var(--sn-shadow-card);
+}
+.sn-video__seekbar::-moz-range-track {
+  height: 16px;
+  border: 0;
+  background: transparent;
+}
+.sn-video__seekbar::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sn-color-on-media);
+}
+.sn-video__seekbar:focus-visible,
+.sn-video__vol:focus-visible {
+  outline: 2px solid var(--sn-color-on-media);
+  outline-offset: 2px;
+}
+.sn-video__row {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--sn-space-1);
+  min-width: 0;
+}
+.sn-video__skip,
+.sn-video__volume,
+.sn-video__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--sn-space-1);
+  min-width: 0;
+}
+.sn-video__tools {
+  margin-inline-start: auto;
+}
+.sn-video .sn-video__btn {
+  flex: none;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: inherit;
+}
+.sn-video .sn-video__btn:focus-visible,
+.sn-video .sn-video__label:focus-visible {
+  outline: 2px solid var(--sn-color-on-media);
+  outline-offset: 2px;
+}
+.sn-video .sn-video__btn[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--sn-color-on-media) 20%, transparent);
+}
+@media (hover: hover) {
+  .sn-video .sn-video__btn:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--sn-color-on-media) 16%, transparent);
+  }
+}
+.sn-video__time {
+  flex: none;
+  padding-inline: var(--sn-space-1);
+  font: 600 var(--sn-text-xs) / 1 var(--sn-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sn-video__vol {
+  width: 84px;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.sn-video__vol::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--sn-radius-pill);
+  background:
+    linear-gradient(var(--sn-color-on-media), var(--sn-color-on-media)) 0 0 / var(--sn-video-vol, 0%) 100% no-repeat,
+    color-mix(in oklab, var(--sn-color-on-media) 22%, transparent);
+}
+.sn-video__vol::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sn-color-on-media);
+}
+.sn-video__vol::-moz-range-track {
+  height: 4px;
+  border-radius: var(--sn-radius-pill);
+  background: color-mix(in oklab, var(--sn-color-on-media) 22%, transparent);
+}
+.sn-video__vol::-moz-range-progress {
+  height: 4px;
+  border-radius: var(--sn-radius-pill);
+  background: var(--sn-color-on-media);
+}
+.sn-video__vol::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sn-color-on-media);
+}
+/* Pílulas de texto (CC, velocidade): alvo de 44px como os botões de ícone. */
+.sn-video__menu .sn-menu__trigger {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 var(--sn-space-2);
+  border: 0;
+  border-radius: var(--sn-radius-pill);
+  background: transparent;
+  color: inherit;
+  font: 700 var(--sn-text-xs) / 1 var(--sn-font);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .sn-video__menu .sn-menu__trigger:hover {
+    background: color-mix(in oklab, var(--sn-color-on-media) 16%, transparent);
+  }
+}
+.sn-video__menu .sn-menu__trigger:focus-visible {
+  outline: 2px solid var(--sn-color-on-media);
+  outline-offset: 2px;
+}
+/* A lista abre para cima: abaixo da barra o palco a corta. */
+.sn-video__menu .sn-menu__list {
+  top: auto;
+  bottom: calc(100% + 6px);
+  transform-origin: 100% 100%;
+}
+.sn-video__mark--credits {
+  background: var(--sn-color-accent);
+}
+
+/* Estreito: o volume é do aparelho e o PiP some; os saltos de 10 s são o duplo toque do app. */
+@container (max-width: 560px) {
+  .sn-video__volume,
+  .sn-video__pip {
+    display: none;
+  }
+}
+@container (max-width: 480px) {
+  .sn-video__skip {
+    display: none;
+  }
+}
+@container (max-width: 360px) {
+  .sn-video__time {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sn-video__bar {
+    transition: none;
+  }
+}

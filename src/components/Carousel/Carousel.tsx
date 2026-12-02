@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { Children, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useReducedMotion } from "../../utils/useReducedMotion";
 import "./Carousel.css";
@@ -19,15 +19,35 @@ export interface CarouselProps {
    * (vazio, erro, esqueleto) que precisa ocupar a largura toda.
    */
   fill?: boolean;
+  /**
+   * `auto` alinha os itens ao topo: cartões de alturas diferentes não se esticam até a mais alta.
+   * `stretch` (padrão) iguala a altura dos itens.
+   */
+  rail?: "stretch" | "auto";
+  /** Texto mostrado quando não há itens. Sem ele, a faixa vazia fica sem texto. */
+  emptyLabel?: ReactNode;
   className?: string;
 }
 
 /** Faixa horizontal com scroll-snap e setas que rolam uma página (nerd-watch). */
-export function Carousel({ title, icon, action, children, itemWidth = 160, fill = false, className }: CarouselProps) {
+export function Carousel({
+  title,
+  icon,
+  action,
+  children,
+  itemWidth = 160,
+  fill = false,
+  rail: railAlign = "stretch",
+  emptyLabel,
+  className,
+}: CarouselProps) {
   const { messages: msg } = useSonido();
   const reduced = useReducedMotion();
   const rail = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
+  // Sem itens e com texto de vazio, a faixa vira um bloco simples: sem trilho nem setas inúteis.
+  const empty = emptyLabel !== undefined && Children.toArray(children).length === 0;
+  const bare = fill || empty;
 
   const update = useCallback(() => {
     const el = rail.current;
@@ -58,7 +78,7 @@ export function Carousel({ title, icon, action, children, itemWidth = 160, fill 
 
   return (
     <section
-      className={cx("sn-carousel", fill && "sn-carousel--fill", className)}
+      className={cx("sn-carousel", bare && "sn-carousel--fill", className)}
       aria-label={title}
       style={{ ["--sn-item-w" as string]: `${itemWidth}px` }}
     >
@@ -72,7 +92,7 @@ export function Carousel({ title, icon, action, children, itemWidth = 160, fill 
           {title}
         </h3>
         {action}
-        {!fill && (
+        {!bare && (
           <div className="sn-carousel__nav">
             <button
               type="button"
@@ -113,12 +133,12 @@ export function Carousel({ title, icon, action, children, itemWidth = 160, fill 
           </div>
         )}
       </header>
-      {fill ? (
-        <div className="sn-carousel__fill">{children}</div>
+      {bare ? (
+        <div className="sn-carousel__fill">{empty ? <p className="sn-carousel__empty">{emptyLabel}</p> : children}</div>
       ) : (
         <div
           ref={rail}
-          className="sn-carousel__rail"
+          className={cx("sn-carousel__rail", railAlign === "auto" && "sn-carousel__rail--auto")}
           onScroll={update}
           // biome-ignore lint/a11y/noNoninteractiveTabindex: trilho rolável precisa de foco pelo teclado (axe)
           tabIndex={0}

@@ -1,0 +1,67 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { LiveExample } from "../../.storybook/live";
+import { VideoControls } from "../index";
+
+const code = `function Demo() {
+  const [status, setStatus] = useState("paused");
+  const [current, setCurrent] = useState(42);
+  const [volume, setVolume] = useState(0.7);
+  const [muted, setMuted] = useState(false);
+  const [rate, setRate] = useState(1);
+  const [caption, setCaption] = useState(null);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [pip, setPip] = useState(false);
+  const [idle, setIdle] = useState(false);
+  return (
+    <div style={{ position: "relative", aspectRatio: "16 / 9", overflow: "hidden", borderRadius: "var(--sn-radius-lg)", background: "var(--sn-color-surface-hover)" }}>
+      <VideoControls
+        status={status}
+        time={{ current, duration: 1320 }}
+        buffered={current + 240}
+        marks={[
+          { start: 0, end: 85, kind: "intro" },
+          { start: 1210, end: 1320, kind: "credits" },
+        ]}
+        onSeek={setCurrent}
+        onPlayPause={() => setStatus(status === "playing" ? "paused" : "playing")}
+        volume={volume}
+        onVolumeChange={setVolume}
+        muted={muted}
+        onMuteToggle={() => setMuted(!muted)}
+        rate={rate}
+        onRateChange={setRate}
+        captionTracks={[
+          { key: "pt", label: "Português" },
+          { key: "en", label: "English" },
+        ]}
+        captionKey={caption}
+        onCaptionsChange={setCaption}
+        fullscreen={fullscreen}
+        onFullscreenToggle={() => setFullscreen(!fullscreen)}
+        pictureInPicture={pip}
+        onPictureInPictureToggle={() => setPip(!pip)}
+        idle={idle}
+        actions={<Button size="sm" variant="ghost">Transmitir</Button>}
+      />
+    </div>
+  );
+}
+
+render(<Demo />);
+`;
+
+const meta: Meta<typeof VideoControls> = {
+  title: "Mídia/VideoControls",
+  component: VideoControls,
+  parameters: {
+    sonido: { code },
+    docs: {
+      description: {
+        component: `Barra de controles sobre o palco de vídeo: play/pausa, busca com carregado e marcas de pular, tempo, volume, velocidade, legendas, picture-in-picture e tela cheia. Não toca no \`<video>\`: o app passa o estado e recebe os pedidos. Atalhos: Espaço ou K reproduz e pausa; ← e → andam 5 s; ↑ e ↓ mudam o volume; M muda o mudo; F tela cheia; P picture-in-picture. Com \`idle\`, a barra some e volta com o foco de teclado.`,
+      },
+    },
+  },
+};
+export default meta;
+
+export const Exemplo: StoryObj<typeof VideoControls> = { render: () => <LiveExample code={code} /> };

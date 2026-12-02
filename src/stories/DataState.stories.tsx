@@ -28,6 +28,12 @@ const code = `function Demo() {
         empty={state === "empty"}
         emptyDescription="Adicione um jogo para ver as horas aqui."
         minHeight="180px"
+        id="horas-por-jogo"
+        action={
+          <Button size="sm" variant="secondary">
+            Ver status
+          </Button>
+        }
       >
         <DataTable
           label="Horas por jogo"
@@ -53,7 +59,7 @@ const meta: Meta<typeof DataState> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Os quatro estados de uma região de dados com o mesmo desenho em todo o app: \`loading\` (esqueleto), \`error\` (com "Tentar de novo" via \`onRetry\`), \`empty\` e pronto. \`DataTable\`, \`VirtualList\`, \`BarChart\`, \`StackedColumns\`, \`Treemap\`, \`Sunburst\` e \`Heatmap\` já aceitam \`loading\`, \`error\` e \`onRetry\` e mostram o vazio sozinhos quando não há dados.`,
+        component: `Os quatro estados de uma região de dados com o mesmo desenho em todo o app: \`loading\` (esqueleto), \`error\` (com "Tentar de novo" via \`onRetry\`), \`empty\` e pronto. \`action\` fica junto de "Tentar de novo" no erro e, sem \`emptyAction\`, no vazio. \`DataTable\`, \`VirtualList\`, \`BarChart\`, \`StackedColumns\`, \`Treemap\`, \`Sunburst\` e \`Heatmap\` já aceitam \`loading\`, \`error\` e \`onRetry\` e mostram o vazio sozinhos quando não há dados.`,
       },
     },
   },

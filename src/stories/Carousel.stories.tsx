@@ -16,22 +16,38 @@ const code = `const T = [
   "Journey",
   "Gris",
 ];
+const notas = [
+  { t: "Lição 1", d: "Saudações." },
+  { t: "Lição 2", d: "Passado simples, com revisão de verbos irregulares e dez exercícios de tradução." },
+  { t: "Lição 3", d: "Pedidos." },
+];
 function Demo() {
   return (
-    <Carousel
-      title="Jogados recentemente"
-      icon={<Icon name="play" />}
-      itemWidth={130}
-      action={
-        <Button variant="link" size="sm">
-          Ver tudo
-        </Button>
-      }
-    >
-      {T.map((x) => (
-        <Artwork key={x} title={x} />
-      ))}
-    </Carousel>
+    <Stack gap="lg">
+      <Carousel
+        title="Jogados recentemente"
+        icon={<Icon name="play" />}
+        itemWidth={130}
+        action={
+          <Button variant="link" size="sm">
+            Ver tudo
+          </Button>
+        }
+      >
+        {T.map((x) => (
+          <Artwork key={x} title={x} />
+        ))}
+      </Carousel>
+      <Carousel title="Alturas diferentes" rail="auto" itemWidth={200}>
+        {notas.map((n) => (
+          <Card key={n.t} padding="sm" surface="solid">
+            <CardTitle>{n.t}</CardTitle>
+            <CardBody>{n.d}</CardBody>
+          </Card>
+        ))}
+      </Carousel>
+      <Carousel title="Sem itens" emptyLabel="Nada na lista ainda." />
+    </Stack>
   );
 }
 
@@ -45,7 +61,7 @@ const meta: Meta<typeof Carousel> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Faixa horizontal com scroll-snap. As setas rolam uma página e desabilitam nas pontas; o título ganha a barra de acento em gradiente e um \`icon\` opcional.`,
+        component: `Faixa horizontal com scroll-snap. As setas rolam uma página e desabilitam nas pontas; o título ganha a barra de acento em gradiente e um \`icon\` opcional. \`rail="auto"\` alinha itens de alturas diferentes ao topo, e \`emptyLabel\` mostra um texto quando não há itens.`,
       },
     },
   },

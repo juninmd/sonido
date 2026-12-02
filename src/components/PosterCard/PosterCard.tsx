@@ -16,6 +16,8 @@ export interface PosterCardProps {
   badge?: ReactNode;
   /** Nota 0–10, exibida como pílula no pé da arte. */
   score?: number | null;
+  /** Posição no Top 10 (1 a 10): numeral grande sobreposto ao canto da arte. */
+  rank?: number;
   /** Progresso 0–1 de "continuar assistindo"; desenha a barra no pé da arte. */
   progress?: number;
   /** Já assistido: esmaece a arte. */
@@ -26,6 +28,20 @@ export interface PosterCardProps {
   href?: string;
   /** Ação de abertura quando não há `href`. */
   onOpen?: () => void;
+  /**
+   * Modo seleção: a caixa de marcação nativa fica no canto da arte e o cartão inteiro alterna a marca.
+   * Não abre o item; `href` e `onOpen` são ignorados enquanto ele está ativo.
+   */
+  selectable?: boolean;
+  /** Estado marcado do modo seleção (controlado). */
+  selected?: boolean;
+  /** Chamado com o novo estado quando a pessoa marca ou desmarca o cartão. */
+  onSelectedChange?: (selected: boolean) => void;
+  /**
+   * Botões de ação abaixo da capa (ex.: marcar como visto, remover). Ficam sempre visíveis, sem hover,
+   * e nunca aninham dentro do link ou botão do cartão.
+   */
+  actions?: ReactNode;
   /** Rótulo da barra de progresso; padrão é o título. */
   progressLabel?: string;
   /** Proporção da arte. `wide` serve para "continuar assistindo". */
@@ -38,8 +54,8 @@ export interface PosterCardProps {
 const clamp01 = (value: number): number => Math.min(1, Math.max(0, value));
 
 /**
- * Cartão de mídia: arte com selo, nota e progresso, mais nome e fatos. É o tijolo de prateleiras
- * (`MediaShelf`) e grades de catálogo; aceita `href` (link) ou `onOpen` (botão).
+ * Cartão de mídia: arte com selo, nota, progresso e número de ranking, mais nome, fatos e ações. É o tijolo
+ * de prateleiras (`MediaShelf`) e grades; aceita `href` (link), `onOpen` (botão) ou `selectable` (marcação).
  */
 export function PosterCard({
   title,
@@ -48,11 +64,16 @@ export function PosterCard({
   meta,
   badge,
   score,
+  rank,
   progress,
   watched = false,
   watchedLabel,
   href,
   onOpen,
+  selectable = false,
+  selected = false,
+  onSelectedChange,
+  actions,
   progressLabel,
   ratio = "poster",
   referrerPolicy,
@@ -72,6 +93,7 @@ export function PosterCard({
         />
         {watched && <span className="sn-poster-card__veil" aria-hidden />}
         {badge && <span className="sn-poster-card__badge">{badge}</span>}
+        {rank !== undefined && <span className="sn-poster-card__rank">{rank}</span>}
         {typeof score === "number" && (
           <span className="sn-poster-card__score" aria-hidden>
             ★ {score.toFixed(1)}
@@ -97,26 +119,61 @@ export function PosterCard({
       </span>
     </>
   );
-  const rootClass = cx("sn-poster-card", `sn-poster-card--${ratio}`, watched && "sn-poster-card--watched", className);
+  const base = cx(
+    "sn-poster-card",
+    `sn-poster-card--${ratio}`,
+    watched && "sn-poster-card--watched",
+    selected && "sn-poster-card--selected",
+    selectable && "sn-poster-card--selectable",
+    rank !== undefined && "sn-poster-card--ranked",
+  );
+  // Com ações, a classe do chamador vai para o invólucro, que contém o cartão e as ações lado a lado.
+  const rootClass = actions ? base : cx(base, className);
+  const watchedAttr = watched || undefined;
   // Sem aria-label: o nome vem do texto visível (WCAG 2.5.3, rótulo no nome), e "assistido" entra oculto.
 
-  if (href) {
-    return (
-      <a className={rootClass} href={href} data-watched={watched || undefined}>
+  let main: ReactNode;
+  if (selectable) {
+    // A caixa fica dentro do rótulo: clicar em qualquer parte marca, sem botão aninhado.
+    main = (
+      <label className={rootClass} data-watched={watchedAttr}>
+        <span className="sn-poster-card__check">
+          <input
+            className="sn-poster-card__input"
+            type="checkbox"
+            aria-label={title}
+            checked={selected}
+            onChange={(e) => onSelectedChange?.(e.currentTarget.checked)}
+          />
+        </span>
+        {content}
+      </label>
+    );
+  } else if (href) {
+    main = (
+      <a className={rootClass} href={href} data-watched={watchedAttr}>
         {content}
       </a>
     );
-  }
-  if (onOpen) {
-    return (
-      <button className={rootClass} type="button" onClick={onOpen} data-watched={watched || undefined}>
+  } else if (onOpen) {
+    main = (
+      <button className={rootClass} type="button" onClick={onOpen} data-watched={watchedAttr}>
         {content}
       </button>
     );
+  } else {
+    main = (
+      <div className={rootClass} data-watched={watchedAttr}>
+        {content}
+      </div>
+    );
   }
+
+  if (!actions) return main;
   return (
-    <div className={rootClass} data-watched={watched || undefined}>
-      {content}
+    <div className={cx("sn-poster-card__frame", className)}>
+      {main}
+      <div className="sn-poster-card__actions">{actions}</div>
     </div>
   );
 }

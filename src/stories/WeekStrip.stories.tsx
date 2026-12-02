@@ -14,6 +14,9 @@ const code = `function Demo() {
         onChange={setValue}
         counts={{ [dia(0)]: 2, [dia(2)]: 5, [dia(5)]: 1 }}
       />
+      <div style={{ width: 320, maxWidth: "100%" }}>
+        <WeekStrip label="Próximos 7 dias, em 320 px" value={value} onChange={setValue} />
+      </div>
       <Text size="xs" tone="dim">
         {value ? "Filtrando " + value : "Todos os dias"}
       </Text>
@@ -30,7 +33,7 @@ const meta: Meta<typeof WeekStrip> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Faixa de dias para filtrar por data: dia da semana, número, selo de contagem e marca de hoje. Botões alternáveis com foco itinerante (setas, Home, End); clicar de novo desfaz a escolha.`,
+        component: `Faixa de dias para filtrar por data: dia da semana, número, selo de contagem e marca de hoje. Botões alternáveis com foco itinerante (setas, Home, End); clicar de novo desfaz a escolha. Em até 420px de largura os dias encolhem em vez de estourar; a altura do alvo segue 44px.`,
       },
     },
   },

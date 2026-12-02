@@ -17,6 +17,7 @@ const code = `function Demo() {
       onOffsetChange={setOffset}
       size="md"
       background={60}
+      captionsStyle={{ letterSpacing: "0.01em" }}
     />
   );
 }

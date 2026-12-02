@@ -12,14 +12,25 @@ export interface StepperProps {
   /** Índice do passo atual (0…n). `n` = todos concluídos. */
   current: number;
   orientation?: "horizontal" | "vertical";
+  /**
+   * Em largura estreita (container ≤ 520px) mostra só o rótulo do passo atual; os outros
+   * ficam para leitores de tela. `false` mantém todos os rótulos visíveis.
+   */
+  collapseLabels?: boolean;
   className?: string;
 }
 
 /** Passos de um fluxo (onboarding, checkout). Concluído, atual e pendente. */
-export function Stepper({ steps, current, orientation = "horizontal", className }: StepperProps) {
+export function Stepper({
+  steps,
+  current,
+  orientation = "horizontal",
+  collapseLabels = true,
+  className,
+}: StepperProps) {
   const { messages: msg } = useSonido();
   return (
-    <ol className={cx("sn-stepper", `sn-stepper--${orientation}`, className)}>
+    <ol className={cx("sn-stepper", `sn-stepper--${orientation}`, collapseLabels && "sn-stepper--collapse", className)}>
       {steps.map((s, i) => {
         const state = i < current ? "done" : i === current ? "current" : "todo";
         return (

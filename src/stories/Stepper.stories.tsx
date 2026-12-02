@@ -15,6 +15,11 @@ const code = `function Demo() {
           { label: "Pronto" },
         ]}
       />
+      <Stepper
+        collapseLabels={false}
+        current={current}
+        steps={[{ label: "Conta" }, { label: "Perfil" }, { label: "Biblioteca" }, { label: "Pronto" }]}
+      />
       <Stack direction="row">
         <Button
           size="sm"
@@ -48,7 +53,7 @@ const meta: Meta<typeof Stepper> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Indicador de etapas horizontal ou vertical: feita (check), atual (destaque) e pendente.`,
+        component: `Indicador de etapas horizontal ou vertical: feita (check), atual (destaque) e pendente. Em até 520px de largura só o rótulo do passo atual aparece; \`collapseLabels={false}\` mantém todos (o segundo indicador do exemplo).`,
       },
     },
   },

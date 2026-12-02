@@ -23,6 +23,10 @@ const code = `function Demo() {
         </Stack>
       ))}
       <Stack gap="sm">
+        <Artwork title="Miniatura fixa" ratio="square" width={64} />
+        <Text size="xs" weight="strong">largura 64 px</Text>
+      </Stack>
+      <Stack gap="sm">
         <Artwork
           title="Fallback"
           src="https://exemplo.invalid/capa-que-falha.png"
@@ -52,7 +56,7 @@ const meta: Meta<typeof Artwork> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Capa de jogo, filme ou curso. Enquanto a imagem carrega (ou se falhar), mostra um gradiente com cor estável derivada do título (djb2) e as iniciais. \`badge\` vai no canto; \`referrerPolicy\` vai para o \`<img>\` (ex.: CDNs que bloqueiam hotlink). \`fit="contain"\` mostra a arte inteira sobre uma cópia desfocada.`,
+        component: `Capa de jogo, filme ou curso. Enquanto a imagem carrega (ou se falhar), mostra um gradiente com cor estável derivada do título (djb2) e as iniciais. \`badge\` vai no canto; \`referrerPolicy\` vai para o \`<img>\` (ex.: CDNs que bloqueiam hotlink). \`fit="contain"\` mostra a arte inteira sobre uma cópia desfocada. \`width\` (número em px ou CSS) fixa a largura de miniaturas, sem CSS externo.`,
       },
     },
   },

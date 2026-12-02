@@ -138,6 +138,76 @@
   color: var(--sn-color-text-dim);
 }
 
+/* Ações ficam sob a capa, sempre visíveis (sem hover): tocar nelas não passa pelo link do cartão. */
+.sn-poster-card__frame {
+  display: grid;
+  gap: var(--sn-space-2);
+  min-width: 0;
+}
+.sn-poster-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sn-space-1-5);
+  min-width: 0;
+}
+
+/* Modo seleção: a label envolve o cartão, então a caixa nativa marca sem botão aninhado. */
+.sn-poster-card--selectable {
+  position: relative;
+  cursor: pointer;
+}
+.sn-poster-card__check {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+.sn-poster-card__input {
+  margin: 0;
+  inline-size: 24px;
+  block-size: 24px;
+  accent-color: var(--sn-color-accent);
+  cursor: pointer;
+}
+.sn-poster-card__input:focus-visible {
+  outline: 2px solid var(--sn-color-accent-2);
+  outline-offset: 2px;
+}
+.sn-poster-card--selected .sn-poster-card__art {
+  outline: 2px solid var(--sn-color-accent);
+  outline-offset: 2px;
+}
+.sn-poster-card:has(.sn-poster-card__input:focus-visible) .sn-poster-card__art {
+  outline: 2px solid var(--sn-color-accent-2);
+  outline-offset: 3px;
+}
+
+/* Top 10: numeral grande sobre o canto inferior da arte; a nota troca de canto para não ser coberta. */
+.sn-poster-card__rank {
+  position: absolute;
+  inset-block-end: calc(-1 * var(--sn-space-2));
+  inset-inline-start: calc(-1 * var(--sn-space-1));
+  z-index: 2;
+  font: 800 3.5rem / 0.8 var(--sn-font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.06em;
+  color: var(--sn-color-text);
+  -webkit-text-stroke: 2px var(--sn-color-bg);
+  paint-order: stroke fill;
+  pointer-events: none;
+}
+.sn-poster-card--ranked .sn-poster-card__score {
+  inset-inline-start: auto;
+  inset-inline-end: var(--sn-space-2);
+}
+.sn-poster-card--ranked .sn-poster-card__body {
+  padding-block-start: var(--sn-space-3);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sn-poster-card,
   .sn-poster-card__art {

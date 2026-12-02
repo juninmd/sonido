@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { Button } from "../Button/Button";
 import { EmptyState } from "../EmptyState/EmptyState";
@@ -6,7 +6,7 @@ import { Skeleton } from "../Skeleton/Skeleton";
 import { useSonido } from "../SonidoProvider";
 import "./DataState.css";
 
-export interface DataStateProps {
+export interface DataStateProps extends HTMLAttributes<HTMLDivElement> {
   /** Mostra o esqueleto no lugar do conteúdo. Tem prioridade sobre `error` e `empty`. */
   loading?: boolean;
   /** Erro ao carregar. `true` usa o título padrão; um texto vira a descrição do erro. */
@@ -21,6 +21,8 @@ export interface DataStateProps {
   emptyDescription?: ReactNode;
   /** Ação do estado vazio, ex.: `<Button>Adicionar</Button>`. */
   emptyAction?: ReactNode;
+  /** Ação extra: aparece junto de "Tentar de novo" no erro e, sem `emptyAction`, no vazio. */
+  action?: ReactNode;
   /** Ícone do estado vazio. */
   emptyIcon?: ReactNode;
   /** Linhas do esqueleto. Padrão 3. */
@@ -50,17 +52,33 @@ export function DataState({
   emptyTitle,
   emptyDescription,
   emptyAction,
+  action,
   emptyIcon,
   skeletonRows = 3,
   minHeight,
   className,
   children,
+  ...rest
 }: DataStateProps) {
   const { messages: msg } = useSonido();
   const state = loading ? "loading" : error ? "error" : empty ? "empty" : "ready";
-  if (state === "ready") return <>{children}</>;
+  // Sem atributos repassados, o estado pronto segue sem elemento extra (mesmo DOM de antes).
+  const wrap = className !== undefined || Object.keys(rest).length > 0;
+  if (state === "ready") {
+    if (!wrap) return <>{children}</>;
+    return (
+      <div {...rest} className={cx("sn-datastate", className)} data-state="ready">
+        {children}
+      </div>
+    );
+  }
   return (
-    <div className={cx("sn-datastate", className)} data-state={state} style={minHeight ? { minHeight } : undefined}>
+    <div
+      {...rest}
+      className={cx("sn-datastate", className)}
+      data-state={state}
+      style={{ ...rest.style, ...(minHeight && { minHeight }) }}
+    >
       {state === "loading" && <Skeleton rows={skeletonRows} />}
       {state === "error" && (
         <div role="alert" className="sn-datastate__error">
@@ -69,11 +87,16 @@ export function DataState({
             title={msg.errorTitle}
             description={typeof error === "boolean" ? undefined : error}
             action={
-              onRetry && (
-                <Button variant="secondary" size="sm" onClick={onRetry}>
-                  {msg.retry}
-                </Button>
-              )
+              onRetry || action ? (
+                <>
+                  {onRetry && (
+                    <Button variant="secondary" size="sm" onClick={onRetry}>
+                      {msg.retry}
+                    </Button>
+                  )}
+                  {action}
+                </>
+              ) : undefined
             }
           />
         </div>
@@ -83,7 +106,7 @@ export function DataState({
           icon={emptyIcon}
           title={emptyTitle ?? msg.emptyTitle}
           description={emptyDescription}
-          action={emptyAction}
+          action={emptyAction ?? action}
         />
       )}
     </div>

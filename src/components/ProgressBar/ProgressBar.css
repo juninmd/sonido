@@ -21,6 +21,18 @@
 .sn-progress--sm .sn-progress__track {
   height: 4px;
 }
+/* Overlay: cola no pé do elemento posicionado (a capa), sem texto e com trilho translúcido. */
+.sn-progress--overlay {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 1;
+  gap: 0;
+}
+.sn-progress--overlay .sn-progress__track {
+  border-radius: 0;
+  background: color-mix(in srgb, var(--sn-color-bg) 70%, transparent);
+}
 .sn-progress__bar {
   height: 100%;
   border-radius: inherit;

@@ -141,8 +141,115 @@
   gap: var(--sn-space-2);
 }
 /* Recolhido: o que sumiu da vista sai também do foco e do leitor de tela. */
-.sn-hero--collapsed :is(.sn-hero__poster, .sn-hero__aside, .sn-hero__meta, .sn-hero__body) {
+.sn-hero--collapsed :is(.sn-hero__poster, .sn-hero__aside, .sn-hero__meta, .sn-hero__body, .sn-hero__pager) {
   visibility: hidden;
+}
+
+/* Luz de fundo: a capa desfocada e saturada, no canto, com máscara radial para não virar caixa. */
+.sn-hero__halo {
+  position: absolute;
+  inset-block-start: -20%;
+  inset-inline-end: -10%;
+  inline-size: 65%;
+  block-size: 140%;
+  z-index: -2;
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: 0.55;
+  filter: blur(60px) saturate(180%);
+  -webkit-mask-image: radial-gradient(closest-side, var(--sn-color-bg) 40%, transparent);
+  mask-image: radial-gradient(closest-side, var(--sn-color-bg) 40%, transparent);
+  pointer-events: none;
+}
+.sn-hero__halo img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+@media (forced-colors: active) {
+  .sn-hero__halo {
+    display: none;
+  }
+}
+
+/* Paginação: o botão tem 24px visíveis e alvo de 44px (o ::before cresce a área de toque). */
+.sn-hero__pager {
+  display: flex;
+  align-items: center;
+  gap: var(--sn-space-1);
+  min-inline-size: 0;
+}
+.sn-hero__dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.sn-hero__dot::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+.sn-hero__dot::after {
+  content: "";
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: var(--sn-radius-pill);
+  background: var(--sn-color-text-dim);
+  opacity: 0.6;
+  transition:
+    inline-size var(--sn-dur) var(--sn-ease),
+    background var(--sn-dur) var(--sn-ease),
+    opacity var(--sn-dur) var(--sn-ease);
+}
+.sn-hero__dot[aria-current="true"]::after {
+  inline-size: 20px;
+  background: var(--sn-color-accent);
+  opacity: 1;
+}
+.sn-hero__dot:focus-visible {
+  outline: 2px solid var(--sn-color-accent-2);
+  outline-offset: 2px;
+  border-radius: var(--sn-radius-pill);
+}
+.sn-hero__arrow {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  margin: 0;
+  border: 1px solid var(--sn-glass-edge);
+  border-radius: 50%;
+  background: var(--sn-glass);
+  color: var(--sn-color-text);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition:
+    background var(--sn-dur) var(--sn-ease),
+    opacity var(--sn-dur) var(--sn-ease);
+}
+@media (hover: hover) {
+  .sn-hero__arrow:hover:not(:disabled) {
+    background: var(--sn-color-surface-hover);
+  }
+}
+.sn-hero__arrow:focus-visible {
+  outline: 2px solid var(--sn-color-accent-2);
+  outline-offset: 2px;
+}
+.sn-hero__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 @media (prefers-reduced-motion: no-preference) {
   .sn-hero--collapsible .sn-hero__backdrop > * {
