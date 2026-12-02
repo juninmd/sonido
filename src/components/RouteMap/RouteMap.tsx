@@ -55,6 +55,13 @@ export function RouteMap({
   const gid = useId().replace(/:/g, "");
   const all = segments.flatMap((s) => s.points);
   const d = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
+  const trafficLabel: Record<Traffic, string> = {
+    free: msg.trafficFree,
+    slow: msg.trafficSlow,
+    jam: msg.trafficJam,
+    stop: msg.trafficStop,
+  };
+  const activeTraffic = (["free", "slow", "jam", "stop"] as const).filter((t) => segments.some((s) => s.traffic === t));
   return (
     <figure className={cx("sn-map", className)} style={{ height }} aria-label={label}>
       <svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid meet" overflow="visible" role="group" aria-label={label}>
@@ -77,6 +84,18 @@ export function RouteMap({
             pathLength={1}
           />
         ))}
+        {segments.map(
+          (s) =>
+            s.traffic !== "free" && (
+              <path
+                key={`${s.points.join()}-p`}
+                d={d(s.points)}
+                className="sn-map__pattern"
+                data-traffic={s.traffic}
+                aria-hidden
+              />
+            ),
+        )}
         {pins.map((p) => (
           <g
             key={p.id}
@@ -107,7 +126,17 @@ export function RouteMap({
       </svg>
       {live && (
         <figcaption className="sn-map__live">
-          <i aria-hidden /> ao vivo
+          <i aria-hidden /> {msg.live.toLowerCase()}
+        </figcaption>
+      )}
+      {activeTraffic.length > 0 && (
+        <figcaption className="sn-map__legend">
+          {activeTraffic.map((t) => (
+            <span key={t} className="sn-map__legend-item" data-traffic={t}>
+              <i aria-hidden />
+              {trafficLabel[t]}
+            </span>
+          ))}
         </figcaption>
       )}
     </figure>
@@ -152,7 +181,7 @@ export function TrafficGauge({ delay, eta, label: labelProp, className }: Traffi
       </svg>
       <span className="sn-gauge__value">
         <strong>{eta}</strong>
-        <small>{delay > 0 ? `+${delay} min` : "livre"}</small>
+        <small>{delay > 0 ? `+${delay} min` : msg.trafficFree.toLowerCase()}</small>
       </span>
     </div>
   );

@@ -40,6 +40,10 @@ export interface SonidoMessages {
   hourlyForecast: string;
   route: string;
   traffic: string;
+  trafficFree: string;
+  trafficSlow: string;
+  trafficJam: string;
+  trafficStop: string;
   loading: string;
   /** Título padrão do estado vazio (DataState e componentes de dados). */
   emptyTitle: string;
@@ -239,6 +243,10 @@ export const ptBR: SonidoMessages = {
   hourlyForecast: "Previsão por hora",
   route: "Trajeto",
   traffic: "Trânsito",
+  trafficFree: "Livre",
+  trafficSlow: "Lento",
+  trafficJam: "Congestionado",
+  trafficStop: "Parado",
   loading: "Carregando…",
   emptyTitle: "Nada por aqui ainda",
   errorTitle: "Não foi possível carregar",
@@ -435,6 +443,10 @@ export const en: SonidoMessages = {
   hourlyForecast: "Hourly forecast",
   route: "Route",
   traffic: "Traffic",
+  trafficFree: "Free",
+  trafficSlow: "Slow",
+  trafficJam: "Congested",
+  trafficStop: "Stopped",
   loading: "Loading…",
   emptyTitle: "Nothing here yet",
   errorTitle: "Couldn't load",
@@ -631,6 +643,10 @@ export const es: SonidoMessages = {
   hourlyForecast: "Pronóstico por hora",
   route: "Trayecto",
   traffic: "Tráfico",
+  trafficFree: "Fluido",
+  trafficSlow: "Lento",
+  trafficJam: "Congestionado",
+  trafficStop: "Detenido",
   loading: "Cargando…",
   emptyTitle: "Nada por aquí todavía",
   errorTitle: "No se pudo cargar",

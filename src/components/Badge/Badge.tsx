@@ -2,7 +2,7 @@ import type { HTMLAttributes } from "react";
 import { cx } from "../../utils/cx";
 import "./Badge.css";
 
-export type BadgeTone = "neutral" | "accent" | "violet" | "aqua" | "gold" | "success" | "warning" | "danger";
+export type BadgeTone = "neutral" | "accent" | "violet" | "aqua" | "gold" | "info" | "success" | "warning" | "danger";
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: BadgeTone;

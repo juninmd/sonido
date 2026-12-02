@@ -22,6 +22,15 @@
   .sn-popover--top {
     animation-name: sn-popover-in-top;
   }
+  @starting-style {
+    .sn-popover {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+    }
+    .sn-popover--top {
+      transform: translateY(6px) scale(0.98);
+    }
+  }
 }
 @keyframes sn-popover-in {
   from {

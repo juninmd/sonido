@@ -67,7 +67,7 @@
 }
 .sn-device__screen--phone {
   aspect-ratio: 9 / 19.5;
-  border-radius: calc(var(--sn-radius-xl) - 6px);
+  border-radius: max(var(--sn-radius), calc(var(--sn-radius-xl) - 8px));
 }
 /* Ilha da câmera. */
 .sn-device__screen--phone::before {

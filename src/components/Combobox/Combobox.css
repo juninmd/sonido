@@ -39,7 +39,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: var(--sn-space-1-5);
-  border-radius: var(--sn-radius);
+  border-radius: var(--sn-radius-lg);
   background: var(--sn-glass-strong);
   border: 1px solid var(--sn-glass-edge);
   box-shadow: var(--sn-shadow-pop);
@@ -54,7 +54,7 @@
   gap: var(--sn-space-2);
   min-height: 44px;
   padding: var(--sn-space-1-5) var(--sn-space-2-5);
-  border-radius: var(--sn-radius-sm);
+  border-radius: max(var(--sn-radius-sm), calc(var(--sn-radius-lg) - var(--sn-space-1-5)));
   color: var(--sn-color-text);
   font-size: var(--sn-text-sm);
   cursor: pointer;

@@ -51,7 +51,8 @@
 }
 .sn-button:disabled,
 .sn-button[aria-disabled="true"] {
-  opacity: 0.52;
+  opacity: 0.5;
+  filter: saturate(0.35);
   cursor: not-allowed;
 }
 

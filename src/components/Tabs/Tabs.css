@@ -64,7 +64,7 @@
   border: 1px solid var(--sn-color-border-soft);
 }
 .sn-tabs--pill .sn-tab {
-  min-height: 34px;
+  min-height: calc(var(--sn-control-h) - 6px);
   border-radius: var(--sn-radius-pill);
 }
 .sn-tabs--pill .sn-tab[aria-selected="true"] {

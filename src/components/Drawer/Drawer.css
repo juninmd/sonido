@@ -14,7 +14,7 @@
 }
 .sn-drawer::backdrop {
   background: var(--sn-scrim);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(calc(var(--sn-blur) * 0.35));
 }
 .sn-drawer__panel {
   display: flex;
@@ -35,8 +35,18 @@
 .sn-drawer__panel--drag {
   transition: none;
 }
-.sn-drawer[open] .sn-drawer__panel {
-  animation: sn-drawer-up var(--sn-dur-slow) var(--sn-ease);
+@media (prefers-reduced-motion: no-preference) {
+  .sn-drawer[open] .sn-drawer__panel {
+    animation: sn-drawer-up var(--sn-dur-slow) var(--sn-ease);
+  }
+  @starting-style {
+    .sn-drawer[open]::backdrop {
+      opacity: 0;
+    }
+    .sn-drawer[open] .sn-drawer__panel {
+      transform: translateY(100%);
+    }
+  }
 }
 @keyframes sn-drawer-up {
   from {

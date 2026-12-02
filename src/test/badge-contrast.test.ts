@@ -134,3 +134,18 @@ describe("Button link", () => {
     }
   });
 });
+
+describe("Badge solid info", () => {
+  it("uses --sn-color-on-tint on solid info", () => {
+    expect(badgeCss).toMatch(/\.sn-badge--solid:is\([^)]*\.sn-badge--info[^)]*\)\s*\{[^}]*var\(--sn-color-on-tint\)/);
+  });
+
+  const all = themes();
+  const root = all.get(":root") ?? {};
+  it.each([...all.keys()])("keeps 4.5:1 in %s", (theme) => {
+    const vars = all.get(theme) ?? {};
+    const bg = resolve(vars, root, "info");
+    const fg = resolve(vars, root, "on-tint");
+    expect(contrast(fg, bg), `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+  });
+});

@@ -4,10 +4,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sn-space-2);
-  min-height: 44px;
+  min-height: var(--sn-control-h);
   padding: var(--sn-space-1) var(--sn-space-2) var(--sn-space-1) var(--sn-space-3);
   border: 1px solid var(--sn-color-border);
-  border-radius: var(--sn-radius);
+  border-radius: var(--sn-radius-control);
   background: var(--sn-color-surface-2);
   color: var(--sn-color-text-dim);
   transition:
@@ -69,7 +69,7 @@
 .sn-omni__input {
   flex: 1;
   min-width: 8ch;
-  height: 34px;
+  min-height: 32px;
   border: 0;
   background: none;
   color: var(--sn-color-text);
