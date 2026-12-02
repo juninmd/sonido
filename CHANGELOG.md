@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.44.0](https://github.com/juninmd/sonido/compare/v2.43.0...v2.44.0) (2026-12-02)
+
+
+### Features
+
+* **RadarChart:** adiciona grafico de radar acessivel ([#86](https://github.com/juninmd/sonido/issues/86)) ([538a773](https://github.com/juninmd/sonido/commit/538a7735fff95db63c046d16d49cc1427a9040c6))
+
 # [2.43.0](https://github.com/juninmd/sonido/compare/v2.42.1...v2.43.0) (2026-12-02)
 
 
