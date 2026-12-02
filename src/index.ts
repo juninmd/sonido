@@ -99,6 +99,7 @@ export * from "./components/PosterCard";
 export * from "./components/PresenceOrb";
 export * from "./components/ProgressBar";
 export * from "./components/ProgressRing";
+export * from "./components/RadarChart";
 export * from "./components/RadialClock";
 export * from "./components/RadialMenu";
 export * from "./components/RadioGroup";
