@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
+import baseCss from "../base.css?raw";
+import accordionCss from "../components/Accordion/Accordion.css?raw";
+import batteryCss from "../components/BatteryMeter/BatteryMeter.css?raw";
 import checkboxCss from "../components/Checkbox/Checkbox.css?raw";
 import commandPaletteCss from "../components/CommandPalette/CommandPalette.css?raw";
+import confirmCss from "../components/ConfirmButton/ConfirmButton.css?raw";
 import inputGroupCss from "../components/InputGroup/InputGroup.css?raw";
 import inputOtpCss from "../components/InputOTP/InputOTP.css?raw";
 import resizableCss from "../components/Resizable/Resizable.css?raw";
@@ -108,6 +112,17 @@ describe("identidade visual", () => {
       expect(sheet, `${file} blur fixo`).not.toMatch(/backdrop-filter:\s*blur\(\d+px\)/);
       expect(sheet, `${file} var(--sn-ring) em inset`).not.toMatch(/inset\s+0\s+0\s+0\s+2px\s+var\(--sn-ring\)/);
       expect(sheet, `${file} border-left/right-color`).not.toMatch(/\bborder-(?:left|right)-color\s*:/);
+      expect(sheet, `${file} borda ad-hoc 50%`).not.toContain(
+        "color-mix(in srgb, var(--sn-color-text) 50%, var(--sn-color-surface-2))",
+      );
     }
+    expect(sliderCss).toContain("inset-inline-start: var(--sn-pct-start)");
+    expect(sliderCss).toContain("inset-inline-end: calc(100% - var(--sn-pct-end))");
+    expect(sliderCss).toContain('[dir="rtl"] .sn-slider__input');
+    expect(batteryCss).toContain("inset-inline-end: -4px");
+    expect(confirmCss).toMatch(/@media \(prefers-reduced-motion: no-preference\)[\s\S]*sn-confirm-in/);
+    expect(accordionCss).toContain("outline-offset: -2px");
+    expect(baseCss).toContain("::selection");
+    expect(baseCss).toContain("caret-color: var(--sn-color-accent)");
   });
 });

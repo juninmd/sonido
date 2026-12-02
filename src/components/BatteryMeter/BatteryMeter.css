@@ -25,11 +25,12 @@
 .sn-battery__shell::after {
   content: "";
   position: absolute;
-  right: -4px;
+  inset-inline-end: -4px;
   top: 3px;
   width: 2px;
   height: 5px;
-  border-radius: 0 2px 2px 0;
+  border-start-end-radius: 2px;
+  border-end-end-radius: 2px;
   background: color-mix(in oklab, var(--sn-battery-tone) 55%, transparent);
 }
 .sn-battery__fill {

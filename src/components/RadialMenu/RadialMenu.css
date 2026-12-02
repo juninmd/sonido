@@ -83,6 +83,9 @@
   border-color: var(--sn-rn);
   outline: none;
 }
+.sn-radial__node:focus-visible {
+  box-shadow: var(--sn-ring);
+}
 .sn-radial__node[data-active] {
   background: var(--sn-rn);
   color: var(--sn-color-on-accent);

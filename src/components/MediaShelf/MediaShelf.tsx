@@ -69,6 +69,7 @@ export function MediaShelf({
         </span>
       )}
       <Carousel
+        data-slot="media-shelf"
         className={cx("sn-media-shelf", className)}
         title={title}
         icon={icon}
