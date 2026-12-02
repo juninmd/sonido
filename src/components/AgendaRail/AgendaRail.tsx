@@ -59,6 +59,7 @@ export function AgendaRail({ events, now, label: labelProp, className }: AgendaR
                   <span className="sn-agenda__time">
                     {hhmm(e.start)}–{hhmm(e.end)}
                     {e.where && <> · {e.where}</>}
+                    {e.clash && <span className="sn-agenda__clash"> · {msg.clash}</span>}
                   </span>
                 </div>
                 {live && <CountdownRing start={e.start} end={e.end} now={now} />}

@@ -68,6 +68,15 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
+/* Estado também em forma, não só em cor (WCAG 1.4.1). */
+.sn-meter__pct[data-status="crit"]::before,
+.sn-meter__rowpct[data-status="crit"]::before {
+  content: "▲ ";
+}
+.sn-meter__pct[data-status="warn"]::before,
+.sn-meter__rowpct[data-status="warn"]::before {
+  content: "◆ ";
+}
 .sn-meter__row {
   display: grid;
   gap: var(--sn-space-1-5);

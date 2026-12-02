@@ -136,6 +136,11 @@
 .sn-thinking__steps li[data-status="error"] > i {
   background: var(--sn-color-danger);
 }
+.sn-thinking__steps li[data-status="error"]::after {
+  content: " ×";
+  color: var(--sn-color-danger);
+  font-weight: 700;
+}
 @media (prefers-reduced-motion: no-preference) {
   .sn-breath > i {
     animation: sn-breath 1.2s ease-in-out infinite;

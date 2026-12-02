@@ -53,9 +53,9 @@
 }
 
 .sn-button--primary {
-  --sn-btn-bg: var(--sn-gradient);
-  --sn-btn-fg: var(--sn-color-on-accent);
-  --sn-btn-press: color-mix(in oklab, var(--sn-color-accent) 50%, black);
+  --sn-btn-bg: var(--sn-color-btn-primary-bg);
+  --sn-btn-fg: var(--sn-color-btn-primary-fg);
+  --sn-btn-press: var(--sn-color-btn-primary-press);
 }
 @media (hover: hover) {
   .sn-button--primary:hover:not(:disabled, [aria-disabled="true"]) {
@@ -68,7 +68,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+  background: linear-gradient(105deg, transparent 35%, var(--sn-color-btn-shine) 50%, transparent 65%);
   transform: translateX(-120%);
 }
 @media (hover: hover) {
@@ -96,9 +96,9 @@
   }
 }
 .sn-button--danger {
-  --sn-btn-bg: var(--sn-color-danger);
-  --sn-btn-fg: var(--sn-color-on-danger);
-  --sn-btn-press: color-mix(in oklab, var(--sn-color-danger) 50%, black);
+  --sn-btn-bg: var(--sn-color-btn-danger-bg);
+  --sn-btn-fg: var(--sn-color-btn-danger-fg);
+  --sn-btn-press: var(--sn-color-btn-danger-press);
 }
 .sn-button--link {
   --sn-btn-bg: transparent;

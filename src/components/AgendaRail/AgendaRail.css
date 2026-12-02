@@ -24,6 +24,10 @@
 .sn-agenda__row[data-clash]::before {
   background: var(--sn-color-danger);
 }
+.sn-agenda__clash {
+  color: var(--sn-color-danger);
+  font-weight: 600;
+}
 .sn-agenda__row[data-kind="free"]::before {
   background: repeating-linear-gradient(var(--sn-color-success) 0 4px, transparent 4px 8px);
   opacity: 0.6;

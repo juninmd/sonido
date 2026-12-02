@@ -64,8 +64,10 @@ const COLUMNS: Column<Customer>[] = [
       <span className="sn-blk-person">
         <Avatar name={c.name} size={32} status={c.active ? "online" : "offline"} />
         <span>
-          <strong>{c.name}</strong>
-          <span className="sn-blk-dim">{c.email}</span>
+          <strong title={c.name}>{c.name}</strong>
+          <span className="sn-blk-dim" title={c.email}>
+            {c.email}
+          </span>
         </span>
       </span>
     ),

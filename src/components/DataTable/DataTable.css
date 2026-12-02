@@ -1,8 +1,22 @@
 .sn-table-wrap {
   overflow: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sn-color-text-faint) transparent;
   border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius);
-  background: var(--sn-color-surface);
+  /* Sombras de borda que só aparecem quando há conteúdo escondido daquele lado (sugerem a rolagem no toque,
+   * onde a barra some). As faixas "local" cobrem a sombra quando a rolagem chega na ponta. */
+  background:
+    linear-gradient(to right, var(--sn-color-surface) 30%, transparent) left center / 24px 100% no-repeat local,
+    linear-gradient(to left, var(--sn-color-surface) 30%, transparent) right center / 24px 100% no-repeat local,
+    linear-gradient(to right, rgb(0 0 0 / 0.35), transparent) left center / 12px 100% no-repeat scroll,
+    linear-gradient(to left, rgb(0 0 0 / 0.35), transparent) right center / 12px 100% no-repeat scroll,
+    var(--sn-color-surface);
+}
+.sn-table-wrap:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
 }
 .sn-table {
   width: 100%;

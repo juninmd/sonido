@@ -42,3 +42,5 @@ O exemplo `code` de cada história vira o catálogo dos agentes (`llms-full.txt`
 ## 4. Entregar
 
 Descreva no PR o que mudou na tela e anexe antes e depois em 390px e 1280px.
+
+Se a mudança altera o visual de propósito, o check `visual` falha até as imagens de referência serem refeitas: faça um commit com `[visual:update]` na mensagem e o workflow regenera `visual/__screenshots__` no ambiente do CI.

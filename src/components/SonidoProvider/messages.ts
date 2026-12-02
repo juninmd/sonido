@@ -25,6 +25,10 @@ export interface SonidoMessages {
   next: string;
   thinking: string;
   agenda: string;
+  clash: string;
+  statusWarn: string;
+  statusCrit: string;
+  stepError: string;
   breadcrumb: string;
   quickActions: string;
   released: string;
@@ -220,6 +224,10 @@ export const ptBR: SonidoMessages = {
   next: "Próximo",
   thinking: "Pensando",
   agenda: "Agenda de hoje",
+  clash: "Conflito de horário",
+  statusWarn: "Atenção",
+  statusCrit: "Crítico",
+  stepError: "Erro",
   breadcrumb: "Você está em",
   quickActions: "Ações rápidas",
   released: "Liberado",
@@ -412,6 +420,10 @@ export const en: SonidoMessages = {
   next: "Next",
   thinking: "Thinking",
   agenda: "Today's agenda",
+  clash: "Time conflict",
+  statusWarn: "Warning",
+  statusCrit: "Critical",
+  stepError: "Error",
   breadcrumb: "You are here",
   quickActions: "Quick actions",
   released: "Freed",
@@ -604,6 +616,10 @@ export const es: SonidoMessages = {
   next: "Siguiente",
   thinking: "Pensando",
   agenda: "Agenda de hoy",
+  clash: "Conflicto de horario",
+  statusWarn: "Atención",
+  statusCrit: "Crítico",
+  stepError: "Error",
   breadcrumb: "Estás en",
   quickActions: "Acciones rápidas",
   released: "Liberado",

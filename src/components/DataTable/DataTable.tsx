@@ -116,7 +116,8 @@ export function DataTable<T>({
   };
 
   return (
-    <div className={cx("sn-table-wrap", className)}>
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: região rolável precisa de foco para rolar com o teclado (WCAG 2.1.1)
+    <div className={cx("sn-table-wrap", className)} role="region" aria-label={label} tabIndex={0}>
       <table className="sn-table">
         <caption className="sn-visually-hidden">
           {label}
