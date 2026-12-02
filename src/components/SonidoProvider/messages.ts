@@ -15,6 +15,8 @@ export interface SonidoMessages {
   copy: string;
   copied: string;
   copyFailed: string;
+  /** Selo do painel de resultado (ResultPanel) depois de cada mudança. */
+  updatedNow: string;
   invalid: (what: string) => string;
   pagination: string;
   previousPage: string;
@@ -209,6 +211,7 @@ export const ptBR: SonidoMessages = {
   copy: "Copiar",
   copied: "Copiado",
   copyFailed: "Não foi possível copiar",
+  updatedNow: "Atualizado agora",
   invalid: (w) => `${w} inválido`,
   pagination: "Paginação",
   previousPage: "Página anterior",
@@ -400,6 +403,7 @@ export const en: SonidoMessages = {
   copy: "Copy",
   copied: "Copied",
   copyFailed: "Couldn't copy",
+  updatedNow: "Updated just now",
   invalid: (w) => `Invalid ${w}`,
   pagination: "Pagination",
   previousPage: "Previous page",
@@ -591,6 +595,7 @@ export const es: SonidoMessages = {
   copy: "Copiar",
   copied: "Copiado",
   copyFailed: "No se pudo copiar",
+  updatedNow: "Actualizado ahora",
   invalid: (w) => `${w} no válido`,
   pagination: "Paginación",
   previousPage: "Página anterior",

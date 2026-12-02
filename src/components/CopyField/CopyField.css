@@ -1,0 +1,61 @@
+.sn-copyfield {
+  display: grid;
+  gap: var(--sn-space-2);
+  min-width: 0;
+}
+.sn-copyfield__label {
+  font: 700 var(--sn-text-xs) / 1.2 var(--sn-font);
+  color: var(--sn-color-text-dim);
+}
+.sn-copyfield__box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sn-space-2);
+  min-width: 0;
+  padding: var(--sn-space-2);
+  padding-inline-start: var(--sn-space-3);
+  border: 1px solid var(--sn-color-border-soft);
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface-2);
+}
+.sn-copyfield__value {
+  flex: 1;
+  min-width: 0;
+  padding-block: var(--sn-space-2);
+  overflow-wrap: anywhere;
+  font: 500 var(--sn-text-xs) / 1.5 var(--sn-font-mono);
+  color: var(--sn-color-text-dim);
+  user-select: all;
+}
+.sn-copyfield__btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--sn-color-border);
+  border-radius: var(--sn-radius-sm);
+  background: var(--sn-color-surface);
+  color: var(--sn-color-text);
+  cursor: pointer;
+  transition:
+    background var(--sn-dur) var(--sn-ease),
+    color var(--sn-dur) var(--sn-ease);
+}
+.sn-copyfield__btn:hover {
+  background: var(--sn-color-surface-hover);
+}
+.sn-copyfield__btn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sn-copyfield[data-state="copied"] .sn-copyfield__btn {
+  color: var(--sn-color-success);
+}
+.sn-copyfield[data-state="failed"] .sn-copyfield__btn {
+  color: var(--sn-color-danger);
+}
