@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ContextMenu } from "../components/ContextMenu";
 import { DropdownMenu } from "../components/DropdownMenu";
 import { HoverCard } from "../components/HoverCard";
+import { Menu } from "../components/Menu";
 import { Menubar } from "../components/Menubar";
 import { NavigationMenu } from "../components/NavigationMenu";
 
@@ -337,5 +338,18 @@ describe("NavigationMenu", () => {
     trigger.focus();
     fireEvent.keyDown(trigger, { key: "ArrowDown" });
     expect(screen.getByRole("link", { name: "Componentes" })).toHaveFocus();
+  });
+});
+
+describe("Menu variant", () => {
+  it("ghost marca o gatilho sem moldura; o padrão continua com moldura", () => {
+    render(
+      <>
+        <Menu trigger="Ghost" variant="ghost" items={[{ key: "a", label: "A", onSelect: () => {} }]} />
+        <Menu trigger="Padrão" items={[{ key: "a", label: "A", onSelect: () => {} }]} />
+      </>,
+    );
+    expect(screen.getByRole("button", { name: "Ghost" })).toHaveClass("sn-menu__trigger--ghost");
+    expect(screen.getByRole("button", { name: "Padrão" })).not.toHaveClass("sn-menu__trigger--ghost");
   });
 });

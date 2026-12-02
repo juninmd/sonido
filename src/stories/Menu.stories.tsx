@@ -17,6 +17,7 @@ const code = `function Demo() {
   return (
     <Stack direction="row" align="start">
       <Menu
+        variant="ghost"
         trigger="Ações"
         items={[
           it("fav", "Favoritar", "heart", "F"),

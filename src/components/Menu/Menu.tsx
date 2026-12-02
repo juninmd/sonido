@@ -21,11 +21,21 @@ export interface MenuProps extends Omit<HTMLAttributes<HTMLElement>, "className"
   triggerLabel?: string;
   items: MenuItem[];
   align?: "start" | "end";
+  /** `ghost`: gatilho sem moldura nem fundo, para barras de ferramentas ao lado de botões ghost. Padrão: `outline`. */
+  variant?: "outline" | "ghost";
   className?: string;
 }
 
 /** Menu suspenso (padrão WAI-ARIA menu button): setas, Home/End, Esc e clique fora fecham. */
-export function Menu({ trigger, triggerLabel, items, align = "start", className, ...rest }: MenuProps) {
+export function Menu({
+  trigger,
+  triggerLabel,
+  items,
+  align = "start",
+  variant = "outline",
+  className,
+  ...rest
+}: MenuProps) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const root = useRef<HTMLDivElement>(null);
@@ -79,7 +89,7 @@ export function Menu({ trigger, triggerLabel, items, align = "start", className,
       <button
         ref={btn}
         type="button"
-        className="sn-menu__trigger"
+        className={cx("sn-menu__trigger", variant === "ghost" && "sn-menu__trigger--ghost")}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={id}
