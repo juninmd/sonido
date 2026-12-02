@@ -79,3 +79,50 @@
     background: Canvas;
   }
 }
+
+/* Faixa de dois polegares: os dois inputs ficam sobrepostos; só os polegares recebem o ponteiro. */
+.sn-slider__track {
+  position: relative;
+  height: 24px;
+}
+.sn-slider__track::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 6px;
+  translate: 0 -50%;
+  border-radius: var(--sn-radius-pill);
+  background: var(--sn-color-surface-hover);
+}
+.sn-slider__fill {
+  position: absolute;
+  top: 50%;
+  height: 6px;
+  translate: 0 -50%;
+  left: var(--sn-pct-start);
+  right: calc(100% - var(--sn-pct-end));
+  border-radius: var(--sn-radius-pill);
+  background: var(--sn-color-btn-primary-bg);
+}
+.sn-slider__track > .sn-slider__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.sn-slider__input--range {
+  background: transparent;
+}
+.sn-slider__input--range::-webkit-slider-runnable-track {
+  background: transparent;
+}
+.sn-slider__input--range::-moz-range-track {
+  background: transparent;
+}
+.sn-slider__input--range::-webkit-slider-thumb {
+  pointer-events: auto;
+}
+.sn-slider__input--range::-moz-range-thumb {
+  pointer-events: auto;
+}

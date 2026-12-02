@@ -1,0 +1,9 @@
+/* Rodapé de confirmação: em tela estreita, os botões empilham e ocupam a largura toda. */
+.sn-alert-dialog__footer {
+  flex-wrap: wrap;
+}
+@media (max-width: 480px) {
+  .sn-alert-dialog__footer > * {
+    flex: 1 1 100%;
+  }
+}

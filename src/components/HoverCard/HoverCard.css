@@ -1,0 +1,29 @@
+.sn-hover-card__trigger {
+  display: inline;
+}
+.sn-hover-card__content {
+  position: fixed;
+  z-index: var(--sn-z-popover);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: var(--sn-space-3);
+  border: 1px solid var(--sn-glass-edge);
+  border-radius: var(--sn-radius-lg);
+  background: var(--sn-glass-strong);
+  backdrop-filter: blur(var(--sn-blur));
+  box-shadow: var(--sn-shadow-pop);
+  color: var(--sn-color-text);
+  font: 500 var(--sn-text-sm) / 1.45 var(--sn-font);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-hover-card__content {
+    animation: sn-hover-card-in var(--sn-dur) var(--sn-ease);
+  }
+}
+@keyframes sn-hover-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}

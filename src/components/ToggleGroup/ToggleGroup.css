@@ -1,0 +1,13 @@
+.sn-toggle-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sn-space-1);
+  padding: var(--sn-space-1);
+  border-radius: var(--sn-radius-control);
+  background: var(--sn-glass-fill), var(--sn-glass);
+  border: 1px solid var(--sn-glass-edge);
+}
+.sn-toggle-group__item {
+  min-width: 0;
+}

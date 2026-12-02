@@ -9,7 +9,8 @@ import { Badge, Card, EmptyState, Kbd, Pagination, ProgressBar, Skeleton, Spinne
 // atributos HTML (id, data-*, aria-*, handlers) ao elemento raiz.
 const COMP = join(import.meta.dirname, "../components");
 // Sem DOM próprio: provedores de contexto.
-const NO_DOM = new Set(["SonidoProvider", "ErrorBoundary"]);
+// Sheet só repassa ao Dialog, que já declara data-slot.
+const NO_DOM = new Set(["SonidoProvider", "ErrorBoundary", "Sheet"]);
 // Delegam a outro componente que já declara o slot.
 const DELEGATES = new Set(["MediaShelf"]);
 

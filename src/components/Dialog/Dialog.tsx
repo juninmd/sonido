@@ -176,7 +176,7 @@ function DialogRoot({
   return <Ctx.Provider value={{ open: isOpen, setOpen, titleId, descId, variant, portal }}>{children}</Ctx.Provider>;
 }
 
-interface AsChildProps extends HTMLAttributes<HTMLElement> {
+export interface AsChildProps extends HTMLAttributes<HTMLElement> {
   /** Passa o comportamento para o único filho (por exemplo um `<Button>`), sem criar outro botão. */
   asChild?: boolean;
 }

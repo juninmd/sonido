@@ -1,0 +1,32 @@
+.sn-collapsible {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sn-space-2);
+  min-width: 0;
+}
+.sn-collapsible__trigger {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sn-space-2);
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  border-radius: var(--sn-radius-sm);
+}
+.sn-collapsible__trigger:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
+.sn-collapsible__trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.sn-collapsible__content {
+  min-width: 0;
+}
