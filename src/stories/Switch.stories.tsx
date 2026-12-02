@@ -14,6 +14,7 @@ const code = `function Demo() {
         description="Toca um efeito ao acertar um exercício."
       />
       <Switch checked={checked2} onChange={setChecked2} label="Modo TV" />
+      <Switch defaultChecked label="Sem estado externo" description="Não controlado: o estado fica no componente." />
       <Switch
         checked={false}
         onChange={() => {}}

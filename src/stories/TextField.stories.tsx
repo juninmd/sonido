@@ -10,6 +10,7 @@ const code = `function Demo() {
         label="Nome da coleção"
         placeholder="Ex.: Zerar em 2027"
         hint="Aparece no topo da biblioteca."
+        iconEnd={<Icon name="star" />}
       />
       <TextField
         label="E-mail"

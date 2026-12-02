@@ -135,6 +135,7 @@ export interface SonidoMessages {
   statusBusy: string;
   statusOffline: string;
   moreAvatars: (n: number) => string;
+  dismiss: string;
   columns: string;
   rowsPerPage: string;
   rowsSelected: (n: number) => string;
@@ -335,6 +336,7 @@ export const ptBR: SonidoMessages = {
   statusBusy: "ocupado",
   statusOffline: "offline",
   moreAvatars: (n) => (n === 1 ? "1 pessoa a mais" : `${n} pessoas a mais`),
+  dismiss: "Fechar",
   columns: "Colunas",
   rowsPerPage: "Por página",
   rowsSelected: (n) => (n === 1 ? "1 selecionada" : `${n} selecionadas`),
@@ -535,6 +537,7 @@ export const en: SonidoMessages = {
   statusBusy: "busy",
   statusOffline: "offline",
   moreAvatars: (n) => (n === 1 ? "1 more person" : `${n} more people`),
+  dismiss: "Dismiss",
   columns: "Columns",
   rowsPerPage: "Per page",
   rowsSelected: (n) => (n === 1 ? "1 selected" : `${n} selected`),
@@ -735,6 +738,7 @@ export const es: SonidoMessages = {
   statusBusy: "ocupado",
   statusOffline: "desconectado",
   moreAvatars: (n) => (n === 1 ? "1 persona más" : `${n} personas más`),
+  dismiss: "Cerrar",
   columns: "Columnas",
   rowsPerPage: "Por página",
   rowsSelected: (n) => (n === 1 ? "1 seleccionada" : `${n} seleccionadas`),

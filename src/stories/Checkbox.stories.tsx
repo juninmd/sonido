@@ -7,6 +7,7 @@ const code = `function Demo() {
   const [checked2, setChecked2] = useState(false);
   return (
     <Stack>
+      <Checkbox defaultChecked label="Não controlado" description="Sem checked: o estado fica no componente." />
       <Checkbox
         checked={checked}
         onChange={setChecked}
