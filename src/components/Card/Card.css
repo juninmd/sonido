@@ -1,4 +1,5 @@
 .sn-card {
+  container-type: inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -130,4 +131,15 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--sn-space-1);
+}
+
+/* Em card estreito, cabeçalho e rodapé quebram linha em vez de espremer o título. */
+@container (max-width: 280px) {
+  .sn-card__header {
+    flex-wrap: wrap;
+  }
+  .sn-card__footer {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
 }

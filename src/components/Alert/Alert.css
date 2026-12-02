@@ -1,4 +1,5 @@
 .sn-alert {
+  container-type: inline-size;
   --sn-alert-c: var(--sn-color-info);
   display: flex;
   flex-wrap: wrap;
@@ -40,4 +41,11 @@
   flex: none;
   align-self: center;
   margin-inline-start: auto;
+}
+
+@container (max-width: 320px) {
+  .sn-alert__action {
+    margin-inline-start: 0;
+    width: 100%;
+  }
 }
