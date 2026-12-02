@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.29.1](https://github.com/juninmd/sonido/compare/v2.29.0...v2.29.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **ui:** auditoria anti-patterns de CSS e lint automatizado ([139f65e](https://github.com/juninmd/sonido/commit/139f65ede07180e59231bcac73f6dafa5d25d88b))
+
 # [2.29.0](https://github.com/juninmd/sonido/compare/v2.28.0...v2.29.0) (2026-12-02)
 
 
