@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { type HTMLAttributes, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { countValue } from "../../utils/ease";
 import { formatBytes } from "../../utils/format";
@@ -7,7 +7,7 @@ import { useMotionPref } from "../../utils/useMotionPref";
 import "./BlackHole.css";
 import { useSonido } from "../SonidoProvider";
 
-export interface BlackHoleProps {
+export interface BlackHoleProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   /** Quanto saiu. null enquanto a remoção roda: o buraco gira rápido. */
   freed: number | null;
   /** Rótulo acima do número. */
@@ -41,6 +41,7 @@ export function BlackHole({
   height = 260,
   duration = 1600,
   className,
+  ...rest
 }: BlackHoleProps) {
   const { messages: msg } = useSonido();
   const label = labelProp ?? msg.released;
@@ -130,7 +131,7 @@ export function BlackHole({
   }, [animate]);
 
   return (
-    <div className={cx("sn-blackhole", className)} style={{ height }}>
+    <div data-slot="black-hole" {...rest} className={cx("sn-blackhole", className)} style={{ height }}>
       <canvas ref={ref} />
       <div className="sn-blackhole__readout" aria-live="polite">
         <span>{freed === null ? "Apagando…" : label}</span>

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { Button } from "../Button";
 import { type MediaTime, mediaClock } from "../MediaControls/MediaControls";
@@ -35,7 +35,8 @@ export interface VideoControlsLabels {
   skipForward: (seconds: number) => string;
 }
 
-export interface VideoControlsProps {
+export interface VideoControlsProps
+  extends Omit<HTMLAttributes<HTMLElement>, "onVolumeChange" | "onRateChange" | "className"> {
   /** `buffering` mostra o spinner no lugar do play. */
   status: "playing" | "paused" | "buffering";
   time: MediaTime;
@@ -135,6 +136,7 @@ export function VideoControls({
   actions,
   end,
   className,
+  ...rest
 }: VideoControlsProps) {
   const { messages } = useSonido();
   const L = { ...DEFAULT_LABELS, ...labels };
@@ -182,7 +184,13 @@ export function VideoControls({
   });
 
   return (
-    <section className={cx("sn-video", idle && "sn-video--idle", className)} aria-label={L.region} data-status={status}>
+    <section
+      data-slot="video-controls"
+      {...rest}
+      className={cx("sn-video", idle && "sn-video--idle", className)}
+      aria-label={L.region}
+      data-status={status}
+    >
       <div className="sn-video__bar">
         <VideoSeekBar current={current} duration={duration} buffered={buffered} marks={marks} onSeek={onSeek} />
 

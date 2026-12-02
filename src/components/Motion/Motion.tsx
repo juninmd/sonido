@@ -49,6 +49,7 @@ export interface MotionProps {
 export function Motion({ effect, index, as: Tag = "span", children, className, style }: MotionProps) {
   return (
     <Tag
+      data-slot="motion"
       className={cx(`sn-m-${effect}`, className)}
       style={index === undefined ? style : ({ "--i": index, ...style } as CSSProperties)}
     >

@@ -1,4 +1,4 @@
-import { type CSSProperties, useId, useMemo, useState } from "react";
+import { type CSSProperties, type HTMLAttributes, useId, useMemo, useState } from "react";
 import { cx } from "../../utils/cx";
 import { foldText } from "../CommandPalette";
 import { SearchField } from "../SearchField";
@@ -16,7 +16,7 @@ export interface Facet {
   color?: string;
 }
 
-export interface FacetListProps {
+export interface FacetListProps extends Omit<HTMLAttributes<HTMLElement>, "title" | "onChange" | "className"> {
   /** Nome do grupo; rotula a lista e a busca. */
   title: string;
   facets: readonly Facet[];
@@ -40,6 +40,7 @@ export function FacetList({
   searchMin = 8,
   maxHeight = 240,
   className,
+  ...rest
 }: FacetListProps) {
   const { messages } = useSonido();
   const [query, setQuery] = useState("");
@@ -51,7 +52,7 @@ export function FacetList({
   if (!facets.length) return null;
 
   return (
-    <section className={cx("sn-facets", className)} aria-labelledby={headingId}>
+    <section data-slot="facet-list" {...rest} className={cx("sn-facets", className)} aria-labelledby={headingId}>
       <h3 id={headingId} className="sn-facets__title">
         {title}
       </h3>

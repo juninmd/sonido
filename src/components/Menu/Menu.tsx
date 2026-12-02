@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { type HTMLAttributes, type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./Menu.css";
 
@@ -14,7 +14,7 @@ export interface MenuItem {
   onSelect: () => void;
 }
 
-export interface MenuProps {
+export interface MenuProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   /** Conteúdo do botão gatilho. */
   trigger: ReactNode;
   /** Rótulo acessível do gatilho, se ele for só ícone. */
@@ -25,7 +25,7 @@ export interface MenuProps {
 }
 
 /** Menu suspenso (padrão WAI-ARIA menu button): setas, Home/End, Esc e clique fora fecham. */
-export function Menu({ trigger, triggerLabel, items, align = "start", className }: MenuProps) {
+export function Menu({ trigger, triggerLabel, items, align = "start", className, ...rest }: MenuProps) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const root = useRef<HTMLDivElement>(null);
@@ -75,7 +75,7 @@ export function Menu({ trigger, triggerLabel, items, align = "start", className 
   };
 
   return (
-    <div ref={root} className={cx("sn-menu", `sn-menu--${align}`, className)}>
+    <div data-slot="menu" {...rest} ref={root} className={cx("sn-menu", `sn-menu--${align}`, className)}>
       <button
         ref={btn}
         type="button"

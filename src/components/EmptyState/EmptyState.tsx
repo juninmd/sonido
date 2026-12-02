@@ -24,7 +24,7 @@ export function EmptyState({
   ...rest
 }: EmptyStateProps) {
   return (
-    <div {...rest} className={cx("sn-empty", className)}>
+    <div data-slot="empty-state" {...rest} className={cx("sn-empty", className)}>
       {icon && (
         <div className="sn-empty__icon" aria-hidden>
           {icon}

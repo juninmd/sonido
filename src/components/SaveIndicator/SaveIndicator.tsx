@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import { type HTMLAttributes, useEffect, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "./SaveIndicator.css";
 
 export type SaveState = "idle" | "dirty" | "saving" | "saved" | "error";
 
-export interface SaveIndicatorProps {
+export interface SaveIndicatorProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   state: SaveState;
   error?: string;
   /** Some sozinho depois de "salvo" (ms). */
@@ -22,7 +22,7 @@ const saveLabels = (messages: ReturnType<typeof useSonido>["messages"]) => ({
 });
 
 /** Estado do salvamento automático (SettingsSaveIndicator do mika): ponto, giro, check e erro em pílula viva. */
-export function SaveIndicator({ state, error, hideAfter = 3000, labels, className }: SaveIndicatorProps) {
+export function SaveIndicator({ state, error, hideAfter = 3000, labels, className, ...rest }: SaveIndicatorProps) {
   const { messages } = useSonido();
   const [hidden, setHidden] = useState(false);
   useEffect(() => {
@@ -31,10 +31,13 @@ export function SaveIndicator({ state, error, hideAfter = 3000, labels, classNam
     const t = setTimeout(() => setHidden(true), hideAfter);
     return () => clearTimeout(t);
   }, [state, hideAfter]);
-  if (state === "idle" || hidden) return <span className="sn-visually-hidden" role="status" />;
+  if (state === "idle" || hidden)
+    return <span data-slot="save-indicator" {...rest} className="sn-visually-hidden" role="status" />;
   const text = { ...saveLabels(messages), ...labels }[state];
   return (
     <span
+      data-slot="save-indicator"
+      {...rest}
       key={state}
       className={cx("sn-save", className)}
       data-state={state}

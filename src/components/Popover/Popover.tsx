@@ -75,6 +75,7 @@ export function Popover({
 
   const node = isOpen ? (
     <div
+      data-slot="popover"
       ref={layer}
       id={id}
       role="dialog"

@@ -1,8 +1,8 @@
-import { type ReactNode, useSyncExternalStore } from "react";
+import { type HTMLAttributes, type ReactNode, useSyncExternalStore } from "react";
 import { cx } from "../../utils/cx";
 import "./StatusBanner.css";
 
-export interface StatusBannerProps {
+export interface StatusBannerProps extends Omit<HTMLAttributes<HTMLElement>, "children" | "className"> {
   /** Esconde o banner sem desmontar o pai. */
   show?: boolean;
   tone?: "info" | "success" | "warning" | "danger";
@@ -28,10 +28,13 @@ export function StatusBanner({
   action,
   sticky = true,
   className,
+  ...rest
 }: StatusBannerProps) {
   if (!show) return null;
   return (
     <div
+      data-slot="status-banner"
+      {...rest}
       role={tone === "danger" ? "alert" : "status"}
       className={cx("sn-status-banner", `sn-status-banner--${tone}`, sticky && "sn-status-banner--sticky", className)}
     >

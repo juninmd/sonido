@@ -71,6 +71,7 @@ export function Lightbox({ images, start = 0, label, onClose, previousLabel, nex
   return createPortal(
     // biome-ignore lint/a11y/useKeyWithClickEvents: Esc fecha via listener global; o botão Fechar é o alvo de teclado
     <div
+      data-slot="lightbox"
       ref={dialog}
       role="dialog"
       aria-modal="true"

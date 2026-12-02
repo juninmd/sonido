@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type ReactNode, useRef } from "react";
+import { type HTMLAttributes, type KeyboardEvent, type ReactNode, useRef } from "react";
 import { cx } from "../../utils/cx";
 import "./SubTabs.css";
 
@@ -12,7 +12,7 @@ export interface SubTabItem<K extends string> {
   tone?: "hot" | "info";
 }
 
-export interface SubTabsProps<K extends string> {
+export interface SubTabsProps<K extends string> extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {
   /** Rótulo acessível do tablist. */
   label: string;
   items: SubTabItem<K>[];
@@ -44,6 +44,7 @@ export function SubTabs<K extends string>({
   dense = false,
   iconsOnly = false,
   className,
+  ...rest
 }: SubTabsProps<K>) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   // Um valor desconhecido deixaria o tablist sem parada de Tab; a primeira aba assume.
@@ -63,6 +64,8 @@ export function SubTabs<K extends string>({
 
   return (
     <div
+      data-slot="sub-tabs"
+      {...rest}
       role="tablist"
       aria-label={label}
       onKeyDown={onKeyDown}

@@ -23,6 +23,7 @@ export const Surface = forwardRef<HTMLDivElement, SurfaceProps>(function Surface
   const Comp = asChild ? Slot : "div";
   return (
     <Comp
+      data-slot="surface"
       ref={ref}
       className={cx(
         "sn-surface",

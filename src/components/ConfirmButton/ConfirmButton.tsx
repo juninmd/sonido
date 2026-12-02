@@ -61,6 +61,7 @@ export function ConfirmButton({
     if (appearance === "inline") {
       return (
         <button
+          data-slot="confirm-button"
           ref={trigger}
           type="button"
           disabled={disabled}
@@ -74,6 +75,7 @@ export function ConfirmButton({
     }
     return (
       <Button
+        data-slot="confirm-button"
         ref={trigger}
         variant={variant}
         size={size}
@@ -93,6 +95,7 @@ export function ConfirmButton({
 
   return (
     <div
+      data-slot="confirm-button"
       role="group"
       className={cx("sn-confirm", appearance === "inline" && "sn-confirm--inline")}
       onKeyDown={(e) => {

@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from "react";
+import { type HTMLAttributes, type ReactNode, useState } from "react";
 import { cx } from "../../utils/cx";
 import { Button } from "../Button";
 import { Popover } from "../Popover";
@@ -12,7 +12,7 @@ export interface AnnotatedToken {
   id?: string;
 }
 
-export interface AnnotatedTextProps {
+export interface AnnotatedTextProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   tokens: AnnotatedToken[];
   label: string;
   onWordClick?: (id: string) => void;
@@ -25,12 +25,12 @@ export interface AnnotatedTextProps {
  * Texto com palavras interativas (InteractiveText do pobre-lingo): cada token com `id` abre um
  * único popover ancorado, em vez de um por palavra. Sem `renderPanel`, só dispara `onWordClick`.
  */
-export function AnnotatedText({ tokens, label, onWordClick, renderPanel, className }: AnnotatedTextProps) {
+export function AnnotatedText({ tokens, label, onWordClick, renderPanel, className, ...rest }: AnnotatedTextProps) {
   const { messages } = useSonido();
   const [active, setActive] = useState<string | null>(null);
 
   return (
-    <div className={cx("sn-annotated", className)} role="group" aria-label={label}>
+    <div data-slot="annotated-text" {...rest} className={cx("sn-annotated", className)} role="group" aria-label={label}>
       {tokens.map((token, index) => {
         const id = token.id;
         if (!id || (!onWordClick && !renderPanel)) {

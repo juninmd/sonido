@@ -1,10 +1,10 @@
-import { type ReactNode, useId, useRef, useState } from "react";
+import { type HTMLAttributes, type ReactNode, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { formatBytes } from "../../utils/format";
 import { useSonido } from "../SonidoProvider";
 import "./FileUpload.css";
 
-export interface FileUploadProps {
+export interface FileUploadProps extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {
   label: string;
   /** Arquivos escolhidos (controlado). */
   files: File[];
@@ -33,6 +33,7 @@ export function FileUpload({
   error,
   disabled,
   className,
+  ...rest
 }: FileUploadProps) {
   const id = useId();
   const labelId = `${id}-label`;
@@ -53,7 +54,7 @@ export function FileUpload({
   };
 
   return (
-    <div className={cx("sn-upload", className)}>
+    <div data-slot="file-upload" {...rest} className={cx("sn-upload", className)}>
       <label
         htmlFor={id}
         className={cx("sn-upload__zone", over && "is-over", disabled && "is-disabled")}

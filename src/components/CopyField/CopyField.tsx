@@ -1,10 +1,10 @@
-import { useId } from "react";
+import { type HTMLAttributes, useId } from "react";
 import { cx } from "../../utils/cx";
 import { useCopy } from "../../utils/useCopy";
 import { useSonido } from "../SonidoProvider";
 import "./CopyField.css";
 
-export interface CopyFieldProps {
+export interface CopyFieldProps extends Omit<HTMLAttributes<HTMLElement>, "onCopy" | "className"> {
   /** Texto mostrado e copiado (link, código, chave). */
   value: string;
   /** Rótulo visível acima do campo. */
@@ -20,13 +20,13 @@ export interface CopyFieldProps {
  * Campo só de leitura com botão de copiar: o valor quebra em várias linhas (links longos não
  * cortam), o botão confirma só quando a escrita termina e o resultado é anunciado em `role="status"`.
  */
-export function CopyField({ value, label, onCopy, copyLabel, className }: CopyFieldProps) {
+export function CopyField({ value, label, onCopy, copyLabel, className, ...rest }: CopyFieldProps) {
   const id = useId();
   const { messages } = useSonido();
   const { state, copy } = useCopy(1800);
   const status = state === "copied" ? messages.copied : state === "failed" ? messages.copyFailed : "";
   return (
-    <div className={cx("sn-copyfield", className)} data-state={state}>
+    <div data-slot="copy-field" {...rest} className={cx("sn-copyfield", className)} data-state={state}>
       <span id={`${id}-l`} className="sn-copyfield__label">
         {label}
       </span>

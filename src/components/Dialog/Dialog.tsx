@@ -86,6 +86,7 @@ function DialogClassic({
   const dialog = (
     // biome-ignore lint/a11y/useKeyWithClickEvents: clique no fundo fecha; o Esc já é tratado pelo <dialog>
     <dialog
+      data-slot="dialog"
       ref={ref}
       className={cx("sn-dialog", `sn-dialog--${variant}`, className)}
       aria-labelledby={titleId}
@@ -193,9 +194,14 @@ function DialogTrigger({ asChild, onClick, ...rest }: AsChildProps) {
     },
   };
   return asChild ? (
-    <Slot {...props} />
+    <Slot data-slot="dialog-trigger" {...props} />
   ) : (
-    <button type="button" className="sn-button sn-button--secondary sn-button--md" {...props} />
+    <button
+      data-slot="dialog-trigger"
+      type="button"
+      className="sn-button sn-button--secondary sn-button--md"
+      {...props}
+    />
   );
 }
 
@@ -210,9 +216,9 @@ function DialogClose({ asChild, onClick, ...rest }: AsChildProps) {
     },
   };
   return asChild ? (
-    <Slot {...props} />
+    <Slot data-slot="dialog-close" {...props} />
   ) : (
-    <button type="button" className="sn-button sn-button--ghost sn-button--md" {...props} />
+    <button data-slot="dialog-close" type="button" className="sn-button sn-button--ghost sn-button--md" {...props} />
   );
 }
 
@@ -268,18 +274,18 @@ function DialogContent({ className, children, showClose = true, ...rest }: Dialo
 }
 
 function DialogHeader({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cx("sn-dialog__heading", className)} {...rest} />;
+  return <div data-slot="dialog-header" className={cx("sn-dialog__heading", className)} {...rest} />;
 }
 function DialogTitle({ className, ...rest }: HTMLAttributes<HTMLHeadingElement>) {
   const c = useDialog("Dialog.Title");
-  return <h2 id={c.titleId} className={cx("sn-dialog__title", className)} {...rest} />;
+  return <h2 data-slot="dialog-title" id={c.titleId} className={cx("sn-dialog__title", className)} {...rest} />;
 }
 function DialogDescription({ className, ...rest }: HTMLAttributes<HTMLParagraphElement>) {
   const c = useDialog("Dialog.Description");
-  return <p id={c.descId} className={cx("sn-dialog__desc", className)} {...rest} />;
+  return <p data-slot="dialog-description" id={c.descId} className={cx("sn-dialog__desc", className)} {...rest} />;
 }
 function DialogFooter({ className, ...rest }: HTMLAttributes<HTMLElement>) {
-  return <footer className={cx("sn-dialog__footer", className)} {...rest} />;
+  return <footer data-slot="dialog-footer" className={cx("sn-dialog__footer", className)} {...rest} />;
 }
 
 /**

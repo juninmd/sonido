@@ -1,10 +1,10 @@
-import { type ReactNode, useEffect, useId, useState } from "react";
+import { type HTMLAttributes, type ReactNode, useEffect, useId, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "../TextField/TextField.css";
 import "./NumberInput.css";
 
-export interface NumberInputProps {
+export interface NumberInputProps extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {
   label: string;
   value: number | null;
   onChange: (value: number | null) => void;
@@ -48,6 +48,7 @@ export function NumberInput({
   error,
   disabled,
   className,
+  ...rest
 }: NumberInputProps) {
   const id = useId();
   const msgId = `${id}-msg`;
@@ -69,7 +70,11 @@ export function NumberInput({
   };
 
   return (
-    <div className={cx("sn-field", "sn-number", error && "sn-field--error", className)}>
+    <div
+      data-slot="number-input"
+      {...rest}
+      className={cx("sn-field", "sn-number", error && "sn-field--error", className)}
+    >
       <label htmlFor={id} className="sn-field__label">
         {label}
       </label>

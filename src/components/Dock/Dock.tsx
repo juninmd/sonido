@@ -1,4 +1,4 @@
-import { type PointerEvent, type ReactNode, useEffect, useRef } from "react";
+import { type HTMLAttributes, type PointerEvent, type ReactNode, useEffect, useRef } from "react";
 import { cx } from "../../utils/cx";
 import { useReducedMotion } from "../../utils/useReducedMotion";
 import "./Dock.css";
@@ -15,7 +15,7 @@ export interface DockItem<K extends string> {
   group?: boolean;
 }
 
-export interface DockProps<K extends string> {
+export interface DockProps<K extends string> extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {
   items: DockItem<K>[];
   /** Chave do item atual (`aria-current`). */
   value: K;
@@ -41,6 +41,7 @@ export function Dock<K extends string>({
   shortcuts = true,
   position = "fixed",
   className,
+  ...rest
 }: DockProps<K>) {
   const { messages: msg } = useSonido();
   const label = labelProp ?? msg.mainNavigation;
@@ -73,7 +74,7 @@ export function Dock<K extends string>({
   };
 
   return (
-    <div className={cx("sn-dock-wrap", `sn-dock-wrap--${position}`, className)}>
+    <div data-slot="dock" {...rest} className={cx("sn-dock-wrap", `sn-dock-wrap--${position}`, className)}>
       <nav ref={ref} className="sn-dock" aria-label={label} onPointerMove={magnify} onPointerLeave={settle}>
         {items.map((it, i) => (
           <span key={it.key} className="sn-dock__slot">

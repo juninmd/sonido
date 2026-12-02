@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useEffect, useId, useMemo, useState } from "react";
+import { type CSSProperties, type HTMLAttributes, type ReactNode, useEffect, useId, useMemo, useState } from "react";
 import { cx } from "../../utils/cx";
 import { contrastRatio, ensureContrast } from "../../utils/theme";
 import { useCopy } from "../../utils/useCopy";
@@ -173,7 +173,7 @@ export function themeEditorCss(state: ThemeEditorState, name = "meu-tema"): stri
   return `/* Tema "${name}" gerado no editor do Sonido. Base: ${state.base} */\n:root[data-theme="${name}"],\n.sn-theme-${name} {\n${lines}\n}\n`;
 }
 
-export interface ThemeEditorProps {
+export interface ThemeEditorProps extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {
   defaultBase?: ThemeBase;
   /** Nome do tema no CSS gerado. */
   name?: string;
@@ -208,6 +208,7 @@ export function ThemeEditor({
   onApply,
   renderPreview,
   className,
+  ...rest
 }: ThemeEditorProps) {
   const id = useId();
   const { messages } = useSonido();
@@ -232,7 +233,7 @@ export function ThemeEditor({
   const set = (patch: Partial<ThemeEditorState>) => setState((s) => ({ ...s, ...patch }));
 
   return (
-    <div className={cx("sn-themeed", className)}>
+    <div data-slot="theme-editor" {...rest} className={cx("sn-themeed", className)}>
       <div className="sn-themeed__controls">
         <fieldset className="sn-themeed__set">
           <legend className="sn-themeed__label">{messages.themeBase}</legend>

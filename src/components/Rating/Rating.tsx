@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { type HTMLAttributes, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "./Rating.css";
 
-export interface RatingProps {
+export interface RatingProps extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {
   value: number;
   max?: number;
   /** Sem `onChange` = somente leitura. */
@@ -16,13 +16,15 @@ export interface RatingProps {
 const STAR = "M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z";
 
 /** Avaliação em estrelas (gold = avaliação). Interativa como radiogroup. */
-export function Rating({ value, max = 5, onChange, label, size = 20, className }: RatingProps) {
+export function Rating({ value, max = 5, onChange, label, size = 20, className, ...rest }: RatingProps) {
   const { messages } = useSonido();
   const [hover, setHover] = useState<number | null>(null);
   const shown = hover ?? value;
   if (!onChange) {
     return (
       <span
+        data-slot="rating"
+        {...rest}
         className={cx("sn-rating", className)}
         role="img"
         aria-label={`${label}: ${messages.ratingValue(value, max)}`}
@@ -36,6 +38,8 @@ export function Rating({ value, max = 5, onChange, label, size = 20, className }
   }
   return (
     <span
+      data-slot="rating"
+      {...rest}
       role="radiogroup"
       aria-label={label}
       className={cx("sn-rating sn-rating--input", className)}

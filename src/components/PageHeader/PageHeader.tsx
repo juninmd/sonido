@@ -47,6 +47,7 @@ export const PageHeader = /* @__PURE__ */ forwardRef<HTMLElement, PageHeaderProp
 ) {
   return (
     <section
+      data-slot="page-header"
       ref={ref}
       className={cx(
         "sn-pagehead",

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, HTMLAttributes } from "react";
 import { mediaClock } from "../MediaControls/MediaControls";
 import { useSonido } from "../SonidoProvider";
 import type { VideoMark } from "./VideoControls";
@@ -11,7 +11,7 @@ export const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.ma
 export const percent = (part: number, whole: number) =>
   whole > 0 ? Math.round(clamp(part / whole, 0, 1) * 100_000) / 1000 : 0;
 
-export interface VideoSeekBarProps {
+export interface VideoSeekBarProps extends HTMLAttributes<HTMLElement> {
   current: number;
   duration: number;
   buffered?: number;
@@ -23,10 +23,12 @@ export interface VideoSeekBarProps {
  * Trilho da posição: carregado (`--sn-video-buf`), tocado (`--sn-video-pct`) e marcas de pular.
  * Um `<input type="range">` por cima leva o teclado e o ponteiro.
  */
-export function VideoSeekBar({ current, duration, buffered, marks, onSeek }: VideoSeekBarProps) {
+export function VideoSeekBar({ current, duration, buffered, marks, onSeek, ...rest }: VideoSeekBarProps) {
   const { messages } = useSonido();
   return (
     <div
+      data-slot="video-seek-bar"
+      {...rest}
       className="sn-video__track"
       style={
         {

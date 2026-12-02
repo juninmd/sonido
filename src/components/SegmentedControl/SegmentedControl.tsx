@@ -1,4 +1,12 @@
-import { type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+  useRef,
+  useState,
+} from "react";
 import { cx } from "../../utils/cx";
 import "./SegmentedControl.css";
 
@@ -9,7 +17,8 @@ export interface SegmentedOption<V extends string> {
   disabled?: boolean;
 }
 
-export interface SegmentedControlProps<V extends string> {
+export interface SegmentedControlProps<V extends string>
+  extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {
   /** De 2 a 6 opções. */
   options: SegmentedOption<V>[];
   value: V;
@@ -34,6 +43,7 @@ export function SegmentedControl<V extends string>({
   size = "md",
   block,
   className,
+  ...rest
 }: SegmentedControlProps<V>) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const root = useRef<HTMLDivElement>(null);
@@ -106,6 +116,8 @@ export function SegmentedControl<V extends string>({
 
   return (
     <div
+      data-slot="segmented-control"
+      {...rest}
       ref={root}
       role="radiogroup"
       aria-label={label}

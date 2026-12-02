@@ -77,6 +77,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
+## Com Tailwind v4
+
+O Sonido não depende do Tailwind, mas convive com ele. Siga a ordem de camadas descrita em [Temas e tokens](temas.md#tailwind-v4).
+
 ## Fontes
 
 Os tokens usam **Inter** no texto e **Bricolage Grotesque** nos títulos, com fallback para as fontes do sistema. Para usar as fontes do design:

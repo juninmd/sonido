@@ -67,13 +67,14 @@ export function DataState({
   if (state === "ready") {
     if (!wrap) return <>{children}</>;
     return (
-      <div {...rest} className={cx("sn-datastate", className)} data-state="ready">
+      <div data-slot="data-state" {...rest} className={cx("sn-datastate", className)} data-state="ready">
         {children}
       </div>
     );
   }
   return (
     <div
+      data-slot="data-state"
       {...rest}
       className={cx("sn-datastate", className)}
       data-state={state}

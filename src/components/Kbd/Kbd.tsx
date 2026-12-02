@@ -4,5 +4,5 @@ import "./Kbd.css";
 
 /** Tecla de atalho. Ex.: `<Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>`. */
 export function Kbd({ className, ...rest }: HTMLAttributes<HTMLElement>) {
-  return <kbd className={cx("sn-kbd", className)} {...rest} />;
+  return <kbd data-slot="kbd" className={cx("sn-kbd", className)} {...rest} />;
 }

@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useRef } from "react";
+import { type CSSProperties, type HTMLAttributes, useEffect, useRef } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "./PresenceOrb.css";
@@ -13,7 +13,7 @@ export type PresenceState =
   | "offline"
   | "muted";
 
-export interface PresenceOrbProps {
+export interface PresenceOrbProps extends Omit<HTMLAttributes<HTMLElement>, "onClick" | "className"> {
   state: PresenceState;
   /** Nível 0–1 (microfone ou voz). Função = lido a cada quadro, sem re-render. */
   level?: number | (() => number);
@@ -39,6 +39,7 @@ export function PresenceOrb({
   onClick,
   size = 40,
   className,
+  ...rest
 }: PresenceOrbProps) {
   const ref = useRef<HTMLButtonElement>(null);
   const { messages } = useSonido();
@@ -73,7 +74,7 @@ export function PresenceOrb({
       muted: messages.presenceMuted,
     }[state];
   return (
-    <span className={cx("sn-orb-wrap", className)}>
+    <span data-slot="presence-orb" {...rest} className={cx("sn-orb-wrap", className)}>
       <button
         ref={ref}
         type="button"

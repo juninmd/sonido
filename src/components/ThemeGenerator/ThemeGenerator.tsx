@@ -1,11 +1,11 @@
-import { type CSSProperties, useId, useMemo, useState } from "react";
+import { type CSSProperties, type HTMLAttributes, useId, useMemo, useState } from "react";
 import { cx } from "../../utils/cx";
 import { contrastRatio, createTheme, themeToCss } from "../../utils/theme";
 import { useCopy } from "../../utils/useCopy";
 import { useSonido } from "../SonidoProvider";
 import "./ThemeGenerator.css";
 
-export interface ThemeGeneratorProps {
+export interface ThemeGeneratorProps extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {
   /** Cor inicial. */
   defaultColor?: string;
   defaultMode?: "dark" | "light";
@@ -20,6 +20,7 @@ export function ThemeGenerator({
   defaultMode = "dark",
   onChange,
   className,
+  ...rest
 }: ThemeGeneratorProps) {
   const id = useId();
   const { messages } = useSonido();
@@ -36,7 +37,7 @@ export function ThemeGenerator({
     [messages.pairFocus, vars["--sn-color-accent-2"], vars["--sn-color-surface"], 3],
   ];
   return (
-    <div className={cx("sn-themegen", className)}>
+    <div data-slot="theme-generator" {...rest} className={cx("sn-themegen", className)}>
       <div className="sn-themegen__controls">
         <label htmlFor={id} className="sn-themegen__pick">
           <input

@@ -113,9 +113,14 @@ function DrawerTrigger({ asChild, onClick, ...rest }: AsChildProps) {
     },
   };
   return asChild ? (
-    <Slot {...props} />
+    <Slot data-slot="drawer-trigger" {...props} />
   ) : (
-    <button type="button" className="sn-button sn-button--secondary sn-button--md" {...props} />
+    <button
+      data-slot="drawer-trigger"
+      type="button"
+      className="sn-button sn-button--secondary sn-button--md"
+      {...props}
+    />
   );
 }
 function DrawerClose({ asChild, onClick, ...rest }: AsChildProps) {
@@ -128,9 +133,9 @@ function DrawerClose({ asChild, onClick, ...rest }: AsChildProps) {
     },
   };
   return asChild ? (
-    <Slot {...props} />
+    <Slot data-slot="drawer-close" {...props} />
   ) : (
-    <button type="button" className="sn-button sn-button--ghost sn-button--md" {...props} />
+    <button data-slot="drawer-close" type="button" className="sn-button sn-button--ghost sn-button--md" {...props} />
   );
 }
 
@@ -190,6 +195,7 @@ function DrawerContent({ className, children, ...rest }: HTMLAttributes<HTMLDivE
   const dialog = (
     // biome-ignore lint/a11y/useKeyWithClickEvents: clique no fundo fecha; o Esc já é tratado pelo <dialog>
     <dialog
+      data-slot="drawer"
       ref={ref}
       className={cx("sn-drawer", c.responsive && "sn-drawer--responsive", className)}
       aria-labelledby={c.titleId}
@@ -225,6 +231,7 @@ function DrawerHandle({ className, ...rest }: HTMLAttributes<HTMLButtonElement>)
   const { messages } = useSonido();
   return (
     <button
+      data-slot="drawer-handle"
       type="button"
       className={cx("sn-drawer__handle", className)}
       aria-label={messages.drawerHandle}
@@ -242,11 +249,11 @@ const part =
 
 function DrawerTitle({ className, ...rest }: HTMLAttributes<HTMLHeadingElement>) {
   const c = useDrawer("Drawer.Title");
-  return <h2 id={c.titleId} className={cx("sn-drawer__title", className)} {...rest} />;
+  return <h2 data-slot="drawer-title" id={c.titleId} className={cx("sn-drawer__title", className)} {...rest} />;
 }
 function DrawerDescription({ className, ...rest }: HTMLAttributes<HTMLParagraphElement>) {
   const c = useDrawer("Drawer.Description");
-  return <p id={c.descId} className={cx("sn-drawer__desc", className)} {...rest} />;
+  return <p data-slot="drawer-description" id={c.descId} className={cx("sn-drawer__desc", className)} {...rest} />;
 }
 
 export const Drawer = /* @__PURE__ */ Object.assign(DrawerRoot, {

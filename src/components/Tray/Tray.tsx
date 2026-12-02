@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type HTMLAttributes, type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { formatBytes } from "../../utils/format";
 import { useSonido } from "../SonidoProvider";
@@ -12,7 +12,7 @@ export interface TrayItem {
   color?: string;
 }
 
-export interface TrayProps {
+export interface TrayProps extends Omit<HTMLAttributes<HTMLElement>, "title" | "className"> {
   items: TrayItem[];
   /** Título acima do total. */
   title?: string;
@@ -45,6 +45,7 @@ export function Tray({
   empty,
   tone = "danger",
   className,
+  ...rest
 }: TrayProps) {
   const { messages } = useSonido();
   const heading = title ?? messages.selectedItems;
@@ -59,7 +60,7 @@ export function Tray({
   }, [items.length]);
 
   return (
-    <aside className={cx("sn-tray", className)} data-sn-fly-target="" aria-label={heading}>
+    <aside data-slot="tray" {...rest} className={cx("sn-tray", className)} data-sn-fly-target="" aria-label={heading}>
       <span className="sn-tray__title">{heading}</span>
       <strong key={pulse} className={cx("sn-tray__total", pulse > 0 && "sn-tray__total--bump")} aria-live="polite">
         {formatValue(total)}

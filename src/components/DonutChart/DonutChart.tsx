@@ -110,6 +110,7 @@ function DonutChartBody({
 export function DonutChart({ loading, error, onRetry, emptyTitle, ...rest }: DonutChartProps) {
   return (
     <DataState
+      data-slot="donut-chart"
       loading={loading}
       error={error}
       onRetry={onRetry}

@@ -1,9 +1,9 @@
-import { type ReactNode, useId } from "react";
+import { type HTMLAttributes, type ReactNode, useId } from "react";
 import { cx } from "../../utils/cx";
 import { Switch, type SwitchProps } from "../Switch";
 import "./SettingRow.css";
 
-export interface SettingRowProps {
+export interface SettingRowProps extends Omit<HTMLAttributes<HTMLElement>, "title" | "children" | "className"> {
   /** Nome da opção. */
   title: string;
   /** Uma linha de apoio abaixo do título. */
@@ -18,10 +18,12 @@ export interface SettingRowProps {
 }
 
 /** Linha de configuração: título, descrição, resumo da escolha e o controle logo abaixo, tudo num grupo rotulado. */
-export function SettingRow({ title, description, meta, icon, children, className }: SettingRowProps) {
+export function SettingRow({ title, description, meta, icon, children, className, ...rest }: SettingRowProps) {
   const id = useId();
   return (
     <div
+      data-slot="setting-row"
+      {...rest}
       role="group"
       className={cx("sn-setting", className)}
       aria-labelledby={`${id}-t`}
@@ -55,7 +57,7 @@ export function SettingRow({ title, description, meta, icon, children, className
 /** Opção liga/desliga em cartão: o `Switch` inteiro (rótulo e descrição) é a área de toque. */
 export function SettingSwitch({ className, ...props }: SwitchProps) {
   return (
-    <div className={cx("sn-setting-switch", className)}>
+    <div data-slot="setting-switch" className={cx("sn-setting-switch", className)}>
       <Switch {...props} />
     </div>
   );

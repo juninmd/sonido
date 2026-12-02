@@ -263,7 +263,7 @@ function FormMessage({ name, className, ...rest }: HTMLAttributes<HTMLParagraphE
   const error = form.errors[key] as string | undefined;
   if (!error) return null;
   return (
-    <p id={field?.msgId} role="alert" className={cx("sn-form__message", className)} {...rest}>
+    <p data-slot="form-message" id={field?.msgId} role="alert" className={cx("sn-form__message", className)} {...rest}>
       {error}
     </p>
   );
@@ -272,7 +272,7 @@ function FormMessage({ name, className, ...rest }: HTMLAttributes<HTMLParagraphE
 /** Botão de envio que mostra carregando enquanto o `onSubmit` assíncrono roda. */
 function FormSubmit(props: ButtonProps) {
   const form = useFormContext();
-  return <Button type="submit" loading={form.isSubmitting} {...props} />;
+  return <Button data-slot="form-submit" type="submit" loading={form.isSubmitting} {...props} />;
 }
 
 /** Formulário ligado ao `useForm`: `Form.Field`, `Form.Message` e `Form.Submit`. */

@@ -1,4 +1,4 @@
-import { type MouseEvent, useRef } from "react";
+import { type HTMLAttributes, type MouseEvent, useRef } from "react";
 import { cx } from "../../utils/cx";
 import { seriesTone, type Tone, toneVar } from "../../utils/tone";
 import { useCanvasLoop } from "../../utils/useCanvasLoop";
@@ -20,7 +20,7 @@ export interface GraphEdge {
   weight: number;
 }
 
-export interface ForceGraphProps {
+export interface ForceGraphProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   nodes: GraphNode[];
   edges: GraphEdge[];
   /** Clique (ou Enter na lista para teclado) em um nó. */
@@ -57,6 +57,7 @@ export function ForceGraph({
   noEdgesLabel,
   legend = true,
   className,
+  ...rest
 }: ForceGraphProps) {
   const { messages } = useSonido();
   const empty = emptyLabel ?? messages.graphEmpty;
@@ -130,14 +131,19 @@ export function ForceGraph({
 
   if (nodes.length === 0) {
     return (
-      <div className={cx("sn-fgraph", "sn-fgraph--empty", className)} style={{ minHeight: height }}>
+      <div
+        data-slot="force-graph"
+        {...rest}
+        className={cx("sn-fgraph", "sn-fgraph--empty", className)}
+        style={{ minHeight: height }}
+      >
         {empty}
       </div>
     );
   }
 
   return (
-    <figure className={cx("sn-fgraph", className)} aria-label={label}>
+    <figure data-slot="force-graph" {...rest} className={cx("sn-fgraph", className)} aria-label={label}>
       {edges.length === 0 && noEdgesLabel && <p className="sn-fgraph__note">{noEdgesLabel}</p>}
       <canvas
         ref={ref}

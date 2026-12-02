@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { WeatherIcon } from "../WeatherIcon";
 import type { WeatherCondition } from "../WeatherSky/sky";
@@ -15,18 +15,18 @@ export interface HourlyItem {
   rain?: number;
 }
 
-export interface HourlyForecastProps {
+export interface HourlyForecastProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   items: HourlyItem[];
   label?: string;
   className?: string;
 }
 
 /** Linha de previsão por hora com ícones animados. A primeira coluna fica destacada. */
-export function HourlyForecast({ items, label: labelProp, className }: HourlyForecastProps) {
+export function HourlyForecast({ items, label: labelProp, className, ...rest }: HourlyForecastProps) {
   const { messages: msg } = useSonido();
   const label = labelProp ?? msg.hourlyForecast;
   return (
-    <ol className={cx("sn-hourly", className)} aria-label={label}>
+    <ol data-slot="hourly-forecast" {...rest} className={cx("sn-hourly", className)} aria-label={label}>
       {items.map((h, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: horas em ordem fixa
         <li key={i} className="sn-hourly__item" data-now={i === 0 || undefined}>

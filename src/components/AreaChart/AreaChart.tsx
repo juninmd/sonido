@@ -206,6 +206,7 @@ function AreaChartBody({
 export function AreaChart({ loading, error, onRetry, emptyTitle, ...rest }: AreaChartProps) {
   return (
     <DataState
+      data-slot="area-chart"
       loading={loading}
       error={error}
       onRetry={onRetry}

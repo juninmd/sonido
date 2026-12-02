@@ -103,6 +103,7 @@ export function Sunburst({
 
   return (
     <DataState
+      data-slot="sunburst"
       loading={loading}
       error={error}
       onRetry={onRetry}

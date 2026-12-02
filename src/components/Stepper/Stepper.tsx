@@ -1,3 +1,4 @@
+import type { HTMLAttributes } from "react";
 import { cx } from "../../utils/cx";
 import "./Stepper.css";
 import { useSonido } from "../SonidoProvider";
@@ -7,7 +8,7 @@ export interface Step {
   description?: string;
 }
 
-export interface StepperProps {
+export interface StepperProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   steps: Step[];
   /** Índice do passo atual (0…n). `n` = todos concluídos. */
   current: number;
@@ -27,10 +28,15 @@ export function Stepper({
   orientation = "horizontal",
   collapseLabels = true,
   className,
+  ...rest
 }: StepperProps) {
   const { messages: msg } = useSonido();
   return (
-    <ol className={cx("sn-stepper", `sn-stepper--${orientation}`, collapseLabels && "sn-stepper--collapse", className)}>
+    <ol
+      data-slot="stepper"
+      {...rest}
+      className={cx("sn-stepper", `sn-stepper--${orientation}`, collapseLabels && "sn-stepper--collapse", className)}
+    >
       {steps.map((s, i) => {
         const state = i < current ? "done" : i === current ? "current" : "todo";
         return (

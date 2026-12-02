@@ -1,4 +1,4 @@
-import { type CSSProperties, type PointerEvent, type ReactNode, useRef, useState } from "react";
+import { type CSSProperties, type HTMLAttributes, type PointerEvent, type ReactNode, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { type Tone, toneVar } from "../../utils/tone";
 import { useSonido } from "../SonidoProvider";
@@ -12,7 +12,7 @@ export interface SwipeAction {
   icon?: ReactNode;
 }
 
-export interface SwipeRowProps {
+export interface SwipeRowProps extends Omit<HTMLAttributes<HTMLElement>, "children" | "className"> {
   /** Conteúdo da linha. */
   children: ReactNode;
   /** Ações reveladas ao arrastar para a esquerda (até 3). */
@@ -28,7 +28,7 @@ const ACTION_W = 84;
  * Linha que revela ações ao ser arrastada para o lado. Arrastar nunca é o único caminho:
  * o botão ⋯ abre as mesmas ações (WCAG 2.5.7), e elas ficam fora da ordem de Tab até abrir.
  */
-export function SwipeRow({ children, actions, itemLabel, className }: SwipeRowProps) {
+export function SwipeRow({ children, actions, itemLabel, className, ...rest }: SwipeRowProps) {
   const { messages } = useSonido();
   const [open, setOpen] = useState(false);
   const [dx, setDx] = useState<number | null>(null);
@@ -67,6 +67,8 @@ export function SwipeRow({ children, actions, itemLabel, className }: SwipeRowPr
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: Esc fecha as ações a partir de qualquer botão delas.
     <div
+      data-slot="swipe-row"
+      {...rest}
       className={cx("sn-swipe", open && "sn-swipe--open", dx !== null && "sn-swipe--dragging", className)}
       style={{ "--sn-swipe-dx": `${offset}px` } as CSSProperties}
       onKeyDown={(e) => {

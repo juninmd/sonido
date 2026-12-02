@@ -1,8 +1,9 @@
+import type { HTMLAttributes } from "react";
 import { cx } from "../../utils/cx";
 import "./Pagination.css";
 import { useSonido } from "../SonidoProvider";
 
-export interface PaginationProps {
+export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {
   page: number;
   pages: number;
   onChange: (page: number) => void;
@@ -26,11 +27,19 @@ export function pageRange(page: number, pages: number, siblings = 1): Array<numb
 }
 
 /** Paginação acessível com anterior/próxima e página atual em `aria-current`. */
-export function Pagination({ page, pages, onChange, siblings = 1, label: labelProp, className }: PaginationProps) {
+export function Pagination({
+  page,
+  pages,
+  onChange,
+  siblings = 1,
+  label: labelProp,
+  className,
+  ...rest
+}: PaginationProps) {
   const { messages: msg } = useSonido();
   const label = labelProp ?? msg.pagination;
   return (
-    <nav aria-label={label} className={cx("sn-pagination", className)}>
+    <nav data-slot="pagination" {...rest} aria-label={label} className={cx("sn-pagination", className)}>
       <button
         type="button"
         className="sn-pagination__btn"

@@ -35,7 +35,7 @@ export function Switch({
   const errorId = `${inputId}-error`;
   const describedBy = [rest["aria-describedby"], description && descId, error && errorId].filter(Boolean).join(" ");
   return (
-    <label htmlFor={inputId} className={cx("sn-switch", error && "sn-switch--error", className)}>
+    <label data-slot="switch" htmlFor={inputId} className={cx("sn-switch", error && "sn-switch--error", className)}>
       <input
         id={inputId}
         type="checkbox"

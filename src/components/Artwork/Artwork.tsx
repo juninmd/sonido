@@ -1,9 +1,16 @@
-import { type CSSProperties, type HTMLAttributeReferrerPolicy, type ReactNode, useMemo, useState } from "react";
+import {
+  type CSSProperties,
+  type HTMLAttributeReferrerPolicy,
+  type HTMLAttributes,
+  type ReactNode,
+  useMemo,
+  useState,
+} from "react";
 import { cx } from "../../utils/cx";
 import { hueFrom, initials } from "../../utils/hue";
 import "./Artwork.css";
 
-export interface ArtworkProps {
+export interface ArtworkProps extends Omit<HTMLAttributes<HTMLElement>, "title" | "className"> {
   title: string;
   src?: string;
   /**
@@ -49,6 +56,7 @@ export function Artwork({
   decorative = false,
   width,
   className,
+  ...rest
 }: ArtworkProps) {
   const sources = useMemo(() => {
     const list = [src, ...(Array.isArray(fallbackSrc) ? fallbackSrc : fallbackSrc ? [fallbackSrc] : [])];
@@ -68,6 +76,8 @@ export function Artwork({
   const showImg = Boolean(current);
   return (
     <div
+      data-slot="artwork"
+      {...rest}
       className={cx("sn-artwork", `sn-artwork--${ratio}`, fit === "contain" && "sn-artwork--contain", className)}
       style={style}
     >

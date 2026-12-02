@@ -1,10 +1,10 @@
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { CountUp } from "../CountUp";
 import { Sparkline } from "../Sparkline";
 import "./Stat.css";
 
-export interface StatProps {
+export interface StatProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   label: string;
   value: number;
   format?: (n: number) => string;
@@ -18,10 +18,10 @@ export interface StatProps {
 }
 
 /** Cartão de KPI: número animado, variação colorida e sparkline. */
-export function Stat({ label, value, format, delta, deltaLabel, trend, icon, className }: StatProps) {
+export function Stat({ label, value, format, delta, deltaLabel, trend, icon, className, ...rest }: StatProps) {
   const up = (delta ?? 0) >= 0;
   return (
-    <div className={cx("sn-stat", className)}>
+    <div data-slot="stat" {...rest} className={cx("sn-stat", className)}>
       <div className="sn-stat__head">
         <span className="sn-stat__label">{label}</span>
         {icon && <span className="sn-stat__icon">{icon}</span>}

@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { type CSSProperties, type HTMLAttributes, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./OmniSearch.css";
 import { useSonido } from "../SonidoProvider";
@@ -12,7 +12,7 @@ export interface OmniChip {
   color?: string;
 }
 
-export interface OmniSearchProps {
+export interface OmniSearchProps extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "onSubmit" | "className"> {
   /** Texto livre do campo (sem os filtros já transformados em chips). */
   value: string;
   onChange: (value: string) => void;
@@ -61,6 +61,7 @@ export function OmniSearch({
   shortcut = true,
   placeholder,
   className,
+  ...rest
 }: OmniSearchProps) {
   const { messages: msg } = useSonido();
   const chipsLabel = chipsLabelProp ?? msg.activeFilters;
@@ -92,6 +93,8 @@ export function OmniSearch({
 
   return (
     <div
+      data-slot="omni-search"
+      {...rest}
       role="search"
       className={cx("sn-omni", focused && "sn-omni--focused", className)}
       onFocus={() => setFocused(true)}

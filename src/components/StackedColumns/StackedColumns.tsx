@@ -59,6 +59,7 @@ export function StackedColumns({
   const tones = series.map((s, i) => seriesTone(i, s.tone));
   return (
     <DataState
+      data-slot="stacked-columns"
       loading={loading}
       error={error}
       onRetry={onRetry}

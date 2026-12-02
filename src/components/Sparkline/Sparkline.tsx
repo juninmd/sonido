@@ -1,8 +1,8 @@
-import { useId } from "react";
+import { type SVGAttributes, useId } from "react";
 import { cx } from "../../utils/cx";
 import "./Sparkline.css";
 
-export interface SparklineProps {
+export interface SparklineProps extends Omit<SVGAttributes<SVGSVGElement>, "width" | "height" | "className"> {
   data: number[];
   width?: number;
   height?: number;
@@ -26,6 +26,7 @@ export function Sparkline({
   label,
   tone = "signature",
   className,
+  ...rest
 }: SparklineProps) {
   const gid = `sn-spark-${useId().replace(/:/g, "")}`;
   if (data.length < 2) return null;
@@ -38,6 +39,8 @@ export function Sparkline({
   const last = data[data.length - 1];
   return (
     <svg
+      data-slot="sparkline"
+      {...rest}
       className={cx("sn-spark", `sn-spark--${tone}`, fluid && "sn-spark--fluid", className)}
       width={width}
       height={height}

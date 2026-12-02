@@ -176,6 +176,7 @@ export function ToastProvider({
           const ms = tone === "loading" ? 0 : (t.duration ?? duration);
           return (
             <div
+              data-slot="toast"
               key={t.id}
               id={`sn-toast-${t.id}`}
               className={cx("sn-toast", `sn-toast--${tone}`, behind && "sn-toast--behind")}

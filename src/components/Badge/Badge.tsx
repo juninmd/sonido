@@ -28,7 +28,11 @@ export function Badge({
   ...rest
 }: BadgeProps) {
   return (
-    <span className={cx("sn-badge", `sn-badge--${tone}`, `sn-badge--${appearance}`, className)} {...rest}>
+    <span
+      data-slot="badge"
+      className={cx("sn-badge", `sn-badge--${tone}`, `sn-badge--${appearance}`, className)}
+      {...rest}
+    >
       {(dot || live) && <span className="sn-badge__dot" data-live={live || undefined} aria-hidden />}
       {icon && !dot && !live && (
         <span className="sn-badge__icon" aria-hidden>

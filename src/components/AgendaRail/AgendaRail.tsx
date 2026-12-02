@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import "./AgendaRail.css";
 import { useSonido } from "../SonidoProvider";
@@ -15,7 +15,7 @@ export interface AgendaEvent {
   clash?: boolean;
 }
 
-export interface AgendaRailProps {
+export interface AgendaRailProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   events: AgendaEvent[];
   /** Minuto atual; a linha do agora fica antes do próximo evento. */
   now: number;
@@ -30,13 +30,13 @@ export const hhmm = (m: number) =>
  * Linha do dia do canto-widget: reuniões, tarefas com horário e janelas livres num trilho,
  * com a linha do "agora" e um ponto que bate. Eventos em andamento ganham o anel de contagem.
  */
-export function AgendaRail({ events, now, label: labelProp, className }: AgendaRailProps) {
+export function AgendaRail({ events, now, label: labelProp, className, ...rest }: AgendaRailProps) {
   const { messages: msg } = useSonido();
   const label = labelProp ?? msg.agenda;
   const sorted = [...events].sort((a, b) => a.start - b.start);
   const lineAt = sorted.some((e) => e.start <= now && now < e.end) ? -1 : sorted.findIndex((e) => e.start > now);
   return (
-    <ol className={cx("sn-agenda", className)} aria-label={label}>
+    <ol data-slot="agenda-rail" {...rest} className={cx("sn-agenda", className)} aria-label={label}>
       {sorted.map((e, i) => {
         const live = e.start <= now && now < e.end;
         const past = e.end <= now;
@@ -80,7 +80,7 @@ export function AgendaRail({ events, now, label: labelProp, className }: AgendaR
 /** A linha vermelha do agora, com o ponto que bate (canto-now-dot). */
 export function NowLine({ now }: { now: number }) {
   return (
-    <div className="sn-nowline" role="presentation">
+    <div data-slot="now-line" className="sn-nowline" role="presentation">
       <span className="sn-nowline__dot" />
       <span className="sn-nowline__time">{hhmm(now)}</span>
       <span className="sn-nowline__bar" />
@@ -88,7 +88,7 @@ export function NowLine({ now }: { now: number }) {
   );
 }
 
-export interface CountdownRingProps {
+export interface CountdownRingProps extends HTMLAttributes<HTMLElement> {
   start: number;
   end: number;
   now: number;
@@ -96,7 +96,7 @@ export interface CountdownRingProps {
 }
 
 /** Anel de reunião em andamento: o arco esvazia até o fim e mostra os minutos restantes. */
-export function CountdownRing({ start, end, now, size = 40 }: CountdownRingProps) {
+export function CountdownRing({ start, end, now, size = 40, ...rest }: CountdownRingProps) {
   const { messages } = useSonido();
   const left = Math.max(0, end - now);
   const k = Math.min(1, Math.max(0, left / (end - start)));
@@ -104,6 +104,8 @@ export function CountdownRing({ start, end, now, size = 40 }: CountdownRingProps
   const c = 2 * Math.PI * r;
   return (
     <span
+      data-slot="countdown-ring"
+      {...rest}
       className="sn-countdown"
       role="timer"
       aria-label={messages.minutesLeft(left)}

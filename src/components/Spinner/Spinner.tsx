@@ -1,7 +1,8 @@
+import type { SVGAttributes } from "react";
 import { cx } from "../../utils/cx";
 import "./Spinner.css";
 
-export interface SpinnerProps {
+export interface SpinnerProps extends Omit<SVGAttributes<SVGSVGElement>, "className"> {
   size?: number;
   /** Quando definido, anuncia o carregamento para leitores de tela. */
   label?: string;
@@ -9,9 +10,11 @@ export interface SpinnerProps {
 }
 
 /** Indicador de carregamento circular. Decorativo por padrão. */
-export function Spinner({ size = 20, label, className }: SpinnerProps) {
+export function Spinner({ size = 20, label, className, ...rest }: SpinnerProps) {
   return (
     <svg
+      data-slot="spinner"
+      {...rest}
       className={cx("sn-spinner", className)}
       width={size}
       height={size}

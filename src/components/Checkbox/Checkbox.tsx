@@ -42,7 +42,7 @@ export function Checkbox({
     if (ref.current) ref.current.indeterminate = !!indeterminate;
   }, [indeterminate]);
   return (
-    <label htmlFor={inputId} className={cx("sn-check", error && "sn-check--error", className)}>
+    <label data-slot="checkbox" htmlFor={inputId} className={cx("sn-check", error && "sn-check--error", className)}>
       <input
         ref={ref}
         id={inputId}

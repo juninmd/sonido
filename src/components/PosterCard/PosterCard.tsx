@@ -1,9 +1,9 @@
-import type { HTMLAttributeReferrerPolicy, ReactNode } from "react";
+import type { HTMLAttributeReferrerPolicy, HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { Artwork } from "../Artwork/Artwork";
 import "./PosterCard.css";
 
-export interface PosterCardProps {
+export interface PosterCardProps extends Omit<HTMLAttributes<HTMLElement>, "title" | "className"> {
   /** Nome do título; vira o rótulo acessível do cartão. */
   title: string;
   /** Arte principal. Sem ela, fica o gradiente com as iniciais do título. */
@@ -78,6 +78,7 @@ export function PosterCard({
   ratio = "poster",
   referrerPolicy,
   className,
+  ...rest
 }: PosterCardProps) {
   const percent = progress === undefined ? undefined : Math.round(clamp01(progress) * 100);
   const content = (
@@ -136,7 +137,7 @@ export function PosterCard({
   if (selectable) {
     // A caixa fica dentro do rótulo: clicar em qualquer parte marca, sem botão aninhado.
     main = (
-      <label className={rootClass} data-watched={watchedAttr}>
+      <label data-slot="poster-card" className={rootClass} data-watched={watchedAttr}>
         <span className="sn-poster-card__check">
           <input
             className="sn-poster-card__input"
@@ -151,19 +152,19 @@ export function PosterCard({
     );
   } else if (href) {
     main = (
-      <a className={rootClass} href={href} data-watched={watchedAttr}>
+      <a data-slot="poster-card" className={rootClass} href={href} data-watched={watchedAttr}>
         {content}
       </a>
     );
   } else if (onOpen) {
     main = (
-      <button className={rootClass} type="button" onClick={onOpen} data-watched={watchedAttr}>
+      <button data-slot="poster-card" className={rootClass} type="button" onClick={onOpen} data-watched={watchedAttr}>
         {content}
       </button>
     );
   } else {
     main = (
-      <div className={rootClass} data-watched={watchedAttr}>
+      <div data-slot="poster-card" className={rootClass} data-watched={watchedAttr}>
         {content}
       </div>
     );
@@ -171,7 +172,7 @@ export function PosterCard({
 
   if (!actions) return main;
   return (
-    <div className={cx("sn-poster-card__frame", className)}>
+    <div data-slot="poster-card-frame" {...rest} className={cx("sn-poster-card__frame", className)}>
       {main}
       <div className="sn-poster-card__actions">{actions}</div>
     </div>

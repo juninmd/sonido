@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useRef, useState } from "react";
+import { type CSSProperties, type HTMLAttributes, type ReactNode, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./EmojiBurst.css";
 
@@ -9,7 +9,7 @@ interface Burst {
   bits: { e: string; dx: number; dy: number; r: number }[];
 }
 
-export interface EmojiBurstProps {
+export interface EmojiBurstProps extends Omit<HTMLAttributes<HTMLElement>, "children" | "className"> {
   /** Emojis sorteados a cada toque. */
   emojis?: string[];
   count?: number;
@@ -23,12 +23,15 @@ export function EmojiBurst({
   count = 6,
   children,
   className,
+  ...rest
 }: EmojiBurstProps) {
   const [bursts, setBursts] = useState<Burst[]>([]);
   const seq = useRef(0);
   const reduce = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   return (
     <div
+      data-slot="emoji-burst"
+      {...rest}
       className={cx("sn-burst", className)}
       onPointerDown={(e) => {
         if (reduce) return;

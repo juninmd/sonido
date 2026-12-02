@@ -19,7 +19,7 @@ export interface TimelineEvent {
 /** Linha do tempo vertical para agenda, histórico e atividades. */
 export function Timeline({ events, className }: { events: TimelineEvent[]; className?: string }) {
   return (
-    <ol className={cx("sn-timeline", className)}>
+    <ol data-slot="timeline" className={cx("sn-timeline", className)}>
       {events.map((e, i) => (
         <li
           key={e.key}

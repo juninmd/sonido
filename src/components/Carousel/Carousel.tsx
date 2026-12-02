@@ -1,10 +1,10 @@
-import { Children, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { Children, type HTMLAttributes, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useReducedMotion } from "../../utils/useReducedMotion";
 import "./Carousel.css";
 import { useSonido } from "../SonidoProvider";
 
-export interface CarouselProps {
+export interface CarouselProps extends Omit<HTMLAttributes<HTMLElement>, "title" | "children" | "className"> {
   /** Título da faixa (também rotula a região). */
   title: string;
   /** Ícone decorativo antes do título. */
@@ -40,6 +40,7 @@ export function Carousel({
   rail: railAlign = "stretch",
   emptyLabel,
   className,
+  ...rest
 }: CarouselProps) {
   const { messages: msg } = useSonido();
   const reduced = useReducedMotion();
@@ -78,6 +79,8 @@ export function Carousel({
 
   return (
     <section
+      data-slot="carousel"
+      {...rest}
       className={cx("sn-carousel", bare && "sn-carousel--fill", className)}
       aria-label={title}
       style={{ ["--sn-item-w" as string]: `${itemWidth}px` }}

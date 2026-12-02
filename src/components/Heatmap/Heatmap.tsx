@@ -49,6 +49,7 @@ export function Heatmap({
   const cols = data[0]?.length ?? 0;
   return (
     <DataState
+      data-slot="heatmap"
       loading={loading}
       error={error}
       onRetry={onRetry}

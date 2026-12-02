@@ -41,6 +41,7 @@ export function ActivityCard({
   const head = leading != null || title != null || subtitle != null || trailing != null;
   return (
     <div
+      data-slot="activity-card"
       className={cx("sn-activity", `sn-activity--${size}`, className)}
       style={{ "--sn-activity-tone": toneVar(tone), ...style } as CSSProperties}
       role={live ? "status" : undefined}

@@ -1,8 +1,8 @@
-import { type CSSProperties, useState } from "react";
+import { type CSSProperties, type HTMLAttributes, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./RadialClock.css";
 
-export interface RadialClockProps {
+export interface RadialClockProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   /** 24 valores, um por hora. */
   hist: number[];
   label: string;
@@ -15,7 +15,14 @@ export interface RadialClockProps {
 const pt = (r: number, a: number) => [50 + r * Math.sin(a), 50 - r * Math.cos(a)];
 
 /** Relógio de 24 h (franca-segura): fatia por hora com raio pela raiz da área, pico de 3 h em vermelho, setas navegam. */
-export function RadialClock({ hist, label, night = (h) => h >= 18 || h < 6, caption, className }: RadialClockProps) {
+export function RadialClock({
+  hist,
+  label,
+  night = (h) => h >= 18 || h < 6,
+  caption,
+  className,
+  ...rest
+}: RadialClockProps) {
   const [active, setActive] = useState<number | null>(null);
   const max = Math.max(1, ...hist);
   let peak = 0;
@@ -42,7 +49,7 @@ export function RadialClock({ hist, label, night = (h) => h >= 18 || h < 6, capt
   };
   const hh = (h: number) => `${String(h).padStart(2, "0")}h`;
   return (
-    <figure className={cx("sn-rclock", className)}>
+    <figure data-slot="radial-clock" {...rest} className={cx("sn-rclock", className)}>
       <svg
         viewBox="0 0 100 100"
         role="img"

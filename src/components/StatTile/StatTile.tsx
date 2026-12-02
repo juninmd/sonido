@@ -20,6 +20,7 @@ export function StatTile({ label, value, hint, icon, tone = "neutral", onClick, 
   const plain = typeof value === "string" || typeof value === "number";
   return (
     <Tag
+      data-slot="stat-tile"
       type={onClick ? "button" : undefined}
       className={cx("sn-stattile", className)}
       data-tone={tone}

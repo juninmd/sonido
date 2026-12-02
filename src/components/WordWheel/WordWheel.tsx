@@ -1,5 +1,6 @@
 import {
   type CSSProperties,
+  type HTMLAttributes,
   type KeyboardEvent,
   type PointerEvent,
   useCallback,
@@ -29,7 +30,7 @@ import "./WordWheel.css";
 
 export type { WheelItem, WheelWord };
 
-export interface WordWheelProps {
+export interface WordWheelProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   items: WheelItem[];
   /** Chamado quando a palavra sob o ponteiro muda. */
   onFocusChange?: (word: WheelWord, index: number) => void;
@@ -65,6 +66,7 @@ export function WordWheel({
   emptyLabel,
   formatPosition,
   className,
+  ...rest
 }: WordWheelProps) {
   const { messages } = useSonido();
   const wheelLabel = label ?? messages.wordWheelLabel;
@@ -227,6 +229,8 @@ export function WordWheel({
 
   return (
     <div
+      data-slot="word-wheel"
+      {...rest}
       ref={boxRef}
       className={cx("sn-wheel", className)}
       role="listbox"

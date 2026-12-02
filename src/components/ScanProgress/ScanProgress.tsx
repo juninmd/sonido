@@ -1,3 +1,4 @@
+import type { HTMLAttributes } from "react";
 import { cx } from "../../utils/cx";
 import { formatCount, formatElapsed } from "../../utils/format";
 import "./ScanProgress.css";
@@ -5,7 +6,7 @@ import { useSonido } from "../SonidoProvider";
 
 export type ScanState = "running" | "stopping" | "done" | "cancelled";
 
-export interface ScanProgressProps {
+export interface ScanProgressProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   /** Itens vistos até agora. */
   count: number;
   /** Segundos desde o início. */
@@ -38,6 +39,7 @@ export function ScanProgress({
   onRestart,
   labels,
   className,
+  ...rest
 }: ScanProgressProps) {
   const { messages: msg } = useSonido();
   const STATUS: Record<ScanState, string> = {
@@ -49,7 +51,7 @@ export function ScanProgress({
   const perSec = rate ?? (elapsed > 0 ? count / elapsed : 0);
   const live = state === "running" || state === "stopping";
   return (
-    <div className={cx("sn-scan", `sn-scan--${state}`, className)}>
+    <div data-slot="scan-progress" {...rest} className={cx("sn-scan", `sn-scan--${state}`, className)}>
       <div
         className="sn-scan__track"
         role="progressbar"

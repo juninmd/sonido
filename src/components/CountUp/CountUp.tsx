@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { type HTMLAttributes, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "../../utils/useReducedMotion";
 import { useSonido } from "../SonidoProvider";
 
-export interface CountUpProps {
+export interface CountUpProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   value: number;
   /** Duração em ms. */
   duration?: number;
@@ -16,7 +16,7 @@ export interface CountUpProps {
 const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t));
 
 /** Número que anima até o valor (rAF, easeOutExpo). Instantâneo com reduced-motion. */
-export function CountUp({ value, duration = 900, format, locale: localeProp, className }: CountUpProps) {
+export function CountUp({ value, duration = 900, format, locale: localeProp, className, ...rest }: CountUpProps) {
   const { locale: ctxLocale } = useSonido();
   const locale = localeProp ?? ctxLocale;
   const reduced = useReducedMotion();
@@ -44,7 +44,7 @@ export function CountUp({ value, duration = 900, format, locale: localeProp, cla
 
   const fmt = format ?? ((n: number) => Math.round(n).toLocaleString(locale));
   return (
-    <span className={className} style={{ fontVariantNumeric: "tabular-nums" }}>
+    <span data-slot="count-up" {...rest} className={className} style={{ fontVariantNumeric: "tabular-nums" }}>
       {fmt(shown)}
     </span>
   );

@@ -1,8 +1,8 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, HTMLAttributes } from "react";
 import { cx } from "../../utils/cx";
 import "./BatteryMeter.css";
 
-export interface BatteryMeterProps {
+export interface BatteryMeterProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   /** 0 a 1. */
   level: number;
   charging?: boolean;
@@ -14,12 +14,14 @@ export interface BatteryMeterProps {
 }
 
 /** Bateria com cor por nível: verde, âmbar abaixo de 50% e vermelho (piscando) abaixo de `low`. */
-export function BatteryMeter({ level, charging, showValue = true, low = 0.2, className }: BatteryMeterProps) {
+export function BatteryMeter({ level, charging, showValue = true, low = 0.2, className, ...rest }: BatteryMeterProps) {
   const v = Math.max(0, Math.min(1, level));
   const pct = Math.round(v * 100);
   const state = charging ? "charging" : v <= low ? "low" : v <= 0.5 ? "mid" : "ok";
   return (
     <span
+      data-slot="battery-meter"
+      {...rest}
       className={cx("sn-battery", className)}
       data-state={state}
       role="meter"

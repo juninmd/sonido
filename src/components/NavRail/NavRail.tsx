@@ -1,4 +1,4 @@
-import { type MouseEvent, type ReactNode, useId, useState } from "react";
+import { type HTMLAttributes, type MouseEvent, type ReactNode, useId, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./NavRail.css";
 import { useSonido } from "../SonidoProvider";
@@ -21,7 +21,7 @@ export interface NavGroup<K extends string> {
   defaultOpen?: boolean;
 }
 
-export interface NavRailProps<K extends string> {
+export interface NavRailProps<K extends string> extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {
   groups: NavGroup<K>[];
   value: K;
   onChange: (value: K) => void;
@@ -42,11 +42,17 @@ export function NavRail<K extends string>({
   compact = false,
   label: labelProp,
   className,
+  ...rest
 }: NavRailProps<K>) {
   const { messages: msg } = useSonido();
   const label = labelProp ?? msg.menu;
   return (
-    <nav aria-label={label} className={cx("sn-navrail", compact && "sn-navrail--compact", className)}>
+    <nav
+      data-slot="nav-rail"
+      {...rest}
+      aria-label={label}
+      className={cx("sn-navrail", compact && "sn-navrail--compact", className)}
+    >
       {brand && <div className="sn-navrail__brand">{brand}</div>}
       {groups.map((g, gi) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: grupos em ordem fixa

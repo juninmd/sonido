@@ -133,6 +133,7 @@ function GroupedBarChartBody({
 export function GroupedBarChart({ loading, error, onRetry, emptyTitle, ...rest }: GroupedBarChartProps) {
   return (
     <DataState
+      data-slot="grouped-bar-chart"
       loading={loading}
       error={error}
       onRetry={onRetry}

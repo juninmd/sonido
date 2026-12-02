@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useMemo, useRef, useState } from "react";
+import { type HTMLAttributes, type KeyboardEvent, useMemo, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { quantileThresholds } from "../Heatmap/Heatmap";
 import { useSonido } from "../SonidoProvider";
@@ -12,7 +12,7 @@ export interface ActivityDay {
   detail?: string;
 }
 
-export interface ActivityCalendarProps {
+export interface ActivityCalendarProps extends Omit<HTMLAttributes<HTMLElement>, "onSelect" | "className"> {
   /** Primeiro dia do período (`YYYY-MM-DD`). A grade começa no domingo daquela semana. */
   start: string;
   data: ActivityDay[];
@@ -37,7 +37,15 @@ function parseIso(value: string): Date | null {
  * Um ano em dias (CalendarHeatmap do franca-segura): 53 semanas em colunas, sete dias em linhas.
  * As setas andam um dia, uma semana, e Home/End vão às pontas; cada célula tem valor e data no rótulo.
  */
-export function ActivityCalendar({ start, data, label, onSelect, weeks = 53, className }: ActivityCalendarProps) {
+export function ActivityCalendar({
+  start,
+  data,
+  label,
+  onSelect,
+  weeks = 53,
+  className,
+  ...rest
+}: ActivityCalendarProps) {
   const { locale } = useSonido();
   const grid = useRef<HTMLDivElement>(null);
   const [focus, setFocus] = useState(0);
@@ -101,7 +109,12 @@ export function ActivityCalendar({ start, data, label, onSelect, weeks = 53, cla
   if (!cells.length) return null;
 
   return (
-    <figure className={cx("sn-activity-calendar", className)} aria-label={label}>
+    <figure
+      data-slot="activity-calendar"
+      {...rest}
+      className={cx("sn-activity-calendar", className)}
+      aria-label={label}
+    >
       <div className="sn-activity-calendar__scroller">
         <div className="sn-activity-calendar__body">
           <div className="sn-activity-calendar__days" aria-hidden="true">

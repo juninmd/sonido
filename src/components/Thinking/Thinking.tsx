@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import "./Thinking.css";
 import { useSonido } from "../SonidoProvider";
@@ -6,7 +6,7 @@ import { useSonido } from "../SonidoProvider";
 /** Três pontos que respiram (mika). Com reduced-motion ficam parados e visíveis. */
 export function BreathingDots({ className }: { className?: string }) {
   return (
-    <span className={cx("sn-breath", className)} aria-hidden>
+    <span data-slot="breathing-dots" className={cx("sn-breath", className)} aria-hidden>
       <i />
       <i />
       <i />
@@ -17,7 +17,12 @@ export function BreathingDots({ className }: { className?: string }) {
 /** Quatro pontos em órbita (mika); parado vira um anel estático. */
 export function OrbitSpinner({ size = 20, className }: { size?: number; className?: string }) {
   return (
-    <span className={cx("sn-orbit", className)} style={{ width: size, height: size }} aria-hidden>
+    <span
+      data-slot="orbit-spinner"
+      className={cx("sn-orbit", className)}
+      style={{ width: size, height: size }}
+      aria-hidden
+    >
       <i />
       <i />
       <i />
@@ -32,7 +37,7 @@ export interface ThinkingStep {
   status: "pending" | "active" | "done" | "error";
 }
 
-export interface ThinkingBubbleProps {
+export interface ThinkingBubbleProps extends Omit<HTMLAttributes<HTMLElement>, "children" | "className"> {
   /** O que foi ouvido/pedido. */
   transcript?: string;
   /** Ferramenta em uso agora. */
@@ -54,11 +59,19 @@ export function ThinkingBubble({
   label: labelProp,
   children,
   className,
+  ...rest
 }: ThinkingBubbleProps) {
   const { messages: msg } = useSonido();
   const label = labelProp ?? msg.thinking;
   return (
-    <div className={cx("sn-thinking", className)} role="status" aria-live="polite" aria-label={label}>
+    <div
+      data-slot="thinking-bubble"
+      {...rest}
+      className={cx("sn-thinking", className)}
+      role="status"
+      aria-live="polite"
+      aria-label={label}
+    >
       <span className="sn-thinking__glow" aria-hidden />
       <div className="sn-thinking__head">
         {long ? <OrbitSpinner /> : <BreathingDots />}

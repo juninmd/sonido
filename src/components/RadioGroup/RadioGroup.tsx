@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { type HTMLAttributes, useId } from "react";
 import { cx } from "../../utils/cx";
 import "../Checkbox/Checkbox.css";
 import "./RadioGroup.css";
@@ -10,7 +10,7 @@ export interface RadioOption<K extends string> {
   disabled?: boolean;
 }
 
-export interface RadioGroupProps<K extends string> {
+export interface RadioGroupProps<K extends string> extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {
   label: string;
   options: RadioOption<K>[];
   value: K;
@@ -31,11 +31,16 @@ export function RadioGroup<K extends string>({
   variant = "list",
   error,
   className,
+  ...rest
 }: RadioGroupProps<K>) {
   const name = useId();
   const errorId = `${name}-error`;
   return (
-    <fieldset className={cx("sn-radio-group", `sn-radio-group--${variant}`, className)}>
+    <fieldset
+      data-slot="radio-group"
+      {...rest}
+      className={cx("sn-radio-group", `sn-radio-group--${variant}`, className)}
+    >
       <legend className="sn-radio-group__legend">{label}</legend>
       {options.map((o) => {
         const descId = `${name}-${o.value}-desc`;

@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { type HTMLAttributes, useEffect, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./ScrollProgress.css";
 
-export interface ScrollProgressProps {
+export interface ScrollProgressProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   /** Rótulo acessível da barra. */
   label: string;
   /** Percentual de rolagem (0–100) a partir do qual a barra aparece. */
@@ -11,7 +11,7 @@ export interface ScrollProgressProps {
 }
 
 /** Barra fina no topo da página que cresce com a rolagem (progresso de leitura). */
-export function ScrollProgress({ label, showAfter = 5, className }: ScrollProgressProps) {
+export function ScrollProgress({ label, showAfter = 5, className, ...rest }: ScrollProgressProps) {
   const [pct, setPct] = useState(0);
 
   useEffect(() => {
@@ -31,6 +31,8 @@ export function ScrollProgress({ label, showAfter = 5, className }: ScrollProgre
   if (pct <= showAfter) return null;
   return (
     <div
+      data-slot="scroll-progress"
+      {...rest}
       className={cx("sn-scrollprog", className)}
       role="progressbar"
       aria-label={label}

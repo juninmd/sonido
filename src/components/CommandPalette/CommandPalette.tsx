@@ -185,6 +185,7 @@ export function CommandPalette({
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: clique no fundo fecha; o Esc já é tratado pelo <dialog>
     <dialog
+      data-slot="command-palette"
       ref={ref}
       className="sn-palette"
       aria-label={msg.commandPalette}
