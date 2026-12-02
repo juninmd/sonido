@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.32.0](https://github.com/juninmd/sonido/compare/v2.31.0...v2.32.0) (2026-12-02)
+
+
+### Features
+
+* **themes:** identidade visual 2026 nos 8 temas e cores de botões por tema [visual:update] ([dc917d5](https://github.com/juninmd/sonido/commit/dc917d518f6f0c89044337c13107e5273b5328bc))
+
 # [2.31.0](https://github.com/juninmd/sonido/compare/v2.30.1...v2.31.0) (2026-12-02)
 
 
