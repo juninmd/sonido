@@ -39,6 +39,9 @@
 .sn-badge--gold {
   --sn-badge-c: var(--sn-color-gold);
 }
+.sn-badge--info {
+  --sn-badge-c: var(--sn-color-info);
+}
 .sn-badge--success {
   --sn-badge-c: var(--sn-color-success);
 }
@@ -49,7 +52,7 @@
   --sn-badge-c: var(--sn-color-danger);
 }
 /* Tons claros pedem tinta escura no sólido. */
-.sn-badge--solid:is(.sn-badge--gold, .sn-badge--aqua, .sn-badge--warning, .sn-badge--success) {
+.sn-badge--solid:is(.sn-badge--gold, .sn-badge--aqua, .sn-badge--info, .sn-badge--warning, .sn-badge--success) {
   color: var(--sn-color-on-tint);
 }
 /* Vermelho claro dos temas escuros com branco fica em 2,76:1: usa a tinta própria do perigo. */

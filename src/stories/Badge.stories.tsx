@@ -9,6 +9,7 @@ const code = `function Demo() {
     "violet",
     "aqua",
     "gold",
+    "info",
     "success",
     "warning",
     "danger",
@@ -34,6 +35,9 @@ const code = `function Demo() {
         </Badge>
         <Badge tone="accent" appearance="solid">
           Novo
+        </Badge>
+        <Badge tone="info" appearance="solid">
+          Info
         </Badge>
         <Badge appearance="count">12</Badge>
         <Badge appearance="count">248</Badge>

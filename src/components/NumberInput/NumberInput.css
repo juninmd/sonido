@@ -12,19 +12,19 @@
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: calc(var(--sn-control-h) - 6px);
+  height: calc(var(--sn-control-h) - 6px);
   border: 0;
-  border-radius: var(--sn-radius-sm);
+  border-radius: max(4px, calc(var(--sn-radius-control) - 3px));
   background: var(--sn-color-surface-hover);
   color: var(--sn-color-text);
   cursor: pointer;
 }
 .sn-number__btn:first-child {
-  inset-inline-start: 4px;
+  inset-inline-start: 3px;
 }
 .sn-number__btn:last-child {
-  inset-inline-end: 4px;
+  inset-inline-end: 3px;
 }
 .sn-number__btn:disabled {
   opacity: 0.4;
