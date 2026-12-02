@@ -2,6 +2,21 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.30.0](https://github.com/juninmd/sonido/compare/v2.29.2...v2.30.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* **blocks:** e-mail do cliente trunca em vez de quebrar por letra [visual:update] ([bda133f](https://github.com/juninmd/sonido/commit/bda133f05ff3fff12d7dadf853554bb92b91bae2))
+* **blocks:** largura mínima da coluna Cliente [visual:update] ([ce8761d](https://github.com/juninmd/sonido/commit/ce8761d78c69b32aa1d11518da5eed561178fab4))
+* **datatable:** biome-ignore com motivo no tabIndex da região rolável ([c1b20a8](https://github.com/juninmd/sonido/commit/c1b20a8d9f96a26d12cfc268bd6626350999caa5))
+* **datatable:** tabela rolável com foco e indício de rolagem no toque [visual:update] ([a310ac3](https://github.com/juninmd/sonido/commit/a310ac3b20d3d6c251182895d29ccd80913f6d32))
+
+
+### Features
+
+* **ui:** cores dos botões por tema e status além da cor ([a16d846](https://github.com/juninmd/sonido/commit/a16d846be88a7f1d995a27e1cd7468b4f183d72c))
+
 ## [2.29.2](https://github.com/juninmd/sonido/compare/v2.29.1...v2.29.2) (2026-12-02)
 
 
