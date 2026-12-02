@@ -116,7 +116,7 @@ export function DataTable<T>({
   };
 
   return (
-    <div className={cx("sn-table-wrap", className)}>
+    <div className={cx("sn-table-wrap", className)} role="region" aria-label={label} tabIndex={0}>
       <table className="sn-table">
         <caption className="sn-visually-hidden">
           {label}
