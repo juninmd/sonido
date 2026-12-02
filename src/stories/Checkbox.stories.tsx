@@ -45,7 +45,7 @@ const meta: Meta<typeof Checkbox> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Caixa de seleção com rótulo e descrição, marca que salta (canto-check) e estado \`indeterminate\`.`,
+        component: `Caixa de seleção com rótulo e descrição, marca que salta (canto-check) estado \`indeterminate\` e, sem \`checked\`, uso não controlado com \`defaultChecked\`.`,
       },
     },
   },

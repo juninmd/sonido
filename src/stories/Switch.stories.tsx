@@ -35,7 +35,7 @@ const meta: Meta<typeof Switch> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Interruptor binário com efeito imediato. Para escolhas que precisam de "Salvar", use checkbox.`,
+        component: `Interruptor binário com efeito imediato. Para escolhas que precisam de "Salvar", use checkbox. Sem \`checked\`, usa \`defaultChecked\` e guarda o estado sozinho.`,
       },
     },
   },
