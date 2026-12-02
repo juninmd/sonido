@@ -366,7 +366,7 @@
 /* Cometa do flyTo() (faxina): bolinha que voa até [data-sn-fly-target]. */
 .sn-comet {
   position: fixed;
-  z-index: 1000;
+  z-index: var(--sn-z-top);
   width: 14px;
   height: 14px;
   border-radius: 50%;

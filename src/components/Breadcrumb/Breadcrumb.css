@@ -19,11 +19,11 @@
   height: 6px;
   margin-inline: 2px var(--sn-space-1-5);
   border-top: 1.6px solid var(--sn-color-text-faint);
-  border-right: 1.6px solid var(--sn-color-text-faint);
+  border-inline-end: 1.6px solid var(--sn-color-text-faint);
   transform: rotate(45deg);
 }
 [dir="rtl"] .sn-breadcrumb li + li::before {
-  transform: rotate(-135deg);
+  transform: rotate(-45deg);
 }
 .sn-breadcrumb a,
 .sn-breadcrumb button {

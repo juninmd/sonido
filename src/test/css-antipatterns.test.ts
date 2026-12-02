@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import { lintCss, lintCssSource } from "../../scripts/css-rules.mjs";
 
 describe("anti-patterns de CSS", () => {
-  it("o CSS da biblioteca não tem nenhum", () => {
-    const found = lintCss("src").map(
+  it("o CSS da biblioteca e dos blocos não tem nenhum", () => {
+    const found = [...lintCss("src"), ...lintCss("blocks")].map(
       (f: { rule: string; file: string; line: number }) => `${f.rule} ${f.file}:${f.line}`,
     );
     expect(found).toEqual([]);

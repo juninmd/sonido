@@ -51,9 +51,21 @@ function ordered(entry) {
   return [...own.filter((f) => dirname(f) !== dir), ...own.filter((f) => dirname(f) === dir)];
 }
 
+const LAYER_HEADER = "@layer sonido.tokens,sonido.base,sonido.components,sonido.motion;";
+
+function layerOf(file) {
+  const rel = relative(SRC, file).replace(/\\/g, "/");
+  if (rel === "tokens/tokens.css") return "sonido.tokens";
+  if (rel === "base.css") return "sonido.base";
+  if (rel === "motion.css") return "sonido.motion";
+  return "sonido.components";
+}
+
 function minify(files) {
-  const code = files.map((f) => `/* ${relative(SRC, f)} */\n${readFileSync(f, "utf8")}`).join("\n");
-  return transform({ filename: "sonido.css", code: Buffer.from(code), minify: true }).code.toString();
+  const code = files
+    .map((f) => `@layer ${layerOf(f)} {\n/* ${relative(SRC, f)} */\n${readFileSync(f, "utf8")}\n}`)
+    .join("\n");
+  return `${LAYER_HEADER}${transform({ filename: "sonido.css", code: Buffer.from(code), minify: true }).code.toString()}`;
 }
 
 export function buildCss(outDir = join(ROOT, "dist/css")) {

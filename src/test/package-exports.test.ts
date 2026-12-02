@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import pkg from "../../package.json";
 
@@ -14,5 +16,12 @@ describe("package exports", () => {
 
   test("the default condition points at the ESM bundle", () => {
     expect(exportsMap["."]).toMatchObject({ default: "./dist/index.js", import: "./dist/index.js" });
+  });
+
+  test("dist/sonido.css starts with the @layer declaration order when built", () => {
+    const cssPath = join(import.meta.dirname, "../../dist/sonido.css");
+    if (!existsSync(cssPath)) return;
+    const css = readFileSync(cssPath, "utf8");
+    expect(css.startsWith("@layer sonido.tokens,sonido.base,sonido.components,sonido.motion;")).toBe(true);
   });
 });

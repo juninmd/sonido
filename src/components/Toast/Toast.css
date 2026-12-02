@@ -1,6 +1,6 @@
 .sn-toasts {
   position: fixed;
-  z-index: 60;
+  z-index: var(--sn-z-toast);
   display: grid;
   width: min(380px, calc(100vw - 40px));
   pointer-events: none;

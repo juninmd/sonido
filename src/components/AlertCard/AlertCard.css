@@ -9,7 +9,7 @@
   min-height: 96px;
   padding: var(--sn-space-4);
   border: 1px solid var(--sn-color-border);
-  border-left: 3px solid var(--sn-ac-c);
+  border-inline-start: 3px solid var(--sn-ac-c);
   border-radius: var(--sn-radius-lg);
   background:
     linear-gradient(160deg, color-mix(in srgb, var(--sn-ac-sky) 55%, transparent), transparent 70%),

@@ -28,8 +28,8 @@
 .sn-artwork__initials {
   font: 800 clamp(24px, 30%, 64px) / 1 var(--sn-font-display);
   letter-spacing: -0.04em;
-  color: rgb(255 255 255 / 0.92);
-  text-shadow: 0 4px 24px rgb(0 0 0 / 0.35);
+  color: var(--sn-color-on-media);
+  text-shadow: 0 4px 24px var(--sn-scroll-shadow);
 }
 .sn-artwork__img {
   position: absolute;

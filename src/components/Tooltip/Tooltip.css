@@ -5,7 +5,7 @@
 .sn-tooltip__bubble {
   position: absolute;
   left: 50%;
-  z-index: 20;
+  z-index: var(--sn-z-tooltip);
   display: flex;
   align-items: center;
   gap: var(--sn-space-1-5);

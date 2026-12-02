@@ -23,7 +23,7 @@
 .sn-theme-wash {
   position: fixed;
   inset: 0;
-  z-index: 9998;
+  z-index: var(--sn-z-top);
   pointer-events: none;
   animation: sn-wash 0.8s var(--sn-ease) forwards;
 }

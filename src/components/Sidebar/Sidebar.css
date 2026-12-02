@@ -154,7 +154,7 @@
   position: fixed;
   inset-block: 0;
   inset-inline-start: 0;
-  z-index: 50;
+  z-index: var(--sn-z-modal);
   width: min(300px, 86vw);
   box-shadow: var(--sn-shadow-pop);
   transform: translateX(-105%);
@@ -175,7 +175,7 @@
 .sn-sidebar__scrim {
   position: fixed;
   inset: 0;
-  z-index: 45;
+  z-index: var(--sn-z-overlay);
   background: var(--sn-scrim);
   opacity: 0;
   pointer-events: none;
