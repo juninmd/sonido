@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.39.0](https://github.com/juninmd/sonido/compare/v2.38.0...v2.39.0) (2026-12-02)
+
+
+### Features
+
+* data-slot e repasse de atributos HTML em todos os componentes ([47687c3](https://github.com/juninmd/sonido/commit/47687c308617f7c5c77543a82e3815b468672ed8))
+
 # [2.38.0](https://github.com/juninmd/sonido/compare/v2.37.1...v2.38.0) (2026-12-02)
 
 
