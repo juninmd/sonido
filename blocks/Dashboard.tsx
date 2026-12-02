@@ -199,7 +199,7 @@ export function Dashboard({
                 label="Visitas diárias"
                 data={[8, 12, 9, 14, 18, 16, 22, 21, 26]}
                 width={560}
-                height={90}
+                height={148}
                 area
                 fluid
               />

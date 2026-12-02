@@ -80,7 +80,7 @@ export function Login({ onSubmit, error, forgotHref = "#esqueci", signupHref = "
             <Button type="submit" size="lg" loading={loading}>
               Entrar
             </Button>
-            <p className="sn-blk-dim">
+            <p className="sn-blk-dim sn-blk-auth-foot">
               Ainda não tem conta?{" "}
               <a className="sn-blk-link" href={signupHref}>
                 Criar conta
