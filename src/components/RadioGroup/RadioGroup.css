@@ -17,7 +17,7 @@
   width: 22px;
   height: 22px;
   margin-top: 1px;
-  border: 1.5px solid var(--sn-color-border);
+  border: 1.5px solid color-mix(in srgb, var(--sn-color-text) 50%, var(--sn-color-surface-2));
   border-radius: 50%;
   background: var(--sn-color-surface-2);
   transition: border-color var(--sn-dur) var(--sn-ease);
