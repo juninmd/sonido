@@ -126,6 +126,9 @@ export function Lens({ children, zoom = 2, radius = 64, initial, label, classNam
       <div ref={content} className="sn-lens__content">
         {children}
       </div>
+      <span className="sn-lens__frame" aria-hidden="true" inert>
+        <span ref={zoomed} className="sn-lens__zoomed" style={{ width: size.width || undefined }} />
+      </span>
       <button
         type="button"
         className="sn-lens__glass"
@@ -135,15 +138,7 @@ export function Lens({ children, zoom = 2, radius = 64, initial, label, classNam
         onPointerMove={onMove}
         onPointerUp={stop}
         onPointerCancel={stop}
-      >
-        <span
-          ref={zoomed}
-          className="sn-lens__zoomed"
-          aria-hidden="true"
-          inert
-          style={{ width: size.width || undefined }}
-        />
-      </button>
+      />
       <span className="sn-visually-hidden" aria-live="polite">
         {said}
       </span>

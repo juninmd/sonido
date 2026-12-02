@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SONIDO_THEMES } from "../components/ThemeSwitcher";
 import css from "../tokens/tokens.css?raw";
+import { contrastRatio, createTheme } from "../utils/theme";
 
 function themeBlock(id: string) {
   const start = css.indexOf(id === "dark" ? ":root {" : `:root[data-theme="${id}"]`);
@@ -10,6 +11,10 @@ function token(id: string, name: string): string {
   const m = themeBlock(id).match(new RegExp(`--sn-color-${name}:\\s*(#[0-9a-fA-F]+)`));
   return m ? m[1].toLowerCase() : token("dark", name);
 }
+function rawVar(id: string, name: string): string {
+  const m = themeBlock(id).match(new RegExp(`--sn-${name}:\\s*([^;]+);`));
+  return m ? m[1].trim() : rawVar("dark", name);
+}
 
 describe("identidade visual", () => {
   it.each(SONIDO_THEMES.map((t) => [t.id, t] as const))("amostra do ThemeSwitcher segue os tokens: %s", (id, t) => {
@@ -17,12 +22,50 @@ describe("identidade visual", () => {
     expect(t.swatch[2].toLowerCase()).toBe(token(id, "accent"));
   });
 
-  it("todo tema define as sombras de elevação", () => {
+  it("todo tema define as sombras de elevação e os tokens completos de botão", () => {
+    const btnKeys = [
+      "color-btn-primary-bg",
+      "color-btn-primary-fg",
+      "color-btn-primary-border",
+      "color-btn-primary-press",
+      "color-btn-secondary-bg",
+      "color-btn-secondary-fg",
+      "color-btn-secondary-border",
+      "color-btn-secondary-hover",
+      "color-btn-ghost-fg",
+      "color-btn-ghost-hover",
+      "color-btn-danger-bg",
+      "color-btn-danger-fg",
+      "color-btn-danger-press",
+      "color-btn-shine",
+    ];
     for (const t of SONIDO_THEMES) {
-      if (t.id === "dark") continue;
       const block = themeBlock(t.id);
+      for (const k of btnKeys) {
+        expect(block, `${t.id} --sn-${k}`).toContain(`--sn-${k}:`);
+        expect(rawVar(t.id, k), `${t.id} --sn-${k} sem black fixo`).not.toMatch(/\bblack\b/i);
+      }
+      if (t.id === "dark") continue;
       for (const s of ["card", "pop", "lift", "glow", "thumb"])
         expect(block, `${t.id} --sn-shadow-${s}`).toContain(`--sn-shadow-${s}:`);
     }
+  });
+
+  it("os 8 temas têm identidades distintas de raio e superfície", () => {
+    expect(rawVar("hueco-mundo", "radius-lg")).toBe("8px");
+    expect(rawVar("glass", "radius-lg")).toBe("24px");
+    expect(rawVar("glass", "card-blur")).toContain("blur(");
+    expect(rawVar("canto-claro", "shadow-card")).not.toContain("20 18 43");
+  });
+
+  it.each(["dark", "light"] as const)("createTheme gera tema completo %s com contraste AA", (mode) => {
+    const vars = createTheme({ accent: "#0ea5e9", mode });
+    expect(vars["--sn-color-btn-primary-bg"]).toContain("linear-gradient(");
+    expect(vars["--sn-color-btn-primary-press"]).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(vars["--sn-shadow-card"]).toBeDefined();
+    expect(contrastRatio(vars["--sn-color-text"], vars["--sn-color-bg"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(vars["--sn-color-btn-primary-fg"], vars["--sn-color-accent-solid"])).toBeGreaterThanOrEqual(
+      4.5,
+    );
   });
 });

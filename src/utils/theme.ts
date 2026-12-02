@@ -74,36 +74,89 @@ export interface ThemeOptions {
   mode?: "dark" | "light";
 }
 
-/** Gera as variáveis `--sn-*` de um tema a partir de uma cor. */
+/** Gera as variáveis `--sn-*` completas de um tema a partir de uma cor. */
 export function createTheme({ accent, mode = "dark" }: ThemeOptions): Record<string, string> {
-  const [h] = toHsl(accent);
+  const [h, sat, lit] = toHsl(accent);
   const dark = mode === "dark";
-  const bg = dark ? fromHsl(h, 0.14, 0.05) : fromHsl(h, 0.3, 0.98);
+  const bg = dark ? fromHsl(h, 0.14, 0.05) : fromHsl(h, 0.28, 0.97);
   const surface = dark ? fromHsl(h, 0.12, 0.09) : "#ffffff";
-  const surface2 = dark ? fromHsl(h, 0.1, 0.12) : fromHsl(h, 0.25, 0.96);
+  const surface2 = dark ? fromHsl(h, 0.1, 0.13) : fromHsl(h, 0.22, 0.94);
+  const surfaceHover = dark ? fromHsl(h, 0.1, 0.17) : fromHsl(h, 0.22, 0.9);
+  const border = dark ? fromHsl(h, 0.09, 0.22) : fromHsl(h, 0.16, 0.84);
+  const borderSoft = dark ? fromHsl(h, 0.08, 0.14) : fromHsl(h, 0.16, 0.91);
   const text = dark ? fromHsl(h, 0.2, 0.95) : fromHsl(h, 0.25, 0.1);
   const act = ensureContrast(accent, surface, 3);
   const onAccent = contrastRatio("#ffffff", act) >= 4.5 ? "#ffffff" : fromHsl(h, 0.4, 0.08);
-  const focus = ensureContrast(fromHsl((h + 40) % 360, 0.75, dark ? 0.68 : 0.5), surface, 3);
+  const actSolid = ensureContrast(act, onAccent, 4.5);
+  const btnTop = actSolid;
+  const btnBottom = ensureContrast(fromHsl(h, Math.min(1, sat + 0.05), Math.max(0.18, lit - 0.08)), onAccent, 4.5);
+  const btnPress = fromHsl(h, Math.min(1, sat + 0.1), 0.18);
+  const focus = ensureContrast(fromHsl((h + 40) % 360, 0.75, dark ? 0.68 : 0.46), surface, 4.5);
+  const onDanger = dark ? "#1a0508" : "#ffffff";
+  const danger = dark ? "#f87171" : "#b91c1c";
+  const dangerPress = dark ? "#991b1b" : "#7f1d1d";
+  const shadowRgb = dark ? "0 0 0" : `${hexToRgb(text).join(" ")}`;
+  const [ar, ag, ab] = hexToRgb(actSolid);
+  const [tr, tg, tb] = hexToRgb(text);
+  const [sr, sg, sb] = hexToRgb(surface);
+
   return {
     "color-scheme": mode,
     "--sn-color-bg": bg,
     "--sn-color-surface": surface,
     "--sn-color-surface-2": surface2,
-    "--sn-color-surface-hover": dark ? fromHsl(h, 0.1, 0.16) : fromHsl(h, 0.25, 0.93),
-    "--sn-color-border": dark ? fromHsl(h, 0.08, 0.22) : fromHsl(h, 0.15, 0.85),
-    "--sn-color-border-soft": dark ? fromHsl(h, 0.08, 0.14) : fromHsl(h, 0.15, 0.92),
+    "--sn-color-surface-hover": surfaceHover,
+    "--sn-color-border": border,
+    "--sn-color-border-soft": borderSoft,
     "--sn-color-text": text,
-    "--sn-color-text-dim": ensureContrast(fromHsl(h, 0.08, dark ? 0.66 : 0.4), surface2),
-    "--sn-color-text-faint": ensureContrast(fromHsl(h, 0.06, dark ? 0.6 : 0.45), surface2),
+    "--sn-color-text-dim": ensureContrast(fromHsl(h, 0.08, dark ? 0.66 : 0.38), surface2),
+    "--sn-color-text-faint": ensureContrast(fromHsl(h, 0.06, dark ? 0.6 : 0.44), surface2),
     "--sn-color-accent": act,
     "--sn-color-on-accent": onAccent,
-    "--sn-color-accent-solid": ensureContrast(act, onAccent),
+    "--sn-color-on-danger": onDanger,
+    "--sn-color-on-tint": dark ? "#14110a" : "#ffffff",
+    "--sn-color-accent-solid": actSolid,
     "--sn-color-accent-2": focus,
-    "--sn-gradient": `linear-gradient(135deg, ${act}, ${focus})`,
+    "--sn-color-accent-2-solid": ensureContrast(focus, onAccent, 4.5),
+    "--sn-color-btn-primary-bg": `linear-gradient(180deg, ${btnTop}, ${btnBottom})`,
+    "--sn-color-btn-primary-fg": onAccent,
+    "--sn-color-btn-primary-border": fromHsl(h, Math.min(1, sat + 0.05), dark ? 0.62 : 0.32),
+    "--sn-color-btn-primary-press": btnPress,
+    "--sn-color-btn-secondary-bg": dark ? surface2 : surface,
+    "--sn-color-btn-secondary-fg": text,
+    "--sn-color-btn-secondary-border": border,
+    "--sn-color-btn-secondary-hover": surfaceHover,
+    "--sn-color-btn-ghost-fg": ensureContrast(fromHsl(h, 0.08, dark ? 0.68 : 0.38), bg),
+    "--sn-color-btn-ghost-hover": surfaceHover,
+    "--sn-color-btn-danger-bg": danger,
+    "--sn-color-btn-danger-fg": onDanger,
+    "--sn-color-btn-danger-press": dangerPress,
+    "--sn-color-btn-shine": "rgb(255 255 255 / 0.28)",
+    "--sn-gradient": `linear-gradient(135deg, ${actSolid}, ${focus})`,
+    "--sn-gradient-soft": `linear-gradient(135deg, rgb(${ar} ${ag} ${ab} / 0.16), rgb(${ar} ${ag} ${ab} / 0.04))`,
     "--sn-amb-2": act,
-    "--sn-glass": `${surface}99`,
-    "--sn-glass-strong": `${surface}f0`,
+    "--sn-glass": `rgb(${sr} ${sg} ${sb} / ${dark ? "0.62" : "0.72"})`,
+    "--sn-glass-strong": `rgb(${sr} ${sg} ${sb} / 0.94)`,
+    "--sn-glass-fill": dark
+      ? "linear-gradient(160deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02))"
+      : "linear-gradient(160deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.75))",
+    "--sn-glass-edge": `rgb(${tr} ${tg} ${tb} / 0.1)`,
+    "--sn-specular": dark ? "rgb(255 255 255 / 0.1)" : "rgb(255 255 255 / 0.75)",
+    "--sn-specular-strong": dark ? "rgb(255 255 255 / 0.18)" : "rgb(255 255 255 / 0.5)",
+    "--sn-scroll-shadow": `rgb(${shadowRgb} / ${dark ? "0.35" : "0.14"})`,
+    "--sn-scrim-soft": `rgb(${shadowRgb} / ${dark ? "0.14" : "0.06"})`,
+    "--sn-scrim": `rgb(${shadowRgb} / ${dark ? "0.58" : "0.35"})`,
+    "--sn-card-bg": surface,
+    "--sn-card-border": border,
+    "--sn-card-blur": "none",
+    "--sn-card-inset": dark ? "inset 0 1px 0 rgb(255 255 255 / 0.08)" : "inset 0 1px 0 rgb(255 255 255 / 0.9)",
+    "--sn-shadow-card": dark
+      ? "0 8px 24px -8px rgb(0 0 0 / 0.55)"
+      : `0 1px 2px rgb(${shadowRgb} / 0.05), 0 6px 20px -8px rgb(${shadowRgb} / 0.1)`,
+    "--sn-shadow-pop": `0 20px 50px -12px rgb(${shadowRgb} / ${dark ? "0.65" : "0.25"})`,
+    "--sn-shadow-lift": `0 10px 24px -10px rgb(${shadowRgb} / ${dark ? "0.45" : "0.18"})`,
+    "--sn-shadow-glow": `0 10px 28px -10px rgb(${ar} ${ag} ${ab} / 0.3)`,
+    "--sn-shadow-thumb": `0 1px 3px rgb(${shadowRgb} / ${dark ? "0.35" : "0.22"})`,
     "--sn-ring": `0 0 0 2px ${focus}, 0 0 0 5px ${focus}47`,
   };
 }

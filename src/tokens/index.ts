@@ -23,7 +23,7 @@ export const color = {
 } as const;
 
 export const space = { 1: 4, "1-5": 6, 2: 8, "2-5": 10, 3: 12, 4: 16, 5: 24, 6: 40, 7: 64, 8: 96 } as const;
-export const radius = { xs: 4, sm: 8, control: 12, md: 14, lg: 20, xl: 32, pill: 999 } as const;
+export const radius = { xs: 4, sm: 8, control: 10, md: 14, lg: 18, xl: 28, pill: 999 } as const;
 export const duration = { fast: 140, base: 220, slow: 240, data: 800 } as const;
 export const container = { sm: 640, md: 960, lg: 1200 } as const;
 export const zIndex = {
@@ -48,8 +48,8 @@ export const easing = {
 /** Valores crus do tema escuro (padrão), úteis para docs e canvas. */
 export const palette = {
   dark: {
-    bg: "#0c0d10",
-    surface: "#15161a",
+    bg: "#0b0c10",
+    surface: "#13141a",
     accent: "#ff3d6e",
     accent2: "#7f60ff",
     aqua: "#3fe3d3",
@@ -57,7 +57,7 @@ export const palette = {
     text: "#f1f2f8",
   },
   light: {
-    bg: "#eeedf6",
+    bg: "#f3f3f8",
     surface: "#ffffff",
     accent: "#c81e45",
     accent2: "#5b3fd9",
