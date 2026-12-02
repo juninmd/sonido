@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.29.0](https://github.com/juninmd/sonido/compare/v2.28.0...v2.29.0) (2026-12-02)
+
+
+### Features
+
+* **config:** add copyfield, settingrow, settingswitch and resultpanel ([e93067a](https://github.com/juninmd/sonido/commit/e93067a404698dfc63f8da6b418c3e641056d6d3))
+
 # [2.28.0](https://github.com/juninmd/sonido/compare/v2.27.0...v2.28.0) (2026-12-01)
 
 
