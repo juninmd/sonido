@@ -104,18 +104,23 @@ function CardRoot({
   );
 }
 
+/** Cabeçalho do cartão; agrupa título, descrição ou ações curtas no topo. */
 export function CardHeader({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return <div data-slot="card-header" className={cx("sn-card__header", className)} {...rest} />;
 }
+/** Título principal do `Card`. */
 export function CardTitle({ className, ...rest }: HTMLAttributes<HTMLHeadingElement>) {
   return <h3 data-slot="card-title" className={cx("sn-card__title", className)} {...rest} />;
 }
+/** Área de conteúdo principal do `Card`. */
 export function CardBody({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return <div data-slot="card-body" className={cx("sn-card__body", className)} {...rest} />;
 }
+/** Rodapé do `Card` para ações ou metadados finais. */
 export function CardFooter({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return <div data-slot="card-footer" className={cx("sn-card__footer", className)} {...rest} />;
 }
+/** Subtítulo ou linha de apoio do `Card`. */
 export function CardDescription({ className, ...rest }: HTMLAttributes<HTMLParagraphElement>) {
   return <p data-slot="card-description" className={cx("sn-card__desc", className)} {...rest} />;
 }
@@ -127,6 +132,7 @@ export interface CardMediaProps extends HTMLAttributes<HTMLDivElement> {
   /** Altura da faixa de mídia. */
   height?: number | string;
 }
+/** Faixa de mídia no topo do `Card`; aceita imagem (`src`) ou conteúdo customizado com fallback no gradiente do tema. */
 export function CardMedia({ src, alt = "", height = 120, className, style, children, ...rest }: CardMediaProps) {
   return (
     <div data-slot="card-media" className={cx("sn-card__media", className)} style={{ height, ...style }} {...rest}>

@@ -10,7 +10,7 @@
 # Sonido
 
 **Design system React com 8 identidades visuais, botões por tema e blocos prontos.**<br />
-270 componentes no registry (163 pastas) · 121 tokens × 8 temas · 0 violações WCAG 2.2 AA (1440 checks) · 47,5 kB CSS completo / 7,0 kB CSS + 4,7 kB JS só do `Button` (gzip).
+270 componentes no registry (163 pastas, 100% documentados) · 121 tokens × 8 temas · 0 violações WCAG 2.2 AA (1440 checks) · 47,6 kB CSS completo / 7,1 kB CSS + 4,7 kB JS só do `Button` (gzip).
 
 [![npm](https://img.shields.io/npm/v/@juninmd/sonido?style=flat-square&color=ff3d6e&label=npm)](https://www.npmjs.com/package/@juninmd/sonido)
 [![CI](https://img.shields.io/github/actions/workflow/status/juninmd/sonido/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/juninmd/sonido/actions/workflows/ci.yml)
@@ -35,8 +35,8 @@ O escopo é direto: **UI React enxuta com tokens CSS reais**. Sem engine CSS-in-
 - 🎨 **8 temas com identidade distinta.** `dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass` e `aurora` controlam superfície, raio, desfoque (`--sn-blur`) e cores de botões (`--sn-color-btn-*`).
 - 🧱 **9 blocos prontos + 175 itens compatíveis com shadcn.** `sonido create` e `sonido add` copiam telas completas (`Dashboard`, `Customers`, `CheckoutPix`, `Pricing`, `Settings`, `Login`, `AppShell`, `DataTableRecipe`, `NotFound`) e primitivos `data-slot` direto para o seu projeto.
 - ♿ **WCAG 2.2 AA verificado por construção.** 1440 verificações `axe-core` nos 8 temas sem violações ([relatório](docs/a11y.md)), propriedades lógicas RTL, alvos de 44 px no toque e `@media (forced-colors: active)` em alto contraste.
-- 📐 **Densidade adaptativa e CSS moderno.** Alterne `data-density="compact|default|comfortable"` em runtime, com animações de entrada `@starting-style` sob `prefers-reduced-motion: no-preference`.
-- 🤖 **Pronto para agentes de IA.** Servidor MCP (`sonido-mcp`), registry compatível com `shadcn`, `llms.txt` e linter de UI (`sonido lint`) evitam props inventadas.
+- 📐 **Densidade adaptativa e Tailwind v4.** Alterne `data-density="compact|comfortable|spacious"` em runtime, use `@import "@juninmd/sonido/tailwind.css"` (`@layer`, `@theme inline`, `@custom-variant`, `@utility`) e animações `@starting-style` sob `prefers-reduced-motion: no-preference`.
+- 🤖 **Pronto para agentes de IA.** Servidor MCP (`sonido-mcp` com `get_tailwind_setup`, `prompts` e busca bilíngue PT/EN), `llms.txt` com guia de escolha, registry shadcn (`175` itens) e `sonido lint`.
 
 ## Tour
 
@@ -102,7 +102,7 @@ Troque de tema em runtime ou gere o tema da marca com contraste AA verificado:
 import { createTheme, themeToCss } from "@juninmd/sonido/theme";
 
 document.documentElement.dataset.theme = "aurora";
-document.documentElement.dataset.density = "compact"; // "compact" | "default" | "comfortable"
+document.documentElement.dataset.density = "compact"; // "compact" | "comfortable" | "spacious"
 const css = themeToCss(createTheme({ accent: "#0ea5e9", mode: "light" }), ':root[data-theme="marca"]');
 ```
 
@@ -156,7 +156,8 @@ Commits seguem **Conventional Commits** (`fix:` gera patch, `feat:` gera minor e
 | ------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | 🚀 [Começar](docs/guia/comecar.md)                      | Instalação, Vite, Next.js (`"use client"`), fontes e estilos                     |
 | 🧩 [Catálogo de componentes](docs/componentes.md)       | Todos os componentes agrupados com link para o editor ao vivo                    |
-| 🎨 [Temas e tokens](docs/guia/temas.md)                 | Os 8 temas, `createTheme`, exportação W3C DTCG e Tailwind v4                     |
+| 🎨 [Temas e tokens](docs/guia/temas.md)                 | Os 8 temas, `createTheme`, exportação W3C DTCG e tokens `--sn-*`                 |
+| 💨 [Tailwind CSS v4](docs/guia/tailwind.md)             | Cascade `@layer`, `@theme inline`, `@custom-variant` e `@utility`                |
 | 🧱 [Telas prontas e CLI](docs/guia/cli-e-blocos.md)     | `create`, `add`, `theme`, `tokens`, `lint` e os 9 blocos                         |
 | 🤖 [Sonido para IA](docs/guia/ia.md)                    | Servidor MCP (`sonido-mcp`), `llms.txt`, registry shadcn e `review_ui`           |
 | 🌎 [Idiomas, RTL e Brasil](docs/guia/i18n.md)           | `SonidoProvider` (pt/en/es), propriedades lógicas RTL, CPF, CNPJ e Pix           |

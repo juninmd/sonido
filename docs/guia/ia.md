@@ -24,20 +24,23 @@ claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp
 }
 ```
 
-| Ferramenta          | O que faz                                                                    |
-| ------------------- | ---------------------------------------------------------------------------- |
-| `search_components` | Busca por intenção ("upload", "data", "pix")                                 |
-| `get_component`     | Props com tipo e obrigatoriedade, import e exemplo pronto                    |
-| `list_components`   | Catálogo por grupo                                                           |
-| `get_tokens`        | Tokens `--sn-*` de qualquer um dos 8 temas                                   |
-| `list_blocks`       | Telas prontas para partir delas em vez de montar do zero                     |
-| `get_block`         | Código completo de uma tela, com ícones e CSS                                |
-| `create_theme`      | Tema a partir de uma cor, com contraste AA garantido                         |
-| `validate_usage`    | Revisa o TSX gerado: import inexistente, prop obrigatória faltando, cor crua |
-| `get_guidelines`    | Regras de UI: layout, escala de espaço e tipo, estados, acessibilidade       |
-| `review_ui`         | Revisa TSX ou CSS contra as regras de UI antes de entregar                   |
+| Ferramenta           | O que faz                                                                         |
+| -------------------- | --------------------------------------------------------------------------------- |
+| `search_components`  | Busca por intenção com sinônimos PT/EN ("modal", "2fa", "upload", "pix")          |
+| `get_component`      | Props com tipo e obrigatoriedade, `cssImport`, `subcomponents`, `slots` e exemplo |
+| `list_components`    | Catálogo por grupo                                                                |
+| `get_tokens`         | Tokens `--sn-*` de qualquer um dos 8 temas                                        |
+| `get_tailwind_setup` | Bridge Tailwind v4 (`@layer`, `@theme inline`, `@custom-variant` e `@utility`)    |
+| `list_blocks`        | Telas prontas para partir delas em vez de montar do zero                          |
+| `get_block`          | Código completo de uma tela, com ícones e CSS                                     |
+| `create_theme`       | Tema a partir de uma cor, com contraste AA garantido                              |
+| `validate_usage`     | Revisa TSX: imports, props obrigatórias, `data-density`, hex cru e `bg-[#...]`    |
+| `get_guidelines`     | Regras de UI: layout, escala de espaço e tipo, estados, acessibilidade            |
+| `review_ui`          | Revisa TSX ou CSS contra as regras de UI antes de entregar                        |
 
-O servidor não tem dependências e lê o `registry.json` que vem no pacote, gerado dos tipos e dos exemplos da documentação.
+Todas as ferramentas anunciam `annotations` (`readOnlyHint`, `idempotentHint`). O servidor também expõe `prompts` prontos (`build-screen`, `setup-tailwind-v4`, `audit-accessibility`) e os recursos `sonido://guidelines`, `sonido://llms-full`, `sonido://tailwind`, `sonido://tokens`, `sonido://component/<Nome>` e `sonido://block/<bloco>`.
+
+O servidor não tem dependências e lê o `registry.json` e o `tailwind.css` que vêm no pacote, com 100% dos 270 componentes documentados por JSDoc e exemplos testados.
 
 ## llms.txt
 

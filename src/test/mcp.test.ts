@@ -42,19 +42,28 @@ describe("servidor MCP", () => {
     execFileSync(process.execPath, [join(ROOT, "scripts/build-registry.mjs")], { cwd: ROOT });
   }, 60_000);
 
-  it("gera o catálogo com props reais e exemplos", () => {
+  it("gera o catálogo com 100% dos componentes documentados, cssImport, slots e vínculos compostos", () => {
     const reg = JSON.parse(readFileSync(join(ROOT, "dist/registry.json"), "utf8"));
-    expect(reg.components.length).toBeGreaterThan(90);
+    expect(reg.components.length).toBeGreaterThan(200);
+    expect(reg.components.filter((c: { description?: string }) => !c.description?.trim())).toEqual([]);
+    expect(reg.density).toEqual(["compact", "comfortable", "spacious"]);
+    expect(reg.tailwind).toBe('@import "@juninmd/sonido/tailwind.css";');
     const dp = reg.components.find((c: { name: string }) => c.name === "DatePicker");
     expect(dp.group).toBe("Formulários");
+    expect(dp.cssImport).toBe('import "@juninmd/sonido/css/DatePicker.css";');
+    expect(dp.slots).toContain("date-picker");
     expect(dp.props.filter((p: { required: boolean }) => p.required).map((p: { name: string }) => p.name)).toEqual(
       expect.arrayContaining(["label", "value", "onChange"]),
     );
     expect(dp.example).toContain('import { DatePicker } from "@juninmd/sonido";');
+    const card = reg.components.find((c: { name: string }) => c.name === "Card");
+    expect(card.subcomponents).toContain("CardHeader");
+    const cardHeader = reg.components.find((c: { name: string }) => c.name === "CardHeader");
+    expect(cardHeader.parent).toBe("Card");
     expect(reg.themes).toHaveLength(8);
   });
 
-  it("responde initialize, tools/list e as ferramentas", async () => {
+  it("responde initialize, tools/list, prompts, resources e ferramentas enriquecidas", async () => {
     const r = await rpc([
       { id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {} } },
       { method: "notifications/initialized" },
@@ -72,8 +81,25 @@ describe("servidor MCP", () => {
       call(13, "review_ui", { code: '<div style={{ display: "flex", gap: 14 }}><button>ok</button></div>' }),
       call(14, "review_ui", { code: ".a { transition: all 200ms; }", filename: "a.css" }),
       call(15, "review_ui", { code: '<Stack gap="md"><Button>ok</Button></Stack>' }),
+      call(16, "search_components", { query: "modal" }),
+      call(17, "search_components", { query: "2fa" }),
+      call(18, "search_components", { query: "snackbar" }),
+      call(19, "search_components", { query: "clipboard" }),
+      call(20, "get_tailwind_setup", { filter: "sn-compact" }),
+      { id: 21, method: "prompts/list" },
+      {
+        id: 22,
+        method: "prompts/get",
+        params: { name: "setup-tailwind-v4", arguments: { theme: "aurora", density: "compact" } },
+      },
+      { id: 23, method: "resources/read", params: { uri: "sonido://tailwind" } },
+      { id: 24, method: "resources/read", params: { uri: "sonido://llms-full" } },
+      call(25, "validate_usage", {
+        code: 'import { Button } from "@juninmd/sonido";\nimport "@juninmd/sonido/css/base.css";\n<div data-density="tiny"><Button className="bg-[#ff0000]">Ok</Button></div>',
+      }),
     ]);
     expect(r[1].result.serverInfo.name).toBe("sonido");
+    expect(r[1].result.capabilities.prompts).toEqual({});
     expect(r[2].result.tools.map((t: { name: string }) => t.name)).toEqual([
       "list_components",
       "get_component",
@@ -85,8 +111,12 @@ describe("servidor MCP", () => {
       "validate_usage",
       "get_guidelines",
       "review_ui",
+      "get_tailwind_setup",
     ]);
+    expect(r[2].result.tools[0].annotations).toMatchObject({ readOnlyHint: true, idempotentHint: true });
     expect(r[3].result.content[0].text).toContain("- options: ComboboxOption[]");
+    expect(r[3].result.content[0].text).toContain('CSS por componente: `import "@juninmd/sonido/css/Combobox.css";`');
+    expect(r[3].result.content[0].text).toContain("Slots (data-slot): combobox");
     expect(r[4].result.content[0].text).toContain("PixCard");
     const v = r[5].result.content[0].text;
     expect(v).toContain('"Nada" não é exportado');
@@ -105,5 +135,22 @@ describe("servidor MCP", () => {
     expect(ui).toContain("button-type");
     expect(r[14].result.content[0].text).toContain("transition-all");
     expect(r[15].result.content[0].text).toBe("Nenhum problema de UI encontrado.");
+    expect(r[16].result.content[0].text).toContain("Dialog");
+    expect(r[17].result.content[0].text).toContain("InputOTP");
+    expect(r[18].result.content[0].text).toContain("Toast");
+    expect(r[19].result.content[0].text).toContain("CopyField");
+    expect(r[20].result.content[0].text).toContain("@custom-variant sn-compact");
+    expect(r[21].result.prompts.map((p: { name: string }) => p.name)).toEqual([
+      "build-screen",
+      "setup-tailwind-v4",
+      "audit-accessibility",
+    ]);
+    expect(r[22].result.messages[0].content.text).toContain('data-density="compact"');
+    expect(r[23].result.contents[0].text).toContain("@theme inline");
+    expect(r[24].result.contents[0].text).toContain("## Guia de escolha rápida");
+    const v25 = r[25].result.content[0].text;
+    expect(v25).not.toContain("styles.css");
+    expect(v25).toContain('data-density="tiny"');
+    expect(v25).toContain("Cor hex arbitrária no Tailwind");
   });
 });

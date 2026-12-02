@@ -116,15 +116,18 @@ export function AlertDialogContent({ className, children, ...rest }: AlertDialog
   return c.portal && typeof document !== "undefined" ? createPortal(dialog, document.body) : dialog;
 }
 
+/** Cabeçalho do diálogo de alerta; agrupa `AlertDialog.Title` e `AlertDialog.Description`. */
 export function AlertDialogHeader({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return <div data-slot="alert-dialog-header" className={cx("sn-dialog__heading", className)} {...rest} />;
 }
 
+/** Título acessível do diálogo de alerta (`aria-labelledby`). */
 export function AlertDialogTitle({ className, ...rest }: HTMLAttributes<HTMLHeadingElement>) {
   const c = useAlert("AlertDialog.Title");
   return <h2 data-slot="alert-dialog-title" id={c.titleId} className={cx("sn-dialog__title", className)} {...rest} />;
 }
 
+/** Texto explicativo do diálogo de alerta (`aria-describedby`). */
 export function AlertDialogDescription({ className, ...rest }: HTMLAttributes<HTMLParagraphElement>) {
   const c = useAlert("AlertDialog.Description");
   return (
@@ -132,6 +135,7 @@ export function AlertDialogDescription({ className, ...rest }: HTMLAttributes<HT
   );
 }
 
+/** Rodapé do diálogo de alerta com os botões `AlertDialog.Cancel` e `AlertDialog.Action`. */
 export function AlertDialogFooter({ className, ...rest }: HTMLAttributes<HTMLElement>) {
   return (
     <footer

@@ -90,15 +90,25 @@ function DropdownMenuContent({ align = "start", className, ...rest }: DropdownMe
   );
 }
 
+/** Item clicável do menu suspenso (`onSelect` e `danger`). */
 export const DropdownMenuItem = MenuItem;
+/** Item com caixa de seleção (`checked` / `onCheckedChange`) do menu suspenso. */
 export const DropdownMenuCheckboxItem = MenuCheckboxItem;
+/** Grupo de escolha única (`value` / `onValueChange`) dentro do menu suspenso. */
 export const DropdownMenuRadioGroup = MenuRadioGroup;
+/** Opção individual de rádio dentro de `DropdownMenuRadioGroup`. */
 export const DropdownMenuRadioItem = MenuRadioItem;
+/** Contêiner de submenu aninhado dentro do menu suspenso. */
 export const DropdownMenuSub = MenuSub;
+/** Gatilho que abre o submenu aninhado (`DropdownMenuSubContent`) via hover, clique ou seta direita. */
 export const DropdownMenuSubTrigger = MenuSubTrigger;
+/** Painel flutuante de um submenu aninhado do menu suspenso. */
 export const DropdownMenuSubContent = MenuSubContent;
+/** Rótulo não interativo para agrupar seções do menu suspenso. */
 export const DropdownMenuLabel = MenuLabel;
+/** Linha separadora horizontal entre grupos do menu suspenso. */
 export const DropdownMenuSeparator = MenuSeparator;
+/** Atalho de teclado alinhado à extremidade final do item do menu suspenso. */
 export const DropdownMenuShortcut = MenuShortcut;
 export { DropdownMenuContent, DropdownMenuTrigger };
 

@@ -17,6 +17,8 @@ if (!existsSync(REGISTRY)) {
 const reg = JSON.parse(readFileSync(REGISTRY, "utf8"));
 const byName = new Map(reg.components.map((c) => [c.name.toLowerCase(), c]));
 const themeLib = join(here, "../dist/theme.js");
+const TAILWIND_FILE = join(here, "../dist/tailwind.css");
+const LLMS_FULL_FILE = join(here, "../public/llms-full.txt");
 const BLOCKS = join(here, "../blocks");
 const blocks = existsSync(join(BLOCKS, "blocks.json"))
   ? JSON.parse(readFileSync(join(BLOCKS, "blocks.json"), "utf8"))
@@ -41,13 +43,123 @@ function propsTable(c) {
     .join("\n");
 }
 
+const SYNONYMS = {
+  modal: ["dialog", "alertdialog", "sheet"],
+  popup: ["dialog", "popover", "tooltip", "hovercard"],
+  dropdown: ["dropdownmenu", "select", "menu"],
+  menu: ["dropdownmenu", "contextmenu", "menubar", "menu"],
+  select: ["select", "combobox", "radiogroup"],
+  combobox: ["combobox", "omnisearch"],
+  otp: ["inputotp"],
+  "2fa": ["inputotp"],
+  codigo: ["inputotp", "copyfield"],
+  code: ["inputotp", "copyfield", "kbd"],
+  pin: ["inputotp"],
+  toast: ["toast", "alert", "statusbanner"],
+  snackbar: ["toast", "alert"],
+  notification: ["toast", "alert", "statusbanner", "livebadge"],
+  notificacao: ["toast", "alert", "statusbanner", "livebadge"],
+  spinner: ["spinner", "skeleton", "datastate", "scanprogress"],
+  loader: ["spinner", "skeleton", "datastate", "progressbar"],
+  loading: ["spinner", "skeleton", "datastate"],
+  carregando: ["spinner", "skeleton", "datastate"],
+  wizard: ["stepper"],
+  steps: ["stepper"],
+  etapas: ["stepper"],
+  sidebar: ["sidebar", "navrail", "navigationmenu", "appheader"],
+  nav: ["sidebar", "navrail", "navigationmenu", "appheader", "breadcrumb", "tabs"],
+  navbar: ["appheader", "floatingheader", "navigationmenu"],
+  drawer: ["drawer", "sheet"],
+  sheet: ["sheet", "drawer"],
+  gaveta: ["drawer", "sheet"],
+  clipboard: ["copyfield"],
+  copy: ["copyfield"],
+  copiar: ["copyfield"],
+  datepicker: ["datepicker", "calendar"],
+  calendar: ["calendar", "datepicker", "activitycalendar"],
+  calendario: ["calendar", "datepicker", "activitycalendar"],
+  data: ["datepicker", "calendar", "datastate", "datatable"],
+  upload: ["fileupload", "dropoverlay"],
+  dropzone: ["dropoverlay", "fileupload"],
+  arquivo: ["fileupload", "dropoverlay"],
+  table: ["datatable", "table"],
+  tabela: ["datatable", "table"],
+  datagrid: ["datatable", "virtuallist"],
+  chart: [
+    "areachart",
+    "barchart",
+    "donutchart",
+    "groupedbarchart",
+    "sparkline",
+    "stackedcolumns",
+    "sunburst",
+    "treemap",
+    "forcegraph",
+    "heatmap",
+  ],
+  graph: ["areachart", "barchart", "donutchart", "forcegraph", "sunburst", "treemap"],
+  grafico: [
+    "areachart",
+    "barchart",
+    "donutchart",
+    "groupedbarchart",
+    "sparkline",
+    "stackedcolumns",
+    "sunburst",
+    "treemap",
+  ],
+  pix: ["pixcard"],
+  cpf: ["maskedfield"],
+  cnpj: ["maskedfield"],
+  telefone: ["maskedfield"],
+  cep: ["maskedfield"],
+  badge: ["badge", "livebadge", "filterchips"],
+  tag: ["badge", "filterchips"],
+  chip: ["filterchips", "badge"],
+  switch: ["switch", "toggle", "togglecard"],
+  toggle: ["toggle", "togglegroup", "switch", "togglecard"],
+  tabs: ["tabs", "subtabs"],
+  abas: ["tabs", "subtabs"],
+  accordion: ["accordion", "collapsible"],
+  slider: ["slider"],
+  range: ["slider"],
+  rating: ["rating"],
+  estrelas: ["rating"],
+  timeline: ["timeline"],
+  historico: ["timeline"],
+  tree: ["treeview"],
+  arvore: ["treeview"],
+  command: ["commandpalette", "omnisearch"],
+  palette: ["commandpalette", "omnisearch"],
+  busca: ["searchfield", "omnisearch", "commandpalette"],
+  search: ["searchfield", "omnisearch", "commandpalette"],
+  confirm: ["alertdialog", "confirmbutton"],
+  delete: ["alertdialog", "confirmbutton"],
+  excluir: ["alertdialog", "confirmbutton"],
+  confirmar: ["alertdialog", "confirmbutton"],
+  empty: ["emptystate", "datastate"],
+  vazio: ["emptystate", "datastate"],
+  error: ["errorboundary", "datastate", "alert"],
+  erro: ["errorboundary", "datastate", "alert"],
+  density: ["sonidoprovider", "table", "datatable"],
+  densidade: ["sonidoprovider", "table", "datatable"],
+  theme: ["themeswitcher", "themeeditor", "themegenerator", "sonidoprovider"],
+  tema: ["themeswitcher", "themeeditor", "themegenerator", "sonidoprovider"],
+  tailwind: ["sonidoprovider"],
+};
+
 function search(query, limit = 8) {
   const words = fold(query).split(/\s+/).filter(Boolean);
+  const synTargets = new Set(words.flatMap((w) => SYNONYMS[w] ?? []));
   const scored = reg.components.map((c) => {
     const name = fold(c.name);
     const text = fold(`${c.description} ${c.summary ?? ""} ${c.group ?? ""}`);
     const props = fold(c.props.map((p) => p.name).join(" "));
     let score = 0;
+    if (synTargets.has(name)) score += 9;
+    for (const st of synTargets) {
+      if (name !== st && name.startsWith(st)) score += 4;
+    }
     for (const w of words) {
       if (name === w) score += 10;
       else if (name.includes(w)) score += 5;
@@ -58,12 +170,12 @@ function search(query, limit = 8) {
   });
   return scored
     .filter((s) => s.score > 0)
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => b.score - a.score || a.c.name.length - b.c.name.length)
     .slice(0, limit)
     .map((s) => s.c);
 }
 
-/** Confere um trecho TSX: nomes importados existem, props obrigatórias presentes, props desconhecidas. */
+/** Confere um trecho TSX: nomes importados existem, props obrigatórias presentes, props desconhecidas e regras de token/densidade. */
 function validate(code) {
   const issues = [];
   const imported = [...code.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']@juninmd\/sonido["']/g)].flatMap((m) =>
@@ -80,8 +192,16 @@ function validate(code) {
   );
   const known = new Set([...reg.components.map((c) => c.name), ...reg.utilities.map((u) => u.name)]);
   for (const n of imported) if (!known.has(n)) issues.push(`"${n}" não é exportado por @juninmd/sonido.`);
-  if (imported.length && !/@juninmd\/sonido\/styles\.css/.test(code))
-    issues.push('Falta importar "@juninmd/sonido/styles.css" (uma vez, na raiz do app).');
+  if (imported.length && !/@juninmd\/sonido\/(?:styles\.css|css\/base\.css|tailwind\.css)/.test(code))
+    issues.push('Falta importar "@juninmd/sonido/styles.css" ou "@juninmd/sonido/css/base.css".');
+  for (const dm of code.matchAll(/\bdata-density\s*=\s*["']([^"']+)["']/g)) {
+    if (!(reg.density ?? ["compact", "comfortable", "spacious"]).includes(dm[1])) {
+      issues.push(`data-density="${dm[1]}" inválido. Valores aceitos: compact, comfortable, spacious.`);
+    }
+  }
+  if (/\b(?:bg|text|border|ring|fill|stroke)-\[#[0-9a-fA-F]{3,8}\]/.test(code)) {
+    issues.push("Cor hex arbitrária no Tailwind: use classes do @theme inline (bg-sn-*, text-sn-*, border-sn-*).");
+  }
   for (const m of code.matchAll(/<([A-Z][A-Za-z0-9]*)\b((?:[^<>]|=>|\{[^{}]*\})*?)\/?>/g)) {
     const c = byName.get(m[1].toLowerCase());
     if (!c || c.name !== m[1]) continue;
@@ -154,6 +274,10 @@ const TOOLS = [
         c.description,
         c.summary && c.summary !== c.description ? c.summary : "",
         `\n${c.import}`,
+        c.cssImport ? `CSS por componente: \`${c.cssImport}\` (com \`@juninmd/sonido/css/base.css\`)` : "",
+        c.parent ? `Componente pai: ${c.parent}` : "",
+        c.subcomponents?.length ? `Subcomponentes: ${c.subcomponents.join(", ")}` : "",
+        c.slots?.length ? `Slots (data-slot): ${c.slots.join(", ")}` : "",
         `\n## Props\n${propsTable(c) || "(sem props próprias)"}`,
         c.example ? `\n## Exemplo\n\`\`\`tsx\n${c.example.trim()}\n\`\`\`` : "",
         c.docs ? `\nDocs: ${c.docs}` : "",
@@ -286,11 +410,84 @@ TOOLS.push(
       return usage.length ? `${ui}\n\nUso dos componentes:\n${usage.map((i) => `- ${i}`).join("\n")}` : ui;
     },
   },
+  {
+    name: "get_tailwind_setup",
+    description:
+      "Mostra a configuração completa de Tailwind CSS v4 do Sonido: ordem de @layer, tokens @theme inline, @custom-variant e @utility.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        filter: {
+          type: "string",
+          description: "Filtra tokens, variantes ou utilitários por substring (ex.: btn, sn-compact, blur).",
+        },
+      },
+    },
+    run: ({ filter } = {}) => {
+      const raw = existsSync(TAILWIND_FILE) ? readFileSync(TAILWIND_FILE, "utf8") : "";
+      if (!raw)
+        return 'Importe "@import \\"@juninmd/sonido/tailwind.css\\";" após Tailwind e styles.css (rode npm run build antes).';
+      if (!filter) return raw;
+      const f = filter.toLowerCase();
+      const matched = raw
+        .split("\n")
+        .filter((l) => l.toLowerCase().includes(f))
+        .join("\n");
+      return matched || `Nenhuma entrada encontrada para "${filter}".`;
+    },
+  },
 );
+
+const TOOL_ANNOTATIONS = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
+
+const PROMPTS = [
+  {
+    name: "build-screen",
+    description:
+      "Guia o agente para construir uma tela React completa e responsiva usando blocos e componentes reais do Sonido.",
+    arguments: [
+      { name: "description", description: "O que a tela faz (ex.: lista de clientes, checkout Pix).", required: false },
+      { name: "theme", description: "Tema inicial (dark, light, aurora, glass, canto...).", required: false },
+    ],
+    render: ({ description = "nova tela", theme = "dark" } = {}) =>
+      `Construa "${description}" com @juninmd/sonido (tema "${theme}"):\n` +
+      "1) Chame `get_guidelines` para seguir layout, escala, tipografia e estados.\n" +
+      "2) Consulte `list_blocks` / `get_block` e reaproveite o bloco mais próximo antes de criar do zero.\n" +
+      "3) Use `search_components` e `get_component` para confirmar props reais, subcomponentes, `slots` e `cssImport`.\n" +
+      "4) Monte com `Container`, `Section`, `Stack`, `Grid` e trate carregando/erro/vazio via `DataState`.\n" +
+      "5) Antes de entregar, valide o código com `review_ui` e `validate_usage` (0 erros e 0 hex hardcoded).",
+  },
+  {
+    name: "setup-tailwind-v4",
+    description:
+      "Configura o Sonido com Tailwind CSS v4 preservando cascade @layer, tokens @theme inline e variantes de densidade/tema.",
+    arguments: [
+      { name: "theme", description: "Tema desejado.", required: false },
+      { name: "density", description: "compact | comfortable | spacious.", required: false },
+    ],
+    render: ({ theme = "aurora", density = "comfortable" } = {}) =>
+      `Configure Tailwind CSS v4 com Sonido (tema "${theme}", densidade "${density}"):\n` +
+      '1) No CSS global, respeite a ordem: `@import "tailwindcss"; @import "@juninmd/sonido/styles.css"; @import "@juninmd/sonido/tailwind.css";`.\n' +
+      "2) Chame `get_tailwind_setup` e `get_tokens` para obter as classes `bg-sn-*`, `p-sn-*`, `@custom-variant` (`dark:`, `sn-compact:`, `sn-theme-*`) e `@utility` (`sn-focus-ring`, `sn-glass-surface`).\n" +
+      `3) Aplique \`data-theme="${theme}"\` e \`data-density="${density}"\` no \`<html>\` ou em \`<SonidoProvider>\`, sem usar \`bg-[#...]\` nem cores cruas.`,
+  },
+  {
+    name: "audit-accessibility",
+    description: "Revisa código React/CSS gerado com foco em WCAG 2.2 AA, RTL lógico, alto contraste e alvos táteis.",
+    arguments: [],
+    render: () =>
+      "Audite a acessibilidade WCAG 2.2 AA de código com Sonido:\n" +
+      "1) Rode `review_ui` no TSX e CSS.\n" +
+      "2) Verifique alvos mínimos (`--sn-control-h` / `--sn-hit`), foco visível com `box-shadow: var(--sn-ring)` ou `outline-offset: -2px` em painéis `overflow: hidden`, e suporte a `@media (forced-colors: active)`.\n" +
+      "3) Prefira propriedades CSS lógicas (`inset-inline-*`, `margin-inline-*`) para compatibilidade RTL e `tabular-nums` em números dinâmicos.",
+  },
+];
 
 const RESOURCES = [
   { uri: "sonido://guidelines", name: "Regras de UI", mimeType: "text/markdown" },
   { uri: "sonido://llms-full", name: "Catálogo completo", mimeType: "text/markdown" },
+  { uri: "sonido://tailwind", name: "Bridge Tailwind v4", mimeType: "text/css" },
+  { uri: "sonido://tokens", name: "Resumo de tokens e temas", mimeType: "text/css" },
   ...reg.components.map((c) => ({ uri: `sonido://component/${c.name}`, name: c.name, mimeType: "text/markdown" })),
   ...blocks.blocks.map((b) => ({
     uri: `sonido://block/${b.name}`,
@@ -305,15 +502,15 @@ async function handle(msg) {
     case "initialize":
       return {
         protocolVersion: params.protocolVersion ?? "2025-06-18",
-        capabilities: { tools: {}, resources: {} },
+        capabilities: { tools: {}, resources: {}, prompts: {} },
         serverInfo: { name: "sonido", version: reg.version },
         instructions:
-          "Use o Sonido (@juninmd/sonido) para UI React. Fluxo: 1) get_guidelines (regras de layout, espaço, tipografia e estados); 2) para uma tela, comece por list_blocks/get_block e adapte; 3) search_components ou get_component para as props reais; 4) monte o layout com Container, Section, Stack e Grid (nunca div com gap em px) e envolva dados com DataState; 5) rode review_ui no código gerado e corrija tudo antes de entregar.",
+          "Use o Sonido (@juninmd/sonido) para UI React. Fluxo: 1) get_guidelines (regras de layout, espaço, tipografia e estados); 2) para uma tela, comece por list_blocks/get_block e adapte; 3) search_components ou get_component para props reais, subcomponentes, cssImport e slots; 4) se usar Tailwind v4, chame get_tailwind_setup; 5) monte o layout com Container, Section, Stack e Grid e envolva dados com DataState; 6) rode review_ui antes de entregar.",
       };
     case "ping":
       return {};
     case "tools/list":
-      return { tools: TOOLS.map(({ run, ...t }) => t) };
+      return { tools: TOOLS.map(({ run, ...t }) => ({ ...t, annotations: TOOL_ANNOTATIONS })) };
     case "tools/call": {
       const tool = TOOLS.find((t) => t.name === params.name);
       if (!tool) throw Object.assign(new Error(`Ferramenta desconhecida: ${params.name}`), { code: -32602 });
@@ -323,21 +520,38 @@ async function handle(msg) {
         return { content: [{ type: "text", text: e.message }], isError: true };
       }
     }
+    case "prompts/list":
+      return { prompts: PROMPTS.map(({ render, ...p }) => p) };
+    case "prompts/get": {
+      const pr = PROMPTS.find((p) => p.name === params.name);
+      if (!pr) throw Object.assign(new Error(`Prompt desconhecido: ${params.name}`), { code: -32602 });
+      return {
+        description: pr.description,
+        messages: [{ role: "user", content: { type: "text", text: pr.render(params.arguments) } }],
+      };
+    }
     case "resources/list":
       return { resources: RESOURCES };
     case "resources/read": {
       const uri = params.uri;
       const tool = (n) => TOOLS.find((t) => t.name === n);
       const last = uri.split("/").pop();
+      const mimeType = uri === "sonido://tailwind" || uri === "sonido://tokens" ? "text/css" : "text/markdown";
       const text =
         uri === "sonido://guidelines"
           ? RULES
           : uri === "sonido://llms-full"
-            ? tool("list_components").run({})
-            : uri.startsWith("sonido://block/")
-              ? tool("get_block").run({ name: last })
-              : tool("get_component").run({ name: last });
-      return { contents: [{ uri, mimeType: "text/markdown", text }] };
+            ? existsSync(LLMS_FULL_FILE)
+              ? readFileSync(LLMS_FULL_FILE, "utf8")
+              : tool("list_components").run({})
+            : uri === "sonido://tailwind"
+              ? tool("get_tailwind_setup").run({})
+              : uri === "sonido://tokens"
+                ? `${tool("get_tokens").run({ theme: "dark" })}\n/* ${tool("get_tokens").run({})} */`
+                : uri.startsWith("sonido://block/")
+                  ? tool("get_block").run({ name: last })
+                  : tool("get_component").run({ name: last });
+      return { contents: [{ uri, mimeType, text }] };
     }
     default:
       if (id === undefined) return undefined;
