@@ -1,17 +1,30 @@
 import type { Decorator, Preview } from "@storybook/react-vite";
 import { useEffect } from "react";
+import { GLOBALS_UPDATED, SET_GLOBALS } from "storybook/internal/core-events";
+import { addons } from "storybook/preview-api";
 import { themes } from "storybook/theming";
 import { SONIDO_THEMES, SonidoProvider } from "../src";
 import { LiveDocsPage } from "./live";
 
+function applyTheme(theme?: string) {
+  document.body.classList.add("sn-body");
+  const root = document.documentElement;
+  if (!theme || theme === "dark") root.removeAttribute("data-theme");
+  else root.setAttribute("data-theme", theme);
+}
+
+// As páginas de docs (LiveDocsPage) ficam fora de qualquer história, então o decorator não roda lá.
+// Por isso o tema também segue o canal de globals, valendo para histórias e docs.
+if (typeof window !== "undefined") {
+  const channel = addons.getChannel();
+  const onGlobals = (e: { globals?: Record<string, unknown> }) => applyTheme(e?.globals?.theme as string | undefined);
+  channel.on(SET_GLOBALS, onGlobals);
+  channel.on(GLOBALS_UPDATED, onGlobals);
+}
+
 const withTheme: Decorator = (Story, ctx) => {
   const theme = ctx.globals.theme as string;
-  useEffect(() => {
-    document.body.classList.add("sn-body");
-    const root = document.documentElement;
-    if (!theme || theme === "dark") root.removeAttribute("data-theme");
-    else root.setAttribute("data-theme", theme);
-  }, [theme]);
+  useEffect(() => applyTheme(theme), [theme]);
   return <Story />;
 };
 
