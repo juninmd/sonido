@@ -103,6 +103,7 @@
     "a11y:report": "node scripts/a11y-report.mjs",
     "tokens": "node scripts/build-tokens.mjs",
     "size": "node scripts/size.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
     "test:app": "node scripts/e2e-app.mjs && playwright test -c e2e/playwright.config.ts"
   },
   "peerDependencies": {

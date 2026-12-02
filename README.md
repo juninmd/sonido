@@ -3,98 +3,80 @@
 <a href="https://juninmd.github.io/sonido/">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.png" />
-    <img src=".github/assets/banner-dark.png" alt="Sonido: design system React. Painel com céu animado do clima, indicadores, gráfico de área, calendário, player e chamadas, todos componentes reais da biblioteca" width="100%" />
+    <img src=".github/assets/banner-dark.png" alt="Sonido: design system React nos modos escuro e claro com painel de vendas, céu animado e mapa de trajeto" width="880" />
   </picture>
 </a>
 
-<h3>O design system React com personalidade.</h3>
+# Sonido
 
-Mais de 110 componentes acessíveis, 8 temas que trocam com um atributo, telas prontas,<br />
-uma CLI que cria o app inteiro e um servidor MCP para o seu agente de IA escrever código certo.
+**Design system React com 8 identidades visuais, botões por tema e blocos prontos.**<br />
+155 componentes no registry · 117 tokens × 8 temas · 0 violações axe · 40,6 kB CSS completo / 6,9 kB CSS + 4,4 kB JS só do `Button` (gzip).
+
+[![npm](https://img.shields.io/npm/v/@juninmd/sonido?style=flat-square&color=ff3d6e&label=npm)](https://www.npmjs.com/package/@juninmd/sonido)
+[![CI](https://img.shields.io/github/actions/workflow/status/juninmd/sonido/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/juninmd/sonido/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/github/actions/workflow/status/juninmd/sonido/docs.yml?branch=main&style=flat-square&label=docs&color=3fe3d3)](https://juninmd.github.io/sonido/)
+[![WCAG 2.1 AA](https://img.shields.io/badge/WCAG%202.1-AA-2fbf71?style=flat-square)](docs/a11y.md)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![MIT](https://img.shields.io/badge/license-MIT-f5b73d?style=flat-square)](LICENSE)
 
 <br />
 
-[![npm](https://img.shields.io/npm/v/@juninmd/sonido?style=flat-square&color=ff3d6e&label=npm)](https://www.npmjs.com/package/@juninmd/sonido)
-[![Downloads](https://img.shields.io/npm/dm/@juninmd/sonido?style=flat-square&color=7c5cff&label=downloads)](https://www.npmjs.com/package/@juninmd/sonido)
-[![CI](https://img.shields.io/github/actions/workflow/status/juninmd/sonido/ci.yml?style=flat-square&label=CI)](https://github.com/juninmd/sonido/actions/workflows/ci.yml)
-[![Docs](https://img.shields.io/github/actions/workflow/status/juninmd/sonido/docs.yml?style=flat-square&label=docs&color=3fe3d3)](https://juninmd.github.io/sonido/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-tipos%20inclusos-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![WCAG 2.1 AA](https://img.shields.io/badge/WCAG%202.1-AA-2fbf71?style=flat-square)](docs/a11y.md)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-f5b73d?style=flat-square)](LICENSE)
-
-**[Documentação](https://juninmd.github.io/sonido/)** &nbsp;·&nbsp;
-**[Começar](#começar-em-1-minuto)** &nbsp;·&nbsp;
-**[Componentes](docs/componentes.md)** &nbsp;·&nbsp;
-**[Temas](#8-temas-um-atributo)** &nbsp;·&nbsp;
-**[Guias](docs/README.md)** &nbsp;·&nbsp;
-**[Contribuir](CONTRIBUTING.md)** &nbsp;·&nbsp;
-**[English](README.en.md)**
+<sub>**Português** · <a href="README.en.md">English</a> · <a href="https://juninmd.github.io/sonido/">Storybook ao vivo</a> · <a href="docs/componentes.md">Componentes</a> · <a href="docs/guia/temas.md">Temas</a></sub>
 
 </div>
 
-<br />
+> **Componentes React acessíveis com identidade própria por tema e zero dependências além do React.**
+> Comece um app inteiro com `npx @juninmd/sonido create` ou adicione CSS por componente sob `@layer sonido.*`.
 
 ## Por que Sonido
 
+O escopo é direto: **UI React enxuta com tokens CSS reais**. Sem engine CSS-in-JS em runtime e sem classes utilitárias obrigatórias.
+
+- 🎨 **8 temas com identidade distinta.** `dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass` e `aurora` controlam superfície, raio, desfoque e cores de botões (`--sn-color-btn-*`).
+- 🧱 **9 blocos prontos + CLI.** `sonido create` e `sonido add` copiam telas completas (`Dashboard`, `Customers`, `CheckoutPix`, `Pricing`, `Settings`, `Login`, `AppShell`, `DataTableRecipe`, `NotFound`) direto para o seu projeto.
+- ♿ **Acessível por construção.** Contraste verificado com `axe-core` nos 8 temas ([relatório](docs/a11y.md)), propriedades lógicas RTL, alvos táteis de 44 px no toque e pistas não cromáticas no `RouteMap`.
+- 🤖 **Pronto para agentes de IA.** Servidor MCP (`sonido-mcp`), registry compatível com `shadcn`, `llms.txt` e linter de UI (`sonido lint`) evitam props inventadas.
+
+## Tour
+
 <table>
-  <tr>
-    <td width="33%" valign="top">
-      <h4>🧩 110+ componentes</h4>
-      Do botão ao céu animado do clima, passando por DataTable, DatePicker, Combobox, gráficos, TreeView e lista virtual. Tudo tipado, com teclado e ARIA.
-    </td>
-    <td width="33%" valign="top">
-      <h4>🎨 8 temas + o seu</h4>
-      <code>data-theme="aurora"</code> e pronto. Gere o tema da sua marca a partir de uma cor, com contraste AA garantido.
-    </td>
-    <td width="33%" valign="top">
-      <h4>♿ Acessível de verdade</h4>
-      Auditado com axe em todos os exemplos nos 8 temas: <a href="docs/a11y.md">0 violações</a>. Foco visível, alvos de 44px no toque.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h4>🧱 Telas prontas e CLI</h4>
-      <code>npx @juninmd/sonido create</code> monta um app responsivo com painel, clientes, checkout, preços e login. O código é seu.
-    </td>
-    <td valign="top">
-      <h4>🤖 Feito para IA</h4>
-      Servidor MCP, <code>llms.txt</code> e registry compatível com o shadcn: o agente consulta as props reais em vez de inventar.
-    </td>
-    <td valign="top">
-      <h4>✨ Movimento com motivo</h4>
-      Mola tátil, confete, cenas em canvas. Tudo respeita <code>prefers-reduced-motion</code> e os tokens de duração zeram sozinhos.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h4>📦 Leve</h4>
-      Só o React como dependência. ESM, tree-shaking, CSS em um arquivo e <code>"use client"</code> para o Next.js. Importar só o <code>Button</code> custa 2 kB.
-    </td>
-    <td valign="top">
-      <h4>🌎 Global, Brasil primeiro</h4>
-      Textos internos em pt, en e es, RTL com propriedades lógicas, máscaras de CPF, CNPJ e CEP e Pix copia e cola com CRC16.
-    </td>
-    <td valign="top">
-      <h4>🎛️ Figma e Tailwind</h4>
-      Tokens no formato W3C DTCG para o Tokens Studio e um <code>@theme</code> do Tailwind v4 que acompanha o tema ativo.
-    </td>
-  </tr>
+<tr>
+<td width="50%"><img src=".github/assets/themes.png" alt="Os 8 temas do Sonido lado a lado mostrando cartões, badges e botões com cores próprias por tema" /><br/><b>8 temas com identidade própria</b> &ndash; paletas de botões, superfícies e raios específicos em <code>data-theme</code>.</td>
+<td width="50%"><img src=".github/assets/gallery.png" alt="Componentes reais do Sonido: RouteMap com pistas WCAG 1.4.1, Sunburst, PixCard, TimerCard, Treemap e Badge" /><br/><b>Catálogo completo</b> &ndash; gráficos SVG, widgets brasileiros (Pix BR Code) e exibições interativas.</td>
+</tr>
+<tr>
+<td colspan="2"><img src=".github/assets/blocks.png" alt="Quatro telas prontas do Sonido: Painel no tema dark, Preços no light, Entrar no Aurora e Checkout com Pix" /><br/><b>Telas prontas</b> &ndash; layouts responsivos testados de 320 px a 1280 px e prontos para copiar via CLI.</td>
+</tr>
 </table>
 
-## Começar em 1 minuto
+<sub>Capturas geradas diretamente das histórias do Storybook e de `dist/sonido.css` via `npm run screenshots`.</sub>
 
-**App novo**, com casca responsiva, rotas e telas prontas:
+## Instalação
+
+**App novo** com roteamento, provedor de idioma e blocos responsivos:
 
 ```bash
 npx @juninmd/sonido create meu-app --title "Minha Loja"
 cd meu-app && npm install && npm run dev
 ```
 
-**Em um projeto que já existe** (React 18 ou 19):
+**Projeto React 18 ou 19 existente**:
 
 ```bash
 npm install @juninmd/sonido
 ```
+
+Para importar somente o CSS usado em vez do pacote completo (`@juninmd/sonido/styles.css`):
+
+```tsx
+import "@juninmd/sonido/css/base.css";
+import "@juninmd/sonido/css/Button.css";
+```
+
+> [!TIP]
+> Cada página do [Storybook](https://juninmd.github.io/sonido/) traz editor ao vivo com o botão **Copiar código** e os exemplos são montados nos testes do Vitest.
+
+## Uso
 
 ```tsx
 import { Button, Card, CardTitle, ProgressBar, burst } from "@juninmd/sonido";
@@ -113,111 +95,92 @@ export function Licao() {
 }
 ```
 
-**CSS só do que você usa.** O `styles.css` traz os 128 componentes (~37 kB gzip). Para carregar menos, importe a base e cada componente; o arquivo do componente já inclui o que ele usa por dentro (o `PosterCard` leva o `Artwork`, o `Dialog` leva o `Button`):
-
-```tsx
-import "@juninmd/sonido/css/base.css"; // tokens, temas, foco e motion
-import "@juninmd/sonido/css/Button.css";
-import "@juninmd/sonido/css/Card.css";
-```
-
-Coloque `class="sn-body"` no `<body>` para herdar fonte, cor e fundo do tema. O passo a passo para Vite e Next.js está em [Começar](docs/guia/comecar.md).
-
-> [!TIP]
-> Cada página da [documentação](https://juninmd.github.io/sonido/) tem um editor ao vivo: mude o código, veja o resultado e clique em **Copiar código** para levar o exemplo com os imports.
-
-## Vitrine
-
-<img src=".github/assets/gallery.png" alt="Componentes do Sonido: AlertCard com cenas animadas, Sunburst, Duel, TimerCard, ThinkingBubble, PixCard, Treemap e Heatmap" width="100%" />
-
-Veja o [catálogo completo](docs/componentes.md), organizado como a barra lateral da documentação:
-
-| Grupo           | Destaques                                                                                     |
-| --------------- | --------------------------------------------------------------------------------------------- |
-| **Layout**      | `Container` · `Grid` · `Section` · `Stack` · `Text`                                           |
-| **Formulários** | `Form` (zod) · `Combobox` · `DatePicker` · `MaskedField` · `FileUpload` · `Slider` · `Switch` |
-| **Dados**       | `DataTable` · `AreaChart` · `DonutChart` · `BarChart` · `Treemap` · `Heatmap` · `VirtualList` |
-| **Navegação**   | `Sidebar` · `CommandPalette` (Ctrl+K) · `Tabs` · `Stepper` · `TreeView` · `Dock`              |
-| **Superfícies** | `Card` · `Dialog` · `Drawer` · `Popover` · `Carousel` · `Lightbox` · `Accordion`              |
-| **Feedback**    | `Toast` empilhado · `Alert` · `DataState` · `Skeleton` · `EmptyState` · `SaveIndicator`       |
-| **Mídia**       | `MediaControls` · `Lyrics` · `Captions` · `AudioClipPlayer`                                   |
-| **Widgets**     | `WeatherSky` · `AlertCard` · `CallCard` · `TimerCard` · `PlayerCard` · `PixCard`              |
-| **Assistente**  | `ThinkingBubble` · `SpeechBubble` · `PresenceOrb` · `RadialMenu` · `EmojiBurst`               |
-
-## 8 temas, um atributo
-
-<img src=".github/assets/themes.png" alt="O mesmo card nos 8 temas: Brasa, Alvorada, Hueco Mundo, Canto, Orvalho, Drácula, Glass e Aurora" width="100%" />
-
-```ts
-document.documentElement.dataset.theme = "aurora";
-```
-
-Todos os valores visuais saem de tokens `--sn-*` (cor, raio, espaço, sombra, duração), também disponíveis em JS (`@juninmd/sonido/tokens`). Para a sua marca:
+Troque de tema em runtime ou gere o tema da marca com contraste AA verificado:
 
 ```ts
 import { createTheme, themeToCss } from "@juninmd/sonido/theme";
 
+document.documentElement.dataset.theme = "aurora";
 const css = themeToCss(createTheme({ accent: "#0ea5e9", mode: "light" }), ':root[data-theme="marca"]');
 ```
 
-Mais em [Temas e tokens](docs/guia/temas.md): `ThemeSwitcher`, `ThemeEditor`, seguir o claro/escuro do sistema, Figma e Tailwind.
-
-## Telas prontas
-
-<img src=".github/assets/blocks.png" alt="Telas prontas do Sonido: painel de vendas no desktop e no celular, clientes, checkout com Pix, preços no tema claro, login no tema Aurora e configurações" width="100%" />
+Adicione telas ou conecte seu agente via MCP:
 
 ```bash
-npx @juninmd/sonido add dashboard login checkout-pix   # copia as telas para src/blocks
-npx @juninmd/sonido add button dialog                  # ou só os componentes, com as dependências
-```
-
-`dashboard`, `customers`, `checkout-pix`, `pricing`, `settings`, `login`, `not-found`, `data-table-recipe` e `app-shell`. Cada tela passa pelo axe nos 8 temas e é testada de 320px a 1920px. Detalhes em [Telas prontas e CLI](docs/guia/cli-e-blocos.md).
-
-## Feito para agentes de IA
-
-```bash
+npx @juninmd/sonido add dashboard checkout-pix
 claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp
 ```
 
-O servidor MCP entrega ao agente o catálogo real: props com tipos, exemplos testados, tokens dos 8 temas e telas prontas. Ele também revisa o TSX gerado (`validate_usage`, `review_ui`) antes de você ver. Funciona no Claude Code, Claude Desktop, Cursor e VS Code. Veja [Sonido para IA](docs/guia/ia.md) para `llms.txt`, o registry do shadcn e o `sonido lint`.
+## Como funciona
 
-## Documentação
+```mermaid
+flowchart LR
+  Tokens["src/tokens/tokens.css"] --> CSS["scripts/build-css.mjs"]
+  Comps["src/components/"] --> CSS
+  CSS --> Layers["dist/sonido.css & dist/css/*.css (@layer)"]
+  Comps --> Reg["scripts/build-registry.mjs"]
+  Blocks["blocks/"] --> CLI["cli/sonido.mjs"]
+  Reg --> CLI
+  Reg --> MCP["mcp/server.mjs"]
+```
 
-| Guia                                                      | Para quê                                                            |
-| --------------------------------------------------------- | ------------------------------------------------------------------- |
-| [Começar](docs/guia/comecar.md)                           | Instalação, Vite, Next.js, fontes e o primeiro componente           |
-| [Componentes](docs/componentes.md)                        | Catálogo completo com link para o exemplo ao vivo de cada um        |
-| [Temas e tokens](docs/guia/temas.md)                      | Os 8 temas, tokens, tema da marca, Figma e Tailwind                 |
-| [Telas prontas e CLI](docs/guia/cli-e-blocos.md)          | `create`, `add`, `theme`, `tokens`, `lint` e os blocos              |
-| [Sonido para IA](docs/guia/ia.md)                         | Servidor MCP, `llms.txt`, registry do shadcn e regras de UI         |
-| [Idiomas, RTL e Brasil](docs/guia/i18n.md)                | `SonidoProvider`, pt/en/es, RTL, CPF, CNPJ e Pix                    |
-| [Qualidade](docs/guia/qualidade.md)                       | Acessibilidade, regressão visual, testes de ponta a ponta e tamanho |
-| [Documentação ao vivo](https://juninmd.github.io/sonido/) | Storybook com editor em cada exemplo                                |
+- **Cascade Layers explícitas:** `scripts/build-css.mjs` e o plugin do `vite.config.ts` aplicam `@layer sonido.tokens,sonido.base,sonido.components,sonido.motion;` depois da minificação para evitar conflitos com CSS do app consumidor.
+- **Botões e superfícies por tema:** nenhum botão principal recorre a cor fixa; cada um dos 8 temas define `--sn-color-btn-{primary,secondary,danger}-*` e `--sn-card-*`.
+- **Tree-shaking real em CSS e JS:** importar um componente pelo subcaminho `./css/<Nome>.css` inclui apenas o base compartilhado e as dependências internas daquele componente.
+- **Registry único como fonte da verdade:** a CLI (`cli/sonido.mjs`) e o servidor MCP (`mcp/server.mjs`) leem `dist/registry.json`, gerado a partir dos tipos TypeScript e das histórias reais.
 
-## Qualidade que dá para conferir
+## Desenvolvimento
 
-- **Acessibilidade:** [relatório axe](docs/a11y.md) com todos os exemplos nos 8 temas.
-- **Exemplos testados:** os testes montam todos os exemplos da documentação, então o código que você copia funciona.
-- **Regressão visual:** capturas de cada componente comparadas com Playwright em todo PR.
-- **App de ponta a ponta:** a cada PR o CI cria um app com `sonido create` e testa as rotas em 12 larguras e 7 aparelhos.
-- **Orçamento de tamanho:** `npm run size` falha o CI se o gzip passar do limite.
-- **Versões semânticas:** [CHANGELOG](CHANGELOG.md) gerado a cada release pelo semantic-release.
+Requer Node 20+ (o CI roda no Node 22).
+
+```sh
+npm ci                 # instala dependências e hooks do Husky
+npm run dev            # Storybook local em http://localhost:6006
+npm run check          # Biome lint, tsc --noEmit, auditoria DS e Vitest
+npm run build          # Vite ESM, declarações TS, tokens DTCG/Tailwind, CSS @layer e registry
+npm run size           # confere os 5 orçamentos de gzip em dist/
+npm run build:docs     # build estático do Storybook em storybook-static/
+npm run screenshots    # regenera as 5 capturas de .github/assets/ a partir do Storybook
+```
 
 ## Contribuir
 
-Contribuições são bem-vindas: bugs, componentes, temas, traduções ou documentação. Leia o [guia de contribuição](CONTRIBUTING.md) para preparar o ambiente, seguir as convenções e abrir o PR. Encontrou um problema? [Abra uma issue](https://github.com/juninmd/sonido/issues/new/choose).
+Commits seguem **Conventional Commits** (`fix:` gera patch, `feat:` gera minor e `feat!:` gera major via `semantic-release`). Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e [AGENTS.md](AGENTS.md) antes de abrir pull request.
 
-```bash
-git clone https://github.com/juninmd/sonido && cd sonido
-npm install
-npm run dev     # Storybook em http://localhost:6006
-npm run check   # lint, tipos, auditoria do design system e testes
-```
+## Documentação
 
-## Origem
+| Documento                                               | Conteúdo                                                                         |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| 🚀 [Começar](docs/guia/comecar.md)                      | Instalação, Vite, Next.js (`"use client"`), fontes e estilos                     |
+| 🧩 [Catálogo de componentes](docs/componentes.md)       | Todos os componentes agrupados com link para o editor ao vivo                    |
+| 🎨 [Temas e tokens](docs/guia/temas.md)                 | Os 8 temas, `createTheme`, exportação W3C DTCG e Tailwind v4                     |
+| 🧱 [Telas prontas e CLI](docs/guia/cli-e-blocos.md)     | `create`, `add`, `theme`, `tokens`, `lint` e os 9 blocos                         |
+| 🤖 [Sonido para IA](docs/guia/ia.md)                    | Servidor MCP (`sonido-mcp`), `llms.txt`, registry shadcn e `review_ui`           |
+| 🌎 [Idiomas, RTL e Brasil](docs/guia/i18n.md)           | `SonidoProvider` (pt/en/es), propriedades lógicas RTL, CPF, CNPJ e Pix           |
+| 🧪 [Qualidade e acessibilidade](docs/guia/qualidade.md) | Axe em 8 temas ([relatório](docs/a11y.md)), testes visuais e orçamento de bundle |
 
-O Sonido junta o melhor dos apps do juninmd: games-gallery, nerd-watch, canto-widget, pobre-lingo, mika, ai-session-monitor, faxina, fast-news, franca-segura, eleicoes-radar e treta-aovivo. Cada componente nasceu resolvendo um problema real em um desses apps antes de virar biblioteca.
+## Limitações conhecidas
+
+- **React 18+ obrigatório:** `package.json` declara `react >= 18` e `react-dom >= 18` como `peerDependencies`; não há adaptadores para Vue, Svelte ou Web Components nativos.
+- **Tokens estáticos em CSS:** personalizações dinâmicas usam variáveis CSS (`--sn-*`) ou `createTheme` + `themeToCss`, sem runtime de CSS-in-JS.
+- **Regressão visual vinculada ao Linux no CI:** os snapshots em `visual/__screenshots__/` são gerados no container oficial do Playwright no GitHub Actions (`[visual:update]`), devido às diferenças de rasterização de fontes entre Windows/macOS e Linux.
+- **`npm run test:app` no Windows:** `scripts/e2e-app.mjs` executa `npm.cmd` via `execFileSync` sem shell explícito e pode falhar com `EINVAL` no Node 24 em Windows; o job `app` no CI valida o fluxo ponta a ponta no Linux.
+
+## Inspirações
+
+Pesquisa de ecossistema realizada em **dezembro de 2026**:
+
+| Projeto                                                               | O que adotamos                                                                                                                      |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| [shadcn/ui](https://ui.shadcn.com/) & [Base UI](https://base-ui.com/) | Distribuição de código-fonte dos blocos no projeto via CLI (`sonido add`), propriedade total sobre o código copiado e registry JSON |
+| [Radix Themes](https://www.radix-ui.com/themes)                       | Escala semântica de tons e contraste automático sobre superfícies claras e escuras                                                  |
+| [Mantine](https://mantine.dev/)                                       | Ergonomia de formulários completos, máscaras, datas e feedback consistente de estados                                               |
+| [Chakra UI v3](https://chakra-ui.com/)                                | Primitivas compostas com tokens de densidade, espaçamento uniforme e foco acessível                                                 |
+| [React Aria](https://react-spectrum.adobe.com/react-aria/)            | Padrões rígidos de teclado, leitores de tela e alvos táteis (`--sn-control-h` / `--sn-hit`)                                         |
+| [Vercel Geist](https://vercel.com/geist)                              | Hierarquia tipográfica objetiva, números tabulares em métricas e bordas nítidas                                                     |
 
 ## Licença
 
 [MIT](LICENSE) © juninmd
+
+<div align="center"><sub>Feito para aplicações React acessíveis, temas reais em CSS e fluxos completos no Brasil e fora dele.</sub></div>
