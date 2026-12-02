@@ -32,7 +32,7 @@
 }
 .sn-combobox__list {
   position: absolute;
-  z-index: 50;
+  z-index: var(--sn-z-popover);
   top: calc(100% + 6px);
   inset-inline: 0;
   max-height: 260px;

@@ -10,8 +10,8 @@
   background:
     linear-gradient(to right, var(--sn-color-surface) 30%, transparent) left center / 24px 100% no-repeat local,
     linear-gradient(to left, var(--sn-color-surface) 30%, transparent) right center / 24px 100% no-repeat local,
-    linear-gradient(to right, rgb(0 0 0 / 0.35), transparent) left center / 12px 100% no-repeat scroll,
-    linear-gradient(to left, rgb(0 0 0 / 0.35), transparent) right center / 12px 100% no-repeat scroll,
+    linear-gradient(to right, var(--sn-scroll-shadow), transparent) left center / 12px 100% no-repeat scroll,
+    linear-gradient(to left, var(--sn-scroll-shadow), transparent) right center / 12px 100% no-repeat scroll,
     var(--sn-color-surface);
 }
 .sn-table-wrap:focus-visible {

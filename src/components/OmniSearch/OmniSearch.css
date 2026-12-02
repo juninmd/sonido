@@ -104,7 +104,7 @@
   top: calc(100% + 6px);
   inset-inline-start: 0;
   inset-inline-end: 0;
-  z-index: 20;
+  z-index: var(--sn-z-dropdown);
   display: flex;
   flex-wrap: wrap;
   gap: var(--sn-space-1-5);

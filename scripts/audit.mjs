@@ -97,7 +97,9 @@ for (const f of uiFindings) {
 }
 
 // 9. Anti-patterns de CSS (hover sem guarda, !important, animação de layout, :focus, overscroll).
-for (const f of lintCss(join(ROOT, "src"))) err(`${f.file.replace(ROOT, "")}:${f.line}`, `${f.rule}: ${f.message}`);
+for (const dir of ["src", "blocks"]) {
+  for (const f of lintCss(join(ROOT, dir))) err(`${f.file.replace(ROOT, "")}:${f.line}`, `${f.rule}: ${f.message}`);
+}
 
 const pad = (s) => `  ${s}`;
 console.log(`Sonido audit: ${folders.length} pastas de componentes, ${stories.length} histórias`);

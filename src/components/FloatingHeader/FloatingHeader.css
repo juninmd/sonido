@@ -1,6 +1,6 @@
 .sn-fheader {
   container-type: inline-size;
-  z-index: 20;
+  z-index: var(--sn-z-sticky);
 }
 .sn-fheader--sticky {
   position: sticky;

@@ -57,7 +57,8 @@
   margin-top: var(--sn-space-2);
 }
 .sn-dialog--drawer {
-  margin: 0 0 0 auto;
+  margin-block: 0;
+  margin-inline: auto 0;
   height: 100dvh;
   max-height: 100dvh;
   max-width: min(440px, 100vw);
@@ -65,7 +66,10 @@
 .sn-dialog--drawer .sn-dialog__panel {
   height: 100%;
   align-content: start;
-  border-radius: var(--sn-radius-xl) 0 0 var(--sn-radius-xl);
+  border-start-start-radius: var(--sn-radius-xl);
+  border-end-start-radius: var(--sn-radius-xl);
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
 }
 .sn-dialog--drawer[open] .sn-dialog__panel {
   animation-name: sn-drawer-in;

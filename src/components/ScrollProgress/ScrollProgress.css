@@ -1,7 +1,7 @@
 .sn-scrollprog {
   position: fixed;
   inset: 0 0 auto 0;
-  z-index: 50;
+  z-index: var(--sn-z-modal);
   height: 3px;
   pointer-events: none;
 }

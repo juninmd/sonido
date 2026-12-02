@@ -9,8 +9,9 @@ import { buildCss } from "../../scripts/build-css.mjs";
 // componente pinta, inclusive classes de outro componente usadas direto no JSX (ex.: sn-button no Dialog).
 const ROOT = join(import.meta.dirname, "../..");
 const COMP = join(ROOT, "src/components");
-const out = buildCss(mkdtempSync(join(tmpdir(), "sonido-css-")));
-const rel = (f: string) => relative(ROOT, f);
+const cssDir = mkdtempSync(join(tmpdir(), "sonido-css-"));
+const out = buildCss(cssDir);
+const rel = (f: string) => relative(ROOT, f).replace(/\\/g, "/");
 
 /** bloco BEM (sn-<bloco>) → arquivos CSS que o definem. */
 const defines = new Map<string, Set<string>>();
@@ -61,5 +62,16 @@ describe("CSS por componente", () => {
   it("o componente vem depois das dependências, para vencer na cascata", () => {
     const poster = (out.PosterCard ?? []).map((f) => basename(f));
     expect(poster.indexOf("Artwork.css")).toBeLessThan(poster.indexOf("PosterCard.css"));
+  });
+
+  it("declara e envolve o CSS nas camadas @layer do Sonido", () => {
+    const base = readFileSync(join(cssDir, "base.css"), "utf8");
+    const button = readFileSync(join(cssDir, "Button.css"), "utf8");
+    expect(base.startsWith("@layer sonido.tokens,sonido.base,sonido.components,sonido.motion;")).toBe(true);
+    expect(base).toContain("@layer sonido.tokens{");
+    expect(base).toContain("@layer sonido.base{");
+    expect(base).toContain("@layer sonido.motion{");
+    expect(button.startsWith("@layer sonido.tokens,sonido.base,sonido.components,sonido.motion;")).toBe(true);
+    expect(button).toContain("@layer sonido.components{");
   });
 });

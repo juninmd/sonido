@@ -32,7 +32,7 @@
   overscroll-behavior: contain;
   position: absolute;
   top: calc(100% + 6px);
-  z-index: 30;
+  z-index: var(--sn-z-dropdown);
   min-width: 220px;
   padding: var(--sn-space-1-5);
   border: 1px solid var(--sn-glass-edge);
