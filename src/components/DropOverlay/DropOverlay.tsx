@@ -87,6 +87,9 @@ export function DropOverlay({
       window.removeEventListener("dragover", over);
       window.removeEventListener("dragleave", leave);
       window.removeEventListener("drop", dropped);
+      // A drag in progress must not leave the overlay stuck when listening stops.
+      depth.current = 0;
+      setDragging(false);
     };
   }, [accept, disabled, controlled]);
 
