@@ -275,6 +275,7 @@ h1.sn-blk-h {
   flex: 1 1 260px;
 }
 .sn-blk-person {
+  max-width: 16rem;
   display: flex;
   gap: var(--sn-space-3);
   align-items: center;
@@ -282,7 +283,11 @@ h1.sn-blk-h {
 .sn-blk-person > span:last-child {
   display: grid;
   min-width: 0;
-  overflow-wrap: anywhere;
+}
+.sn-blk-person > span:last-child > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 @container (max-width: 720px) {
   .sn-blk-page {
