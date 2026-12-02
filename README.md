@@ -164,7 +164,6 @@ Commits seguem **Conventional Commits** (`fix:` gera patch, `feat:` gera minor e
 - **React 18+ obrigatório:** `package.json` declara `react >= 18` e `react-dom >= 18` como `peerDependencies`; não há adaptadores para Vue, Svelte ou Web Components nativos.
 - **Tokens estáticos em CSS:** personalizações dinâmicas usam variáveis CSS (`--sn-*`) ou `createTheme` + `themeToCss`, sem runtime de CSS-in-JS.
 - **Regressão visual vinculada ao Linux no CI:** os snapshots em `visual/__screenshots__/` são gerados no container oficial do Playwright no GitHub Actions (`[visual:update]`), devido às diferenças de rasterização de fontes entre Windows/macOS e Linux.
-- **`npm run test:app` no Windows:** `scripts/e2e-app.mjs` executa `npm.cmd` via `execFileSync` sem shell explícito e pode falhar com `EINVAL` no Node 24 em Windows; o job `app` no CI valida o fluxo ponta a ponta no Linux.
 
 ## Inspirações
 

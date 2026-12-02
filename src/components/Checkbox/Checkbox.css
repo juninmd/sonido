@@ -40,7 +40,8 @@
 }
 .sn-check__input:checked + .sn-check__box,
 .sn-check__input:indeterminate + .sn-check__box {
-  background: var(--sn-color-accent-solid, var(--sn-color-accent));
+  background: var(--sn-color-btn-primary-bg);
+  color: var(--sn-color-btn-primary-fg);
   border-color: transparent;
 }
 .sn-check__input:checked + .sn-check__box .sn-check__mark,
@@ -80,4 +81,15 @@
 .sn-radio:has(.sn-radio__input:disabled) {
   cursor: not-allowed;
   opacity: 0.55;
+}
+@media (forced-colors: active) {
+  .sn-check__box {
+    border-color: ButtonText;
+  }
+  .sn-check__input:checked + .sn-check__box,
+  .sn-check__input:indeterminate + .sn-check__box {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
 }

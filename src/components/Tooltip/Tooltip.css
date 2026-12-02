@@ -4,7 +4,7 @@
 }
 .sn-tooltip__bubble {
   position: absolute;
-  left: 50%;
+  inset-inline-start: 50%;
   z-index: var(--sn-z-tooltip);
   display: flex;
   align-items: center;
@@ -13,21 +13,32 @@
   border-radius: var(--sn-radius-control);
   background: var(--sn-color-text);
   color: var(--sn-color-bg);
+  box-shadow: var(--sn-shadow-lift);
   font: 600 var(--sn-text-xs) / 1.3 var(--sn-font);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transition:
-    opacity var(--sn-dur-fast) var(--sn-ease),
-    transform var(--sn-dur) var(--sn-ease);
 }
 .sn-tooltip--top .sn-tooltip__bubble {
   bottom: calc(100% + 10px);
-  transform: translate(-50%, 6px);
+  transform: translate(-50%, 0);
 }
 .sn-tooltip--bottom .sn-tooltip__bubble {
   top: calc(100% + 10px);
-  transform: translate(-50%, -6px);
+  transform: translate(-50%, 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-tooltip__bubble {
+    transition:
+      opacity var(--sn-dur-fast) var(--sn-ease),
+      transform var(--sn-dur) var(--sn-ease);
+  }
+  .sn-tooltip--top .sn-tooltip__bubble {
+    transform: translate(-50%, 6px);
+  }
+  .sn-tooltip--bottom .sn-tooltip__bubble {
+    transform: translate(-50%, -6px);
+  }
 }
 .sn-tooltip:focus-within .sn-tooltip__bubble {
   opacity: 1;
