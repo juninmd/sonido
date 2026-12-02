@@ -35,6 +35,7 @@
   background: var(--sn-color-surface);
   color: var(--sn-color-text);
   font: 700 var(--sn-text-xs) / 1 var(--sn-font);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 @media (prefers-reduced-motion: no-preference) {

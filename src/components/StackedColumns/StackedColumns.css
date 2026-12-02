@@ -32,6 +32,7 @@
   margin-inline-end: var(--sn-space-2);
   transform: translateY(-50%);
   font: 500 var(--sn-text-xs) / 1 var(--sn-font);
+  font-variant-numeric: tabular-nums;
   font-style: normal;
   color: var(--sn-color-text-faint);
 }
@@ -71,6 +72,7 @@
 .sn-stacked__total {
   margin-bottom: 3px;
   font: 700 var(--sn-text-xs) / 1 var(--sn-font);
+  font-variant-numeric: tabular-nums;
   color: var(--sn-color-text);
 }
 .sn-stacked__x {

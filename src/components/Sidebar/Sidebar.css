@@ -115,6 +115,7 @@
   background: var(--sn-color-surface-2);
   color: var(--sn-color-text-dim);
   font: 700 var(--sn-text-xs) / 1 var(--sn-font);
+  font-variant-numeric: tabular-nums;
 }
 .sn-sidebar--collapsed .sn-sidebar__label,
 .sn-sidebar--collapsed .sn-sidebar__badge,

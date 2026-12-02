@@ -18,6 +18,27 @@
   text-wrap: pretty;
 }
 
+/* Toque: botões só de ícone ganham alvo de 44px sem mudar o desenho (WCAG 2.5.8 pede 24px, o mobile pede 44px). */
+@media (pointer: coarse) {
+  :is(
+    .sn-button--icon,
+    .sn-carousel__btn,
+    .sn-calendar__nav,
+    .sn-combobox__clear,
+    .sn-search__clear,
+    .sn-pagination__btn,
+    .sn-dialog__close,
+    .sn-upload__remove,
+    .sn-number__btn,
+    .sn-toast__close,
+    .sn-tray__remove,
+    .sn-omni__chip button
+  ) {
+    min-width: var(--sn-hit);
+    min-height: var(--sn-hit);
+  }
+}
+
 /* Toque: campos com menos de 16px fazem o iOS dar zoom ao focar. O seletor repete o atributo
  * de propósito para vencer o font-size dos modificadores (compact etc.) sem forçar prioridade. */
 @media (pointer: coarse) {

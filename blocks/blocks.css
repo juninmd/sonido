@@ -281,6 +281,8 @@ h1.sn-blk-h {
 }
 .sn-blk-person > span:last-child {
   display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 @container (max-width: 720px) {
   .sn-blk-page {
@@ -361,6 +363,9 @@ h1.sn-blk-h {
 /* 404 */
 .sn-blk-404 {
   max-width: 520px;
+}
+.sn-blk-404 code {
+  overflow-wrap: anywhere;
 }
 .sn-blk-code {
   margin: 0;

@@ -12,7 +12,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sn-space-1-5);
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .sn-legend__swatch {
   flex: none;

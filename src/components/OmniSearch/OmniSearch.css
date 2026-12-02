@@ -28,6 +28,8 @@
   list-style: none;
 }
 .sn-omni__chip {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   --sn-omni-chip: var(--sn-color-accent);
   display: inline-flex;
   align-items: center;
