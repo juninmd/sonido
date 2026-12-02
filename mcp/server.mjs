@@ -5,7 +5,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { createInterface } from "node:readline";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { formatFindings, lintSource } from "../cli/lint.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -18,6 +18,8 @@ const reg = JSON.parse(readFileSync(REGISTRY, "utf8"));
 const byName = new Map(reg.components.map((c) => [c.name.toLowerCase(), c]));
 const themeLib = join(here, "../dist/theme.js");
 const TAILWIND_FILE = join(here, "../dist/tailwind.css");
+const TOKENS_SRC_FILE = join(here, "../src/tokens/tokens.css");
+const BUILD_TOKENS_SCRIPT = join(here, "../scripts/build-tokens.mjs");
 const LLMS_FULL_FILE = join(here, "../public/llms-full.txt");
 const BLOCKS = join(here, "../blocks");
 const blocks = existsSync(join(BLOCKS, "blocks.json"))
@@ -423,8 +425,13 @@ TOOLS.push(
         },
       },
     },
-    run: ({ filter } = {}) => {
-      const raw = existsSync(TAILWIND_FILE) ? readFileSync(TAILWIND_FILE, "utf8") : "";
+    run: async ({ filter } = {}) => {
+      let raw = existsSync(TAILWIND_FILE) ? readFileSync(TAILWIND_FILE, "utf8") : "";
+      if (!raw && existsSync(BUILD_TOKENS_SCRIPT) && existsSync(TOKENS_SRC_FILE)) {
+        const { buildTailwind, parseThemes } = await import(pathToFileURL(BUILD_TOKENS_SCRIPT).href);
+        const themes = parseThemes(readFileSync(TOKENS_SRC_FILE, "utf8"));
+        raw = buildTailwind(Object.assign({}, ...Object.values(themes)));
+      }
       if (!raw)
         return 'Importe "@import \\"@juninmd/sonido/tailwind.css\\";" após Tailwind e styles.css (rode npm run build antes).';
       if (!filter) return raw;
@@ -545,7 +552,7 @@ async function handle(msg) {
               ? readFileSync(LLMS_FULL_FILE, "utf8")
               : tool("list_components").run({})
             : uri === "sonido://tailwind"
-              ? tool("get_tailwind_setup").run({})
+              ? await tool("get_tailwind_setup").run({})
               : uri === "sonido://tokens"
                 ? `${tool("get_tokens").run({ theme: "dark" })}\n/* ${tool("get_tokens").run({})} */`
                 : uri.startsWith("sonido://block/")

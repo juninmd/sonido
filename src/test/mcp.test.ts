@@ -39,6 +39,7 @@ const call = (id: number, name: string, args: object) => ({
 
 describe("servidor MCP", () => {
   beforeAll(() => {
+    execFileSync(process.execPath, [join(ROOT, "scripts/build-tokens.mjs")], { cwd: ROOT });
     execFileSync(process.execPath, [join(ROOT, "scripts/build-registry.mjs")], { cwd: ROOT });
   }, 60_000);
 
