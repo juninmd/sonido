@@ -137,7 +137,7 @@
   border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius-pill);
   background: color-mix(in srgb, var(--sn-color-surface) 84%, transparent);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(calc(var(--sn-blur) * 0.45));
   font: 700 var(--sn-text-xs) / 1 var(--sn-font);
 }
 .sn-map__live > i {
@@ -158,7 +158,7 @@
   border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius-pill);
   background: color-mix(in srgb, var(--sn-color-surface) 88%, transparent);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(calc(var(--sn-blur) * 0.45));
   color: var(--sn-color-text);
   font: 600 var(--sn-text-xs) / 1.2 var(--sn-font);
 }

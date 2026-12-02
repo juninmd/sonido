@@ -55,8 +55,13 @@
   }
 }
 .sn-titlebar__btn:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--sn-ring);
+  outline: 2px solid var(--sn-color-accent-2);
+  outline-offset: -2px;
+}
+@media (forced-colors: active) {
+  .sn-titlebar__btn:focus-visible {
+    outline-color: Highlight;
+  }
 }
 @media (hover: hover) {
   .sn-titlebar__btn--close:hover {
@@ -87,10 +92,10 @@
   cursor: ew-resize;
 }
 .sn-titlebar__edge--east {
-  right: 0;
+  inset-inline-end: 0;
 }
 .sn-titlebar__edge--west {
-  left: 0;
+  inset-inline-start: 0;
 }
 .sn-titlebar__edge--northeast,
 .sn-titlebar__edge--northwest,

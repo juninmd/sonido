@@ -196,8 +196,9 @@
   border-radius: 50%;
   background: var(--sn-color-on-media);
 }
-/* Pílulas de texto (CC, velocidade): alvo de 44px como os botões de ícone. */
+/* Pílulas e botões de menu (legendas, velocidade): alvo de 44px como os botões de ícone. */
 .sn-video__menu .sn-menu__trigger {
+  justify-content: center;
   min-width: 44px;
   height: 44px;
   padding: 0 var(--sn-space-2);

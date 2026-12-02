@@ -33,7 +33,7 @@
 }
 .sn-save[data-state="saving"] > i {
   border: 2px solid currentColor;
-  border-right-color: transparent;
+  border-inline-end-color: transparent;
   border-radius: 50%;
 }
 .sn-save[data-state="saved"] > i::before {

@@ -19,7 +19,7 @@
   font-size: var(--sn-text-sm);
 }
 .sn-tbl__head {
-  padding: var(--sn-space-2) var(--sn-space-3);
+  padding: calc(var(--sn-cell-py) * 0.85) var(--sn-cell-px);
   border-bottom: 1px solid var(--sn-color-border);
   color: var(--sn-color-text-dim);
   font-size: var(--sn-text-xs);
@@ -28,8 +28,9 @@
   white-space: nowrap;
 }
 .sn-tbl__cell {
-  padding: var(--sn-space-3);
+  padding: var(--sn-cell-py) var(--sn-cell-px);
   border-bottom: 1px solid var(--sn-color-border-soft);
+  font-variant-numeric: tabular-nums;
   vertical-align: middle;
 }
 .sn-tbl__footer {

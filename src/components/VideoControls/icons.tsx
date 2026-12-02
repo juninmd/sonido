@@ -63,6 +63,13 @@ export const PipIcon = () => (
     <rect x="12" y="12" width="7" height="5" fill="currentColor" />
   </Svg>
 );
+export const CaptionsIcon = () => (
+  <Svg>
+    <rect x="2" y="5" width="20" height="14" rx="2" />
+    <path d="M10.5 9.8a2.5 2.5 0 1 0 0 4.4" />
+    <path d="M17 9.8a2.5 2.5 0 1 0 0 4.4" />
+  </Svg>
+);
 export const CheckIcon = () => (
   <Svg>
     <path d="M5 12l4 4 9-9" />

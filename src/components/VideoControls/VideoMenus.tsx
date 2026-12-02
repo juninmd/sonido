@@ -1,6 +1,6 @@
 import { Menu, type MenuItem } from "../Menu";
 import { useSonido } from "../SonidoProvider";
-import { CheckIcon } from "./icons";
+import { CaptionsIcon, CheckIcon } from "./icons";
 import type { VideoCaptionTrack } from "./VideoControls";
 
 export interface CaptionMenuProps {
@@ -28,7 +28,7 @@ export function CaptionMenu({ tracks, activeKey, offLabel, onChange }: CaptionMe
     <Menu
       className="sn-video__menu"
       align="end"
-      trigger={<span className="sn-video__label">CC</span>}
+      trigger={<CaptionsIcon />}
       triggerLabel={`${messages.captions}: ${active?.label ?? offLabel}`}
       items={items}
     />

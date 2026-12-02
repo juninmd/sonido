@@ -1,11 +1,22 @@
 import { describe, expect, it } from "vitest";
 import checkboxCss from "../components/Checkbox/Checkbox.css?raw";
 import commandPaletteCss from "../components/CommandPalette/CommandPalette.css?raw";
+import inputGroupCss from "../components/InputGroup/InputGroup.css?raw";
+import inputOtpCss from "../components/InputOTP/InputOTP.css?raw";
+import resizableCss from "../components/Resizable/Resizable.css?raw";
 import sliderCss from "../components/Slider/Slider.css?raw";
 import switchCss from "../components/Switch/Switch.css?raw";
+import tableCss from "../components/Table/Table.css?raw";
 import { SONIDO_THEMES } from "../components/ThemeSwitcher";
+import toggleCss from "../components/Toggle/Toggle.css?raw";
 import css from "../tokens/tokens.css?raw";
 import { contrastRatio, createTheme } from "../utils/theme";
+
+const ALL_COMPONENT_CSS = import.meta.glob("../components/*/*.css", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>;
 
 function themeBlock(id: string) {
   const start = css.indexOf(id === "dark" ? ":root {" : `:root[data-theme="${id}"]`);
@@ -85,8 +96,18 @@ describe("identidade visual", () => {
     for (const stylesheet of [switchCss, checkboxCss, sliderCss, commandPaletteCss]) {
       expect(stylesheet).toContain("var(--sn-color-btn-primary-bg)");
     }
-    for (const stylesheet of [switchCss, checkboxCss, sliderCss]) {
+    for (const stylesheet of [switchCss, checkboxCss, sliderCss, toggleCss, inputOtpCss, inputGroupCss, resizableCss]) {
       expect(stylesheet).toContain("@media (forced-colors: active)");
+    }
+    expect(tableCss).toContain("--sn-cell-py");
+    expect(tableCss).toContain("--sn-cell-px");
+  });
+
+  it("componentes CSS evitam blur fixo, anel inset inválido e border-right físico", () => {
+    for (const [file, sheet] of Object.entries(ALL_COMPONENT_CSS)) {
+      expect(sheet, `${file} blur fixo`).not.toMatch(/backdrop-filter:\s*blur\(\d+px\)/);
+      expect(sheet, `${file} var(--sn-ring) em inset`).not.toMatch(/inset\s+0\s+0\s+0\s+2px\s+var\(--sn-ring\)/);
+      expect(sheet, `${file} border-left/right-color`).not.toMatch(/\bborder-(?:left|right)-color\s*:/);
     }
   });
 });

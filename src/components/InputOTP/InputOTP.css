@@ -28,7 +28,7 @@
   box-sizing: border-box;
   width: var(--sn-control-h);
   height: var(--sn-control-h);
-  border: 1px solid color-mix(in srgb, var(--sn-color-text) 50%, var(--sn-color-surface-2));
+  border: 1px solid var(--sn-color-border-control);
   border-radius: var(--sn-radius-control);
   background: var(--sn-color-surface-2);
   color: var(--sn-color-text);
@@ -78,4 +78,13 @@
 }
 .sn-input-otp[data-disabled] .sn-input-otp__slot {
   cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .sn-input-otp__slot {
+    border-color: ButtonText;
+  }
+  .sn-input-otp__slot[data-active] {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+  }
 }
