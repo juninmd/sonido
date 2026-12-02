@@ -30,7 +30,7 @@
   padding: var(--sn-space-3);
 }
 .sn-card--pad-md {
-  padding: var(--sn-space-5);
+  padding: var(--sn-card-pad);
 }
 .sn-card--pad-lg {
   padding: var(--sn-space-6);

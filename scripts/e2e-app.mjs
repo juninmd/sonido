@@ -13,7 +13,11 @@ const PACK = join(ROOT, "e2e/.pack");
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 const run = (cmd, args, cwd = ROOT) => {
   console.log(`\n$ ${cmd} ${args.join(" ")}`);
-  execFileSync(cmd, args, { cwd, stdio: "inherit" });
+  if (process.platform === "win32" && cmd.endsWith(".cmd")) {
+    execFileSync("cmd.exe", ["/d", "/c", "npm", ...args], { cwd, stdio: "inherit" });
+  } else {
+    execFileSync(cmd, args, { cwd, stdio: "inherit" });
+  }
 };
 
 if (!process.argv.includes("--skip-build")) run(npm, ["run", "build"]);

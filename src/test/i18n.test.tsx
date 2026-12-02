@@ -26,7 +26,7 @@ import {
   WeekStrip,
   WordWheel,
 } from "..";
-import { en, es, ptBR } from "../components/SonidoProvider";
+import { en, es, ptBR, useSonido } from "../components/SonidoProvider";
 
 describe("textos internos", () => {
   it("pt, en e es têm as mesmas chaves", () => {
@@ -150,5 +150,20 @@ describe("textos internos", () => {
     render(<Pagination page={1} pages={3} onChange={() => {}} />);
     fireEvent.click(screen.getByRole("button", { name: "Próxima página" }));
     expect(screen.getByRole("navigation", { name: "Paginação" })).toBeInTheDocument();
+  });
+
+  it.each(["compact", "comfortable", "spacious"] as const)("SonidoProvider aplica densidade %s", (density) => {
+    let seen = "";
+    function Probe() {
+      seen = useSonido().density;
+      return null;
+    }
+    const { container } = render(
+      <SonidoProvider density={density}>
+        <Probe />
+      </SonidoProvider>,
+    );
+    expect(seen).toBe(density);
+    expect(container.querySelector(`[data-density="${density}"]`)).not.toBeNull();
   });
 });
