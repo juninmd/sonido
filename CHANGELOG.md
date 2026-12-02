@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.33.1](https://github.com/juninmd/sonido/compare/v2.33.0...v2.33.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **blocks:** polish dashboard symmetry, settings grid, and mobile bar [visual:update] ([f76da52](https://github.com/juninmd/sonido/commit/f76da527fe6d8b44a0c52efa0163a3a315e216d0))
+
 # [2.33.0](https://github.com/juninmd/sonido/compare/v2.32.0...v2.33.0) (2026-12-02)
 
 
