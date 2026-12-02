@@ -72,6 +72,7 @@ export function ThinkingBubble({
             <li key={s.id} data-status={s.status}>
               <i aria-hidden />
               {s.label}
+              {s.status === "error" && <span className="sn-visually-hidden"> ({msg.stepError})</span>}
             </li>
           ))}
         </ol>
