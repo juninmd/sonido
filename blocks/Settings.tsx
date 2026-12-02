@@ -63,19 +63,20 @@ export function Settings({ onSave, onDeleteAccount }: SettingsProps) {
                   onChange={(e) => setEmail(e.target.value)}
                   autoComplete="email"
                 />
-                <Select
-                  label="Idioma"
-                  value={language}
-                  onChange={setLanguage}
-                  options={[
-                    { value: "pt-BR", label: "Português (Brasil)" },
-                    { value: "en-US", label: "English" },
-                    { value: "es", label: "Español" },
-                  ]}
-                />
+                <div className="sn-blk-field-wide">
+                  <Select
+                    label="Idioma"
+                    value={language}
+                    onChange={setLanguage}
+                    options={[
+                      { value: "pt-BR", label: "Português (Brasil)" },
+                      { value: "en-US", label: "English" },
+                      { value: "es", label: "Español" },
+                    ]}
+                  />
+                </div>
               </div>
-              <div className="sn-blk-row">
-                <span />
+              <div className="sn-blk-end">
                 <Button type="submit">Salvar perfil</Button>
               </div>
             </form>
