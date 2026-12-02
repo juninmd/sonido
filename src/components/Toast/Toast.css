@@ -64,14 +64,25 @@
   display: flex;
   align-items: center;
   gap: var(--sn-space-3);
-  padding: var(--sn-space-3) var(--sn-space-3) var(--sn-space-3) var(--sn-space-5);
+  padding-block: var(--sn-space-3);
+  padding-inline: var(--sn-space-5) var(--sn-space-3);
   border-radius: var(--sn-radius);
   border: 1px solid var(--sn-glass-edge);
   background: var(--sn-glass-strong);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(var(--sn-blur));
   box-shadow: var(--sn-shadow-pop);
   pointer-events: auto;
-  animation: sn-toast-in var(--sn-dur-slow) var(--sn-ease) both;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-toast {
+    animation: sn-toast-in var(--sn-dur-slow) var(--sn-ease) both;
+  }
+  @starting-style {
+    .sn-toast {
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+    }
+  }
 }
 .sn-toast::before {
   content: "";

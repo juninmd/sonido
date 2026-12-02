@@ -1,4 +1,8 @@
 import { describe, expect, it } from "vitest";
+import checkboxCss from "../components/Checkbox/Checkbox.css?raw";
+import commandPaletteCss from "../components/CommandPalette/CommandPalette.css?raw";
+import sliderCss from "../components/Slider/Slider.css?raw";
+import switchCss from "../components/Switch/Switch.css?raw";
 import { SONIDO_THEMES } from "../components/ThemeSwitcher";
 import css from "../tokens/tokens.css?raw";
 import { contrastRatio, createTheme } from "../utils/theme";
@@ -67,5 +71,22 @@ describe("identidade visual", () => {
     expect(contrastRatio(vars["--sn-color-btn-primary-fg"], vars["--sn-color-accent-solid"])).toBeGreaterThanOrEqual(
       4.5,
     );
+  });
+
+  it("tokens definem modos de densidade mantendo 44px em pointer coarse", () => {
+    expect(css).toContain('[data-density="compact"]');
+    expect(css).toContain('[data-density="spacious"]');
+    expect(css).toMatch(
+      /@media \(pointer: coarse\)\s*\{[^}]*\[data-density="compact"\][^}]*--sn-control-h:\s*var\(--sn-hit\)/,
+    );
+  });
+
+  it("controles de formulário e paleta usam botões por tema e forced-colors", () => {
+    for (const stylesheet of [switchCss, checkboxCss, sliderCss, commandPaletteCss]) {
+      expect(stylesheet).toContain("var(--sn-color-btn-primary-bg)");
+    }
+    for (const stylesheet of [switchCss, checkboxCss, sliderCss]) {
+      expect(stylesheet).toContain("@media (forced-colors: active)");
+    }
   });
 });

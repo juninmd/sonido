@@ -164,7 +164,6 @@ Commits follow **Conventional Commits** (`fix:` releases a patch, `feat:` a mino
 - **React 18+ only:** `package.json` requires `react >= 18` and `react-dom >= 18` as `peerDependencies`; there are no Vue, Svelte, or native Web Component adapters.
 - **Static CSS token architecture:** runtime customization works through `--sn-*` CSS variables or `createTheme` + `themeToCss`, not a dynamic CSS-in-JS runtime.
 - **Visual baselines tied to Linux CI:** reference snapshots in `visual/__screenshots__/` are regenerated on the official Playwright Linux container via `[visual:update]` to avoid cross-OS font rasterization drift.
-- **`npm run test:app` on Windows:** `scripts/e2e-app.mjs` invokes `npm.cmd` via `execFileSync` without a shell flag and hits `EINVAL` under Node 24 on Windows; the Linux CI `app` job exercises it end to end.
 
 ## Inspirations
 

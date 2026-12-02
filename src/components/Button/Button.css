@@ -202,3 +202,13 @@
   transform: translateY(var(--sn-press-depth));
   --sn-btn-shadow: 0 0 0 var(--sn-btn-press);
 }
+
+@media (forced-colors: active) {
+  .sn-button {
+    border: 1px solid ButtonText;
+  }
+  .sn-button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

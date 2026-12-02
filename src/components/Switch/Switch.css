@@ -32,12 +32,12 @@
   transition: transform var(--sn-dur) var(--sn-ease-spring);
 }
 .sn-switch__input:checked + .sn-switch__track {
-  background: var(--sn-color-accent-solid, var(--sn-color-accent));
+  background: var(--sn-color-btn-primary-bg);
   border-color: transparent;
 }
 .sn-switch__input:checked + .sn-switch__track .sn-switch__thumb {
   transform: translateX(18px);
-  background: var(--sn-color-on-accent);
+  background: var(--sn-color-btn-primary-fg);
 }
 [dir="rtl"] .sn-switch__input:checked + .sn-switch__track .sn-switch__thumb {
   transform: translateX(-18px);
@@ -67,4 +67,16 @@
 .sn-switch:has(.sn-switch__input:disabled) {
   cursor: not-allowed;
   opacity: 0.55;
+}
+@media (forced-colors: active) {
+  .sn-switch__track {
+    border: 2px solid ButtonText;
+  }
+  .sn-switch__input:checked + .sn-switch__track {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .sn-switch__input:checked + .sn-switch__track .sn-switch__thumb {
+    background: Canvas;
+  }
 }
