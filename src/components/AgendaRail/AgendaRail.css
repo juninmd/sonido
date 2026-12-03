@@ -44,7 +44,8 @@
   z-index: 1;
   width: 12px;
   height: 12px;
-  margin: var(--sn-space-3) 0 0 2px;
+  margin-block: var(--sn-space-3) 0;
+  margin-inline: 2px 0;
   border: 2px solid var(--sn-ag-c);
   border-radius: 50%;
   background: var(--sn-color-surface);
@@ -157,7 +158,6 @@
 .sn-countdown__fill {
   stroke: var(--sn-color-accent);
   stroke-linecap: round;
-  transition: stroke-dashoffset 1s linear;
 }
 .sn-countdown b {
   font: 800 var(--sn-text-xs) / 1 var(--sn-font-display);
@@ -166,6 +166,9 @@
   letter-spacing: -0.02em;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .sn-countdown__fill {
+    transition: stroke-dashoffset 1s linear;
+  }
   .sn-agenda__wrap {
     animation: sn-rise 420ms var(--sn-ease) calc(var(--i, 0) * 70ms) backwards;
   }

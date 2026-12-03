@@ -36,7 +36,11 @@
   stroke-linejoin: round;
   stroke-dasharray: 16;
   stroke-dashoffset: 16;
-  transition: stroke-dashoffset var(--sn-dur) var(--sn-ease) 60ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-check__mark {
+    transition: stroke-dashoffset var(--sn-dur) var(--sn-ease) 60ms;
+  }
 }
 .sn-check__input:checked + .sn-check__box,
 .sn-check__input:indeterminate + .sn-check__box {

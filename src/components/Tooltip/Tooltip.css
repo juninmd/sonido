@@ -3,6 +3,7 @@
   display: inline-flex;
 }
 .sn-tooltip__bubble {
+  --sn-tt-x: -50%;
   position: absolute;
   inset-inline-start: 50%;
   z-index: var(--sn-z-tooltip);
@@ -10,6 +11,7 @@
   align-items: center;
   gap: var(--sn-space-1-5);
   padding: var(--sn-space-1-5) var(--sn-space-2-5);
+  border: 1px solid transparent;
   border-radius: var(--sn-radius-control);
   background: var(--sn-color-text);
   color: var(--sn-color-bg);
@@ -19,13 +21,16 @@
   pointer-events: none;
   opacity: 0;
 }
+[dir="rtl"] .sn-tooltip__bubble {
+  --sn-tt-x: 50%;
+}
 .sn-tooltip--top .sn-tooltip__bubble {
   bottom: calc(100% + 10px);
-  transform: translate(-50%, 0);
+  transform: translate(var(--sn-tt-x), 0);
 }
 .sn-tooltip--bottom .sn-tooltip__bubble {
   top: calc(100% + 10px);
-  transform: translate(-50%, 0);
+  transform: translate(var(--sn-tt-x), 0);
 }
 @media (prefers-reduced-motion: no-preference) {
   .sn-tooltip__bubble {
@@ -34,20 +39,20 @@
       transform var(--sn-dur) var(--sn-ease);
   }
   .sn-tooltip--top .sn-tooltip__bubble {
-    transform: translate(-50%, 6px);
+    transform: translate(var(--sn-tt-x), 6px);
   }
   .sn-tooltip--bottom .sn-tooltip__bubble {
-    transform: translate(-50%, -6px);
+    transform: translate(var(--sn-tt-x), -6px);
   }
 }
 .sn-tooltip:focus-within .sn-tooltip__bubble {
   opacity: 1;
-  transform: translate(-50%, 0);
+  transform: translate(var(--sn-tt-x), 0);
 }
 
 @media (hover: hover) {
   .sn-tooltip:hover .sn-tooltip__bubble {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translate(var(--sn-tt-x), 0);
   }
 }

@@ -17,7 +17,7 @@
 }
 .sn-case--interactive:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--sn-ring);
+  box-shadow: var(--sn-ring);
 }
 .sn-case__body {
   position: relative;
