@@ -27,7 +27,8 @@ export function mergeProps(slot: AnyProps, child: AnyProps): AnyProps {
   for (const k of Object.keys(slot)) {
     const a = slot[k];
     const b = child[k];
-    if (/^on[A-Z]/.test(k) && typeof a === "function" && typeof b === "function") {
+    if (/^on[A-Z]/.test(k) && typeof a === "function" && b === undefined) out[k] = a;
+    else if (/^on[A-Z]/.test(k) && typeof a === "function" && typeof b === "function") {
       out[k] = (...args: unknown[]) => {
         (b as (...x: unknown[]) => unknown)(...args);
         const ev = args[0] as { defaultPrevented?: boolean } | undefined;

@@ -30,7 +30,7 @@ export function ProgressBar({
   className,
   ...rest
 }: ProgressBarProps) {
-  const v = value == null ? undefined : Math.min(1, Math.max(0, value));
+  const v = value == null || Number.isNaN(value) ? undefined : Math.min(1, Math.max(0, value));
   return (
     <div
       data-slot="progress-bar"

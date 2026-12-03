@@ -51,7 +51,7 @@ export function Tabs<K extends string>({
 
   const key = (e: KeyboardEvent) => {
     const step = STEP[e.key];
-    if (!step) return;
+    if (!step || items.length === 0 || e.altKey || e.metaKey || e.ctrlKey) return;
     e.preventDefault();
     const next = step(current, items.length);
     onChange(items[next].key);

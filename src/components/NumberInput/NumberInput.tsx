@@ -26,8 +26,8 @@ export function parseLocaleNumber(text: string, locale = "pt-BR"): number | null
   const dec = parts.find((p) => p.type === "decimal")?.value ?? ".";
   const clean = text
     .replace(/[^\d\-.,\s  ]/g, "")
-    .split(group)
-    .join("")
+    // Só é milhar quando seguido de exatamente 3 dígitos ("1.234"); "1.5" é decimal.
+    .replace(new RegExp(`${group.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=\\d{3}(?!\\d))`, "g"), "")
     .replace(/[\s  ]/g, "")
     .replace(dec, ".");
   if (clean === "" || clean === "-") return null;
