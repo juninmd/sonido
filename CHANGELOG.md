@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.46.2](https://github.com/juninmd/sonido/compare/v2.46.1...v2.46.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **css:** prevent focus clipping, weight shift, and scroll chaining ([#91](https://github.com/juninmd/sonido/issues/91)) ([10a3ec2](https://github.com/juninmd/sonido/commit/10a3ec2c7579e2f372b9eaa976cd517f3bd85f0c))
+
 ## [2.46.1](https://github.com/juninmd/sonido/compare/v2.46.0...v2.46.1) (2026-12-03)
 
 
