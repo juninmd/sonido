@@ -47,7 +47,7 @@
   border-radius: var(--sn-radius-lg);
   background: color-mix(in srgb, var(--sn-color-surface) 92%, transparent);
   backdrop-filter: blur(var(--sn-blur));
-  box-shadow: var(--sn-shadow-pop);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-pop);
   color: var(--sn-rn);
   cursor: pointer;
   transform: translate(var(--x), var(--y));

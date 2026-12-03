@@ -35,6 +35,7 @@
 }
 .sn-blk-scroll {
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   min-width: 0;
 }
 .sn-blk-dash-main {
@@ -68,6 +69,7 @@
   border: 1px solid var(--sn-color-border-soft);
   border-radius: var(--sn-radius-lg);
   background: var(--sn-color-surface);
+  box-shadow: var(--sn-card-inset);
 }
 .sn-blk-tabbar {
   display: none;
@@ -83,6 +85,7 @@
     border-block-start: 1px solid var(--sn-color-border);
     background: var(--sn-glass-strong);
     backdrop-filter: blur(var(--sn-blur));
+    box-shadow: var(--sn-card-inset);
   }
   .sn-blk-dash {
     grid-template-columns: minmax(0, 1fr);

@@ -42,8 +42,19 @@
   border-radius: var(--sn-radius-lg);
   background: var(--sn-glass-strong);
   border: 1px solid var(--sn-glass-edge);
-  box-shadow: var(--sn-shadow-pop);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-pop);
   backdrop-filter: blur(var(--sn-blur));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-combobox__list {
+    animation: sn-combobox-in var(--sn-dur-fast) var(--sn-ease);
+  }
+}
+@keyframes sn-combobox-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
 }
 .sn-combobox__list[hidden] {
   display: none;
@@ -61,6 +72,12 @@
 }
 .sn-combobox__option.is-active {
   background: var(--sn-color-surface-hover);
+}
+@media (forced-colors: active) {
+  .sn-combobox__option.is-active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
 .sn-combobox__option[aria-disabled="true"] {
   opacity: 0.45;
