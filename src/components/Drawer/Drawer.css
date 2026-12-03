@@ -25,7 +25,7 @@
   border: 1px solid var(--sn-glass-edge);
   border-bottom: 0;
   background: var(--sn-color-surface);
-  box-shadow: var(--sn-shadow-pop);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-pop);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   transform: translateY(var(--sn-drawer-y, 0));
   transition: transform var(--sn-dur-slow) var(--sn-ease);

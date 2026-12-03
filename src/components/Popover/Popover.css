@@ -9,7 +9,7 @@
   border-radius: var(--sn-radius-lg);
   background: var(--sn-glass-strong);
   border: 1px solid var(--sn-glass-edge);
-  box-shadow: var(--sn-shadow-pop);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-pop);
   color: var(--sn-color-text);
   font: 500 var(--sn-text-sm) / 1.45 var(--sn-font);
   outline: none;
