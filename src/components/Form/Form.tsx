@@ -225,7 +225,7 @@ function FormField({ name, label, hint, children, className, ...rest }: FormFiel
     const isCheck = typeof value === "boolean";
     const injected: Record<string, unknown> = { name, onChange };
     if (isCheck) injected.checked = value;
-    else injected.value = value ?? "";
+    else injected.value = value === undefined ? "" : value === null && native ? "" : value;
     if (native) {
       injected.id = (child.props as { id?: string }).id ?? id;
       injected["aria-invalid"] = error ? true : undefined;
@@ -238,7 +238,15 @@ function FormField({ name, label, hint, children, className, ...rest }: FormFiel
   return (
     <FieldCtx.Provider value={{ name, id, msgId }}>
       {/* biome-ignore lint/a11y/noStaticElementInteractions: só escuta o blur que sobe do controle de dentro */}
-      <div className={cx("sn-form__field", className)} data-sn-field={name} onBlur={onBlur} {...rest}>
+      <div
+        className={cx("sn-form__field", className)}
+        data-sn-field={name}
+        {...rest}
+        onBlur={(e) => {
+          rest.onBlur?.(e);
+          onBlur();
+        }}
+      >
         {label && (
           <label
             className="sn-form__label"

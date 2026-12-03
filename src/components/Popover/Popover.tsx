@@ -86,6 +86,7 @@ export function Popover({
       style={{ top: pos.top, left: pos.left }}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
+          e.preventDefault();
           e.stopPropagation();
           close();
         }

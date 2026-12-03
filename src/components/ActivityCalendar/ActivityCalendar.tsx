@@ -66,7 +66,8 @@ export function ActivityCalendar({
   }, [start, data, weeks]);
 
   const thresholds = useMemo(() => quantileThresholds(data.map((day) => day.value)), [data]);
-  const level = (value: number) => (value <= 0 ? 0 : 1 + thresholds.filter((threshold) => value > threshold).length);
+  const level = (value: number) =>
+    value <= 0 ? 0 : Math.min(4, 1 + thresholds.filter((threshold) => value > threshold).length);
 
   const weekdays = useMemo(() => {
     const format = new Intl.DateTimeFormat(locale, { weekday: "narrow" });

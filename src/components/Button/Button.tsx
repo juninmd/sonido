@@ -82,13 +82,15 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
   if (asChild && isValidElement(children)) {
     const child = children as ReactElement<{ children?: ReactNode }>;
     const { type: _type, ...slotRest } = { type, ...rest };
+    const inert = disabled || loading;
+    if (inert) delete (slotRest as { onClick?: unknown }).onClick;
     return (
       <Slot
         data-slot="button"
         ref={ref as Ref<HTMLElement>}
         className={classes}
         aria-busy={loading || undefined}
-        aria-disabled={disabled || loading || undefined}
+        aria-disabled={inert || undefined}
         {...(slotRest as object)}
       >
         {cloneElement(

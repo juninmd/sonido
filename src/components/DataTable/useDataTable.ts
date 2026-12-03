@@ -62,14 +62,16 @@ export function useDataTable<T>({
     return [...filtered].sort((a, b) => {
       const x = get(a);
       const y = get(b);
+      if (typeof x === "string" && typeof y === "string") return x.localeCompare(y, "pt-BR", { numeric: true }) * m;
       return (x < y ? -1 : x > y ? 1 : 0) * m;
     });
   }, [filtered, columns, sort]);
 
-  const pages = Math.max(1, Math.ceil(sorted.length / pageSize));
+  const size = Number.isFinite(pageSize) && pageSize >= 1 ? Math.floor(pageSize) : 10;
+  const pages = Math.max(1, Math.ceil(sorted.length / size));
   const current = Math.min(page, pages);
-  const start = (current - 1) * pageSize;
-  const pageRows = sorted.slice(start, start + pageSize);
+  const start = (current - 1) * size;
+  const pageRows = sorted.slice(start, start + size);
 
   const setQuery = (q: string) => {
     setQueryState(q);

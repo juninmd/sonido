@@ -20,7 +20,14 @@ const TYPES = {
 };
 
 export const server = createServer((req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");
+  let decoded;
+  try {
+    decoded = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  } catch {
+    res.writeHead(400).end("bad request");
+    return;
+  }
+  const path = normalize(decoded).replace(/^(\.\.[/\\])+/, "");
   let file = join(dir, path);
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
   if (!existsSync(file) && spa && !extname(path)) file = join(dir, "index.html");

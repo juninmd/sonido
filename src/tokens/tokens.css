@@ -712,7 +712,8 @@
 }
 
 @media (prefers-contrast: more) {
-  :root {
+  html:root,
+  html:root[data-theme] {
     --sn-color-text-faint: var(--sn-color-text-dim);
     --sn-color-border: var(--sn-color-text-faint);
   }

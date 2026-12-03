@@ -23,7 +23,7 @@ export function ProgressRing({
   className,
   ...rest
 }: ProgressRingProps) {
-  const v = Math.min(1, Math.max(0, value));
+  const v = Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0;
   const r = (size - thickness) / 2;
   const c = 2 * Math.PI * r;
   const gid = `sn-ring-${useId().replace(/:/g, "")}`;
