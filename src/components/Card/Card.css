@@ -139,6 +139,14 @@ fieldset.sn-card {
   margin: 0;
   min-inline-size: 0;
 }
+/* float tira a legenda da borda do fieldset: ela entra no cartão como título. */
+fieldset.sn-card > legend {
+  float: inline-start;
+  inline-size: 100%;
+  padding: 0;
+  font: 700 var(--sn-text-lg) / 1.2 var(--sn-font-display);
+  letter-spacing: -0.02em;
+}
 
 /* Cartão como link: o <a> cobre a superfície inteira e herda a cor; o foco aparece no cartão. */
 .sn-card__link {
