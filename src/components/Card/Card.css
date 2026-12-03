@@ -7,7 +7,8 @@
   color: var(--sn-color-text);
   transition:
     transform var(--sn-dur-slow) var(--sn-ease),
-    box-shadow var(--sn-dur-slow) var(--sn-ease);
+    box-shadow var(--sn-dur-slow) var(--sn-ease),
+    border-color var(--sn-dur) var(--sn-ease);
 }
 .sn-card--glass {
   background: var(--sn-glass-fill), var(--sn-glass);
@@ -38,8 +39,9 @@
 
 @media (hover: hover) {
   .sn-card--interactive:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
     box-shadow: var(--sn-shadow-lift);
+    border-color: color-mix(in srgb, var(--sn-sig-1) 40%, transparent);
   }
 }
 .sn-card--tilt {

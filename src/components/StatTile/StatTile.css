@@ -1,6 +1,8 @@
 .sn-stattile {
   --sn-st-c: var(--sn-color-text-dim);
   --sn-st-bg: var(--sn-color-surface-2);
+  position: relative;
+  overflow: hidden;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -15,6 +17,16 @@
   color: var(--sn-color-text);
   font: inherit;
   text-align: start;
+}
+/* Fio de assinatura no topo, como os blocos de números da games-gallery. */
+.sn-stattile::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--sn-gradient-signature);
+  opacity: 0.8;
+  pointer-events: none;
 }
 .sn-stattile[data-tone="accent"] {
   --sn-st-c: var(--sn-color-accent);
