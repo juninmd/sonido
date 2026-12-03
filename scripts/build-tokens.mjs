@@ -226,17 +226,23 @@ const TW = [
 const EXTRA_THEME_LINES = [
   "  --spacing-sn-gutter: var(--sn-gutter);",
   "  --spacing-sn-card-pad: var(--sn-card-pad);",
+  "  --spacing-sn-cell-py: var(--sn-cell-py);",
+  "  --spacing-sn-cell-px: var(--sn-cell-px);",
   "  --spacing-sn-control: var(--sn-control-h);",
   "  --spacing-sn-hit: var(--sn-hit);",
+  "  --spacing-sn-hit-min: var(--sn-hit-min);",
+  "  --inset-shadow-sn-card: var(--sn-card-inset);",
 ];
 
-const THEME_VARIANTS = ["aurora", "glass", "canto", "canto-claro", "dracula", "hueco-mundo"];
+const THEME_VARIANTS = ["dark", "light", "aurora", "glass", "canto", "canto-claro", "dracula", "hueco-mundo"];
 
 export function buildTailwind(vars) {
   const lines = [];
-  for (const name of Object.keys(vars)) {
+  for (const [name, value] of Object.entries(vars)) {
     const hit = TW.find(([p]) => name.startsWith(p));
     if (!hit) continue;
+    // Gradientes não são aceitos em background-color/color; eles saem em @utility sn-bg-*.
+    if (hit[0] === "color-" && /gradient\(/.test(value)) continue;
     lines.push(`  --${hit[1]}${name.slice(hit[0].length)}: var(--sn-${name});`);
   }
   lines.push(...EXTRA_THEME_LINES);
@@ -247,7 +253,7 @@ export function buildTailwind(vars) {
  *   @import "tailwindcss";
  *   @import "@juninmd/sonido/styles.css";
  *   @import "@juninmd/sonido/tailwind.css";
- * Utilitários (ex.: bg-sn-surface, p-sn-4, rounded-sn, shadow-sn-card, sn-focus-ring)
+ * Utilitários (ex.: bg-sn-surface, p-sn-4, rounded-sn, shadow-sn-card, sn-card-surface, sn-focus-ring)
  * preservam var(--sn-*) em runtime e reagem a data-theme e data-density. */
 @layer theme, base, sonido.tokens, sonido.base, sonido.components, sonido.motion, components, utilities;
 
@@ -259,6 +265,12 @@ ${lines.join("\n")}
 @custom-variant sn-light (&:where([data-theme="light"], [data-theme="light"] *, [data-theme="canto-claro"], [data-theme="canto-claro"] *));
 @custom-variant sn-compact (&:where([data-density="compact"], [data-density="compact"] *));
 @custom-variant sn-spacious (&:where([data-density="spacious"], [data-density="spacious"] *));
+@custom-variant sn-rtl (&:where([dir="rtl"], [dir="rtl"] *));
+@custom-variant sn-coarse (@media (pointer: coarse));
+@custom-variant sn-reduced-motion (@media (prefers-reduced-motion: reduce));
+@custom-variant sn-high-contrast (@media (prefers-contrast: more));
+@custom-variant sn-forced-colors (@media (forced-colors: active));
+@custom-variant sn-reduced-transparency (@media (prefers-reduced-transparency: reduce));
 ${perTheme}
 
 @utility sn-focus-ring {
@@ -268,10 +280,62 @@ ${perTheme}
   }
 }
 
+@utility sn-ring-inset {
+  &:focus-visible {
+    outline: 2px solid var(--sn-color-accent-2);
+    outline-offset: -2px;
+  }
+}
+
+@utility sn-card-surface {
+  background: var(--sn-card-bg);
+  border: 1px solid var(--sn-card-border);
+  border-radius: var(--sn-radius);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-card);
+  backdrop-filter: var(--sn-card-blur);
+}
+
+@utility sn-popover-surface {
+  background: var(--sn-glass-strong);
+  border: 1px solid var(--sn-glass-edge);
+  border-radius: var(--sn-radius-lg);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-pop);
+  backdrop-filter: blur(var(--sn-blur));
+}
+
 @utility sn-glass-surface {
   background: var(--sn-glass);
   backdrop-filter: blur(var(--sn-blur));
   border: 1px solid var(--sn-glass-edge);
+}
+
+@utility sn-bg-btn-primary {
+  background: var(--sn-color-btn-primary-bg);
+  color: var(--sn-color-btn-primary-fg);
+}
+
+@utility sn-bg-gradient {
+  background-image: var(--sn-gradient);
+}
+
+@utility sn-bg-gradient-signature {
+  background-image: var(--sn-gradient-signature);
+}
+
+@utility sn-bg-gradient-soft {
+  background-image: var(--sn-gradient-soft);
+}
+
+@utility sn-text-gradient {
+  background-image: var(--sn-gradient-signature);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility sn-scroll-contain {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
 }
 
 @utility sn-measure {
@@ -280,6 +344,22 @@ ${perTheme}
 
 @utility sn-tabular {
   font-variant-numeric: tabular-nums;
+}
+
+@utility duration-sn-fast {
+  transition-duration: var(--sn-dur-fast);
+}
+
+@utility duration-sn {
+  transition-duration: var(--sn-dur);
+}
+
+@utility duration-sn-slow {
+  transition-duration: var(--sn-dur-slow);
+}
+
+@utility duration-sn-data {
+  transition-duration: var(--sn-dur-data);
 }
 `;
 }
