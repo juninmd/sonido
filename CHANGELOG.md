@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.46.0](https://github.com/juninmd/sonido/compare/v2.45.1...v2.46.0) (2026-12-03)
+
+
+### Features
+
+* **ui:** add specular depth to popovers, overlays, menus and blocks ([#89](https://github.com/juninmd/sonido/issues/89)) ([86b940f](https://github.com/juninmd/sonido/commit/86b940fc52eaa1873f87c65df7a4e1d55792d64a))
+
 ## [2.45.1](https://github.com/juninmd/sonido/compare/v2.45.0...v2.45.1) (2026-12-03)
 
 
