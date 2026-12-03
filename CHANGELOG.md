@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.46.1](https://github.com/juninmd/sonido/compare/v2.46.0...v2.46.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **blocks:** polish checkout sticky, empty states and statistics screen ([#90](https://github.com/juninmd/sonido/issues/90)) ([6d0b794](https://github.com/juninmd/sonido/commit/6d0b794d19dd521a9d7563c7cea4dbdf01d4c733))
+
 # [2.46.0](https://github.com/juninmd/sonido/compare/v2.45.1...v2.46.0) (2026-12-03)
 
 

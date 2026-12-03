@@ -1,6 +1,6 @@
 {
   "name": "@juninmd/sonido",
-  "version": "2.46.0",
+  "version": "2.46.1",
   "description": "Design system React do juninmd: mais de 110 componentes, blocos de tela prontos, CLI, 8 temas, i18n, utilitários do Brasil, tokens para Figma e Tailwind e servidor MCP para agentes.",
   "type": "module",
   "license": "MIT",
