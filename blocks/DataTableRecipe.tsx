@@ -2,6 +2,7 @@ import {
   Badge,
   Button,
   type Column,
+  DataState,
   DataTable,
   FilterChips,
   formatCount,
@@ -29,6 +30,10 @@ export interface ComponentRow {
 
 export interface DataTableRecipeProps {
   rows?: ComponentRow[];
+  /** Estado da carga da tabela. */
+  status?: "ready" | "loading" | "error";
+  /** Chamado em "Tentar de novo" quando a carga falha. */
+  onRetry?: () => void;
   /** Chamado com as linhas selecionadas pela ação em massa. */
   onExport?: (rows: ComponentRow[]) => void;
 }
@@ -114,7 +119,12 @@ const COLUMNS: Column<ComponentRow>[] = [
  * Receita de tabela de dados feita só com peças do Sonido: busca, filtro por status, ordenação,
  * seleção com ação em massa, colunas visíveis e paginação.
  */
-export function DataTableRecipe({ rows = ROWS, onExport }: DataTableRecipeProps) {
+export function DataTableRecipe({
+  rows = ROWS,
+  status: loadStatus = "ready",
+  onRetry,
+  onExport,
+}: DataTableRecipeProps) {
   const { messages } = useSonido();
   const [status, setStatus] = useState<ComponentRow["status"] | null>(null);
   const t = useDataTable({
@@ -171,19 +181,40 @@ export function DataTableRecipe({ rows = ROWS, onExport }: DataTableRecipeProps)
           </div>
         </div>
       )}
-      <DataTable
-        label="Componentes do Sonido"
-        {...t.tableProps}
-        rowName={(r) => r.name}
-        empty={
-          <span>
-            Nada com “{t.query}”.{" "}
-            <Button size="sm" variant="ghost" onClick={() => t.setQuery("")}>
-              {messages.clear}
-            </Button>
-          </span>
-        }
-      />
+      {loadStatus !== "ready" ? (
+        <DataState
+          loading={loadStatus === "loading"}
+          error={loadStatus === "error" && "Não foi possível carregar os componentes. Tente novamente."}
+          onRetry={onRetry}
+          skeletonRows={5}
+        />
+      ) : (
+        <DataTable
+          label="Componentes do Sonido"
+          {...t.tableProps}
+          rowName={(r) => r.name}
+          empty={
+            rows.length === 0 ? (
+              <span>Nenhum componente cadastrado.</span>
+            ) : (
+              <span>
+                {t.query ? `Nada com “${t.query}”.` : "Nenhum componente com este filtro."}{" "}
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => {
+                    t.setQuery("");
+                    setStatus(null);
+                    t.setFilter("status", null);
+                  }}
+                >
+                  {messages.clear}
+                </Button>
+              </span>
+            )
+          }
+        />
+      )}
       <div className="sn-blk-row">
         <span className="sn-blk-dim">{messages.showingRange(t.from, t.to, t.total)}</span>
         <div className="sn-blk-row">

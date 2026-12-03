@@ -11,6 +11,7 @@
   border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius);
   background: var(--sn-st-bg);
+  box-shadow: var(--sn-card-inset);
   color: var(--sn-color-text);
   font: inherit;
   text-align: start;
@@ -66,6 +67,10 @@ button.sn-stattile {
   button.sn-stattile:hover {
     border-color: color-mix(in srgb, var(--sn-color-accent) 45%, transparent);
   }
+}
+button.sn-stattile:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
 }
 @media (prefers-reduced-motion: no-preference) {
   button.sn-stattile:active {
