@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.45.1](https://github.com/juninmd/sonido/compare/v2.45.0...v2.45.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ui:** 100% component audit for focus rings, RTL, control borders & motion ([#88](https://github.com/juninmd/sonido/issues/88)) ([462434b](https://github.com/juninmd/sonido/commit/462434b1b88286543625ead8cb47decc88072e6a))
+
 # [2.45.0](https://github.com/juninmd/sonido/compare/v2.44.0...v2.45.0) (2026-12-03)
 
 
