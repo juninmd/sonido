@@ -2,6 +2,7 @@
   display: flex;
   gap: var(--sn-space-1);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
 .sn-tab {

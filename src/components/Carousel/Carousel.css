@@ -72,6 +72,7 @@
   grid-auto-columns: var(--sn-item-w);
   gap: var(--sn-space-4);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 2px;
   padding: var(--sn-space-1) 2px var(--sn-space-3);
