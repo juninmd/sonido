@@ -22,7 +22,11 @@
   cursor: pointer;
   transition:
     scale var(--sn-dur-fast) var(--sn-ease),
-    box-shadow 90ms linear;
+    box-shadow var(--sn-dur-fast) linear;
+}
+.sn-orb:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
 }
 .sn-orb:active {
   scale: 0.95;
@@ -63,7 +67,7 @@
   border-radius: 2px;
   background: currentColor;
   transform: scaleY(calc(0.2 + var(--lvl, 0) * var(--w, 1)));
-  transition: transform 70ms linear;
+  transition: transform var(--sn-dur-fast) linear;
 }
 .sn-orb__meter {
   position: absolute;
@@ -73,8 +77,8 @@
   transform: scale(calc(1 + var(--lvl, 0) * 0.55));
   opacity: calc(0.3 + var(--lvl, 0) * 0.7);
   transition:
-    transform 90ms linear,
-    opacity 90ms linear;
+    transform var(--sn-dur-fast) linear,
+    opacity var(--sn-dur-fast) linear;
 }
 .sn-orb__ring {
   position: absolute;

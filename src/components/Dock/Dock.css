@@ -109,7 +109,8 @@
   display: flex;
   align-items: center;
   gap: var(--sn-space-1-5);
-  padding: var(--sn-space-1-5) var(--sn-space-2) var(--sn-space-1-5) var(--sn-space-2-5);
+  padding-block: var(--sn-space-1-5);
+  padding-inline: var(--sn-space-2-5) var(--sn-space-2);
   border-radius: var(--sn-radius-control);
   background: var(--sn-color-text);
   color: var(--sn-color-bg);

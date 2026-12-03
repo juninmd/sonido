@@ -107,9 +107,11 @@
 }
 .sn-togglecard[aria-pressed="true"] .sn-togglecard__check path {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset var(--sn-dur-slow) var(--sn-ease) 0.05s;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .sn-togglecard[aria-pressed="true"] .sn-togglecard__check path {
+    transition: stroke-dashoffset var(--sn-dur-slow) var(--sn-ease) 0.05s;
+  }
   .sn-togglecard:active {
     scale: 0.98;
   }

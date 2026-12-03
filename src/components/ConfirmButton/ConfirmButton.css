@@ -2,7 +2,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sn-space-2);
-  padding: var(--sn-space-1) var(--sn-space-1) var(--sn-space-1) var(--sn-space-3);
+  padding-block: var(--sn-space-1);
+  padding-inline: var(--sn-space-3) var(--sn-space-1);
   border-radius: var(--sn-radius-control);
   background: color-mix(in srgb, var(--sn-color-danger) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--sn-color-danger) 35%, transparent);
