@@ -6,7 +6,7 @@
   border-radius: var(--sn-radius-lg);
   border: 1px solid var(--sn-glass-edge);
   background: var(--sn-glass-fill), var(--sn-color-surface);
-  box-shadow: var(--sn-shadow-card);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-card);
 }
 .sn-stat__head {
   display: flex;
@@ -38,6 +38,7 @@
 }
 .sn-stat__foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--sn-space-2);
   min-height: 30px;

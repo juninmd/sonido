@@ -158,7 +158,9 @@ export function Dashboard({
             <div className="sn-blk-hero-num">
               <p className="sn-blk-dim">Receita da semana</p>
               <p className="sn-blk-big">{formatBrl(revenue)}</p>
-              <p className="sn-blk-delta">12% acima da semana passada</p>
+              <p className={week.length > 0 ? "sn-blk-delta" : "sn-blk-dim"}>
+                {week.length > 0 ? "12% acima da semana passada" : "Sem dados na semana"}
+              </p>
             </div>
             <dl className="sn-blk-facts">
               <div>
@@ -180,15 +182,21 @@ export function Dashboard({
           <div className="sn-blk-split">
             <section className="sn-blk-panel" aria-labelledby="sn-blk-week">
               <h2 className="sn-blk-h" id="sn-blk-week">
-                {bestFull.full} foi o melhor dia
+                {bestFull.full ? `${bestFull.full} foi o melhor dia` : "Receita da semana"}
               </h2>
-              <BarChart
-                label="Receita por dia"
-                data={week}
-                height={180}
-                format={compactBrl}
-                highlight={bestFull.label}
-              />
+              <DataState
+                empty={week.length === 0}
+                emptyTitle="Sem vendas registradas"
+                emptyDescription="Os valores por dia aparecem aqui assim que houver vendas."
+              >
+                <BarChart
+                  label="Receita por dia"
+                  data={week}
+                  height={180}
+                  format={compactBrl}
+                  highlight={bestFull.label}
+                />
+              </DataState>
             </section>
             <section className="sn-blk-panel" aria-labelledby="sn-blk-trend">
               <h2 className="sn-blk-h" id="sn-blk-trend">

@@ -134,6 +134,20 @@ export function Customers({ customers = CUSTOMERS, pageSize = 6, onAdd, status =
             onRetry={onRetry}
             skeletonRows={6}
           />
+        ) : customers.length === 0 ? (
+          <EmptyState
+            titleAs="h2"
+            icon={<Icon name="users" size={28} />}
+            title="Nenhum cliente cadastrado"
+            description="Quando você adicionar o primeiro cliente, ele aparece aqui."
+            action={
+              onAdd && (
+                <Button size="sm" iconStart={<Icon name="plus" size={16} />} onClick={onAdd}>
+                  Novo cliente
+                </Button>
+              )
+            }
+          />
         ) : filtered.length === 0 ? (
           <EmptyState
             titleAs="h2"

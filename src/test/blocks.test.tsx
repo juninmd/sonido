@@ -4,7 +4,17 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { AppShell, CheckoutPix, Customers, Dashboard, Login, NotFound, Pricing, Settings } from "../../blocks";
+import {
+  AppShell,
+  CheckoutPix,
+  Customers,
+  Dashboard,
+  DataTableRecipe,
+  Login,
+  NotFound,
+  Pricing,
+  Settings,
+} from "../../blocks";
 import manifest from "../../blocks/blocks.json";
 
 describe("blocos", () => {
@@ -146,5 +156,36 @@ describe("blocos", () => {
     expect(screen.getByRole("link", { name: "Ir para o início" })).toHaveAttribute("href", "/");
     fireEvent.click(screen.getByRole("button", { name: "Voltar" }));
     expect(onBack).toHaveBeenCalled();
+  });
+
+  it("Clientes sem dados distingue estado vazio real de busca sem resultado", () => {
+    const onAdd = vi.fn();
+    render(<Customers customers={[]} onAdd={onAdd} />);
+    expect(screen.getByRole("heading", { name: "Nenhum cliente cadastrado" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Limpar filtros" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("button", { name: "Novo cliente" })[1]);
+    expect(onAdd).toHaveBeenCalled();
+  });
+
+  it("DataTableRecipe suporta vazio sem dados, carregando e erro com tentar de novo", () => {
+    const { rerender } = render(<DataTableRecipe rows={[]} />);
+    expect(screen.getByText("Nenhum componente cadastrado.")).toBeInTheDocument();
+    expect(screen.queryByText(/Nada com “”/)).not.toBeInTheDocument();
+
+    rerender(<DataTableRecipe status="loading" />);
+    expect(screen.getByRole("status")).toBeInTheDocument();
+
+    const onRetry = vi.fn();
+    rerender(<DataTableRecipe status="error" onRetry={onRetry} />);
+    fireEvent.click(screen.getByRole("button", { name: "Tentar de novo" }));
+    expect(onRetry).toHaveBeenCalled();
+  });
+
+  it("Painel trata semana e pedidos vazios sem título quebrado ou variação falsa", () => {
+    render(<Dashboard week={[]} orders={[]} />);
+    expect(screen.queryByText(/foi o melhor dia/)).not.toBeInTheDocument();
+    expect(screen.getByText("Sem dados na semana")).toBeInTheDocument();
+    expect(screen.getByText("Sem vendas registradas")).toBeInTheDocument();
+    expect(screen.getByText("Nenhum pedido nesta semana")).toBeInTheDocument();
   });
 });

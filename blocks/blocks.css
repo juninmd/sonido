@@ -175,7 +175,7 @@
 }
 .sn-blk-aside {
   position: sticky;
-  top: var(--sn-space-5);
+  top: calc(var(--sn-blk-top-offset, 0px) + var(--sn-space-5));
 }
 .sn-blk-summary {
   display: grid;
@@ -203,6 +203,9 @@
   .sn-blk-checkout {
     grid-template-columns: minmax(0, 1fr);
     padding: var(--sn-space-4);
+  }
+  .sn-blk-aside {
+    position: static;
   }
 }
 
@@ -258,6 +261,11 @@ h1.sn-blk-h {
   border-radius: var(--sn-radius-lg);
   background: var(--sn-color-surface);
   border: 1px solid var(--sn-color-border);
+}
+@container (max-width: 560px) {
+  .sn-blk-table {
+    padding: var(--sn-space-4);
+  }
 }
 .sn-blk-bulk {
   padding: var(--sn-space-2) var(--sn-space-3);
@@ -473,13 +481,14 @@ h1.sn-blk-h {
   color: var(--sn-color-text-dim);
   margin-inline-start: var(--sn-space-1);
 }
-@media (max-width: 720px) {
+@container (max-width: 720px) {
   .sn-blk-headline {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
     gap: var(--sn-space-4);
   }
   .sn-blk-facts {
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--sn-space-3);
   }
@@ -487,8 +496,12 @@ h1.sn-blk-h {
 
 /* Casca de app (app-shell) */
 .sn-blk-shell {
+  --sn-blk-top-offset: 56px;
   min-height: 100dvh;
   background: var(--sn-color-bg);
+}
+.sn-blk-shell-content :is(.sn-blk-dash, .sn-blk-page, .sn-blk-checkout, .sn-blk-pricing) {
+  min-height: 0;
 }
 .sn-blk-shell .sn-sidebar-layout {
   min-height: 100dvh;

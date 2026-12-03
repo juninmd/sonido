@@ -66,7 +66,10 @@
   border-radius: inherit;
   background: var(--sn-color-accent);
   transform-origin: left;
-  animation: sn-grow-x 700ms var(--sn-ease) both;
+  animation: sn-grow-x var(--sn-dur-data) var(--sn-ease) both;
+}
+[dir="rtl"] .sn-chart--bars .sn-chart__bar {
+  transform-origin: right;
 }
 .sn-chart--bars .sn-chart__value {
   font: 700 var(--sn-text-xs) / 1 var(--sn-font);
@@ -100,7 +103,7 @@
 }
 @container (max-width: 420px) {
   .sn-chart--columns .sn-chart__value {
-    visibility: hidden;
+    display: none;
   }
 }
 
