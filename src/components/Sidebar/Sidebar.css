@@ -46,6 +46,7 @@
   align-content: start;
   gap: var(--sn-space-2);
   overflow-y: auto;
+  overscroll-behavior: contain;
   margin-inline: calc(-1 * var(--sn-space-1));
   padding-inline: var(--sn-space-1);
 }
@@ -80,8 +81,8 @@
   }
 }
 .sn-sidebar__item:focus-visible {
-  outline: none;
-  box-shadow: var(--sn-ring);
+  outline: 2px solid var(--sn-color-accent-2);
+  outline-offset: -2px;
 }
 .sn-sidebar__item[aria-current="page"] {
   background: var(--sn-gradient-soft);
