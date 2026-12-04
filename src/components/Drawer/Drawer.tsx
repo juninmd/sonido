@@ -145,7 +145,7 @@ function DrawerContent({ className, children, ...rest }: HTMLAttributes<HTMLDivE
   const c = useDrawer("Drawer.Content");
   const ref = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ y0: number; t0: number; base: number; y: number } | null>(null);
+  const drag = useRef<{ y0: number; t0: number; base: number; y: number; captured: boolean } | null>(null);
   const [dragY, setDragY] = useState<number | null>(null);
   const max = Math.max(...c.snapPoints);
 
@@ -161,14 +161,26 @@ function DrawerContent({ className, children, ...rest }: HTMLAttributes<HTMLDivE
   const offsetFor = (i: number) => (max - (c.snapPoints[i] ?? max)) * vh();
 
   const down = (e: PointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest("button, a, input, select, textarea, [data-no-drag]")) return;
+    // A alça é um botão, mas arrastar por ela é o gesto principal: só botões de conteúdo bloqueiam.
+    const control = (e.target as HTMLElement).closest("button, a, input, select, textarea, [data-no-drag]");
+    if (control && !control.matches('[data-slot="drawer-handle"]')) return;
     if (c.responsive && window.matchMedia?.("(min-width: 640px)").matches) return;
-    drag.current = { y0: e.clientY, t0: performance.now(), base: offsetFor(c.snap), y: offsetFor(c.snap) };
-    e.currentTarget.setPointerCapture?.(e.pointerId);
+    drag.current = {
+      y0: e.clientY,
+      t0: performance.now(),
+      base: offsetFor(c.snap),
+      y: offsetFor(c.snap),
+      captured: false,
+    };
   };
   const move = (e: PointerEvent<HTMLDivElement>) => {
     const d = drag.current;
     if (!d) return;
+    // Captura só quando o arraste começa: capturar no pointerdown faria o clique na alça virar clique no painel.
+    if (!d.captured && Math.abs(e.clientY - d.y0) >= 4) {
+      d.captured = true;
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    }
     d.y = Math.max(0, d.base + e.clientY - d.y0);
     setDragY(d.y);
   };
