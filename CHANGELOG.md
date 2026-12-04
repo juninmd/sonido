@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.2](https://github.com/juninmd/sonido/compare/v2.47.1...v2.47.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* **carousel:** recalcula as setas quando o trilho ou os itens mudam ([#111](https://github.com/juninmd/sonido/issues/111)) ([7e9f6aa](https://github.com/juninmd/sonido/commit/7e9f6aafdc60d3b9263b2fa45095421046b201f0))
+
 ## [2.47.1](https://github.com/juninmd/sonido/compare/v2.47.0...v2.47.1) (2026-12-04)
 
 
