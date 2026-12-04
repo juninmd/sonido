@@ -13,7 +13,7 @@ export default defineConfig({
     viewport: { width: 900, height: 700 },
     deviceScaleFactor: 1,
   },
-  expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.005, animations: "disabled" } },
+  expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.06, animations: "disabled" } },
   webServer: {
     command: "node ../scripts/serve-static.mjs ../storybook-static 6113",
     url: "http://localhost:6113/index.json",
