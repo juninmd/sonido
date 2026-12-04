@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.8](https://github.com/juninmd/sonido/compare/v2.47.7...v2.47.8) (2026-12-04)
+
+
+### Bug Fixes
+
+* **hovercard:** gatilho referencia o conteúdo com aria-describedby enquanto aberto ([#110](https://github.com/juninmd/sonido/issues/110)) ([46f0ada](https://github.com/juninmd/sonido/commit/46f0ada0d25b52e4f444fd227d40f2fa0de1e25b))
+
 ## [2.47.7](https://github.com/juninmd/sonido/compare/v2.47.6...v2.47.7) (2026-12-04)
 
 
