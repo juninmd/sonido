@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.1](https://github.com/juninmd/sonido/compare/v2.47.0...v2.47.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **sortable-list:** grava dataTransfer no dragStart para o Firefox arrastar ([#136](https://github.com/juninmd/sonido/issues/136)) ([d826d9b](https://github.com/juninmd/sonido/commit/d826d9baf2de07abc292add3b990252fa8e76d25))
+
 # [2.47.0](https://github.com/juninmd/sonido/compare/v2.46.3...v2.47.0) (2026-12-04)
 
 
