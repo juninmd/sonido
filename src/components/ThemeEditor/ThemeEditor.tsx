@@ -328,7 +328,7 @@ export function ThemeEditor({
           <ul className="sn-themeed__pairs" aria-label={messages.contrast}>
             {pairs.map(([l, r, min]) => (
               <li key={l} data-ok={r >= min || undefined}>
-                {l} {r.toFixed(1)}:1 {r >= 4.5 ? "AA" : r >= 3 ? "AA+" : messages.fail}
+                {l} {r.toFixed(1)}:1 {r >= min ? "AA" : messages.fail}
               </li>
             ))}
           </ul>
