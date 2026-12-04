@@ -53,6 +53,8 @@ export function TreeView({
     walk(items, 1, null);
     return out;
   }, [items, open]);
+  // Ponto de entrada no Tab: o item focado se ainda estiver visível, senão o primeiro visível.
+  const tabStop = visible.some((f) => f.item.id === focus) ? focus : (visible[0]?.item.id ?? null);
 
   const goTo = (id: string | undefined | null) => {
     if (!id) return;
@@ -109,7 +111,7 @@ export function TreeView({
             aria-setsize={f.setsize}
             aria-expanded={hasKids ? isOpen : undefined}
             aria-selected={selected === f.item.id}
-            tabIndex={focus === f.item.id ? 0 : -1}
+            tabIndex={tabStop === f.item.id ? 0 : -1}
             className={cx("sn-tree__item", selected === f.item.id && "is-selected")}
             style={{ paddingInlineStart: `calc(var(--sn-space-2) + ${f.level - 1} * var(--sn-tree-indent, 20px))` }}
             onKeyDown={(e) => onKey(e, f, idx)}
