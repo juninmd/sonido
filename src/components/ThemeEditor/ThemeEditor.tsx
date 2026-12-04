@@ -1,4 +1,13 @@
-import { type CSSProperties, type HTMLAttributes, type ReactNode, useEffect, useId, useMemo, useState } from "react";
+import {
+  type CSSProperties,
+  type HTMLAttributes,
+  type ReactNode,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { cx } from "../../utils/cx";
 import { contrastRatio, ensureContrast } from "../../utils/theme";
 import { useCopy } from "../../utils/useCopy";
@@ -221,7 +230,12 @@ export function ThemeEditor({
   const { state: copyState, copy } = useCopy(1600);
   const vars = useMemo(() => themeEditorVars(state), [state]);
   const css = useMemo(() => themeEditorCss(state, name), [state, name]);
-  useEffect(() => onChange?.(state, vars), [state, vars, onChange]);
+  // onChange fica numa ref: callback inline novo a cada render não dispara o efeito de novo.
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+  useEffect(() => {
+    onChangeRef.current?.(state, vars);
+  }, [state, vars]);
 
   const c = state.colors;
   const pairs: [string, number, number][] = [
