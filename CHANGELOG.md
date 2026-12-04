@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.10](https://github.com/juninmd/sonido/compare/v2.47.9...v2.47.10) (2026-12-04)
+
+
+### Bug Fixes
+
+* **theme-editor:** rótulo de contraste segue o mínimo do par ([#113](https://github.com/juninmd/sonido/issues/113)) ([3f5834e](https://github.com/juninmd/sonido/commit/3f5834e29f75b3184e81603eaa65403c64e49e0b))
+
 ## [2.47.9](https://github.com/juninmd/sonido/compare/v2.47.8...v2.47.9) (2026-12-04)
 
 
