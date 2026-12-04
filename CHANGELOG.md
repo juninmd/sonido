@@ -2,6 +2,21 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.8](https://github.com/juninmd/sonido/compare/v2.47.7...v2.47.8) (2026-12-04)
+
+
+### Bug Fixes
+
+* **hovercard:** gatilho referencia o conteúdo com aria-describedby enquanto aberto ([#110](https://github.com/juninmd/sonido/issues/110)) ([46f0ada](https://github.com/juninmd/sonido/commit/46f0ada0d25b52e4f444fd227d40f2fa0de1e25b))
+
+## [2.47.7](https://github.com/juninmd/sonido/compare/v2.47.6...v2.47.7) (2026-12-04)
+
+
+### Bug Fixes
+
+* **dropdown-menu:** item desabilitado não dispara onClick ([#108](https://github.com/juninmd/sonido/issues/108)) ([38c6121](https://github.com/juninmd/sonido/commit/38c612194f9d34fda9fc2a112bea78831345f0f4))
+* **form:** setValue atualiza a referência de valores para validate() no mesmo handler ([#109](https://github.com/juninmd/sonido/issues/109)) ([9aebc33](https://github.com/juninmd/sonido/commit/9aebc33c1c2e069e8a8e21623fa278133faa23fd))
+
 ## [2.47.6](https://github.com/juninmd/sonido/compare/v2.47.5...v2.47.6) (2026-12-04)
 
 
