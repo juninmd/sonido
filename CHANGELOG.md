@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.5](https://github.com/juninmd/sonido/compare/v2.47.4...v2.47.5) (2026-12-04)
+
+
+### Bug Fixes
+
+* **bar-chart:** chave única para rótulos repetidos ([#106](https://github.com/juninmd/sonido/issues/106)) ([8bb375e](https://github.com/juninmd/sonido/commit/8bb375e95b527421a543f6052bbba9252de2a583))
+
 ## [2.47.4](https://github.com/juninmd/sonido/compare/v2.47.3...v2.47.4) (2026-12-04)
 
 
