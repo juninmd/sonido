@@ -1,4 +1,4 @@
-import { type InputHTMLAttributes, type KeyboardEvent, useId } from "react";
+import { type InputHTMLAttributes, type KeyboardEvent, useId, useRef } from "react";
 import { cx } from "../../utils/cx";
 import "./SearchField.css";
 import { useSonido } from "../SonidoProvider";
@@ -32,6 +32,7 @@ export function SearchField({
   const clearLabel = clearLabelProp ?? msg.clearSearch;
   const auto = useId();
   const id = idProp ?? auto;
+  const inputRef = useRef<HTMLInputElement>(null);
   const key = (e: KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(e);
     if (e.key === "Escape" && value) {
@@ -53,6 +54,7 @@ export function SearchField({
         <path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       </svg>
       <input
+        ref={inputRef}
         id={id}
         type="search"
         className="sn-search__input"
@@ -62,7 +64,16 @@ export function SearchField({
         {...rest}
       />
       {value ? (
-        <button type="button" className="sn-search__clear" aria-label={clearLabel} onClick={() => onChange("")}>
+        <button
+          type="button"
+          className="sn-search__clear"
+          aria-label={clearLabel}
+          onClick={() => {
+            onChange("");
+            // O botão some ao limpar; devolve o foco ao campo para o teclado não cair no body.
+            inputRef.current?.focus();
+          }}
+        >
           <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden>
             <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
           </svg>
