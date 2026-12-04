@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.3](https://github.com/juninmd/sonido/compare/v2.47.2...v2.47.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* **file-upload:** ignorar arquivos idênticos ao adicionar, evitando chave duplicada ([#104](https://github.com/juninmd/sonido/issues/104)) ([2085f2c](https://github.com/juninmd/sonido/commit/2085f2c785346cc0fce9c913fb1e1ffca5092e3a))
+
 ## [2.47.2](https://github.com/juninmd/sonido/compare/v2.47.1...v2.47.2) (2026-12-04)
 
 
