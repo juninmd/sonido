@@ -2,6 +2,19 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.47.0](https://github.com/juninmd/sonido/compare/v2.46.3...v2.47.0) (2026-12-04)
+
+
+### Bug Fixes
+
+* **tokens:** keep Sonido's original button colors in Brasa and Alvorada [visual:update] ([11ac49f](https://github.com/juninmd/sonido/commit/11ac49f5da09fef4c43dca0ec05ea7403cc73a6a))
+
+
+### Features
+
+* **css:** gallery-style chips, fieldset Card legend and tighter headings [visual:update] ([866d119](https://github.com/juninmd/sonido/commit/866d119e8e1d6b36e42476b20c20b384ea59b860))
+* **tokens:** bring Brasa and Alvorada themes to the games-gallery identity ([bbb13c0](https://github.com/juninmd/sonido/commit/bbb13c0439212617fcbbfa53fdfc2c8b5a986a8f))
+
 ## [2.46.3](https://github.com/juninmd/sonido/compare/v2.46.2...v2.46.3) (2026-12-03)
 
 
