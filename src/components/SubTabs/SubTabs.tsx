@@ -44,6 +44,7 @@ export function SubTabs<K extends string>({
   dense = false,
   iconsOnly = false,
   className,
+  onKeyDown: onKeyDownProp,
   ...rest
 }: SubTabsProps<K>) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -54,6 +55,8 @@ export function SubTabs<K extends string>({
   );
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    onKeyDownProp?.(e);
+    if (e.defaultPrevented) return;
     const step = STEP[e.key];
     if (!step || items.length === 0) return;
     e.preventDefault();
