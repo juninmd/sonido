@@ -115,6 +115,13 @@ describe("CLI sonido", () => {
     expect(run(dir, "create", "Minha Loja").status).toBe(1);
   });
 
+  it('aceita valor com "=" em --chave=valor (separa só no primeiro "=")', () => {
+    const dir = mkdtempSync(join(tmpdir(), "sonido-cli-"));
+    const r = run(dir, "create", "loja", "--title=Loja = Sonido");
+    expect(r.status).toBe(0);
+    expect(readFileSync(join(dir, "loja/index.html"), "utf8")).toContain("<title>Loja = Sonido</title>");
+  });
+
   it("init --theme auto segue o tema do sistema", () => {
     const dir = mkdtempSync(join(tmpdir(), "sonido-cli-"));
     run(dir, "init", "--theme", "auto");
