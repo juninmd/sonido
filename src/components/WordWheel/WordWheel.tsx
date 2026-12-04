@@ -72,7 +72,10 @@ export function WordWheel({
   const wheelLabel = label ?? messages.wordWheelLabel;
   const empty = emptyLabel ?? messages.wordWheelEmpty;
   const position = formatPosition ?? messages.wordWheelPosition;
-  const words = useMemo(() => layoutWheel(items, max), [items, max]);
+  // Chave de conteúdo: um array novo com os mesmos itens não reinicia a roda nem repete onFocusChange.
+  const itemsKey = JSON.stringify(items.map(({ id, label, score, tone }) => [id, label, score, tone ?? null]));
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a memo é por conteúdo (itemsKey), não pela identidade de items; itemsKey descreve exatamente o conteúdo de items.
+  const words = useMemo(() => layoutWheel(items, max), [itemsKey, max]);
   const order = useMemo(() => clockwiseOrder(words), [words]);
   const reduced = useReducedMotion();
   const uid = useId();
