@@ -462,6 +462,9 @@ h1.sn-blk-h {
   color: var(--sn-color-success);
   font-weight: 600;
 }
+.sn-blk-delta[data-dir="down"] {
+  color: var(--sn-color-danger);
+}
 .sn-blk-facts {
   display: flex;
   gap: var(--sn-space-6);

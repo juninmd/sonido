@@ -37,6 +37,11 @@ export interface DashboardProps {
   orders?: Order[];
   /** Vendas dos últimos 7 dias, em reais. */
   week?: { label: string; value: number }[];
+  /**
+   * Vendas da semana anterior, no mesmo formato de `week`. Com ela o painel mostra a variação da receita;
+   * sem ela a linha de variação não aparece.
+   */
+  previousWeek?: { label: string; value: number }[];
 }
 
 const ORDERS: Order[] = [
@@ -102,6 +107,7 @@ export function Dashboard({
   brand = "Loja Sonido",
   orders = ORDERS,
   week = WEEK,
+  previousWeek,
   status = "ready",
   onRetry,
   nav = true,
@@ -114,6 +120,17 @@ export function Dashboard({
   const Main = nav ? "main" : "div";
   const paid = orders.filter((o) => o.status === "Pago");
   const ticket = paid.length ? paid.reduce((s, o) => s + o.total, 0) / paid.length : 0;
+  const previousRevenue = previousWeek?.reduce((s, d) => s + d.value, 0) ?? 0;
+  const deltaPct =
+    week.length > 0 && previousRevenue > 0 ? Math.round(((revenue - previousRevenue) / previousRevenue) * 100) : null;
+  const deltaText =
+    deltaPct === null
+      ? null
+      : deltaPct > 0
+        ? `${deltaPct}% acima da semana passada`
+        : deltaPct < 0
+          ? `${-deltaPct}% abaixo da semana passada`
+          : "Igual à semana passada";
 
   return (
     <div className="sn-blk">
@@ -158,9 +175,15 @@ export function Dashboard({
             <div className="sn-blk-hero-num">
               <p className="sn-blk-dim">Receita da semana</p>
               <p className="sn-blk-big">{formatBrl(revenue)}</p>
-              <p className={week.length > 0 ? "sn-blk-delta" : "sn-blk-dim"}>
-                {week.length > 0 ? "12% acima da semana passada" : "Sem dados na semana"}
-              </p>
+              {week.length === 0 ? (
+                <p className="sn-blk-dim">Sem dados na semana</p>
+              ) : (
+                deltaText && (
+                  <p className="sn-blk-delta" data-dir={deltaPct !== null && deltaPct < 0 ? "down" : "up"}>
+                    {deltaText}
+                  </p>
+                )
+              )}
             </div>
             <dl className="sn-blk-facts">
               <div>
@@ -220,7 +243,7 @@ export function Dashboard({
             <div className="sn-blk-scroll">
               <DataState
                 loading={status === "loading"}
-                error={status === "error" && "Não deu para carregar os pedidos. A conexão com a loja caiu às 14h32."}
+                error={status === "error" && "Não deu para carregar os pedidos. A conexão com a loja caiu."}
                 onRetry={onRetry}
                 empty={orders.length === 0}
                 emptyTitle="Nenhum pedido nesta semana"

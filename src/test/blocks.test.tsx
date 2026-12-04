@@ -189,3 +189,27 @@ describe("blocos", () => {
     expect(screen.getByText("Nenhum pedido nesta semana")).toBeInTheDocument();
   });
 });
+
+describe("Painel: variação e erro sem texto fixo", () => {
+  it("mostra a variação da receita contra a semana anterior, para cima e para baixo", () => {
+    const { unmount } = render(
+      <Dashboard week={[{ label: "Seg", value: 1200 }]} previousWeek={[{ label: "Seg", value: 1000 }]} />,
+    );
+    expect(screen.getByText("20% acima da semana passada")).toBeInTheDocument();
+    unmount();
+    render(<Dashboard week={[{ label: "Seg", value: 800 }]} previousWeek={[{ label: "Seg", value: 1000 }]} />);
+    expect(screen.getByText("20% abaixo da semana passada")).toBeInTheDocument();
+    expect(screen.queryByText(/acima da semana passada/)).not.toBeInTheDocument();
+  });
+
+  it("sem a semana anterior não inventa variação", () => {
+    render(<Dashboard />);
+    expect(screen.queryByText(/semana passada/)).not.toBeInTheDocument();
+  });
+
+  it("a mensagem de erro não cita horário fixo", () => {
+    render(<Dashboard status="error" onRetry={() => {}} />);
+    expect(screen.getByText(/A conexão com a loja caiu\./)).toBeInTheDocument();
+    expect(screen.queryByText(/14h32/)).not.toBeInTheDocument();
+  });
+});
