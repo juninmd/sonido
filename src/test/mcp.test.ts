@@ -1,6 +1,6 @@
 /// <reference types="node" />
-import { execFileSync, spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { execFileSync, execSync, spawn } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 
@@ -154,4 +154,23 @@ describe("servidor MCP", () => {
     expect(v25).toContain('data-density="tiny"');
     expect(v25).toContain("Cor hex arbitrária no Tailwind");
   });
+
+  it("create_theme recusa accent que não é hex de 3 ou 6 dígitos e gera tema para hex válido", () => {
+    if (!existsSync(join(ROOT, "dist/theme.js"))) execSync("npm run build", { cwd: ROOT, stdio: "ignore" });
+    return rpc([
+      call(1, "create_theme", { accent: "azul" }),
+      call(2, "create_theme", { accent: "#12345" }),
+      call(3, "create_theme", { accent: "#1234567" }),
+      call(4, "create_theme", { accent: "#0ea5e9" }),
+      call(5, "create_theme", { accent: "abc" }),
+    ]).then((r) => {
+      expect(r[1].result.isError).toBe(true);
+      expect(r[1].result.content[0].text).toContain('Recebido: "azul"');
+      expect(r[2].result.isError).toBe(true);
+      expect(r[3].result.isError).toBe(true);
+      expect(r[4].result.isError).toBeUndefined();
+      expect(r[4].result.content[0].text).toContain('[data-theme="minha-marca"]');
+      expect(r[5].result.isError).toBeUndefined();
+    });
+  }, 180_000);
 });
