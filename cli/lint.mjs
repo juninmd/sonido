@@ -121,10 +121,19 @@ const RULES = [
   {
     id: "raw-color",
     level: "warn",
-    test: (src) =>
-      [...src.replace(/var\([^)]*\)/g, (s) => " ".repeat(s.length)).matchAll(/#[0-9a-fA-F]{3,8}\b(?![\w-])/g)]
-        .filter((m) => !/^#\d+$/.test(m[0]) || m[0].length === 4 || m[0].length === 7)
-        .map((m) => ({ index: m.index, message: `cor crua ${m[0]}: use var(--sn-color-*), que segue os 8 temas.` })),
+    test: (src, isCss) => {
+      const text = src.replace(/var\([^)]*\)/g, (s) => " ".repeat(s.length));
+      const hits = [...text.matchAll(/#[0-9a-fA-F]{3,8}\b(?![\w-])/g)];
+      // CSS: todo hex é cor (o filtro antigo só poupa tokens numéricos tipo #123 de 3 dígitos).
+      // JSX/TS: só conta dentro de valor de cor (style, prop de cor, string inteira de cor); texto como "Pedido #123" não.
+      const kept = isCss
+        ? hits.filter((m) => !/^#\d+$/.test(m[0]) || m[0].length === 4 || m[0].length === 7)
+        : hits.filter((m) => isColorContext(text, m.index, m[0]));
+      return kept.map((m) => ({
+        index: m.index,
+        message: `cor crua ${m[0]}: use var(--sn-color-*), que segue os 8 temas.`,
+      }));
+    },
   },
   {
     id: "fixed-width",
@@ -176,6 +185,20 @@ const RULES = [
 ];
 
 const lineOf = (src, index) => src.slice(0, index).split("\n").length;
+
+// Um hex em código JSX/TS é cor quando vem numa propriedade de cor (`color: "#abc"`, `background: "linear-gradient(#abc"`),
+// num atributo style (`style="color:#abc"`) ou é a string inteira (`"#abc"`). Texto de JSX fica de fora.
+const COLOR_VALUE =
+  /\b(?:colou?r|background(?:-?color|-image)?|fill|stroke|border[\w-]*|outline[\w-]*|(?:box-|text-)?shadow|accent-?color|caret-?color|gradient)["']?\s*[:=]\s*\{?\s*["'`][^"'`\n]*$/i;
+const STYLE_ATTR = /\bstyle\s*=\s*\{?\s*["'`][^"'`\n]*$/;
+function isColorContext(src, index, hex) {
+  const lineStart = src.lastIndexOf("\n", index - 1) + 1;
+  const before = src.slice(lineStart, index);
+  const after = src.slice(index + hex.length);
+  // String inteira "#abc" é cor, mas "#1042" (código de pedido) não: só dígitos fica de fora.
+  if (/["'`]$/.test(before) && /^["'`]/.test(after) && !/^#\d+$/.test(hex)) return true;
+  return COLOR_VALUE.test(before) || STYLE_ATTR.test(before);
+}
 
 /** Analisa um arquivo (texto). `file` decide se é CSS ou JSX/TSX. */
 export function lintSource(raw, file = "trecho.tsx") {
