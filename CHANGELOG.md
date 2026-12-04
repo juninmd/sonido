@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.9](https://github.com/juninmd/sonido/compare/v2.47.8...v2.47.9) (2026-12-04)
+
+
+### Bug Fixes
+
+* **drawer:** aplica defaultSnap ao abrir com open controlado ([#112](https://github.com/juninmd/sonido/issues/112)) ([01b4f07](https://github.com/juninmd/sonido/commit/01b4f07ebc0326ce1aa62b386923207331be104b))
+
 ## [2.47.8](https://github.com/juninmd/sonido/compare/v2.47.7...v2.47.8) (2026-12-04)
 
 
