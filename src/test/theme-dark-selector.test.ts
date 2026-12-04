@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
-import tokens from "../tokens/tokens.css?raw";
 import { THEME_BASES } from "../components/ThemeEditor/ThemeEditor";
+import tokens from "../tokens/tokens.css?raw";
 
 // Seletores individuais de tokens.css (um bloco pode listar vários, separados por vírgula).
 function selectors(): Set<string> {
   const out = new Set<string>();
-  for (const [, list] of tokens.matchAll(/([^{}]+)\{/g))
-    for (const sel of list.split(",")) out.add(sel.trim());
+  for (const [, list] of tokens.matchAll(/([^{}]+)\{/g)) for (const sel of list.split(",")) out.add(sel.trim());
   return out;
 }
 
