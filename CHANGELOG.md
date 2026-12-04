@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.15](https://github.com/juninmd/sonido/compare/v2.47.14...v2.47.15) (2026-12-04)
+
+
+### Bug Fixes
+
+* **toggle-card:** encadeia o onClick do consumidor ([#118](https://github.com/juninmd/sonido/issues/118)) ([addae38](https://github.com/juninmd/sonido/commit/addae38a08dbe0541a8a2e7a2ee3500f46597198))
+
 ## [2.47.14](https://github.com/juninmd/sonido/compare/v2.47.13...v2.47.14) (2026-12-04)
 
 
