@@ -97,4 +97,9 @@ describe("AudioClipPlayer", () => {
     expect(onRateChange).toHaveBeenCalledWith(0.75);
     expect(screen.getByRole("button", { name: /Velocidade: 0.75×/ })).toBeInTheDocument();
   });
+  it("aplica a velocidade inicial ao <audio>, não só depois de um clique", () => {
+    const { container } = render(<AudioClipPlayer src="/frase.mp3" label="Frase" rates={[0.75, 1]} />);
+    expect(screen.getByRole("button", { name: /Velocidade: 0.75×/ })).toBeInTheDocument();
+    expect((container.querySelector("audio") as HTMLAudioElement).playbackRate).toBe(0.75);
+  });
 });
