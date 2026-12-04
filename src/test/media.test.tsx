@@ -42,6 +42,47 @@ describe("MediaControls", () => {
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute("aria-busy", "true");
   });
+
+  it("arrastar o volume com mudo ligado desliga o mudo antes de enviar o volume", () => {
+    const calls: string[] = [];
+    const onVolumeChange = vi.fn((_v: number) => calls.push("volume"));
+    const onMuteToggle = vi.fn(() => calls.push("mute"));
+    render(
+      <MediaControls
+        status="paused"
+        title="Nightcall"
+        time={time}
+        onSeek={() => {}}
+        onPlayPause={() => {}}
+        volume={0.5}
+        onVolumeChange={onVolumeChange}
+        muted
+        onMuteToggle={onMuteToggle}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Volume"), { target: { value: "30" } });
+    expect(calls).toEqual(["mute", "volume"]);
+    expect(onVolumeChange).toHaveBeenCalledWith(0.3);
+  });
+
+  it("arrastar o volume até zero com mudo ligado não desliga o mudo", () => {
+    const onMuteToggle = vi.fn();
+    render(
+      <MediaControls
+        status="paused"
+        title="Nightcall"
+        time={time}
+        onSeek={() => {}}
+        onPlayPause={() => {}}
+        volume={0.5}
+        onVolumeChange={() => {}}
+        muted
+        onMuteToggle={onMuteToggle}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Volume"), { target: { value: "0" } });
+    expect(onMuteToggle).not.toHaveBeenCalled();
+  });
 });
 
 describe("Lyrics", () => {
