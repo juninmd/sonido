@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.14](https://github.com/juninmd/sonido/compare/v2.47.13...v2.47.14) (2026-12-04)
+
+
+### Bug Fixes
+
+* **calendar:** setas e Home/End pulam dias desabilitados ([#117](https://github.com/juninmd/sonido/issues/117)) ([afcdd6b](https://github.com/juninmd/sonido/commit/afcdd6bb89876fd2f47538fb3b9f520376644156))
+
 ## [2.47.13](https://github.com/juninmd/sonido/compare/v2.47.12...v2.47.13) (2026-12-04)
 
 
