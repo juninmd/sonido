@@ -159,6 +159,7 @@ export function TrafficGauge({ delay, eta, label: labelProp, className, ...rest 
   const label = labelProp ?? msg.traffic;
   const traffic: Traffic = delay < 3 ? "free" : delay < 8 ? "slow" : delay < 15 ? "jam" : "stop";
   const k = Math.min(1, delay / 20);
+  const valueNow = Math.min(20, Math.max(0, delay));
   const arc = 2 * Math.PI * 26 * 0.75;
   return (
     <div
@@ -170,7 +171,7 @@ export function TrafficGauge({ delay, eta, label: labelProp, className, ...rest 
       aria-label={label}
       aria-valuemin={0}
       aria-valuemax={20}
-      aria-valuenow={delay}
+      aria-valuenow={valueNow}
     >
       <svg viewBox="0 0 64 64" width="96" height="96" aria-hidden>
         <circle cx="32" cy="32" r="26" className="sn-gauge__track" strokeDasharray={`${arc} 999`} />
