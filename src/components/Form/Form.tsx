@@ -138,7 +138,9 @@ export function useForm<V extends Record<string, unknown>, T = V>({
   );
   const reset = useCallback(
     (v?: V) => {
-      setValues(v ?? defaultValues);
+      const next = v ?? defaultValues;
+      valuesRef.current = next;
+      setValues(next);
       setTouched({});
       setSubmitCount(0);
     },
