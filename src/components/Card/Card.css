@@ -7,7 +7,8 @@
   color: var(--sn-color-text);
   transition:
     transform var(--sn-dur-slow) var(--sn-ease),
-    box-shadow var(--sn-dur-slow) var(--sn-ease);
+    box-shadow var(--sn-dur-slow) var(--sn-ease),
+    border-color var(--sn-dur) var(--sn-ease);
 }
 .sn-card--glass {
   background: var(--sn-glass-fill), var(--sn-glass);
@@ -38,8 +39,9 @@
 
 @media (hover: hover) {
   .sn-card--interactive:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
     box-shadow: var(--sn-shadow-lift);
+    border-color: color-mix(in srgb, var(--sn-sig-1) 40%, transparent);
   }
 }
 .sn-card--tilt {
@@ -136,6 +138,14 @@
 fieldset.sn-card {
   margin: 0;
   min-inline-size: 0;
+}
+/* float tira a legenda da borda do fieldset: ela entra no cartão como título. */
+fieldset.sn-card > legend {
+  float: inline-start;
+  inline-size: 100%;
+  padding: 0;
+  font: 700 var(--sn-text-lg) / 1.2 var(--sn-font-display);
+  letter-spacing: -0.02em;
 }
 
 /* Cartão como link: o <a> cobre a superfície inteira e herda a cor; o foco aparece no cartão. */

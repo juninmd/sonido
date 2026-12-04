@@ -38,10 +38,18 @@
 .sn-chip:active {
   transform: scale(0.96);
 }
+/* Ligado: tinta do acento com borda e brilho, como os filtros da games-gallery. */
 .sn-chip[aria-pressed="true"] {
-  color: var(--sn-color-on-accent);
-  background: var(--sn-color-accent-solid, var(--sn-color-accent));
-  border-color: transparent;
+  color: var(--sn-color-text);
+  background: color-mix(in srgb, var(--sn-color-accent) 24%, transparent);
+  border-color: var(--sn-color-accent);
+  box-shadow: 0 8px 20px -10px var(--sn-color-accent);
+}
+@media (forced-colors: active) {
+  .sn-chip[aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+  }
 }
 .sn-chip[aria-pressed="true"] .sn-chip__count {
   opacity: 1;

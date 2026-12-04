@@ -13,8 +13,8 @@ export interface ThemeOption {
 
 /** Os temas que vêm no Sonido. */
 export const SONIDO_THEMES: ThemeOption[] = [
-  { id: "dark", label: "Brasa", swatch: ["#0b0c10", "#1a1c24", "#ff3d6e"] },
-  { id: "light", label: "Alvorada", swatch: ["#f3f3f8", "#ffffff", "#c81e45"] },
+  { id: "dark", label: "Brasa", swatch: ["#07080d", "#161a27", "#ff6a8e"] },
+  { id: "light", label: "Alvorada", swatch: ["#f6f4f0", "#ffffff", "#c2255c"] },
   { id: "hueco-mundo", label: "Hueco Mundo", swatch: ["#050506", "#ede9e0", "#f6506d"] },
   { id: "canto", label: "Canto", swatch: ["#0a0f16", "#111827", "#4ade80"] },
   { id: "canto-claro", label: "Orvalho", swatch: ["#f1f5f9", "#ffffff", "#166534"] },

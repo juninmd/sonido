@@ -29,7 +29,8 @@ const BUDGET = {
   // 44 kB: +CSS dos 6 componentes do games-gallery (~1,2 kB).
   // 46 kB: +CSS de VideoControls, AppHeader, Stepper, Hero e PosterCard (~0,6 kB).
   // 48 kB: +CSS dos 19 componentes shadcn novos (~1,3 kB gzip).
-  "dist/sonido.css": 48 * KB,
+  // 49 kB: identidade da games-gallery nos temas Brasa e Alvorada e detalhes de Card, SegmentedControl e StatTile (~0,1 kB).
+  "dist/sonido.css": 49 * KB,
   "dist/tokens.css": 6 * KB,
   // 4,7 kB: +3 textos (resizePanels, rangeStart, rangeEnd) em 3 idiomas.
   // 4,5 kB: o Button leva as mensagens pt-BR do SonidoProvider; a rodada vidro somou 13 textos (~0,1 kB).

@@ -41,7 +41,7 @@ export const zIndex = {
   top: 90,
 } as const;
 export const easing = {
-  standard: "cubic-bezier(0.22, 1, 0.36, 1)",
+  standard: "cubic-bezier(0.16, 1, 0.3, 1)",
   /** @deprecated Igual a `standard`: saídas também usam ease-out. */
   in: "cubic-bezier(0.22, 1, 0.36, 1)",
   spring: "cubic-bezier(0.34, 1.56, 0.64, 1)",
@@ -50,22 +50,22 @@ export const easing = {
 /** Valores crus do tema escuro (padrão), úteis para docs e canvas. */
 export const palette = {
   dark: {
-    bg: "#0b0c10",
-    surface: "#13141a",
-    accent: "#ff3d6e",
-    accent2: "#7f60ff",
-    aqua: "#3fe3d3",
-    gold: "#f5b73d",
-    text: "#f1f2f8",
+    bg: "#07080d",
+    surface: "#0e111a",
+    accent: "#ff6a8e",
+    accent2: "#a56bff",
+    aqua: "#46f0c1",
+    gold: "#ffc15e",
+    text: "#f4f1ea",
   },
   light: {
-    bg: "#f3f3f8",
+    bg: "#f6f4f0",
     surface: "#ffffff",
-    accent: "#c81e45",
+    accent: "#c2255c",
     accent2: "#5b3fd9",
     aqua: "#09685f",
     gold: "#8f5c12",
-    text: "#14122b",
+    text: "#16141d",
   },
 } as const;
 

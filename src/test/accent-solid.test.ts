@@ -49,7 +49,17 @@ describe("accent-solid", () => {
   });
 
   // Gradiente só no botão principal, no progresso e no avatar: controles pequenos usam o tom sólido.
-  const GRADIENT_OK = ["Button", "ProgressBar", "Avatar", "Card", "PixCard", "Tray", "ThemeEditor", "ThemeGenerator"];
+  const GRADIENT_OK = [
+    "Button",
+    "ProgressBar",
+    "Avatar",
+    "Card",
+    "PixCard",
+    "Tray",
+    "ThemeEditor",
+    "ThemeGenerator",
+    "StatTile",
+  ];
   it("controles pequenos não usam gradiente de marca", () => {
     const offenders = Object.entries(CSS)
       .filter(([path]) => !GRADIENT_OK.some((n) => path.includes(`/${n}/`)))

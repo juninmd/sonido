@@ -25,14 +25,14 @@ describe("tokens exportados", () => {
       "glass",
       "aurora",
     ]);
-    expect(themes.dark["color-accent"]).toBe("#ff3d6e");
-    expect(themes.light["color-accent"]).toBe("#c81e45");
+    expect(themes.dark["color-accent"]).toBe("#ff6a8e");
+    expect(themes.light["color-accent"]).toBe("#c2255c");
     expect(themes.light.radius).toBe(themes.dark.radius);
   });
 
   it("gera DTCG com tipos e conjuntos por tema (Tokens Studio)", () => {
     const d = buildDtcg(themes);
-    expect(d.dark.color.accent).toEqual({ $type: "color", $value: "#ff3d6e" });
+    expect(d.dark.color.accent).toEqual({ $type: "color", $value: "#ff6a8e" });
     expect(d.dark.space["4"]).toEqual({ $type: "dimension", $value: "16px" });
     expect(d.dark.dur.fast).toEqual({ $type: "duration", $value: "140ms" });
     expect(d.$metadata.tokenSetOrder).toHaveLength(8);
@@ -135,7 +135,7 @@ describe("CLI sonido", () => {
     const ratios = [...t.stdout.matchAll(/(\d+\.\d):1/g)].map((m) => Number(m[1]));
     expect(ratios.length).toBe(3);
     for (const r of ratios) expect(r).toBeGreaterThanOrEqual(4.5);
-    expect(JSON.parse(run(ROOT, "tokens").stdout).light.color.accent.$value).toBe("#c81e45");
+    expect(JSON.parse(run(ROOT, "tokens").stdout).light.color.accent.$value).toBe("#c2255c");
     expect(run(ROOT, "tokens", "--format", "tailwind").stdout).toContain("@theme inline");
   });
 });
