@@ -40,7 +40,12 @@ export function VideoVolume({ level, muted, onVolumeChange, onMuteToggle, ...res
           aria-label={messages.volume}
           aria-valuetext={`${percent}%`}
           style={{ "--sn-video-vol": `${percent}%` } as CSSProperties}
-          onChange={(e) => onVolumeChange(Number(e.target.value) / 100)}
+          onChange={(e) => {
+            const next = Number(e.target.value) / 100;
+            // Mexer no volume com mudo ligado tira o mudo; arrastar até zero continua mudo.
+            if (muted && next > 0) onMuteToggle?.();
+            onVolumeChange(next);
+          }}
         />
       )}
     </div>
