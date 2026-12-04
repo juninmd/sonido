@@ -154,4 +154,20 @@ describe("servidor MCP", () => {
     expect(v25).toContain('data-density="tiny"');
     expect(v25).toContain("Cor hex arbitrária no Tailwind");
   });
+
+  it("validate_usage ignora texto de strings e expressões ao procurar props desconhecidas", async () => {
+    const r = await rpc([
+      call(1, "validate_usage", {
+        code: 'import { Button } from "@juninmd/sonido";\nimport "@juninmd/sonido/styles.css";\n<Button title="Pague com Pix agora" onClick={() => go("Pix agora", { x: 1 })}>Pagar</Button>',
+      }),
+      call(2, "validate_usage", {
+        code: 'import { Button } from "@juninmd/sonido";\nimport "@juninmd/sonido/styles.css";\n<Button label="Pague com Pix agora">Pagar</Button>',
+      }),
+    ]);
+    expect(r[1].result.content[0].text).toBe("Nenhum problema encontrado.");
+    const v = r[2].result.content[0].text;
+    expect(v).toContain('<Button> não declara a prop "label"');
+    expect(v).not.toContain('"com"');
+    expect(v).not.toContain('"Pix"');
+  });
 });
