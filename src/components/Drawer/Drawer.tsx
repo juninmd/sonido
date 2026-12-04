@@ -91,6 +91,10 @@ function DrawerRoot({
     },
     [onSnapChange],
   );
+  // Com `open` controlado, a abertura não passa por setOpen: aplica a parada inicial quando isOpen vira true.
+  useEffect(() => {
+    if (isOpen) setSnapState(defaultSnap);
+  }, [isOpen, defaultSnap]);
   return (
     <Ctx.Provider value={{ open: isOpen, setOpen, snapPoints, snap, setSnap, titleId, descId, responsive, portal }}>
       {children}
