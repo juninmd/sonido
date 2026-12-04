@@ -19,7 +19,8 @@ export interface StatProps extends Omit<HTMLAttributes<HTMLElement>, "className"
 
 /** Cartão de KPI: número animado, variação colorida e sparkline. */
 export function Stat({ label, value, format, delta, deltaLabel, trend, icon, className, ...rest }: StatProps) {
-  const up = (delta ?? 0) >= 0;
+  const up = (delta ?? 0) > 0;
+  const neutral = delta === 0;
   return (
     <div data-slot="stat" {...rest} className={cx("sn-stat", className)}>
       <div className="sn-stat__head">
@@ -31,9 +32,19 @@ export function Stat({ label, value, format, delta, deltaLabel, trend, icon, cla
       </div>
       <div className="sn-stat__foot">
         {delta != null && (
-          <span className={cx("sn-stat__delta", up ? "sn-stat__delta--up" : "sn-stat__delta--down")}>
-            <span aria-hidden>{up ? "▲" : "▼"}</span> {Math.abs(delta).toLocaleString("pt-BR")}%
-            <span className="sn-visually-hidden">{up ? " de alta" : " de queda"}</span>
+          <span
+            className={cx(
+              "sn-stat__delta",
+              neutral ? "sn-stat__delta--neutral" : up ? "sn-stat__delta--up" : "sn-stat__delta--down",
+            )}
+          >
+            {!neutral && (
+              <>
+                <span aria-hidden>{up ? "▲" : "▼"}</span>{" "}
+              </>
+            )}
+            {Math.abs(delta).toLocaleString("pt-BR")}%
+            {!neutral && <span className="sn-visually-hidden">{up ? " de alta" : " de queda"}</span>}
           </span>
         )}
         {deltaLabel && <span className="sn-stat__hint">{deltaLabel}</span>}
@@ -42,7 +53,7 @@ export function Stat({ label, value, format, delta, deltaLabel, trend, icon, cla
             data={trend}
             width={96}
             height={30}
-            tone={up ? "signature" : "danger"}
+            tone={delta != null && delta < 0 ? "danger" : "signature"}
             className="sn-stat__spark"
           />
         )}
