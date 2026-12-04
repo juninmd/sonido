@@ -290,6 +290,26 @@ describe("HoverCard", () => {
     act(() => link.blur());
     expect(screen.queryByText("Ana Souza")).toBeNull();
   });
+
+  it("gatilho aponta aria-describedby para o conteúdo só enquanto o cartão está aberto", () => {
+    render(
+      <HoverCard>
+        <HoverCard.Trigger>
+          <a href="#perfil">@ana</a>
+        </HoverCard.Trigger>
+        <HoverCard.Content>Ana Souza</HoverCard.Content>
+      </HoverCard>,
+    );
+    const link = screen.getByRole("link", { name: "@ana" });
+    const trigger = link.parentElement as HTMLElement;
+    expect(trigger).not.toHaveAttribute("aria-describedby");
+    act(() => link.focus());
+    const content = screen.getByText("Ana Souza");
+    expect(content.id).not.toBe("");
+    expect(trigger).toHaveAttribute("aria-describedby", content.id);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(trigger).not.toHaveAttribute("aria-describedby");
+  });
 });
 
 describe("NavigationMenu", () => {
