@@ -100,7 +100,10 @@ export function useForm<V extends Record<string, unknown>, T = V>({
 
   const setValue = useCallback(
     <K extends keyof V & string>(name: K, value: V[K]) => {
-      setValues((v) => ({ ...v, [name]: value }));
+      // Atualiza a referência já aqui: validate() e handleSubmit() no mesmo handler leem o valor novo.
+      const next = { ...valuesRef.current, [name]: value };
+      valuesRef.current = next;
+      setValues(next);
       if (mode === "onChange") setTouched((t) => ({ ...t, [name]: true }));
     },
     [mode],
