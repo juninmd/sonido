@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.11](https://github.com/juninmd/sonido/compare/v2.47.10...v2.47.11) (2026-12-04)
+
+
+### Bug Fixes
+
+* **dropoverlay:** não reinicia o arraste quando accept muda de identidade ([#114](https://github.com/juninmd/sonido/issues/114)) ([ba7f37a](https://github.com/juninmd/sonido/commit/ba7f37aedade14aeddac82292d5c10db2aad6af5))
+
 ## [2.47.10](https://github.com/juninmd/sonido/compare/v2.47.9...v2.47.10) (2026-12-04)
 
 

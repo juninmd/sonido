@@ -121,6 +121,17 @@ describe("DropOverlay", () => {
     rerender(<DropOverlay active onDrop={onDrop} label="Solte a ROM" />);
     expect(screen.getByText("Solte a ROM")).toBeTruthy();
   });
+  it("stays on mid-drag when the parent re-renders with a new but equal accept array", () => {
+    const onDrop = vi.fn();
+    const { rerender } = render(<DropOverlay accept={[".zip", "image/*"]} onDrop={onDrop} />);
+    drag("dragenter");
+    expect(screen.getByText("Solte os arquivos aqui")).toBeTruthy();
+    rerender(<DropOverlay accept={[".zip", "image/*"]} onDrop={onDrop} />);
+    expect(screen.getByText("Solte os arquivos aqui")).toBeTruthy();
+    drag("drop", [new File(["a"], "rom.zip")]);
+    expect(onDrop).toHaveBeenCalledOnce();
+  });
+
   it("does not stay stuck on after being disabled mid-drag", () => {
     const { rerender } = render(<DropOverlay />);
     drag("dragenter");
