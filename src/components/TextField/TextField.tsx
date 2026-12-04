@@ -37,17 +37,23 @@ export function TextField(props: TextFieldProps) {
     className,
     id = auto,
     multiline,
+    "aria-describedby": ariaDescribedBy,
+    "aria-invalid": ariaInvalid,
     ...rest
   } = props as Common & {
     className?: string;
     id?: string;
     multiline?: boolean;
+    "aria-describedby"?: string;
+    "aria-invalid"?: boolean | "true" | "false" | "grammar" | "spelling";
   } & Record<string, unknown>;
   const msgId = `${id}-msg`;
+  // Junta a descrição do consumidor com a mensagem do componente; o consumidor pode sobrescrever aria-invalid.
+  const describedBy = [ariaDescribedBy, error || hint ? msgId : null].filter(Boolean).join(" ");
   const shared = {
     id,
-    "aria-invalid": error ? true : undefined,
-    "aria-describedby": error || hint ? msgId : undefined,
+    "aria-invalid": ariaInvalid ?? (error ? true : undefined),
+    "aria-describedby": describedBy || undefined,
     className: "sn-field__control",
   };
   return (
