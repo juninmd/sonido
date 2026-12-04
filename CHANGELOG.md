@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.6](https://github.com/juninmd/sonido/compare/v2.47.5...v2.47.6) (2026-12-04)
+
+
+### Bug Fixes
+
+* **rating:** foco de teclado com valor fracionário ([#107](https://github.com/juninmd/sonido/issues/107)) ([13df6c5](https://github.com/juninmd/sonido/commit/13df6c57b5bcd5d1bbb1ebfb63f7e2b92e86b9f8))
+
 ## [2.47.5](https://github.com/juninmd/sonido/compare/v2.47.4...v2.47.5) (2026-12-04)
 
 
