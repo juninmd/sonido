@@ -59,9 +59,10 @@ export function BarChart({
         style={{ ["--sn-chart-h" as string]: `${height}px` }}
       >
         <div className="sn-chart__plot" aria-hidden>
-          {data.map((d) => (
+          {data.map((d, i) => (
             <div
-              key={d.label}
+              // biome-ignore lint/suspicious/noArrayIndexKey: lista estática; o índice só separa rótulos repetidos
+              key={`${d.label}-${i}`}
               className="sn-chart__item"
               data-hot={highlight === d.label || undefined}
               data-tip={`${d.label}: ${format(d.value)}`}
@@ -77,8 +78,9 @@ export function BarChart({
         <table className="sn-visually-hidden">
           <caption>{label}</caption>
           <tbody>
-            {data.map((d) => (
-              <tr key={d.label}>
+            {data.map((d, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: lista estática; o índice só separa rótulos repetidos
+              <tr key={`${d.label}-${i}`}>
                 <th scope="row">{d.label}</th>
                 <td>{format(d.value)}</td>
               </tr>
