@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.13](https://github.com/juninmd/sonido/compare/v2.47.12...v2.47.13) (2026-12-04)
+
+
+### Bug Fixes
+
+* **treeview:** mantém um item no Tab quando o focado está oculto ([#116](https://github.com/juninmd/sonido/issues/116)) ([e4e4d02](https://github.com/juninmd/sonido/commit/e4e4d02d50d5f32246830d0756f52ddeeaa22137))
+
 ## [2.47.12](https://github.com/juninmd/sonido/compare/v2.47.11...v2.47.12) (2026-12-04)
 
 
