@@ -55,9 +55,13 @@ export function Carousel({
     if (!el) return;
     // Em RTL o scrollLeft é negativo; o valor absoluto mede o quanto andou desde o início.
     const x = Math.abs(el.scrollLeft);
-    setEdges({ start: x <= 2, end: x + el.clientWidth >= el.scrollWidth - 2 });
+    const start = x <= 2;
+    const end = x + el.clientWidth >= el.scrollWidth - 2;
+    setEdges((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));
   }, []);
 
+  // O trilho só existe quando `bare` é falso, e o conteúdo muda com `children`: reobserva e recalcula nessas trocas.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `bare` e `children` disparam a reobservação do trilho
   useEffect(() => {
     update();
     const el = rail.current;
@@ -65,7 +69,7 @@ export function Carousel({
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [update]);
+  }, [update, bare, children]);
 
   const page = (dir: 1 | -1) => {
     const el = rail.current;
