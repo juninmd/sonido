@@ -342,7 +342,7 @@ describe("ThemeEditor", () => {
     for (const [name, base] of Object.entries(THEME_BASES)) {
       const block =
         name === "dark"
-          ? (css.match(/:root \{([\s\S]*?)\n\}/)?.[1] ?? "")
+          ? (css.match(/:root,\n\.sn-theme-dark \{([\s\S]*?)\n\}/)?.[1] ?? "")
           : (css.match(new RegExp(`\\.sn-theme-${name} \\{([\\s\\S]*?)\\n\\}`))?.[1] ?? "");
       for (const [k, v] of Object.entries(base.colors)) {
         const m = block.match(new RegExp(`--sn-color-${k}:\\s*([^;]+);`));

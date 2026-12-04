@@ -166,7 +166,7 @@ const themes = { dark: {} };
 for (const block of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
   const sel = block[1].trim();
   const vars = Object.fromEntries([...block[2].matchAll(/(--sn-[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
-  const theme = sel.match(/data-theme="([\w-]+)"/)?.[1] ?? (sel.endsWith(":root") ? "dark" : null);
+  const theme = sel.match(/data-theme="([\w-]+)"/)?.[1] ?? (sel.endsWith(":root") || sel.endsWith(".sn-theme-dark") ? "dark" : null);
   if (theme) themes[theme] = { ...(themes[theme] ?? {}), ...vars };
 }
 
