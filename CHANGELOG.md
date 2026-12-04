@@ -2,6 +2,27 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.3](https://github.com/juninmd/sonido/compare/v2.47.2...v2.47.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* **file-upload:** ignorar arquivos idênticos ao adicionar, evitando chave duplicada ([#104](https://github.com/juninmd/sonido/issues/104)) ([2085f2c](https://github.com/juninmd/sonido/commit/2085f2c785346cc0fce9c913fb1e1ffca5092e3a))
+
+## [2.47.2](https://github.com/juninmd/sonido/compare/v2.47.1...v2.47.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* **carousel:** recalcula as setas quando o trilho ou os itens mudam ([#111](https://github.com/juninmd/sonido/issues/111)) ([7e9f6aa](https://github.com/juninmd/sonido/commit/7e9f6aafdc60d3b9263b2fa45095421046b201f0))
+
+## [2.47.1](https://github.com/juninmd/sonido/compare/v2.47.0...v2.47.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **sortable-list:** grava dataTransfer no dragStart para o Firefox arrastar ([#136](https://github.com/juninmd/sonido/issues/136)) ([d826d9b](https://github.com/juninmd/sonido/commit/d826d9baf2de07abc292add3b990252fa8e76d25))
+
 # [2.47.0](https://github.com/juninmd/sonido/compare/v2.46.3...v2.47.0) (2026-12-04)
 
 
