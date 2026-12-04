@@ -20,6 +20,8 @@ export function Rating({ value, max = 5, onChange, label, size = 20, className, 
   const { messages } = useSonido();
   const [hover, setHover] = useState<number | null>(null);
   const shown = hover ?? value;
+  // Valor fracionário (ex.: 3.5) não é o valor de nenhum radio: o foco de Tab cai no de Math.ceil(value).
+  const tabStop = Math.min(max, Math.max(1, Math.ceil(value)));
   if (!onChange) {
     return (
       <span
@@ -53,7 +55,7 @@ export function Rating({ value, max = 5, onChange, label, size = 20, className, 
           role="radio"
           aria-checked={value === i + 1}
           aria-label={messages.ratingValue(i + 1, max)}
-          tabIndex={value === i + 1 || (value === 0 && i === 0) ? 0 : -1}
+          tabIndex={i + 1 === tabStop ? 0 : -1}
           onPointerEnter={() => setHover(i + 1)}
           onClick={() => onChange(i + 1)}
           onKeyDown={(e) => {
@@ -65,7 +67,7 @@ export function Rating({ value, max = 5, onChange, label, size = 20, className, 
                   : 0;
             if (!d) return;
             e.preventDefault();
-            const n = Math.min(max, Math.max(1, value + d));
+            const n = Math.min(max, Math.max(1, Math.round(value) + d));
             onChange(n);
             (e.currentTarget.parentElement?.children[n - 1] as HTMLElement | undefined)?.focus();
           }}
