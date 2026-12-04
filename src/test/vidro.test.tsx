@@ -7,6 +7,7 @@ import {
   DeviceFrame,
   FloatingHeader,
   Lens,
+  RadialMenu,
   ScrollArea,
   SegmentedControl,
   Surface,
@@ -183,6 +184,48 @@ describe("CardStack", () => {
     expect(screen.getByRole("button", { name: "Salvar" })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "Desfazer" }));
     expect(screen.getByRole("article", { name: "Coral" })).toBeInTheDocument();
+  });
+});
+
+describe("RadialMenu foco", () => {
+  function Demo() {
+    const [open, setOpen] = useState(false);
+    return (
+      <RadialMenu
+        open={open}
+        onClose={() => setOpen(false)}
+        items={[
+          { key: "a", label: "Ação A", icon: "A", onSelect: vi.fn() },
+          { key: "b", label: "Ação B", icon: "B", onSelect: vi.fn() },
+        ]}
+        hub={
+          <button type="button" onClick={() => setOpen(true)}>
+            Abrir
+          </button>
+        }
+      />
+    );
+  }
+
+  it("ao fechar, devolve o foco ao elemento que o tinha ao abrir (e não ao body)", () => {
+    render(<Demo />);
+    const hub = screen.getByRole("button", { name: "Abrir" });
+    hub.focus();
+    fireEvent.click(hub);
+    expect(screen.getByRole("menuitem", { name: /Ação A/ })).toHaveFocus();
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" });
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    expect(hub).toHaveFocus();
+  });
+
+  it("escolher um item também devolve o foco ao gatilho", () => {
+    render(<Demo />);
+    const hub = screen.getByRole("button", { name: "Abrir" });
+    hub.focus();
+    fireEvent.click(hub);
+    fireEvent.click(screen.getByRole("menuitem", { name: /Ação B/ }));
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    expect(hub).toHaveFocus();
   });
 });
 
