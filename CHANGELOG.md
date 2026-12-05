@@ -2,6 +2,15 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.31](https://github.com/juninmd/sonido/compare/v2.47.30...v2.47.31) (2026-12-05)
+
+
+### Bug Fixes
+
+* **blocks:** Pix só confirma com verificação do pagamento ([#156](https://github.com/juninmd/sonido/issues/156)) ([37eb1b1](https://github.com/juninmd/sonido/commit/37eb1b1b06cbf82507fd3009026a58aa00ef7ba9))
+* **cli:** cor crua só em contexto de cor no lint de UI ([#148](https://github.com/juninmd/sonido/issues/148)) ([7b45792](https://github.com/juninmd/sonido/commit/7b457929bb0573e1ccdb9131a7d213661dc87f07))
+* **media:** rótulo distinto para os modos de repetir tudo e faixa ([#142](https://github.com/juninmd/sonido/issues/142)) ([209bc61](https://github.com/juninmd/sonido/commit/209bc61a8955dea659a3129b036fef5c2e133a42))
+
 ## [2.47.30](https://github.com/juninmd/sonido/compare/v2.47.29...v2.47.30) (2026-12-05)
 
 
