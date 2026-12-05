@@ -153,6 +153,53 @@ describe("SwipeRow", () => {
   });
 });
 
+describe("SwipeRow em RTL", () => {
+  // O delta vem do dedo; o CSS espelha a transformação em [dir="rtl"]. O JS precisa inverter o sinal
+  // uma única vez, senão a linha anda contra o dedo (ou não revela as ações).
+  // Sem soltar: o pointerUp fecha/abre a linha e zera o dx que estamos medindo.
+  function drag(container: HTMLElement, from: number, to: number) {
+    const row = container.querySelector(".sn-swipe__row") as HTMLElement;
+    fireEvent.pointerDown(row, { clientX: from, pointerId: 1 });
+    fireEvent.pointerMove(row, { clientX: to, pointerId: 1 });
+  }
+  const offsetOf = (el: HTMLElement) =>
+    el.closest<HTMLElement>('[data-slot="swipe-row"]')?.style.getPropertyValue("--sn-swipe-dx");
+
+  it("LTR: arrastar para a esquerda revela as ações (dx negativo)", () => {
+    const { container } = render(
+      <SwipeRow itemLabel="Marina" actions={[{ label: "Arquivar", onSelect: vi.fn() }]}>
+        Marina
+      </SwipeRow>,
+    );
+    drag(container, 300, 200);
+    expect(offsetOf(container.querySelector(".sn-swipe__row") as HTMLElement)).toBe("-100px");
+  });
+
+  it("RTL: arrastar para a direita revela as ações (o JS inverte o sinal, o CSS espelha de novo)", () => {
+    const { container } = render(
+      <div dir="rtl">
+        <SwipeRow itemLabel="Marina" actions={[{ label: "Arquivar", onSelect: vi.fn() }]}>
+          Marina
+        </SwipeRow>
+      </div>,
+    );
+    drag(container, 200, 300);
+    expect(offsetOf(container.querySelector(".sn-swipe__row") as HTMLElement)).toBe("-100px");
+  });
+
+  it("RTL: arrastar para a esquerda (contra o gesto de revelar) não revela", () => {
+    const { container } = render(
+      <div dir="rtl">
+        <SwipeRow itemLabel="Marina" actions={[{ label: "Arquivar", onSelect: vi.fn() }]}>
+          Marina
+        </SwipeRow>
+      </div>,
+    );
+    drag(container, 300, 200);
+    expect(offsetOf(container.querySelector(".sn-swipe__row") as HTMLElement)).toBe("0px");
+  });
+});
+
 describe("CardStack", () => {
   it("salva, pula, anuncia e desfaz", () => {
     vi.useFakeTimers();
