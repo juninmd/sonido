@@ -2,6 +2,14 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.29](https://github.com/juninmd/sonido/compare/v2.47.28...v2.47.29) (2026-12-05)
+
+
+### Bug Fixes
+
+* **mcp:** get_tokens recusa tema inexistente em vez de usar o dark ([#147](https://github.com/juninmd/sonido/issues/147)) ([529bbc2](https://github.com/juninmd/sonido/commit/529bbc2158fb121bc24a3acc49eb97afc34e26c1))
+* **navigation-menu:** painel focável para não fechar ao clicar em área sem foco ([#149](https://github.com/juninmd/sonido/issues/149)) ([94e7d7c](https://github.com/juninmd/sonido/commit/94e7d7c2944f8d18be59e7901c004fb359a80c73))
+
 ## [2.47.28](https://github.com/juninmd/sonido/compare/v2.47.27...v2.47.28) (2026-12-05)
 
 
