@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.33](https://github.com/juninmd/sonido/compare/v2.47.32...v2.47.33) (2026-12-05)
+
+
+### Bug Fixes
+
+* **swipe-row:** gesto em RTL segue o dedo ([#138](https://github.com/juninmd/sonido/issues/138)) ([719023a](https://github.com/juninmd/sonido/commit/719023ab7966a30ca6201a10be8e8e1db15341f2))
+
 ## [2.47.32](https://github.com/juninmd/sonido/compare/v2.47.31...v2.47.32) (2026-12-05)
 
 
