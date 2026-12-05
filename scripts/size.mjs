@@ -21,7 +21,8 @@ const BUDGET = {
   // 98 kB: +VideoControls e AppHeader, e as props novas de PosterCard, Hero, Card e Text (~0,6 kB).
   // 99 kB: data-slot na raiz de todos os componentes e repasse de ...rest (contrato shadcn, ~0,3 kB gzip).
   // 116 kB: +19 componentes shadcn (Separator, Toggle, AlertDialog, DropdownMenu, ContextMenu, Menubar, HoverCard, NavigationMenu, Resizable, InputOTP...) e aliases.
-  "dist/index.js": 116 * KB,
+  // 128 kB: +CodeBlock, TextArea, TagInput, ColorPicker, ToolCallCard e MessageActions e os textos deles em pt/en/es.
+  "dist/index.js": 128 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
@@ -30,12 +31,14 @@ const BUDGET = {
   // 46 kB: +CSS de VideoControls, AppHeader, Stepper, Hero e PosterCard (~0,6 kB).
   // 48 kB: +CSS dos 19 componentes shadcn novos (~1,3 kB gzip).
   // 49 kB: identidade da games-gallery nos temas Brasa e Alvorada e detalhes de Card, SegmentedControl e StatTile (~0,1 kB).
-  "dist/sonido.css": 49 * KB,
+  // 52 kB: +CSS de CodeBlock, TextArea, TagInput, ColorPicker, ToolCallCard e MessageActions (~1,4 kB).
+  "dist/sonido.css": 52 * KB,
   "dist/tokens.css": 6 * KB,
   // 4,7 kB: +3 textos (resizePanels, rangeStart, rangeEnd) em 3 idiomas.
   // 4,5 kB: o Button leva as mensagens pt-BR do SonidoProvider; a rodada vidro somou 13 textos (~0,1 kB).
   // 4,6 kB: +7 textos dos componentes do games-gallery nas mensagens (~0,1 kB).
-  "só o Button (JS no app)": 4.7 * KB,
+  // 5,6 kB: +~45 textos dos seis componentes novos em pt/en/es nas mensagens.
+  "só o Button (JS no app)": 5.6 * KB,
   // CSS por componente: base (tokens dos 8 temas + base + motion em @layer) + Button.
   "só o Button (CSS no app)": 7.5 * KB,
 };
