@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.28](https://github.com/juninmd/sonido/compare/v2.47.27...v2.47.28) (2026-12-05)
+
+
+### Bug Fixes
+
+* **tokens:** declara assinatura --sn-sig-1..3 no tema claro ([#139](https://github.com/juninmd/sonido/issues/139)) ([7dd3fd9](https://github.com/juninmd/sonido/commit/7dd3fd96ca6cc895b33715e3cf493c9ae3c84213))
+
 ## [2.47.27](https://github.com/juninmd/sonido/compare/v2.47.26...v2.47.27) (2026-12-05)
 
 
