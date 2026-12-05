@@ -4,17 +4,17 @@ Volta: [índice](README.md) · [visão geral](../SYSTEM_DESIGN.md)
 
 ## Camadas de verificação
 
-| Camada | Comando | O que garante |
-| --- | --- | --- |
-| Lint e formato | `npm run lint` (Biome) | estilo; `biome-ignore` só com motivo |
-| Tipos | `npm run typecheck` | TS estrito |
-| Auditoria | `npm run audit:ds` | prefixo `sn-`, tokens, exports, histórias, cores cruas, `type` em botões, lint de UI nos exemplos |
-| Unidade | `npm test` (Vitest, jsdom) | comportamento, contrato shadcn, contraste, exemplos das histórias |
-| Tamanho | `npm run size` | orçamento gzip |
-| Acessibilidade | `npm run a11y:report` | axe nos exemplos × 8 temas |
-| Layout | `npm run test:layout` | 320/390/768/1024/1280px, sem rolagem lateral, texto ≥ 13px, alvo ≥ 24px |
-| Visual | `npm run test:visual` | screenshots de `visual/__screenshots__` |
-| App | `npm run test:app` | `sonido create` com o pacote empacotado, build, lint e Playwright em 12 larguras e 7 aparelhos |
+| Camada         | Comando                    | O que garante                                                                                     |
+| -------------- | -------------------------- | ------------------------------------------------------------------------------------------------- |
+| Lint e formato | `npm run lint` (Biome)     | estilo; `biome-ignore` só com motivo                                                              |
+| Tipos          | `npm run typecheck`        | TS estrito                                                                                        |
+| Auditoria      | `npm run audit:ds`         | prefixo `sn-`, tokens, exports, histórias, cores cruas, `type` em botões, lint de UI nos exemplos |
+| Unidade        | `npm test` (Vitest, jsdom) | comportamento, contrato shadcn, contraste, exemplos das histórias                                 |
+| Tamanho        | `npm run size`             | orçamento gzip                                                                                    |
+| Acessibilidade | `npm run a11y:report`      | axe nos exemplos × 8 temas                                                                        |
+| Layout         | `npm run test:layout`      | 320/390/768/1024/1280px, sem rolagem lateral, texto ≥ 13px, alvo ≥ 24px                           |
+| Visual         | `npm run test:visual`      | screenshots de `visual/__screenshots__`                                                           |
+| App            | `npm run test:app`         | `sonido create` com o pacote empacotado, build, lint e Playwright em 12 larguras e 7 aparelhos    |
 
 `npm run check` = lint + tipos + auditoria + testes (rode antes do push).
 
@@ -49,4 +49,4 @@ Conventional Commits validados por commitlint (hook `commit-msg` e CI); tipos pe
 2. Componente novo: skill `sonido-component`.
 3. `npm run check`; para UI, skills `sonido-ui-review`, `sonido-a11y`, `sonido-audit`; com mudança visual, anexar prints antes/depois.
 4. PR com título Conventional; esperar CI verde; squash merge.
-Detalhes: [CONTRIBUTING.md](../../CONTRIBUTING.md).
+   Detalhes: [CONTRIBUTING.md](../../CONTRIBUTING.md).

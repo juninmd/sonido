@@ -17,12 +17,12 @@ flowchart LR
 
 O plugin `sonidoCssLayers` (em `vite.config.ts`) embrulha cada CSS em `@layer` e prefixa `dist/sonido.css` com `@layer sonido.tokens, sonido.base, sonido.components, sonido.motion;`. Assim o CSS do app e o Tailwind podem vencer sem `!important`.
 
-| Fonte | Camada |
-| --- | --- |
-| `src/tokens/tokens.css` | `sonido.tokens` |
-| `src/base.css` | `sonido.base` |
+| Fonte                     | Camada              |
+| ------------------------- | ------------------- |
+| `src/tokens/tokens.css`   | `sonido.tokens`     |
+| `src/base.css`            | `sonido.base`       |
 | `src/components/**/*.css` | `sonido.components` |
-| `src/motion.css` | `sonido.motion` |
+| `src/motion.css`          | `sonido.motion`     |
 
 ## Saídas do pacote (`exports`)
 

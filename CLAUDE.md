@@ -20,18 +20,18 @@ npm run test:app       # sonido create + build + e2e responsivo
 
 ## Mapa do repositório
 
-| Caminho | O que é |
-| --- | --- |
+| Caminho                  | O que é                                                                               |
+| ------------------------ | ------------------------------------------------------------------------------------- |
 | `src/components/<Nome>/` | `<Nome>.tsx`, `<Nome>.css`, `index.ts` (exportar em `src/index.ts`, ordem alfabética) |
-| `src/tokens/tokens.css` | Fonte única dos tokens dos 8 temas (`data-theme`) |
-| `src/stories/` | Histórias com editor ao vivo; a constante `code` é testada |
-| `src/test/` | Vitest (jsdom); `examples.test.tsx` monta todos os exemplos |
-| `blocks/` | Telas prontas (`blocks.json` é o manifesto) |
-| `cli/`, `mcp/` | CLI `sonido` e servidor MCP, sem dependências |
-| `scripts/` | audit, registry, tokens, css por componente, size, a11y |
-| `visual/`, `e2e/` | Regressão visual e e2e do app gerado |
-| `templates/app/` | Modelo do `sonido create` |
-| `.claude/skills/` | `sonido-component`, `sonido-audit`, `sonido-a11y`, `sonido-ui-review` |
+| `src/tokens/tokens.css`  | Fonte única dos tokens dos 8 temas (`data-theme`)                                     |
+| `src/stories/`           | Histórias com editor ao vivo; a constante `code` é testada                            |
+| `src/test/`              | Vitest (jsdom); `examples.test.tsx` monta todos os exemplos                           |
+| `blocks/`                | Telas prontas (`blocks.json` é o manifesto)                                           |
+| `cli/`, `mcp/`           | CLI `sonido` e servidor MCP, sem dependências                                         |
+| `scripts/`               | audit, registry, tokens, css por componente, size, a11y                               |
+| `visual/`, `e2e/`        | Regressão visual e e2e do app gerado                                                  |
+| `templates/app/`         | Modelo do `sonido create`                                                             |
+| `.claude/skills/`        | `sonido-component`, `sonido-audit`, `sonido-a11y`, `sonido-ui-review`                 |
 
 ## Regras que quebram o CI
 

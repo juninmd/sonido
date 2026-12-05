@@ -4,14 +4,14 @@ Volta: [índice](README.md) · [visão geral](../SYSTEM_DESIGN.md) · guia de us
 
 O repositório é feito para agentes não adivinharem API.
 
-| Artefato | Origem | Uso |
-| --- | --- | --- |
-| `CLAUDE.md`, `AGENTS.md` | escritos à mão | comandos, mapa e regras (Claude Code, Codex etc.) |
-| `docs/SYSTEM_DESIGN.md` | à mão | arquitetura |
-| `cli/ui-rules.md` | à mão | fonte única das regras de UI (`sonido rules`, `llms.txt`, MCP `get_guidelines`) |
-| `dist/registry.json` | `scripts/build-registry.mjs` (tipos + histórias, props via JSDoc) | catálogo lido pelo MCP |
-| `public/llms.txt`, `llms-full.txt`, `r/*.json` | build-registry | índice para LLMs e registry compatível com shadcn |
-| `.claude/skills/*` | à mão | procedimentos: component, audit, a11y, ui-review |
+| Artefato                                       | Origem                                                            | Uso                                                                             |
+| ---------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `CLAUDE.md`, `AGENTS.md`                       | escritos à mão                                                    | comandos, mapa e regras (Claude Code, Codex etc.)                               |
+| `docs/SYSTEM_DESIGN.md`                        | à mão                                                             | arquitetura                                                                     |
+| `cli/ui-rules.md`                              | à mão                                                             | fonte única das regras de UI (`sonido rules`, `llms.txt`, MCP `get_guidelines`) |
+| `dist/registry.json`                           | `scripts/build-registry.mjs` (tipos + histórias, props via JSDoc) | catálogo lido pelo MCP                                                          |
+| `public/llms.txt`, `llms-full.txt`, `r/*.json` | build-registry                                                    | índice para LLMs e registry compatível com shadcn                               |
+| `.claude/skills/*`                             | à mão                                                             | procedimentos: component, audit, a11y, ui-review                                |
 
 ## Servidor MCP (`mcp/server.mjs`, bin `sonido-mcp`, sem dependências)
 
