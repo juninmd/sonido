@@ -69,6 +69,10 @@ export interface SonidoMessages {
   seek: string;
   shuffle: string;
   repeat: string;
+  /** Rótulo do botão de repetir quando repete a lista inteira (modo "all"). */
+  repeatAll: string;
+  /** Rótulo do botão de repetir quando repete só a faixa atual (modo "one"). */
+  repeatOne: string;
   captions: string;
   lyrics: string;
   earlier: string;
@@ -282,6 +286,8 @@ export const ptBR: SonidoMessages = {
   seek: "Posição",
   shuffle: "Aleatório",
   repeat: "Repetir",
+  repeatAll: "Repetir tudo",
+  repeatOne: "Repetir faixa",
   captions: "Legendas",
   lyrics: "Letra",
   earlier: "Antes",
@@ -493,6 +499,8 @@ export const en: SonidoMessages = {
   seek: "Seek",
   shuffle: "Shuffle",
   repeat: "Repeat",
+  repeatAll: "Repeat all",
+  repeatOne: "Repeat one",
   captions: "Captions",
   lyrics: "Lyrics",
   earlier: "Earlier",
@@ -704,6 +712,8 @@ export const es: SonidoMessages = {
   seek: "Posición",
   shuffle: "Aleatorio",
   repeat: "Repetir",
+  repeatAll: "Repetir todo",
+  repeatOne: "Repetir una",
   captions: "Subtítulos",
   lyrics: "Letra",
   earlier: "Antes",

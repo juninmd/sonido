@@ -98,3 +98,25 @@ describe("AudioClipPlayer", () => {
     expect(screen.getByRole("button", { name: /Velocidade: 0.75×/ })).toBeInTheDocument();
   });
 });
+
+describe("MediaControls repeat", () => {
+  it("anuncia um rótulo distinto para cada modo de repetição", () => {
+    const common = {
+      status: "paused" as const,
+      title: "Nightcall",
+      time,
+      onSeek: () => {},
+      onPlayPause: () => {},
+      onRepeatCycle: () => {},
+    };
+    const { rerender } = render(<MediaControls {...common} repeat="off" />);
+    expect(screen.getByRole("button", { name: "Repetir" })).toHaveAttribute("aria-pressed", "false");
+
+    rerender(<MediaControls {...common} repeat="all" />);
+    expect(screen.getByRole("button", { name: "Repetir tudo" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByRole("button", { name: "Repetir" })).toBeNull();
+
+    rerender(<MediaControls {...common} repeat="one" />);
+    expect(screen.getByRole("button", { name: "Repetir faixa" })).toHaveAttribute("aria-pressed", "true");
+  });
+});
