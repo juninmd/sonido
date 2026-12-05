@@ -18,7 +18,7 @@ export function parseThemes(css) {
     );
     const theme = selector.match(/data-theme="([\w-]+)"/)?.[1];
     if (theme) overrides[theme] = { ...overrides[theme], ...vars };
-    else if (selector.trim() === ":root") Object.assign(base, vars);
+    else if (selector.split(",").some((s) => s.trim() === ":root")) Object.assign(base, vars);
   }
   return { dark: base, ...Object.fromEntries(Object.entries(overrides).map(([t, v]) => [t, { ...base, ...v }])) };
 }

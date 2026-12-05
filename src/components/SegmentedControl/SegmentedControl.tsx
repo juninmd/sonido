@@ -43,6 +43,11 @@ export function SegmentedControl<V extends string>({
   size = "md",
   block,
   className,
+  onKeyDown,
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+  onPointerCancel,
   ...rest
 }: SegmentedControlProps<V>) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -129,11 +134,24 @@ export function SegmentedControl<V extends string>({
         className,
       )}
       style={{ "--sn-seg-n": n, "--sn-seg-i": current, "--sn-seg-drag": `${offset}px` } as CSSProperties}
-      onKeyDown={onKey}
-      onPointerDown={onDown}
-      onPointerMove={onMove}
-      onPointerUp={onUp}
-      onPointerCancel={() => {
+      onKeyDown={(e) => {
+        onKeyDown?.(e);
+        onKey(e);
+      }}
+      onPointerDown={(e) => {
+        onPointerDown?.(e);
+        onDown(e);
+      }}
+      onPointerMove={(e) => {
+        onPointerMove?.(e);
+        onMove(e);
+      }}
+      onPointerUp={(e) => {
+        onPointerUp?.(e);
+        onUp(e);
+      }}
+      onPointerCancel={(e) => {
+        onPointerCancel?.(e);
         drag.current = null;
         setOffset(0);
       }}

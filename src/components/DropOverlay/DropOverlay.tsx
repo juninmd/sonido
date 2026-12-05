@@ -53,6 +53,9 @@ export function DropOverlay({
   const depth = useRef(0);
   const drop = useRef(onDrop);
   drop.current = onDrop;
+  // `accept` costuma vir como array inline: ler pelo ref evita reiniciar os listeners (e o arraste) a cada render.
+  const acceptRef = useRef(accept);
+  acceptRef.current = accept;
   const controlled = active !== undefined;
 
   useEffect(() => {
@@ -76,7 +79,8 @@ export function DropOverlay({
       depth.current = 0;
       setDragging(false);
       const files = Array.from(e.dataTransfer?.files ?? []);
-      const kept = accept?.length ? files.filter((f) => matches(f, accept)) : files;
+      const rules = acceptRef.current;
+      const kept = rules?.length ? files.filter((f) => matches(f, rules)) : files;
       if (kept.length) drop.current?.(kept);
     };
     window.addEventListener("dragenter", enter);
@@ -92,7 +96,7 @@ export function DropOverlay({
       depth.current = 0;
       setDragging(false);
     };
-  }, [accept, disabled, controlled]);
+  }, [disabled, controlled]);
 
   const show = !disabled && (controlled ? active : dragging);
   return (

@@ -1,6 +1,7 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  BlackHole,
   baseName,
   countValue,
   easeOutCubic,
@@ -171,5 +172,24 @@ describe("Tray", () => {
     expect(confirmed).toBe(true);
     rerender(<Tray items={[]} onConfirm={() => {}} />);
     expect(screen.getByRole("button", { name: /Confirmar/ })).toBeDisabled();
+  });
+});
+
+describe("BlackHole", () => {
+  it("o número animado não é live region: só o valor final é anunciado", async () => {
+    setMotionPref("always");
+    const fmt = (n: number) => `${n} itens`;
+    const { container, rerender } = render(<BlackHole freed={null} label="Liberado" formatValue={fmt} duration={60} />);
+    const readout = container.querySelector(".sn-blackhole__readout") as HTMLElement;
+    expect(readout).not.toHaveAttribute("aria-live");
+    expect(readout.querySelector("strong")).toHaveAttribute("aria-hidden", "true");
+    const live = container.querySelector('[aria-live="polite"]') as HTMLElement;
+    expect(live).toHaveClass("sn-visually-hidden");
+    expect(live.textContent).toBe("");
+    rerender(<BlackHole freed={1000} label="Liberado" formatValue={fmt} duration={60} />);
+    expect(live.textContent).toBe("");
+    await waitFor(() => expect(live.textContent).toBe("Liberado: 1000 itens"), { timeout: 3000 });
+    expect(readout.querySelector("strong")?.textContent).toBe("1000 itens");
+    setMotionPref("system");
   });
 });

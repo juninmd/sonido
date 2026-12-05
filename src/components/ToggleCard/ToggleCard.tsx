@@ -28,6 +28,7 @@ export function ToggleCard({
   onLabel,
   offLabel,
   className,
+  onClick,
   ...rest
 }: ToggleCardProps) {
   const { messages } = useSonido();
@@ -38,7 +39,11 @@ export function ToggleCard({
       type="button"
       className={cx("sn-togglecard", className)}
       aria-pressed={checked}
-      onClick={() => onChange(!checked)}
+      onClick={(e) => {
+        onClick?.(e);
+        if (e.defaultPrevented) return;
+        onChange(!checked);
+      }}
     >
       <span className="sn-togglecard__icon" aria-hidden>
         {icon ?? <i />}

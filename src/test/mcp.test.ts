@@ -1,6 +1,6 @@
 /// <reference types="node" />
 import { execFileSync, spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 
@@ -169,5 +169,38 @@ describe("servidor MCP", () => {
     expect(v).toContain('<Button> não declara a prop "label"');
     expect(v).not.toContain('"com"');
     expect(v).not.toContain('"Pix"');
+  });
+
+  it("create_theme recusa accent que não é hex de 3 ou 6 dígitos e gera tema para hex válido", () => {
+    const temLib = existsSync(join(ROOT, "dist/theme.js"));
+    return rpc([
+      call(1, "create_theme", { accent: "azul" }),
+      call(2, "create_theme", { accent: "#12345" }),
+      call(3, "create_theme", { accent: "#1234567" }),
+      ...(temLib ? [call(4, "create_theme", { accent: "#0ea5e9" }), call(5, "create_theme", { accent: "abc" })] : []),
+    ]).then((r) => {
+      expect(r[1].result.isError).toBe(true);
+      expect(r[1].result.content[0].text).toContain('Recebido: "azul"');
+      expect(r[2].result.isError).toBe(true);
+      expect(r[3].result.isError).toBe(true);
+      if (!temLib) return;
+      expect(r[4].result.isError).toBeUndefined();
+      expect(r[4].result.content[0].text).toContain('[data-theme="minha-marca"]');
+      expect(r[5].result.isError).toBeUndefined();
+    });
+  }, 180_000);
+
+  it("get_tokens recusa tema inexistente em vez de cair nos tokens do dark", async () => {
+    const r = await rpc([
+      call(1, "get_tokens", { theme: "nao-existe" }),
+      call(2, "get_tokens", { theme: "dark", filter: "--sn-color-accent" }),
+      call(3, "get_tokens", { theme: "aurora", filter: "--sn-color-accent" }),
+    ]);
+    expect(r[1].result.isError).toBe(true);
+    expect(r[1].result.content[0].text).toContain('Tema "nao-existe" não existe');
+    expect(r[1].result.content[0].text).toContain("aurora");
+    expect(r[2].result.isError).toBeUndefined();
+    expect(r[2].result.content[0].text).toMatch(/^--sn-color-accent: #/);
+    expect(r[3].result.isError).toBeUndefined();
   });
 });

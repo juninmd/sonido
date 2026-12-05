@@ -316,6 +316,8 @@ const TOOLS = [
     run: ({ theme, filter }) => {
       if (!theme)
         return `Temas: ${reg.themes.join(", ")}. Aplique com <html data-theme="nome">. Tons da prop tone: ${reg.tones.join(", ")}.`;
+      if (theme !== "dark" && !Object.hasOwn(reg.tokens, theme))
+        throw new Error(`Tema "${theme}" não existe. Temas: ${reg.themes.join(", ")}.`);
       const base = reg.tokens.dark;
       const vars = theme === "dark" ? base : { ...base, ...reg.tokens[theme] };
       return Object.entries(vars)
@@ -367,6 +369,8 @@ const TOOLS = [
       required: ["accent"],
     },
     run: async ({ accent, mode = "dark", name = "minha-marca" }) => {
+      if (!/^#?(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(accent)))
+        throw new Error(`accent deve ser cor hex de 3 ou 6 dígitos, ex.: #0ea5e9. Recebido: "${accent}".`);
       const { createTheme, themeToCss, contrastRatio } = await import(themeLib);
       const v = createTheme({ accent, mode });
       const r = (a, b) => contrastRatio(v[a], v[b]).toFixed(1);

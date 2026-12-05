@@ -32,7 +32,9 @@ export function SwipeRow({ children, actions, itemLabel, className, ...rest }: S
   const { messages } = useSonido();
   const [open, setOpen] = useState(false);
   const [dx, setDx] = useState<number | null>(null);
-  const drag = useRef<{ x: number; base: number; last: number } | null>(null);
+  // `sign` é -1 em RTL: o CSS (`[dir="rtl"] .sn-swipe__row`) espelha a transformação, então o JS
+  // inverte o delta uma vez só. O valor guardado em `--sn-swipe-dx` continua lógico (negativo = revelar).
+  const drag = useRef<{ x: number; base: number; last: number; sign: 1 | -1 } | null>(null);
   const more = useRef<HTMLButtonElement>(null);
   const first = useRef<HTMLButtonElement>(null);
   const width = actions.length * ACTION_W;
@@ -46,13 +48,14 @@ export function SwipeRow({ children, actions, itemLabel, className, ...rest }: S
 
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest("button, a, input")) return;
-    drag.current = { x: e.clientX, base: open ? -width : 0, last: open ? -width : 0 };
+    const rtl = e.currentTarget.closest('[dir="rtl"]') !== null;
+    drag.current = { x: e.clientX, base: open ? -width : 0, last: open ? -width : 0, sign: rtl ? -1 : 1 };
     e.currentTarget.setPointerCapture?.(e.pointerId);
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     const d = drag.current;
     if (!d) return;
-    d.last = Math.max(-width - 24, Math.min(0, d.base + e.clientX - d.x));
+    d.last = Math.max(-width - 24, Math.min(0, d.base + d.sign * (e.clientX - d.x)));
     setDx(d.last);
   };
   const onUp = () => {

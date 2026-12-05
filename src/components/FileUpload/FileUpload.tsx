@@ -50,7 +50,12 @@ export function FileUpload({
     const big = maxSize ? incoming.filter((f) => f.size > maxSize) : [];
     const ok = incoming.filter((f) => !big.includes(f));
     setRejected(big.map((f) => messages.fileTooLarge(f.name, formatBytes(maxSize ?? 0, locale))));
-    onChange(multiple ? [...files, ...ok] : ok.slice(0, 1));
+    // Ignora arquivos idênticos (mesmo nome, tamanho e data) já presentes ou repetidos no mesmo lote: a chave da lista depende disso.
+    const same = (a: File, b: File) => a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;
+    const fresh = ok.filter((f, i) => !files.some((g) => same(f, g)) && ok.findIndex((g) => same(f, g)) === i);
+    // Modo simples: sem arquivo aceito, mantém o atual em vez de apagá-lo.
+    if (!multiple && ok.length === 0) return;
+    onChange(multiple ? [...files, ...fresh] : ok.slice(0, 1));
   };
 
   return (

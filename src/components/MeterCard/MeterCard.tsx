@@ -107,7 +107,7 @@ export function MeterCard({
               aria-label={q.label}
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-valuenow={Math.round(q.pct)}
+              aria-valuenow={Math.min(100, Math.max(0, Math.round(q.pct)))}
             >
               <i style={{ width: `${Math.min(100, q.pct)}%` }} />
             </span>

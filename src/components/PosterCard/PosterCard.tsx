@@ -131,13 +131,16 @@ export function PosterCard({
   // Com ações, a classe do chamador vai para o invólucro, que contém o cartão e as ações lado a lado.
   const rootClass = actions ? base : cx(base, className);
   const watchedAttr = watched || undefined;
+  // Sem ações, os atributos repassados (id, data-*, aria-*, style, handlers) vão para o elemento principal.
+  // Com ações, vão para o invólucro (abaixo).
+  const mainRest = actions ? {} : rest;
   // Sem aria-label: o nome vem do texto visível (WCAG 2.5.3, rótulo no nome), e "assistido" entra oculto.
 
   let main: ReactNode;
   if (selectable) {
     // A caixa fica dentro do rótulo: clicar em qualquer parte marca, sem botão aninhado.
     main = (
-      <label data-slot="poster-card" className={rootClass} data-watched={watchedAttr}>
+      <label {...mainRest} data-slot="poster-card" className={rootClass} data-watched={watchedAttr}>
         <span className="sn-poster-card__check">
           <input
             className="sn-poster-card__input"
@@ -152,19 +155,26 @@ export function PosterCard({
     );
   } else if (href) {
     main = (
-      <a data-slot="poster-card" className={rootClass} href={href} data-watched={watchedAttr}>
+      <a {...mainRest} data-slot="poster-card" className={rootClass} href={href} data-watched={watchedAttr}>
         {content}
       </a>
     );
   } else if (onOpen) {
     main = (
-      <button data-slot="poster-card" className={rootClass} type="button" onClick={onOpen} data-watched={watchedAttr}>
+      <button
+        {...mainRest}
+        data-slot="poster-card"
+        className={rootClass}
+        type="button"
+        onClick={onOpen}
+        data-watched={watchedAttr}
+      >
         {content}
       </button>
     );
   } else {
     main = (
-      <div data-slot="poster-card" className={rootClass} data-watched={watchedAttr}>
+      <div {...mainRest} data-slot="poster-card" className={rootClass} data-watched={watchedAttr}>
         {content}
       </div>
     );

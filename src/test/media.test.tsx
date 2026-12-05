@@ -42,6 +42,47 @@ describe("MediaControls", () => {
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute("aria-busy", "true");
   });
+
+  it("arrastar o volume com mudo ligado desliga o mudo antes de enviar o volume", () => {
+    const calls: string[] = [];
+    const onVolumeChange = vi.fn((_v: number) => calls.push("volume"));
+    const onMuteToggle = vi.fn(() => calls.push("mute"));
+    render(
+      <MediaControls
+        status="paused"
+        title="Nightcall"
+        time={time}
+        onSeek={() => {}}
+        onPlayPause={() => {}}
+        volume={0.5}
+        onVolumeChange={onVolumeChange}
+        muted
+        onMuteToggle={onMuteToggle}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Volume"), { target: { value: "30" } });
+    expect(calls).toEqual(["mute", "volume"]);
+    expect(onVolumeChange).toHaveBeenCalledWith(0.3);
+  });
+
+  it("arrastar o volume até zero com mudo ligado não desliga o mudo", () => {
+    const onMuteToggle = vi.fn();
+    render(
+      <MediaControls
+        status="paused"
+        title="Nightcall"
+        time={time}
+        onSeek={() => {}}
+        onPlayPause={() => {}}
+        volume={0.5}
+        onVolumeChange={() => {}}
+        muted
+        onMuteToggle={onMuteToggle}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Volume"), { target: { value: "0" } });
+    expect(onMuteToggle).not.toHaveBeenCalled();
+  });
 });
 
 describe("Lyrics", () => {
@@ -96,5 +137,32 @@ describe("AudioClipPlayer", () => {
     fireEvent.click(button);
     expect(onRateChange).toHaveBeenCalledWith(0.75);
     expect(screen.getByRole("button", { name: /Velocidade: 0.75×/ })).toBeInTheDocument();
+  });
+  it("aplica a velocidade inicial ao <audio>, não só depois de um clique", () => {
+    const { container } = render(<AudioClipPlayer src="/frase.mp3" label="Frase" rates={[0.75, 1]} />);
+    expect(screen.getByRole("button", { name: /Velocidade: 0.75×/ })).toBeInTheDocument();
+    expect((container.querySelector("audio") as HTMLAudioElement).playbackRate).toBe(0.75);
+  });
+});
+
+describe("MediaControls repeat", () => {
+  it("anuncia um rótulo distinto para cada modo de repetição", () => {
+    const common = {
+      status: "paused" as const,
+      title: "Nightcall",
+      time,
+      onSeek: () => {},
+      onPlayPause: () => {},
+      onRepeatCycle: () => {},
+    };
+    const { rerender } = render(<MediaControls {...common} repeat="off" />);
+    expect(screen.getByRole("button", { name: "Repetir" })).toHaveAttribute("aria-pressed", "false");
+
+    rerender(<MediaControls {...common} repeat="all" />);
+    expect(screen.getByRole("button", { name: "Repetir tudo" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByRole("button", { name: "Repetir" })).toBeNull();
+
+    rerender(<MediaControls {...common} repeat="one" />);
+    expect(screen.getByRole("button", { name: "Repetir faixa" })).toHaveAttribute("aria-pressed", "true");
   });
 });
