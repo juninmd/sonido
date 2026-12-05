@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.30](https://github.com/juninmd/sonido/compare/v2.47.29...v2.47.30) (2026-12-05)
+
+
+### Bug Fixes
+
+* **video:** desliga o mudo ao subir o volume com mudo ligado ([#141](https://github.com/juninmd/sonido/issues/141)) ([d75a663](https://github.com/juninmd/sonido/commit/d75a6637bc5ea48865c53af6dfb987c7b7480260))
+
 ## [2.47.29](https://github.com/juninmd/sonido/compare/v2.47.28...v2.47.29) (2026-12-05)
 
 
