@@ -92,7 +92,7 @@ const RULES = [
       isCss
         ? []
         : [...src.matchAll(/<button\b((?:=>|[^>])*)>/g)]
-            .filter((m) => !/\btype=/.test(m[1]))
+            .filter((m) => !/(?<![-\w])type=/.test(m[1]))
             .map((m) => ({ index: m.index, message: '<button> sem type: use type="button" (ou o Button do Sonido).' })),
   },
   {
@@ -102,7 +102,7 @@ const RULES = [
       isCss
         ? []
         : [...src.matchAll(/<img\s((?:=>|[^>])*)>/g)]
-            .filter((m) => !/\balt=/.test(m[1]))
+            .filter((m) => !/(?<![-\w])alt=/.test(m[1]))
             .map((m) => ({ index: m.index, message: '<img> sem alt (use alt="" se for decorativa).' })),
   },
   {
@@ -112,7 +112,7 @@ const RULES = [
       isCss
         ? []
         : [...src.matchAll(/<(div|span|li)\b((?:=>|[^>])*)\bonClick=/g)]
-            .filter((m) => !/\brole=/.test(m[2]))
+            .filter((m) => !/(?<![-\w])role=/.test(m[2]))
             .map((m) => ({
               index: m.index,
               message: `<${m[1]} onClick> não é alcançável pelo teclado: use Button ou um elemento com role e tabIndex.`,
