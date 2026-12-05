@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.39](https://github.com/juninmd/sonido/compare/v2.47.38...v2.47.39) (2026-12-05)
+
+
+### Bug Fixes
+
+* **format:** formatBytes(Infinity) devolve ∞ em vez de 0 B ([#97](https://github.com/juninmd/sonido/issues/97)) ([89894e7](https://github.com/juninmd/sonido/commit/89894e787bacfedc31ebad6b5c57c9ce05b29f70))
+
 ## [2.47.38](https://github.com/juninmd/sonido/compare/v2.47.37...v2.47.38) (2026-12-05)
 
 
