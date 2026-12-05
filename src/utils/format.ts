@@ -8,6 +8,7 @@ const digitsFor = (v: number, i: number) => (v >= 100 || i === 0 ? 0 : v >= 10 ?
 
 /** 1536 → "1,5 KB". Base 1024; 1023,99 KB sobe para "1 MB" em vez de "1.024 KB". */
 export function formatBytes(bytes: number, locale = "pt-BR"): string {
+  if (bytes === Infinity) return "∞";
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
   let i = Math.min(Math.max(Math.floor(Math.log(bytes) / Math.log(1024)), 0), UNITS.length - 1);
   let v = bytes / 1024 ** i;
@@ -20,7 +21,7 @@ export function formatBytes(bytes: number, locale = "pt-BR"): string {
 
 /** Separa número e unidade ("12,4", "GB") para estilizar cada parte. */
 export function splitBytes(bytes: number, locale = "pt-BR"): [string, string] {
-  const [n, u] = formatBytes(bytes, locale).split(" ");
+  const [n, u = ""] = formatBytes(bytes, locale).split(" ");
   return [n, u];
 }
 
