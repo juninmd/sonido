@@ -40,8 +40,11 @@ export function crc16(payload: string): string {
 
 /** Monta o "Pix copia e cola". */
 export function pixPayload({ key, name, city, amount, txid = "***", message }: PixPayloadOptions): string {
-  const account =
-    field("00", "br.gov.bcb.pix") + field("01", ascii(key.trim())) + (message ? field("02", clean(message, 72)) : "");
+  // O campo 26 tem tamanho de 2 dígitos (máx. 99): sobra para a mensagem o que couber depois de GUI, chave e cabeçalho do 02.
+  const pixKey = ascii(key.trim());
+  const room = 99 - field("00", "br.gov.bcb.pix").length - field("01", pixKey).length - 4;
+  const msg = message ? clean(message, Math.max(0, Math.min(72, room))) : "";
+  const account = field("00", "br.gov.bcb.pix") + field("01", pixKey) + (msg ? field("02", msg) : "");
   const body =
     field("00", "01") +
     field("26", account) +

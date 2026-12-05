@@ -163,7 +163,9 @@ export function VideoControls({
       case "ArrowDown": {
         if (!onVolumeChange) return false;
         const delta = key === "ArrowUp" ? VOLUME_STEP : -VOLUME_STEP;
-        onVolumeChange(clamp(level + delta, 0, 1));
+        const next = clamp(level + delta, 0, 1);
+        if (muted && next > 0) onMuteToggle?.();
+        onVolumeChange(next);
         return true;
       }
       case "m":

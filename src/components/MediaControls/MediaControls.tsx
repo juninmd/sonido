@@ -225,7 +225,9 @@ export function MediaControls({
             <Button
               variant="ghost"
               size="icon"
-              aria-label={messages.repeat}
+              aria-label={
+                repeat === "all" ? messages.repeatAll : repeat === "one" ? messages.repeatOne : messages.repeat
+              }
               aria-pressed={repeat !== "off"}
               data-repeat={repeat}
               className="sn-media__toggle"
@@ -260,7 +262,12 @@ export function MediaControls({
                   value={Math.round((muted ? 0 : Math.max(0, Math.min(1, volume ?? 0))) * 100)}
                   aria-label={messages.volume}
                   style={{ "--sn-media-pct": `${muted ? 0 : Math.round((volume ?? 0) * 100)}%` } as CSSProperties}
-                  onChange={(event) => onVolumeChange(Number(event.target.value) / 100)}
+                  onChange={(event) => {
+                    const next = Number(event.target.value) / 100;
+                    // Mexer no volume com mudo ligado tira o mudo; arrastar até zero continua mudo.
+                    if (muted && next > 0) onMuteToggle?.();
+                    onVolumeChange(next);
+                  }}
                 />
               )}
             </div>

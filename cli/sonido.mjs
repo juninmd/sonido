@@ -56,8 +56,10 @@ function parse(argv) {
     else if (a === "--strict") opts.strict = true;
     else if (a === "--help" || a === "-h") opts.help = true;
     else if (a.startsWith("--")) {
-      const [k, v] = a.slice(2).split("=");
-      opts[k] = v ?? argv[++i];
+      const body = a.slice(2);
+      const eq = body.indexOf("=");
+      if (eq === -1) opts[body] = argv[++i];
+      else opts[body.slice(0, eq)] = body.slice(eq + 1);
     } else args.push(a);
   }
   return { cmd: args.shift(), args, opts };

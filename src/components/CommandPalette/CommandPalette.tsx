@@ -57,11 +57,13 @@ export function defaultCommandFilter(c: Command, query: string): boolean {
 /**
  * Pontua uma busca difusa: `null` se as letras não aparecem em ordem; senão a nota (maior = melhor)
  * e as posições encontradas, para destacar. Letras seguidas e início de palavra valem mais.
+ * As posições são em code points (como `Highlight` percorre o texto), não em unidades UTF-16:
+ * um emoji como "🚀" ocupa duas unidades e deslocaria o destaque.
  */
 export function fuzzyMatch(query: string, text: string): { score: number; indices: number[] } | null {
-  const q = foldText(query.trim());
-  if (!q) return { score: 0, indices: [] };
-  const t = foldText(text);
+  const q = [...foldText(query.trim())];
+  if (!q.length) return { score: 0, indices: [] };
+  const t = [...foldText(text)];
   const indices: number[] = [];
   let score = 0;
   let qi = 0;

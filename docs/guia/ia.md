@@ -40,7 +40,7 @@ claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp
 
 Todas as ferramentas anunciam `annotations` (`readOnlyHint`, `idempotentHint`). O servidor também expõe `prompts` prontos (`build-screen`, `setup-tailwind-v4`, `audit-accessibility`) e os recursos `sonido://guidelines`, `sonido://llms-full`, `sonido://tailwind`, `sonido://tokens`, `sonido://component/<Nome>` e `sonido://block/<bloco>`.
 
-O servidor não tem dependências e lê o `registry.json` e o `tailwind.css` que vêm no pacote, com 100% dos 270 componentes documentados por JSDoc e exemplos testados.
+O servidor não tem dependências e lê o `registry.json` e o `tailwind.css` que vêm no pacote, com 100% dos 271 componentes documentados por JSDoc e exemplos testados.
 
 ## llms.txt
 

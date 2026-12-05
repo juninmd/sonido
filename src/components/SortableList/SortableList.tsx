@@ -40,7 +40,12 @@ export function SortableList({ label, items, onReorder, onRemove, className, ...
           key={item.id}
           className={cx("sn-sortable__row", dragging === index && "sn-sortable__row--dragging")}
           draggable
-          onDragStart={() => setDragging(index)}
+          onDragStart={(event) => {
+            // Firefox só inicia o arraste se algum dado for gravado no dataTransfer.
+            event.dataTransfer.effectAllowed = "move";
+            event.dataTransfer.setData("text/plain", item.id);
+            setDragging(index);
+          }}
           onDragOver={(event) => event.preventDefault()}
           onDrop={() => drop(index)}
           onDragEnd={() => setDragging(null)}
