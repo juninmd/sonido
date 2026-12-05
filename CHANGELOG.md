@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.45](https://github.com/juninmd/sonido/compare/v2.47.44...v2.47.45) (2026-12-05)
+
+
+### Bug Fixes
+
+* **mcp:** validate_usage ignora texto de aspas e expressões ao checar props ([#144](https://github.com/juninmd/sonido/issues/144)) ([22f6dc0](https://github.com/juninmd/sonido/commit/22f6dc08e1ea17115f56b9ed3f7b6d812681cab6))
+
 ## [2.47.44](https://github.com/juninmd/sonido/compare/v2.47.43...v2.47.44) (2026-12-05)
 
 
