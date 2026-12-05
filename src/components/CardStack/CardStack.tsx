@@ -89,7 +89,8 @@ export function CardStack<T>({
   };
 
   const undo = () => {
-    if (!history.length) return;
+    // Durante a saída do cartão (`leaving`) o timeout ainda vai avançar a pilha: desfazer agora corrompe pos e histórico.
+    if (!history.length || leaving) return;
     const back = items[pos - 1];
     setHistory((h) => h.slice(0, -1));
     setPos((p) => p - 1);
@@ -201,7 +202,7 @@ export function CardStack<T>({
           type="button"
           className="sn-cardstack__btn sn-cardstack__btn--ghost"
           onClick={undo}
-          disabled={!history.length}
+          disabled={!history.length || leaving !== null}
         >
           {messages.undo}
         </button>

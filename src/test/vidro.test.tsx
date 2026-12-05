@@ -186,6 +186,47 @@ describe("CardStack", () => {
   });
 });
 
+describe("CardStack durante a animação", () => {
+  it("desfazer fica bloqueado enquanto o cartão sai (220ms) e não corrompe o histórico", () => {
+    vi.useFakeTimers();
+    render(
+      <CardStack
+        label="Álbuns"
+        items={["Vidro", "Coral", "Neve"]}
+        getLabel={(a) => a}
+        renderItem={(a) => <span>{a}</span>}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(screen.getByRole("article", { name: "Coral" })).toBeInTheDocument();
+
+    // Pular Coral: o cartão começa a sair. Durante a animação o desfazer não pode agir.
+    fireEvent.click(screen.getByRole("button", { name: "Pular" }));
+    const undo = screen.getByRole("button", { name: "Desfazer" });
+    expect(undo).toBeDisabled();
+    fireEvent.click(undo);
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+
+    // Pilha avançou uma vez por decisão, sem voltar: Neve é o topo, Vidro e Coral já foram decididos.
+    expect(screen.getByRole("article", { name: "Neve" })).toBeInTheDocument();
+    expect(screen.queryByRole("article", { name: "Coral" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Pular" }));
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(screen.getByText("Você viu todos os cartões.")).toBeInTheDocument();
+
+    // Desfazer depois da animação volta exatamente uma decisão (Neve).
+    fireEvent.click(screen.getByRole("button", { name: "Desfazer" }));
+    expect(screen.getByRole("article", { name: "Neve" })).toBeInTheDocument();
+  });
+});
+
 describe("WheelPicker", () => {
   function Demo() {
     const [v, setV] = useState(["21", "30"]);
