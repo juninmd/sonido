@@ -2,6 +2,15 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.34](https://github.com/juninmd/sonido/compare/v2.47.33...v2.47.34) (2026-12-05)
+
+
+### Bug Fixes
+
+* **br:** formatBrl(NaN) devolve R$ 0,00 em vez de R$ NaN ([#102](https://github.com/juninmd/sonido/issues/102)) ([3a1de56](https://github.com/juninmd/sonido/commit/3a1de5673ec77120f850b5fd7b673e8a6c8bcc4c))
+* **media:** arrastar o volume desliga o mudo ([#143](https://github.com/juninmd/sonido/issues/143)) ([4c65b51](https://github.com/juninmd/sonido/commit/4c65b5118be661b5146bf26c25c84c28c40ce039))
+* **table:** torna a área com rolagem focável e região nomeada ([#119](https://github.com/juninmd/sonido/issues/119)) ([7d2dc44](https://github.com/juninmd/sonido/commit/7d2dc44de755f795eaa2033e1edcb08f97b2969a))
+
 ## [2.47.33](https://github.com/juninmd/sonido/compare/v2.47.32...v2.47.33) (2026-12-05)
 
 
