@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.17](https://github.com/juninmd/sonido/compare/v2.47.16...v2.47.17) (2026-12-05)
+
+
+### Bug Fixes
+
+* **tooltip:** preserva aria-describedby do filho ao ligar a dica ([#121](https://github.com/juninmd/sonido/issues/121)) ([19a5db4](https://github.com/juninmd/sonido/commit/19a5db4b316a9901bef1d2ab5dda939aff67e0ec))
+
 ## [2.47.16](https://github.com/juninmd/sonido/compare/v2.47.15...v2.47.16) (2026-12-05)
 
 
