@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.24](https://github.com/juninmd/sonido/compare/v2.47.23...v2.47.24) (2026-12-05)
+
+
+### Bug Fixes
+
+* **word-wheel:** encadeia os handlers de teclado e ponteiro do consumidor ([#134](https://github.com/juninmd/sonido/issues/134)) ([c1608f8](https://github.com/juninmd/sonido/commit/c1608f885ff1aee983d8433a6c26ac35b623113d))
+
 ## [2.47.23](https://github.com/juninmd/sonido/compare/v2.47.22...v2.47.23) (2026-12-05)
 
 
