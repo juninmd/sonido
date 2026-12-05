@@ -10,7 +10,7 @@
 # Sonido
 
 **React design system with 8 distinct visual identities, per-theme buttons, and ready-made blocks.**<br />
-270 registry components (163 folders, 100% documented) · 121 tokens × 8 themes · 0 WCAG 2.2 AA violations (1440 checks) · 47.6 kB full CSS / 7.1 kB CSS + 4.7 kB JS for `Button` alone (gzip).
+271 registry components (164 folders, 100% documented) · 121 tokens × 8 themes · 0 WCAG 2.2 AA violations (1440 checks) · 47.6 kB full CSS / 7.1 kB CSS + 4.7 kB JS for `Button` alone (gzip).
 
 [![npm](https://img.shields.io/npm/v/@juninmd/sonido?style=flat-square&color=ff3d6e&label=npm)](https://www.npmjs.com/package/@juninmd/sonido)
 [![CI](https://img.shields.io/github/actions/workflow/status/juninmd/sonido/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/juninmd/sonido/actions/workflows/ci.yml)
@@ -33,10 +33,10 @@
 Scope stays focused: **lean React UI backed by real CSS tokens**. No runtime CSS-in-JS overhead and no mandatory utility-class framework.
 
 - 🎨 **8 themes with distinct identities.** `dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass`, and `aurora` each define their own surface textures, radii, blur (`--sn-blur`), and button palettes (`--sn-color-btn-*`).
-- 🧱 **9 ready-made blocks + 175 shadcn-compatible items.** `sonido create` and `sonido add` copy responsive screens (`Dashboard`, `Customers`, `CheckoutPix`, `Pricing`, `Settings`, `Login`, `AppShell`, `DataTableRecipe`, `NotFound`) and `data-slot` primitives straight into your app.
+- 🧱 **9 ready-made blocks + 176 shadcn-compatible items.** `sonido create` and `sonido add` copy responsive screens (`Dashboard`, `Customers`, `CheckoutPix`, `Pricing`, `Settings`, `Login`, `AppShell`, `DataTableRecipe`, `NotFound`) and `data-slot` primitives straight into your app.
 - ♿ **WCAG 2.2 AA audited by default.** 1440 `axe-core` checks across all 8 themes with zero violations ([report](docs/a11y.md)), RTL logical CSS properties, 44 px touch targets, and `@media (forced-colors: active)` support.
 - 📐 **Adaptive density & Tailwind v4.** Switch `data-density="compact|comfortable|spacious"` at runtime, import `@juninmd/sonido/tailwind.css` (`@layer`, `@theme inline`, `@custom-variant`, `@utility`), and rely on reduced-motion-safe `@starting-style` transitions.
-- 🤖 **Built for AI coding agents.** MCP server (`sonido-mcp` with `get_tailwind_setup`, `prompts`, and bilingual PT/EN search), decision-guide `llms.txt`, `175`-item shadcn registry, and `sonido lint`.
+- 🤖 **Built for AI coding agents.** MCP server (`sonido-mcp` with `get_tailwind_setup`, `prompts`, and bilingual PT/EN search), decision-guide `llms.txt`, `176`-item shadcn registry, and `sonido lint`.
 
 ## Tour
 
