@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.20](https://github.com/juninmd/sonido/compare/v2.47.19...v2.47.20) (2026-12-05)
+
+
+### Bug Fixes
+
+* **dashboard:** mostra a contagem real de pedidos em vez de 61 por pedido ([#124](https://github.com/juninmd/sonido/issues/124)) ([9fc8bc4](https://github.com/juninmd/sonido/commit/9fc8bc4bfc40836c39aa0a3dee88cfc096b5f4a5))
+
 ## [2.47.19](https://github.com/juninmd/sonido/compare/v2.47.18...v2.47.19) (2026-12-05)
 
 
