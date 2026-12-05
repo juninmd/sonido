@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.16](https://github.com/juninmd/sonido/compare/v2.47.15...v2.47.16) (2026-12-05)
+
+
+### Bug Fixes
+
+* **command-palette:** destaque da busca difusa alinhado com emoji no rótulo ([#120](https://github.com/juninmd/sonido/issues/120)) ([5324d75](https://github.com/juninmd/sonido/commit/5324d75383d1a25464cd4474a5aa92613d1d74ea))
+
 ## [2.47.15](https://github.com/juninmd/sonido/compare/v2.47.14...v2.47.15) (2026-12-04)
 
 
