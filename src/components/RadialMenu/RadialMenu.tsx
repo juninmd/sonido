@@ -41,6 +41,20 @@ export function RadialMenu({
   const label = labelProp ?? msg.quickActions;
   const [focus, setFocus] = useState(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const returnFocus = useRef<HTMLElement | null>(null);
+  // Guarda quem tinha o foco ao abrir e devolve ao fechar. Vem antes do foco dos nós: a ordem dos efeitos importa.
+  useEffect(() => {
+    if (open) {
+      const active = document.activeElement;
+      returnFocus.current = active instanceof HTMLElement ? active : null;
+    } else if (returnFocus.current) {
+      const el = returnFocus.current;
+      returnFocus.current = null;
+      // Só restaura se o foco caiu no body (o nó que tinha o foco saiu do DOM); não rouba foco de outro lugar.
+      const now = document.activeElement;
+      if (!now || now === document.body) el.focus();
+    }
+  }, [open]);
   useEffect(() => {
     if (open) refs.current[focus]?.focus();
   }, [open, focus]);
