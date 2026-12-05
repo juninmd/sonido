@@ -87,10 +87,44 @@ describe("VideoControls: volume e mudo", () => {
     );
     fireEvent.change(container.querySelector(".sn-video__vol") as HTMLElement, { target: { value: "40" } });
     expect(onVolumeChange).toHaveBeenCalledWith(0.4);
+    expect(onMuteToggle).toHaveBeenCalledOnce();
+    onMuteToggle.mockClear();
     const mute = screen.getByRole("button", { name: "Ativar som" });
     expect(mute).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(mute);
     expect(onMuteToggle).toHaveBeenCalledOnce();
+  });
+
+  it("mexer no slider com mudo ligado desliga o mudo antes de enviar o volume", () => {
+    const calls: string[] = [];
+    const onVolumeChange = vi.fn((_v: number) => calls.push("volume"));
+    const onMuteToggle = vi.fn(() => calls.push("mute"));
+    const { container } = render(
+      <VideoControls {...base({ volume: 0.5, onVolumeChange, muted: true, onMuteToggle })} />,
+    );
+    fireEvent.change(container.querySelector(".sn-video__vol") as HTMLElement, { target: { value: "30" } });
+    expect(calls).toEqual(["mute", "volume"]);
+  });
+
+  it("subir o volume com mudo ligado (seta para cima) desliga o mudo antes do volume", () => {
+    const calls: string[] = [];
+    const onVolumeChange = vi.fn((_v: number) => calls.push("volume"));
+    const onMuteToggle = vi.fn(() => calls.push("mute"));
+    render(<VideoControls {...base({ volume: 0.5, onVolumeChange, muted: true, onMuteToggle })} />);
+    fireEvent.keyDown(document.body, { key: "ArrowUp" });
+    expect(calls).toEqual(["mute", "volume"]);
+    expect(onVolumeChange.mock.calls[0]?.[0]).toBeCloseTo(0.1);
+  });
+
+  it("baixar ou manter zero com mudo ligado não desliga o mudo", () => {
+    const onVolumeChange = vi.fn();
+    const onMuteToggle = vi.fn();
+    const { container } = render(
+      <VideoControls {...base({ volume: 0.5, onVolumeChange, muted: true, onMuteToggle })} />,
+    );
+    fireEvent.keyDown(document.body, { key: "ArrowDown" });
+    fireEvent.change(container.querySelector(".sn-video__vol") as HTMLElement, { target: { value: "0" } });
+    expect(onMuteToggle).not.toHaveBeenCalled();
   });
 
   it("sem callbacks de volume o grupo não aparece", () => {

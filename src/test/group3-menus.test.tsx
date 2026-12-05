@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ContextMenu } from "../components/ContextMenu";
@@ -371,5 +372,32 @@ describe("Menu variant", () => {
     );
     expect(screen.getByRole("button", { name: "Ghost" })).toHaveClass("sn-menu__trigger--ghost");
     expect(screen.getByRole("button", { name: "Padrão" })).not.toHaveClass("sn-menu__trigger--ghost");
+  });
+});
+
+describe("NavigationMenu clique em área não focável", () => {
+  it("clicar em texto do painel não fecha o painel, que é focável", async () => {
+    const user = userEvent.setup();
+    render(
+      <NavigationMenu>
+        <NavigationMenu.List>
+          <NavigationMenu.Item value="produtos">
+            <NavigationMenu.Trigger>Produtos</NavigationMenu.Trigger>
+            <NavigationMenu.Content>
+              <NavigationMenu.Link href="#componentes">Componentes</NavigationMenu.Link>
+              <p>Descrição do painel</p>
+            </NavigationMenu.Content>
+          </NavigationMenu.Item>
+        </NavigationMenu.List>
+      </NavigationMenu>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Produtos" }));
+    const link = screen.getByRole("link", { name: "Componentes" });
+    link.focus();
+    const region = link.closest(".sn-navigation-menu__content") as HTMLElement;
+    expect(region).toHaveAttribute("tabindex", "-1");
+
+    await user.click(screen.getByText("Descrição do painel"));
+    expect(screen.getByRole("link", { name: "Componentes" })).toBeInTheDocument();
   });
 });
