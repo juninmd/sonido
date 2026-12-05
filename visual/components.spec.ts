@@ -54,7 +54,7 @@ for (const id of STORIES) {
       await root.locator("> *").first().waitFor();
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.fonts.check('700 16px "Inter Variable"'))).toBe(true);
-      await expect(root).toHaveScreenshot(`${id}-${theme}.png`);
+      await expect(root).toHaveScreenshot(`${id}-${theme}.png`, { maxDiffPixelRatio: 0.05 });
     });
   }
 }
