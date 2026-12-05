@@ -55,7 +55,7 @@ export function formatAge(date: Date | number | null | undefined, now: number = 
 
 /** Segundos → "4:05" ou "1:02:05". */
 export function formatElapsed(secs: number): string {
-  const s = Math.max(0, Math.floor(secs));
+  const s = Number.isFinite(secs) ? Math.max(0, Math.floor(secs)) : 0;
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
   const r = String(s % 60).padStart(2, "0");
