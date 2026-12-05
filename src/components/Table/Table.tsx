@@ -9,10 +9,20 @@ import "./Table.css";
  */
 export type TableProps = HTMLAttributes<HTMLTableElement>;
 
-/** Tabela. Os atributos vão para o `<table>`. */
+/**
+ * Tabela. Os atributos vão para o `<table>`. A área com rolagem recebe `role="region"` e foco
+ * (WCAG 2.1.1), com o mesmo `aria-label` da tabela, para que o teclado consiga rolar o conteúdo.
+ */
 function TableRoot({ className, ...rest }: TableProps) {
   return (
-    <div data-slot="table-container" className="sn-tbl-wrap">
+    <div
+      data-slot="table-container"
+      className="sn-tbl-wrap"
+      role="region"
+      aria-label={rest["aria-label"]}
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: região rolável precisa de foco para rolar com o teclado (WCAG 2.1.1)
+      tabIndex={0}
+    >
       <table data-slot="table" className={cx("sn-tbl", className)} {...rest} />
     </div>
   );

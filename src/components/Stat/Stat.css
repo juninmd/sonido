@@ -59,6 +59,10 @@
   color: var(--sn-color-danger);
   background: color-mix(in srgb, var(--sn-color-danger) 14%, transparent);
 }
+.sn-stat__delta--neutral {
+  color: var(--sn-color-text-dim);
+  background: color-mix(in srgb, var(--sn-color-text-dim) 14%, transparent);
+}
 .sn-stat__hint {
   font-size: var(--sn-text-xs);
   color: var(--sn-color-text-faint);

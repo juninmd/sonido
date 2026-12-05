@@ -183,6 +183,23 @@ describe("Table", () => {
     expect(screen.getByRole("columnheader", { name: "Produto" }).getAttribute("scope")).toBe("col");
   });
 
+  it("a área com rolagem é focável e tem papel de região com nome (WCAG 2.1.1)", () => {
+    const { container } = render(
+      <Table aria-label="Vendas do mês">
+        <TableBody>
+          <TableRow>
+            <TableCell>Boné</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    );
+    const wrap = container.querySelector('[data-slot="table-container"]');
+    expect(wrap?.getAttribute("tabindex")).toBe("0");
+    expect(wrap?.getAttribute("role")).toBe("region");
+    expect(wrap?.getAttribute("aria-label")).toBe("Vendas do mês");
+    expect(screen.getByRole("region", { name: "Vendas do mês" })).toBe(wrap);
+  });
+
   it("TableHead usa scope col por padrão e aceita override", () => {
     render(
       <table>

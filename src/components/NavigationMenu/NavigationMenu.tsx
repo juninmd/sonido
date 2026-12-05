@@ -212,6 +212,7 @@ function NavigationMenuPanel({ className, onKeyDown, onBlur, ...rest }: Navigati
       ref={ref}
       data-slot="navigation-menu-content"
       role="region"
+      tabIndex={-1}
       id={item.contentId}
       aria-labelledby={item.triggerId}
       {...rest}

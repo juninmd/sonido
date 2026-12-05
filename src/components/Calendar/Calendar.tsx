@@ -27,6 +27,12 @@ const addMonths = (d: Date, n: number) => {
 const same = (a: Date | null, b: Date) =>
   !!a && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 const key = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+const parseKey = (k: string) => {
+  const [y, m, d] = k.split("-").map(Number);
+  return new Date(y, m - 1, d);
+};
+/** Limite de busca por dia habilitado: cobre um ano de dias desabilitados seguidos. */
+const MAX_SPAN = 366;
 
 /** Calendário mensal acessível: setas, Home/End e PageUp/PageDown navegam. */
 export function Calendar({
@@ -75,23 +81,38 @@ export function Calendar({
     setFocus(d);
   };
 
-  const onKey = (e: KeyboardEvent) => {
-    const map: Record<string, () => Date> = {
-      ArrowLeft: () => addDays(focus, -1),
-      ArrowRight: () => addDays(focus, 1),
-      ArrowUp: () => addDays(focus, -7),
-      ArrowDown: () => addDays(focus, 7),
-      Home: () => addDays(focus, -((focus.getDay() - weekStartsOn + 7) % 7)),
-      End: () => addDays(focus, 6 - ((focus.getDay() - weekStartsOn + 7) % 7)),
-      PageUp: () => addMonths(focus, e.shiftKey ? -12 : -1),
-      PageDown: () => addMonths(focus, e.shiftKey ? 12 : 1),
+  // Procura o dia habilitado a partir de `from`, andando `dir` dias, até `span` dias. Sem nenhum, o foco não sai.
+  const seek = (from: Date, dir: 1 | -1, span: number) => {
+    for (let i = 0; i <= span; i++) {
+      const d = addDays(from, dir * i);
+      if (!off(d)) return d;
+    }
+    return null;
+  };
+
+  const onKey = (e: KeyboardEvent<HTMLTableElement>) => {
+    // A base é o dia que tem o foco de fato, que pode ser diferente de `focus` após um Tab.
+    const cur = (e.target as HTMLElement).dataset.day;
+    const from = cur ? parseKey(cur) : focus;
+    const wk = (from.getDay() - weekStartsOn + 7) % 7;
+    const moves: Record<string, [Date, 1 | -1, number]> = {
+      ArrowLeft: [addDays(from, -1), -1, MAX_SPAN],
+      ArrowRight: [addDays(from, 1), 1, MAX_SPAN],
+      ArrowUp: [addDays(from, -7), -1, MAX_SPAN],
+      ArrowDown: [addDays(from, 7), 1, MAX_SPAN],
+      Home: [addDays(from, -wk), 1, 6],
+      End: [addDays(from, 6 - wk), -1, 6],
+      PageUp: [addMonths(from, e.shiftKey ? -12 : -1), -1, MAX_SPAN],
+      PageDown: [addMonths(from, e.shiftKey ? 12 : 1), 1, MAX_SPAN],
     };
     const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
     const k = rtl && e.key === "ArrowLeft" ? "ArrowRight" : rtl && e.key === "ArrowRight" ? "ArrowLeft" : e.key;
-    if (map[k]) {
-      e.preventDefault();
-      go(map[k]());
-    }
+    const move = moves[k];
+    if (!move) return;
+    e.preventDefault();
+    const [target, dir, span] = move;
+    const next = seek(target, dir, span);
+    if (next) go(next);
   };
 
   return (

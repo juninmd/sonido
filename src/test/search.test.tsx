@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { type Command, CommandPalette, defaultCommandFilter, OmniSearch, Select, TextField } from "..";
+import { type Command, CommandPalette, defaultCommandFilter, fuzzyMatch, OmniSearch, Select, TextField } from "..";
 
 beforeAll(() => {
   // jsdom não implementa <dialog>.showModal.
@@ -54,6 +54,14 @@ describe("CommandPalette", () => {
     expect(selected()?.textContent).toBe("B");
     fireEvent.keyDown(box, { key: "ArrowDown" });
     expect(selected()?.textContent).toBe("A");
+  });
+
+  it("destaca as letras certas quando o rótulo tem emoji (UTF-16 x code points)", () => {
+    expect(fuzzyMatch("dep", "🚀 Deploy")).toEqual({ score: expect.any(Number), indices: [2, 3, 4] });
+    render(<CommandPalette open onClose={() => {}} commands={[cmd("d", "🚀 Deploy")]} />);
+    type("dep");
+    const marked = Array.from(document.querySelectorAll("mark")).map((m) => m.textContent);
+    expect(marked).toEqual(["Dep"]);
   });
 });
 

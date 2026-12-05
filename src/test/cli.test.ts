@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
+import { lintSource } from "../../cli/lint.mjs";
 import { buildDtcg, buildTailwind, parseThemes } from "../../scripts/build-tokens.mjs";
 
 const ROOT = join(import.meta.dirname, "../..");
@@ -144,5 +145,18 @@ describe("CLI sonido", () => {
     for (const r of ratios) expect(r).toBeGreaterThanOrEqual(4.5);
     expect(JSON.parse(run(ROOT, "tokens").stdout).light.color.accent.$value).toBe("#c2255c");
     expect(run(ROOT, "tokens", "--format", "tailwind").stdout).toContain("@theme inline");
+  });
+});
+
+describe("lint de UI", () => {
+  const rules = (src: string) => lintSource(src, "x.tsx").map((f) => f.rule);
+
+  it("exige type, alt e role só nos atributos reais, não em data-type, data-alt ou data-role", () => {
+    expect(rules('const A = () => <button data-type="x">ok</button>;')).toContain("button-type");
+    expect(rules('const A = () => <img data-alt="foto" src="a.png" />;')).toContain("img-alt");
+    expect(rules('const A = () => <div data-role="x" onClick={() => 1}>c</div>;')).toContain("click-div");
+    expect(rules('const A = () => <button type="button">ok</button>;')).not.toContain("button-type");
+    expect(rules('const A = () => <img alt="" src="a.png" />;')).not.toContain("img-alt");
+    expect(rules('const A = () => <div role="button" onClick={() => 1}>c</div>;')).not.toContain("click-div");
   });
 });

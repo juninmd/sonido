@@ -1,4 +1,4 @@
-import { type HTMLAttributes, type ReactNode, useRef, useState } from "react";
+import { type HTMLAttributes, type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { Button } from "../Button";
 import { useSonido } from "../SonidoProvider";
@@ -40,10 +40,16 @@ export function AudioClipPlayer({
   const list = rates.length ? rates : [1];
   const rate = list[index % list.length] as number;
 
+  // Aplica a velocidade atual ao <audio> na montagem e ao trocar de rate.
+  // `src` fica nas dependências: trocar o src recarrega o elemento, que volta a 1×.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: src é gatilho de reaplicação, não entra no corpo
+  useEffect(() => {
+    if (audio.current) audio.current.playbackRate = rate;
+  }, [rate, src]);
+
   const cycle = () => {
     const next = list[(index + 1) % list.length] as number;
     setIndex((i) => (i + 1) % list.length);
-    if (audio.current) audio.current.playbackRate = next;
     onRateChange?.(next);
   };
 

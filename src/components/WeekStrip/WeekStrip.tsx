@@ -49,6 +49,8 @@ export function WeekStrip({
   todayLabel: todayLabelProp,
   dayLabel,
   className,
+  style,
+  onKeyDown: onKeyDownProp,
   ...rest
 }: WeekStripProps) {
   const { locale: ctxLocale, messages } = useSonido();
@@ -67,7 +69,9 @@ export function WeekStrip({
       cells.findIndex((c) => c.isToday),
     );
 
-  const onKeyDown = (e: KeyboardEvent) => {
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    onKeyDownProp?.(e);
+    if (e.defaultPrevented) return;
     const next = rovingIndex(e.key, stop, cells.length);
     if (next === null) return;
     e.preventDefault();
@@ -82,7 +86,7 @@ export function WeekStrip({
       role="group"
       aria-label={label}
       className={cx("sn-week", className)}
-      style={{ "--sn-week-days": Math.max(1, cells.length) } as CSSProperties}
+      style={{ ...style, "--sn-week-days": Math.max(1, cells.length) } as CSSProperties}
       onKeyDown={onKeyDown}
     >
       {cells.map((c, i) => {

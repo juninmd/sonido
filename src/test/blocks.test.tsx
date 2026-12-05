@@ -189,3 +189,53 @@ describe("blocos", () => {
     expect(screen.getByText("Nenhum pedido nesta semana")).toBeInTheDocument();
   });
 });
+
+describe("Checkout Pix: confirmação do pagamento", () => {
+  function goToPix(props: Parameters<typeof CheckoutPix>[0]) {
+    render(<CheckoutPix {...props} />);
+    fireEvent.change(screen.getByLabelText("Nome completo"), { target: { value: "Ana Souza" } });
+    fireEvent.change(screen.getByLabelText("CPF"), { target: { value: "12345678909" } });
+    fireEvent.click(screen.getByRole("button", { name: "Continuar para o Pix" }));
+  }
+
+  it("com onConfirm, só mostra o sucesso depois de true", async () => {
+    let resolve: (v: boolean) => void = () => {};
+    const onConfirm = vi.fn(() => new Promise<boolean>((r) => (resolve = r)));
+    const onPaid = vi.fn();
+    goToPix({ onConfirm, onPaid });
+    fireEvent.click(screen.getByRole("button", { name: "Já paguei" }));
+    expect(screen.getByText("Aguardando confirmação")).toBeInTheDocument();
+    expect(screen.queryByText("Pagamento confirmado")).not.toBeInTheDocument();
+    expect(onPaid).not.toHaveBeenCalled();
+    resolve(true);
+    expect(await screen.findByText("Pagamento confirmado")).toBeInTheDocument();
+    expect(onConfirm).toHaveBeenCalledWith({ name: "Ana Souza", cpf: "12345678909" });
+    expect(onPaid).toHaveBeenCalledWith({ name: "Ana Souza", cpf: "12345678909" });
+  });
+
+  it("com onConfirm que responde false, não mostra sucesso e avisa", async () => {
+    const onPaid = vi.fn();
+    goToPix({ onConfirm: () => false, onPaid });
+    fireEvent.click(screen.getByRole("button", { name: "Já paguei" }));
+    expect(await screen.findByText("Ainda não recebemos o Pix")).toBeInTheDocument();
+    expect(screen.queryByText("Pagamento confirmado")).not.toBeInTheDocument();
+    expect(onPaid).not.toHaveBeenCalled();
+  });
+
+  it("com onConfirm que falha, não mostra sucesso", async () => {
+    goToPix({
+      onConfirm: () => {
+        throw new Error("offline");
+      },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Já paguei" }));
+    expect(await screen.findByText("Não conseguimos verificar agora")).toBeInTheDocument();
+    expect(screen.queryByText("Pagamento confirmado")).not.toBeInTheDocument();
+  });
+
+  it("sem onConfirm, mantém o comportamento anterior (confirma no clique)", () => {
+    goToPix({});
+    fireEvent.click(screen.getByRole("button", { name: "Já paguei" }));
+    expect(screen.getByText("Pagamento confirmado")).toBeInTheDocument();
+  });
+});

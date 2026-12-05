@@ -6,6 +6,10 @@
   border-radius: var(--sn-radius);
   background: var(--sn-color-surface);
 }
+.sn-tbl-wrap:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
 .sn-tbl {
   width: 100%;
   border-collapse: collapse;

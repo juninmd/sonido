@@ -10,7 +10,7 @@
 # Sonido
 
 **Design system React com 8 identidades visuais, botões por tema e blocos prontos.**<br />
-270 componentes no registry (163 pastas, 100% documentados) · 121 tokens × 8 temas · 0 violações WCAG 2.2 AA (1440 checks) · 47,6 kB CSS completo / 7,1 kB CSS + 4,7 kB JS só do `Button` (gzip).
+271 componentes no registry (164 pastas, 100% documentados) · 121 tokens × 8 temas · 0 violações WCAG 2.2 AA (1440 checks) · 47,6 kB CSS completo / 7,1 kB CSS + 4,7 kB JS só do `Button` (gzip).
 
 [![npm](https://img.shields.io/npm/v/@juninmd/sonido?style=flat-square&color=ff3d6e&label=npm)](https://www.npmjs.com/package/@juninmd/sonido)
 [![CI](https://img.shields.io/github/actions/workflow/status/juninmd/sonido/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/juninmd/sonido/actions/workflows/ci.yml)
@@ -33,10 +33,10 @@
 O escopo é direto: **UI React enxuta com tokens CSS reais**. Sem engine CSS-in-JS em runtime e sem classes utilitárias obrigatórias.
 
 - 🎨 **8 temas com identidade distinta.** `dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass` e `aurora` controlam superfície, raio, desfoque (`--sn-blur`) e cores de botões (`--sn-color-btn-*`).
-- 🧱 **9 blocos prontos + 175 itens compatíveis com shadcn.** `sonido create` e `sonido add` copiam telas completas (`Dashboard`, `Customers`, `CheckoutPix`, `Pricing`, `Settings`, `Login`, `AppShell`, `DataTableRecipe`, `NotFound`) e primitivos `data-slot` direto para o seu projeto.
+- 🧱 **9 blocos prontos + 176 itens compatíveis com shadcn.** `sonido create` e `sonido add` copiam telas completas (`Dashboard`, `Customers`, `CheckoutPix`, `Pricing`, `Settings`, `Login`, `AppShell`, `DataTableRecipe`, `NotFound`) e primitivos `data-slot` direto para o seu projeto.
 - ♿ **WCAG 2.2 AA verificado por construção.** 1440 verificações `axe-core` nos 8 temas sem violações ([relatório](docs/a11y.md)), propriedades lógicas RTL, alvos de 44 px no toque e `@media (forced-colors: active)` em alto contraste.
 - 📐 **Densidade adaptativa e Tailwind v4.** Alterne `data-density="compact|comfortable|spacious"` em runtime, use `@import "@juninmd/sonido/tailwind.css"` (`@layer`, `@theme inline`, `@custom-variant`, `@utility`) e animações `@starting-style` sob `prefers-reduced-motion: no-preference`.
-- 🤖 **Pronto para agentes de IA.** Servidor MCP (`sonido-mcp` com `get_tailwind_setup`, `prompts` e busca bilíngue PT/EN), `llms.txt` com guia de escolha, registry shadcn (`175` itens) e `sonido lint`.
+- 🤖 **Pronto para agentes de IA.** Servidor MCP (`sonido-mcp` com `get_tailwind_setup`, `prompts` e busca bilíngue PT/EN), `llms.txt` com guia de escolha, registry shadcn (`176` itens) e `sonido lint`.
 
 ## Tour
 

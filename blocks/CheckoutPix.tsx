@@ -15,9 +15,19 @@ export interface CheckoutPixProps {
   pixKey?: string;
   merchant?: string;
   city?: string;
-  /** Chamado quando o cliente confirma que pagou. */
+  /**
+   * Verifica se o Pix chegou (ex.: consulta o seu backend) quando o cliente toca em "Já paguei".
+   * Enquanto responde, o bloco mostra "Aguardando confirmação". Só `true` mostra o sucesso e chama `onPaid`;
+   * `false` ou erro mantêm o cliente na cobrança com um aviso.
+   * Sem esta prop o bloco não consegue verificar nada: "Já paguei" confirma direto (comportamento anterior),
+   * e a confirmação depende só do clique. Passe `onConfirm` em produção.
+   */
+  onConfirm?: (customer: { name: string; cpf: string }) => boolean | Promise<boolean>;
+  /** Chamado quando o pagamento é confirmado. Com `onConfirm`, só depois de `true`. */
   onPaid?: (customer: { name: string; cpf: string }) => void;
 }
+
+type PixCheck = "idle" | "verifying" | "pending" | "error";
 
 const ITEMS: CheckoutItem[] = [
   { name: "Camiseta Sonido", price: 89.9, qty: 2 },
@@ -31,12 +41,14 @@ export function CheckoutPix({
   pixKey = "contato@sonido.dev",
   merchant = "Loja Sonido",
   city = "Sao Paulo",
+  onConfirm,
   onPaid,
 }: CheckoutPixProps) {
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
   const [cpf, setCpf] = useState("");
   const [touched, setTouched] = useState(false);
+  const [check, setCheck] = useState<PixCheck>("idle");
   const total = items.reduce((s, i) => s + i.price * (i.qty ?? 1), 0);
   const nameError = touched && name.trim().length < 3 ? "Digite seu nome completo." : undefined;
   const cpfError = touched && !isValidCpf(cpf) ? "CPF inválido." : undefined;
@@ -44,6 +56,30 @@ export function CheckoutPix({
   function next() {
     setTouched(true);
     if (name.trim().length >= 3 && isValidCpf(cpf)) setStep(1);
+  }
+
+  async function confirmPayment() {
+    const customer = { name, cpf };
+    if (!onConfirm) {
+      setStep(2);
+      onPaid?.(customer);
+      return;
+    }
+    setCheck("verifying");
+    let paid = false;
+    let failed = false;
+    try {
+      paid = await onConfirm(customer);
+    } catch {
+      failed = true;
+    }
+    if (paid) {
+      setCheck("idle");
+      setStep(2);
+      onPaid?.(customer);
+    } else {
+      setCheck(failed ? "error" : "pending");
+    }
   }
 
   return (
@@ -81,19 +117,32 @@ export function CheckoutPix({
                 Pague no app do seu banco com o QR ou o copia e cola. A confirmação chega em segundos.
               </Alert>
               <div className="sn-blk-row">
-                <Button variant="ghost" onClick={() => setStep(0)}>
+                <Button variant="ghost" onClick={() => setStep(0)} disabled={check === "verifying"}>
                   Voltar
                 </Button>
                 <Button
                   iconStart={<Icon name="check" size={16} />}
-                  onClick={() => {
-                    setStep(2);
-                    onPaid?.({ name, cpf });
-                  }}
+                  loading={check === "verifying"}
+                  onClick={confirmPayment}
                 >
                   Já paguei
                 </Button>
               </div>
+              {check === "verifying" && (
+                <Alert tone="info" title="Aguardando confirmação">
+                  Estamos verificando se o Pix chegou. Não precisa pagar de novo.
+                </Alert>
+              )}
+              {check === "pending" && (
+                <Alert tone="warning" title="Ainda não recebemos o Pix">
+                  Se você já pagou, aguarde alguns instantes e toque em "Já paguei" de novo.
+                </Alert>
+              )}
+              {check === "error" && (
+                <Alert tone="danger" title="Não conseguimos verificar agora">
+                  Tente de novo em instantes.
+                </Alert>
+              )}
             </div>
           )}
           {step === 2 && (

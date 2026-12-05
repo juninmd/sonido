@@ -194,7 +194,7 @@ for (const [mode, outName, shots] of [
         <p class="sub">Design system React com 8 temas distintos, botões por tema, camadas CSS e blocos prontos.</p>
         <div class="cmd">$ npx @juninmd/sonido create meu-app</div>
         <div class="chips">
-          <span class="chip">270 componentes no registry</span>
+          <span class="chip">271 componentes no registry</span>
           <span class="chip">8 temas</span>
           <span class="chip">WCAG 2.2 AA · 0 violações</span>
         </div>
