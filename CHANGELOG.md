@@ -2,6 +2,41 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.20](https://github.com/juninmd/sonido/compare/v2.47.19...v2.47.20) (2026-12-05)
+
+
+### Bug Fixes
+
+* **dashboard:** mostra a contagem real de pedidos em vez de 61 por pedido ([#124](https://github.com/juninmd/sonido/issues/124)) ([9fc8bc4](https://github.com/juninmd/sonido/commit/9fc8bc4bfc40836c39aa0a3dee88cfc096b5f4a5))
+
+## [2.47.19](https://github.com/juninmd/sonido/compare/v2.47.18...v2.47.19) (2026-12-05)
+
+
+### Bug Fixes
+
+* **search-field:** devolve o foco ao campo ao limpar ([#123](https://github.com/juninmd/sonido/issues/123)) ([260e9aa](https://github.com/juninmd/sonido/commit/260e9aa542aab07e8bbf68e347481f670d24719b))
+
+## [2.47.18](https://github.com/juninmd/sonido/compare/v2.47.17...v2.47.18) (2026-12-05)
+
+
+### Bug Fixes
+
+* **speech-bubble:** mescla o style do consumidor com o maxWidth ([#122](https://github.com/juninmd/sonido/issues/122)) ([81c2959](https://github.com/juninmd/sonido/commit/81c29594c44dd6ccf9888d971744341667a1aa11))
+
+## [2.47.17](https://github.com/juninmd/sonido/compare/v2.47.16...v2.47.17) (2026-12-05)
+
+
+### Bug Fixes
+
+* **tooltip:** preserva aria-describedby do filho ao ligar a dica ([#121](https://github.com/juninmd/sonido/issues/121)) ([19a5db4](https://github.com/juninmd/sonido/commit/19a5db4b316a9901bef1d2ab5dda939aff67e0ec))
+
+## [2.47.16](https://github.com/juninmd/sonido/compare/v2.47.15...v2.47.16) (2026-12-05)
+
+
+### Bug Fixes
+
+* **command-palette:** destaque da busca difusa alinhado com emoji no rótulo ([#120](https://github.com/juninmd/sonido/issues/120)) ([5324d75](https://github.com/juninmd/sonido/commit/5324d75383d1a25464cd4474a5aa92613d1d74ea))
+
 ## [2.47.15](https://github.com/juninmd/sonido/compare/v2.47.14...v2.47.15) (2026-12-04)
 
 

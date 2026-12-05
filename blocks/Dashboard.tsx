@@ -35,6 +35,8 @@ export interface DashboardProps {
    */
   nav?: boolean;
   orders?: Order[];
+  /** Total de pedidos do indicador, quando a lista traz só a primeira página. Padrão: `orders.length`. */
+  orderCount?: number;
   /** Vendas dos últimos 7 dias, em reais. */
   week?: { label: string; value: number }[];
   /**
@@ -106,6 +108,7 @@ const DAY_NAMES: Record<string, string> = {
 export function Dashboard({
   brand = "Loja Sonido",
   orders = ORDERS,
+  orderCount,
   week = WEEK,
   previousWeek,
   status = "ready",
@@ -188,7 +191,7 @@ export function Dashboard({
             <dl className="sn-blk-facts">
               <div>
                 <dt>Pedidos</dt>
-                <dd>{orders.length * 61}</dd>
+                <dd>{orderCount ?? orders.length}</dd>
               </div>
               <div>
                 <dt>Ticket médio</dt>

@@ -15,7 +15,9 @@ export function Tooltip({ content, children, side = "top", className, ...rest }:
   const id = useId();
   return (
     <span data-slot="tooltip" {...rest} className={cx("sn-tooltip", `sn-tooltip--${side}`, className)}>
-      {cloneElement(children, { "aria-describedby": id })}
+      {cloneElement(children, {
+        "aria-describedby": [children.props["aria-describedby"], id].filter(Boolean).join(" "),
+      })}
       <span role="tooltip" id={id} className="sn-tooltip__bubble">
         {content}
       </span>
