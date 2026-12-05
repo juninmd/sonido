@@ -371,7 +371,7 @@ const TOOLS = [
     run: async ({ accent, mode = "dark", name = "minha-marca" }) => {
       if (!/^#?(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(accent)))
         throw new Error(`accent deve ser cor hex de 3 ou 6 dígitos, ex.: #0ea5e9. Recebido: "${accent}".`);
-      const { createTheme, themeToCss, contrastRatio } = await import(themeLib);
+      const { createTheme, themeToCss, contrastRatio } = await import(pathToFileURL(themeLib).href);
       const v = createTheme({ accent, mode });
       const r = (a, b) => contrastRatio(v[a], v[b]).toFixed(1);
       return `${themeToCss(v, `:root[data-theme="${name}"]`)}\n\n/* contraste: texto ${r("--sn-color-text", "--sn-color-surface")}:1, sobre ação ${r("--sn-color-on-accent", "--sn-color-accent")}:1, ação ${r("--sn-color-accent", "--sn-color-surface")}:1 */`;
