@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.18](https://github.com/juninmd/sonido/compare/v2.47.17...v2.47.18) (2026-12-05)
+
+
+### Bug Fixes
+
+* **speech-bubble:** mescla o style do consumidor com o maxWidth ([#122](https://github.com/juninmd/sonido/issues/122)) ([81c2959](https://github.com/juninmd/sonido/commit/81c29594c44dd6ccf9888d971744341667a1aa11))
+
 ## [2.47.17](https://github.com/juninmd/sonido/compare/v2.47.16...v2.47.17) (2026-12-05)
 
 
