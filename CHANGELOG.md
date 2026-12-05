@@ -2,6 +2,15 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.32](https://github.com/juninmd/sonido/compare/v2.47.31...v2.47.32) (2026-12-05)
+
+
+### Bug Fixes
+
+* **blackhole:** anuncia só o valor final da contagem ([#150](https://github.com/juninmd/sonido/issues/150)) ([71521f2](https://github.com/juninmd/sonido/commit/71521f2e9c9450654fa5ad7984a78b556004b212))
+* **lens:** aplica inert por atributo para funcionar no React 18 ([#145](https://github.com/juninmd/sonido/issues/145)) ([58a7a1c](https://github.com/juninmd/sonido/commit/58a7a1c122626e487940b6d0c8e17eb115976d38))
+* **tokens:** aplica o tema escuro também em .sn-theme-dark ([#146](https://github.com/juninmd/sonido/issues/146)) ([735f125](https://github.com/juninmd/sonido/commit/735f12595fde6d62c6f898041eda696416cde46e))
+
 ## [2.47.31](https://github.com/juninmd/sonido/compare/v2.47.30...v2.47.31) (2026-12-05)
 
 
