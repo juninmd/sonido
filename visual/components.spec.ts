@@ -32,6 +32,12 @@ const STORIES = [
   "superfícies-card",
   "navegação-sidebar",
   "formulários-form",
+  "exibição-codeblock",
+  "formulários-textarea",
+  "formulários-taginput",
+  "formulários-colorpicker",
+  "assistente-toolcallcard",
+  "assistente-messageactions",
 ];
 const THEMES = ["dark", "light"];
 
@@ -80,6 +86,14 @@ for (const id of RTL) {
     await expect(root).toHaveScreenshot(`${id}-rtl.png`);
   });
 }
+
+test("ColorPicker aberto · dark", async ({ page }) => {
+  await page.goto(`/iframe.html?id=${encodeURIComponent("formulários-colorpicker")}--exemplo&viewMode=story`);
+  await page.getByRole("button", { name: /Cor do agente/ }).click();
+  await expect(page.getByRole("dialog", { name: "Cor do agente" })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page).toHaveScreenshot("colorpicker-open-dark.png");
+});
 
 test("DatePicker aberto · dark", async ({ page }) => {
   await page.goto(`/iframe.html?id=${encodeURIComponent("formulários-datepicker")}--exemplo&viewMode=story`);
