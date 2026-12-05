@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.46](https://github.com/juninmd/sonido/compare/v2.47.45...v2.47.46) (2026-12-05)
+
+
+### Bug Fixes
+
+* **blocks:** variação do painel vem dos dados e erro sem horário fixo ([#154](https://github.com/juninmd/sonido/issues/154)) ([b523fa0](https://github.com/juninmd/sonido/commit/b523fa0ea0692fc3bf0486616e77cdbc7b53fa63))
+
 ## [2.47.45](https://github.com/juninmd/sonido/compare/v2.47.44...v2.47.45) (2026-12-05)
 
 
