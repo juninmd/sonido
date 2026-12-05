@@ -2,6 +2,32 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.25](https://github.com/juninmd/sonido/compare/v2.47.24...v2.47.25) (2026-12-05)
+
+
+### Bug Fixes
+
+* **theme:** ensureContrast escolhe preto ou branco pelo contraste real ([2665665](https://github.com/juninmd/sonido/commit/2665665742791b9ab9af7444cad391771d8841d6))
+
+## [2.47.24](https://github.com/juninmd/sonido/compare/v2.47.23...v2.47.24) (2026-12-05)
+
+
+### Bug Fixes
+
+* **word-wheel:** encadeia os handlers de teclado e ponteiro do consumidor ([#134](https://github.com/juninmd/sonido/issues/134)) ([c1608f8](https://github.com/juninmd/sonido/commit/c1608f885ff1aee983d8433a6c26ac35b623113d))
+
+## [2.47.23](https://github.com/juninmd/sonido/compare/v2.47.22...v2.47.23) (2026-12-05)
+
+
+### Bug Fixes
+
+* **drawer:** arrastar pela alça funciona, sem perder o clique para trocar a parada ([#130](https://github.com/juninmd/sonido/issues/130)) ([1c94e72](https://github.com/juninmd/sonido/commit/1c94e723fa56b49bd66925973113296d817f2918))
+* **lint:** atributos type, alt e role não casam data-type, data-alt ou data-role ([#152](https://github.com/juninmd/sonido/issues/152)) ([f253818](https://github.com/juninmd/sonido/commit/f253818a5a71bb957d554d0eaa800c3b0e07fd32))
+* **radial-clock:** anuncia a hora ativa ao navegar com as setas ([#153](https://github.com/juninmd/sonido/issues/153)) ([193705d](https://github.com/juninmd/sonido/commit/193705d3a02875fecb7ed76072daa29e7b99ab6a))
+* **sub-tabs:** encadeia o onKeyDown do consumidor ([#133](https://github.com/juninmd/sonido/issues/133)) ([54c5a48](https://github.com/juninmd/sonido/commit/54c5a48ef6a54a00fc9bcbbb3145c094121ed046))
+* **text-field:** preserva aria-describedby e aria-invalid do consumidor ([#131](https://github.com/juninmd/sonido/issues/131)) ([af8b1fe](https://github.com/juninmd/sonido/commit/af8b1fee3a2f883c78398d9fc781369021a911aa))
+* **wordwheel:** dados novos são comparados por conteúdo, não por identidade ([#155](https://github.com/juninmd/sonido/issues/155)) ([381b407](https://github.com/juninmd/sonido/commit/381b4070b31d605121e57b9d47ce072876003255))
+
 ## [2.47.22](https://github.com/juninmd/sonido/compare/v2.47.21...v2.47.22) (2026-12-05)
 
 
