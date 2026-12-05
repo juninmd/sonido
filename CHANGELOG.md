@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.44](https://github.com/juninmd/sonido/compare/v2.47.43...v2.47.44) (2026-12-05)
+
+
+### Bug Fixes
+
+* **mcp:** create_theme valida accent como hex de 3 ou 6 dígitos ([#140](https://github.com/juninmd/sonido/issues/140)) ([d1c426f](https://github.com/juninmd/sonido/commit/d1c426fbcbc677a4dbb34eb7beddbacc11b78486))
+
 ## [2.47.43](https://github.com/juninmd/sonido/compare/v2.47.42...v2.47.43) (2026-12-05)
 
 
