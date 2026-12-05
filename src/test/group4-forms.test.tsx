@@ -245,7 +245,7 @@ function Range({ initial, onChange }: { initial: number[]; onChange?: (v: number
       max={100}
       step={5}
       value={value}
-      format={(n) => "R$ " + n}
+      format={(n) => `R$ ${n}`}
       onChange={(v) => {
         setValue(v);
         onChange?.(v);

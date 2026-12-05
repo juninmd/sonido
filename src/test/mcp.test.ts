@@ -173,4 +173,18 @@ describe("servidor MCP", () => {
       expect(r[5].result.isError).toBeUndefined();
     });
   }, 180_000);
+
+  it("get_tokens recusa tema inexistente em vez de cair nos tokens do dark", async () => {
+    const r = await rpc([
+      call(1, "get_tokens", { theme: "nao-existe" }),
+      call(2, "get_tokens", { theme: "dark", filter: "--sn-color-accent" }),
+      call(3, "get_tokens", { theme: "aurora", filter: "--sn-color-accent" }),
+    ]);
+    expect(r[1].result.isError).toBe(true);
+    expect(r[1].result.content[0].text).toContain('Tema "nao-existe" não existe');
+    expect(r[1].result.content[0].text).toContain("aurora");
+    expect(r[2].result.isError).toBeUndefined();
+    expect(r[2].result.content[0].text).toMatch(/^--sn-color-accent: #/);
+    expect(r[3].result.isError).toBeUndefined();
+  });
 });

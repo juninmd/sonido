@@ -27,6 +27,7 @@ export function SpeechBubble({
   footer,
   maxWidth = 340,
   className,
+  style,
   ...rest
 }: SpeechBubbleProps) {
   const shown = useRef(0);
@@ -41,7 +42,7 @@ export function SpeechBubble({
       {...rest}
       className={cx("sn-speech", className)}
       data-tail={tail}
-      style={{ maxWidth, ...(accent ? { "--sn-sp-accent": accent } : {}) } as React.CSSProperties}
+      style={{ maxWidth, ...(accent ? { "--sn-sp-accent": accent } : {}), ...style } as React.CSSProperties}
     >
       <span className="sn-speech__rim" aria-hidden />
       {speaker && <span className="sn-speech__who">{speaker}</span>}

@@ -66,13 +66,21 @@ export function WordWheel({
   emptyLabel,
   formatPosition,
   className,
+  onKeyDown: onKeyDownProp,
+  onPointerDown: onPointerDownProp,
+  onPointerMove: onPointerMoveProp,
+  onPointerUp: onPointerUpProp,
+  onPointerCancel: onPointerCancelProp,
   ...rest
 }: WordWheelProps) {
   const { messages } = useSonido();
   const wheelLabel = label ?? messages.wordWheelLabel;
   const empty = emptyLabel ?? messages.wordWheelEmpty;
   const position = formatPosition ?? messages.wordWheelPosition;
-  const words = useMemo(() => layoutWheel(items, max), [items, max]);
+  // Chave de conteúdo: um array novo com os mesmos itens não reinicia a roda nem repete onFocusChange.
+  const itemsKey = JSON.stringify(items.map(({ id, label, score, tone }) => [id, label, score, tone ?? null]));
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a memo é por conteúdo (itemsKey), não pela identidade de items; itemsKey descreve exatamente o conteúdo de items.
+  const words = useMemo(() => layoutWheel(items, max), [itemsKey, max]);
   const order = useMemo(() => clockwiseOrder(words), [words]);
   const reduced = useReducedMotion();
   const uid = useId();
@@ -237,11 +245,26 @@ export function WordWheel({
       aria-label={wheelLabel}
       aria-activedescendant={current ? `${uid}-${focus}` : undefined}
       tabIndex={0}
-      onKeyDown={onKeyDown}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
+      onKeyDown={(e) => {
+        onKeyDownProp?.(e);
+        onKeyDown(e);
+      }}
+      onPointerDown={(e) => {
+        onPointerDownProp?.(e);
+        onPointerDown(e);
+      }}
+      onPointerMove={(e) => {
+        onPointerMoveProp?.(e);
+        onPointerMove(e);
+      }}
+      onPointerUp={(e) => {
+        onPointerUpProp?.(e);
+        onPointerUp();
+      }}
+      onPointerCancel={(e) => {
+        onPointerCancelProp?.(e);
+        onPointerUp();
+      }}
     >
       <div className="sn-wheel__ticks" aria-hidden />
       <div ref={layerRef} className="sn-wheel__layer">

@@ -313,6 +313,8 @@ const TOOLS = [
     run: ({ theme, filter }) => {
       if (!theme)
         return `Temas: ${reg.themes.join(", ")}. Aplique com <html data-theme="nome">. Tons da prop tone: ${reg.tones.join(", ")}.`;
+      if (theme !== "dark" && !Object.hasOwn(reg.tokens, theme))
+        throw new Error(`Tema "${theme}" não existe. Temas: ${reg.themes.join(", ")}.`);
       const base = reg.tokens.dark;
       const vars = theme === "dark" ? base : { ...base, ...reg.tokens[theme] };
       return Object.entries(vars)

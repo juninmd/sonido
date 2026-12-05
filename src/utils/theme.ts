@@ -57,7 +57,8 @@ function fromHsl(h: number, s: number, l: number): string {
 /** Clareia (dir 1) ou escurece (dir -1) até atingir o contraste mínimo contra `bg`. */
 export function ensureContrast(fg: string, bg: string, min = 4.5): string {
   const [h, s, l0] = toHsl(fg);
-  const dir = luminance(bg) < 0.4 ? 1 : -1;
+  // Vai para o lado (preto ou branco) que contrasta mais com o fundo, não para um limiar fixo de luminância.
+  const dir = contrastRatio(bg, "#000000") >= contrastRatio(bg, "#ffffff") ? -1 : 1;
   let l = l0;
   let out = fg;
   while (contrastRatio(out, bg) < min && l >= 0 && l <= 1) {
