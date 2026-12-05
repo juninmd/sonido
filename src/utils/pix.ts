@@ -17,12 +17,14 @@ export interface PixPayloadOptions {
   message?: string;
 }
 
-const clean = (s: string, max: number) =>
+/** Remove acentos e qualquer caractere fora do ASCII imprimível (o BR Code é ASCII). */
+const ascii = (s: string) =>
   s
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
-    .replace(/[^\x20-\x7e]/g, "")
-    .slice(0, max);
+    .replace(/[^\x20-\x7e]/g, "");
+
+const clean = (s: string, max: number) => ascii(s).slice(0, max);
 
 const field = (id: string, value: string) => `${id}${String(value.length).padStart(2, "0")}${value}`;
 
@@ -39,7 +41,7 @@ export function crc16(payload: string): string {
 /** Monta o "Pix copia e cola". */
 export function pixPayload({ key, name, city, amount, txid = "***", message }: PixPayloadOptions): string {
   // O campo 26 tem tamanho de 2 dígitos (máx. 99): sobra para a mensagem o que couber depois de GUI, chave e cabeçalho do 02.
-  const pixKey = key.trim();
+  const pixKey = ascii(key.trim());
   const room = 99 - field("00", "br.gov.bcb.pix").length - field("01", pixKey).length - 4;
   const msg = message ? clean(message, Math.max(0, Math.min(72, room))) : "";
   const account = field("00", "br.gov.bcb.pix") + field("01", pixKey) + (msg ? field("02", msg) : "");
