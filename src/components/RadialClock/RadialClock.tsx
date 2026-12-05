@@ -93,6 +93,10 @@ export function RadialClock({
           {active === null ? `pico ${hh(peak)}–${hh((peak + 3) % 24)}` : hh(active)}
         </text>
       </svg>
+      {/* As setas mudam a hora ativa; o leitor de tela anuncia a hora e o valor dela. */}
+      <div className="sn-visually-hidden" aria-live="polite">
+        {active === null ? "" : `${hh(active)}: ${hist[active]}`}
+      </div>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );

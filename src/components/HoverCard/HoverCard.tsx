@@ -120,14 +120,17 @@ function HoverCardTrigger({
   onPointerLeave,
   onFocus,
   onBlur,
+  "aria-describedby": describedBy,
   ...rest
 }: HoverCardTriggerProps) {
   const h = useHover();
+  const describedIds = [describedBy, h.open ? h.contentId : undefined].filter(Boolean).join(" ") || undefined;
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: invólucro; o foco e o hover vêm do filho focável
     <span
       data-slot="hover-card-trigger"
       {...rest}
+      aria-describedby={describedIds}
       ref={(el) => {
         h.anchorRef.current = el;
       }}

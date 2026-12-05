@@ -259,6 +259,46 @@ describe("Drawer", () => {
     fireEvent.click(within(dlg).getByRole("button", { name: "Fechar" }));
     expect(dlg).not.toHaveAttribute("open");
   });
+
+  it("arrastar pela alça muda de parada (a alça é botão, mas o arraste não pode ser bloqueado)", () => {
+    const onSnap = vi.fn();
+    render(
+      <Drawer defaultOpen onSnapChange={onSnap}>
+        <Drawer.Content>
+          <Drawer.Handle />
+          <Drawer.Title>Brasa lenta</Drawer.Title>
+        </Drawer.Content>
+      </Drawer>,
+    );
+    const dlg = document.querySelector("dialog") as HTMLDialogElement;
+    const handle = within(dlg).getByRole("button", { name: "Arraste para mudar o tamanho" });
+    const panel = dlg.querySelector(".sn-drawer__panel") as HTMLElement;
+    // Arrastar a alça para cima (400px) passa para a parada seguinte.
+    fireEvent.pointerDown(handle, { clientY: 500, pointerId: 1, button: 0 });
+    fireEvent.pointerMove(panel, { clientY: 100, pointerId: 1 });
+    expect(panel).toHaveClass("sn-drawer__panel--drag");
+    fireEvent.pointerUp(panel, { clientY: 100, pointerId: 1 });
+    expect(onSnap).toHaveBeenCalledWith(1);
+  });
+
+  it("um toque na alça (sem arrastar) ainda alterna a parada", () => {
+    const onSnap = vi.fn();
+    render(
+      <Drawer defaultOpen onSnapChange={onSnap}>
+        <Drawer.Content>
+          <Drawer.Handle />
+        </Drawer.Content>
+      </Drawer>,
+    );
+    const dlg = document.querySelector("dialog") as HTMLDialogElement;
+    const handle = within(dlg).getByRole("button", { name: "Arraste para mudar o tamanho" });
+    const panel = dlg.querySelector(".sn-drawer__panel") as HTMLElement;
+    fireEvent.pointerDown(handle, { clientY: 500, pointerId: 1, button: 0 });
+    fireEvent.pointerUp(panel, { clientY: 500, pointerId: 1 });
+    expect(onSnap).not.toHaveBeenCalled();
+    fireEvent.click(handle);
+    expect(onSnap).toHaveBeenCalledWith(1);
+  });
 });
 
 describe("gráficos", () => {
@@ -342,7 +382,7 @@ describe("ThemeEditor", () => {
     for (const [name, base] of Object.entries(THEME_BASES)) {
       const block =
         name === "dark"
-          ? (css.match(/:root \{([\s\S]*?)\n\}/)?.[1] ?? "")
+          ? (css.match(/:root,\n\.sn-theme-dark \{([\s\S]*?)\n\}/)?.[1] ?? "")
           : (css.match(new RegExp(`\\.sn-theme-${name} \\{([\\s\\S]*?)\\n\\}`))?.[1] ?? "");
       for (const [k, v] of Object.entries(base.colors)) {
         const m = block.match(new RegExp(`--sn-color-${k}:\\s*([^;]+);`));

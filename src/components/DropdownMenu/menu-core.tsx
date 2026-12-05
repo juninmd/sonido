@@ -408,6 +408,10 @@ function ItemBase({
         className,
       )}
       onClick={(e) => {
+        if (disabled) {
+          e.preventDefault();
+          return;
+        }
         onClick?.(e);
         if (!e.defaultPrevented) select();
       }}

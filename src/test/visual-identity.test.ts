@@ -30,7 +30,7 @@ const ALL_COMPONENT_CSS = import.meta.glob("../components/*/*.css", {
 }) as Record<string, string>;
 
 function themeBlock(id: string) {
-  const start = css.indexOf(id === "dark" ? ":root {" : `:root[data-theme="${id}"]`);
+  const start = css.indexOf(id === "dark" ? ":root,\n.sn-theme-dark {" : `:root[data-theme="${id}"]`);
   return css.slice(start, css.indexOf("}", start));
 }
 function token(id: string, name: string): string {

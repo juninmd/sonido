@@ -2,7 +2,7 @@
 
 [← Documentação](README.md)
 
-131 componentes em 13 grupos, os mesmos da barra lateral da [documentação ao vivo](https://juninmd.github.io/sonido/). Cada nome leva à página do componente, com editor ao vivo, props e o botão **Copiar código**.
+134 componentes em 13 grupos, os mesmos da barra lateral da [documentação ao vivo](https://juninmd.github.io/sonido/). Cada nome leva à página do componente, com editor ao vivo, props e o botão **Copiar código**.
 
 Este catálogo sai do `registry.json`, gerado dos tipos e dos exemplos da documentação: é o mesmo que o [servidor MCP](guia/ia.md) entrega aos agentes.
 
