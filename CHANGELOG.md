@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.22](https://github.com/juninmd/sonido/compare/v2.47.21...v2.47.22) (2026-12-05)
+
+
+### Bug Fixes
+
+* **segmented-control:** encadeia os handlers de teclado e ponteiro do consumidor ([#129](https://github.com/juninmd/sonido/issues/129)) ([67cd66c](https://github.com/juninmd/sonido/commit/67cd66cd2bcc5f77c44e0e8c7c5ff4d9112dd275))
+
 ## [2.47.21](https://github.com/juninmd/sonido/compare/v2.47.20...v2.47.21) (2026-12-05)
 
 
