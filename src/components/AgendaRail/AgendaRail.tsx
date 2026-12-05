@@ -23,8 +23,10 @@ export interface AgendaRailProps extends Omit<HTMLAttributes<HTMLElement>, "clas
   className?: string;
 }
 
-export const hhmm = (m: number) =>
-  `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(Math.round(m % 60)).padStart(2, "0")}`;
+export const hhmm = (m: number) => {
+  const total = Math.round(m);
+  return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+};
 
 /**
  * Linha do dia do canto-widget: reuniões, tarefas com horário e janelas livres num trilho,
