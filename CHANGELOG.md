@@ -2,6 +2,23 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.22](https://github.com/juninmd/sonido/compare/v2.47.21...v2.47.22) (2026-12-05)
+
+
+### Bug Fixes
+
+* **segmented-control:** encadeia os handlers de teclado e ponteiro do consumidor ([#129](https://github.com/juninmd/sonido/issues/129)) ([67cd66c](https://github.com/juninmd/sonido/commit/67cd66cd2bcc5f77c44e0e8c7c5ff4d9112dd275))
+
+## [2.47.21](https://github.com/juninmd/sonido/compare/v2.47.20...v2.47.21) (2026-12-05)
+
+
+### Bug Fixes
+
+* **cardstack:** bloqueia desfazer durante a animação de saída ([#125](https://github.com/juninmd/sonido/issues/125)) ([cf548b2](https://github.com/juninmd/sonido/commit/cf548b2e0fefb717435788cfad3db63c59dff86d))
+* **meter:** limita aria-valuenow entre 0 e 100 ([#127](https://github.com/juninmd/sonido/issues/127)) ([28c02c9](https://github.com/juninmd/sonido/commit/28c02c9e5a402dc4132bafbfb056001ffa76ac45))
+* **stat:** trata variação zero como neutra, sem seta nem 'de alta' ([#126](https://github.com/juninmd/sonido/issues/126)) ([a603b2a](https://github.com/juninmd/sonido/commit/a603b2a04a849ff5621e8f0b2fbbd39c465b0c41))
+* **week-strip:** encadeia onKeyDown e mescla style do consumidor ([#128](https://github.com/juninmd/sonido/issues/128)) ([147d437](https://github.com/juninmd/sonido/commit/147d437d12610f542bc64479c4c6623d1598d198))
+
 ## [2.47.20](https://github.com/juninmd/sonido/compare/v2.47.19...v2.47.20) (2026-12-05)
 
 
