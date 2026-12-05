@@ -2,6 +2,14 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.41](https://github.com/juninmd/sonido/compare/v2.47.40...v2.47.41) (2026-12-05)
+
+
+### Bug Fixes
+
+* **pix:** normaliza chave Pix para ASCII (tamanho e CRC em bytes) ([#99](https://github.com/juninmd/sonido/issues/99)) ([c59dfae](https://github.com/juninmd/sonido/commit/c59dfaea2592012460b0ae9df7fa18d48b846ff2))
+* **pix:** trunca mensagem para caber no campo 26 (máx. 99) ([#95](https://github.com/juninmd/sonido/issues/95)) ([188e9ae](https://github.com/juninmd/sonido/commit/188e9ae62a6e5bc74d750f8c533884f32f5aa564))
+
 ## [2.47.40](https://github.com/juninmd/sonido/compare/v2.47.39...v2.47.40) (2026-12-05)
 
 
