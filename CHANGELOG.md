@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.43](https://github.com/juninmd/sonido/compare/v2.47.42...v2.47.43) (2026-12-05)
+
+
+### Bug Fixes
+
+* **radial-menu:** devolve o foco ao gatilho ao fechar ([#135](https://github.com/juninmd/sonido/issues/135)) ([421d96c](https://github.com/juninmd/sonido/commit/421d96c69d7eb3da85d5238155aafa85c84283ca))
+
 ## [2.47.42](https://github.com/juninmd/sonido/compare/v2.47.41...v2.47.42) (2026-12-05)
 
 
