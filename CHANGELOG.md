@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.19](https://github.com/juninmd/sonido/compare/v2.47.18...v2.47.19) (2026-12-05)
+
+
+### Bug Fixes
+
+* **search-field:** devolve o foco ao campo ao limpar ([#123](https://github.com/juninmd/sonido/issues/123)) ([260e9aa](https://github.com/juninmd/sonido/commit/260e9aa542aab07e8bbf68e347481f670d24719b))
+
 ## [2.47.18](https://github.com/juninmd/sonido/compare/v2.47.17...v2.47.18) (2026-12-05)
 
 
