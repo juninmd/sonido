@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.37](https://github.com/juninmd/sonido/compare/v2.47.36...v2.47.37) (2026-12-05)
+
+
+### Bug Fixes
+
+* **format:** formatElapsed(NaN) devolve 0:00 em vez de NaN:NaN ([#98](https://github.com/juninmd/sonido/issues/98)) ([aab612d](https://github.com/juninmd/sonido/commit/aab612d922d6b5c66000a2ec68d16ff64802f6ec))
+
 ## [2.47.36](https://github.com/juninmd/sonido/compare/v2.47.35...v2.47.36) (2026-12-05)
 
 
