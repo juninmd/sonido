@@ -209,7 +209,10 @@ function validate(code) {
     if (!c || c.name !== m[1]) continue;
     const attrs = m[2];
     if (/\{\s*\.\.\./.test(attrs)) continue;
-    const given = new Set([...attrs.matchAll(/(?:^|\s)([a-zA-Z][\w-]*)(?==|\s|$)/g)].map((a) => a[1]));
+    // Texto dentro de aspas e expressões {…} não são nomes de prop: remova antes de extrair os atributos.
+    let clean = attrs.replace(/"[^"]*"|'[^']*'/g, '""');
+    while (/\{[^{}]*\}/.test(clean)) clean = clean.replace(/\{[^{}]*\}/g, "{}");
+    const given = new Set([...clean.matchAll(/(?:^|\s)([a-zA-Z][\w-]*)(?==|\s|$)/g)].map((a) => a[1]));
     for (const p of c.props)
       if (p.required && p.name !== "children" && !given.has(p.name))
         issues.push(`<${c.name}> sem a prop obrigatória "${p.name}" (${p.type}).`);
@@ -366,6 +369,8 @@ const TOOLS = [
       required: ["accent"],
     },
     run: async ({ accent, mode = "dark", name = "minha-marca" }) => {
+      if (!/^#?(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(accent)))
+        throw new Error(`accent deve ser cor hex de 3 ou 6 dígitos, ex.: #0ea5e9. Recebido: "${accent}".`);
       const { createTheme, themeToCss, contrastRatio } = await import(themeLib);
       const v = createTheme({ accent, mode });
       const r = (a, b) => contrastRatio(v[a], v[b]).toFixed(1);

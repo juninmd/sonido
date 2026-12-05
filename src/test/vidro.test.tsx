@@ -7,6 +7,7 @@ import {
   DeviceFrame,
   FloatingHeader,
   Lens,
+  RadialMenu,
   ScrollArea,
   SegmentedControl,
   Surface,
@@ -153,6 +154,53 @@ describe("SwipeRow", () => {
   });
 });
 
+describe("SwipeRow em RTL", () => {
+  // O delta vem do dedo; o CSS espelha a transformação em [dir="rtl"]. O JS precisa inverter o sinal
+  // uma única vez, senão a linha anda contra o dedo (ou não revela as ações).
+  // Sem soltar: o pointerUp fecha/abre a linha e zera o dx que estamos medindo.
+  function drag(container: HTMLElement, from: number, to: number) {
+    const row = container.querySelector(".sn-swipe__row") as HTMLElement;
+    fireEvent.pointerDown(row, { clientX: from, pointerId: 1 });
+    fireEvent.pointerMove(row, { clientX: to, pointerId: 1 });
+  }
+  const offsetOf = (el: HTMLElement) =>
+    el.closest<HTMLElement>('[data-slot="swipe-row"]')?.style.getPropertyValue("--sn-swipe-dx");
+
+  it("LTR: arrastar para a esquerda revela as ações (dx negativo)", () => {
+    const { container } = render(
+      <SwipeRow itemLabel="Marina" actions={[{ label: "Arquivar", onSelect: vi.fn() }]}>
+        Marina
+      </SwipeRow>,
+    );
+    drag(container, 300, 200);
+    expect(offsetOf(container.querySelector(".sn-swipe__row") as HTMLElement)).toBe("-100px");
+  });
+
+  it("RTL: arrastar para a direita revela as ações (o JS inverte o sinal, o CSS espelha de novo)", () => {
+    const { container } = render(
+      <div dir="rtl">
+        <SwipeRow itemLabel="Marina" actions={[{ label: "Arquivar", onSelect: vi.fn() }]}>
+          Marina
+        </SwipeRow>
+      </div>,
+    );
+    drag(container, 200, 300);
+    expect(offsetOf(container.querySelector(".sn-swipe__row") as HTMLElement)).toBe("-100px");
+  });
+
+  it("RTL: arrastar para a esquerda (contra o gesto de revelar) não revela", () => {
+    const { container } = render(
+      <div dir="rtl">
+        <SwipeRow itemLabel="Marina" actions={[{ label: "Arquivar", onSelect: vi.fn() }]}>
+          Marina
+        </SwipeRow>
+      </div>,
+    );
+    drag(container, 300, 200);
+    expect(offsetOf(container.querySelector(".sn-swipe__row") as HTMLElement)).toBe("0px");
+  });
+});
+
 describe("CardStack", () => {
   it("salva, pula, anuncia e desfaz", () => {
     vi.useFakeTimers();
@@ -183,6 +231,48 @@ describe("CardStack", () => {
     expect(screen.getByRole("button", { name: "Salvar" })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "Desfazer" }));
     expect(screen.getByRole("article", { name: "Coral" })).toBeInTheDocument();
+  });
+});
+
+describe("RadialMenu foco", () => {
+  function Demo() {
+    const [open, setOpen] = useState(false);
+    return (
+      <RadialMenu
+        open={open}
+        onClose={() => setOpen(false)}
+        items={[
+          { key: "a", label: "Ação A", icon: "A", onSelect: vi.fn() },
+          { key: "b", label: "Ação B", icon: "B", onSelect: vi.fn() },
+        ]}
+        hub={
+          <button type="button" onClick={() => setOpen(true)}>
+            Abrir
+          </button>
+        }
+      />
+    );
+  }
+
+  it("ao fechar, devolve o foco ao elemento que o tinha ao abrir (e não ao body)", () => {
+    render(<Demo />);
+    const hub = screen.getByRole("button", { name: "Abrir" });
+    hub.focus();
+    fireEvent.click(hub);
+    expect(screen.getByRole("menuitem", { name: /Ação A/ })).toHaveFocus();
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" });
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    expect(hub).toHaveFocus();
+  });
+
+  it("escolher um item também devolve o foco ao gatilho", () => {
+    render(<Demo />);
+    const hub = screen.getByRole("button", { name: "Abrir" });
+    hub.focus();
+    fireEvent.click(hub);
+    fireEvent.click(screen.getByRole("menuitem", { name: /Ação B/ }));
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    expect(hub).toHaveFocus();
   });
 });
 

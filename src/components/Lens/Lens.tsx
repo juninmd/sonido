@@ -42,6 +42,12 @@ export function Lens({ children, zoom = 2, radius = 64, initial, label, classNam
   const drag = useRef<{ dx: number; dy: number } | null>(null);
   const content = useRef<HTMLDivElement>(null);
   const zoomed = useRef<HTMLSpanElement>(null);
+  const frame = useRef<HTMLSpanElement>(null);
+
+  // `inert` é aplicado por atributo: React 18 não reconhece o booleano e deixaria a cópia focável.
+  useEffect(() => {
+    frame.current?.setAttribute("inert", "");
+  }, []);
 
   // Copia o DOM do conteúdo para a lente e acompanha mudanças (dados, animações por estilo inline).
   useEffect(() => {
@@ -129,7 +135,7 @@ export function Lens({ children, zoom = 2, radius = 64, initial, label, classNam
       <div ref={content} className="sn-lens__content">
         {children}
       </div>
-      <span className="sn-lens__frame" aria-hidden="true" inert>
+      <span ref={frame} className="sn-lens__frame" aria-hidden="true">
         <span ref={zoomed} className="sn-lens__zoomed" style={{ width: size.width || undefined }} />
       </span>
       <button

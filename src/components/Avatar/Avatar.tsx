@@ -35,7 +35,9 @@ const STATUS_LABEL = {
 /** Foto ou iniciais com cor estável derivada do nome. */
 export function Avatar({ name, src, size = 40, status, ring, referrerPolicy, icon, className, ...rest }: AvatarProps) {
   const { messages } = useSonido();
-  const [failed, setFailed] = useState(false);
+  // Guarda o src que falhou: um src novo volta a tentar a imagem sem precisar de reset.
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const failed = src !== undefined && failedSrc === src;
   const style = { "--sn-av-size": `${size}px`, "--sn-av-h": hueFrom(name) } as CSSProperties;
   const statusLabel = status ? messages[STATUS_LABEL[status]] : undefined;
   const letters = initials(name).replace(/[^\p{L}\p{N}]/gu, "");
@@ -44,7 +46,13 @@ export function Avatar({ name, src, size = 40, status, ring, referrerPolicy, ico
     <span data-slot="avatar" {...rest} className={cx("sn-avatar", ring && "sn-avatar--ring", className)} style={style}>
       <span className="sn-avatar__img">
         {src && !failed ? (
-          <img src={src} alt={name} decoding="async" referrerPolicy={referrerPolicy} onError={() => setFailed(true)} />
+          <img
+            src={src}
+            alt={name}
+            decoding="async"
+            referrerPolicy={referrerPolicy}
+            onError={() => setFailedSrc(src)}
+          />
         ) : (
           <span role="img" aria-label={name}>
             {fallback}

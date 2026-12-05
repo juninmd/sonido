@@ -64,5 +64,6 @@ export function isValidCnpj(value: string): boolean {
 
 /** 1234.5 → "R$ 1.234,50". */
 export function formatBrl(value: number, locale = "pt-BR"): string {
-  return value.toLocaleString(locale, { style: "currency", currency: "BRL" });
+  const v = Number.isFinite(value) ? value : 0;
+  return v.toLocaleString(locale, { style: "currency", currency: "BRL" });
 }

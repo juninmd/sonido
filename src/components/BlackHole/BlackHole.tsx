@@ -133,9 +133,13 @@ export function BlackHole({
   return (
     <div data-slot="black-hole" {...rest} className={cx("sn-blackhole", className)} style={{ height }}>
       <canvas ref={ref} />
-      <div className="sn-blackhole__readout" aria-live="polite">
+      <div className="sn-blackhole__readout">
         <span>{freed === null ? "Apagando…" : label}</span>
-        <strong>{formatValue(shown)}</strong>
+        <strong aria-hidden="true">{formatValue(shown)}</strong>
+      </div>
+      {/* O número muda a cada quadro: o leitor anuncia só o valor final, quando a contagem termina. */}
+      <div className="sn-visually-hidden" aria-live="polite">
+        {freed !== null && shown === freed ? `${label}: ${formatValue(freed)}` : ""}
       </div>
     </div>
   );

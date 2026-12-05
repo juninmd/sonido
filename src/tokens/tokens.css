@@ -5,7 +5,8 @@
  * Regra: cor tem função (accent = ação, accent-2 = foco, aqua = progresso, gold = destaque).
  * Cada tema define sua própria identidade: paleta, geometria (--sn-radius-*), botões (--sn-color-btn-*) e superfícies (--sn-card-*).
  */
-:root {
+:root,
+.sn-theme-dark {
   color-scheme: dark;
   /* Superfícies */
   --sn-color-bg: #07080d;

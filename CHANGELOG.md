@@ -2,6 +2,111 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.44](https://github.com/juninmd/sonido/compare/v2.47.43...v2.47.44) (2026-12-05)
+
+
+### Bug Fixes
+
+* **mcp:** create_theme valida accent como hex de 3 ou 6 dígitos ([#140](https://github.com/juninmd/sonido/issues/140)) ([d1c426f](https://github.com/juninmd/sonido/commit/d1c426fbcbc677a4dbb34eb7beddbacc11b78486))
+
+## [2.47.43](https://github.com/juninmd/sonido/compare/v2.47.42...v2.47.43) (2026-12-05)
+
+
+### Bug Fixes
+
+* **radial-menu:** devolve o foco ao gatilho ao fechar ([#135](https://github.com/juninmd/sonido/issues/135)) ([421d96c](https://github.com/juninmd/sonido/commit/421d96c69d7eb3da85d5238155aafa85c84283ca))
+
+## [2.47.42](https://github.com/juninmd/sonido/compare/v2.47.41...v2.47.42) (2026-12-05)
+
+
+### Bug Fixes
+
+* **file-upload:** não apagar o arquivo atual quando nenhum novo é aceito no modo simples ([#101](https://github.com/juninmd/sonido/issues/101)) ([e9912cb](https://github.com/juninmd/sonido/commit/e9912cb36da84a23dc55be8c19b83a6bb58c9f29))
+
+## [2.47.41](https://github.com/juninmd/sonido/compare/v2.47.40...v2.47.41) (2026-12-05)
+
+
+### Bug Fixes
+
+* **pix:** normaliza chave Pix para ASCII (tamanho e CRC em bytes) ([#99](https://github.com/juninmd/sonido/issues/99)) ([c59dfae](https://github.com/juninmd/sonido/commit/c59dfaea2592012460b0ae9df7fa18d48b846ff2))
+* **pix:** trunca mensagem para caber no campo 26 (máx. 99) ([#95](https://github.com/juninmd/sonido/issues/95)) ([188e9ae](https://github.com/juninmd/sonido/commit/188e9ae62a6e5bc74d750f8c533884f32f5aa564))
+
+## [2.47.40](https://github.com/juninmd/sonido/compare/v2.47.39...v2.47.40) (2026-12-05)
+
+
+### Bug Fixes
+
+* **avatar:** volta a mostrar a foto quando o src muda após erro ([#96](https://github.com/juninmd/sonido/issues/96)) ([ebca4f0](https://github.com/juninmd/sonido/commit/ebca4f0b56493ae592414ead00087f2fe520b414))
+
+## [2.47.39](https://github.com/juninmd/sonido/compare/v2.47.38...v2.47.39) (2026-12-05)
+
+
+### Bug Fixes
+
+* **format:** formatBytes(Infinity) devolve ∞ em vez de 0 B ([#97](https://github.com/juninmd/sonido/issues/97)) ([89894e7](https://github.com/juninmd/sonido/commit/89894e787bacfedc31ebad6b5c57c9ce05b29f70))
+
+## [2.47.38](https://github.com/juninmd/sonido/compare/v2.47.37...v2.47.38) (2026-12-05)
+
+
+### Bug Fixes
+
+* **agenda-rail:** arredonda minutos antes de separar hora e minuto ([#94](https://github.com/juninmd/sonido/issues/94)) ([d355f83](https://github.com/juninmd/sonido/commit/d355f83eb8ef90c472142f7f7ac32b9901bc7bce))
+
+## [2.47.37](https://github.com/juninmd/sonido/compare/v2.47.36...v2.47.37) (2026-12-05)
+
+
+### Bug Fixes
+
+* **format:** formatElapsed(NaN) devolve 0:00 em vez de NaN:NaN ([#98](https://github.com/juninmd/sonido/issues/98)) ([aab612d](https://github.com/juninmd/sonido/commit/aab612d922d6b5c66000a2ec68d16ff64802f6ec))
+
+## [2.47.36](https://github.com/juninmd/sonido/compare/v2.47.35...v2.47.36) (2026-12-05)
+
+
+### Bug Fixes
+
+* **poster-card:** repassa atributos ao elemento principal sem ações ([#103](https://github.com/juninmd/sonido/issues/103)) ([aa13079](https://github.com/juninmd/sonido/commit/aa130795ad048d1b52a3afc618e838c77dae7803))
+
+## [2.47.35](https://github.com/juninmd/sonido/compare/v2.47.34...v2.47.35) (2026-12-05)
+
+
+### Bug Fixes
+
+* **audio-clip-player:** aplica a velocidade inicial ao audio ([#100](https://github.com/juninmd/sonido/issues/100)) ([57e0c99](https://github.com/juninmd/sonido/commit/57e0c99497847273d5f5eb37ef503b8255f0bc65))
+
+## [2.47.34](https://github.com/juninmd/sonido/compare/v2.47.33...v2.47.34) (2026-12-05)
+
+
+### Bug Fixes
+
+* **br:** formatBrl(NaN) devolve R$ 0,00 em vez de R$ NaN ([#102](https://github.com/juninmd/sonido/issues/102)) ([3a1de56](https://github.com/juninmd/sonido/commit/3a1de5673ec77120f850b5fd7b673e8a6c8bcc4c))
+* **media:** arrastar o volume desliga o mudo ([#143](https://github.com/juninmd/sonido/issues/143)) ([4c65b51](https://github.com/juninmd/sonido/commit/4c65b5118be661b5146bf26c25c84c28c40ce039))
+* **table:** torna a área com rolagem focável e região nomeada ([#119](https://github.com/juninmd/sonido/issues/119)) ([7d2dc44](https://github.com/juninmd/sonido/commit/7d2dc44de755f795eaa2033e1edcb08f97b2969a))
+
+## [2.47.33](https://github.com/juninmd/sonido/compare/v2.47.32...v2.47.33) (2026-12-05)
+
+
+### Bug Fixes
+
+* **swipe-row:** gesto em RTL segue o dedo ([#138](https://github.com/juninmd/sonido/issues/138)) ([719023a](https://github.com/juninmd/sonido/commit/719023ab7966a30ca6201a10be8e8e1db15341f2))
+
+## [2.47.32](https://github.com/juninmd/sonido/compare/v2.47.31...v2.47.32) (2026-12-05)
+
+
+### Bug Fixes
+
+* **blackhole:** anuncia só o valor final da contagem ([#150](https://github.com/juninmd/sonido/issues/150)) ([71521f2](https://github.com/juninmd/sonido/commit/71521f2e9c9450654fa5ad7984a78b556004b212))
+* **lens:** aplica inert por atributo para funcionar no React 18 ([#145](https://github.com/juninmd/sonido/issues/145)) ([58a7a1c](https://github.com/juninmd/sonido/commit/58a7a1c122626e487940b6d0c8e17eb115976d38))
+* **tokens:** aplica o tema escuro também em .sn-theme-dark ([#146](https://github.com/juninmd/sonido/issues/146)) ([735f125](https://github.com/juninmd/sonido/commit/735f12595fde6d62c6f898041eda696416cde46e))
+
+## [2.47.31](https://github.com/juninmd/sonido/compare/v2.47.30...v2.47.31) (2026-12-05)
+
+
+### Bug Fixes
+
+* **blocks:** Pix só confirma com verificação do pagamento ([#156](https://github.com/juninmd/sonido/issues/156)) ([37eb1b1](https://github.com/juninmd/sonido/commit/37eb1b1b06cbf82507fd3009026a58aa00ef7ba9))
+* **cli:** cor crua só em contexto de cor no lint de UI ([#148](https://github.com/juninmd/sonido/issues/148)) ([7b45792](https://github.com/juninmd/sonido/commit/7b457929bb0573e1ccdb9131a7d213661dc87f07))
+* **media:** rótulo distinto para os modos de repetir tudo e faixa ([#142](https://github.com/juninmd/sonido/issues/142)) ([209bc61](https://github.com/juninmd/sonido/commit/209bc61a8955dea659a3129b036fef5c2e133a42))
+
 ## [2.47.30](https://github.com/juninmd/sonido/compare/v2.47.29...v2.47.30) (2026-12-05)
 
 

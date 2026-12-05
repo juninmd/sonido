@@ -11,6 +11,7 @@
       "!public",
       "!visual/report",
       "!visual/results",
+      "!test-results",
       "!e2e/.app",
       "!e2e/.pack",
       "!e2e/report",
