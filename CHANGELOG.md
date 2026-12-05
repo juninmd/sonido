@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.27](https://github.com/juninmd/sonido/compare/v2.47.26...v2.47.27) (2026-12-05)
+
+
+### Bug Fixes
+
+* **routemap:** limita aria-valuenow do TrafficGauge a [0, 20] ([#137](https://github.com/juninmd/sonido/issues/137)) ([d8a5f35](https://github.com/juninmd/sonido/commit/d8a5f356b411d9c3f52ed199f51d5cb294f72944))
+
 ## [2.47.26](https://github.com/juninmd/sonido/compare/v2.47.25...v2.47.26) (2026-12-05)
 
 
