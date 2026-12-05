@@ -148,7 +148,7 @@ npm run screenshots    # regenera as 5 capturas de .github/assets/ a partir do S
 
 ## Contribuir
 
-Commits seguem **Conventional Commits** (`fix:` gera patch, `feat:` gera minor e `feat!:` gera major via `semantic-release`). Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e [AGENTS.md](AGENTS.md) antes de abrir pull request.
+Commits seguem **Conventional Commits** (`fix:` gera patch, `feat:` gera minor e `feat!:` gera major via `semantic-release`). Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e [AGENTS.md](AGENTS.md) antes de abrir pull request. Para entender a arquitetura (ou orientar um agente de IA), veja o [system design](docs/SYSTEM_DESIGN.md), o [CLAUDE.md](CLAUDE.md) e o [índice de arquitetura](docs/arquitetura/README.md).
 
 ## Documentação
 

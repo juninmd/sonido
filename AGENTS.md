@@ -2,6 +2,8 @@
 
 Guia para agentes (Claude Code, Codex, etc.) que trabalham no **Sonido**, o design system React do juninmd publicado como `@juninmd/sonido`.
 
+Resumo curto em [CLAUDE.md](CLAUDE.md); arquitetura completa em [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md).
+
 ## Comandos
 
 | Objetivo                       | Comando                                           |
