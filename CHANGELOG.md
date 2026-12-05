@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.47.40](https://github.com/juninmd/sonido/compare/v2.47.39...v2.47.40) (2026-12-05)
+
+
+### Bug Fixes
+
+* **avatar:** volta a mostrar a foto quando o src muda após erro ([#96](https://github.com/juninmd/sonido/issues/96)) ([ebca4f0](https://github.com/juninmd/sonido/commit/ebca4f0b56493ae592414ead00087f2fe520b414))
+
 ## [2.47.39](https://github.com/juninmd/sonido/compare/v2.47.38...v2.47.39) (2026-12-05)
 
 
