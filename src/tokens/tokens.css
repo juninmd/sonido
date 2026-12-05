@@ -179,6 +179,9 @@
   --sn-color-danger: #b91c1c;
   --sn-color-info: #1d4ed8;
   --sn-gradient: linear-gradient(115deg, #b8461c, #c2255c 52%, #6b3fd0);
+  --sn-sig-1: #b8461c;
+  --sn-sig-2: #c2255c;
+  --sn-sig-3: #6b3fd0;
   --sn-color-btn-primary-bg: linear-gradient(180deg, #d1224a, #b3193c);
   --sn-color-btn-primary-fg: #ffffff;
   --sn-color-btn-primary-border: #9f1239;
