@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.48.0](https://github.com/juninmd/sonido/compare/v2.47.46...v2.48.0) (2026-12-06)
+
+
+### Features
+
+* **componentes:** CodeBlock, TextArea, TagInput, ColorPicker, ToolCallCard e MessageActions ([#158](https://github.com/juninmd/sonido/issues/158)) ([58e70ae](https://github.com/juninmd/sonido/commit/58e70aedf7e9c8b5f8b5a0fb34dc9b267e815236))
+
 ## [2.47.46](https://github.com/juninmd/sonido/compare/v2.47.45...v2.47.46) (2026-12-05)
 
 
