@@ -128,3 +128,18 @@ table.sn-visually-hidden td {
     backdrop-filter: none !important;
   }
 }
+
+/* Link de verdade (navega para outro lugar), em texto corrido: sempre sublinhado, porque só a cor
+   não basta (WCAG 1.4.1). Botões e controles nunca usam esta classe. */
+.sn-link {
+  color: color-mix(in oklab, var(--sn-color-accent-2) 70%, var(--sn-color-text));
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+  border-radius: var(--sn-radius-xs);
+}
+@media (hover: hover) {
+  .sn-link:hover {
+    text-decoration-thickness: 0.14em;
+  }
+}

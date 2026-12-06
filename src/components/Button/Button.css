@@ -116,12 +116,14 @@
   --sn-btn-bg: transparent;
   --sn-btn-fg: color-mix(in oklab, var(--sn-color-accent-2) 70%, var(--sn-color-text));
   min-height: var(--sn-hit-min);
-  padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  padding: 0 var(--sn-space-2);
+  font-weight: 600;
+  text-decoration: none;
 }
+/* Ação em texto, sem sublinhado: sublinhar um botão o faz parecer link (WCAG 1.4.1, NN/g). */
 @media (hover: hover) {
   .sn-button--link:hover:not(:disabled, [aria-disabled="true"]) {
+    --sn-btn-bg: var(--sn-color-btn-ghost-hover);
     transform: none;
   }
 }

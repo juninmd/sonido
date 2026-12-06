@@ -39,8 +39,9 @@ npm run test:app       # sonido create + build + e2e responsivo
 2. Cores, raios, espaços e durações só via `--sn-*`; token novo precisa de valor nos 8 temas.
 3. `<button type="button">`, alvos de 44px no toque, foco visível, movimento respeita `prefers-reduced-motion`.
 4. Commits Conventional (commitlint): `fix` patch, `feat` minor, `feat!` major. Releases são automáticos (semantic-release); não edite `CHANGELOG.md` nem a versão.
-5. Nunca pule ou desative teste para passar o CI. `biome-ignore` só com motivo.
-6. Imagens de `visual/__screenshots__` só mudam por commit com `[visual:update]` (gerado no CI).
+5. Botão não sublinha (a classe `.sn-link` é só para link de verdade em texto); regras em [docs/arquitetura/botao-vs-link.md](docs/arquitetura/botao-vs-link.md).
+6. Nunca pule ou desative teste para passar o CI. `biome-ignore` só com motivo.
+7. Imagens de `visual/__screenshots__` só mudam por commit com `[visual:update]` (gerado no CI).
 
 ## Skills
 
