@@ -218,6 +218,60 @@ export interface SonidoMessages {
   /** DropOverlay: texto padrão do alvo de soltar. */
   dropHere: string;
   facetSearch: (title: string) => string;
+  /** Rótulo do botão expandir/recolher do TextArea. */
+  moreRoom: string;
+  lessRoom: string;
+  /** Marca de opcional ao lado do rótulo (TextArea, TagInput). */
+  optional: string;
+  /** Remove um valor do TagInput. */
+  removeTagValue: (tag: string) => string;
+  tagAdded: (tag: string) => string;
+  tagRemoved: (tag: string) => string;
+  tagDuplicate: (tag: string) => string;
+  tagMaxReached: (max: number) => string;
+  addTag: string;
+  addMore: string;
+  tagsLabel: string;
+  /** CodeBlock: nome acessível do botão de copiar. */
+  copyCode: string;
+  /** ColorPicker: nome padrão e leituras dos controles. */
+  color: string;
+  saturationBrightness: (saturation: number, brightness: number) => string;
+  hueValue: (hue: number) => string;
+  hueLabel: string;
+  opacityLabel: string;
+  opacityValue: (opacity: number) => string;
+  hexLabel: string;
+  /** ToolCallCard. */
+  argumentsLabel: string;
+  resultLabel: string;
+  toolRunning: (name: string) => string;
+  toolFinished: (name: string) => string;
+  toolFailed: (name: string) => string;
+  failedShort: string;
+  toolWaiting: string;
+  usingTools: string;
+  usedTools: (count: number) => string;
+  copyArguments: string;
+  copyResult: string;
+  showAll: string;
+  showLess: string;
+  /** MessageActions. */
+  messageActions: string;
+  regenerate: string;
+  readAloud: string;
+  stopReading: string;
+  readingAloud: string;
+  previousVersion: string;
+  nextVersion: string;
+  versionOf: (current: number, total: number) => string;
+  feedbackGood: string;
+  feedbackBad: string;
+  feedbackReasons: string[];
+  feedbackOther: string;
+  feedbackPlaceholder: string;
+  send: string;
+  feedbackThanks: string;
 }
 
 export const ptBR: SonidoMessages = {
@@ -431,6 +485,53 @@ export const ptBR: SonidoMessages = {
   windowClose: "Fechar janela",
   dropHere: "Solte os arquivos aqui",
   facetSearch: (title) => `Buscar em ${title.toLowerCase()}`,
+  moreRoom: "Mais espaço",
+  lessRoom: "Menos espaço",
+  optional: "Opcional",
+  removeTagValue: (tag) => `Remover ${tag}`,
+  tagAdded: (tag) => `${tag} adicionado`,
+  tagRemoved: (tag) => `${tag} removido`,
+  tagDuplicate: (tag) => `${tag} já está na lista`,
+  tagMaxReached: (max) => `No máximo ${max} ${max === 1 ? "valor" : "valores"}`,
+  addTag: "Adicionar…",
+  addMore: "Adicionar mais…",
+  tagsLabel: "Valores",
+  copyCode: "Copiar código",
+  color: "Cor",
+  saturationBrightness: (s, b) => `Saturação ${s}%, brilho ${b}%`,
+  hueValue: (h) => `${h} graus`,
+  hueLabel: "Matiz",
+  opacityLabel: "Opacidade",
+  opacityValue: (n) => `Opacidade ${n}%`,
+  hexLabel: "Cor em hexadecimal",
+  argumentsLabel: "Argumentos",
+  resultLabel: "Resultado",
+  toolRunning: (name) => `${name} em execução`,
+  toolFinished: (name) => `${name} concluído`,
+  toolFailed: (name) => `${name} falhou`,
+  failedShort: "Falhou",
+  toolWaiting: "Esperando o resultado…",
+  usingTools: "Usando ferramentas…",
+  usedTools: (n) => (n === 1 ? "Usou 1 ferramenta" : `Usou ${n} ferramentas`),
+  copyArguments: "Copiar argumentos",
+  copyResult: "Copiar resultado",
+  showAll: "Mostrar tudo",
+  showLess: "Mostrar menos",
+  messageActions: "Ações da mensagem",
+  regenerate: "Gerar de novo",
+  readAloud: "Ler em voz alta",
+  stopReading: "Parar leitura",
+  readingAloud: "Lendo em voz alta…",
+  previousVersion: "Versão anterior",
+  nextVersion: "Próxima versão",
+  versionOf: (current, total) => `Versão ${current} de ${total}`,
+  feedbackGood: "Boa resposta",
+  feedbackBad: "Resposta ruim",
+  feedbackReasons: ["Não foi preciso", "Muito longo", "Não seguiu o pedido", "Outro"],
+  feedbackOther: "Outro",
+  feedbackPlaceholder: "Conte o que pegou mal",
+  send: "Enviar",
+  feedbackThanks: "Obrigado pelo retorno",
 };
 
 export const en: SonidoMessages = {
@@ -644,6 +745,53 @@ export const en: SonidoMessages = {
   windowClose: "Close window",
   dropHere: "Drop files here",
   facetSearch: (title) => `Search ${title.toLowerCase()}`,
+  moreRoom: "More room",
+  lessRoom: "Less room",
+  optional: "Optional",
+  removeTagValue: (tag) => `Remove ${tag}`,
+  tagAdded: (tag) => `${tag} added`,
+  tagRemoved: (tag) => `${tag} removed`,
+  tagDuplicate: (tag) => `${tag} is already on the list`,
+  tagMaxReached: (max) => `At most ${max} ${max === 1 ? "value" : "values"}`,
+  addTag: "Add…",
+  addMore: "Add more…",
+  tagsLabel: "Values",
+  copyCode: "Copy code",
+  color: "Color",
+  saturationBrightness: (s, b) => `Saturation ${s}%, brightness ${b}%`,
+  hueValue: (h) => `${h} degrees`,
+  hueLabel: "Hue",
+  opacityLabel: "Opacity",
+  opacityValue: (n) => `Opacity ${n}%`,
+  hexLabel: "Color as hexadecimal",
+  argumentsLabel: "Arguments",
+  resultLabel: "Result",
+  toolRunning: (name) => `${name} running`,
+  toolFinished: (name) => `${name} finished`,
+  toolFailed: (name) => `${name} failed`,
+  failedShort: "Failed",
+  toolWaiting: "Waiting for the result…",
+  usingTools: "Using tools…",
+  usedTools: (n) => (n === 1 ? "Used 1 tool" : `Used ${n} tools`),
+  copyArguments: "Copy arguments",
+  copyResult: "Copy result",
+  showAll: "Show all",
+  showLess: "Show less",
+  messageActions: "Message actions",
+  regenerate: "Regenerate",
+  readAloud: "Read aloud",
+  stopReading: "Stop reading",
+  readingAloud: "Reading aloud…",
+  previousVersion: "Previous version",
+  nextVersion: "Next version",
+  versionOf: (current, total) => `Version ${current} of ${total}`,
+  feedbackGood: "Good answer",
+  feedbackBad: "Bad answer",
+  feedbackReasons: ["Not accurate", "Too long", "Didn't follow the request", "Other"],
+  feedbackOther: "Other",
+  feedbackPlaceholder: "Tell us what went wrong",
+  send: "Send",
+  feedbackThanks: "Thanks for your feedback",
 };
 
 export const es: SonidoMessages = {
@@ -857,4 +1005,51 @@ export const es: SonidoMessages = {
   windowClose: "Cerrar ventana",
   dropHere: "Suelta los archivos aquí",
   facetSearch: (title) => `Buscar en ${title.toLowerCase()}`,
+  moreRoom: "Más espacio",
+  lessRoom: "Menos espacio",
+  optional: "Opcional",
+  removeTagValue: (tag) => `Quitar ${tag}`,
+  tagAdded: (tag) => `${tag} agregado`,
+  tagRemoved: (tag) => `${tag} quitado`,
+  tagDuplicate: (tag) => `${tag} ya está en la lista`,
+  tagMaxReached: (max) => `Como máximo ${max} ${max === 1 ? "valor" : "valores"}`,
+  addTag: "Agregar…",
+  addMore: "Agregar más…",
+  tagsLabel: "Valores",
+  copyCode: "Copiar código",
+  color: "Color",
+  saturationBrightness: (s, b) => `Saturación ${s}%, brillo ${b}%`,
+  hueValue: (h) => `${h} grados`,
+  hueLabel: "Matiz",
+  opacityLabel: "Opacidad",
+  opacityValue: (n) => `Opacidad ${n}%`,
+  hexLabel: "Color en hexadecimal",
+  argumentsLabel: "Argumentos",
+  resultLabel: "Resultado",
+  toolRunning: (name) => `${name} en ejecución`,
+  toolFinished: (name) => `${name} terminado`,
+  toolFailed: (name) => `${name} falló`,
+  failedShort: "Falló",
+  toolWaiting: "Esperando el resultado…",
+  usingTools: "Usando herramientas…",
+  usedTools: (n) => (n === 1 ? "Usó 1 herramienta" : `Usó ${n} herramientas`),
+  copyArguments: "Copiar argumentos",
+  copyResult: "Copiar resultado",
+  showAll: "Mostrar todo",
+  showLess: "Mostrar menos",
+  messageActions: "Acciones del mensaje",
+  regenerate: "Generar de nuevo",
+  readAloud: "Leer en voz alta",
+  stopReading: "Detener lectura",
+  readingAloud: "Leyendo en voz alta…",
+  previousVersion: "Versión anterior",
+  nextVersion: "Versión siguiente",
+  versionOf: (current, total) => `Versión ${current} de ${total}`,
+  feedbackGood: "Buena respuesta",
+  feedbackBad: "Mala respuesta",
+  feedbackReasons: ["No fue preciso", "Muy largo", "No siguió lo pedido", "Otro"],
+  feedbackOther: "Otro",
+  feedbackPlaceholder: "Cuéntanos qué salió mal",
+  send: "Enviar",
+  feedbackThanks: "Gracias por tu comentario",
 };

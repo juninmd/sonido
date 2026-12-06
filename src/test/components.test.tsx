@@ -9,6 +9,8 @@ import {
   Card,
   Carousel,
   Checkbox,
+  CodeBlock,
+  ColorPicker,
   ConfirmButton,
   CopyField,
   DataTable,
@@ -21,6 +23,7 @@ import {
   ImageGallery,
   initials,
   MediaShelf,
+  MessageActions,
   NavRail,
   PageHeader,
   PosterCard,
@@ -35,7 +38,11 @@ import {
   SubTabs,
   Switch,
   Tabs,
+  TagInput,
+  TextArea,
   ToastProvider,
+  ToolCallCard,
+  ToolCallGroup,
   useToast,
   WordWheel,
 } from "..";
@@ -848,5 +855,220 @@ describe("configuração: CopyField, SettingRow, ResultPanel e FilterChips check
     );
     expect(container.querySelectorAll(".sn-chip__check")).toHaveLength(1);
     expect(screen.getByRole("button", { name: "A" })).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+describe("CodeBlock", () => {
+  const writeText = vi.fn(() => Promise.resolve());
+  afterEach(() => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
+  });
+
+  it("mostra o arquivo, numera as linhas e marca a linha pedida", () => {
+    const { container } = render(
+      <CodeBlock
+        code={"const a = 1;\nconst b = 2;\n"}
+        language="ts"
+        filename="app.ts"
+        showLineNumbers
+        highlightLines={[2]}
+      />,
+    );
+    expect(screen.getByText("app.ts")).toBeInTheDocument();
+    expect(container.querySelectorAll(".sn-codeblock__line")).toHaveLength(2);
+    expect(container.querySelector(".sn-codeblock__line--hl")).toHaveTextContent("const b = 2;");
+    expect(container.textContent).toContain("const a = 1;");
+  });
+
+  it("copia o código sem a quebra final e chama onCopy", async () => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    const onCopy = vi.fn();
+    render(<CodeBlock code={"linha um\nlinha dois\n"} language="bash" onCopy={onCopy} />);
+    fireEvent.click(screen.getByRole("button", { name: "Copiar código" }));
+    expect(await screen.findByRole("button", { name: "Copiado" })).toBeInTheDocument();
+    expect(writeText).toHaveBeenCalledWith("linha um\nlinha dois");
+    expect(onCopy).toHaveBeenCalledWith("linha um\nlinha dois");
+  });
+});
+
+describe("TextArea", () => {
+  it("mostra o contador e envia com Ctrl+Enter", () => {
+    const onSubmitShortcut = vi.fn();
+    render(
+      <TextArea
+        label="Resumo"
+        value="abc"
+        onChange={() => {}}
+        maxLength={10}
+        counter
+        onSubmitShortcut={onSubmitShortcut}
+      />,
+    );
+    expect(screen.getByText("3/10")).toBeInTheDocument();
+    const field = screen.getByLabelText("Resumo");
+    fireEvent.keyDown(field, { key: "Enter", ctrlKey: true });
+    expect(onSubmitShortcut).toHaveBeenCalledWith("abc");
+  });
+
+  it("expandir alterna o estado e o rótulo", () => {
+    render(<TextArea label="Notas" expandable defaultValue="" />);
+    const btn = screen.getByRole("button", { name: "Mais espaço" });
+    expect(btn).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(btn);
+    expect(screen.getByRole("button", { name: "Menos espaço" })).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+describe("TagInput", () => {
+  function Demo() {
+    const [emails, setEmails] = useState<string[]>(["ana@empresa.com"]);
+    const [tags, setTags] = useState<string[]>(["um"]);
+    return (
+      <>
+        <TagInput
+          label="E-mails"
+          value={emails}
+          onChange={setEmails}
+          splitOnSpace
+          max={5}
+          validate={(t) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t) ? true : "E-mail inválido")}
+        />
+        <TagInput label="Tags" value={tags} onChange={setTags} defaultValue={[]} />
+      </>
+    );
+  }
+
+  it("Enter cria o chip e mostra o contador", () => {
+    render(<Demo />);
+    const input = screen.getByLabelText("E-mails");
+    fireEvent.change(input, { target: { value: "bia@empresa.com" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(screen.getByRole("button", { name: "Remover bia@empresa.com" })).toBeInTheDocument();
+    expect(screen.getByText("2/5")).toBeInTheDocument();
+  });
+
+  it("valor inválido fica no campo e mostra o erro", () => {
+    render(<Demo />);
+    const input = screen.getByLabelText("E-mails");
+    fireEvent.change(input, { target: { value: "sem-arroba" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(screen.getByText("E-mail inválido")).toBeInTheDocument();
+    expect((input as HTMLInputElement).value).toBe("sem-arroba");
+    expect(screen.queryByRole("button", { name: "Remover sem-arroba" })).not.toBeInTheDocument();
+  });
+
+  it("Backspace marca o último chip e apaga no segundo toque", () => {
+    render(<Demo />);
+    const input = screen.getByLabelText("Tags");
+    fireEvent.keyDown(input, { key: "Backspace" });
+    expect(screen.getByRole("button", { name: "Remover um" })).toBeInTheDocument();
+    fireEvent.keyDown(input, { key: "Backspace" });
+    expect(screen.queryByRole("button", { name: "Remover um" })).not.toBeInTheDocument();
+  });
+
+  it("colar uma lista cria vários chips", () => {
+    render(<Demo />);
+    const input = screen.getByLabelText("Tags");
+    fireEvent.paste(input, { clipboardData: { getData: () => "dois, três\nquatro" } });
+    expect(screen.getByRole("button", { name: "Remover dois" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Remover três" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Remover quatro" })).toBeInTheDocument();
+  });
+});
+
+describe("ColorPicker", () => {
+  it("abre o cartão, aplica a amostra e lê o hexadecimal", () => {
+    const onValueChange = vi.fn();
+    render(
+      <ColorPicker
+        label="Cor do agente"
+        value="#7c5cff"
+        onValueChange={onValueChange}
+        presets={[{ value: "#e8b000", label: "Âmbar" }]}
+      />,
+    );
+    const trigger = screen.getByRole("button", { name: "Cor do agente: #7C5CFF" });
+    fireEvent.click(trigger);
+    expect(screen.getByRole("dialog", { name: "Cor do agente" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: "Âmbar" }));
+    expect(onValueChange).toHaveBeenLastCalledWith("#e8b000");
+    fireEvent.change(screen.getByLabelText("Cor em hexadecimal"), { target: { value: "#00ff00" } });
+    expect(onValueChange).toHaveBeenLastCalledWith("#00ff00");
+  });
+});
+
+describe("ToolCallCard e ToolCallGroup", () => {
+  it("abre para argumentos e resultado com cópia própria", () => {
+    const { container } = render(
+      <ToolCallCard
+        name="search_web"
+        summary="Preço no npm"
+        status="success"
+        duration={842}
+        args={{ query: "sonido" }}
+        result={{ version: "2.47.0" }}
+      />,
+    );
+    expect(screen.queryByText("Argumentos")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /search_web/ }));
+    expect(screen.getByText("Argumentos")).toBeInTheDocument();
+    expect(container.textContent).toContain('"version": "2.47.0"');
+    expect(screen.getByRole("button", { name: "Copiar argumentos" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Copiar resultado" })).toBeInTheDocument();
+  });
+
+  it("erro mostra a mensagem e tentar de novo", () => {
+    const onRetry = vi.fn();
+    render(<ToolCallCard name="deploy" status="error" error="Sem permissão." onRetry={onRetry} defaultOpen />);
+    expect(screen.getByText("Sem permissão.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Tentar de novo" }));
+    expect(onRetry).toHaveBeenCalledOnce();
+  });
+
+  it("o grupo resume quantas chamadas houve", () => {
+    render(
+      <ToolCallGroup>
+        <ToolCallCard name="a" status="success" duration={100} />
+        <ToolCallCard name="b" status="success" duration={200} />
+      </ToolCallGroup>,
+    );
+    expect(screen.getByRole("button", { name: /Usou 2 ferramentas/ })).toBeInTheDocument();
+  });
+});
+
+describe("MessageActions", () => {
+  const writeText2 = vi.fn(() => Promise.resolve());
+  afterEach(() => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
+  });
+
+  it("copia o texto e troca de versão", async () => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: writeText2 } });
+    const onCopy = vi.fn();
+    const onVersionChange = vi.fn();
+    render(
+      <MessageActions
+        text="Resposta pronta"
+        versions={3}
+        version={1}
+        onVersionChange={onVersionChange}
+        onCopy={onCopy}
+      />,
+    );
+    expect(screen.getByText("2 / 3")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Próxima versão" }));
+    expect(onVersionChange).toHaveBeenCalledWith(2);
+    fireEvent.click(screen.getByRole("button", { name: "Copiar" }));
+    expect(await screen.findByRole("button", { name: "Copiado" })).toBeInTheDocument();
+    expect(onCopy).toHaveBeenCalledWith("Resposta pronta");
+  });
+
+  it("polegar para baixo abre os motivos e envia o escolhido", () => {
+    const onFeedback = vi.fn();
+    render(<MessageActions text="Resposta" onFeedback={onFeedback} />);
+    fireEvent.click(screen.getByRole("button", { name: "Resposta ruim" }));
+    fireEvent.click(screen.getByRole("button", { name: "Muito longo" }));
+    fireEvent.click(screen.getByRole("button", { name: "Enviar" }));
+    expect(onFeedback).toHaveBeenLastCalledWith("down", "Muito longo");
   });
 });
