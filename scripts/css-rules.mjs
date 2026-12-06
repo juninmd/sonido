@@ -7,6 +7,8 @@ const LAYOUT = "width|height|top|left|right|bottom|margin(?:-[a-z]+)?|padding(?:
 // Camadas que rolam dentro de modal, gaveta ou popover precisam conter a rolagem.
 const NEEDS_OVERSCROLL = /(Dialog|Drawer|Popover|Menu|Combobox|CommandPalette|Lightbox)\.css$/;
 
+const CONTROL = /button|btn|\.sn-tab\b|chip|menu-item|\[role="?(?:button|tab|menuitem)/;
+
 export function cssFiles(dir) {
   const out = [];
   for (const f of readdirSync(dir)) {
@@ -27,10 +29,15 @@ export function lintCssSource(src, file) {
   let depth = 0;
   let hoverDepth = -1;
   let keyframes = -1;
+  let selector = "";
   lines.forEach((ln, i) => {
     if (/@media[^{]*\(hover:\s*hover\)/.test(ln)) hoverDepth = depth;
     if (/@keyframes/.test(ln)) keyframes = depth;
     const code = ln.replace(/\/\*.*?\*\//g, "");
+    if (code.includes("{")) selector = code.slice(0, code.indexOf("{"));
+    // Botão e controle não são link: sublinhado é só do `.sn-link` e de `<a>` em texto corrido.
+    if (/text-decoration(?:-line)?:\s*underline/.test(code) && CONTROL.test(selector) && !/sn-link\b/.test(selector))
+      add("control-underline", i, "botão e controle não sublinham: use .sn-link só em link de verdade");
     if (/!important/.test(code)) add("important", i, "sem !important: resolva pela ordem ou pela especificidade");
     if (/transition(?:-property)?:\s*all\b/.test(code))
       add("transition-all", i, "transition: all anima layout; liste as propriedades");

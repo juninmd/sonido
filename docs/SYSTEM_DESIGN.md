@@ -79,7 +79,7 @@ sequenceDiagram
 
 ## 6. Decisões-chave (resumo)
 
-CSS próprio com `@layer` em vez de Tailwind/CSS-in-JS; tokens como fonte única exportada para DTCG e Tailwind; contrato shadcn (`data-slot`, `className`, `...rest`) sem dependência do shadcn; histórias como fonte do catálogo para IA; baselines visuais geradas só no CI. Justificativas e custos em [decisoes.md](arquitetura/decisoes.md).
+CSS próprio com `@layer` em vez de Tailwind/CSS-in-JS; tokens como fonte única exportada para DTCG e Tailwind; contrato shadcn (`data-slot`, `className`, `...rest`) sem dependência do shadcn; histórias como fonte do catálogo para IA; baselines visuais geradas só no CI. Justificativas e custos em [decisoes.md](arquitetura/decisoes.md). Botão não sublinha e link em texto sim: [botao-vs-link.md](arquitetura/botao-vs-link.md).
 
 ## 7. Como um agente deve trabalhar aqui
 

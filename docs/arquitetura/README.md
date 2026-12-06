@@ -9,6 +9,7 @@ Ponto de entrada para pessoas e agentes de IA. Comece pelo [resumo em uma págin
 | Entender build, CSS em camadas, pacote e Tailwind | [Build e pacote](build-e-pacote.md)                        |
 | Entender testes, Storybook, CI e releases         | [Qualidade e pipeline](qualidade-e-pipeline.md)            |
 | Usar o repo por IA (MCP, registry, skills)        | [Superfície para IA](superficie-para-ia.md)                |
+| Decidir entre botão e link, contraste             | [Botão, link e contraste](botao-vs-link.md)                |
 | Saber por que foi feito assim                     | [Decisões e trade-offs](decisoes.md)                       |
 
 Regras operacionais curtas: [CLAUDE.md](../../CLAUDE.md) e [AGENTS.md](../../AGENTS.md). Guias de uso para consumidores: [docs/README.md](../README.md).
