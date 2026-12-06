@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.49.1](https://github.com/juninmd/sonido/compare/v2.49.0...v2.49.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **button:** variante link deixa de sublinhar e vira botão de texto ([#161](https://github.com/juninmd/sonido/issues/161)) ([cbf0e2d](https://github.com/juninmd/sonido/commit/cbf0e2db989ed96588bedf7b364a42c7ad20986d))
+
 # [2.49.0](https://github.com/juninmd/sonido/compare/v2.48.0...v2.49.0) (2026-12-06)
 
 
