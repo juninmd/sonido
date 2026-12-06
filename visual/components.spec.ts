@@ -38,6 +38,21 @@ const STORIES = [
   "formulários-colorpicker",
   "assistente-toolcallcard",
   "assistente-messageactions",
+  "dados-changesummary",
+  "assistente-commentthread",
+  "assistente-decisioninbox",
+  "assistente-emaildraft",
+  "formulários-filtermenu",
+  "superfícies-gridbackground",
+  "widgets-logomarquee",
+  "navegação-profilemenu",
+  "feedback-progresstracker",
+  "assistente-reactionbar",
+  "assistente-smartrecommendation",
+  "widgets-testimonialwall",
+  "assistente-thinkingloader",
+  "formulários-timepicker",
+  "feedback-tipspanel",
 ];
 const THEMES = ["dark", "light"];
 
@@ -93,6 +108,16 @@ test("ColorPicker aberto · dark", async ({ page }) => {
   await expect(page.getByRole("dialog", { name: "Cor do agente" })).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   await expect(page).toHaveScreenshot("colorpicker-open-dark.png");
+});
+
+test("TimePicker aberto · dark", async ({ page }) => {
+  await page.goto(`/iframe.html?id=${encodeURIComponent("formulários-timepicker")}--exemplo&viewMode=story`);
+  const field = page.getByRole("combobox", { name: "Executa às" });
+  await field.click();
+  await field.press("ArrowDown");
+  await expect(page.getByRole("listbox", { name: "Executa às" })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page).toHaveScreenshot("timepicker-open-dark.png");
 });
 
 test("DatePicker aberto · dark", async ({ page }) => {

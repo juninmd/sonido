@@ -8,38 +8,53 @@ import {
   Button,
   Card,
   Carousel,
+  ChangeSummary,
   Checkbox,
   CodeBlock,
   ColorPicker,
+  CommentThread,
   ConfirmButton,
   CopyField,
   DataTable,
+  DecisionInbox,
   Dialog,
   Drawer,
+  EmailDraft,
   FileUpload,
   FilterChips,
+  FilterMenu,
   ForceGraph,
+  GridBackground,
   hueFrom,
   ImageGallery,
   initials,
+  LogoMarquee,
   MediaShelf,
   MessageActions,
   NavRail,
   PageHeader,
   PosterCard,
+  ProfileMenu,
+  ProgressTracker,
   RadioGroup,
+  ReactionBar,
   ResultPanel,
   ScrollProgress,
   SearchField,
   Select,
   SettingRow,
   Skeleton,
+  SmartRecommendation,
   SourceStack,
   SubTabs,
   Switch,
   Tabs,
   TagInput,
+  TestimonialWall,
   TextArea,
+  ThinkingLoader,
+  TimePicker,
+  TipsPanel,
   ToastProvider,
   ToolCallCard,
   ToolCallGroup,
@@ -1070,5 +1085,317 @@ describe("MessageActions", () => {
     fireEvent.click(screen.getByRole("button", { name: "Muito longo" }));
     fireEvent.click(screen.getByRole("button", { name: "Enviar" }));
     expect(onFeedback).toHaveBeenLastCalledWith("down", "Muito longo");
+  });
+});
+
+describe("ChangeSummary", () => {
+  it("monta as linhas com o período e a seta decorativa", () => {
+    render(
+      <ChangeSummary
+        period="Esta semana"
+        changes={[
+          { label: "Usuários ativos", change: "Subiu 6,1%", tone: "good", direction: "up" },
+          { label: "Churn", change: "2,1%", tone: "neutral" },
+        ]}
+      />,
+    );
+    expect(screen.getByText("O que mudou")).toBeInTheDocument();
+    expect(screen.getByText("Esta semana")).toBeInTheDocument();
+    expect(screen.getByText("Subiu 6,1%")).toBeInTheDocument();
+    expect(screen.getByText("Churn")).toBeInTheDocument();
+  });
+
+  it("sem mudanças, não renderiza nada", () => {
+    const { container } = render(<ChangeSummary changes={[]} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe("CommentThread", () => {
+  it("destaca menções, dobra detalhes e responde", async () => {
+    const me = { name: "Lena" };
+    const atlas = { name: "Atlas" };
+    render(
+      <CommentThread
+        messages={[
+          { id: "1", author: me, text: "@Atlas confere o token?", createdAt: "agora" },
+          {
+            id: "2",
+            author: atlas,
+            text: "Confirmei.",
+            status: { label: "Buscou em 4 arquivos", details: "src/auth/token.ts" },
+          },
+        ]}
+        currentUser={me}
+        assistant={atlas}
+        onReply={async () => ({ id: "3", author: atlas, text: "Pronto, verificado." })}
+      />,
+    );
+    expect(screen.getByText("@Atlas")).toBeInTheDocument();
+    const toggle = screen.getByRole("button", { name: /Buscou em 4 arquivos/ });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(toggle);
+    expect(screen.getByText("src/auth/token.ts")).toBeInTheDocument();
+    const input = screen.getByPlaceholderText("Responder…");
+    fireEvent.change(input, { target: { value: "e o refresh?" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(await screen.findByText("Pronto, verificado.")).toBeInTheDocument();
+    expect(screen.getByText("e o refresh?")).toBeInTheDocument();
+  });
+});
+
+describe("DecisionInbox", () => {
+  it("responder confirma, dobra e atualiza a contagem", () => {
+    const onDecide = vi.fn();
+    render(
+      <DecisionInbox
+        onDecide={onDecide}
+        decisions={[
+          { id: "a", title: "Renovar o Figma?", primary: "Renovar", secondary: "Depois" },
+          { id: "b", title: "Arquivar o legado?", primary: "Arquivar", secondary: "Adiar", collapsed: true },
+        ]}
+      />,
+    );
+    expect(screen.getByText("2 decisões")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Renovar" }));
+    expect(onDecide).toHaveBeenCalledWith(expect.objectContaining({ id: "a" }), "primary");
+    expect(screen.getByText("1 decisão")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Arquivar o legado/ }));
+    expect(screen.getByRole("button", { name: "Arquivar" })).toBeInTheDocument();
+  });
+});
+
+describe("EmailDraft", () => {
+  function Demo() {
+    return (
+      <EmailDraft
+        reference="ASSIN-1"
+        contacts={[{ name: "Jonas Weber", email: "jonas@aurora.com" }]}
+        tones={[
+          { id: "longo", label: "Completo", body: () => "Texto completo de apresentação." },
+          { id: "curto", label: "Curto", body: () => "Texto curto." },
+        ]}
+        attachment="cotacao.pdf"
+        onSend={() => {}}
+        onDiscard={() => {}}
+      />
+    );
+  }
+
+  it("trocar o tom regenera o corpo", () => {
+    render(<Demo />);
+    expect(screen.getByText("Texto completo de apresentação.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Curto" }));
+    expect(screen.getByText("Texto curto.")).toBeInTheDocument();
+  });
+
+  it("descartar mostra o estado resolvido e desfazer volta", () => {
+    render(<Demo />);
+    fireEvent.click(screen.getByRole("button", { name: "Descartar" }));
+    expect(screen.getByText("Rascunho descartado")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Desfazer" }));
+    expect(screen.queryByText("Rascunho descartado")).not.toBeInTheDocument();
+    expect(screen.getByText("Texto completo de apresentação.")).toBeInTheDocument();
+  });
+
+  it("remover o anexo e anexar de novo", () => {
+    render(<Demo />);
+    fireEvent.click(screen.getByRole("button", { name: "Remover cotacao.pdf" }));
+    fireEvent.click(screen.getByRole("button", { name: "Anexar de novo" }));
+    expect(screen.getByText("cotacao.pdf")).toBeInTheDocument();
+  });
+});
+
+describe("FilterMenu", () => {
+  const groups = [
+    {
+      id: "etapa",
+      label: "Etapa",
+      options: [
+        { id: "novo", label: "Lead novo" },
+        { id: "ganho", label: "Ganho" },
+      ],
+    },
+  ];
+
+  it("selecionar cria chip removível e seta move o foco", () => {
+    const onChange = vi.fn();
+    render(<FilterMenu groups={groups} defaultValue={{}} onChange={onChange} />);
+    const option = screen.getByRole("checkbox", { name: "Lead novo" });
+    fireEvent.focus(option);
+    fireEvent.keyDown(option, { key: " " });
+    expect(onChange).toHaveBeenCalledWith({ etapa: ["novo"] });
+    expect(screen.getByRole("button", { name: "Remover filtro Lead novo" })).toBeInTheDocument();
+    fireEvent.keyDown(option, { key: "ArrowDown" });
+    expect(document.activeElement).toBe(screen.getByRole("checkbox", { name: "Ganho" }));
+  });
+
+  it("limpar tudo zera as escolhas", () => {
+    render(<FilterMenu groups={groups} defaultValue={{ etapa: ["novo"] }} />);
+    fireEvent.click(screen.getByRole("button", { name: "Limpar tudo" }));
+    expect(screen.queryByRole("button", { name: "Remover filtro Lead novo" })).not.toBeInTheDocument();
+  });
+});
+
+describe("ProfileMenu", () => {
+  it("mostra a conta, o progresso e dispara as ações", () => {
+    const onSelect = vi.fn();
+    render(
+      <ProfileMenu
+        name="Lena Hartmann"
+        email="lena@empresa.com"
+        items={[{ id: "config", label: "Configurações", onSelect }]}
+        setup={{ done: 3, total: 5, next: "Adicionar uma foto", onContinue: () => {} }}
+      />,
+    );
+    expect(screen.getByRole("progressbar", { name: "Progresso do perfil" })).toHaveAttribute("aria-valuenow", "60");
+    fireEvent.click(screen.getByRole("menuitem", { name: "Configurações" }));
+    expect(onSelect).toHaveBeenCalledOnce();
+  });
+});
+
+describe("ProgressTracker", () => {
+  it("marcar um passo atualiza a barra e avisa", () => {
+    const onChange = vi.fn();
+    render(
+      <ProgressTracker
+        onChange={onChange}
+        steps={[
+          { id: "a", label: "Primeiro passo" },
+          { id: "b", label: "Segundo passo", done: true },
+        ]}
+      />,
+    );
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");
+    fireEvent.click(screen.getByRole("checkbox", { name: /Primeiro passo/ }));
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "2");
+    expect(onChange).toHaveBeenCalledWith([
+      { id: "a", label: "Primeiro passo", done: true },
+      { id: "b", label: "Segundo passo", done: true },
+    ]);
+  });
+});
+
+describe("ReactionBar", () => {
+  it("curtir alterna a contagem e o estado", () => {
+    const onReact = vi.fn();
+    render(<ReactionBar reactions={{ like: { count: 42 } }} onReact={onReact} />);
+    const like = screen.getByRole("button", { name: "Curtir · 42" });
+    fireEvent.click(like);
+    expect(onReact).toHaveBeenCalledWith("like", { count: 43, active: true });
+    expect(screen.getByRole("button", { name: "Curtir · 43" })).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+describe("SmartRecommendation", () => {
+  const options = [
+    { id: "a", label: "Incremental", reason: "Só o novo.", signal: 3 },
+    { id: "b", label: "Completa", reason: "Tudo de novo.", signal: 1 },
+  ];
+
+  it("troca a alternativa, aceita e desfaz", () => {
+    const onAccept = vi.fn();
+    render(<SmartRecommendation options={options} onAccept={onAccept} />);
+    fireEvent.click(screen.getByRole("button", { name: "Outras opções" }));
+    fireEvent.click(screen.getByRole("menuitemradio", { name: /Completa/ }));
+    expect(screen.getByText("Completa")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Aceitar" }));
+    expect(onAccept).toHaveBeenCalledWith(expect.objectContaining({ id: "b" }));
+    expect(screen.getByText("Aceito: Completa")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Desfazer" }));
+    expect(screen.getByText("Tudo de novo.")).toBeInTheDocument();
+  });
+});
+
+describe("ThinkingLoader", () => {
+  it("avança as fases e conclui com o tempo", () => {
+    vi.useFakeTimers();
+    try {
+      const { rerender } = render(<ThinkingLoader phases={["Pensando", "Buscando"]} interval={1000} />);
+      expect(screen.getByText("Pensando")).toBeInTheDocument();
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+      expect(screen.getByText("Buscando")).toBeInTheDocument();
+      rerender(<ThinkingLoader phases={["Pensando", "Buscando"]} interval={1000} done />);
+      expect(screen.getByText(/Pensou por/)).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe("TimePicker", () => {
+  it("digitar 930 e sair do campo vira 09:30", () => {
+    const onChange = vi.fn();
+    render(<TimePicker label="Executa às" defaultValue={null} onChange={onChange} />);
+    const field = screen.getByRole("combobox", { name: "Executa às" });
+    fireEvent.change(field, { target: { value: "930" } });
+    fireEvent.blur(field);
+    expect(onChange).toHaveBeenCalledWith("09:30");
+    expect((field as HTMLInputElement).value).toContain("9:30");
+  });
+
+  it("seta abre a lista e Enter escolhe", () => {
+    const onChange = vi.fn();
+    render(<TimePicker label="Executa às" defaultValue="09:30" step={60} onChange={onChange} />);
+    const field = screen.getByRole("combobox", { name: "Executa às" });
+    fireEvent.keyDown(field, { key: "ArrowDown" });
+    expect(screen.getByRole("listbox", { name: "Executa às" })).toBeInTheDocument();
+    fireEvent.keyDown(field, { key: "ArrowDown" });
+    fireEvent.keyDown(field, { key: "Enter" });
+    expect(onChange).toHaveBeenCalledWith("10:00");
+  });
+
+  it("texto inválido volta ao último valor bom", () => {
+    const onChange = vi.fn();
+    render(<TimePicker label="Executa às" defaultValue="09:30" onChange={onChange} />);
+    const field = screen.getByRole("combobox", { name: "Executa às" });
+    fireEvent.change(field, { target: { value: "abc" } });
+    fireEvent.blur(field);
+    expect(onChange).toHaveBeenCalledWith("09:30");
+  });
+});
+
+describe("TipsPanel", () => {
+  it("agir marca a dica como feita e fechar avisa", () => {
+    const onClose = vi.fn();
+    render(
+      <TipsPanel
+        onClose={onClose}
+        tips={[{ id: "a", title: "Busca rápida", description: "Ctrl+K abre.", action: "Experimentar" }]}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Experimentar" }));
+    expect(screen.getByRole("button", { name: "Feito" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Fechar" }));
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+});
+
+describe("LogoMarquee e TestimonialWall", () => {
+  it("o marquee lê cada logo uma vez", () => {
+    render(<LogoMarquee logos={[{ name: "Aurora", color: "#e5484d" }, { name: "Bruma" }]} />);
+    expect(screen.getAllByRole("img", { name: "Aurora" })).toHaveLength(1);
+    expect(screen.getByRole("region", { name: "Logos de empresas que usam o produto" })).toBeInTheDocument();
+  });
+
+  it("a parede mostra os depoimentos e o vazio", () => {
+    const { rerender } = render(
+      <TestimonialWall items={[{ quote: "Mudou nosso painel.", name: "Lena Hartmann", rating: 5, verified: true }]} />,
+    );
+    expect(screen.getAllByText("Mudou nosso painel.").length).toBeGreaterThan(0);
+    expect(screen.getAllByLabelText(/Avaliado com 5 de 5/).length).toBeGreaterThan(0);
+    rerender(<TestimonialWall items={[]} />);
+    expect(screen.getByText("Nenhum depoimento ainda.")).toBeInTheDocument();
+  });
+});
+
+describe("GridBackground", () => {
+  it("renderiza o fundo decorativo", () => {
+    const { container } = render(<GridBackground cellSize={32} />);
+    const el = container.querySelector(".sn-gridbg");
+    expect(el).toBeInTheDocument();
+    expect(el).toHaveAttribute("aria-hidden");
   });
 });
