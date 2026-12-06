@@ -22,7 +22,9 @@ const BUDGET = {
   // 99 kB: data-slot na raiz de todos os componentes e repasse de ...rest (contrato shadcn, ~0,3 kB gzip).
   // 116 kB: +19 componentes shadcn (Separator, Toggle, AlertDialog, DropdownMenu, ContextMenu, Menubar, HoverCard, NavigationMenu, Resizable, InputOTP...) e aliases.
   // 128 kB: +CodeBlock, TextArea, TagInput, ColorPicker, ToolCallCard e MessageActions e os textos deles em pt/en/es.
-  "dist/index.js": 128 * KB,
+  // 143 kB: +ChangeSummary, CommentThread, DecisionInbox, EmailDraft, FilterMenu, GridBackground, LogoMarquee,
+  // ProfileMenu, ProgressTracker, ReactionBar, SmartRecommendation, TestimonialWall, ThinkingLoader, TimePicker e TipsPanel.
+  "dist/index.js": 143 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
@@ -32,13 +34,15 @@ const BUDGET = {
   // 48 kB: +CSS dos 19 componentes shadcn novos (~1,3 kB gzip).
   // 49 kB: identidade da games-gallery nos temas Brasa e Alvorada e detalhes de Card, SegmentedControl e StatTile (~0,1 kB).
   // 52 kB: +CSS de CodeBlock, TextArea, TagInput, ColorPicker, ToolCallCard e MessageActions (~1,4 kB).
-  "dist/sonido.css": 52 * KB,
+  // 56 kB: +CSS dos outros 15 componentes gratuitos (~2,2 kB).
+  "dist/sonido.css": 56 * KB,
   "dist/tokens.css": 6 * KB,
   // 4,7 kB: +3 textos (resizePanels, rangeStart, rangeEnd) em 3 idiomas.
   // 4,5 kB: o Button leva as mensagens pt-BR do SonidoProvider; a rodada vidro somou 13 textos (~0,1 kB).
   // 4,6 kB: +7 textos dos componentes do games-gallery nas mensagens (~0,1 kB).
   // 5,6 kB: +~45 textos dos seis componentes novos em pt/en/es nas mensagens.
-  "só o Button (JS no app)": 5.6 * KB,
+  // 6,3 kB: +~28 textos dos 15 componentes da segunda rodada.
+  "só o Button (JS no app)": 6.3 * KB,
   // CSS por componente: base (tokens dos 8 temas + base + motion em @layer) + Button.
   "só o Button (CSS no app)": 7.5 * KB,
 };
