@@ -1,0 +1,27 @@
+.sn-gridbg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--sn-color-border) 60%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--sn-color-border) 60%, transparent) 1px, transparent 1px);
+  background-size: var(--sn-gridbg-size) var(--sn-gridbg-size);
+}
+.sn-gridbg--fade {
+  -webkit-mask-image: radial-gradient(ellipse at center, black 38%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, black 38%, transparent 78%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-gridbg--animated {
+    animation: sn-gridbg-drift 16s linear infinite;
+  }
+}
+@keyframes sn-gridbg-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: var(--sn-gridbg-size) var(--sn-gridbg-size);
+  }
+}
