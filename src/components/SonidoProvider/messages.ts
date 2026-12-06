@@ -272,6 +272,60 @@ export interface SonidoMessages {
   feedbackPlaceholder: string;
   send: string;
   feedbackThanks: string;
+  /** ChangeSummary: título padrão. */
+  whatsChanged: string;
+  /** CommentThread. */
+  commentTitle: string;
+  replyPlaceholder: string;
+  /** DecisionInbox. */
+  decisionsTitle: (count: number) => string;
+  decisionsEmpty: string;
+  decisionAnswered: (title: string) => string;
+  /** EmailDraft. */
+  edit: string;
+  discard: string;
+  sentTo: (email: string) => string;
+  discardedDraft: string;
+  writtenBy: (agent: string) => string;
+  removeAttachment: (name: string) => string;
+  attachAgain: string;
+  toLabel: string;
+  /** FilterMenu. */
+  filtersTitle: string;
+  clearAll: string;
+  filtersApplied: (count: number) => string;
+  filterHints: string;
+  /** ProfileMenu. */
+  profileProgress: string;
+  continueSetup: string;
+  /** ProgressTracker. */
+  trackerTitle: string;
+  progressOf: (done: number, total: number) => string;
+  /** ReactionBar. */
+  like: string;
+  commentsLabel: string;
+  repost: string;
+  shareAction: string;
+  /** SmartRecommendation. */
+  smartTitle: string;
+  recommended: string;
+  otherOptions: string;
+  accept: string;
+  acceptedOption: (label: string) => string;
+  signalWord: (signal: number) => string;
+  /** ThinkingLoader. */
+  thoughtFor: (seconds: string) => string;
+  thinkingPhases: string[];
+  /** TipsPanel. */
+  tipsTitle: string;
+  done: string;
+  tipsCount: (done: number, total: number) => string;
+  /** LogoMarquee e TestimonialWall. */
+  logosLabel: string;
+  testimonialsLabel: string;
+  ratedOutOf: (rating: number) => string;
+  verifiedCustomer: string;
+  noTestimonials: string;
 }
 
 export const ptBR: SonidoMessages = {
@@ -532,6 +586,49 @@ export const ptBR: SonidoMessages = {
   feedbackPlaceholder: "Conte o que pegou mal",
   send: "Enviar",
   feedbackThanks: "Obrigado pelo retorno",
+  whatsChanged: "O que mudou",
+  commentTitle: "Comentário",
+  replyPlaceholder: "Responder…",
+  decisionsTitle: (n) => (n === 1 ? "1 decisão" : `${n} decisões`),
+  decisionsEmpty: "Nada para decidir",
+  decisionAnswered: (title) => `Decidido: ${title}`,
+  edit: "Editar",
+  discard: "Descartar",
+  sentTo: (email) => `Enviado para ${email}`,
+  discardedDraft: "Rascunho descartado",
+  writtenBy: (agent) => `Escrito por ${agent}`,
+  removeAttachment: (name) => `Remover ${name}`,
+  attachAgain: "Anexar de novo",
+  toLabel: "Para",
+  filtersTitle: "Filtros",
+  clearAll: "Limpar tudo",
+  filtersApplied: (n) => (n === 1 ? "1 filtro aplicado" : `${n} filtros aplicados`),
+  filterHints: "Setas navegam · Enter seleciona",
+  profileProgress: "Progresso do perfil",
+  continueSetup: "Continuar",
+  trackerTitle: "Primeiros passos",
+  progressOf: (done, total) => `${done} de ${total}`,
+  like: "Curtir",
+  commentsLabel: "Comentários",
+  repost: "Repostar",
+  shareAction: "Compartilhar",
+  smartTitle: "Recomendação inteligente",
+  recommended: "Recomendado",
+  otherOptions: "Outras opções",
+  accept: "Aceitar",
+  acceptedOption: (label) => `Aceito: ${label}`,
+  signalWord: (n) =>
+    ["Sem sinal", "Sinal fraco", "Sinal moderado", "Sinal forte"][Math.min(3, Math.max(0, n))] ?? "Sem sinal",
+  thoughtFor: (s) => `Pensou por ${s}s`,
+  thinkingPhases: ["Pensando", "Buscando na web", "Lendo as fontes", "Escrevendo a resposta"],
+  tipsTitle: "Dicas",
+  done: "Feito",
+  tipsCount: (done, total) => `${done} de ${total} dicas feitas`,
+  logosLabel: "Logos de empresas que usam o produto",
+  testimonialsLabel: "O que dizem os clientes",
+  ratedOutOf: (n) => `Avaliado com ${n} de 5`,
+  verifiedCustomer: "Cliente verificado",
+  noTestimonials: "Nenhum depoimento ainda.",
 };
 
 export const en: SonidoMessages = {
@@ -792,6 +889,49 @@ export const en: SonidoMessages = {
   feedbackPlaceholder: "Tell us what went wrong",
   send: "Send",
   feedbackThanks: "Thanks for your feedback",
+  whatsChanged: "What's changed",
+  commentTitle: "Comment",
+  replyPlaceholder: "Reply…",
+  decisionsTitle: (n) => (n === 1 ? "1 decision" : `${n} decisions`),
+  decisionsEmpty: "Nothing to decide",
+  decisionAnswered: (title) => `Decided: ${title}`,
+  edit: "Edit",
+  discard: "Discard",
+  sentTo: (email) => `Sent to ${email}`,
+  discardedDraft: "Draft discarded",
+  writtenBy: (agent) => `Written by ${agent}`,
+  removeAttachment: (name) => `Remove ${name}`,
+  attachAgain: "Attach again",
+  toLabel: "To",
+  filtersTitle: "Filters",
+  clearAll: "Clear all",
+  filtersApplied: (n) => (n === 1 ? "1 filter applied" : `${n} filters applied`),
+  filterHints: "Arrow keys move · Enter selects",
+  profileProgress: "Profile progress",
+  continueSetup: "Continue",
+  trackerTitle: "Getting started",
+  progressOf: (done, total) => `${done} of ${total}`,
+  like: "Like",
+  commentsLabel: "Comments",
+  repost: "Repost",
+  shareAction: "Share",
+  smartTitle: "Smart recommendation",
+  recommended: "Recommended",
+  otherOptions: "Other options",
+  accept: "Accept",
+  acceptedOption: (label) => `Accepted: ${label}`,
+  signalWord: (n) =>
+    ["No signal", "Weak signal", "Moderate signal", "Strong signal"][Math.min(3, Math.max(0, n))] ?? "No signal",
+  thoughtFor: (s) => `Thought for ${s}s`,
+  thinkingPhases: ["Thinking", "Searching the web", "Reading sources", "Writing response"],
+  tipsTitle: "Tips",
+  done: "Done",
+  tipsCount: (done, total) => `${done} of ${total} tips done`,
+  logosLabel: "Logos of companies using the product",
+  testimonialsLabel: "What customers say",
+  ratedOutOf: (n) => `Rated ${n} out of 5`,
+  verifiedCustomer: "Verified customer",
+  noTestimonials: "No testimonials yet.",
 };
 
 export const es: SonidoMessages = {
@@ -1052,4 +1192,47 @@ export const es: SonidoMessages = {
   feedbackPlaceholder: "Cuéntanos qué salió mal",
   send: "Enviar",
   feedbackThanks: "Gracias por tu comentario",
+  whatsChanged: "Qué cambió",
+  commentTitle: "Comentario",
+  replyPlaceholder: "Responder…",
+  decisionsTitle: (n) => (n === 1 ? "1 decisión" : `${n} decisiones`),
+  decisionsEmpty: "Nada que decidir",
+  decisionAnswered: (title) => `Decidido: ${title}`,
+  edit: "Editar",
+  discard: "Descartar",
+  sentTo: (email) => `Enviado a ${email}`,
+  discardedDraft: "Borrador descartado",
+  writtenBy: (agent) => `Escrito por ${agent}`,
+  removeAttachment: (name) => `Quitar ${name}`,
+  attachAgain: "Adjuntar de nuevo",
+  toLabel: "Para",
+  filtersTitle: "Filtros",
+  clearAll: "Borrar todo",
+  filtersApplied: (n) => (n === 1 ? "1 filtro aplicado" : `${n} filtros aplicados`),
+  filterHints: "Las flechas navegan · Enter selecciona",
+  profileProgress: "Progreso del perfil",
+  continueSetup: "Continuar",
+  trackerTitle: "Primeros pasos",
+  progressOf: (done, total) => `${done} de ${total}`,
+  like: "Me gusta",
+  commentsLabel: "Comentarios",
+  repost: "Repostear",
+  shareAction: "Compartir",
+  smartTitle: "Recomendación inteligente",
+  recommended: "Recomendado",
+  otherOptions: "Otras opciones",
+  accept: "Aceptar",
+  acceptedOption: (label) => `Aceptado: ${label}`,
+  signalWord: (n) =>
+    ["Sin señal", "Señal débil", "Señal moderada", "Señal fuerte"][Math.min(3, Math.max(0, n))] ?? "Sin señal",
+  thoughtFor: (s) => `Pensó durante ${s}s`,
+  thinkingPhases: ["Pensando", "Buscando en la web", "Leyendo las fuentes", "Escribiendo la respuesta"],
+  tipsTitle: "Consejos",
+  done: "Hecho",
+  tipsCount: (done, total) => `${done} de ${total} consejos hechos`,
+  logosLabel: "Logos de empresas que usan el producto",
+  testimonialsLabel: "Lo que dicen los clientes",
+  ratedOutOf: (n) => `Valorado con ${n} de 5`,
+  verifiedCustomer: "Cliente verificado",
+  noTestimonials: "Aún no hay testimonios.",
 };
