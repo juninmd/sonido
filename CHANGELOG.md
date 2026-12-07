@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.50.0](https://github.com/juninmd/sonido/compare/v2.49.1...v2.50.0) (2026-12-07)
+
+
+### Features
+
+* **a11y:** busca por digitação nos menus, setas no Accordion e Esc no Tooltip ([#163](https://github.com/juninmd/sonido/issues/163)) ([1af4ffc](https://github.com/juninmd/sonido/commit/1af4ffcc9e72452ec9be43117e8e1fef8e72d818))
+
 ## [2.49.1](https://github.com/juninmd/sonido/compare/v2.49.0...v2.49.1) (2026-12-06)
 
 
