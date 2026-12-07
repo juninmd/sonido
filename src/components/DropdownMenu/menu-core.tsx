@@ -14,6 +14,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { cx } from "../../utils/cx";
+import { type TypeaheadState, typeaheadIndex } from "../../utils/typeahead";
 
 /** Núcleo compartilhado por DropdownMenu, ContextMenu e Menubar (não exportado pelo index). */
 
@@ -271,6 +272,7 @@ function LayerBody({
     };
   }, [layers, focusOpt]);
 
+  const typeahead = useRef<TypeaheadState>({ text: "", at: 0 });
   const onKey = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e);
     if (e.defaultPrevented) return;
@@ -308,8 +310,20 @@ function LayerBody({
         if (!sub && scope.nav) scope.nav(1, true);
         else handled = false;
         break;
-      default:
-        handled = false;
+      default: {
+        if (e.ctrlKey || e.metaKey || e.altKey) {
+          handled = false;
+          break;
+        }
+        const i = typeaheadIndex(
+          items.map((n) => n.textContent ?? ""),
+          cur,
+          typeahead.current,
+          e.key,
+        );
+        if (e.key.length === 1 && e.key !== " ") items[i]?.focus();
+        else handled = false;
+      }
     }
     if (handled) {
       e.preventDefault();

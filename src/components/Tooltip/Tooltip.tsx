@@ -1,4 +1,4 @@
-import { cloneElement, type HTMLAttributes, type ReactElement, type ReactNode, useId } from "react";
+import { cloneElement, type HTMLAttributes, type ReactElement, type ReactNode, useId, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./Tooltip.css";
 
@@ -13,8 +13,28 @@ export interface TooltipProps extends Omit<HTMLAttributes<HTMLElement>, "content
 /** Dica no hover e no foco, ligada por `aria-describedby`. Só CSS, sem portal. */
 export function Tooltip({ content, children, side = "top", className, ...rest }: TooltipProps) {
   const id = useId();
+  // Esc dispensa a dica sem mover o foco (WCAG 1.4.13); ela volta quando o foco ou o mouse reentram.
+  const [dismissed, setDismissed] = useState(false);
   return (
-    <span data-slot="tooltip" {...rest} className={cx("sn-tooltip", `sn-tooltip--${side}`, className)}>
+    // biome-ignore lint/a11y/noStaticElementInteractions: delegação de teclado: o elemento focável é o filho do tooltip
+    <span
+      data-slot="tooltip"
+      {...rest}
+      data-dismissed={dismissed || undefined}
+      className={cx("sn-tooltip", `sn-tooltip--${side}`, className)}
+      onKeyDown={(e) => {
+        rest.onKeyDown?.(e);
+        if (e.key === "Escape" && !dismissed) setDismissed(true);
+      }}
+      onBlur={(e) => {
+        rest.onBlur?.(e);
+        setDismissed(false);
+      }}
+      onPointerLeave={(e) => {
+        rest.onPointerLeave?.(e);
+        setDismissed(false);
+      }}
+    >
       {cloneElement(children, {
         "aria-describedby": [children.props["aria-describedby"], id].filter(Boolean).join(" "),
       })}

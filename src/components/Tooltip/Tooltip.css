@@ -56,3 +56,8 @@
     transform: translate(var(--sn-tt-x), 0);
   }
 }
+
+/* Esc dispensa a dica (WCAG 1.4.13): vence o foco e o hover até o foco sair ou o ponteiro reentrar. */
+.sn-tooltip[data-dismissed] .sn-tooltip__bubble {
+  opacity: 0;
+}
