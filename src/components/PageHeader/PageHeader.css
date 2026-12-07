@@ -34,15 +34,8 @@
 
 /* Lavada do acento no canto: o PageHero do mika pintava o cartão inteiro com a cor da página. */
 .sn-pagehead--accent {
-  background:
-    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--sn-color-accent) 16%, transparent), transparent 55%),
-    var(--sn-color-surface);
-  box-shadow:
-    var(--sn-shadow-lift),
-    inset 0 1px 0 var(--sn-color-border-soft);
-}
-.sn-pagehead--accent .sn-pagehead__icon {
-  box-shadow: 0 0 18px color-mix(in srgb, var(--sn-color-accent) 32%, transparent);
+  background: var(--sn-color-surface);
+  box-shadow: var(--sn-shadow-lift);
 }
 .sn-pagehead__text {
   min-width: 0;

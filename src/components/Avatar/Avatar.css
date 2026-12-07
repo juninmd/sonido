@@ -12,8 +12,9 @@
   place-items: center;
   overflow: hidden;
   border-radius: 50%;
-  background: linear-gradient(140deg, hsl(var(--sn-av-h) 70% 55%), hsl(calc(var(--sn-av-h) - 40) 65% 35%));
-  color: var(--sn-color-on-accent);
+  /* Fundo sempre escuro (30% de luz), então o texto é branco em qualquer tema, sem depender do on-accent. */
+  background: hsl(var(--sn-av-h) 50% 30%);
+  color: #fff;
   font: 700 max(var(--sn-text-xs), calc(var(--sn-av-size) * 0.38)) / 1 var(--sn-font-display);
   letter-spacing: -0.02em;
 }
@@ -25,7 +26,7 @@
 .sn-avatar--ring {
   padding: 2px;
   border-radius: 50%;
-  background: var(--sn-gradient-signature);
+  background: var(--sn-color-accent);
 }
 .sn-avatar--ring .sn-avatar__img {
   box-shadow: 0 0 0 2px var(--sn-color-bg);

@@ -22,9 +22,7 @@
   background: var(--sn-glass-strong);
   border: 1px solid var(--sn-glass-edge);
   backdrop-filter: blur(var(--sn-blur)) saturate(160%);
-  box-shadow:
-    var(--sn-shadow-pop),
-    inset 0 1px 0 var(--sn-specular);
+  box-shadow: var(--sn-shadow-pop);
   animation: sn-dock-in 0.9s 0.15s var(--sn-ease) both;
 }
 .sn-dock__slot {

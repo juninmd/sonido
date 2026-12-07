@@ -81,7 +81,6 @@
   color: var(--sn-color-text);
 }
 .sn-subtab__badge--hot {
-  background: linear-gradient(135deg, var(--sn-color-warning), var(--sn-color-danger));
+  background: var(--sn-color-danger);
   color: var(--sn-color-on-accent);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--sn-color-warning) 50%, transparent);
 }

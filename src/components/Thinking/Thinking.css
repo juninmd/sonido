@@ -62,9 +62,9 @@
   inset-inline-start: -25%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, var(--sn-color-accent-2), var(--sn-color-aqua));
+  background: var(--sn-color-accent-2);
   filter: blur(40px);
-  opacity: 0.18;
+  opacity: 0.1;
   pointer-events: none;
 }
 .sn-thinking > :not(.sn-thinking__glow) {

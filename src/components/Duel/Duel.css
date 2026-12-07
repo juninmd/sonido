@@ -6,9 +6,7 @@
   padding: var(--sn-space-6) var(--sn-space-5) var(--sn-space-5);
   border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius-lg);
-  background:
-    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--sn-color-gold) 16%, transparent), transparent 60%),
-    var(--sn-color-surface);
+  background: var(--sn-color-surface);
 }
 .sn-duel__side {
   min-width: 0;

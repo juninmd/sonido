@@ -20,9 +20,7 @@
   overflow: hidden;
   border-radius: var(--sn-radius-lg);
   border: 1px solid var(--sn-glass-edge);
-  background:
-    linear-gradient(160deg, color-mix(in srgb, var(--sn-cardstack-tone) 30%, transparent), transparent 65%),
-    var(--sn-glass-fill), var(--sn-glass-strong);
+  background: var(--sn-glass-fill), var(--sn-glass-strong);
   color: var(--sn-color-text);
   box-shadow: var(--sn-shadow-card);
   user-select: none;
@@ -54,7 +52,7 @@
   border: 2px solid currentColor;
   border-radius: var(--sn-radius-sm);
   font-size: var(--sn-text-xs);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 .sn-cardstack__stamp--yes {
