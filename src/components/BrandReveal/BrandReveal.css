@@ -22,7 +22,7 @@
   place-items: center;
   font-family: var(--sn-font-display);
   font-size: calc(var(--sn-reveal-size) * 0.38);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
   color: var(--sn-color-text);

@@ -17,7 +17,7 @@
 }
 .sn-omni:focus-within {
   border-color: var(--sn-color-accent-2);
-  box-shadow: var(--sn-ring), var(--sn-shadow-glow);
+  box-shadow: var(--sn-ring);
 }
 .sn-omni__icon {
   flex: none;

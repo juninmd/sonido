@@ -8,9 +8,7 @@
   color: #fff;
   background: var(--sn-wx-sky);
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
-  box-shadow:
-    var(--sn-shadow-glow),
-    inset 0 1px 0 var(--sn-specular-strong);
+  box-shadow: var(--sn-shadow-card);
 }
 .sn-wx[data-sky="clear"] {
   --sn-wx-sky:

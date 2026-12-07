@@ -340,13 +340,13 @@ h1.sn-blk-h {
   }
 }
 
-/* Preços */
+/* Preços: respiro generoso em volta dos planos; o destaque é só a borda na cor de ação. */
 .sn-blk-pricing {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--sn-space-6);
   min-height: max(600px, 100dvh);
-  padding: var(--sn-space-6) var(--sn-space-4);
+  padding: var(--sn-space-7) var(--sn-space-4);
   align-content: start;
   background: var(--sn-color-bg);
 }
@@ -359,7 +359,7 @@ h1.sn-blk-h {
 }
 .sn-blk-title {
   margin: 0;
-  font: 800 var(--sn-text-display) / 1.05 var(--sn-font-display);
+  font: 700 var(--sn-text-display) / 1.05 var(--sn-font-display);
   letter-spacing: -0.02em;
 }
 .sn-blk-plans {
@@ -384,9 +384,7 @@ h1.sn-blk-h {
 }
 .sn-blk-plan-hot {
   border-color: var(--sn-color-accent);
-  box-shadow:
-    var(--sn-shadow-card),
-    0 0 0 1px color-mix(in oklab, var(--sn-color-accent) 28%, transparent);
+  box-shadow: none;
 }
 .sn-blk-price {
   display: flex;
@@ -395,7 +393,7 @@ h1.sn-blk-h {
   margin: 0;
 }
 .sn-blk-price strong {
-  font: 800 var(--sn-text-xl) / 1 var(--sn-font-display);
+  font: 700 var(--sn-text-xl) / 1 var(--sn-font-display);
   font-variant-numeric: tabular-nums;
 }
 .sn-blk-note {
@@ -429,7 +427,7 @@ h1.sn-blk-h {
 }
 .sn-blk-code {
   margin: 0;
-  font: 800 clamp(5rem, 22vw, 9rem) / 0.9 var(--sn-font-display);
+  font: 700 clamp(5rem, 22vw, 9rem) / 0.9 var(--sn-font-display);
   letter-spacing: -0.04em;
   color: var(--sn-color-text-faint);
 }
@@ -453,8 +451,8 @@ h1.sn-blk-h {
   margin: 0;
 }
 .sn-blk-hero-num .sn-blk-big {
-  font: 800 clamp(2.5rem, 6vw, 4rem) / 1 var(--sn-font-display);
-  letter-spacing: -0.03em;
+  font: 700 clamp(2.5rem, 6vw, 4rem) / 1 var(--sn-font-display);
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   margin-block: var(--sn-space-2);
 }

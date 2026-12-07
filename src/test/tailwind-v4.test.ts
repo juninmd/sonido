@@ -38,8 +38,8 @@ describe("Tailwind CSS v4 bridge (dist/tailwind.css)", () => {
     ]) {
       expect(tw).toContain(expected);
     }
-    // linear-gradient não é válido em background-color; deve sair como @utility sn-bg-btn-primary.
-    expect(tw).not.toContain("--color-sn-btn-primary-bg:");
+    // O botão primário agora é cor sólida (color-mix), válida em background-color; o @utility segue para compatibilidade.
+    expect(tw).toContain("--color-sn-btn-primary-bg:");
   });
 
   it("declara @custom-variant para dark, claro, densidade, acessibilidade e todos os 8 temas", () => {

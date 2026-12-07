@@ -160,7 +160,7 @@
   stroke-linecap: round;
 }
 .sn-countdown b {
-  font: 800 var(--sn-text-xs) / 1 var(--sn-font-display);
+  font: 700 var(--sn-text-xs) / 1 var(--sn-font-display);
   font-variant-numeric: tabular-nums;
   color: var(--sn-color-accent);
   letter-spacing: -0.02em;

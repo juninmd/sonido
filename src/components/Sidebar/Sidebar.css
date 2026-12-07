@@ -85,7 +85,7 @@
   outline-offset: -2px;
 }
 .sn-sidebar__item[aria-current="page"] {
-  background: var(--sn-gradient-soft);
+  background: var(--sn-color-surface-hover);
   color: var(--sn-color-text);
 }
 .sn-sidebar__item[aria-current="page"]::before {

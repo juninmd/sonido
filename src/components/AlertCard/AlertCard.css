@@ -11,9 +11,7 @@
   border: 1px solid var(--sn-color-border);
   border-inline-start: 3px solid var(--sn-ac-c);
   border-radius: var(--sn-radius-lg);
-  background:
-    linear-gradient(160deg, color-mix(in srgb, var(--sn-ac-sky) 55%, transparent), transparent 70%),
-    var(--sn-color-surface);
+  background: var(--sn-color-surface);
   color: var(--sn-color-text);
   box-shadow: var(--sn-shadow-card);
 }
