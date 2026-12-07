@@ -340,7 +340,7 @@ h1.sn-blk-h {
   }
 }
 
-/* Preços */
+/* Preços: respiro generoso em volta dos planos; o destaque é só a borda na cor de ação. */
 .sn-blk-pricing {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
