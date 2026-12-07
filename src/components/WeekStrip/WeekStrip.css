@@ -61,7 +61,7 @@
   min-height: 18px;
   padding: 0 var(--sn-space-1-5);
   border-radius: var(--sn-radius-pill);
-  font: 800 var(--sn-text-xs) / 18px var(--sn-font);
+  font: 700 var(--sn-text-xs) / 18px var(--sn-font);
   font-variant-numeric: tabular-nums;
 }
 .sn-week__count:not(:empty) {

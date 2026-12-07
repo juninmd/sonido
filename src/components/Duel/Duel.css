@@ -6,9 +6,7 @@
   padding: var(--sn-space-6) var(--sn-space-5) var(--sn-space-5);
   border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius-lg);
-  background:
-    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--sn-color-gold) 16%, transparent), transparent 60%),
-    var(--sn-color-surface);
+  background: var(--sn-color-surface);
 }
 .sn-duel__side {
   min-width: 0;
@@ -22,7 +20,7 @@
   font: 700 var(--sn-text-md) / 1.2 var(--sn-font);
 }
 .sn-duel__side b {
-  font: 800 34px / 1 var(--sn-font-display);
+  font: 700 34px / 1 var(--sn-font-display);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
@@ -62,7 +60,7 @@
 }
 .sn-duel__vs {
   color: var(--sn-color-accent);
-  font: 800 26px / 1 var(--sn-font-display);
+  font: 700 26px / 1 var(--sn-font-display);
   letter-spacing: 0.08em;
 }
 @media (prefers-reduced-motion: no-preference) {

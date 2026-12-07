@@ -61,36 +61,15 @@
   --sn-btn-fg: var(--sn-color-btn-primary-fg);
   --sn-btn-border: var(--sn-color-btn-primary-border);
   --sn-btn-press: var(--sn-color-btn-primary-press);
-  --sn-btn-shadow: inset 0 1px 0 var(--sn-specular);
+  --sn-btn-shadow: none;
 }
-@media (hover: hover) {
-  .sn-button--primary:hover:not(:disabled, [aria-disabled="true"]) {
-    box-shadow:
-      inset 0 1px 0 var(--sn-specular-strong),
-      var(--sn-shadow-glow);
-  }
-}
-/* Brilho que atravessa o botão */
-.sn-button--primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(105deg, transparent 35%, var(--sn-color-btn-shine) 50%, transparent 65%);
-  transform: translateX(-120%);
-}
-@media (hover: hover) {
-  .sn-button--primary:hover:not(:disabled, [aria-disabled="true"])::after {
-    transform: translateX(120%);
-    transition: transform var(--sn-dur-data) var(--sn-ease);
-  }
-}
+/* Sem brilho nem sombra colorida: a cor sólida já é o destaque. O feedback é só o movimento sutil. */
 
 .sn-button--secondary {
   --sn-btn-bg: var(--sn-color-btn-secondary-bg);
   --sn-btn-fg: var(--sn-color-btn-secondary-fg);
   --sn-btn-border: var(--sn-color-btn-secondary-border);
-  --sn-btn-shadow: inset 0 1px 0 var(--sn-specular);
+  --sn-btn-shadow: none;
 }
 @media (hover: hover) {
   .sn-button--secondary:hover:not(:disabled, [aria-disabled="true"]) {

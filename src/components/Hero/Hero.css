@@ -30,9 +30,7 @@
   opacity: 0.7;
 }
 .sn-hero__ambient {
-  background:
-    radial-gradient(50% 60% at 85% 30%, var(--sn-amb-1), transparent 70%),
-    radial-gradient(40% 50% at 65% 90%, color-mix(in oklab, var(--sn-amb-2) 55%, transparent), transparent 70%);
+  background: none;
 }
 .sn-hero__shade {
   position: absolute;
@@ -53,7 +51,7 @@
 .sn-hero__title {
   --sn-hero-title-size: clamp(3.5rem, 7.5vw, 8rem);
   margin: 0;
-  font: 800 var(--sn-hero-title-size) / 0.92 var(--sn-font-display);
+  font: 700 var(--sn-hero-title-size) / 0.92 var(--sn-font-display);
   max-width: 14ch;
   font-stretch: 80%;
   letter-spacing: -0.045em;

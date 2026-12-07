@@ -34,7 +34,7 @@
 .sn-pagination__btn[aria-current="page"] {
   background: var(--sn-color-accent-solid, var(--sn-color-accent));
   color: var(--sn-color-on-accent);
-  box-shadow: var(--sn-shadow-glow);
+  box-shadow: none;
 }
 .sn-pagination__btn:disabled {
   opacity: 0.35;

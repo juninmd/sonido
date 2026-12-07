@@ -25,7 +25,7 @@
 }
 .sn-pix__amount {
   margin: 0;
-  font: 800 var(--sn-text-display) / 1 var(--sn-font-display);
+  font: 700 var(--sn-text-display) / 1 var(--sn-font-display);
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
