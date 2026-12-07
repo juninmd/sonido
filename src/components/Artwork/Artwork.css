@@ -26,7 +26,7 @@
     linear-gradient(160deg, hsl(var(--sn-artwork-h) 70% 42%), hsl(calc(var(--sn-artwork-h) - 30) 60% 16%));
 }
 .sn-artwork__initials {
-  font: 800 clamp(24px, 30%, 64px) / 1 var(--sn-font-display);
+  font: 700 clamp(24px, 30%, 64px) / 1 var(--sn-font-display);
   letter-spacing: -0.04em;
   color: var(--sn-color-on-media);
   text-shadow: 0 4px 24px var(--sn-scroll-shadow);

@@ -111,9 +111,22 @@
 .sn-chart--focus .sn-chart__bar {
   background: var(--sn-color-surface-hover);
 }
+/* Menos ruído: só o número em destaque aparece; os demais surgem ao passar o mouse (seguem no leitor de tela). */
 .sn-chart--focus .sn-chart__value {
   color: var(--sn-color-text-dim);
   font-weight: 600;
+  opacity: 0;
+  transition: opacity var(--sn-dur) var(--sn-ease);
+}
+@media (hover: hover) {
+  .sn-chart--focus :hover > .sn-chart__value {
+    opacity: 1;
+  }
+}
+@media (hover: none) {
+  .sn-chart--focus .sn-chart__value {
+    opacity: 1;
+  }
 }
 .sn-chart--focus [data-hot] .sn-chart__bar {
   background: var(--sn-color-accent);
@@ -121,4 +134,5 @@
 .sn-chart--focus [data-hot] .sn-chart__value {
   color: var(--sn-color-text);
   font-weight: 700;
+  opacity: 1;
 }

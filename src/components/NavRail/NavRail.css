@@ -15,7 +15,7 @@
 }
 .sn-navrail__brand {
   padding: var(--sn-space-1) var(--sn-space-2-5) var(--sn-space-2);
-  font: 800 var(--sn-text-lg) / 1 var(--sn-font-display);
+  font: 700 var(--sn-text-lg) / 1 var(--sn-font-display);
   letter-spacing: -0.03em;
 }
 .sn-navrail__group {

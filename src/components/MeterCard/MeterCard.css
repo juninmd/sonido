@@ -63,7 +63,7 @@
   font: 700 var(--sn-text-md) / 1.2 var(--sn-font);
 }
 .sn-meter__pct {
-  font: 800 var(--sn-text-lg) / 1 var(--sn-font-display);
+  font: 700 var(--sn-text-lg) / 1 var(--sn-font-display);
   color: var(--sn-m-c);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;

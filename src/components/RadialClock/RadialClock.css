@@ -42,7 +42,7 @@
 }
 .sn-rclock__center {
   fill: var(--sn-color-text);
-  font: 800 9px var(--sn-font-display); /* sonido-lint-ignore: unidade do viewBox, escala com o relógio */
+  font: 700 9px var(--sn-font-display); /* sonido-lint-ignore: unidade do viewBox, escala com o relógio */
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
