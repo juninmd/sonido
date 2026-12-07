@@ -38,7 +38,35 @@ export function Accordion({
     onToggle?.(k, !wasOpen);
   };
   return (
-    <div data-slot="accordion" {...rest} className={cx("sn-accordion", className)}>
+    // Setas, Home e End entre os cabeçalhos (WAI-ARIA APG), como o Accordion do Radix.
+    // biome-ignore lint/a11y/noStaticElementInteractions: delegação de teclado: os gatilhos focáveis são os botões filhos
+    <div
+      data-slot="accordion"
+      {...rest}
+      className={cx("sn-accordion", className)}
+      onKeyDown={(e) => {
+        rest.onKeyDown?.(e);
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+        const triggers = [...e.currentTarget.querySelectorAll<HTMLButtonElement>(".sn-accordion__trigger")].filter(
+          (t) => t.closest(".sn-accordion") === e.currentTarget,
+        );
+        const cur = triggers.indexOf(e.target as HTMLButtonElement);
+        if (cur < 0) return;
+        const next =
+          e.key === "ArrowDown"
+            ? (cur + 1) % triggers.length
+            : e.key === "ArrowUp"
+              ? (cur - 1 + triggers.length) % triggers.length
+              : e.key === "Home"
+                ? 0
+                : e.key === "End"
+                  ? triggers.length - 1
+                  : -1;
+        if (next < 0) return;
+        e.preventDefault();
+        triggers[next]?.focus();
+      }}
+    >
       {items.map((it) => {
         const isOpen = open.includes(it.key);
         const id = `${base}-${it.key}`;

@@ -35,19 +35,36 @@ const results = [];
 for (const s of stories) {
   const row = { id: s.id, title: s.id.startsWith("blocos-") ? `Bloco: ${s.name}` : s.title, themes: {} };
   for (const theme of THEMES) {
-    const page = await ctx.newPage();
-    await page.goto(`http://localhost:${PORT}/iframe.html?id=${s.id}&globals=theme:${theme}&viewMode=story`);
-    await page.waitForSelector("#storybook-root > *", { timeout: 15000 }).catch(() => {});
-    await page.waitForTimeout(150);
-    await page.addScriptTag({ content: axe });
-    const v = await page.evaluate(async () => {
-      const r = await window.axe.run("#storybook-root", {
-        runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
-      });
-      return r.violations.map((x) => ({ id: x.id, impact: x.impact, nodes: x.nodes.length, help: x.help }));
-    });
+    // Uma história que navega ou fecha a página não pode derrubar o relatório: tenta de novo e, se falhar, registra.
+    let v;
+    for (let attempt = 0; attempt < 3 && !v; attempt++) {
+      const page = await ctx.newPage();
+      try {
+        await page.goto(`http://localhost:${PORT}/iframe.html?id=${s.id}&globals=theme:${theme}&viewMode=story`);
+        await page.waitForSelector("#storybook-root > *", { timeout: 15000 }).catch(() => {});
+        await page.waitForTimeout(150);
+        await page.addScriptTag({ content: axe });
+        v = await page.evaluate(async () => {
+          const r = await window.axe.run("#storybook-root", {
+            runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+          });
+          return r.violations.map((x) => ({ id: x.id, impact: x.impact, nodes: x.nodes.length, help: x.help }));
+        });
+      } catch (e) {
+        if (attempt === 2)
+          v = [
+            {
+              id: `erro-de-execucao: ${String(e.message).split("\n")[0].slice(0, 60)}`,
+              impact: "erro",
+              nodes: 0,
+              help: "",
+            },
+          ];
+      } finally {
+        await page.close().catch(() => {});
+      }
+    }
     row.themes[theme] = v;
-    await page.close();
   }
   results.push(row);
   const bad = Object.entries(row.themes).filter(([, v]) => v.length);

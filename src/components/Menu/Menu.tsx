@@ -1,5 +1,6 @@
 import { type HTMLAttributes, type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { type TypeaheadState, typeaheadIndex } from "../../utils/typeahead";
 import "./Menu.css";
 
 export interface MenuItem {
@@ -38,6 +39,7 @@ export function Menu({
 }: MenuProps) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const typeahead = useRef<TypeaheadState>({ text: "", at: 0 });
   const root = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -79,7 +81,20 @@ export function Menu({
       Tab: () => setOpen(false),
     };
     const fn = map[e.key];
-    if (!fn) return;
+    if (!fn) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const i = typeaheadIndex(
+        items.map((it) => (typeof it.label === "string" ? it.label : "")),
+        active,
+        typeahead.current,
+        e.key,
+      );
+      if (i >= 0 && !items[i].disabled) {
+        e.preventDefault();
+        setActive(i);
+      }
+      return;
+    }
     if (e.key !== "Tab") e.preventDefault();
     fn();
   };
