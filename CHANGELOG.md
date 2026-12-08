@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.52.1](https://github.com/juninmd/sonido/compare/v2.52.0...v2.52.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **select-menu:** esconde a dica quando a lista está aberta e documenta o comparativo com o shadcn ([#165](https://github.com/juninmd/sonido/issues/165)) ([4c6c759](https://github.com/juninmd/sonido/commit/4c6c759617e6a1ea1aef33f5706d89959958d817))
+
 # [2.52.0](https://github.com/juninmd/sonido/compare/v2.51.0...v2.52.0) (2026-12-07)
 
 
