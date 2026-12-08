@@ -1,6 +1,7 @@
 import { type HTMLAttributes, type KeyboardEvent, type ReactNode, useRef } from "react";
 import { cx } from "../../utils/cx";
 import "./Tabs.css";
+import { TabsParts } from "./TabsParts";
 
 export interface TabItem<K extends string> {
   key: K;
@@ -32,7 +33,7 @@ const STEP: Record<string, (i: number, n: number) => number> = {
 };
 
 /** Tablist WAI-ARIA com foco itinerante (setas, Home, End). */
-export function Tabs<K extends string>({
+function TabsItems<K extends string>({
   items,
   value,
   onChange,
@@ -93,3 +94,10 @@ export function Tabs<K extends string>({
     </div>
   );
 }
+
+/**
+ * `<Tabs items value onChange label />` (API por itens) ou composável:
+ * `<Tabs.Root><Tabs.List label><Tabs.Trigger value/></Tabs.List><Tabs.Content value/></Tabs.Root>`.
+ */
+export const Tabs = /* @__PURE__ */ Object.assign(TabsItems, TabsParts);
+export type { TabsContentProps, TabsListProps, TabsRootProps, TabsTriggerProps } from "./TabsParts";
