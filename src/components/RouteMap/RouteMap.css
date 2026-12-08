@@ -10,6 +10,14 @@
   --sn-traffic-jam: #ea580c;
   --sn-traffic-stop: #b91c1c;
 }
+@media (prefers-color-scheme: light) {
+  :root[data-theme="auto"] {
+    --sn-traffic-free: #16a34a;
+    --sn-traffic-slow: #ca8a04;
+    --sn-traffic-jam: #ea580c;
+    --sn-traffic-stop: #b91c1c;
+  }
+}
 .sn-map {
   position: relative;
   overflow: hidden;
