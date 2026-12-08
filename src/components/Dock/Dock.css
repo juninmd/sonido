@@ -2,6 +2,8 @@
   display: flex;
   justify-content: center;
   pointer-events: none;
+  /* O rótulo flutuante do item da ponta passava da tela em 320px e criava rolagem lateral. */
+  overflow-x: clip;
 }
 /* `--sn-sidebar-w` (opcional): largura de uma barra lateral fixa à esquerda. O app zera no celular, onde a lateral some. */
 .sn-dock-wrap--fixed {

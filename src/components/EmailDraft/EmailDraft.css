@@ -218,6 +218,8 @@
 }
 .sn-emaildraft__actions {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   align-items: center;
   gap: var(--sn-space-2);
   margin-inline-start: auto;
