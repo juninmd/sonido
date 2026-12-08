@@ -2,6 +2,23 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.0.0](https://github.com/juninmd/sonido/compare/v2.55.0...v3.0.0) (2026-12-08)
+
+
+* feat!: exige React 19 e passa ref como prop nos primitivos ([#171](https://github.com/juninmd/sonido/issues/171)) ([c328184](https://github.com/juninmd/sonido/commit/c32818431040bb9234e0d5580ae30cc16a931e9f))
+
+
+### BREAKING CHANGES
+
+* react e react-dom >= 19 nos peerDependencies. Quem usa
+React 18 deve ficar em @juninmd/sonido@2. Guia em
+docs/guia/migracao-react-19.md.
+
+
+Claude-Session: https://claude.ai/code/session_01Cn6JQMMAuQFSPYBMv7P7LT
+
+Co-authored-by: Claude <noreply@anthropic.com>
+
 # [2.55.0](https://github.com/juninmd/sonido/compare/v2.54.0...v2.55.0) (2026-12-08)
 
 
