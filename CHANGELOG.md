@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.53.0](https://github.com/juninmd/sonido/compare/v2.52.2...v2.53.0) (2026-12-08)
+
+
+### Features
+
+* plataforma web 2026 (tema auto, anchor positioning, View Transitions, Tabs composável) ([#167](https://github.com/juninmd/sonido/issues/167)) ([465c7d6](https://github.com/juninmd/sonido/commit/465c7d628986eed16d2994853df6f79f6b4c1225))
+
 ## [2.52.2](https://github.com/juninmd/sonido/compare/v2.52.1...v2.52.2) (2026-12-08)
 
 
