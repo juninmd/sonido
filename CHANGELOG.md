@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [2.54.0](https://github.com/juninmd/sonido/compare/v2.53.0...v2.54.0) (2026-12-08)
+
+
+### Features
+
+* **menus:** DropdownMenu, Menubar e HoverCard com anchor positioning ([#168](https://github.com/juninmd/sonido/issues/168)) ([ccc6c4f](https://github.com/juninmd/sonido/commit/ccc6c4f9ed2df69447e352c9e87bd49665ad50e2))
+
 # [2.53.0](https://github.com/juninmd/sonido/compare/v2.52.2...v2.53.0) (2026-12-08)
 
 
