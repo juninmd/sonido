@@ -1,4 +1,4 @@
-import { type CSSProperties, forwardRef, type HTMLAttributes, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type HTMLAttributes, type Ref, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { mergeRefs } from "../../utils/Slot";
 import "./ScrollArea.css";
@@ -13,10 +13,17 @@ export interface ScrollAreaProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /** Área com rolagem nativa e barra fina de vidro que aparece no hover, no foco e enquanto rola. */
-export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function ScrollArea(
-  { label, maxHeight, orientation = "vertical", className, style, onScroll, children, ...rest },
+export function ScrollArea({
+  label,
+  maxHeight,
+  orientation = "vertical",
+  className,
+  style,
+  onScroll,
+  children,
   ref,
-) {
+  ...rest
+}: ScrollAreaProps & { ref?: Ref<HTMLDivElement> }) {
   const [scrolling, setScrolling] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -48,4 +55,4 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
       {children}
     </div>
   );
-});
+}

@@ -1,4 +1,4 @@
-import { type CSSProperties, forwardRef, type HTMLAttributes } from "react";
+import type { CSSProperties, HTMLAttributes, Ref } from "react";
 import { cx } from "../../utils/cx";
 import { Slot } from "../../utils/Slot";
 import { type Tone, toneVar } from "../../utils/tone";
@@ -16,10 +16,17 @@ export interface SurfaceProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /** Material de vidro do Sonido como bloco simples, para montar componentes próprios. */
-export const Surface = forwardRef<HTMLDivElement, SurfaceProps>(function Surface(
-  { depth = "raised", tone, padding = "md", radius = "md", asChild, className, style, ...rest },
+export function Surface({
+  depth = "raised",
+  tone,
+  padding = "md",
+  radius = "md",
+  asChild,
+  className,
+  style,
   ref,
-) {
+  ...rest
+}: SurfaceProps & { ref?: Ref<HTMLDivElement> }) {
   const Comp = asChild ? Slot : "div";
   return (
     <Comp
@@ -37,4 +44,4 @@ export const Surface = forwardRef<HTMLDivElement, SurfaceProps>(function Surface
       {...rest}
     />
   );
-});
+}

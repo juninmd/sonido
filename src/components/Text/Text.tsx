@@ -1,4 +1,4 @@
-import { type CSSProperties, type ElementType, forwardRef, type HTMLAttributes, type ReactNode } from "react";
+import type { CSSProperties, ElementType, HTMLAttributes, ReactNode, Ref } from "react";
 import { cx } from "../../utils/cx";
 import "./Text.css";
 
@@ -26,23 +26,21 @@ export interface TextProps extends HTMLAttributes<HTMLElement> {
  * Texto do corpo na escala de 3 tamanhos do Sonido. Use no lugar de `style={{ fontSize, color }}`:
  * nada abaixo de 13px e a cor segue o tema.
  */
-export const Text = /* @__PURE__ */ forwardRef<HTMLElement, TextProps>(function Text(
-  {
-    size = "sm",
-    tone = "default",
-    weight,
-    numeric,
-    truncate,
-    lines,
-    wrap,
-    as: Tag = "span",
-    className,
-    style,
-    children,
-    ...rest
-  },
+export function Text({
+  size = "sm",
+  tone = "default",
+  weight,
+  numeric,
+  truncate,
+  lines,
+  wrap,
+  as: Tag = "span",
+  className,
+  style,
+  children,
   ref,
-) {
+  ...rest
+}: TextProps & { ref?: Ref<HTMLElement> }) {
   // Só `undefined` desliga o corte: `lines={0}` vira 1 linha, dentro do contrato 1..6.
   const clamp = lines === undefined || Number.isNaN(lines) ? undefined : Math.min(6, Math.max(1, Math.round(lines)));
   return (
@@ -63,4 +61,4 @@ export const Text = /* @__PURE__ */ forwardRef<HTMLElement, TextProps>(function 
       {children}
     </Tag>
   );
-});
+}

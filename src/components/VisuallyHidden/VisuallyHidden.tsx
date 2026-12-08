@@ -1,4 +1,4 @@
-import { type ElementType, forwardRef, type HTMLAttributes, type ReactNode } from "react";
+import type { ElementType, HTMLAttributes, ReactNode, Ref } from "react";
 import { cx } from "../../utils/cx";
 
 export interface VisuallyHiddenProps extends HTMLAttributes<HTMLElement> {
@@ -18,10 +18,14 @@ export interface VisuallyHiddenProps extends HTMLAttributes<HTMLElement> {
  * Texto só para leitor de tela: fica na árvore de acessibilidade e some da tela.
  * Com `focusable`, o elemento aparece ao receber foco do teclado (WCAG 2.4.1, 2.4.7). Usa as classes de base.css.
  */
-export const VisuallyHidden = /* @__PURE__ */ forwardRef<HTMLElement, VisuallyHiddenProps>(function VisuallyHidden(
-  { as: Tag = "span", focusable, className, children, ...rest },
+export function VisuallyHidden({
+  as: Tag = "span",
+  focusable,
+  className,
+  children,
   ref,
-) {
+  ...rest
+}: VisuallyHiddenProps & { ref?: Ref<HTMLElement> }) {
   return (
     <Tag
       data-slot="visually-hidden"
@@ -32,4 +36,4 @@ export const VisuallyHidden = /* @__PURE__ */ forwardRef<HTMLElement, VisuallyHi
       {children}
     </Tag>
   );
-});
+}

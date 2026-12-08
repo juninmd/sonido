@@ -1,4 +1,4 @@
-import { type CSSProperties, type ElementType, forwardRef, type HTMLAttributes, type ReactNode } from "react";
+import type { CSSProperties, ElementType, HTMLAttributes, ReactNode, Ref } from "react";
 import { cx } from "../../utils/cx";
 import { SPACE_VAR, type Space } from "../Stack/Stack";
 import "./Grid.css";
@@ -32,10 +32,15 @@ export interface GridItemProps extends Omit<HTMLAttributes<HTMLElement>, "style"
 }
 
 /** Célula de `Grid` que ocupa mais de uma coluna: `<Grid.Item span={2}>`. */
-export const GridItem = /* @__PURE__ */ forwardRef<HTMLElement, GridItemProps>(function GridItem(
-  { span = 1, as: Tag = "div", className, style, children, ...rest },
+export function GridItem({
+  span = 1,
+  as: Tag = "div",
+  className,
+  style,
+  children,
   ref,
-) {
+  ...rest
+}: GridItemProps & { ref?: Ref<HTMLElement> }) {
   const n = Math.min(6, Math.max(1, Math.round(span)));
   return (
     <Tag
@@ -49,16 +54,24 @@ export const GridItem = /* @__PURE__ */ forwardRef<HTMLElement, GridItemProps>(f
       {children}
     </Tag>
   );
-});
+}
 
 /**
  * Grade responsiva sem media query: colunas com largura mínima, que se reorganizam sozinhas.
  * Use para cartões, indicadores e galerias no lugar de `grid-template-columns` fixo.
  */
-const GridRoot = /* @__PURE__ */ forwardRef<HTMLElement, GridProps>(function Grid(
-  { min = "240px", max, gap = "lg", align, as: Tag = "div", className, style, children, ...rest },
+function GridRoot({
+  min = "240px",
+  max,
+  gap = "lg",
+  align,
+  as: Tag = "div",
+  className,
+  style,
+  children,
   ref,
-) {
+  ...rest
+}: GridProps & { ref?: Ref<HTMLElement> }) {
   return (
     <Tag
       data-slot="grid"
@@ -79,7 +92,7 @@ const GridRoot = /* @__PURE__ */ forwardRef<HTMLElement, GridProps>(function Gri
       {children}
     </Tag>
   );
-});
+}
 
 /**
  * Grade responsiva sem media query: colunas com largura mínima que se reorganizam de 320px a telas largas.

@@ -107,8 +107,8 @@
     "test:app": "node scripts/e2e-app.mjs && playwright test -c e2e/playwright.config.ts"
   },
   "peerDependencies": {
-    "react": ">=18",
-    "react-dom": ">=18"
+    "react": ">=19",
+    "react-dom": ">=19"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.8",

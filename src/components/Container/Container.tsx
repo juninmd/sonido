@@ -1,4 +1,4 @@
-import { type ElementType, forwardRef, type HTMLAttributes, type ReactNode } from "react";
+import type { ElementType, HTMLAttributes, ReactNode, Ref } from "react";
 import { cx } from "../../utils/cx";
 import "./Container.css";
 
@@ -12,10 +12,15 @@ export interface ContainerProps extends HTMLAttributes<HTMLElement> {
 }
 
 /** Centraliza o conteúdo da página com largura máxima e margem lateral. Uma por região da página. */
-export const Container = /* @__PURE__ */ forwardRef<HTMLElement, ContainerProps>(function Container(
-  { size = "lg", gutter = true, as: Tag = "div", className, children, ...rest },
+export function Container({
+  size = "lg",
+  gutter = true,
+  as: Tag = "div",
+  className,
+  children,
   ref,
-) {
+  ...rest
+}: ContainerProps & { ref?: Ref<HTMLElement> }) {
   return (
     <Tag
       data-slot="container"
@@ -28,4 +33,4 @@ export const Container = /* @__PURE__ */ forwardRef<HTMLElement, ContainerProps>
       {children}
     </Tag>
   );
-});
+}

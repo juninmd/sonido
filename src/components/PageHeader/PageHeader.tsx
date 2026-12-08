@@ -1,4 +1,4 @@
-import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
+import type { HTMLAttributes, ReactNode, Ref } from "react";
 import { cx } from "../../utils/cx";
 import "./PageHeader.css";
 
@@ -26,25 +26,23 @@ export interface PageHeaderProps extends Omit<HTMLAttributes<HTMLElement>, "titl
 }
 
 /** Cabeçalho canônico de página (PageHero do mika): ícone, pílulas, título, ações e números. */
-export const PageHeader = /* @__PURE__ */ forwardRef<HTMLElement, PageHeaderProps>(function PageHeader(
-  {
-    title,
-    icon,
-    pills,
-    description,
-    leading,
-    actions,
-    aside,
-    note,
-    children,
-    titleAs: Title = "h2",
-    accent = false,
-    variant = "card",
-    className,
-    ...rest
-  },
+export function PageHeader({
+  title,
+  icon,
+  pills,
+  description,
+  leading,
+  actions,
+  aside,
+  note,
+  children,
+  titleAs: Title = "h2",
+  accent = false,
+  variant = "card",
+  className,
   ref,
-) {
+  ...rest
+}: PageHeaderProps & { ref?: Ref<HTMLElement> }) {
   return (
     <section
       data-slot="page-header"
@@ -89,4 +87,4 @@ export const PageHeader = /* @__PURE__ */ forwardRef<HTMLElement, PageHeaderProp
       )}
     </section>
   );
-});
+}

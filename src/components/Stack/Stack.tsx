@@ -1,4 +1,4 @@
-import { type CSSProperties, type ElementType, forwardRef, type HTMLAttributes, type ReactNode } from "react";
+import type { CSSProperties, ElementType, HTMLAttributes, ReactNode, Ref } from "react";
 import { cx } from "../../utils/cx";
 import "./Stack.css";
 
@@ -48,10 +48,19 @@ export interface StackProps extends Omit<HTMLAttributes<HTMLElement>, "style"> {
  * Empilha ou alinha filhos com espaço da escala. Use no lugar de `div` com `display: flex` e `gap` em px:
  * o espaço fica consistente entre telas e a linha quebra no celular em vez de vazar.
  */
-export const Stack = /* @__PURE__ */ forwardRef<HTMLElement, StackProps>(function Stack(
-  { direction = "column", gap = "md", align, justify, wrap, as: Tag = "div", className, style, children, ...rest },
+export function Stack({
+  direction = "column",
+  gap = "md",
+  align,
+  justify,
+  wrap,
+  as: Tag = "div",
+  className,
+  style,
+  children,
   ref,
-) {
+  ...rest
+}: StackProps & { ref?: Ref<HTMLElement> }) {
   const wraps = wrap ?? direction === "row";
   return (
     <Tag
@@ -68,4 +77,4 @@ export const Stack = /* @__PURE__ */ forwardRef<HTMLElement, StackProps>(functio
       {children}
     </Tag>
   );
-});
+}

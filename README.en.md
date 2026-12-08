@@ -61,7 +61,7 @@ npx @juninmd/sonido create my-app --title "My Store"
 cd my-app && npm install && npm run dev
 ```
 
-**Existing React 18 or 19 project**:
+**Existing React 19 project**:
 
 ```bash
 npm install @juninmd/sonido
@@ -165,7 +165,7 @@ Commits follow **Conventional Commits** (`fix:` releases a patch, `feat:` a mino
 
 ## Known limitations
 
-- **React 18+ only:** `package.json` requires `react >= 18` and `react-dom >= 18` as `peerDependencies`; there are no Vue, Svelte, or native Web Component adapters.
+- **React 19+ only:** `package.json` requires `react >= 19` and `react-dom >= 19` as `peerDependencies`; there are no Vue, Svelte, or native Web Component adapters.
 - **Static CSS token architecture:** runtime customization works through `--sn-*` CSS variables or `createTheme` + `themeToCss`, not a dynamic CSS-in-JS runtime.
 - **Visual baselines tied to Linux CI:** reference snapshots in `visual/__screenshots__/` are regenerated on the official Playwright Linux container via `[visual:update]` to avoid cross-OS font rasterization drift.
 

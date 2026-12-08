@@ -2,7 +2,6 @@ import {
   type AnchorHTMLAttributes,
   type ButtonHTMLAttributes,
   cloneElement,
-  forwardRef,
   isValidElement,
   type ReactElement,
   type ReactNode,
@@ -42,28 +41,26 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 /** Botão base do Sonido. Para ícone sozinho, use `size="icon"` e `aria-label`. */
-export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(function Button(
-  {
-    variant = "primary",
-    size = "md",
-    appearance = "solid",
-    press = false,
-    loading = false,
-    iconStart,
-    iconEnd,
-    className,
-    children,
-    disabled,
-    type = "button",
-    href,
-    target,
-    rel,
-    download,
-    asChild = false,
-    ...rest
-  },
+export function Button({
+  variant = "primary",
+  size = "md",
+  appearance = "solid",
+  press = false,
+  loading = false,
+  iconStart,
+  iconEnd,
+  className,
+  children,
+  disabled,
+  type = "button",
+  href,
+  target,
+  rel,
+  download,
+  asChild = false,
   ref,
-) {
+  ...rest
+}: ButtonProps & { ref?: Ref<HTMLButtonElement | HTMLAnchorElement> }) {
   const classes = cx(
     "sn-button",
     `sn-button--${variant}`,
@@ -140,4 +137,4 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
       {content}
     </button>
   );
-});
+}

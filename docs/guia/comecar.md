@@ -4,7 +4,7 @@
 
 ## Requisitos
 
-- React 18 ou 19 (`react` e `react-dom` são dependências de par)
+- React 19 (`react` e `react-dom` são dependências de par)
 - Qualquer bundler com ESM: Vite, Next.js, Remix, Rsbuild, Parcel
 - Node 20 ou mais novo para a CLI
 
