@@ -8,6 +8,9 @@ import { Popover } from "../Popover";
 import { useSonido } from "../SonidoProvider";
 import "../TextField/TextField.css";
 import "./EmailDraft.css";
+import { AttachmentRow } from "./AttachmentRow";
+import { SEND_ICON } from "./email-icons";
+import { ResolvedNote } from "./ResolvedNote";
 
 export interface DraftContact {
   name: string;
@@ -50,38 +53,6 @@ export interface EmailDraftProps extends HTMLAttributes<HTMLElement> {
   onSend?: (email: SentEmail) => void;
   onDiscard?: () => void;
 }
-
-const SEND_ICON = (
-  <svg
-    viewBox="0 0 24 24"
-    width="15"
-    height="15"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden
-  >
-    <path d="m22 2-7 20-4-9-9-4Z" />
-    <path d="M22 2 11 13" />
-  </svg>
-);
-const PAPERCLIP = (
-  <svg
-    viewBox="0 0 24 24"
-    width="15"
-    height="15"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden
-  >
-    <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
-  </svg>
-);
 
 /** Rascunho de e-mail escrito pelo agente, para revisar: destinatário, tom, edição inline, anexo e enviar ou descartar com desfazer. */
 export function EmailDraft({
@@ -149,28 +120,7 @@ export function EmailDraft({
   return (
     <section data-slot="email-draft" aria-label={reference} className={cx("sn-emaildraft", className)} {...rest}>
       {resolved ? (
-        <div className="sn-emaildraft__resolved" role="status">
-          <svg
-            viewBox="0 0 24 24"
-            width="17"
-            height="17"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden
-            className={resolved === "sent" ? "sn-emaildraft__ok" : "sn-emaildraft__dim"}
-          >
-            <path d="M20 6 9 17l-5-5" />
-          </svg>
-          <span className="sn-emaildraft__resolvedtext">
-            {resolved === "sent" ? messages.sentTo(contact.email) : messages.discardedDraft}
-          </span>
-          <Button type="button" variant="ghost" size="sm" onClick={() => setResolved(null)}>
-            {messages.undo}
-          </Button>
-        </div>
+        <ResolvedNote state={resolved} email={contact.email} onUndo={() => setResolved(null)} />
       ) : (
         <>
           <header className="sn-emaildraft__head">
@@ -306,41 +256,13 @@ export function EmailDraft({
             />
           </div>
 
-          {attachment && !removed && (
-            <p className="sn-emaildraft__attach">
-              <span className="sn-emaildraft__attachicon" aria-hidden>
-                {PAPERCLIP}
-              </span>
-              <span className="sn-emaildraft__filename">{attachment}</span>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                aria-label={messages.removeAttachment(attachment)}
-                iconStart={
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="14"
-                    height="14"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    aria-hidden
-                  >
-                    <path d="M18 6 6 18M6 6l12 12" />
-                  </svg>
-                }
-                onClick={() => setRemoved(true)}
-              />
-            </p>
-          )}
-          {attachment && removed && (
-            <p className="sn-emaildraft__attach">
-              <Button type="button" variant="ghost" size="sm" iconStart={PAPERCLIP} onClick={() => setRemoved(false)}>
-                {messages.attachAgain}
-              </Button>
-            </p>
+          {attachment && (
+            <AttachmentRow
+              name={attachment}
+              removed={removed}
+              onRemove={() => setRemoved(true)}
+              onRestore={() => setRemoved(false)}
+            />
           )}
 
           <footer className="sn-emaildraft__foot">

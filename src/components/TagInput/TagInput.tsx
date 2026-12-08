@@ -9,10 +9,11 @@ import {
   useState,
 } from "react";
 import { cx } from "../../utils/cx";
-import { hueFrom } from "../../utils/hue";
 import { useSonido } from "../SonidoProvider";
 import "../TextField/TextField.css";
 import "./TagInput.css";
+import { TagChip } from "./TagChip";
+import { TagFoot } from "./TagFoot";
 
 export interface TagInputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "onChange" | "size"> {
@@ -245,59 +246,22 @@ export function TagInput({
       )}
       <div className={cx("sn-field__control", "sn-taginput__control", disabled && "sn-taginput__control--disabled")}>
         {tags.map((tag, i) => (
-          <span
+          <TagChip
             key={tag}
-            className={cx(
-              "sn-taginput__chip",
-              marked === i && "sn-taginput__chip--marked",
-              dup === tag && "sn-taginput__chip--dup",
-            )}
-          >
-            {avatar && (
-              <span
-                className="sn-taginput__avatar"
-                style={{
-                  backgroundColor: `hsl(${hueFrom(tag)} 62% 44%)`,
-                  color: "rgb(255 255 255)",
-                }}
-                aria-hidden
-              >
-                {tag.trim().charAt(0).toUpperCase()}
-              </span>
-            )}
-            <span className="sn-taginput__text" title={tag}>
-              {tag}
-            </span>
-            <button
-              type="button"
-              ref={(el) => {
-                removeRefs.current[i] = el;
-              }}
-              className="sn-taginput__remove"
-              tabIndex={-1}
-              aria-label={messages.removeTagValue(tag)}
-              disabled={disabled}
-              onClick={(e) => {
-                e.stopPropagation();
-                removeAt(i);
-                setFocusTarget({ kind: "input" });
-              }}
-              onKeyDown={chipKeyDown(i)}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="13"
-                height="13"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                aria-hidden
-              >
-                <path d="M18 6 6 18M6 6l12 12" />
-              </svg>
-            </button>
-          </span>
+            tag={tag}
+            marked={marked === i}
+            dup={dup === tag}
+            avatar={avatar}
+            disabled={disabled}
+            buttonRef={(el) => {
+              removeRefs.current[i] = el;
+            }}
+            onRemove={() => {
+              removeAt(i);
+              setFocusTarget({ kind: "input" });
+            }}
+            onKeyDown={chipKeyDown(i)}
+          />
         ))}
         <input
           {...rest}
@@ -325,20 +289,7 @@ export function TagInput({
         />
       </div>
       {name && tags.map((tag) => <input key={tag} type="hidden" name={name} value={tag} readOnly />)}
-      {(error || hint || max !== undefined) && (
-        <div className="sn-taginput__foot">
-          {(error || hint) && (
-            <p id={msgId} className="sn-field__msg">
-              {error ?? hint}
-            </p>
-          )}
-          {max !== undefined && (
-            <span id={countId} className="sn-taginput__count">
-              {tags.length}/{max}
-            </span>
-          )}
-        </div>
-      )}
+      <TagFoot msgId={msgId} countId={countId} message={error ?? hint} count={tags.length} max={max} />
       <span className="sn-visually-hidden" role="status">
         {announce}
       </span>

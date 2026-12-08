@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { THEME_BASES } from "../components/ThemeEditor/ThemeEditor";
+import { THEME_BASES } from "../components/ThemeEditor/theme-editor-data";
 import tokens from "./helpers/tokens-hex";
 
 // Seletores individuais de tokens.css (um bloco pode listar vários, separados por vírgula).

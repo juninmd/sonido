@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useCopy } from "../../utils/useCopy";
-import { Button } from "../Button";
 import { useSonido } from "../SonidoProvider";
 import "./MessageActions.css";
+import { Icon } from "./Icon";
+import { ReasonsPanel, SpeakButton, VersionNav } from "./MessageActionsParts";
 
 export type MessageActionKey = "copy" | "regenerate" | "feedback" | "speak";
 export type MessageFeedback = "up" | "down" | null;
@@ -42,22 +43,6 @@ export interface MessageActionsProps {
   label?: string;
   className?: string;
 }
-
-const Icon = ({ d, children }: { d?: string; children?: React.ReactNode }) => (
-  <svg
-    viewBox="0 0 24 24"
-    width="18"
-    height="18"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden
-  >
-    {d ? <path d={d} /> : children}
-  </svg>
-);
 
 /** Barra silenciosa sob a resposta do assistente: copiar, gerar de novo, avaliar, ouvir e trocar de versão. */
 export function MessageActions({
@@ -223,31 +208,7 @@ export function MessageActions({
               </Icon>
             </span>
           </button>
-          {count > 1 && (
-            <span className="sn-messageactions__versions">
-              <button
-                type="button"
-                className="sn-messageactions__btn sn-messageactions__btn--nav"
-                aria-label={messages.previousVersion}
-                disabled={version === 0}
-                onClick={() => goVersion(version - 1)}
-              >
-                <Icon d="m15 18-6-6 6-6" />
-              </button>
-              <span className="sn-messageactions__count">
-                {version + 1} / {count}
-              </span>
-              <button
-                type="button"
-                className="sn-messageactions__btn sn-messageactions__btn--nav"
-                aria-label={messages.nextVersion}
-                disabled={version >= count - 1}
-                onClick={() => goVersion(version + 1)}
-              >
-                <Icon d="m9 18 6-6-6-6" />
-              </button>
-            </span>
-          )}
+          {count > 1 && <VersionNav version={version} count={count} onGo={goVersion} />}
         </span>
       );
     }
@@ -283,30 +244,7 @@ export function MessageActions({
         </span>
       );
     }
-    return (
-      <button
-        key="speak"
-        type="button"
-        className={cx("sn-messageactions__btn", speaking && "sn-messageactions__btn--active")}
-        aria-label={speaking ? messages.stopReading : messages.readAloud}
-        aria-pressed={speaking}
-        onClick={toggleSpeak}
-      >
-        {speaking ? (
-          <span className="sn-messageactions__eq" aria-hidden>
-            <i />
-            <i />
-            <i />
-          </span>
-        ) : (
-          <Icon>
-            <path d="M11 5 6 9H2v6h4l5 4V5Z" />
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-          </Icon>
-        )}
-      </button>
-    );
+    return <SpeakButton key="speak" speaking={speaking} onToggle={toggleSpeak} />;
   };
 
   return (
@@ -319,63 +257,19 @@ export function MessageActions({
         {actions.filter((a, i, arr) => arr.indexOf(a) === i).map(btn)}
       </div>
       {reasonsOpen && (
-        <div
-          className="sn-messageactions__reasons"
-          role="group"
-          aria-label={messages.feedbackBad}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              e.preventDefault();
-              setReasonsOpen(false);
-              downRef.current?.focus();
-            }
+        <ReasonsPanel
+          reasons={reasons}
+          selected={selectedReason}
+          onSelect={setSelectedReason}
+          other={otherText}
+          onOtherChange={setOtherText}
+          showOther={showOther}
+          onSend={sendFeedback}
+          onClose={() => {
+            setReasonsOpen(false);
+            downRef.current?.focus();
           }}
-        >
-          <div className="sn-messageactions__reasonlist">
-            {reasons.map((reason) => (
-              <button
-                key={reason}
-                type="button"
-                className={cx(
-                  "sn-messageactions__reason",
-                  selectedReason === reason && "sn-messageactions__reason--active",
-                )}
-                aria-pressed={selectedReason === reason}
-                onClick={() => setSelectedReason((cur) => (cur === reason ? null : reason))}
-              >
-                {reason}
-              </button>
-            ))}
-          </div>
-          {showOther && (
-            <div className="sn-messageactions__otherrow">
-              <input
-                type="text"
-                className="sn-messageactions__other"
-                value={otherText}
-                placeholder={messages.feedbackPlaceholder}
-                aria-label={messages.feedbackOther}
-                onChange={(e) => setOtherText(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    sendFeedback();
-                  }
-                }}
-              />
-              <Button type="button" size="sm" onClick={sendFeedback}>
-                {messages.send}
-              </Button>
-            </div>
-          )}
-          {!showOther && (
-            <div className="sn-messageactions__otherrow">
-              <Button type="button" size="sm" onClick={sendFeedback}>
-                {messages.send}
-              </Button>
-            </div>
-          )}
-        </div>
+        />
       )}
       <span className="sn-visually-hidden" role="status">
         {announce}
