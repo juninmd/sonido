@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [2.52.2](https://github.com/juninmd/sonido/compare/v2.52.1...v2.52.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **touch:** piso de 44px no toque, sem rolagem lateral em 320px e contraste do RouteMap ([#166](https://github.com/juninmd/sonido/issues/166)) ([46f1418](https://github.com/juninmd/sonido/commit/46f141876a5b461a315524f089c3e8d7a104c055))
+
 ## [2.52.1](https://github.com/juninmd/sonido/compare/v2.52.0...v2.52.1) (2026-12-08)
 
 
