@@ -1,4 +1,4 @@
-import { type ElementType, forwardRef, type HTMLAttributes, type ReactNode, useId } from "react";
+import { type ElementType, type HTMLAttributes, type ReactNode, type Ref, useId } from "react";
 import { cx } from "../../utils/cx";
 import "./Section.css";
 
@@ -21,10 +21,18 @@ export interface SectionProps extends Omit<HTMLAttributes<HTMLElement>, "title">
  * Bloco de página com título, descrição, ação e espaço vertical da escala. Empilhe seções
  * em vez de somar margens à mão: o ritmo entre blocos fica igual em todas as telas.
  */
-export const Section = /* @__PURE__ */ forwardRef<HTMLElement, SectionProps>(function Section(
-  { title, description, action, level = 2, spacing = "md", as: Tag = "section", className, children, ...rest },
+export function Section({
+  title,
+  description,
+  action,
+  level = 2,
+  spacing = "md",
+  as: Tag = "section",
+  className,
+  children,
   ref,
-) {
+  ...rest
+}: SectionProps & { ref?: Ref<HTMLElement> }) {
   const id = useId();
   const H = `h${level}` as const;
   return (
@@ -52,4 +60,4 @@ export const Section = /* @__PURE__ */ forwardRef<HTMLElement, SectionProps>(fun
       {children}
     </Tag>
   );
-});
+}

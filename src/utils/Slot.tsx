@@ -1,12 +1,4 @@
-import {
-  Children,
-  cloneElement,
-  forwardRef,
-  type HTMLAttributes,
-  isValidElement,
-  type ReactNode,
-  type Ref,
-} from "react";
+import { Children, cloneElement, type HTMLAttributes, isValidElement, type ReactNode, type Ref } from "react";
 import { cx } from "./cx";
 
 type AnyProps = Record<string, unknown>;
@@ -48,15 +40,14 @@ export interface SlotProps extends HTMLAttributes<HTMLElement> {
  * Base do `asChild`: em vez de renderizar a própria tag, passa classes, eventos, ARIA e ref para o único filho.
  * `<Button asChild><Link href="/docs">Docs</Link></Button>` vira um link com o visual de botão.
  */
-export const Slot = forwardRef<HTMLElement, SlotProps>(function Slot({ children, ...props }, ref) {
+export function Slot({ children, ref, ...props }: SlotProps & { ref?: Ref<HTMLElement> }) {
   const child = Children.only(children);
   if (!isValidElement(child)) return null;
   const childProps = child.props as AnyProps;
-  // React 19 guarda a ref em props; o 18, no próprio elemento.
-  const childRef =
-    "ref" in childProps ? (childProps.ref as Ref<HTMLElement>) : (child as unknown as { ref?: Ref<HTMLElement> }).ref;
+  // React 19 guarda a ref em props.
+  const childRef = childProps.ref as Ref<HTMLElement> | undefined;
   return cloneElement(child, {
     ...mergeProps(props as AnyProps, childProps),
     ref: ref ? mergeRefs(ref, childRef) : childRef,
   } as AnyProps);
-});
+}
