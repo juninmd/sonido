@@ -6,6 +6,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { oklchToHexCss } from "./lib/oklch.mjs";
 
 /** Lê os tokens de cada tema: { dark: {...todos}, light: {...todos com a troca}, ... }. */
 export function parseThemes(css) {
@@ -367,7 +368,7 @@ ${perTheme}
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const ROOT = fileURLToPath(new URL("..", import.meta.url));
   const OUT = join(ROOT, "dist");
-  const themes = parseThemes(readFileSync(join(ROOT, "src/tokens/tokens.css"), "utf8"));
+  const themes = parseThemes(oklchToHexCss(readFileSync(join(ROOT, "src/tokens/tokens.css"), "utf8")));
   mkdirSync(OUT, { recursive: true });
   writeFileSync(join(OUT, "tokens.json"), `${JSON.stringify(buildDtcg(themes), null, 2)}\n`);
   writeFileSync(join(OUT, "tokens.dtcg.json"), `${JSON.stringify(buildDtcgStrict(themes), null, 2)}\n`);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import ratingCss from "../components/Rating/Rating.css?raw";
-import tokens from "../tokens/tokens.css?raw";
+import tokens from "./helpers/tokens-hex";
 
 // Token values per theme block (`:root` is the default theme).
 function themes(): Map<string, Record<string, string>> {

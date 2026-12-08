@@ -6,11 +6,12 @@ import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { lintSource } from "../../cli/lint.mjs";
 import { buildDtcg, buildTailwind, parseThemes } from "../../scripts/build-tokens.mjs";
+import { oklchToHexCss } from "../../scripts/lib/oklch.mjs";
 
 const ROOT = join(import.meta.dirname, "../..");
 const CLI = join(ROOT, "cli/sonido.mjs");
 const run = (cwd: string, ...args: string[]) => spawnSync(process.execPath, [CLI, ...args], { cwd, encoding: "utf8" });
-const css = readFileSync(join(ROOT, "src/tokens/tokens.css"), "utf8");
+const css = oklchToHexCss(oklchToHexCss(readFileSync(join(ROOT, "src/tokens/tokens.css"), "utf8")));
 
 describe("tokens exportados", () => {
   const themes = parseThemes(css);

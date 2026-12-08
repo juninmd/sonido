@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import tokens from "../tokens/tokens.css?raw";
 import { contrastRatio } from "../utils/theme";
+import tokens from "./helpers/tokens-hex";
 
 // Bloco do tema claro: `:root[data-theme="light"],\n.sn-theme-light { … }`.
 function lightBlock(): string {

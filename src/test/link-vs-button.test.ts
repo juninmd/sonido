@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { lintCss, lintCssSource } from "../../scripts/css-rules.mjs";
 import baseCss from "../base.css?raw";
 import buttonCss from "../components/Button/Button.css?raw";
-import tokens from "../tokens/tokens.css?raw";
+import tokens from "./helpers/tokens-hex";
 
 describe("botão não é link", () => {
   it("variante link do Button não sublinha", () => {

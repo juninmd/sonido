@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import tokens from "../tokens/tokens.css?raw";
+import tokens from "./helpers/tokens-hex";
 
 const decls = (body: string) =>
   [...body.matchAll(/(--sn-[\w-]+|color-scheme):\s*([^;]+);/g)]

@@ -36,8 +36,10 @@ const BUDGET = {
   // 49 kB: identidade da games-gallery nos temas Brasa e Alvorada e detalhes de Card, SegmentedControl e StatTile (~0,1 kB).
   // 52 kB: +CSS de CodeBlock, TextArea, TagInput, ColorPicker, ToolCallCard e MessageActions (~1,4 kB).
   // 56 kB: +CSS dos outros 15 componentes gratuitos (~2,2 kB).
-  "dist/sonido.css": 56 * KB,
-  "dist/tokens.css": 6 * KB,
+  // 56,5 kB: paleta em oklch (cada cor tem ~3 caracteres a mais que o hex; +0,2 kB gzip).
+  "dist/sonido.css": 56.5 * KB,
+  // 6,5 kB: idem, os 8 temas em oklch (+0,2 kB).
+  "dist/tokens.css": 6.5 * KB,
   // 4,7 kB: +3 textos (resizePanels, rangeStart, rangeEnd) em 3 idiomas.
   // 4,5 kB: o Button leva as mensagens pt-BR do SonidoProvider; a rodada vidro somou 13 textos (~0,1 kB).
   // 4,6 kB: +7 textos dos componentes do games-gallery nas mensagens (~0,1 kB).
@@ -45,7 +47,8 @@ const BUDGET = {
   // 6,3 kB: +~28 textos dos 15 componentes da segunda rodada.
   "só o Button (JS no app)": 6.3 * KB,
   // CSS por componente: base (tokens dos 8 temas + base + motion em @layer) + Button.
-  "só o Button (CSS no app)": 7.5 * KB,
+  // 8,2 kB: tokens dos 8 temas em oklch (+0,7 kB sobre 7,3).
+  "só o Button (CSS no app)": 8.2 * KB,
 };
 
 const gz = (buf) => gzipSync(buf, { level: 9 }).length;

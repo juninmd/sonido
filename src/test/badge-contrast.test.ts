@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import badgeCss from "../components/Badge/Badge.css?raw";
 import buttonCss from "../components/Button/Button.css?raw";
-import tokens from "../tokens/tokens.css?raw";
+import tokens from "./helpers/tokens-hex";
 
 // Each theme block: `:root { … }` and `:root[data-theme="x"],\n.sn-theme-x { … }`.
 function themes(): Map<string, Record<string, string>> {

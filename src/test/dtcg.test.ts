@@ -3,9 +3,10 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildDtcgStrict, dtcgColor, parseThemes } from "../../scripts/build-tokens.mjs";
+import { oklchToHexCss } from "../../scripts/lib/oklch.mjs";
 
 // Valida dist/tokens.dtcg.json contra as regras de valor do W3C DTCG Format Module 2025.10.
-const css = readFileSync(join(import.meta.dirname, "../tokens/tokens.css"), "utf8");
+const css = oklchToHexCss(readFileSync(join(import.meta.dirname, "../tokens/tokens.css"), "utf8"));
 const out = buildDtcgStrict(parseThemes(css)) as Record<string, Record<string, Record<string, Tok>>>;
 type Tok = { $type: string; $value: unknown };
 
