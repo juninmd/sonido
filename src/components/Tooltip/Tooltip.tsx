@@ -1,4 +1,13 @@
-import { cloneElement, type HTMLAttributes, type ReactElement, type ReactNode, useId, useState } from "react";
+import {
+  type CSSProperties,
+  cloneElement,
+  type HTMLAttributes,
+  type ReactElement,
+  type ReactNode,
+  useId,
+  useState,
+} from "react";
+import { anchorName } from "../../utils/anchor";
 import { cx } from "../../utils/cx";
 import "./Tooltip.css";
 
@@ -10,7 +19,10 @@ export interface TooltipProps extends Omit<HTMLAttributes<HTMLElement>, "content
   className?: string;
 }
 
-/** Dica no hover e no foco, ligada por `aria-describedby`. Só CSS, sem portal. */
+/**
+ * Dica no hover e no foco, ligada por `aria-describedby`. Só CSS, sem portal; onde há anchor positioning
+ * a bolha é `fixed` ancorada no gatilho: não é cortada por `overflow` e vira de lado se faltar espaço.
+ */
 export function Tooltip({ content, children, side = "top", className, ...rest }: TooltipProps) {
   const id = useId();
   // Esc dispensa a dica sem mover o foco (WCAG 1.4.13); ela volta quando o foco ou o mouse reentram.
@@ -21,6 +33,7 @@ export function Tooltip({ content, children, side = "top", className, ...rest }:
       data-slot="tooltip"
       {...rest}
       data-dismissed={dismissed || undefined}
+      style={{ ...rest.style, "--sn-tt-anchor": anchorName(id) } as CSSProperties}
       className={cx("sn-tooltip", `sn-tooltip--${side}`, className)}
       onKeyDown={(e) => {
         rest.onKeyDown?.(e);

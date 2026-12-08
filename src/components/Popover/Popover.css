@@ -44,3 +44,36 @@
     transform: translateY(6px) scale(0.98);
   }
 }
+
+/* Anchor positioning: o navegador posiciona, vira e mantém na tela (position-try). */
+.sn-popover[popover] {
+  inset: auto;
+  margin: 0;
+  overflow: visible;
+  border-style: solid;
+  position-try-fallbacks:
+    flip-block,
+    flip-inline,
+    flip-block flip-inline;
+  position-visibility: anchors-visible;
+  max-width: min(360px, calc(100vw - 16px));
+}
+.sn-popover[data-placement="bottom-start"] {
+  position-area: block-end span-inline-end;
+  margin-block-start: 8px;
+}
+.sn-popover[data-placement="bottom-end"] {
+  position-area: block-end span-inline-start;
+  margin-block-start: 8px;
+}
+.sn-popover[data-placement="top-start"] {
+  position-area: block-start span-inline-end;
+  margin-block-end: 8px;
+}
+.sn-popover[data-placement="top-end"] {
+  position-area: block-start span-inline-start;
+  margin-block-end: 8px;
+}
+.sn-popover[popover]:not(:popover-open) {
+  display: none;
+}

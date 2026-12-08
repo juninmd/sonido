@@ -1,5 +1,6 @@
-import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { anchorName, supportsAnchor } from "../../utils/anchor";
 import { cx } from "../../utils/cx";
 import { type Placement, usePopoverPosition } from "../../utils/usePopoverPosition";
 import { useSonido } from "../SonidoProvider";
@@ -47,7 +48,10 @@ export function Popover({
   const isOpen = open ?? inner;
   const anchor = useRef<HTMLElement | null>(null);
   const layer = useRef<HTMLDivElement>(null);
-  const pos = usePopoverPosition(isOpen, anchor, layer, placement);
+  // Navegador com anchor positioning + Popover API: o CSS posiciona na camada superior, sem JS de medição.
+  const [native] = useState(supportsAnchor);
+  const name = anchorName(id);
+  const pos = usePopoverPosition(isOpen && !native, anchor, layer, placement);
 
   const setOpen = useCallback(
     (next: boolean) => {
@@ -61,6 +65,8 @@ export function Popover({
 
   useEffect(() => {
     if (!isOpen) return;
+    const el = layer.current;
+    if (native && el && !el.matches(":popover-open")) el.showPopover();
     const focusable = layer.current?.querySelector<HTMLElement>(
       "[data-autofocus], button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])",
     );
@@ -71,7 +77,7 @@ export function Popover({
     };
     document.addEventListener("pointerdown", onDown);
     return () => document.removeEventListener("pointerdown", onDown);
-  }, [isOpen, setOpen]);
+  }, [isOpen, setOpen, native]);
 
   const node = isOpen ? (
     <div
@@ -82,8 +88,10 @@ export function Popover({
       aria-label={label}
       dir={dir}
       tabIndex={-1}
-      className={cx("sn-popover", `sn-popover--${pos.side}`, className)}
-      style={{ top: pos.top, left: pos.left }}
+      popover={native ? "manual" : undefined}
+      data-placement={native ? placement : undefined}
+      className={cx("sn-popover", `sn-popover--${native ? placement.split("-")[0] : pos.side}`, className)}
+      style={native ? ({ positionAnchor: name } as CSSProperties) : { top: pos.top, left: pos.left }}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           e.preventDefault();
@@ -101,6 +109,7 @@ export function Popover({
       {trigger({
         ref: (el) => {
           anchor.current = el;
+          if (native && el) el.style.setProperty("anchor-name", name);
         },
         onClick: () => setOpen(!isOpen),
         "aria-haspopup": "dialog",
