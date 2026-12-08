@@ -19,3 +19,71 @@
 .sn-field--compact .sn-select__chev {
   inset-inline-end: 8px;
 }
+
+/* Select customizável (Chrome): a lista aberta ganha o visual do Sonido. Em outros navegadores segue o <select> nativo. */
+@supports (appearance: base-select) {
+  .sn-select__control,
+  .sn-select__control::picker(select) {
+    appearance: base-select;
+  }
+  .sn-select__control::picker-icon {
+    display: none;
+  }
+  .sn-select__control::picker(select) {
+    box-sizing: border-box;
+    margin-block: var(--sn-space-1-5);
+    padding: var(--sn-space-1-5);
+    border: 1px solid var(--sn-glass-edge);
+    border-radius: var(--sn-radius-lg);
+    background: var(--sn-glass-strong);
+    box-shadow: var(--sn-card-inset), var(--sn-shadow-pop);
+    color: var(--sn-color-text);
+    overscroll-behavior: contain;
+  }
+  .sn-select__control option {
+    display: flex;
+    align-items: center;
+    gap: var(--sn-space-2);
+    min-height: var(--sn-hit-min);
+    padding: var(--sn-space-1-5) var(--sn-space-2-5);
+    border-radius: var(--sn-radius-control);
+    background: transparent;
+    cursor: pointer;
+  }
+  .sn-select__control option:checked {
+    background: var(--sn-color-surface-hover);
+  }
+  .sn-select__control option:focus-visible {
+    background: var(--sn-color-surface-hover);
+  }
+  @media (hover: hover) {
+    .sn-select__control option:hover {
+      background: var(--sn-color-surface-hover);
+    }
+  }
+  .sn-select__control option:disabled {
+    color: var(--sn-color-text-faint);
+    cursor: not-allowed;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sn-select__control::picker(select) {
+      transition:
+        opacity var(--sn-dur-fast) var(--sn-ease),
+        transform var(--sn-dur-fast) var(--sn-ease),
+        display var(--sn-dur-fast) allow-discrete,
+        overlay var(--sn-dur-fast) allow-discrete;
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    .sn-select__control:open::picker(select) {
+      opacity: 1;
+      transform: none;
+    }
+    @starting-style {
+      .sn-select__control:open::picker(select) {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+    }
+  }
+}
