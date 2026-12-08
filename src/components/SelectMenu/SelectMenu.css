@@ -111,3 +111,8 @@
 .sn-field--compact .sn-selectmenu__chev {
   inset-inline-end: 8px;
 }
+
+/* A lista é vidro translúcido e cobre a dica; esconder a dica evita o texto aparecer pela quina arredondada. */
+.sn-selectmenu:has([aria-expanded="true"]) .sn-field__msg {
+  visibility: hidden;
+}
