@@ -374,3 +374,55 @@
   background: var(--sn-comet, var(--sn-color-accent-2));
   box-shadow: 0 0 16px 4px var(--sn-comet, var(--sn-color-accent-2));
 }
+
+/* Toque: alvos de 44px sem mudar o desenho (WCAG 2.5.8 pede 24px, o mobile pede 44px).
+ * Fica na última camada (motion): os componentes definem min-height de 30 a 38px e venciam o mínimo na base. */
+@media (pointer: coarse) {
+  :is(
+    .sn-button--icon,
+    .sn-carousel__btn,
+    .sn-calendar__nav,
+    .sn-combobox__clear,
+    .sn-search__clear,
+    .sn-pagination__btn,
+    .sn-dialog__close,
+    .sn-upload__remove,
+    .sn-number__btn,
+    .sn-toast__close,
+    .sn-tray__remove,
+    .sn-omni__chip button,
+    .sn-omni__clear,
+    .sn-scan__btn,
+    .sn-confirm__action,
+    .sn-subtab,
+    .sn-reactionbar__btn,
+    .sn-messageactions__btn,
+    .sn-orb
+  ) {
+    min-width: var(--sn-hit);
+    min-height: var(--sn-hit);
+  }
+  :is(
+    .sn-button,
+    .sn-confirm__trigger,
+    .sn-toggle,
+    .sn-field__control,
+    .sn-menubar__trigger,
+    .sn-tab,
+    .sn-collapsible__trigger,
+    .sn-table__sort,
+    .sn-navrail__link,
+    .sn-navrail__title,
+    .sn-sidebar__item,
+    .sn-navigation-menu__link,
+    .sn-search__input,
+    .sn-input-group__input,
+    .sn-omni__input,
+    .sn-chip,
+    .sn-tray__confirm,
+    .sn-themegen__copy,
+    .sn-themeed__select
+  ) {
+    min-height: var(--sn-hit);
+  }
+}
