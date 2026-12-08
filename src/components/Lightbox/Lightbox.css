@@ -2,11 +2,24 @@
   position: fixed;
   inset: 0;
   z-index: var(--sn-z-popover);
-  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
   flex-direction: column;
   background: color-mix(in oklab, var(--sn-color-bg) 96%, var(--sn-scrim));
   color: var(--sn-color-text-dim);
   outline: none;
+}
+.sn-lightbox[open] {
+  display: flex;
+}
+.sn-lightbox::backdrop {
+  background: transparent;
 }
 .sn-lightbox__bar {
   display: flex;

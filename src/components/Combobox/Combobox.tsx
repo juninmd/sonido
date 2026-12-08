@@ -1,4 +1,14 @@
-import { type HTMLAttributes, type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type HTMLAttributes,
+  type ReactNode,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { anchorName } from "../../utils/anchor";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "../TextField/TextField.css";
@@ -92,6 +102,7 @@ export function Combobox({
     <div
       data-slot="combobox"
       {...rest}
+      style={{ ...rest.style, "--sn-list-anchor": anchorName(id) } as CSSProperties}
       className={cx("sn-field", "sn-combobox", error && "sn-field--error", className)}
     >
       <label htmlFor={id} className={hideLabel ? "sn-visually-hidden" : "sn-field__label"}>

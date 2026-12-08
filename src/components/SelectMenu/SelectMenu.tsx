@@ -1,4 +1,5 @@
 import {
+  type CSSProperties,
   type HTMLAttributes,
   type KeyboardEvent,
   type ReactNode,
@@ -8,6 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { anchorName } from "../../utils/anchor";
 import { cx } from "../../utils/cx";
 import { type TypeaheadState, typeaheadIndex } from "../../utils/typeahead";
 import "../TextField/TextField.css";
@@ -183,6 +185,7 @@ export function SelectMenu({
       data-slot="select-menu"
       {...rest}
       ref={root}
+      style={{ ...rest.style, "--sn-list-anchor": anchorName(id) } as CSSProperties}
       className={cx(
         "sn-field",
         "sn-selectmenu",
