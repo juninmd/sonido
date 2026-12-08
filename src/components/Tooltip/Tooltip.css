@@ -61,3 +61,30 @@
 .sn-tooltip[data-dismissed] .sn-tooltip__bubble {
   opacity: 0;
 }
+
+/* Anchor positioning: bolha fixa ancorada ao gatilho (sem corte por overflow, vira se faltar espaço). */
+@supports (anchor-name: --a) and (position-area: top) {
+  .sn-tooltip {
+    anchor-name: var(--sn-tt-anchor);
+  }
+  .sn-tooltip .sn-tooltip__bubble {
+    --sn-tt-x: 0px;
+    position: fixed;
+    position-anchor: var(--sn-tt-anchor);
+    inset: auto;
+    justify-self: anchor-center;
+    position-try-fallbacks: flip-block;
+    position-visibility: anchors-visible;
+    max-width: calc(100vw - 16px);
+    white-space: normal;
+    width: max-content;
+  }
+  .sn-tooltip--top .sn-tooltip__bubble {
+    position-area: top;
+    margin-block-end: var(--sn-space-2-5);
+  }
+  .sn-tooltip--bottom .sn-tooltip__bubble {
+    position-area: bottom;
+    margin-block-start: var(--sn-space-2-5);
+  }
+}

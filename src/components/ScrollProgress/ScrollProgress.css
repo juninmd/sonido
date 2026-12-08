@@ -9,6 +9,7 @@
   height: 100%;
   background: var(--sn-color-accent);
   transform-origin: left center;
+  transform: scaleX(var(--sn-scroll-p, 0));
 }
 [dir="rtl"] .sn-scrollprog__bar {
   transform-origin: right center;
@@ -16,5 +17,20 @@
 @media (prefers-reduced-motion: no-preference) {
   .sn-scrollprog__bar {
     transition: transform var(--sn-dur-fast) ease-out;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .sn-scrollprog__bar {
+    transition: none;
+    animation: sn-scrollprog linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes sn-scrollprog {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }

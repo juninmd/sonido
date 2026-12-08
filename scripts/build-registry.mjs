@@ -169,7 +169,8 @@ for (const block of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
   const theme =
     sel.match(/data-theme="([\w-]+)"/)?.[1] ??
     (sel.endsWith(":root") || sel.endsWith(".sn-theme-dark") ? "dark" : null);
-  if (theme) themes[theme] = { ...(themes[theme] ?? {}), ...vars };
+  // "auto" é só o tema claro dentro de prefers-color-scheme; não é um tema à parte.
+  if (theme && theme !== "auto") themes[theme] = { ...(themes[theme] ?? {}), ...vars };
 }
 
 // Subcomponentes (CardTitle, AvatarGroup...) herdam grupo/docs e ganham vínculo parent/subcomponents.

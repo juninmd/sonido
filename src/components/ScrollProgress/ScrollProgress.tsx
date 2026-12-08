@@ -1,4 +1,4 @@
-import { type HTMLAttributes, useEffect, useState } from "react";
+import { type CSSProperties, type HTMLAttributes, useEffect, useState } from "react";
 import { cx } from "../../utils/cx";
 import "./ScrollProgress.css";
 
@@ -10,14 +10,19 @@ export interface ScrollProgressProps extends Omit<HTMLAttributes<HTMLElement>, "
   className?: string;
 }
 
-/** Barra fina no topo da página que cresce com a rolagem (progresso de leitura). */
+/**
+ * Barra fina no topo da página que cresce com a rolagem (progresso de leitura).
+ * Onde há `animation-timeline`, o CSS anima a barra na linha do tempo da rolagem (sem JS por frame);
+ * o JS só mantém `aria-valuenow` e o fallback.
+ */
 export function ScrollProgress({ label, showAfter = 5, className, ...rest }: ScrollProgressProps) {
   const [pct, setPct] = useState(0);
 
   useEffect(() => {
     const read = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setPct(max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0);
+      // Inteiro: o estado só muda quando o valor muda, sem render por frame.
+      setPct(max > 0 ? Math.round(Math.min(100, Math.max(0, (window.scrollY / max) * 100))) : 0);
     };
     read();
     window.addEventListener("scroll", read, { passive: true });
@@ -38,9 +43,9 @@ export function ScrollProgress({ label, showAfter = 5, className, ...rest }: Scr
       aria-label={label}
       aria-valuemin={0}
       aria-valuemax={100}
-      aria-valuenow={Math.round(pct)}
+      aria-valuenow={pct}
     >
-      <div className="sn-scrollprog__bar" style={{ transform: `scaleX(${pct / 100})` }} />
+      <div className="sn-scrollprog__bar" style={{ "--sn-scroll-p": pct / 100 } as CSSProperties} />
     </div>
   );
 }

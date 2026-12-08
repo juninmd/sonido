@@ -55,7 +55,8 @@
   font-size: var(--sn-text-xs);
   color: var(--sn-color-text-dim);
 }
-.sn-field--error .sn-field__control {
+.sn-field--error .sn-field__control,
+.sn-field__control:user-invalid {
   border-color: var(--sn-color-danger);
 }
 /* sonido-lint-ignore: idem */

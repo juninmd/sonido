@@ -28,6 +28,16 @@ const code = `function Demo() {
           { key: "table", label: "Tabela" },
         ]}
       />
+      <Tabs.Root defaultValue="resumo">
+        <Tabs.List label="Pedido">
+          <Tabs.Trigger value="resumo">Resumo</Tabs.Trigger>
+          <Tabs.Trigger value="itens" badge={3}>
+            Itens
+          </Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Content value="resumo">Pedido confirmado.</Tabs.Content>
+        <Tabs.Content value="itens">Três itens no carrinho.</Tabs.Content>
+      </Tabs.Root>
     </Stack>
   );
 }
