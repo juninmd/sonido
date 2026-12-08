@@ -173,6 +173,24 @@ export function ForceGraph({
           ))}
         </ul>
       )}
+      {!onNodeClick && (
+        // Alternativa em texto do canvas: cada nó com seu grupo e os nós ligados a ele.
+        <ul className="sn-visually-hidden" aria-label={label}>
+          {nodes.map((n) => {
+            const linked = edges
+              .filter((e) => e.source === n.id || e.target === n.id)
+              .map((e) => nodes.find((o) => o.id === (e.source === n.id ? e.target : e.source))?.label)
+              .filter(Boolean);
+            return (
+              <li key={n.id}>
+                {n.label}
+                {n.group ? ` (${n.group})` : ""}
+                {linked.length > 0 ? `: ${linked.join(", ")}` : ""}
+              </li>
+            );
+          })}
+        </ul>
+      )}
       {legend && groups.length > 0 && (
         <ul className="sn-fgraph__legend">
           {groups.map((g) => (
