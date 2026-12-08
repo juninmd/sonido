@@ -13,6 +13,7 @@ import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "../TextField/TextField.css";
 import "./TimePicker.css";
+import { buildOptions, formatTime, parseTyped, resolveCycle, toHHMM, toMinutes } from "./time-utils";
 
 export interface TimePickerProps {
   /** Rótulo do campo, ligado ao input e à lista. */
@@ -49,88 +50,6 @@ export interface TimePickerProps {
   className?: string;
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
-function toMinutes(raw: string | null | undefined): number | null {
-  if (!raw) return null;
-  const m = raw.trim().match(/^(\d{1,2}):(\d{2})$/);
-  if (!m) return null;
-  const h = Number(m[1]);
-  const min = Number(m[2]);
-  if (h > 23 || min > 59) return null;
-  return h * 60 + min;
-}
-
-function toHHMM(mins: number): string {
-  return `${pad(Math.floor(mins / 60))}:${pad(mins % 60)}`;
-}
-
-function formatTime(mins: number, locale: string, cycle: 12 | 24): string {
-  return new Intl.DateTimeFormat(locale, {
-    hour: "numeric",
-    minute: "2-digit",
-    hourCycle: cycle === 12 ? "h11" : "h23",
-  }).format(new Date(2000, 0, 1, 0, mins));
-}
-
-function dayPeriodWords(locale: string): { am: string; pm: string } {
-  const fmt = new Intl.DateTimeFormat(locale, { hour: "numeric", hourCycle: "h12" });
-  const word = (hour: number) =>
-    fmt
-      .formatToParts(new Date(2000, 0, 1, hour))
-      .find((p) => p.type === "dayPeriod")
-      ?.value.toLowerCase() ?? "";
-  return { am: word(9), pm: word(21) };
-}
-
-/** Entende "9", "930", "9:30 pm", "21.30" e as palavras AM/PM do locale. */
-function parseTyped(raw: string, locale: string): number | null {
-  let text = raw.trim().toLowerCase();
-  if (!text) return null;
-  const words = dayPeriodWords(locale);
-  let period: "am" | "pm" | null = null;
-  const suffix = text.match(/(am|pm|a\.m\.|p\.m\.)\.?\s*$/);
-  if (suffix) {
-    const s = suffix[1].replace(/\./g, "");
-    period = s === "pm" ? "pm" : "am";
-    text = text.slice(0, suffix.index).trim();
-  } else if (words.am && text.endsWith(words.am)) {
-    period = "am";
-    text = text.slice(0, -words.am.length).trim();
-  } else if (words.pm && text.endsWith(words.pm)) {
-    period = "pm";
-    text = text.slice(0, -words.pm.length).trim();
-  }
-  text = text.replace(/^(\d{1,2})\.(\d{2})$/, "$1:$2");
-
-  let hour: number;
-  let minute = 0;
-  const colon = text.match(/^(\d{1,2}):(\d{2})$/);
-  if (colon) {
-    hour = Number(colon[1]);
-    minute = Number(colon[2]);
-  } else if (/^\d{1,2}$/.test(text)) {
-    hour = Number(text);
-  } else if (/^\d{3}$/.test(text)) {
-    hour = Number(text[0]);
-    minute = Number(text.slice(1));
-  } else if (/^\d{4}$/.test(text)) {
-    hour = Number(text.slice(0, 2));
-    minute = Number(text.slice(2));
-  } else {
-    return null;
-  }
-  if (minute > 59) return null;
-  if (period) {
-    if (hour < 1 || hour > 12) return null;
-    if (period === "am") hour = hour === 12 ? 0 : hour;
-    else if (hour !== 12) hour += 12;
-  } else if (hour > 23) {
-    return null;
-  }
-  return hour * 60 + minute;
-}
-
 /** Campo de hora do dia: digite ou escolha da lista, no mesmo visual do `TextField`. */
 export function TimePicker({
   label,
@@ -162,23 +81,13 @@ export function TimePicker({
   const msgId = `${id}-msg`;
   const labelId = `${id}-label`;
 
-  const cycle: 12 | 24 = useMemo(() => {
-    if (hourCycle) return hourCycle;
-    const resolved = new Intl.DateTimeFormat(locale).resolvedOptions().hourCycle;
-    return resolved === "h11" || resolved === "h12" ? 12 : 24;
-  }, [hourCycle, locale]);
+  const cycle = useMemo(() => resolveCycle(hourCycle, locale), [hourCycle, locale]);
 
   const startMin = toMinutes(min) ?? 0;
   const endParsed = toMinutes(max);
   const endMin = endParsed !== null && endParsed > startMin ? endParsed : 1439;
   const listStep = Math.max(1, step);
-  const options = useMemo(() => {
-    const effStep = Math.max(listStep, Math.ceil((endMin - startMin + 1) / 288));
-    const list: number[] = [];
-    for (let t = startMin; t <= endMin; t += effStep) list.push(t);
-    if (list[list.length - 1] !== endMin) list.push(endMin);
-    return list;
-  }, [startMin, endMin, listStep]);
+  const options = useMemo(() => buildOptions(startMin, endMin, listStep), [startMin, endMin, listStep]);
 
   const controlled = valueProp !== undefined;
   const [inner, setInner] = useState<number | null>(() => toMinutes(defaultValue));

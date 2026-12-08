@@ -25,7 +25,8 @@ const BUDGET = {
   // 143 kB: +ChangeSummary, CommentThread, DecisionInbox, EmailDraft, FilterMenu, GridBackground, LogoMarquee,
   // ProfileMenu, ProgressTracker, ReactionBar, SmartRecommendation, TestimonialWall, ThinkingLoader, TimePicker e TipsPanel.
   // 144 kB: +Tabs composável, anchor positioning no Popover, View Transitions no ThemeSwitcher e pointer events no SortableList (~0,3 kB).
-  "dist/index.js": 144 * KB,
+  // 144,5 kB: a divisão de oito componentes grandes em módulos custa ~0,3 kB gzip em nomes e imports extras.
+  "dist/index.js": 144.5 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
