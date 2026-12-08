@@ -13,7 +13,9 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import { anchorName, supportsAnchor } from "../../utils/anchor";
 import { cx } from "../../utils/cx";
+import "./menu-core.css";
 import { type TypeaheadState, typeaheadIndex } from "../../utils/typeahead";
 
 /** Núcleo compartilhado por DropdownMenu, ContextMenu e Menubar (não exportado pelo index). */
@@ -196,9 +198,10 @@ function place(a: Anchor, w: number, h: number, mode: Mode) {
 }
 
 /** Posiciona a camada fixa em relação à âncora; recalcula em scroll e resize. */
-export function useFloating(ref: Box<HTMLElement | null>, source: () => Anchor | null, mode: Mode) {
+export function useFloating(ref: Box<HTMLElement | null>, source: () => Anchor | null, mode: Mode, enabled = true) {
   const [pos, setPos] = useState({ top: 0, left: 0 });
   useLayoutEffect(() => {
+    if (!enabled) return;
     const update = () => {
       const el = ref.current;
       const a = source();
@@ -255,11 +258,20 @@ function LayerBody({
 }: MenuLayerProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { layers, focusOpt } = scope;
-  const pos = useFloating(ref, scope.source, mode);
+  // Com anchor positioning + Popover API o CSS posiciona (camada superior, flip automático); "point" (menu de contexto)
+  // não tem elemento âncora e fica no JS.
+  const [native] = useState(() => supportsAnchor() && mode !== "point" && scope.returnRef.current != null);
+  const name = anchorName(scope.contentId);
+  const pos = useFloating(ref, scope.source, mode, !native);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const anchor = scope.returnRef.current;
+    if (native && anchor) {
+      anchor.style.setProperty("anchor-name", name);
+      if (!el.matches(":popover-open")) el.showPopover();
+    }
     layers.add(el);
     const opt = focusOpt.current;
     if (opt !== "none") {
@@ -269,8 +281,9 @@ function LayerBody({
     }
     return () => {
       layers.delete(el);
+      if (native) anchor?.style.removeProperty("anchor-name");
     };
-  }, [layers, focusOpt]);
+  }, [layers, focusOpt, native, name, scope.returnRef]);
 
   const typeahead = useRef<TypeaheadState>({ text: "", at: 0 });
   const onKey = (e: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -352,7 +365,9 @@ function LayerBody({
       aria-labelledby={labelledBy}
       {...rest}
       className={cx(className)}
-      style={{ ...style, top: pos.top, left: pos.left }}
+      popover={native ? "manual" : undefined}
+      data-anchor={native ? mode : undefined}
+      style={native ? { ...style, positionAnchor: name } : { ...style, top: pos.top, left: pos.left }}
       onKeyDown={onKey}
       onFocus={onFocusIn}
     >

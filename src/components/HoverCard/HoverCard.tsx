@@ -7,8 +7,10 @@ import {
   useEffect,
   useId,
   useRef,
+  useState,
 } from "react";
 import { createPortal } from "react-dom";
+import { anchorName, supportsAnchor } from "../../utils/anchor";
 import { cx } from "../../utils/cx";
 import { type Box, type Mode, useFloating, useOpenState } from "../DropdownMenu/menu-core";
 import "./HoverCard.css";
@@ -172,7 +174,20 @@ function HoverCardContent({
 }: HoverCardContentProps) {
   const h = useHover();
   const mode: Mode = align === "start" ? "below-start" : align === "end" ? "below-end" : "below-center";
-  const pos = useFloating(h.layerRef, () => h.anchorRef.current?.getBoundingClientRect() ?? null, mode);
+  const [native] = useState(supportsAnchor);
+  const name = anchorName(h.contentId);
+  const pos = useFloating(h.layerRef, () => h.anchorRef.current?.getBoundingClientRect() ?? null, mode, !native);
+  // anchor positioning + Popover API: camada superior posicionada pelo CSS, sem medir em JS.
+  useEffect(() => {
+    const layer = h.layerRef.current;
+    const anchor = h.anchorRef.current;
+    if (!native || !h.open || !layer || !anchor) return;
+    anchor.style.setProperty("anchor-name", name);
+    if (!layer.matches(":popover-open")) layer.showPopover();
+    return () => {
+      anchor.style.removeProperty("anchor-name");
+    };
+  }, [native, h.open, h.layerRef, h.anchorRef, name]);
   if (!h.open || typeof document === "undefined") return null;
   return createPortal(
     <div
@@ -182,7 +197,9 @@ function HoverCardContent({
       data-state="open"
       {...rest}
       className={cx("sn-hover-card__content", className)}
-      style={{ top: pos.top, left: pos.left }}
+      popover={native ? "manual" : undefined}
+      data-anchor={native ? mode : undefined}
+      style={native ? { ...rest.style, positionAnchor: name } : { ...rest.style, top: pos.top, left: pos.left }}
       onPointerEnter={(e) => {
         onPointerEnter?.(e);
         h.cancel();

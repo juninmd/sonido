@@ -1,0 +1,34 @@
+/* Anchor positioning: o navegador posiciona, vira e mantém na tela. O menu de contexto (ponto) fica no JS. */
+[popover][data-anchor] {
+  inset: auto;
+  margin: 0;
+  overflow: visible;
+  position-visibility: anchors-visible;
+  position-try-fallbacks:
+    flip-block,
+    flip-inline,
+    flip-block flip-inline;
+}
+[popover][data-anchor]:not(:popover-open) {
+  display: none;
+}
+[popover][data-anchor="below-start"] {
+  position-area: block-end span-inline-end;
+  margin-block-start: var(--sn-space-1-5);
+}
+[popover][data-anchor="below-end"] {
+  position-area: block-end span-inline-start;
+  margin-block-start: var(--sn-space-1-5);
+}
+[popover][data-anchor="below-center"] {
+  position-area: block-end;
+  margin-block-start: var(--sn-space-1-5);
+}
+[popover][data-anchor="side"] {
+  position-area: inline-end span-block-end;
+  margin-inline-start: var(--sn-space-1);
+  position-try-fallbacks:
+    flip-inline,
+    flip-block,
+    flip-block flip-inline;
+}

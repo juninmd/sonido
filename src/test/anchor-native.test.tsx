@@ -16,7 +16,6 @@ function enableAnchor() {
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
-  // biome-ignore lint/performance/noDelete: restaura o protótipo do jsdom entre testes
   delete (HTMLElement.prototype as unknown as Record<string, unknown>).showPopover;
 });
 
