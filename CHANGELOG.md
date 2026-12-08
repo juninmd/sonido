@@ -2,6 +2,14 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.1.0](https://github.com/juninmd/sonido/compare/v3.0.0...v3.1.0) (2026-12-08)
+
+
+### Features
+
+* **select:** lista customizável com appearance base-select ([#173](https://github.com/juninmd/sonido/issues/173)) ([1ccb6a3](https://github.com/juninmd/sonido/commit/1ccb6a3a915254776567897dbdbfa9a7372b1646))
+* **tokens:** paleta dos 8 temas em oklch ([#172](https://github.com/juninmd/sonido/issues/172)) ([55b8964](https://github.com/juninmd/sonido/commit/55b896439b56da07979b1e4fd19171bb7c3fa64c))
+
 # [3.0.0](https://github.com/juninmd/sonido/compare/v2.55.0...v3.0.0) (2026-12-08)
 
 
