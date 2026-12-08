@@ -25,6 +25,7 @@
   font: var(--sn-text-sm) / 1 var(--sn-font-mono);
   cursor: grab;
   user-select: none;
+  touch-action: none;
 }
 .sn-sortable__label {
   overflow: hidden;

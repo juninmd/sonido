@@ -130,6 +130,7 @@ export interface SonidoMessages {
   pixTo: string;
   pixKey: string;
   moveUp: string;
+  movedTo: (label: string, position: number, total: number) => string;
   moveDown: string;
   removeItem: string;
   toggleSidebar: string;
@@ -453,6 +454,7 @@ export const ptBR: SonidoMessages = {
   pixTo: "Para",
   pixKey: "Chave",
   moveUp: "Mover para cima",
+  movedTo: (label, position, total) => `${label}: posição ${position} de ${total}`,
   moveDown: "Mover para baixo",
   removeItem: "Remover",
   toggleSidebar: "Mostrar ou recolher a barra lateral",
@@ -756,6 +758,7 @@ export const en: SonidoMessages = {
   pixTo: "To",
   pixKey: "Key",
   moveUp: "Move up",
+  movedTo: (label, position, total) => `${label}: position ${position} of ${total}`,
   moveDown: "Move down",
   removeItem: "Remove",
   toggleSidebar: "Show or collapse the sidebar",
@@ -1059,6 +1062,7 @@ export const es: SonidoMessages = {
   pixTo: "Para",
   pixKey: "Clave",
   moveUp: "Mover arriba",
+  movedTo: (label, position, total) => `${label}: posición ${position} de ${total}`,
   moveDown: "Mover abajo",
   removeItem: "Quitar",
   toggleSidebar: "Mostrar u ocultar la barra lateral",
