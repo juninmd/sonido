@@ -32,7 +32,7 @@ export function Lightbox({ images, start = 0, label, onClose, previousLabel, nex
   const next = nextLabel ?? messages.nextImage;
   const count = images.length;
   const [index, setIndex] = useState(Math.min(Math.max(0, start), Math.max(0, count - 1)));
-  const dialog = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   const touchX = useRef<number | null>(null);
   const image = images[index];
 
@@ -40,7 +40,13 @@ export function Lightbox({ images, start = 0, label, onClose, previousLabel, nex
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
-    dialog.current?.focus();
+    const d = dialog.current;
+    // <dialog> modal: camada superior, fundo inerte e foco preso pelo navegador (sem showModal, só marca como aberto).
+    if (d && !d.open) {
+      if (typeof d.showModal === "function") d.showModal();
+      else d.setAttribute("open", "");
+    }
+    d?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       else if (e.key === "ArrowLeft") go(-1);
@@ -70,14 +76,16 @@ export function Lightbox({ images, start = 0, label, onClose, previousLabel, nex
 
   return createPortal(
     // biome-ignore lint/a11y/useKeyWithClickEvents: Esc fecha via listener global; o botão Fechar é o alvo de teclado
-    <div
+    <dialog
       data-slot="lightbox"
       ref={dialog}
-      role="dialog"
-      aria-modal="true"
       aria-label={label}
       tabIndex={-1}
       className={cx("sn-lightbox", className)}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
       onClick={onClose}
       onTouchStart={(e) => {
         touchX.current = e.touches[0]?.clientX ?? null;
@@ -136,7 +144,7 @@ export function Lightbox({ images, start = 0, label, onClose, previousLabel, nex
         )}
       </div>
       <p className="sn-lightbox__caption">{caption}</p>
-    </div>,
+    </dialog>,
     document.body,
   );
 }
