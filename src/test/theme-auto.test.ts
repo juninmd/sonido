@@ -12,8 +12,8 @@ describe('data-theme="auto"', () => {
   const auto =
     tokens.match(/@media \(prefers-color-scheme: light\) \{\s*:root\[data-theme="auto"\] \{([^}]*)\}/)?.[1] ?? "";
 
-  it("usa o tema escuro como base", () => {
-    expect(tokens).toMatch(/:root,\s*:root\[data-theme="auto"\],\s*\.sn-theme-dark\s*\{/);
+  it("usa o tema escuro (:root) como base, sem bloco próprio", () => {
+    expect(tokens).not.toMatch(/^:root\[data-theme="auto"\]/m);
   });
 
   it("no sistema claro, declara exatamente os tokens do tema claro", () => {

@@ -51,3 +51,9 @@
     animation: none;
   }
 }
+/* A animação do círculo é feita em JS; zera o cross-fade padrão para o novo tema cobrir o antigo. */
+html[data-sn-theme-vt]::view-transition-old(root),
+html[data-sn-theme-vt]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

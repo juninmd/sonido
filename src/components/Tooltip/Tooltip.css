@@ -81,10 +81,10 @@
   }
   .sn-tooltip--top .sn-tooltip__bubble {
     position-area: top;
-    margin-block-end: 10px;
+    margin-block-end: var(--sn-space-2-5);
   }
   .sn-tooltip--bottom .sn-tooltip__bubble {
     position-area: bottom;
-    margin-block-start: 10px;
+    margin-block-start: var(--sn-space-2-5);
   }
 }

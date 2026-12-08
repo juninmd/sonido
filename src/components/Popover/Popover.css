@@ -60,19 +60,19 @@
 }
 .sn-popover[data-placement="bottom-start"] {
   position-area: block-end span-inline-end;
-  margin-block-start: 8px;
+  margin-block-start: var(--sn-space-2);
 }
 .sn-popover[data-placement="bottom-end"] {
   position-area: block-end span-inline-start;
-  margin-block-start: 8px;
+  margin-block-start: var(--sn-space-2);
 }
 .sn-popover[data-placement="top-start"] {
   position-area: block-start span-inline-end;
-  margin-block-end: 8px;
+  margin-block-end: var(--sn-space-2);
 }
 .sn-popover[data-placement="top-end"] {
   position-area: block-start span-inline-start;
-  margin-block-end: 8px;
+  margin-block-end: var(--sn-space-2);
 }
 .sn-popover[popover]:not(:popover-open) {
   display: none;

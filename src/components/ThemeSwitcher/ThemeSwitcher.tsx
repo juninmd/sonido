@@ -33,8 +33,9 @@ export interface ThemeSwitcherProps extends Omit<HTMLAttributes<HTMLElement>, "o
 }
 
 /**
- * Troca de tema com "lavada" circular a partir do clique (ai-session-monitor).
- * Aplica `data-theme` e chama `onChange`; a lavada some com reduced-motion.
+ * Troca de tema com "lavada" circular a partir do clique (ai-session-monitor), via View Transitions
+ * quando o navegador tem (senão, uma camada animada). Aplica `data-theme` e chama `onChange`; a lavada some
+ * com reduced-motion.
  */
 export function ThemeSwitcher({
   value,
@@ -50,7 +51,27 @@ export function ThemeSwitcher({
 
   const apply = (id: string) => {
     const el = target?.() ?? document.documentElement;
-    if (!reduced) {
+    if (!reduced && typeof document.startViewTransition === "function") {
+      // View Transitions: o navegador tira o retrato do antes/depois e a lavada circular anima o novo.
+      const radius = Math.hypot(Math.max(origin.x, innerWidth - origin.x), Math.max(origin.y, innerHeight - origin.y));
+      const root = document.documentElement;
+      root.setAttribute("data-sn-theme-vt", "");
+      const vt = document.startViewTransition(() => el.setAttribute("data-theme", id));
+      vt.ready
+        .then(() =>
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0 at ${origin.x}px ${origin.y}px)`,
+                `circle(${radius}px at ${origin.x}px ${origin.y}px)`,
+              ],
+            },
+            { duration: 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
+          ),
+        )
+        .catch(() => {});
+      vt.finished.finally(() => root.removeAttribute("data-sn-theme-vt"));
+    } else if (!reduced) {
       const wash = document.createElement("div");
       wash.className = "sn-theme-wash";
       wash.style.setProperty("--x", `${origin.x}px`);

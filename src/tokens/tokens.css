@@ -6,7 +6,6 @@
  * Cada tema define sua própria identidade: paleta, geometria (--sn-radius-*), botões (--sn-color-btn-*) e superfícies (--sn-card-*).
  */
 :root,
-:root[data-theme="auto"],
 .sn-theme-dark {
   color-scheme: dark;
   /* Superfícies */
