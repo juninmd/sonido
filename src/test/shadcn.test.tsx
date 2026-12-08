@@ -7,6 +7,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { DataTableRecipe } from "../../blocks";
+import { oklchToHexCss } from "../../scripts/lib/oklch.mjs";
 import {
   AreaChart,
   Button,
@@ -378,7 +379,7 @@ describe("receita de tabela de dados", () => {
 
 describe("ThemeEditor", () => {
   it("as bases batem com tokens.css", () => {
-    const css = readFileSync(join(import.meta.dirname, "../tokens/tokens.css"), "utf8");
+    const css = oklchToHexCss(readFileSync(join(import.meta.dirname, "../tokens/tokens.css"), "utf8"));
     for (const [name, base] of Object.entries(THEME_BASES)) {
       const block =
         name === "dark"

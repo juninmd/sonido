@@ -2,9 +2,10 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildTailwind, parseThemes } from "../../scripts/build-tokens.mjs";
+import { oklchToHexCss } from "../../scripts/lib/oklch.mjs";
 
 const ROOT = join(import.meta.dirname, "../..");
-const tokensCss = readFileSync(join(ROOT, "src/tokens/tokens.css"), "utf8");
+const tokensCss = oklchToHexCss(oklchToHexCss(readFileSync(join(ROOT, "src/tokens/tokens.css"), "utf8")));
 const themes = parseThemes(tokensCss);
 const mergedVars = Object.assign({}, ...Object.values(themes));
 const tw = buildTailwind(mergedVars);

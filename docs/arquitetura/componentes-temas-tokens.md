@@ -44,3 +44,7 @@ Saídas geradas de `tokens.css` por `scripts/build-tokens.mjs`: `dist/tokens.jso
 ## Blocos
 
 `blocks/*.tsx` importam só de `@juninmd/sonido`, `react` e `./icons`, porque a CLI copia o arquivo como está. CSS em `blocks.css` (`sn-blk-*`). Manifesto em `blocks.json`.
+
+## Cores em oklch
+
+As cores de `src/tokens/tokens.css` são escritas em `oklch(L% C H)`, convertidas dos hex originais sem perda (as 418 cores resolvem aos mesmos pixels sRGB no Chromium). Cor nova entra em oklch; `scripts/lib/oklch.mjs` converte de volta para hex nos exports (`tokens.json`, DTCG, Tailwind) e nos testes de contraste, que continuam em sRGB.

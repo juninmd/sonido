@@ -123,7 +123,7 @@ describe("servidor MCP", () => {
     expect(v).toContain('"Nada" não é exportado');
     expect(v).toContain('sem a prop obrigatória "options"');
     expect(r[6].result.isError).toBe(true);
-    expect(r[7].result.content[0].text).toMatch(/^--sn-color-accent: #/);
+    expect(r[7].result.content[0].text).toMatch(/^--sn-color-accent: oklch\(/);
     expect(r[8].error.code).toBe(-32601);
     expect(r[9].result.content[0].text).toContain("npx @juninmd/sonido add");
     const block = r[10].result.content[0].text;
@@ -200,7 +200,7 @@ describe("servidor MCP", () => {
     expect(r[1].result.content[0].text).toContain('Tema "nao-existe" não existe');
     expect(r[1].result.content[0].text).toContain("aurora");
     expect(r[2].result.isError).toBeUndefined();
-    expect(r[2].result.content[0].text).toMatch(/^--sn-color-accent: #/);
+    expect(r[2].result.content[0].text).toMatch(/^--sn-color-accent: oklch\(/);
     expect(r[3].result.isError).toBeUndefined();
   });
 });

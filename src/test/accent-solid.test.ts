@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import tokens from "../tokens/tokens.css?raw";
+import tokens from "./helpers/tokens-hex";
 
 // Each theme block: `:root { … }` and `:root[data-theme="x"],\n.sn-theme-x { … }`.
 function themes(): Map<string, Record<string, string>> {

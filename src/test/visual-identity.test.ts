@@ -20,8 +20,8 @@ import { SONIDO_THEMES } from "../components/ThemeSwitcher";
 import toggleCss from "../components/Toggle/Toggle.css?raw";
 import toggleCardCss from "../components/ToggleCard/ToggleCard.css?raw";
 import tooltipCss from "../components/Tooltip/Tooltip.css?raw";
-import css from "../tokens/tokens.css?raw";
 import { contrastRatio, createTheme } from "../utils/theme";
+import css from "./helpers/tokens-hex";
 
 const ALL_COMPONENT_CSS = import.meta.glob("../components/*/*.css", {
   query: "?raw",
