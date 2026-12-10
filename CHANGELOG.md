@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.6.0](https://github.com/juninmd/sonido/compare/v3.5.0...v3.6.0) (2026-12-10)
+
+
+### Features
+
+* **a11y:** indicadores legiveis em forced-colors (progresso, skeleton, bateria, avatar, badge) ([#182](https://github.com/juninmd/sonido/issues/182)) ([dd9f349](https://github.com/juninmd/sonido/commit/dd9f3494dda1791da31783d8569622905f2235ff))
+
 # [3.5.0](https://github.com/juninmd/sonido/compare/v3.4.0...v3.5.0) (2026-12-10)
 
 
