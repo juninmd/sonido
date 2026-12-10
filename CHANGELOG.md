@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [3.9.1](https://github.com/juninmd/sonido/compare/v3.9.0...v3.9.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **a11y:** alturas de texto viram min-height e truncados ganham title (WCAG 1.4.12) ([#186](https://github.com/juninmd/sonido/issues/186)) ([6bffca7](https://github.com/juninmd/sonido/commit/6bffca7337d3dae37b6903649282b10b03c1c05e))
+
 # [3.9.0](https://github.com/juninmd/sonido/compare/v3.8.0...v3.9.0) (2026-12-10)
 
 
