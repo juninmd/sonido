@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.13.0](https://github.com/juninmd/sonido/compare/v3.12.0...v3.13.0) (2026-12-10)
+
+
+### Features
+
+* 49 componentes novos de interacao, dados, midia e assistente ([a27d056](https://github.com/juninmd/sonido/commit/a27d05620d6bf19139bce444a6662f80da094da7))
+
 # [3.12.0](https://github.com/juninmd/sonido/compare/v3.11.0...v3.12.0) (2026-12-10)
 
 
