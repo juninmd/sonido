@@ -1,6 +1,7 @@
 .sn-vlist {
   position: relative;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   overscroll-behavior: contain;
   border-radius: var(--sn-radius);
   background: var(--sn-color-surface);

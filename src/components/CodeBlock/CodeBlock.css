@@ -55,6 +55,7 @@
 }
 .sn-codeblock__scroll {
   overflow: auto;
+  scrollbar-gutter: stable;
   overscroll-behavior: contain;
 }
 .sn-codeblock__scroll:focus-visible {

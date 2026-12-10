@@ -30,6 +30,7 @@
   list-style: none;
   max-height: 260px;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   overscroll-behavior: contain;
   border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius-control);
