@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.8.0](https://github.com/juninmd/sonido/compare/v3.7.0...v3.8.0) (2026-12-10)
+
+
+### Features
+
+* **datatable:** stickyHeader poe o cabecalho no topo da regiao rolavel ([#184](https://github.com/juninmd/sonido/issues/184)) ([4e43889](https://github.com/juninmd/sonido/commit/4e438895db2fa516b5f099027212c2f46242053c))
+
 # [3.7.0](https://github.com/juninmd/sonido/compare/v3.6.0...v3.7.0) (2026-12-10)
 
 
