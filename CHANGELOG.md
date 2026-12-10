@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [3.1.2](https://github.com/juninmd/sonido/compare/v3.1.1...v3.1.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **avatar:** texto da inicial usa token on-media e pior matiz travado por teste ([#176](https://github.com/juninmd/sonido/issues/176)) ([04f7f40](https://github.com/juninmd/sonido/commit/04f7f40ae661690b6720c62e9da36406fb500ac7))
+
 ## [3.1.1](https://github.com/juninmd/sonido/compare/v3.1.0...v3.1.1) (2026-12-10)
 
 
