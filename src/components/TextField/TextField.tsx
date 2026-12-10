@@ -50,11 +50,23 @@ export function TextField(props: TextFieldProps) {
   const msgId = `${id}-msg`;
   // Junta a descrição do consumidor com a mensagem do componente; o consumidor pode sobrescrever aria-invalid.
   const describedBy = [ariaDescribedBy, error || hint ? msgId : null].filter(Boolean).join(" ");
+  // Dicas de teclado/preenchimento derivadas do `type` (WCAG 1.3.5): o consumidor vence
+  // qualquer uma via rest, inclusive desligando com `undefined`.
+  const type = !multiline && typeof rest.type === "string" ? rest.type : undefined;
+  const HINTS = {
+    email: { inputMode: "email", autoComplete: "email" },
+    tel: { inputMode: "tel", autoComplete: "tel" },
+    url: { inputMode: "url", autoComplete: "url" },
+    search: { inputMode: "search", enterKeyHint: "search" },
+    number: { inputMode: "decimal" },
+  } as const;
+  const hints = type ? HINTS[type as keyof typeof HINTS] : undefined;
   const shared = {
     id,
     "aria-invalid": ariaInvalid ?? (error ? true : undefined),
     "aria-describedby": describedBy || undefined,
     className: "sn-field__control",
+    ...(hints ?? {}),
   };
   return (
     <div
