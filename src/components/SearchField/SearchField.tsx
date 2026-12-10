@@ -57,6 +57,8 @@ export function SearchField({
         ref={inputRef}
         id={id}
         type="search"
+        inputMode="search"
+        enterKeyHint="search"
         className="sn-search__input"
         value={value}
         onChange={(e) => onChange(e.target.value)}

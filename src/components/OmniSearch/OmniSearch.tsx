@@ -130,6 +130,8 @@ export function OmniSearch({
       <input
         ref={input}
         type="search"
+        inputMode="search"
+        enterKeyHint="search"
         className="sn-omni__input"
         value={value}
         placeholder={placeholder}
