@@ -89,7 +89,8 @@ export async function captureSet({ outDir, prefix, html, css, resolutions = RESO
   const b = await browser();
   const written = [];
   for (const r of resolutions) {
-    const { buf } = await capture({ html, css, width: r.width, height: r.height, ...opts }, b);
+    const { buf, result } = await capture({ html, css, width: r.width, height: r.height, ...opts }, b);
+    if (result !== undefined) console.log(`${prefix}-${r.name}:`, JSON.stringify(result));
     const file = join(outDir, `${prefix}-${r.name}.png`);
     writeFileSync(file, buf);
     written.push(file);
