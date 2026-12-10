@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.9.0](https://github.com/juninmd/sonido/compare/v3.8.0...v3.9.0) (2026-12-10)
+
+
+### Features
+
+* **dialog:** closedby declara quem pode fechar cada dialogo ([#185](https://github.com/juninmd/sonido/issues/185)) ([794d575](https://github.com/juninmd/sonido/commit/794d575d9e340ad1a2ea53672fe14347944a9055))
+
 # [3.8.0](https://github.com/juninmd/sonido/compare/v3.7.0...v3.8.0) (2026-12-10)
 
 
