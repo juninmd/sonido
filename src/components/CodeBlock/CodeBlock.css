@@ -122,3 +122,13 @@
 .sn-codeblock__tok--key {
   color: var(--sn-color-info);
 }
+/* Impressão: código não rola no papel; a caixa inteira tenta ficar numa página só. */
+@media print {
+  .sn-codeblock {
+    overflow: visible;
+    break-inside: avoid;
+  }
+  .sn-codeblock__scroll {
+    overflow: visible;
+  }
+}

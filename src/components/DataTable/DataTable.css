@@ -130,3 +130,19 @@
 .sn-table__row--selected {
   background: var(--sn-gradient-soft);
 }
+/* Impressão: a moldura de rolagem vira fluxo normal (senão só as linhas visíveis na rolagem
+ * imprimem) e o cabeçalho se repete em cada página. */
+@media print {
+  .sn-table-wrap {
+    overflow: visible;
+    /* sonido-lint-ignore: altura de rolagem (até inline) cortaria a tabela na folha */
+    max-height: none !important;
+    border-radius: 0;
+  }
+  .sn-table thead {
+    display: table-header-group;
+  }
+  .sn-table tr {
+    break-inside: avoid;
+  }
+}
