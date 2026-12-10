@@ -3,6 +3,8 @@ import { cx } from "../../utils/cx";
 import "./GridBackground.css";
 
 export interface GridBackgroundProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+  /** `lines` desenha a grade; `dots`, um ponto em cada cruzamento. */
+  variant?: "lines" | "dots";
   /** Tamanho da célula em px. */
   cellSize?: number;
   /** Deriva lenta das linhas (para com movimento reduzido). */
@@ -13,6 +15,7 @@ export interface GridBackgroundProps extends Omit<HTMLAttributes<HTMLDivElement>
 
 /** Fundo de grade fina para seções e heróis; use dentro de um pai posicionado. */
 export function GridBackground({
+  variant = "lines",
   cellSize = 44,
   animated = true,
   fade = true,
@@ -24,7 +27,13 @@ export function GridBackground({
     <div
       data-slot="grid-background"
       aria-hidden
-      className={cx("sn-gridbg", animated && "sn-gridbg--animated", fade && "sn-gridbg--fade", className)}
+      className={cx(
+        "sn-gridbg",
+        variant === "dots" && "sn-gridbg--dots",
+        animated && "sn-gridbg--animated",
+        fade && "sn-gridbg--fade",
+        className,
+      )}
       style={{ "--sn-gridbg-size": `${cellSize}px`, ...style } as CSSProperties}
       {...rest}
     />

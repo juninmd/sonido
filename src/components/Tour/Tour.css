@@ -1,0 +1,70 @@
+.sn-tour {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 0;
+  background: transparent;
+  font-family: var(--sn-font);
+}
+.sn-tour::backdrop {
+  background: transparent;
+}
+.sn-tour--center {
+  background: var(--sn-scrim);
+}
+.sn-tour--center[open] {
+  display: grid;
+  place-items: center;
+}
+/* A sombra gigante escurece tudo menos o alvo. */
+.sn-tour__ring {
+  position: fixed;
+  border: 2px solid var(--sn-color-accent);
+  border-radius: var(--sn-radius-sm);
+  box-shadow: 0 0 0 100vmax var(--sn-scrim);
+  pointer-events: none;
+}
+.sn-tour__card {
+  box-sizing: border-box;
+  position: fixed;
+  display: grid;
+  gap: var(--sn-space-2);
+  width: min(22rem, calc(100% - 16px));
+  padding: var(--sn-space-4);
+  border: 1px solid var(--sn-color-border);
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface-2);
+  color: var(--sn-color-text);
+}
+.sn-tour--center .sn-tour__card {
+  position: static;
+}
+.sn-tour__count,
+.sn-tour__title,
+.sn-tour__body {
+  margin: 0;
+}
+.sn-tour__count {
+  color: var(--sn-color-text-dim);
+  font-size: var(--sn-text-xs);
+}
+.sn-tour__title {
+  font: 700 var(--sn-text-lg) / 1.3 var(--sn-font-display);
+}
+.sn-tour__body {
+  color: var(--sn-color-text-dim);
+  font-size: var(--sn-text-sm);
+}
+.sn-tour__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sn-space-2);
+}

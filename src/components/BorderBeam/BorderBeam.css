@@ -1,0 +1,55 @@
+.sn-beam {
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+  padding: var(--sn-space-5);
+  border: 1px solid var(--sn-color-border-soft);
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface);
+}
+.sn-beam__ring {
+  position: absolute;
+  inset: -1px;
+  overflow: hidden;
+  padding: var(--sn-beam-width);
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  mask-composite: exclude;
+}
+.sn-beam__light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  aspect-ratio: 1;
+  background: conic-gradient(transparent 0 75%, var(--sn-beam-color) 96%, transparent);
+  transform: translate(-50%, -50%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-beam__light {
+    animation: sn-beam-spin var(--sn-beam-seconds) linear infinite;
+  }
+}
+@keyframes sn-beam-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+/* Sem movimento o feixe vira uma borda inteira na cor do tom: o destaque continua. */
+@media (prefers-reduced-motion: reduce) {
+  .sn-beam__light {
+    background: var(--sn-beam-color);
+  }
+}
+@media (forced-colors: active) {
+  .sn-beam__ring {
+    display: none;
+  }
+}

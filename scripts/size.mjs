@@ -27,7 +27,14 @@ const BUDGET = {
   // 144 kB: +Tabs composável, anchor positioning no Popover, View Transitions no ThemeSwitcher e pointer events no SortableList (~0,3 kB).
   // 144,5 kB: a divisão de oito componentes grandes em módulos custa ~0,3 kB gzip em nomes e imports extras.
   // 145,5 kB: +useCanvasLoop com IntersectionObserver, reduced-motion ao vivo e DPR relido no resize.
-  "dist/index.js": 145.5 * KB,
+  // 154,5 kB: +18 componentes interativos e de formulário (texto animado, HoldButton, ProgressButton, PromptInput,
+  // SignaturePad, PasswordField, DateInput, Compare, Marquee e outros) e os textos deles em pt/en/es (~7,8 kB).
+  // 163,5 kB: +13 componentes gráficos e de fluxo (ShaderBackground, AsciiField, Globe, RingCarousel, ScrollStack,
+  // ExpandGallery, TiltCard, MarkdownEditor, Countdown, Gauge, Tour, Kanban, ImageCropper) e os textos (~9 kB).
+  // 175 kB: +18 componentes (QrCode com codificador próprio, SankeyChart, CandlestickChart, GanttChart,
+  // VideoPlayer, CursorTrail, UptimeBar, PinPad, TableOfContents, CoverFlow, Loader, FlipCard, FunnelChart,
+  // JsonViewer, ApprovalCard, ContextMeter, Citation, MessageQueue) e os textos em pt/en/es (~10 kB).
+  "dist/index.js": 175 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
@@ -40,7 +47,10 @@ const BUDGET = {
   // 56 kB: +CSS dos outros 15 componentes gratuitos (~2,2 kB).
   // 56,5 kB: paleta em oklch (cada cor tem ~3 caracteres a mais que o hex; +0,2 kB gzip).
   // 57,5 kB: +folha de impressão (@media print na base e em DataTable/CodeBlock/Card).
-  "dist/sonido.css": 57.5 * KB,
+  // 60,5 kB: +CSS dos mesmos 18 componentes (~2,5 kB).
+  // 62,5 kB: +CSS dos mesmos 13 componentes (~1,9 kB).
+  // 65,5 kB: +CSS dos mesmos 18 componentes (~2,5 kB).
+  "dist/sonido.css": 65.5 * KB,
   // 6,5 kB: idem, os 8 temas em oklch (+0,2 kB).
   "dist/tokens.css": 6.5 * KB,
   // 4,7 kB: +3 textos (resizePanels, rangeStart, rangeEnd) em 3 idiomas.
@@ -48,7 +58,8 @@ const BUDGET = {
   // 4,6 kB: +7 textos dos componentes do games-gallery nas mensagens (~0,1 kB).
   // 5,6 kB: +~45 textos dos seis componentes novos em pt/en/es nas mensagens.
   // 6,3 kB: +~28 textos dos 15 componentes da segunda rodada.
-  "só o Button (JS no app)": 6.3 * KB,
+  // 6,6 kB: +textos desses componentes nas mensagens pt-BR que o Button carrega (~0,2 kB).
+  "só o Button (JS no app)": 6.6 * KB,
   // CSS por componente: base (tokens dos 8 temas + base + motion em @layer) + Button.
   // 8,2 kB: tokens dos 8 temas em oklch (+0,7 kB sobre 7,3).
   // 8,6 kB: +folha de impressão e scroll-padding/touch-action na base (PRs da série de pesquisas).

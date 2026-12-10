@@ -1,0 +1,4 @@
+.sn-magnetic {
+  display: inline-block;
+  transition: translate var(--sn-dur-slow) var(--sn-ease);
+}

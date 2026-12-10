@@ -1,0 +1,96 @@
+.sn-candles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sn-space-3);
+  min-width: 0;
+  margin: 0;
+  color: var(--sn-color-text-dim);
+  font: 400 var(--sn-text-xs) / 1.4 var(--sn-font);
+  font-variant-numeric: tabular-nums;
+}
+.sn-candles__readout,
+.sn-candles__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sn-space-1) var(--sn-space-3);
+  margin: 0;
+}
+.sn-candles__readout strong {
+  color: var(--sn-color-text);
+}
+.sn-candles__body {
+  display: flex;
+  gap: var(--sn-space-2);
+}
+.sn-candles__axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: end;
+}
+.sn-candles__plot {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  border-bottom: 1px solid var(--sn-color-border);
+  direction: ltr;
+}
+.sn-candles__slot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  color: var(--sn-color-danger);
+}
+.sn-candles__slot--up {
+  color: var(--sn-color-success);
+}
+@media (hover: hover) {
+  .sn-candles__slot:hover {
+    background: var(--sn-color-surface-hover);
+  }
+}
+.sn-candles__wick,
+.sn-candles__box {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.sn-candles__wick {
+  width: 1px;
+  background: currentColor;
+}
+.sn-candles__box {
+  box-sizing: border-box;
+  width: min(14px, 70%);
+  min-height: 2px;
+  border: 2px solid currentColor;
+  border-radius: 2px;
+  background: currentColor;
+}
+.sn-candles__slot--up .sn-candles__box {
+  background: var(--sn-color-surface);
+}
+.sn-candles__key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sn-space-1);
+}
+.sn-candles__key::before {
+  content: "";
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--sn-color-danger);
+  background: var(--sn-color-danger);
+}
+.sn-candles__key--up::before {
+  border-color: var(--sn-color-success);
+  background: transparent;
+}
+@media (forced-colors: active) {
+  .sn-candles__slot,
+  .sn-candles__slot--up {
+    color: CanvasText;
+  }
+}

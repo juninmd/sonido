@@ -1,0 +1,37 @@
+.sn-reveal {
+  margin: 0;
+}
+.sn-reveal__word {
+  display: inline-block;
+}
+.sn-reveal__part {
+  display: inline-block;
+  animation: sn-reveal-fade var(--sn-dur-data) var(--sn-ease) var(--sn-reveal-delay) both;
+}
+.sn-reveal--blur .sn-reveal__part {
+  animation-name: sn-reveal-blur;
+}
+.sn-reveal--rise .sn-reveal__part {
+  animation-name: sn-reveal-rise;
+}
+.sn-reveal--waiting .sn-reveal__part {
+  animation-play-state: paused;
+}
+@keyframes sn-reveal-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sn-reveal-blur {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(0.2em);
+  }
+}
+@keyframes sn-reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+}

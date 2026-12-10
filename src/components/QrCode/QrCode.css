@@ -1,0 +1,14 @@
+.sn-qr {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--sn-radius-sm);
+  /* Fixo em todos os temas: leitor de câmera precisa de escuro sobre claro. */
+  forced-color-adjust: none;
+}
+.sn-qr__bg {
+  fill: white;
+}
+.sn-qr__ink {
+  fill: black;
+}

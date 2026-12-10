@@ -1,0 +1,51 @@
+.sn-uptime {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sn-space-2);
+  font: 400 var(--sn-text-xs) / 1.4 var(--sn-font);
+}
+.sn-uptime__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sn-space-2);
+  margin: 0;
+  color: var(--sn-color-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+.sn-uptime__head strong {
+  color: var(--sn-color-text);
+}
+.sn-uptime__bars {
+  display: flex;
+  gap: 2px;
+  height: 32px;
+}
+.sn-uptime__day {
+  flex: 1;
+  min-width: 0;
+  border-radius: 2px;
+  background: var(--sn-color-success);
+}
+/* Altura também muda: o estado não depende só da cor. */
+.sn-uptime__day--degraded {
+  align-self: flex-end;
+  height: 66%;
+  background: var(--sn-color-warning);
+}
+.sn-uptime__day--down {
+  align-self: flex-end;
+  height: 33%;
+  background: var(--sn-color-danger);
+}
+.sn-uptime__day--nodata {
+  background: var(--sn-color-surface-hover);
+}
+@media (forced-colors: active) {
+  .sn-uptime__day {
+    background: CanvasText;
+  }
+  .sn-uptime__day--nodata {
+    background: GrayText;
+  }
+}

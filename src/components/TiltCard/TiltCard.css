@@ -1,0 +1,30 @@
+.sn-tilt {
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+  padding: var(--sn-space-5);
+  border: 1px solid var(--sn-color-border-soft);
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface);
+  transform: perspective(800px) rotateX(var(--sn-tilt-x, 0deg)) rotateY(var(--sn-tilt-y, 0deg));
+  transition: transform var(--sn-dur) var(--sn-ease);
+}
+.sn-tilt--glare::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--sn-glare-x, 50%) var(--sn-glare-y, 50%),
+    var(--sn-specular-strong),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity var(--sn-dur) var(--sn-ease);
+}
+@media (hover: hover) {
+  .sn-tilt--glare:hover::after {
+    opacity: 1;
+  }
+}

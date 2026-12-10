@@ -63,6 +63,13 @@
       "description": "Receita de tabela com busca, filtro por status, ordenação, seleção com ação em massa, colunas visíveis e paginação.",
       "file": "DataTableRecipe.tsx",
       "export": "DataTableRecipe"
+    },
+    {
+      "name": "overview",
+      "title": "Visão geral",
+      "description": "Saudação, troca de indicador e período, gráfico, origem das visitas, equipe com filtro e colunas, e exportação com andamento.",
+      "file": "Overview.tsx",
+      "export": "Overview"
     }
   ],
   "shared": ["icons.tsx", "blocks.css"]

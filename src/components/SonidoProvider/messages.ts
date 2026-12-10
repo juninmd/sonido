@@ -329,6 +329,45 @@ export interface SonidoMessages {
   ratedOutOf: (rating: number) => string;
   verifiedCustomer: string;
   noTestimonials: string;
+  holdHint: string;
+  holdAgain: string;
+  pauseMotion: string;
+  compareSlider: string;
+  attachFile: string;
+  sendMessage: string;
+  stopResponse: string;
+  signatureEmpty: string;
+  signatureFilled: string;
+  signatureTyped: string;
+  showPassword: string;
+  passwordStrength: (level: number) => string;
+  ruleLength: string;
+  ruleCase: string;
+  ruleNumber: string;
+  ruleSymbol: string;
+  ruleMet: string;
+  ruleMissing: string;
+  dateParts: { day: string; month: string; year: string };
+  globeHint: string;
+  timeUnits: { days: string; hours: string; minutes: string; seconds: string };
+  formats: { bold: string; italic: string; heading: string; list: string; link: string; code: string };
+  preview: string;
+  moveTo: string;
+  cropHint: string;
+  cropAction: string;
+  zoom: string;
+  ohlc: { period: string; open: string; high: string; low: string; close: string; up: string; down: string };
+  flow: { from: string; to: string; value: string };
+  schedule: { task: string; dates: string };
+  uptime: { ok: string; degraded: string; down: string; nodata: string };
+  erase: string;
+  onThisPage: string;
+  flipCard: string;
+  ofPrevious: (percent: string) => string;
+  approval: { allow: string; always: string; deny: string; result: Record<"allow" | "always" | "deny", string> };
+  tokensUsed: (used: string, limit: string, percent: string) => string;
+  sourceNumber: (n: number) => string;
+  queued: (n: number) => string;
 }
 
 export const ptBR: SonidoMessages = {
@@ -634,6 +673,59 @@ export const ptBR: SonidoMessages = {
   ratedOutOf: (n) => `Avaliado com ${n} de 5`,
   verifiedCustomer: "Cliente verificado",
   noTestimonials: "Nenhum depoimento ainda.",
+  holdHint: "Segure para confirmar",
+  holdAgain: "Clique de novo para confirmar",
+  pauseMotion: "Pausar movimento",
+  compareSlider: "Posição do divisor entre antes e depois",
+  attachFile: "Anexar arquivo",
+  sendMessage: "Enviar mensagem",
+  stopResponse: "Parar resposta",
+  signatureEmpty: "vazia",
+  signatureFilled: "preenchida",
+  signatureTyped: "Ou digite seu nome",
+  showPassword: "Mostrar senha",
+  passwordStrength: (level) =>
+    ["Digite uma senha", "Senha fraca", "Senha razoável", "Senha boa", "Senha forte"][level] ?? "",
+  ruleLength: "8 caracteres ou mais",
+  ruleCase: "Letras maiúsculas e minúsculas",
+  ruleNumber: "Um número",
+  ruleSymbol: "Um símbolo",
+  ruleMet: "atendido",
+  ruleMissing: "falta",
+  dateParts: { day: "Dia", month: "Mês", year: "Ano" },
+  globeHint: "Arraste ou use as setas para girar",
+  timeUnits: { days: "dias", hours: "horas", minutes: "min", seconds: "seg" },
+  formats: { bold: "Negrito", italic: "Itálico", heading: "Título", list: "Lista", link: "Link", code: "Código" },
+  preview: "Prévia",
+  moveTo: "Mover para",
+  cropHint: "Área de recorte: arraste ou use as setas para mover a imagem",
+  cropAction: "Recortar",
+  zoom: "Zoom",
+  ohlc: {
+    period: "Período",
+    open: "Abertura",
+    high: "Máxima",
+    low: "Mínima",
+    close: "Fechamento",
+    up: "Alta",
+    down: "Baixa",
+  },
+  flow: { from: "De", to: "Para", value: "Valor" },
+  schedule: { task: "Tarefa", dates: "Período" },
+  uptime: { ok: "Operando", degraded: "Instável", down: "Fora do ar", nodata: "Sem dados" },
+  erase: "Apagar",
+  onThisPage: "Nesta página",
+  flipCard: "Virar cartão",
+  ofPrevious: (p) => `${p} da etapa anterior`,
+  approval: {
+    allow: "Permitir",
+    always: "Sempre permitir",
+    deny: "Negar",
+    result: { allow: "Permitido", always: "Sempre permitido", deny: "Negado" },
+  },
+  tokensUsed: (u, l, p) => `${u} de ${l} tokens (${p})`,
+  sourceNumber: (n) => `Fonte ${n}`,
+  queued: (n) => `Na fila: ${n}`,
 };
 
 export const en: SonidoMessages = {
@@ -939,6 +1031,51 @@ export const en: SonidoMessages = {
   ratedOutOf: (n) => `Rated ${n} out of 5`,
   verifiedCustomer: "Verified customer",
   noTestimonials: "No testimonials yet.",
+  holdHint: "Hold to confirm",
+  holdAgain: "Click again to confirm",
+  pauseMotion: "Pause motion",
+  compareSlider: "Divider position between before and after",
+  attachFile: "Attach file",
+  sendMessage: "Send message",
+  stopResponse: "Stop response",
+  signatureEmpty: "empty",
+  signatureFilled: "signed",
+  signatureTyped: "Or type your name",
+  showPassword: "Show password",
+  passwordStrength: (level) =>
+    ["Type a password", "Weak password", "Fair password", "Good password", "Strong password"][level] ?? "",
+  ruleLength: "8 characters or more",
+  ruleCase: "Upper and lower case letters",
+  ruleNumber: "One number",
+  ruleSymbol: "One symbol",
+  ruleMet: "met",
+  ruleMissing: "missing",
+  dateParts: { day: "Day", month: "Month", year: "Year" },
+  globeHint: "Drag or use the arrow keys to rotate",
+  timeUnits: { days: "days", hours: "hours", minutes: "min", seconds: "sec" },
+  formats: { bold: "Bold", italic: "Italic", heading: "Heading", list: "List", link: "Link", code: "Code" },
+  preview: "Preview",
+  moveTo: "Move to",
+  cropHint: "Crop area: drag or use the arrow keys to move the image",
+  cropAction: "Crop",
+  zoom: "Zoom",
+  ohlc: { period: "Period", open: "Open", high: "High", low: "Low", close: "Close", up: "Up", down: "Down" },
+  flow: { from: "From", to: "To", value: "Value" },
+  schedule: { task: "Task", dates: "Dates" },
+  uptime: { ok: "Operational", degraded: "Degraded", down: "Down", nodata: "No data" },
+  erase: "Delete",
+  onThisPage: "On this page",
+  flipCard: "Flip card",
+  ofPrevious: (p) => `${p} of previous step`,
+  approval: {
+    allow: "Allow",
+    always: "Always allow",
+    deny: "Deny",
+    result: { allow: "Allowed", always: "Always allowed", deny: "Denied" },
+  },
+  tokensUsed: (u, l, p) => `${u} of ${l} tokens (${p})`,
+  sourceNumber: (n) => `Source ${n}`,
+  queued: (n) => `Queued: ${n}`,
 };
 
 export const es: SonidoMessages = {
@@ -1244,4 +1381,59 @@ export const es: SonidoMessages = {
   ratedOutOf: (n) => `Valorado con ${n} de 5`,
   verifiedCustomer: "Cliente verificado",
   noTestimonials: "Aún no hay testimonios.",
+  holdHint: "Mantén pulsado para confirmar",
+  holdAgain: "Haz clic otra vez para confirmar",
+  pauseMotion: "Pausar movimiento",
+  compareSlider: "Posición del divisor entre antes y después",
+  attachFile: "Adjuntar archivo",
+  sendMessage: "Enviar mensaje",
+  stopResponse: "Detener respuesta",
+  signatureEmpty: "vacía",
+  signatureFilled: "firmada",
+  signatureTyped: "O escribe tu nombre",
+  showPassword: "Mostrar contraseña",
+  passwordStrength: (level) =>
+    ["Escribe una contraseña", "Contraseña débil", "Contraseña regular", "Contraseña buena", "Contraseña fuerte"][
+      level
+    ] ?? "",
+  ruleLength: "8 caracteres o más",
+  ruleCase: "Mayúsculas y minúsculas",
+  ruleNumber: "Un número",
+  ruleSymbol: "Un símbolo",
+  ruleMet: "cumplido",
+  ruleMissing: "falta",
+  dateParts: { day: "Día", month: "Mes", year: "Año" },
+  globeHint: "Arrastra o usa las flechas para girar",
+  timeUnits: { days: "días", hours: "horas", minutes: "min", seconds: "seg" },
+  formats: { bold: "Negrita", italic: "Cursiva", heading: "Título", list: "Lista", link: "Enlace", code: "Código" },
+  preview: "Vista previa",
+  moveTo: "Mover a",
+  cropHint: "Área de recorte: arrastra o usa las flechas para mover la imagen",
+  cropAction: "Recortar",
+  zoom: "Zoom",
+  ohlc: {
+    period: "Período",
+    open: "Apertura",
+    high: "Máximo",
+    low: "Mínimo",
+    close: "Cierre",
+    up: "Alza",
+    down: "Baja",
+  },
+  flow: { from: "De", to: "A", value: "Valor" },
+  schedule: { task: "Tarea", dates: "Período" },
+  uptime: { ok: "Operativo", degraded: "Inestable", down: "Caído", nodata: "Sin datos" },
+  erase: "Borrar",
+  onThisPage: "En esta página",
+  flipCard: "Voltear tarjeta",
+  ofPrevious: (p) => `${p} del paso anterior`,
+  approval: {
+    allow: "Permitir",
+    always: "Permitir siempre",
+    deny: "Denegar",
+    result: { allow: "Permitido", always: "Siempre permitido", deny: "Denegado" },
+  },
+  tokensUsed: (u, l, p) => `${u} de ${l} tokens (${p})`,
+  sourceNumber: (n) => `Fuente ${n}`,
+  queued: (n) => `En cola: ${n}`,
 };

@@ -1,0 +1,54 @@
+.sn-spotlight {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: var(--sn-space-5);
+  border: 1px solid var(--sn-color-border-soft);
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface);
+}
+.sn-spotlight::before,
+.sn-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--sn-dur-slow) var(--sn-ease);
+}
+.sn-spotlight::before {
+  z-index: -1;
+  background: radial-gradient(
+    var(--sn-spot-radius) circle at var(--sn-spot-x, 50%) var(--sn-spot-y, 0),
+    color-mix(in oklab, var(--sn-spot-color) 14%, transparent),
+    transparent 70%
+  );
+}
+/* Só a moldura de 1px: duas máscaras iguais, subtraindo o miolo. */
+.sn-spotlight::after {
+  padding: 1px;
+  background: radial-gradient(
+    var(--sn-spot-radius) circle at var(--sn-spot-x, 50%) var(--sn-spot-y, 0),
+    var(--sn-spot-color),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  mask-composite: exclude;
+}
+@media (hover: hover) {
+  .sn-spotlight:hover::before,
+  .sn-spotlight:hover::after {
+    opacity: 1;
+  }
+}
+.sn-spotlight:focus-within::after {
+  opacity: 1;
+}
