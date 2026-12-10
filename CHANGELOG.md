@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.11.0](https://github.com/juninmd/sonido/compare/v3.10.0...v3.11.0) (2026-12-10)
+
+
+### Features
+
+* **skiplink:** componente de pular para o conteudo e AppShell usando ele ([#188](https://github.com/juninmd/sonido/issues/188)) ([5ddf996](https://github.com/juninmd/sonido/commit/5ddf996b153563572be70d4dcde69df8afc28cfc))
+
 # [3.10.0](https://github.com/juninmd/sonido/compare/v3.9.1...v3.10.0) (2026-12-10)
 
 
