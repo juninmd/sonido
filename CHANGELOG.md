@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.2.0](https://github.com/juninmd/sonido/compare/v3.1.2...v3.2.0) (2026-12-10)
+
+
+### Features
+
+* **print:** folha de impressão legível nos 8 temas ([#177](https://github.com/juninmd/sonido/issues/177)) ([4e4f4df](https://github.com/juninmd/sonido/commit/4e4f4dfc0c7c8837fab64ed2e65b6b99b928ca6c))
+
 ## [3.1.2](https://github.com/juninmd/sonido/compare/v3.1.1...v3.1.2) (2026-12-10)
 
 
