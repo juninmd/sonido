@@ -1,0 +1,79 @@
+# Sonido x top 10 do ecossistema React
+
+Medido em 2026-12-10. Downloads: API pública do npm (última semana). Estrelas/forks: API do GitHub. Bundle: Bundlephobia (entrada principal do pacote, gzip, sem tree-shaking de uso). Contagens de componentes dos concorrentes não são comparáveis entre si (cada um conta de um jeito), então a comparação de cobertura é por capacidade, não por número.
+
+O comparativo anterior, só contra o shadcn/ui, está em [comparativo-shadcn.md](comparativo-shadcn.md).
+
+## O ranking (downloads na última semana)
+
+|   # | Pacote                  | Downloads/sem | ★ GitHub | Modelo                      |
+| --: | ----------------------- | ------------: | -------: | --------------------------- |
+|   1 | `radix-ui`              |       30,3 mi | 19,8 mil | Primitivos headless         |
+|   2 | `shadcn` (CLI)          |       18,9 mi |  130 mil | Copiar código (sobre Radix) |
+|   3 | `@mui/material`         |       16,1 mi |   99 mil | Design system completo      |
+|   4 | `react-aria-components` |        9,2 mi |   16 mil | Primitivos + hooks (Adobe)  |
+|   5 | `bootstrap`             |        8,6 mi |  175 mil | Framework CSS               |
+|   6 | `antd`                  |        5,9 mi |  101 mil | Design system enterprise    |
+|   7 | `@mantine/core`         |        4,3 mi |   32 mil | Design system completo      |
+|   8 | `@chakra-ui/react`      |        2,5 mi |        — | Design system completo      |
+|   9 | `react-bootstrap`       |        1,8 mi |   23 mil | Bootstrap em React          |
+|  10 | `@heroui/react`         |        1,2 mi |   31 mil | Design system (Tailwind)    |
+|   — | `@juninmd/sonido`       |      17,2 mil |        1 | Design system completo      |
+
+Logo abaixo do top 10: Fluent UI (`@fluentui/react-components`, 736 mil/sem, 313 kB gzip, 62 deps), Polaris (486 mil), Tamagui (369 mil, RN+web), Carbon (220 mil), Primer (80 mil). O `shadcn` aqui é o download da CLI: os componentes são copiados para o projeto, então download de pacote não mede uso de componente.
+
+## Capacidade comparada
+
+● completo · ◐ básico/parcial · ○ não tem · — não se aplica ao modelo
+
+| Capacidade                           |       Sonido        |       MUI       |        AntD         |    Mantine     |     Chakra     |         Radix         |   React Aria   |    HeroUI     |    shadcn    |       Bootstrap*        |
+| ------------------------------------ | :-----------------: | :-------------: | :-----------------: | :------------: | :------------: | :-------------------: | :------------: | :-----------: | :----------: | :---------------------: |
+| Componentes visuais prontos          |          ●          |        ●        |          ●          |       ●        |       ●        |           ○           |       ◐        |       ●       |      ●       |            ●            |
+| Primitivos acessíveis (foco/teclado) |          ●          |        ●        |          ◐          |       ●        |       ●        |           ●           |       ●        |       ●       |  ● (Radix)   |            ○            |
+| Temas / tokens                       |      ● 8 temas      |    ● objeto     |      ● tokens       |   ● CSS vars   |    ● tokens    |           ○           |  ○ (Spectrum)  |  ● Tailwind   |  ● CSS vars  |            ◐            |
+| Dark mode pronto                     |          ●          |        ●        |          ●          |       ●        |       ●        |           ○           |       ◐        |       ●       |      ●       |            ●            |
+| i18n de textos internos              |     ◐ pt/en/es      |     ◐ packs     |        ● 50+        |       ○        |       ○        |           —           |     ● 40+      |       ○       |      ○       |            ○            |
+| RTL                                  |      ● lógicas      |        ●        |          ●          |       ●        |       ●        |        ◐ (dir)        |       ●        |       ●       |      ◐       |      ● (build RTL)      |
+| Tabela avançada                      |          ◐          |   ◐ (X pago)    |          ●          |       ◐        |       ◐        |           ○           |   ◐ (hooks)    |       ●       |      ◐       |            ○            |
+| Form: motor de validação/estado      |          ○          |        ○        |          ●          |  ◐ (form lib)  |       ○        |           ○           |   ◐ (hooks)    |       ○       |  ◐ (recipe)  |            ○            |
+| Date picker com range                |          ○          |      ◐ (X)      |          ●          |       ●        |       ○        |           ○           |   ● (hooks)    |       ●       |  ◐ (recipe)  |            ○            |
+| Charts                               |          ●          |      ◐ (X)      | ◐ (pacote separado) |       ●        |       ○        |           ○           |       ○        |       ○       | ◐ (Recharts) |            ○            |
+| Rich text editor                     |          ○          |        ○        |          ○          |   ● (TipTap)   |       ○        |           ○           |       ○        |       ○       |      ○       |            ○            |
+| Tokens p/ Figma e Tailwind           |       ● DTCG        |   ◐ Figma kit   |          ●          |       ◐        |       ●        |           ○           |       ○        |       ◐       |  ● CSS vars  |            ○            |
+| CLI / gerador de projeto             |  ● create/add/lint  |        ○        |          ○          |       ○        |       ○        |           ○           |       ○        |       ○       |    ● add     |            ○            |
+| MCP / superfície p/ agentes IA       | ● registry+mcp+llms |        ○        |          ○          |       ○        |       ○        |           ○           |       ○        |       ○       |    ◐ MCP     |            ○            |
+| Bundle gzip (pacote inteiro)         | **125 kB, 0 deps**  | 160 kB, 12 deps |   451 kB, 48 deps   | 200 kB, 5 deps | 323 kB, 7 deps | 74 kB, 55 deps (meta) | 277 kB, 8 deps | 72 kB, 3 deps | — (copiado)  | 38 kB (react-bootstrap) |
+
+\* Bootstrap é framework CSS; `react-bootstrap` é o wrapper React. Contado como referência de ecossistema.
+
+## Onde o Sonido já é bom o bastante
+
+- **Zero dependências** (peer só React) e pacote inteiro de 125 kB gzip, menor que MUI (160), Mantine (200), AntD (451) e Chakra (323) — e com tree-shaking medido pelo próprio `npm run size`: importar só o Button custa 5,5 kB gzip de JS + 8,3 kB de CSS (base com os 8 temas). Nenhum concorrente publica esse orçamento em CI.
+- **8 temas completos** com tokens DTCG estritos (`tokens.dtcg.json`), saída para Tailwind v4 e CSS por componente; ninguém do top 10 entrega os três juntos.
+- **Acessibilidade verificada, não declarada**: relatório axe WCAG 2.2 AA nos 8 temas (`docs/a11y.md`), teclado medido contra Radix no comparativo anterior (50/51 comportamentos). Radix e React Aria são a referência mundial da área; o Sonido passou perto neles nos padrões medidos.
+- **Blocos de tela + CLI** (`create`, `add`, `lint` de regras de UI): só o shadcn tem modelo equivalente, e o Sonido ainda publica o pacote com versionamento semântico por cima.
+- **Superfície para agentes de IA**: servidor MCP, `registry.json`, `llms.txt` e lint de UI embutidos. É a frente em que o Sonido está à frente do top 10 (o shadcn tem MCP de busca de componentes; os demais, não).
+- **Cobertura de componentes**: 187 pastas (inclui gráficos, mídia, Pix/BCB e blocos), mais que os catálogos típicos de MUI/Mantine/AntD quando contados como pacotes inteiros; e 390 exports no barrel.
+
+## Onde o Sonido perde (e o que fechar)
+
+### P0 — adoção (o gap que pesa)
+
+17 mil downloads/semana contra milhões; 1 estrela. Não é defeito de código, é de distribuição: sem site de documentação versionado em inglês, sem pacote de ícones, sem exemplos de integração (react-hook-form, frameworks), a curva de adoção não anda. "Bom o bastante" tecnicamente já é; em comunidade, não.
+
+### P1 — profundidade enterprise
+
+- **Tabela**: ordenação/seleção/sticky-header/carregando/erro existem, mas sem paginação/filtro/virtualização embutidos (existem `Pagination` e `VirtualList` separados para montar). AntD e MUI X ganham aqui; HeroUI tem tabela completa no pacote aberto.
+- **Date range**: `DatePicker` é de data única. AntD, Mantine e HeroUI entregam range; é o pedido mais barato de fechar.
+- **Form**: sem motor de estado/validação (o AntD tem; Mantine tem lib própria). O caminho do Sonido é composição manual + `Field`/`Form` básicos.
+
+### P2 — ecossistema e polimento
+
+- **i18n**: 3 locales (pt/en/es) contra 50+ do AntD e 40+ do React Aria. O mecanismo de override parcial existe (`messages` no provider); faltam pacotes de tradução e docs.
+- **Ícones**: não há pacote de ícones; cada bloco traz os seus em `blocks/icons`.
+- **Documentação**: Storybook é bom para o registry, mas MUI/AntD/Mantine têm docs com busca, API versionada e guias de migração. Sem isso, comparação de DX perde.
+- **Mobile/SSR**: sem React Native (Tamagui) e sem suíte de hidratação SSR dedicada; o pacote é `"use client"` no entry, o que cobre RSC mas não substitui teste de hidratação.
+
+## Veredito
+
+Em capacidade de produto, o Sonido está no pelotão do top 10 no que importa para apps web comuns: componentes, temas/tokens, acessibilidade medida, bundle sem dependências e DX para agentes. Em profundidade enterprise (tabela/formulário/data-range) está um degrau atrás de AntD/MUI X, e em adoção está ordens de magnitude atrás de todos. O caminho mais curto para "bom o bastante" em comunidade é P0 (distribuição/docs/ícones) + os dois P1 baratos (date range e paginação/virtualização guiadas na DataTable), sem tentar vencer o AntD no terreno dele.
