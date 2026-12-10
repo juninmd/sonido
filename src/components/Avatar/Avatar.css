@@ -12,9 +12,10 @@
   place-items: center;
   overflow: hidden;
   border-radius: 50%;
-  /* Fundo sempre escuro (30% de luz), então o texto é branco em qualquer tema, sem depender do on-accent. */
+  /* Fundo sempre escuro (30% de luz): o pior matiz (60) ainda dá 4,99:1 com branco (WCAG 1.4.3),
+   * então o texto usa on-media (branco nos 8 temas), sem depender do on-accent. */
   background: hsl(var(--sn-av-h) 50% 30%);
-  color: #fff;
+  color: var(--sn-color-on-media);
   font: 700 max(var(--sn-text-xs), calc(var(--sn-av-size) * 0.38)) / 1 var(--sn-font-display);
   letter-spacing: -0.02em;
 }
