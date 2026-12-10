@@ -578,19 +578,4 @@ h1.sn-blk-h {
 .sn-sidebar--collapsed .sn-blk-shell-initial + .sn-blk-shell-name {
   display: none;
 }
-.sn-blk-skip {
-  position: fixed;
-  inset-block-start: var(--sn-space-2);
-  inset-inline-start: var(--sn-space-2);
-  z-index: var(--sn-z-top);
-  padding: var(--sn-space-2) var(--sn-space-3);
-  border-radius: var(--sn-radius-control);
-  background: var(--sn-color-surface);
-  color: var(--sn-color-text);
-  transform: translateY(-200%);
-}
-.sn-blk-skip:focus-visible {
-  transform: none;
-  outline: none;
-  box-shadow: var(--sn-ring);
-}
+/* O link "pular para o conteúdo" é o componente SkipLink do pacote (sn-skip-link). */

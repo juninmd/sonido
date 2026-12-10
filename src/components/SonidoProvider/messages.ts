@@ -38,6 +38,8 @@ export interface SonidoMessages {
   live: string;
   stopped: string;
   mainNavigation: string;
+  /** Texto padrão do SkipLink quando nenhum filho é passado. */
+  skipToContent: string;
   legend: string;
   menu: string;
   hourlyForecast: string;
@@ -367,6 +369,7 @@ export const ptBR: SonidoMessages = {
   live: "Ao vivo",
   stopped: "Parado",
   mainNavigation: "Navegação principal",
+  skipToContent: "Pular para o conteúdo",
   legend: "Legenda",
   menu: "Menu",
   hourlyForecast: "Previsão por hora",
@@ -671,6 +674,7 @@ export const en: SonidoMessages = {
   live: "Live",
   stopped: "Stopped",
   mainNavigation: "Main navigation",
+  skipToContent: "Skip to content",
   legend: "Legend",
   menu: "Menu",
   hourlyForecast: "Hourly forecast",
@@ -975,6 +979,7 @@ export const es: SonidoMessages = {
   live: "En vivo",
   stopped: "Detenido",
   mainNavigation: "Navegación principal",
+  skipToContent: "Saltar al contenido",
   legend: "Leyenda",
   menu: "Menú",
   hourlyForecast: "Pronóstico por hora",

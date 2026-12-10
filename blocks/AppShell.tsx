@@ -1,4 +1,4 @@
-import { Sidebar, SidebarProvider, useSidebar } from "@juninmd/sonido";
+import { Sidebar, SidebarProvider, SkipLink, useSidebar } from "@juninmd/sonido";
 import { type MouseEvent, type ReactNode, useEffect, useState } from "react";
 import "./blocks.css";
 
@@ -88,9 +88,7 @@ export function AppShell({
 
   return (
     <div className="sn-blk sn-blk-shell">
-      <a className="sn-blk-skip" href="#conteudo">
-        Pular para o conteúdo
-      </a>
+      <SkipLink href="#conteudo" />
       <SidebarProvider breakpoint={drawerBelow} collapsed={collapsed} onCollapsedChange={setCollapsed}>
         <Sidebar label="Navegação principal">
           <Sidebar.Header>
