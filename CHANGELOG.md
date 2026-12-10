@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [3.13.1](https://github.com/juninmd/sonido/compare/v3.13.0...v3.13.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** zod 4 e glob corrigido na documentacao ([#193](https://github.com/juninmd/sonido/issues/193)) ([4c9b1d4](https://github.com/juninmd/sonido/commit/4c9b1d4b8438d089fa02b0c9d0ae754d8664aed8))
+
 # [3.13.0](https://github.com/juninmd/sonido/compare/v3.12.0...v3.13.0) (2026-12-10)
 
 
