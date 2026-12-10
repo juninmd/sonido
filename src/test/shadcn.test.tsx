@@ -333,7 +333,7 @@ describe("gráficos", () => {
 describe("Form com zod", () => {
   const schema = z.object({
     nome: z.string().min(3, "O nome precisa de pelo menos 3 letras"),
-    termos: z.literal(true, { errorMap: () => ({ message: "Aceite os termos" }) }),
+    termos: z.literal(true, { error: "Aceite os termos" }),
   });
   function Cadastro({ onSubmit }: { onSubmit: (d: unknown) => void }) {
     const form = useForm({ schema, defaultValues: { nome: "", termos: false } });

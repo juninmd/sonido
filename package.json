@@ -143,11 +143,16 @@
     "typescript": "^5.9.3",
     "vite": "^8.3.8",
     "vitest": "^5.1.1",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "author": "juninmd",
   "bin": {
     "sonido": "./cli/sonido.mjs",
     "sonido-mcp": "./mcp/server.mjs"
+  },
+  "overrides": {
+    "@joshwooding/vite-plugin-react-docgen-typescript": {
+      "glob": "^14.0.6"
+    }
   }
 }

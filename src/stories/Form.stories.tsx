@@ -7,7 +7,7 @@ const code = `const cadastro = z.object({
   email: z.string().email("Digite um e-mail válido, como voce@exemplo.com"),
   cpf: z.string().refine(isValidCpf, "CPF inválido. Confira os 11 dígitos"),
   plano: z.enum(["livre", "pro", "time"]),
-  termos: z.literal(true, { errorMap: () => ({ message: "Aceite os termos para continuar" }) }),
+  termos: z.literal(true, { error: "Aceite os termos para continuar" }),
 });
 
 function Demo() {
