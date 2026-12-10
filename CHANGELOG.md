@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.12.0](https://github.com/juninmd/sonido/compare/v3.11.0...v3.12.0) (2026-12-10)
+
+
+### Features
+
+* **forms:** tipo do campo deriva teclado virtual e autocomplete ([#189](https://github.com/juninmd/sonido/issues/189)) ([8894902](https://github.com/juninmd/sonido/commit/88949021f954bab748f6ef7d2c75a1e0660e819f))
+
 # [3.11.0](https://github.com/juninmd/sonido/compare/v3.10.0...v3.11.0) (2026-12-10)
 
 
