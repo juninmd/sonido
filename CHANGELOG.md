@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.10.0](https://github.com/juninmd/sonido/compare/v3.9.1...v3.10.0) (2026-12-10)
+
+
+### Features
+
+* **css:** scrollbar-gutter estavel nas regioes rolaveis ([#187](https://github.com/juninmd/sonido/issues/187)) ([5ea1d3f](https://github.com/juninmd/sonido/commit/5ea1d3f24baee00c0ea57ef93c8ea0006e8ca1ab))
+
 ## [3.9.1](https://github.com/juninmd/sonido/compare/v3.9.0...v3.9.1) (2026-12-10)
 
 
