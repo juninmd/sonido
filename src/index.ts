@@ -135,6 +135,7 @@ export * from "./components/SettingRow";
 export * from "./components/Sheet";
 export * from "./components/Sidebar";
 export * from "./components/Skeleton";
+export * from "./components/SkipLink";
 export * from "./components/Slider";
 export * from "./components/SmartRecommendation";
 export * from "./components/SonidoProvider";

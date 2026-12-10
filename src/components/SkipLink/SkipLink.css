@@ -1,0 +1,21 @@
+/* Selo fixo fora da tela (translateY -200%); ao focar, desliza para o canto com o anel do DS.
+ * Fixo de propósito: diferente do VisuallyHidden focusable em fluxo, aparecer não empurra o layout. */
+.sn-skip-link {
+  position: fixed;
+  inset-block-start: var(--sn-space-2);
+  inset-inline-start: var(--sn-space-2);
+  z-index: var(--sn-z-top);
+  padding: var(--sn-space-2) var(--sn-space-3);
+  border-radius: var(--sn-radius-control);
+  background: var(--sn-color-surface);
+  color: var(--sn-color-text);
+  font: 600 var(--sn-text-sm) / 1.3 var(--sn-font);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.sn-skip-link:focus-visible {
+  transform: none;
+  /* sonido-lint-ignore: o anel aqui é o box-shadow --sn-ring, mais visível que o outline padrão */
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
