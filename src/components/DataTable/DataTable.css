@@ -18,6 +18,13 @@
   outline: none;
   box-shadow: var(--sn-ring);
 }
+/* Cabeçalho fixo (stickyHeader): os th já são sticky; aqui a região ganha altura própria
+ * para rolar por dentro e o scroll-padding reserva a altura do cabeçalho, senão o item
+ * focado pelo teclado para sob ele (WCAG 2.4.11 dentro da região). */
+.sn-table-wrap--sticky {
+  max-height: var(--sn-table-max-h, min(70vh, 560px));
+  scroll-padding-top: calc(var(--sn-space-6) + var(--sn-space-2));
+}
 .sn-table {
   width: 100%;
   border-collapse: collapse;
