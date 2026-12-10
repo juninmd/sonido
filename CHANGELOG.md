@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.7.0](https://github.com/juninmd/sonido/compare/v3.6.0...v3.7.0) (2026-12-10)
+
+
+### Features
+
+* **css:** cinco componentes respondem ao container, nao a janela ([#183](https://github.com/juninmd/sonido/issues/183)) ([c03c190](https://github.com/juninmd/sonido/commit/c03c190fc846f3d941b4ff61e9f819e6227b24ec))
+
 # [3.6.0](https://github.com/juninmd/sonido/compare/v3.5.0...v3.6.0) (2026-12-10)
 
 
