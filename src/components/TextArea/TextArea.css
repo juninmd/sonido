@@ -12,6 +12,17 @@ textarea.sn-textarea__control {
   field-sizing: fixed;
   min-height: 0;
 }
+/* Com field-sizing (Baseline 2026), o navegador cresce o campo sozinho até o teto de linhas
+ * (`--sn-ta-min`/`--sn-ta-max` vêm das props minRows/maxRows/expandido) e o JS nem mede.
+ * Sem suporte, o componente segue com a altura em px medida como antes. `rows` é ignorado
+ * neste modo (MDN), por isso o piso/teto vão em unidades lh da própria linha do campo. */
+@supports (field-sizing: content) {
+  textarea.sn-textarea__control {
+    field-sizing: content;
+    min-height: calc(var(--sn-ta-min, 3) * 1lh + var(--sn-space-2-5) * 2);
+    max-height: calc(var(--sn-ta-max, 10) * 1lh + var(--sn-space-2-5) * 2);
+  }
+}
 .sn-textarea__control {
   resize: none;
   overflow-y: auto;

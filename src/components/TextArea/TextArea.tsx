@@ -1,5 +1,6 @@
 import {
   type ChangeEvent,
+  type CSSProperties,
   type KeyboardEvent,
   type ReactNode,
   type TextareaHTMLAttributes,
@@ -43,6 +44,11 @@ export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
   controlClassName?: string;
 }
 
+/** O navegador cresce o textarea sozinho onde há `field-sizing: content` (Baseline 2026). */
+function supportsFieldSizing(): boolean {
+  return typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("field-sizing: content");
+}
+
 /** Área de texto multilinha: cresce com o texto até `maxRows`, com contador, expandir e atalho de envio. */
 export function TextArea({
   label,
@@ -69,6 +75,7 @@ export function TextArea({
   maxLength,
   "aria-describedby": ariaDescribedBy,
   "aria-invalid": ariaInvalid,
+  style: styleProp,
   ...rest
 }: TextAreaProps) {
   const autoId = useId();
@@ -85,6 +92,11 @@ export function TextArea({
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Com field-sizing o CSS cuida da altura (min/max em lh, ver TextArea.css): nada a medir.
+    if (supportsFieldSizing()) {
+      el.style.height = "";
+      return;
+    }
     el.style.height = "auto";
     const cs = getComputedStyle(el);
     const lh = Number.parseFloat(cs.lineHeight) || 21;
@@ -125,6 +137,13 @@ export function TextArea({
       <div className="sn-textarea__box">
         <textarea
           {...rest}
+          style={
+            {
+              ...styleProp,
+              "--sn-ta-min": minRows,
+              "--sn-ta-max": expanded ? expandedRows : maxRows,
+            } as CSSProperties
+          }
           ref={ref}
           id={id}
           rows={rows ?? minRows}
