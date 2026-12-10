@@ -1,4 +1,4 @@
-import { type HTMLAttributes, type ReactNode, useMemo, useState } from "react";
+import { type CSSProperties, type HTMLAttributes, type ReactNode, useMemo, useState } from "react";
 import { cx } from "../../utils/cx";
 import { DataState } from "../DataState/DataState";
 import { useSonido } from "../SonidoProvider";
@@ -42,6 +42,10 @@ export interface DataTableProps<T> extends Omit<HTMLAttributes<HTMLElement>, "cl
   onSelectedChange?: (keys: Set<string>) => void;
   /** Nome da linha para o leitor de tela no checkbox ("Selecionar Button"). Padrão: a chave. */
   rowName?: (row: T) => string;
+  /** Cabeçalho fixo: a região rola por dentro com o cabeçalho preso no topo (o `th` já era sticky; faltava limitar a região). */
+  stickyHeader?: boolean;
+  /** Altura da região rolável com `stickyHeader` (qualquer comprimento CSS). Padrão: `min(70vh, 560px)`. */
+  maxHeight?: string;
 }
 
 export interface DataTableSort {
@@ -51,7 +55,7 @@ export interface DataTableSort {
 
 type Dir = "ascending" | "descending";
 
-/** Tabela com cabeçalho fixo e ordenação por coluna (`aria-sort`). */
+/** Tabela com ordenação por coluna (`aria-sort`) e cabeçalho fixo opcional (`stickyHeader`). */
 export function DataTable<T>({
   label,
   columns,
@@ -70,6 +74,9 @@ export function DataTable<T>({
   selected,
   onSelectedChange,
   rowName,
+  stickyHeader,
+  maxHeight,
+  style: styleProp,
   ...rest
 }: DataTableProps<T>) {
   const { messages } = useSonido();
@@ -120,7 +127,8 @@ export function DataTable<T>({
     <div
       data-slot="data-table"
       {...rest}
-      className={cx("sn-table-wrap", className)}
+      style={stickyHeader && maxHeight ? ({ ...styleProp, "--sn-table-max-h": maxHeight } as CSSProperties) : styleProp}
+      className={cx("sn-table-wrap", stickyHeader && "sn-table-wrap--sticky", className)}
       role="region"
       aria-label={label}
       // biome-ignore lint/a11y/noNoninteractiveTabindex: região rolável precisa de foco para rolar com o teclado (WCAG 2.1.1)
