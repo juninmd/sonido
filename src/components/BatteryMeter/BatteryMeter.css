@@ -56,3 +56,10 @@
     animation: sn-m-blink 1.6s ease-in-out infinite;
   }
 }
+/* Forced colors: a casca já ganha contorno do sistema, mas o preenchimento vira Canvas e a
+ * bateria parece vazia. Highlight separa o nível do fundo. */
+@media (forced-colors: active) {
+  .sn-battery__fill {
+    background: Highlight;
+  }
+}

@@ -60,3 +60,10 @@
     animation: none;
   }
 }
+/* Forced colors: background-image vira none e o esqueleto some de vez (só o aria-busy sobra).
+ * O contorno em GrayText desenha as formas que o gradiente pintava. */
+@media (forced-colors: active) {
+  .sn-shimmer {
+    border: 1px solid GrayText;
+  }
+}

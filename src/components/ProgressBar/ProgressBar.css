@@ -68,3 +68,13 @@
     transform: translateX(250%);
   }
 }
+/* Forced colors: trilho e barra viram Canvas e a barra de progresso some inteira. A volta é
+ * a combinação clássica: contorno no trilho e Highlight (cor de seleção) no preenchimento. */
+@media (forced-colors: active) {
+  .sn-progress__track {
+    border: 1px solid CanvasText;
+  }
+  .sn-progress__bar {
+    background: Highlight;
+  }
+}

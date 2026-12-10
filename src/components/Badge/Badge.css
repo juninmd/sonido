@@ -115,3 +115,10 @@
   width: 100%;
   height: 100%;
 }
+/* Forced colors: o fundo sólido vira Canvas e o selo perde o contorno; o texto continua, mas
+ * a fronteira do chip some. O soft já tem borda (forçada para CanvasText) e dispensa. */
+@media (forced-colors: active) {
+  .sn-badge--solid {
+    border: 1px solid CanvasText;
+  }
+}
