@@ -52,8 +52,16 @@ export function ActivityCard({
           {leading != null && <div className="sn-activity__leading">{leading}</div>}
           {(title != null || subtitle != null) && (
             <div className="sn-activity__text">
-              {title != null && <div className="sn-activity__title">{title}</div>}
-              {subtitle != null && <div className="sn-activity__subtitle">{subtitle}</div>}
+              {title != null && (
+                <div className="sn-activity__title" title={typeof title === "string" ? title : undefined}>
+                  {title}
+                </div>
+              )}
+              {subtitle != null && (
+                <div className="sn-activity__subtitle" title={typeof subtitle === "string" ? subtitle : undefined}>
+                  {subtitle}
+                </div>
+              )}
             </div>
           )}
           {trailing != null && <div className="sn-activity__trailing">{trailing}</div>}

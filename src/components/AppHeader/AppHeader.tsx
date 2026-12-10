@@ -61,7 +61,7 @@ export function AppHeader({
       )}
     >
       <header className="sn-appheader__bar">
-        <a className="sn-appheader__brand" href={brandHref}>
+        <a className="sn-appheader__brand" href={brandHref} title={typeof brand === "string" ? brand : undefined}>
           {brandIcon != null && <span className="sn-appheader__icon">{brandIcon}</span>}
           <span className="sn-appheader__word">{brand}</span>
         </a>

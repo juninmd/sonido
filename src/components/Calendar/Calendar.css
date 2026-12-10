@@ -44,9 +44,10 @@
   padding: 0;
 }
 .sn-calendar__day {
-  /* Encolhe com a tela: os 7 dias cabem num Card em 320px. */
+  /* Encolhe com a tela: os 7 dias cabem num Card em 320px. min-height (não height) para o
+   * número não clipar quando o usuário aumenta o espaçamento de linha (WCAG 1.4.12). */
   width: clamp(30px, 9.5vw, 44px);
-  height: clamp(30px, 9.5vw, 44px);
+  min-height: clamp(30px, 9.5vw, 44px);
   border: 0;
   border-radius: var(--sn-radius-sm);
   background: transparent;

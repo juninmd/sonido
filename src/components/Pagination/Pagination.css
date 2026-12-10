@@ -8,7 +8,9 @@
   display: grid;
   place-items: center;
   min-width: 36px;
-  height: 36px;
+  /* min-height, não height: com o espaçamento de texto do usuário (WCAG 1.4.12) a linha
+   * cresce e o botão acompanha em vez de clipar o número. */
+  min-height: 36px;
   padding: 0 var(--sn-space-2);
   border: 1px solid transparent;
   border-radius: var(--sn-radius-control);
