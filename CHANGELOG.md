@@ -2,6 +2,14 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.14.0](https://github.com/juninmd/sonido/compare/v3.13.1...v3.14.0) (2026-12-10)
+
+
+### Features
+
+* material de vidro nas pecas novas ([86972ea](https://github.com/juninmd/sonido/commit/86972eaa0cf3b1ea5f1a7d08919d1b3222d98e73))
+* vidro liquido, pecas de trabalho e correcoes de homologacao ([7ebf188](https://github.com/juninmd/sonido/commit/7ebf18833d8304d477b5a326ac12c6b7ad2fb743))
+
 ## [3.13.1](https://github.com/juninmd/sonido/compare/v3.13.0...v3.13.1) (2026-12-10)
 
 
