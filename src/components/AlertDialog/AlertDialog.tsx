@@ -105,10 +105,12 @@ export function AlertDialogContent({ className, children, ...rest }: AlertDialog
       role="alertdialog"
       aria-labelledby={c.titleId}
       aria-describedby={c.descId}
+      closedby="closerequest"
       onCancel={(e) => {
         e.preventDefault();
         c.setOpen(false);
       }}
+      onClose={() => c.setOpen(false)}
     >
       <div className="sn-dialog__panel">{children}</div>
     </dialog>

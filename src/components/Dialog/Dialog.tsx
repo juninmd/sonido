@@ -91,10 +91,12 @@ function DialogClassic({
       className={cx("sn-dialog", `sn-dialog--${variant}`, className)}
       aria-labelledby={titleId}
       aria-describedby={description ? descId : undefined}
+      closedby="any"
       onCancel={(e) => {
         e.preventDefault();
         setOpen(false);
       }}
+      onClose={() => setOpen(false)}
       onClick={(e) => {
         if (e.target === e.currentTarget) setOpen(false);
       }}
@@ -245,10 +247,12 @@ function DialogContent({ className, children, showClose = true, ...rest }: Dialo
       className={cx("sn-dialog", `sn-dialog--${c.variant}`, className)}
       aria-labelledby={c.titleId}
       aria-describedby={c.descId}
+      closedby="any"
       onCancel={(e) => {
         e.preventDefault();
         c.setOpen(false);
       }}
+      onClose={() => c.setOpen(false)}
       onClick={(e) => {
         if (e.target === e.currentTarget) c.setOpen(false);
       }}
