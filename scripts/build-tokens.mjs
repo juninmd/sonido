@@ -6,7 +6,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { oklchToHexCss } from "./lib/oklch.mjs";
+import { oklchToHex, oklchToHexCss } from "./lib/oklch.mjs";
 
 /** Lê os tokens de cada tema: { dark: {...todos}, light: {...todos com a troca}, ... }. */
 export function parseThemes(css) {
@@ -65,9 +65,10 @@ export function buildDtcg(themes) {
 
 // ---- Formato estrito do W3C DTCG (Format Module 2025.10) --------------------------------------
 // tokens.json acima segue o dialeto do Tokens Studio (valores como texto CSS). Este segue a
-// especificação estável: cor como objeto sRGB, dimensão e duração como { value, unit }, curva como
-// 4 números, fonte como lista, sombra e gradiente como objetos. O que o formato não descreve
-// (clamp(), ch) fica fora e é listado em $extensions.
+// especificação estável: cor como objeto (oklch preservado, com hex sRGB de fallback), dimensão e
+// duração como { value, unit }, curva como 4 números, fonte como lista, sombra e gradiente como
+// objetos, camadas z como number. O que o formato não descreve (clamp(), ch, color-mix()) fica
+// fora e é listado em $extensions.
 
 const num = (v) => Number.parseFloat(v);
 const hex2 = (n) =>
@@ -75,9 +76,24 @@ const hex2 = (n) =>
     .toString(16)
     .padStart(2, "0");
 
-/** "#7f60ff" | "rgb(1 2 3 / 0.4)" → objeto de cor DTCG, ou null. */
+/** "#7f60ff" | "rgb(1 2 3 / 0.4)" | "oklch(65% 0.2 290 / 0.5)" → objeto de cor DTCG, ou null.
+ * oklch é preservado como oklch (a spec 2025.10 lista o espaço e o campo hex como fallback
+ * oficial): converter para sRGB cliparia os canais fora do gamut, como nos acentos saturados. */
 export function dtcgColor(raw) {
   const v = raw.trim();
+  const round = (x) => Math.round(x * 10000) / 10000;
+  const ok = v.match(/^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+%?))?\s*\)$/);
+  if (ok) {
+    const L = ok[2] ? num(ok[1]) / 100 : num(ok[1]);
+    const C = num(ok[3]);
+    const H = num(ok[4]);
+    const out = { colorSpace: "oklch", components: [round(L), round(C), round(H)], hex: oklchToHex(L, C, H) };
+    if (ok[5]) {
+      const a = ok[5].endsWith("%") ? num(ok[5]) / 100 : num(ok[5]);
+      if (a < 1) out.alpha = round(a);
+    }
+    return out;
+  }
   let rgb;
   let alpha = 1;
   const h = v.match(/^#([0-9a-f]{3,8})$/i)?.[1];
@@ -91,7 +107,6 @@ export function dtcgColor(raw) {
     rgb = [m[1], m[2], m[3]].map((x) => num(x) / 255);
     if (m[4]) alpha = m[4].endsWith("%") ? num(m[4]) / 100 : num(m[4]);
   }
-  const round = (x) => Math.round(x * 10000) / 10000;
   const out = { colorSpace: "srgb", components: rgb.map(round), hex: `#${rgb.map(hex2).join("")}` };
   if (alpha < 1) out.alpha = round(alpha);
   return out;
@@ -197,8 +212,11 @@ export function buildDtcgStrict(themes) {
             $value: gr.stops,
             $extensions: { "io.github.juninmd.sonido": { angle: gr.angle } },
           };
+      } else if (name.startsWith("z-") && /^-?\d+(\.\d+)?$/.test(value)) {
+        // Camadas z são números puros: a spec tem o tipo `number` para isso (eram pulados).
+        token = { $type: "number", $value: num(value) };
       }
-      if (!token?.$value) {
+      if (!token || token.$value === null || token.$value === undefined || token.$value === "") {
         skipped.push(name);
         continue;
       }
@@ -368,10 +386,13 @@ ${perTheme}
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const ROOT = fileURLToPath(new URL("..", import.meta.url));
   const OUT = join(ROOT, "dist");
-  const themes = parseThemes(oklchToHexCss(readFileSync(join(ROOT, "src/tokens/tokens.css"), "utf8")));
+  const rawCss = readFileSync(join(ROOT, "src/tokens/tokens.css"), "utf8");
+  const themes = parseThemes(oklchToHexCss(rawCss));
+  // O estrito lê o CSS cru: dtcgColor preserva oklch em vez de clipar para sRGB.
+  const rawThemes = parseThemes(rawCss);
   mkdirSync(OUT, { recursive: true });
   writeFileSync(join(OUT, "tokens.json"), `${JSON.stringify(buildDtcg(themes), null, 2)}\n`);
-  writeFileSync(join(OUT, "tokens.dtcg.json"), `${JSON.stringify(buildDtcgStrict(themes), null, 2)}\n`);
+  writeFileSync(join(OUT, "tokens.dtcg.json"), `${JSON.stringify(buildDtcgStrict(rawThemes), null, 2)}\n`);
   writeFileSync(join(OUT, "tailwind.css"), buildTailwind(Object.assign({}, ...Object.values(themes))));
   const n = Object.keys(themes.dark).length;
   console.log(
