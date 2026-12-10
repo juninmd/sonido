@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.5.0](https://github.com/juninmd/sonido/compare/v3.4.0...v3.5.0) (2026-12-10)
+
+
+### Features
+
+* **dtcg:** preserva oklch no formato estrito e expoe z-index como number ([#181](https://github.com/juninmd/sonido/issues/181)) ([6d8fb3f](https://github.com/juninmd/sonido/commit/6d8fb3fdd0b4c023cbb3baf24043d4245635ead6))
+
 # [3.4.0](https://github.com/juninmd/sonido/compare/v3.3.1...v3.4.0) (2026-12-10)
 
 
