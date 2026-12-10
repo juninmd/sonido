@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.3.0](https://github.com/juninmd/sonido/compare/v3.2.0...v3.3.0) (2026-12-10)
+
+
+### Features
+
+* **base:** foco nao obscurecido no rodape e toque sem atraso (WCAG 2.4.11) ([#178](https://github.com/juninmd/sonido/issues/178)) ([7f27d57](https://github.com/juninmd/sonido/commit/7f27d576817a0e984b6c99bb8e5ba6a00dc3295a))
+
 # [3.2.0](https://github.com/juninmd/sonido/compare/v3.1.2...v3.2.0) (2026-12-10)
 
 
