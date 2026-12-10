@@ -20,13 +20,16 @@
   width: min(240px, 62%);
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border: 1px solid var(--sn-color-border);
+  border: 1px solid var(--sn-glass-edge);
   border-radius: var(--sn-radius);
-  background: var(--sn-color-surface);
+  background: var(--sn-glass-fill), var(--sn-glass-strong);
   transition:
     transform var(--sn-dur-slow) var(--sn-ease),
     opacity var(--sn-dur-slow) var(--sn-ease);
   user-select: none;
+  box-shadow:
+    inset 0 1px 0 var(--sn-glass-edge),
+    var(--sn-shadow-card);
 }
 .sn-coverflow__nav {
   display: flex;
@@ -43,7 +46,7 @@
   height: var(--sn-hit-min);
   border: 1px solid var(--sn-color-border-control);
   border-radius: 50%;
-  background: var(--sn-color-surface);
+  background: var(--sn-glass-fill), var(--sn-glass);
   color: var(--sn-color-text);
   font-size: var(--sn-text-lg);
   cursor: pointer;

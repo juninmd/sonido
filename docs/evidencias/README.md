@@ -77,6 +77,12 @@ Visão geral: [folha 1](folha-1-escuro.png), [folha 2](folha-2-escuro.png) e [fo
 | [Citation](Citation-dark.png)         | Fonte dentro da resposta     | Trecho aberto                   |
 | [MessageQueue](MessageQueue-dark.png) | Fila de mensagens            | Duas na fila                    |
 
+## Material de vidro
+
+As peças novas usam o mesmo material dos cartões do Sonido (`--sn-card-*` e `--sn-glass-*`): desfoque nos temas `dark` e `glass`, superfície sólida nos claros e sem desfoque com `prefers-reduced-transparency`. Nenhum gradiente, brilho ou cor nova.
+
+Folhas: [glass](vidro-glass.png), [dark](vidro-dark.png), [light](vidro-light.png).
+
 ## QR Code
 
 Conferido com um leitor independente (OpenCV): 141 textos, de 1 a 412 bytes, cobrindo as versões 1 a 15, todos decodificados com o conteúdo original.

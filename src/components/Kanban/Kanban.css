@@ -19,9 +19,11 @@
   align-content: start;
   gap: var(--sn-space-2);
   padding: var(--sn-space-3);
-  border: 1px solid var(--sn-color-border-soft);
+  border: 1px solid var(--sn-card-border);
   border-radius: var(--sn-radius);
-  background: var(--sn-color-surface);
+  background: var(--sn-card-bg);
+  backdrop-filter: var(--sn-card-blur);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-card);
 }
 .sn-kanban__column--over {
   border-color: var(--sn-color-accent);
@@ -48,7 +50,7 @@
   padding: var(--sn-space-3);
   border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius-sm);
-  background: var(--sn-color-surface-2);
+  background: var(--sn-glass-fill), var(--sn-glass);
   color: var(--sn-color-text);
   font-size: var(--sn-text-sm);
   cursor: grab;

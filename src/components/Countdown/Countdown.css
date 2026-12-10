@@ -9,9 +9,11 @@
   justify-items: center;
   min-width: 4.5rem;
   padding: var(--sn-space-2) var(--sn-space-3);
-  border: 1px solid var(--sn-color-border-soft);
+  border: 1px solid var(--sn-card-border);
   border-radius: var(--sn-radius);
-  background: var(--sn-color-surface);
+  background: var(--sn-card-bg);
+  backdrop-filter: var(--sn-card-blur);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-card);
 }
 .sn-countdown__value {
   color: var(--sn-color-text);

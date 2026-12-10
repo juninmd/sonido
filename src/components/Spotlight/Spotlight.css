@@ -4,9 +4,11 @@
   isolation: isolate;
   min-width: 0;
   padding: var(--sn-space-5);
-  border: 1px solid var(--sn-color-border-soft);
+  border: 1px solid var(--sn-card-border);
   border-radius: var(--sn-radius);
-  background: var(--sn-color-surface);
+  background: var(--sn-card-bg);
+  backdrop-filter: var(--sn-card-blur);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-card);
 }
 .sn-spotlight::before,
 .sn-spotlight::after {
