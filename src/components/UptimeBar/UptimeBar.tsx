@@ -36,7 +36,8 @@ export function UptimeBar({ label, days, className, ...rest }: UptimeBarProps) {
       <div className="sn-uptime__bars" aria-hidden="true" onPointerLeave={() => setActive(null)}>
         {days.map((d, i) => (
           <span
-            key={d.label}
+            // biome-ignore lint/suspicious/noArrayIndexKey: posições fixas no tempo
+            key={`${d.label}-${i}`}
             className={`sn-uptime__day sn-uptime__day--${d.status}`}
             onPointerEnter={() => setActive(i)}
           />
@@ -45,8 +46,9 @@ export function UptimeBar({ label, days, className, ...rest }: UptimeBarProps) {
       {bad.length > 0 && (
         // A cor sozinha não conta a história: os dias com problema também vêm em texto.
         <ul className="sn-visually-hidden">
-          {bad.map((d) => (
-            <li key={d.label}>
+          {bad.map((d, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: rótulos podem se repetir
+            <li key={`${d.label}-${i}`}>
               {d.label}: {messages.uptime[d.status]}
             </li>
           ))}

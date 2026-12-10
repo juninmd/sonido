@@ -152,10 +152,14 @@ export function PromptInput({
         <div className="sn-prompt__tools">{tools}</div>
         {busy && onStop ? (
           <button
+            key="stop"
             type="button"
             className="sn-prompt__button sn-prompt__button--send"
             aria-label={messages.stopResponse}
-            onClick={onStop}
+            onClick={(e) => {
+              e.preventDefault();
+              onStop();
+            }}
           >
             <svg {...ICON} fill="currentColor" aria-hidden="true">
               <path d="M7 7h10v10H7z" />
@@ -163,6 +167,7 @@ export function PromptInput({
           </button>
         ) : (
           <button
+            key="send"
             type="submit"
             className="sn-prompt__button sn-prompt__button--send"
             aria-label={messages.sendMessage}

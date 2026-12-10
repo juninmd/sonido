@@ -18,7 +18,16 @@ export interface PinPadProps extends Omit<HTMLAttributes<HTMLDivElement>, "onCha
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "back"];
 
 /** Teclado numérico na tela para PIN em caixa, quiosque e ponto. Também aceita o teclado físico. */
-export function PinPad({ label, length = 4, onComplete, error, disabled, className, ...rest }: PinPadProps) {
+export function PinPad({
+  label,
+  length = 4,
+  onComplete,
+  error,
+  disabled,
+  className,
+  onKeyDown: outerKeyDown,
+  ...rest
+}: PinPadProps) {
   const { messages } = useSonido();
   const [pin, setPin] = useState("");
   const press = (key: string) => {
@@ -34,7 +43,8 @@ export function PinPad({ label, length = 4, onComplete, error, disabled, classNa
       onComplete(next);
     }
   };
-  const onKeyDown = (e: KeyboardEvent) => {
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    outerKeyDown?.(e);
     if (/^\d$/.test(e.key)) press(e.key);
     else if (e.key === "Backspace") press("back");
     else return;

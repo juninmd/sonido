@@ -51,7 +51,7 @@
   font-size: var(--sn-text-lg);
   cursor: pointer;
 }
-.sn-coverflow__nav button:disabled {
+.sn-coverflow__nav button[aria-disabled="true"] {
   opacity: 0.45;
   cursor: not-allowed;
 }

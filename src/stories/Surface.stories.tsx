@@ -51,3 +51,15 @@ const meta: Meta<typeof Surface> = {
 export default meta;
 
 export const Exemplo: StoryObj<typeof Surface> = { render: () => <LiveExample code={code} /> };
+
+const specularCode = `render(
+  <Surface specular padding="lg">
+    <Stack gap="xs">
+      <Text weight="strong">Passe o ponteiro sobre o cartão</Text>
+      <Text tone="dim">O reflexo acompanha a borda.</Text>
+    </Stack>
+  </Surface>,
+);
+`;
+
+export const Reflexo: StoryObj<typeof Surface> = { render: () => <LiveExample code={specularCode} /> };

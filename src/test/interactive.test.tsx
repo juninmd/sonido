@@ -219,7 +219,7 @@ describe("colunas da tabela", () => {
   it("ColumnToggle não deixa esconder a última coluna visível", () => {
     render(<ColumnToggle columns={columns} hiddenColumns={new Set(["b"])} onChange={() => {}} />);
     fireEvent.click(screen.getByRole("button", { name: "Colunas" }));
-    expect(screen.getByRole("checkbox", { name: "Nome" })).toBeDisabled();
+    expect(screen.getByRole("checkbox", { name: "Nome" })).toHaveAttribute("aria-disabled", "true");
     expect(screen.getByRole("checkbox", { name: "Cidade" })).toBeEnabled();
   });
 

@@ -77,9 +77,22 @@ Visão geral: [folha 1](folha-1-escuro.png), [folha 2](folha-2-escuro.png) e [fo
 | [Citation](Citation-dark.png)         | Fonte dentro da resposta     | Trecho aberto                   |
 | [MessageQueue](MessageQueue-dark.png) | Fila de mensagens            | Duas na fila                    |
 
+## Quinta leva: vidro líquido e peças de trabalho
+
+Folhas: [glass](folha-6-glass.png), [light](folha-6-light.png).
+
+| Componente         | O que faz                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| `LiquidGlass`      | Curva o fundo na borda (Chromium); fosco nos demais; opaco com transparência reduzida |
+| `Surface specular` | Reflexo na borda que segue o ponteiro                                                 |
+| `ProgressiveBlur`  | Desfoque que cresce até a borda                                                       |
+| `ActionBar`        | Ações em lote flutuantes                                                              |
+| `Conversation`     | Chat que acompanha a resposta                                                         |
+| `TaskPlan`         | Plano de tarefas do assistente                                                        |
+
 ## Material de vidro
 
-As peças novas usam o mesmo material dos cartões do Sonido (`--sn-card-*` e `--sn-glass-*`): desfoque nos temas `dark` e `glass`, superfície sólida nos claros e sem desfoque com `prefers-reduced-transparency`. Nenhum gradiente, brilho ou cor nova.
+As peças novas usam o mesmo material dos cartões do Sonido (`--sn-card-*` e `--sn-glass-*`): desfoque nos temas `dark` e `glass`, superfície sólida nos claros e sem desfoque com `prefers-reduced-transparency`. As capturas emulam a preferência normal: com os efeitos de transparência desligados no sistema, o vidro sai opaco. Nenhum gradiente, brilho ou cor nova.
 
 Folhas: [glass](vidro-glass.png), [dark](vidro-dark.png), [light](vidro-light.png).
 

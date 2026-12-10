@@ -35,8 +35,9 @@ export function ColumnToggle({ columns, hiddenColumns: hidden, onChange, classNa
                 <input
                   type="checkbox"
                   checked={on}
-                  disabled={on && shown === 1}
+                  aria-disabled={(on && shown === 1) || undefined}
                   onChange={() => {
+                    if (on && shown === 1) return;
                     const next = new Set(hidden);
                     if (on) next.add(col.key);
                     else next.delete(col.key);

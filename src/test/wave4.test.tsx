@@ -39,10 +39,10 @@ describe("CoverFlow", () => {
         ]}
       />,
     );
-    expect(screen.getByRole("button", { name: "Anterior" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Anterior" })).toHaveAttribute("aria-disabled", "true");
     fireEvent.click(screen.getByRole("button", { name: "Próximo" }));
     expect(screen.getByText("B · 2 de 2")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Próximo" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Próximo" })).toHaveAttribute("aria-disabled", "true");
   });
 });
 

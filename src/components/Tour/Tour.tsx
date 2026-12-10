@@ -30,18 +30,21 @@ export function Tour({ steps, open, onClose, className, ...rest }: TourProps) {
   const [box, setBox] = useState<Box | null>(null);
   const [place, setPlace] = useState<{ top: number; left: number } | null>(null);
   const step = steps[Math.min(index, steps.length - 1)];
+  const ready = step !== undefined;
 
   useEffect(() => {
     const el = dialog.current;
-    if (!el || !open) return;
+    if (!el || !open || !ready) return;
+    const opener = document.activeElement as HTMLElement | null;
     if (el.showModal) el.showModal();
     else el.setAttribute("open", "");
     return () => {
       if (el.close) el.close();
       else el.removeAttribute("open");
       setIndex(0);
+      opener?.focus?.();
     };
-  }, [open]);
+  }, [open, ready]);
 
   const measure = useCallback(() => {
     const target = step?.target ? document.querySelector(step.target) : null;

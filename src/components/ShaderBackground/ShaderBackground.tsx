@@ -85,6 +85,8 @@ export function ShaderBackground({
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
       gl.attachShader(program, shader);
+      // Só marca: é liberado junto com o programa.
+      gl.deleteShader(shader);
     }
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
@@ -92,7 +94,10 @@ export function ShaderBackground({
     canvas.dataset.ready = "";
     // biome-ignore lint/correctness/useHookAtTopLevel: `useProgram` é do WebGL, não é hook
     gl.useProgram(program);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    const lost = () => delete canvas.dataset.ready;
+    canvas.addEventListener("webglcontextlost", lost);
     // Um triângulo que cobre a tela toda.
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const position = gl.getAttribLocation(program, "p");
@@ -156,6 +161,8 @@ export function ShaderBackground({
       ro.disconnect();
       mo.disconnect();
       document.removeEventListener("visibilitychange", wake);
+      canvas.removeEventListener("webglcontextlost", lost);
+      gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
     };
   }, [variant, first, second, speed, animate]);

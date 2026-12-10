@@ -47,6 +47,16 @@ const BASE = `http://127.0.0.1:${port}`;
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
 await page.emulateMedia({ reducedMotion: "reduce" });
+// Sem isto, uma máquina com os efeitos de transparência desligados gera capturas sem vidro.
+await (await page.context().newCDPSession(page)).send("Emulation.setEmulatedMedia", {
+  features: [
+    { name: "prefers-reduced-motion", value: "reduce" },
+    { name: "prefers-reduced-transparency", value: "no-preference" },
+  ],
+});
+const index = JSON.parse(readFileSync(join(DOCS_DIR, "index.json"), "utf8"));
+const storyId = (name) =>
+  Object.values(index.entries).find((e) => e.title.endsWith(`/${name}`) && e.name === "Exemplo").id;
 
 async function captureStory(
   id,
@@ -86,26 +96,16 @@ const shotPainelLight = await captureStory("blocos-telas-prontas--painel", {
   width: 1200,
   height: 760,
 });
-const shotWeatherDark = await captureStory("widgets-weathersky--exemplo", {
-  theme: "dark",
-  width: 720,
-  height: 360,
-  rootOnly: true,
-});
-const shotWeatherLight = await captureStory("widgets-weathersky--exemplo", {
-  theme: "light",
-  width: 720,
-  height: 360,
-  rootOnly: true,
-});
+const [shotGlassDark, shotGlassLight] = [
+  await captureStory(storyId("LiquidGlass"), { theme: "glass", width: 520, height: 300, rootOnly: true }),
+  await captureStory(storyId("LiquidGlass"), { theme: "light", width: 520, height: 300, rootOnly: true }),
+];
+const [shotSankeyDark, shotSankeyLight] = [
+  await captureStory(storyId("SankeyChart"), { theme: "dark", width: 620, height: 340, rootOnly: true }),
+  await captureStory(storyId("SankeyChart"), { theme: "light", width: 620, height: 340, rootOnly: true }),
+];
 const shotRouteDark = await captureStory("widgets-routemap--exemplo", {
   theme: "dark",
-  width: 780,
-  height: 330,
-  rootOnly: true,
-});
-const shotRouteLight = await captureStory("widgets-routemap--exemplo", {
-  theme: "light",
   width: 780,
   height: 330,
   rootOnly: true,
@@ -161,8 +161,8 @@ const shotBlockPix = await captureStory("blocos-telas-prontas--checkout-com-pix"
 
 // 1 e 2. Banners dark e light (1280x500, quadros encaixados sem recorte lateral ou vertical)
 for (const [mode, outName, shots] of [
-  ["dark", "banner-dark.png", { painel: shotPainelDark, weather: shotWeatherDark, route: shotRouteDark }],
-  ["light", "banner-light.png", { painel: shotPainelLight, weather: shotWeatherLight, route: shotRouteLight }],
+  ["dark", "banner-dark.png", { painel: shotPainelDark, top: shotGlassDark, bottom: shotSankeyDark }],
+  ["light", "banner-light.png", { painel: shotPainelLight, top: shotGlassLight, bottom: shotSankeyLight }],
 ]) {
   const isLight = mode === "light";
   const pageBg = isLight
@@ -191,18 +191,18 @@ for (const [mode, outName, shots] of [
     </style></head><body>
       <div class="hero">
         <h1 class="title">Sonido</h1>
-        <p class="sub">Design system React com 8 temas distintos, botões por tema, camadas CSS e blocos prontos.</p>
+        <p class="sub">Design system React em pt-BR: vidro, gráficos, mídia e peças de assistente, em 8 temas e sem dependências.</p>
         <div class="cmd">$ npx @juninmd/sonido create meu-app</div>
         <div class="chips">
-          <span class="chip">271 componentes no registry</span>
+          <span class="chip">240+ componentes</span>
           <span class="chip">8 temas</span>
           <span class="chip">WCAG 2.2 AA · 0 violações</span>
         </div>
       </div>
       <div class="collage">
         <div class="shot shot--tall"><img src="${shots.painel}" /></div>
-        <div class="shot"><img src="${shots.weather}" /></div>
-        <div class="shot"><img src="${shots.route}" /></div>
+        <div class="shot"><img src="${shots.top}" /></div>
+        <div class="shot"><img src="${shots.bottom}" /></div>
       </div>
     </body></html>`,
     1280,
@@ -324,6 +324,37 @@ await renderHtml(
   1280,
   720,
   "blocks.png",
+);
+
+// 6. novidades.png: mosaico das peças novas no tema glass
+const NEWS = [
+  ["LiquidGlass"],
+  ["CandlestickChart"],
+  ["SankeyChart"],
+  ["Kanban", 820],
+  ["FunnelChart"],
+  ["TaskPlan"],
+  ["GanttChart"],
+  ["ApprovalCard"],
+  ["UptimeBar"],
+];
+const tiles = [];
+for (const [name, width = 640] of NEWS) {
+  const shot = await captureStory(storyId(name), { theme: "glass", width, height: 400, rootOnly: true });
+  tiles.push(`<figure><div><img src="${shot}" /></div><figcaption>&lt;${name} /&gt;</figcaption></figure>`);
+}
+await renderHtml(
+  `<!doctype html><html><head><style>
+    *{box-sizing:border-box}
+    body{margin:0;width:1280px;height:900px;background:radial-gradient(900px 520px at 12% 0%, #14264a 0%, transparent 60%), radial-gradient(800px 520px at 92% 100%, #2a1230 0%, transparent 60%), #0a0d15;color:#cbd5e1;font-family:Inter,system-ui,sans-serif;padding:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:16px}
+    figure{margin:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:12px;border-radius:16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);box-shadow:inset 0 1px 0 rgba(255,255,255,0.1),0 18px 40px -22px rgba(0,0,0,0.8)}
+    figure div{min-height:0;border-radius:10px;overflow:hidden;display:grid;place-items:center}
+    img{width:100%;height:100%;object-fit:contain;display:block}
+    figcaption{font:600 13px/1 ui-monospace,SFMono-Regular,monospace}
+  </style></head><body>${tiles.join("")}</body></html>`,
+  1280,
+  900,
+  "novidades.png",
 );
 
 await browser.close();

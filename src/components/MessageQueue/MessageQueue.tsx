@@ -17,10 +17,17 @@ export interface MessageQueueProps extends HTMLAttributes<HTMLDivElement> {
 /** Fila do que a pessoa escreveu enquanto o assistente ainda respondia. */
 export function MessageQueue({ items, onRemove, className, ...rest }: MessageQueueProps) {
   const { messages } = useSonido();
-  if (items.length === 0) return null;
+  // O status fica sempre no DOM para o leitor de tela anunciar a primeira mensagem.
+  const status = (
+    <span className="sn-visually-hidden" role="status">
+      {items.length > 0 ? messages.queued(items.length) : ""}
+    </span>
+  );
+  if (items.length === 0) return status;
   return (
     <div data-slot="message-queue" className={cx("sn-queue", className)} {...rest}>
-      <p className="sn-queue__title" role="status">
+      {status}
+      <p className="sn-queue__title" aria-hidden="true">
         {messages.queued(items.length)}
       </p>
       <ol className="sn-queue__list">

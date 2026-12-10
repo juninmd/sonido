@@ -29,6 +29,7 @@ export function RingCarousel({
   const { messages } = useSonido();
   const [inner, setInner] = useState(0);
   const startX = useRef<number | null>(null);
+  const dragged = useRef(false);
   const n = Math.max(1, items.length);
   // `turn` não volta a zero na volta completa: o anel segue no mesmo sentido.
   const [turn, setTurn] = useState(0);
@@ -66,18 +67,22 @@ export function RingCarousel({
         tabIndex={0}
         onKeyDown={(e) => {
           if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+          if ((e.target as HTMLElement).closest("input, textarea, select, [contenteditable]")) return;
           e.preventDefault();
           go(current + (e.key === "ArrowRight" ? 1 : -1));
         }}
         onPointerDown={(e) => {
           startX.current = e.clientX;
+          dragged.current = false;
         }}
         onPointerUp={(e) => {
           const from = startX.current;
           startX.current = null;
           if (from === null) return;
           const moved = e.clientX - from;
-          if (Math.abs(moved) > 40) go(current + (moved < 0 ? 1 : -1));
+          if (Math.abs(moved) <= 40) return;
+          dragged.current = true;
+          go(current + (moved < 0 ? 1 : -1));
         }}
       >
         <ul className="sn-ring3d__ring">
@@ -96,7 +101,10 @@ export function RingCarousel({
                   tabIndex={-1}
                   className="sn-ring3d__pick"
                   aria-label={`${i + 1}/${items.length}`}
-                  onClick={() => go(i)}
+                  // O arrasto que começou aqui já navegou.
+                  onClick={() => {
+                    if (!dragged.current) go(i);
+                  }}
                 />
               )}
             </li>
