@@ -1,6 +1,7 @@
 /* Nome de bloco `sn-tbl` (e não `sn-table`) para não colidir com o CSS do DataTable. */
 .sn-tbl-wrap {
   overflow: auto;
+  scrollbar-gutter: stable;
   overscroll-behavior: contain;
   border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius);

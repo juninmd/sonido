@@ -1,6 +1,7 @@
 .sn-scroll-area {
   --sn-scroll-thumb: transparent;
   overflow: auto;
+  scrollbar-gutter: stable;
   overscroll-behavior: contain;
   border-radius: inherit;
   scrollbar-width: thin;

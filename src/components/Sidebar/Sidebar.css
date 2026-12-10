@@ -46,6 +46,7 @@
   align-content: start;
   gap: var(--sn-space-2);
   overflow-y: auto;
+  scrollbar-gutter: stable;
   overscroll-behavior: contain;
   margin-inline: calc(-1 * var(--sn-space-1));
   padding-inline: var(--sn-space-1);

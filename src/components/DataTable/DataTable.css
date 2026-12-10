@@ -1,5 +1,6 @@
 .sn-table-wrap {
   overflow: auto;
+  scrollbar-gutter: stable;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--sn-color-text-faint) transparent;

@@ -24,6 +24,7 @@
   gap: var(--sn-space-4);
   max-height: 420px;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   overscroll-behavior: contain;
   min-width: 0;
 }
