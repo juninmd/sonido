@@ -3,40 +3,82 @@
 <a href="https://juninmd.github.io/sonido/">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.png" />
-    <img src=".github/assets/banner-dark.png" alt="Sonido: React design system in dark and light modes showing dashboard metrics, animated weather sky, and route map" width="880" />
+    <img src=".github/assets/banner-dark.png" alt="Sonido: React design system in dark and light modes showing dashboard metrics, animated weather sky, and route map" width="920" />
   </picture>
 </a>
 
 # Sonido
 
-**React design system with 8 distinct visual identities, per-theme buttons, and ready-made blocks.**<br />
-271 registry components (164 folders, 100% documented) · 121 tokens × 8 themes · 0 WCAG 2.2 AA violations (1440 checks) · 47.6 kB full CSS / 7.1 kB CSS + 4.7 kB JS for `Button` alone (gzip).
+**The Brazilian React design system: 187 components, 8 themes with real identities, and zero dependencies.**
+
+[Live docs](https://juninmd.github.io/sonido/) · [Components](docs/componentes.md) · [Themes](docs/guia/temas.md) · [For AI](docs/guia/ia.md) · [Top-10 comparison](docs/comparativo-concorrentes.md)
+
+<br />
+
+<table>
+<tr>
+<td align="center" width="25%"><b><font size="5">296</font></b><br /><sub>registry components</sub></td>
+<td align="center" width="25%"><b><font size="5">8</font></b><br /><sub>complete themes</sub></td>
+<td align="center" width="25%"><b><font size="5">0</font></b><br /><sub>runtime dependencies</sub></td>
+<td align="center" width="25%"><b><font size="5">5.4 kB</font></b><br /><sub>gzip, Button alone (JS)</sub></td>
+</tr>
+</table>
 
 [![npm](https://img.shields.io/npm/v/@juninmd/sonido?style=flat-square&color=ff3d6e&label=npm)](https://www.npmjs.com/package/@juninmd/sonido)
+[![Downloads](https://img.shields.io/npm/dm/@juninmd/sonido?style=flat-square&color=3fe3d3&label=downloads/mo)](https://www.npmjs.com/package/@juninmd/sonido)
+[![Bundle](https://img.shields.io/bundlephobia/minzip/@juninmd/sonido?style=flat-square&color=f5b73d&label=bundle)](https://bundlephobia.com/package/@juninmd/sonido)
 [![CI](https://img.shields.io/github/actions/workflow/status/juninmd/sonido/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/juninmd/sonido/actions/workflows/ci.yml)
-[![Docs](https://img.shields.io/github/actions/workflow/status/juninmd/sonido/docs.yml?branch=main&style=flat-square&label=docs&color=3fe3d3)](https://juninmd.github.io/sonido/)
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA-2fbf71?style=flat-square)](docs/a11y.md)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![MIT](https://img.shields.io/badge/license-MIT-f5b73d?style=flat-square)](LICENSE)
 
-<br />
-
-<sub><a href="README.md">Português</a> · **English** · <a href="https://juninmd.github.io/sonido/">Live Storybook</a> · <a href="docs/componentes.md">Components</a> · <a href="docs/guia/temas.md">Themes</a></sub>
+<sub><a href="README.md">Português</a> · <b>English</b> · React 19 · pt-BR / en / es · RTL · 1101 tests in CI</sub>
 
 </div>
 
-> **Accessible React UI with per-theme personality and zero runtime dependencies beyond React.**
-> Scaffold a responsive app with `npx @juninmd/sonido create` or import per-component CSS inside `@layer sonido.*`.
+> Scaffold a whole app with `npx @juninmd/sonido create`, copy ready-made screens with `add`, or import only the CSS you use — under `@layer sonido.*`, with no runtime CSS-in-JS.
+
+---
 
 ## Why Sonido
 
-Scope stays focused: **lean React UI backed by real CSS tokens**. No runtime CSS-in-JS overhead and no mandatory utility-class framework.
+<table>
+<tr><td width="50%">
 
-- 🎨 **8 themes with distinct identities.** `dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass`, and `aurora` each define their own surface textures, radii, blur (`--sn-blur`), and button palettes (`--sn-color-btn-*`).
-- 🧱 **9 ready-made blocks + 176 shadcn-compatible items.** `sonido create` and `sonido add` copy responsive screens (`Dashboard`, `Customers`, `CheckoutPix`, `Pricing`, `Settings`, `Login`, `AppShell`, `DataTableRecipe`, `NotFound`) and `data-slot` primitives straight into your app.
-- ♿ **WCAG 2.2 AA audited by default.** 1440 `axe-core` checks across all 8 themes with zero violations ([report](docs/a11y.md)), RTL logical CSS properties, 44 px touch targets, and `@media (forced-colors: active)` support.
-- 📐 **Adaptive density & Tailwind v4.** Switch `data-density="compact|comfortable|spacious"` at runtime, import `@juninmd/sonido/tailwind.css` (`@layer`, `@theme inline`, `@custom-variant`, `@utility`), and rely on reduced-motion-safe `@starting-style` transitions.
-- 🤖 **Built for AI coding agents.** MCP server (`sonido-mcp` with `get_tailwind_setup`, `prompts`, and bilingual PT/EN search), decision-guide `llms.txt`, `176`-item shadcn registry, and `sonido lint`.
+🎨 **8 real themes, not just dark/light**
+`dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass`, and `aurora` each swap palette, radii, blur, and button colors. `--sn-*` tokens in oklch, exported as strict DTCG, Tailwind v4, and Figma-ready.
+
+</td><td width="50%">
+
+🧱 **Ready-made screens to copy**
+9 full blocks (`Dashboard`, `CheckoutPix`, `Pricing`, `Login`, `AppShell`, …) and 199 shadcn-format items via the CLI. Responsive from 320px to 1280px, covered by CI layout tests.
+
+</td></tr>
+<tr><td width="50%">
+
+♿ **WCAG 2.2 AA verified by construction**
+Axe across all 8 themes with **zero violations** ([report](docs/a11y.md)), 40–44px targets, visible focus, `forced-colors`, reduced motion, RTL via logical properties, and 1101 tests including APG-pattern keyboard behavior.
+
+</td><td width="50%">
+
+🤖 **Built for AI coding agents**
+MCP server (`sonido-mcp`), `registry.json`, `llms.txt`, and `sonido lint` embedding the DS UI rules. Agents build screens against the package's real API — no invented props.
+
+</td></tr>
+<tr><td width="50%">
+
+📦 **180+ components, size-budgeted bundle**
+Forms, tables, SVG charts, media, data displays, and Brazilian widgets (Pix BR Code, CPF, CNPJ, BRL). Size is locked in CI: 57 kB gzip of total CSS, 8.3 kB for Button alone — and **zero dependencies** beyond React.
+
+</td><td width="50%">
+
+🌎 **Brazil and beyond**
+Built-in pt/en/es UI strings via `SonidoProvider`, `Intl` pt-BR formatting, runtime `compact|comfortable|spacious` density, and optional Tailwind v4 (`@theme inline`, `@utility`, `@custom-variant`).
+
+</td></tr>
+</table>
+
+---
 
 ## Tour
 
@@ -50,32 +92,41 @@ Scope stays focused: **lean React UI backed by real CSS tokens**. No runtime CSS
 </tr>
 </table>
 
-<sub>Screenshots captured directly from Storybook stories and `dist/sonido.css` using `npm run screenshots`.</sub>
+<sub>Screenshots captured directly from Storybook stories and <code>dist/sonido.css</code> via <code>npm run screenshots</code>.</sub>
 
-## Quick Start
+---
 
-**New app** with routing, locale provider, and responsive blocks:
+## Quick start
+
+<table>
+<tr><th width="50%">New app, end to end</th><th width="50%">Existing React 19 project</th></tr>
+<tr><td>
 
 ```bash
 npx @juninmd/sonido create my-app --title "My Store"
 cd my-app && npm install && npm run dev
 ```
 
-**Existing React 19 project**:
+Routing, locale provider, themes, and blocks come ready.
+
+</td><td>
 
 ```bash
 npm install @juninmd/sonido
 ```
 
-Import only the CSS you need instead of the full bundle (`@juninmd/sonido/styles.css`):
+Import only the CSS you use, if you prefer it to the full bundle:
 
 ```tsx
 import "@juninmd/sonido/css/base.css";
 import "@juninmd/sonido/css/Button.css";
 ```
 
+</td></tr>
+</table>
+
 > [!TIP]
-> Every [Storybook](https://juninmd.github.io/sonido/) page embeds a live code editor with a **Copy code** button, and Vitest mounts those exact doc examples in CI.
+> Every [Storybook](https://juninmd.github.io/sonido/) page embeds a live editor with a **Copy code** button — and Vitest mounts those exact examples in CI, so a doc example is a compiling example.
 
 ## Usage
 
@@ -96,7 +147,7 @@ export function LessonCard() {
 }
 ```
 
-Switch themes at runtime or generate an AA-compliant brand theme from one color:
+Switch theme and density at runtime, or generate your brand theme with verified AA contrast:
 
 ```ts
 import { createTheme, themeToCss } from "@juninmd/sonido/theme";
@@ -106,12 +157,43 @@ document.documentElement.dataset.density = "compact"; // "compact" | "comfortabl
 const css = themeToCss(createTheme({ accent: "#0ea5e9", mode: "light" }), ':root[data-theme="brand"]');
 ```
 
-Add ready-made blocks or connect your AI agent over MCP:
+---
+
+## Themes
+
+Each theme is a complete identity — surfaces, radii, blur, shadows, and its own button palette (`--sn-color-btn-*`), all in oklch:
+
+| Theme             | `data-theme`  | Vibe                                   |
+| ----------------- | ------------- | -------------------------------------- |
+| Ember _(default)_ | `dark`        | Warm dark, ember→rose→orchid signature |
+| Daybreak          | `light`       | Crisp light porcelain                  |
+| Hueco Mundo       | `hueco-mundo` | Architectural noir, sharp corners      |
+| Canto             | `canto`       | Green-tinted dark widget               |
+| Clear Side        | `canto-claro` | The luminous Canto                     |
+| Dracula           | `dracula`     | Code-editor purple                     |
+| Glass             | `glass`       | Frosted translucent glass              |
+| Aurora            | `aurora`      | Living gradients over dark             |
+
+And `data-theme="auto"` follows the system `prefers-color-scheme` in pure CSS — no JS, no flash.
+
+---
+
+## For AI agents
+
+Sonido is designed to be used by agents without guessing:
 
 ```bash
+# Package CLI
 npx @juninmd/sonido add dashboard checkout-pix
+npx @juninmd/sonido lint src blocks
+
+# MCP server (tools: get_component, get_tokens, search_components, review_ui…)
 claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp
 ```
+
+The `registry.json` (296 components, 94 utilities, 9 blocks, 8 themes, tokens) is the single source for the CLI, the MCP server, and `llms.txt` — generated from the TypeScript types and real stories. Details in [Sonido for AI](docs/guia/ia.md).
+
+---
 
 ## How it works
 
@@ -126,42 +208,46 @@ flowchart LR
   Reg --> MCP["mcp/server.mjs"]
 ```
 
-- **Explicit CSS Cascade Layers:** `scripts/build-css.mjs` and the `vite.config.ts` build hook prepend `@layer sonido.tokens,sonido.base,sonido.components,sonido.motion;` after minification so consumer overrides stay predictable.
-- **Per-theme button and surface tokens:** primary and secondary buttons consume `--sn-color-btn-{primary,secondary,danger}-*` tokens across all 8 themes instead of hardcoded hex or fixed gradients.
-- **Adaptive density, `data-slot`, and high contrast:** controls and tables respond to `data-density` (`--sn-cell-py`, `--sn-cell-px`, `--sn-control-h`), expose semantic `data-slot` attributes, use reduced-motion-safe `@starting-style`, and honor `@media (forced-colors: active)`.
-- **Per-component CSS graph:** importing `./css/<Name>.css` bundles shared base tokens once alongside only the CSS dependencies that component actually renders.
-- **Single registry source of truth:** `cli/sonido.mjs` and `mcp/server.mjs` both read `dist/registry.json`, extracted directly from TypeScript props and live stories.
+- **Explicit cascade layers:** `@layer sonido.tokens,sonido.base,sonido.components,sonido.motion` applied after minification — DS styles lose to your app's in the right way.
+- **Per-theme buttons and surfaces:** no primary button uses a fixed color; each theme defines `--sn-color-btn-{primary,secondary,danger}-*` and `--sn-card-*`.
+- **`data-slot` contract:** every piece exposes `data-slot` and forwards `...rest`, in the same spirit as the shadcn/Radix ecosystem — without depending on it.
+- **Real tree-shaking on both sides:** `./css/<Name>.css` pulls only the shared base and that component's internal dependencies; the JS is a single ESM entry that bundlers shake (measured in CI).
+- **Runtime density:** `data-density` scales controls and cells through tokens (`--sn-control-h`, `--sn-cell-*`), no rebuild.
+
+---
 
 ## Develop
 
 Requires Node 20+ (CI runs on Node 22).
 
-```sh
-npm ci                 # install dependencies and Husky git hooks
-npm run dev            # local Storybook on http://localhost:6006
-npm run check          # Biome lint, tsc --noEmit, DS audit, and Vitest suite
-npm run build          # Vite ESM, TS declarations, DTCG/Tailwind tokens, @layer CSS, and registry
-npm run size           # verify all 5 gzip bundle budgets in dist/
-npm run build:docs     # build static Storybook into storybook-static/
-npm run screenshots    # regenerate the 5 .github/assets/ PNGs from Storybook
-```
-
-## Contributing
-
-Commits follow **Conventional Commits** (`fix:` releases a patch, `feat:` a minor, and `feat!:` a major via `semantic-release`). See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) before opening a pull request.
+| Command                                            | What it does                                                                  |
+| -------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `npm run dev`                                      | Local Storybook at http://localhost:6006 (live editor)                        |
+| `npm run check`                                    | Biome + types + DS audit + Vitest (what CI validates)                         |
+| `npm run build`                                    | ESM package + TS declarations + DTCG/Tailwind tokens + layered CSS + registry |
+| `npm run size`                                     | Verifies all 5 gzip budgets in `dist/`                                        |
+| `npm run build:docs`                               | Static Storybook (published on GitHub Pages)                                  |
+| `npm run screenshots`                              | Regenerates the `.github/assets/` captures                                    |
+| `npm run test:layout` / `test:visual` / `test:app` | 320–1280px layout, visual regression, and generated-app E2E                   |
 
 ## Documentation
 
-| Document                                                | What's in it                                                                             |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| 🚀 [Getting started](docs/guia/comecar.md)              | Setup for Vite, Next.js (`"use client"`), fonts, and base styles                         |
-| 🧩 [Component catalog](docs/componentes.md)             | Full catalog with links to each component's live editor                                  |
-| 🎨 [Themes & tokens](docs/guia/temas.md)                | All 8 themes, `createTheme`, W3C DTCG export, and `--sn-*` tokens                        |
-| 💨 [Tailwind CSS v4](docs/guia/tailwind.md)             | Explicit `@layer` order, `@theme inline`, `@custom-variant`, and `@utility` helpers      |
-| 🧱 [Ready-made blocks & CLI](docs/guia/cli-e-blocos.md) | `create`, `add`, `theme`, `tokens`, `lint`, and all 9 blocks                             |
-| 🤖 [Sonido for AI](docs/guia/ia.md)                     | `sonido-mcp`, `llms.txt`, shadcn registry, and `review_ui`                               |
-| 🌎 [i18n, RTL & Brazil](docs/guia/i18n.md)              | `SonidoProvider` (pt/en/es), RTL logical properties, CPF, CNPJ, and Pix                  |
-| 🧪 [Quality & accessibility](docs/guia/qualidade.md)    | Axe checks across 8 themes ([report](docs/a11y.md)), visual regression, and size budgets |
+| Document                                                 | What's in it                                                                                      |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 🚀 [Getting started](docs/guia/comecar.md)               | Setup for Vite, Next.js (`"use client"`), fonts, and base styles                                  |
+| 🧩 [Component catalog](docs/componentes.md)              | Full catalog with links to each component's live editor                                           |
+| 🎨 [Themes & tokens](docs/guia/temas.md)                 | All 8 themes, `createTheme`, W3C DTCG export, and `--sn-*` tokens                                 |
+| 💨 [Tailwind CSS v4](docs/guia/tailwind.md)              | Explicit `@layer` order, `@theme inline`, `@custom-variant`, and `@utility` helpers               |
+| 🧱 [Ready-made blocks & CLI](docs/guia/cli-e-blocos.md)  | `create`, `add`, `theme`, `tokens`, `lint`, and all 9 blocks                                      |
+| 🤖 [Sonido for AI](docs/guia/ia.md)                      | `sonido-mcp`, `llms.txt`, shadcn registry, and `review_ui`                                        |
+| 🌎 [i18n, RTL & Brazil](docs/guia/i18n.md)               | `SonidoProvider` (pt/en/es), RTL logical properties, CPF, CNPJ, and Pix                           |
+| 🧪 [Quality & accessibility](docs/guia/qualidade.md)     | Axe checks across 8 themes ([report](docs/a11y.md)), visual regression, and size budgets          |
+| ⚖️ [Top-10 comparison](docs/comparativo-concorrentes.md) | Sonido vs MUI, AntD, Mantine, Chakra, Radix, React Aria, HeroUI, shadcn, and Bootstrap — measured |
+| 🧭 [shadcn/ui comparison](docs/comparativo-shadcn.md)    | Keyboard/focus measured on both sides (50/51 vs 46/51)                                            |
+
+## Contributing
+
+Commits follow **Conventional Commits** (`fix:` releases a patch, `feat:` a minor, and `feat!:` a major via `semantic-release`). See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) before opening a pull request. To understand the architecture (or steer an AI agent), see the [system design](docs/SYSTEM_DESIGN.md), [CLAUDE.md](CLAUDE.md), and the [architecture index](docs/arquitetura/README.md).
 
 ## Known limitations
 
