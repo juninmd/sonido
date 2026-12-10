@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [3.3.1](https://github.com/juninmd/sonido/compare/v3.3.0...v3.3.1) (2026-12-10)
+
+
+### Performance Improvements
+
+* **canvas:** pausa fora da tela e rele preferencia e DPR ao vivo ([#179](https://github.com/juninmd/sonido/issues/179)) ([3a3a3a2](https://github.com/juninmd/sonido/commit/3a3a3a27450a116ebe6875ac9bd86a3ef7aa3e00))
+
 # [3.3.0](https://github.com/juninmd/sonido/compare/v3.2.0...v3.3.0) (2026-12-10)
 
 
