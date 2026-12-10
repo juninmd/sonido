@@ -50,7 +50,8 @@ const BUDGET = {
   "só o Button (JS no app)": 6.3 * KB,
   // CSS por componente: base (tokens dos 8 temas + base + motion em @layer) + Button.
   // 8,2 kB: tokens dos 8 temas em oklch (+0,7 kB sobre 7,3).
-  "só o Button (CSS no app)": 8.2 * KB,
+  // 8,6 kB: +folha de impressão e scroll-padding/touch-action na base (PRs da série de pesquisas).
+  "só o Button (CSS no app)": 8.6 * KB,
 };
 
 const gz = (buf) => gzipSync(buf, { level: 9 }).length;

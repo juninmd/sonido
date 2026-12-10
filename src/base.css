@@ -1,4 +1,8 @@
 /* Base opcional: aplica fonte, fundo e anel de foco consistentes. */
+:root {
+  scroll-padding-top: 72px;
+  scroll-padding-bottom: calc(var(--sn-space-7) + var(--sn-space-3) + env(safe-area-inset-bottom, 0px));
+}
 .sn-root,
 :where(body.sn-body) {
   background: var(--sn-color-bg);
@@ -11,6 +15,8 @@
   scrollbar-color: var(--sn-color-border-control) transparent;
   scrollbar-width: thin;
   scroll-padding-top: 72px;
+  /* Mesmo padding do :root acima, para roladores internos de peças (foco não obscurecido). */
+  scroll-padding-bottom: calc(var(--sn-space-7) + var(--sn-space-3) + env(safe-area-inset-bottom, 0px));
   -webkit-font-smoothing: antialiased;
 }
 :where(.sn-root, body.sn-body) ::selection {
@@ -46,6 +52,39 @@
 :where([class^="sn-"], [class*=" sn-"]):focus-visible {
   outline: 2px solid var(--sn-color-accent-2);
   outline-offset: 2px;
+}
+
+/* Toque sem atraso: `manipulation` mantém pan/pinch e desliga o zoom de toque duplo, que é o
+ * que segurava o clique no toque para esperar um segundo toque. Vale para controles dentro
+ * de qualquer peça sn-, inclusive as montadas em portal fora da raiz. Peças de arrasto
+ * definem o próprio touch-action na camada de componentes, que vence esta. */
+:where([class^="sn-"], [class*=" sn-"])
+  :is(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    [role="button"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="option"],
+    [role="switch"]
+  ),
+:is(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"]
+)[class*="sn-"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .sn-visually-hidden {
