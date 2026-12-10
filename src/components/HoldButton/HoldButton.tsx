@@ -23,6 +23,14 @@ export function HoldButton({
   children,
   className,
   style,
+  onPointerDown,
+  onPointerUp,
+  onPointerLeave,
+  onPointerCancel,
+  onBlur,
+  onContextMenu,
+  onKeyDown,
+  onKeyUp,
   ...rest
 }: HoldButtonProps) {
   const { messages } = useSonido();
@@ -71,23 +79,41 @@ export function HoldButton({
         style={{ "--sn-hold-duration": `${duration}ms`, ...style } as CSSProperties}
         title={messages.holdHint}
         onPointerDown={(e) => {
+          onPointerDown?.(e);
           if (e.button === 0) start();
         }}
-        onPointerUp={cancel}
+        onPointerUp={(e) => {
+          onPointerUp?.(e);
+          cancel();
+        }}
         // Saindo do botão não há clique depois: o próximo clique já não é deste gesto.
-        onPointerLeave={abandon}
-        onPointerCancel={abandon}
-        onBlur={() => {
+        // No toque o pointerleave vem entre soltar e o click: só desiste se ainda estiver apertado.
+        onPointerLeave={(e) => {
+          onPointerLeave?.(e);
+          if (e.buttons !== 0) abandon();
+          else cancel();
+        }}
+        onPointerCancel={(e) => {
+          onPointerCancel?.(e);
+          abandon();
+        }}
+        onBlur={(e) => {
+          onBlur?.(e);
           cancel();
           setArmed(false);
         }}
-        onContextMenu={(e) => e.preventDefault()}
+        onContextMenu={(e) => {
+          onContextMenu?.(e);
+          e.preventDefault();
+        }}
         onKeyDown={(e) => {
+          onKeyDown?.(e);
           if (e.key !== " " && e.key !== "Enter") return;
           e.preventDefault();
           if (!e.repeat) start();
         }}
         onKeyUp={(e) => {
+          onKeyUp?.(e);
           if (e.key !== " " && e.key !== "Enter") return;
           e.preventDefault();
           cancel();

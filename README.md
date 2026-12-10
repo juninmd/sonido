@@ -9,7 +9,7 @@
 
 # Sonido
 
-**O design system React brasileiro: 187 componentes, 8 temas com identidade própria e zero dependências.**
+**O design system React brasileiro: 240+ componentes, 8 temas com identidade própria e zero dependências.**
 
 [sonido.dev](https://juninmd.github.io/sonido/) · [Componentes](docs/componentes.md) · [Temas](docs/guia/temas.md) · [Para IA](docs/guia/ia.md) · [Comparativo com o top 10](docs/comparativo-concorrentes.md)
 
@@ -17,10 +17,10 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><b><font size="5">296</font></b><br /><sub>componentes no registry</sub></td>
+<td align="center" width="25%"><b><font size="5">351</font></b><br /><sub>componentes no registry</sub></td>
 <td align="center" width="25%"><b><font size="5">8</font></b><br /><sub>temas completos</sub></td>
 <td align="center" width="25%"><b><font size="5">0</font></b><br /><sub>dependências de runtime</sub></td>
-<td align="center" width="25%"><b><font size="5">5,4 kB</font></b><br /><sub>gzip só o Button (JS)</sub></td>
+<td align="center" width="25%"><b><font size="5">6,5 kB</font></b><br /><sub>gzip só o Button (JS)</sub></td>
 </tr>
 </table>
 
@@ -32,7 +32,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![MIT](https://img.shields.io/badge/license-MIT-f5b73d?style=flat-square)](LICENSE)
 
-<sub><b>Português</b> · <a href="README.en.md">English</a> · React 19 · pt-BR / en / es · RTL · 1101 testes em CI</sub>
+<sub><b>Português</b> · <a href="README.en.md">English</a> · React 19 · pt-BR / en / es · RTL · 1215 testes em CI</sub>
 
 </div>
 
@@ -51,13 +51,13 @@
 </td><td width="50%">
 
 🧱 **Telas prontas para copiar**
-9 blocos completos (`Dashboard`, `CheckoutPix`, `Pricing`, `Login`, `AppShell`, …) e 199 itens compatíveis com o formato shadcn, via CLI. Responsivo de 320px a 1280px, testado em CI.
+10 blocos completos (`Dashboard`, `CheckoutPix`, `Pricing`, `Login`, `AppShell`, …) e 255 itens compatíveis com o formato shadcn, via CLI. Responsivo de 320px a 1280px, testado em CI.
 
 </td></tr>
 <tr><td width="50%">
 
 ♿ **WCAG 2.2 AA verificado por construção**
-Axe nos 8 temas com **0 violações** ([relatório](docs/a11y.md)), alvos de 40–44px, foco visível, `forced-colors`, movimento reduzido, RTL por propriedades lógicas e 1101 testes incluindo teclado nos padrões APG.
+Axe nos 8 temas com **0 violações** ([relatório](docs/a11y.md)), alvos de 40–44px, foco visível, `forced-colors`, movimento reduzido, RTL por propriedades lógicas e 1215 testes incluindo teclado nos padrões APG.
 
 </td><td width="50%">
 
@@ -67,8 +67,8 @@ Servidor MCP (`sonido-mcp`), `registry.json`, `llms.txt` e `sonido lint` com as 
 </td></tr>
 <tr><td width="50%">
 
-📦 **180+ componentes, bundle com orçamento**
-Formulários, tabelas, gráficos SVG, mídia, dados e widgets brasileiros (Pix BR Code, CPF, CNPJ, BRL). O tamanho é travado em CI: 57 kB gzip de CSS total, 8,3 kB só para o Button — e **zero dependências** além do React.
+📦 **240+ componentes, bundle com orçamento**
+Formulários, tabelas, gráficos SVG, mídia, dados e widgets brasileiros (Pix BR Code, CPF, CNPJ, BRL). O tamanho é travado em CI: 65,5 kB gzip de CSS total, 8,3 kB só para o Button — e **zero dependências** além do React.
 
 </td><td width="50%">
 
@@ -81,6 +81,12 @@ Textos internos pt/en/es via `SonidoProvider`, formatação `Intl` pt-BR, densid
 ---
 
 ## Tour
+
+<p align="center">
+  <img src=".github/assets/novidades.png" alt="Nove componentes do Sonido no tema glass: vidro líquido, candlestick, Sankey, Kanban, funil, plano de tarefas, Gantt, pedido de permissão e histórico de disponibilidade" width="920" />
+</p>
+
+**Vidro, dados e assistente.** `LiquidGlass`, gráficos financeiros e de fluxo, Kanban e peças de chat com IA, no tema `glass`. O vidro fica opaco quando o sistema pede menos transparência.
 
 <table>
 <tr>
@@ -191,7 +197,7 @@ npx @juninmd/sonido lint src blocks
 claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp
 ```
 
-O `registry.json` (296 componentes, 94 utilitários, 9 blocos, 8 temas, tokens) é a fonte única da CLI, do MCP e do `llms.txt` — gerado dos tipos TypeScript e das histórias reais. Detalhes em [Sonido para IA](docs/guia/ia.md).
+O `registry.json` (351 componentes, 97 utilitários, 10 blocos, 8 temas, tokens) é a fonte única da CLI, do MCP e do `llms.txt` — gerado dos tipos TypeScript e das histórias reais. Detalhes em [Sonido para IA](docs/guia/ia.md).
 
 ---
 
@@ -238,7 +244,7 @@ Requer Node 20+ (o CI roda no Node 22).
 | 🧩 [Catálogo de componentes](docs/componentes.md)               | Todos os componentes agrupados, com link para o editor ao vivo                              |
 | 🎨 [Temas e tokens](docs/guia/temas.md)                         | Os 8 temas, `createTheme`, exportação W3C DTCG e tokens `--sn-*`                            |
 | 💨 [Tailwind CSS v4](docs/guia/tailwind.md)                     | Cascade `@layer`, `@theme inline`, `@custom-variant` e `@utility`                           |
-| 🧱 [Telas prontas e CLI](docs/guia/cli-e-blocos.md)             | `create`, `add`, `theme`, `tokens`, `lint` e os 9 blocos                                    |
+| 🧱 [Telas prontas e CLI](docs/guia/cli-e-blocos.md)             | `create`, `add`, `theme`, `tokens`, `lint` e os 10 blocos                                   |
 | 🤖 [Sonido para IA](docs/guia/ia.md)                            | Servidor MCP (`sonido-mcp`), `llms.txt`, registry shadcn e `review_ui`                      |
 | 🌎 [Idiomas, RTL e Brasil](docs/guia/i18n.md)                   | `SonidoProvider` (pt/en/es), propriedades lógicas RTL, CPF, CNPJ e Pix                      |
 | 🧪 [Qualidade e acessibilidade](docs/guia/qualidade.md)         | Axe em 8 temas ([relatório](docs/a11y.md)), testes visuais e orçamento de bundle            |

@@ -18,6 +18,10 @@
   object-fit: contain;
   cursor: pointer;
 }
+.sn-player:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
 .sn-player:fullscreen {
   align-content: center;
   border-radius: 0;

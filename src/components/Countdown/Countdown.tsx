@@ -22,6 +22,7 @@ export function Countdown({ to, label, onComplete, className, ...rest }: Countdo
   const [seconds, setSeconds] = useState(() => left(end));
   const notify = useRef(onComplete);
   notify.current = onComplete;
+  const notified = useRef<number>(undefined);
 
   useEffect(() => {
     let timer: ReturnType<typeof setInterval> | undefined;
@@ -30,6 +31,8 @@ export function Countdown({ to, label, onComplete, className, ...rest }: Countdo
       setSeconds(next);
       if (next > 0) return;
       clearInterval(timer);
+      if (!Number.isFinite(end) || notified.current === end) return;
+      notified.current = end;
       notify.current?.();
     };
     if (left(end) > 0) timer = setInterval(tick, 1000);
@@ -52,11 +55,15 @@ export function Countdown({ to, label, onComplete, className, ...rest }: Countdo
       aria-live="off"
       aria-label={`${label}: ${units.map(([n, unit]) => `${n} ${unit}`).join(", ")}`}
       className={cx("sn-countdown", className)}
+      // O servidor e o navegador calculam em instantes diferentes.
+      suppressHydrationWarning
       {...rest}
     >
       {units.map(([n, unit]) => (
         <span key={unit} className="sn-countdown__unit" aria-hidden="true">
-          <span className="sn-countdown__value">{String(n).padStart(2, "0")}</span>
+          <span className="sn-countdown__value" suppressHydrationWarning>
+            {String(n).padStart(2, "0")}
+          </span>
           <span className="sn-countdown__name">{unit}</span>
         </span>
       ))}

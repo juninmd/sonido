@@ -368,6 +368,9 @@ export interface SonidoMessages {
   tokensUsed: (used: string, limit: string, percent: string) => string;
   sourceNumber: (n: number) => string;
   queued: (n: number) => string;
+  selectedCount: (n: number) => string;
+  scrollToLatest: string;
+  planStatus: Record<"pending" | "running" | "done" | "error", string>;
 }
 
 export const ptBR: SonidoMessages = {
@@ -726,6 +729,9 @@ export const ptBR: SonidoMessages = {
   tokensUsed: (u, l, p) => `${u} de ${l} tokens (${p})`,
   sourceNumber: (n) => `Fonte ${n}`,
   queued: (n) => `Na fila: ${n}`,
+  selectedCount: (n) => (n === 1 ? "1 selecionado" : `${n} selecionados`),
+  scrollToLatest: "Ir para o fim",
+  planStatus: { pending: "pendente", running: "em andamento", done: "concluída", error: "falhou" },
 };
 
 export const en: SonidoMessages = {
@@ -1076,6 +1082,9 @@ export const en: SonidoMessages = {
   tokensUsed: (u, l, p) => `${u} of ${l} tokens (${p})`,
   sourceNumber: (n) => `Source ${n}`,
   queued: (n) => `Queued: ${n}`,
+  selectedCount: (n) => `${n} selected`,
+  scrollToLatest: "Jump to latest",
+  planStatus: { pending: "pending", running: "in progress", done: "done", error: "failed" },
 };
 
 export const es: SonidoMessages = {
@@ -1436,4 +1445,7 @@ export const es: SonidoMessages = {
   tokensUsed: (u, l, p) => `${u} de ${l} tokens (${p})`,
   sourceNumber: (n) => `Fuente ${n}`,
   queued: (n) => `En cola: ${n}`,
+  selectedCount: (n) => (n === 1 ? "1 seleccionado" : `${n} seleccionados`),
+  scrollToLatest: "Ir al final",
+  planStatus: { pending: "pendiente", running: "en curso", done: "hecha", error: "falló" },
 };

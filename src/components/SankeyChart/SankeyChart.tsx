@@ -40,7 +40,7 @@ export function SankeyChart({
   const { nodes, ribbons, columns } = sankeyLayout(links, height);
   const x = (column: number) => (columns > 1 ? (column * (width - NODE)) / (columns - 1) : 0);
   const byName = new Map(nodes.map((n) => [n.name, n]));
-  const hovered = ribbons.find((r) => `${r.from}>${r.to}` === active);
+  const hovered = ribbons.find((r, i) => `${r.from}>${r.to}#${i}` === active);
   const t = messages.flow;
   return (
     <DataState loading={loading} error={error} onRetry={onRetry} empty={nodes.length === 0} minHeight={`${height}px`}>
@@ -50,14 +50,14 @@ export function SankeyChart({
         </p>
         <div ref={setRef} className="sn-sankey__plot" aria-hidden="true">
           <svg width={width} height={height} className="sn-sankey__svg" aria-hidden="true">
-            {ribbons.map((r) => {
+            {ribbons.map((r, i) => {
               const a = byName.get(r.from);
               const b = byName.get(r.to);
               if (!a || !b) return null;
               const left = x(a.column) + NODE;
               const right = x(b.column);
               const mid = (left + right) / 2;
-              const key = `${r.from}>${r.to}`;
+              const key = `${r.from}>${r.to}#${i}`;
               return (
                 <path
                   key={key}
@@ -108,8 +108,9 @@ export function SankeyChart({
               </tr>
             </thead>
             <tbody>
-              {links.map((l) => (
-                <tr key={`${l.from}>${l.to}`}>
+              {links.map((l, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: o mesmo par pode se repetir
+                <tr key={`${l.from}>${l.to}#${i}`}>
                   <td>{l.from}</td>
                   <td>{l.to}</td>
                   <td>{format(l.value)}</td>

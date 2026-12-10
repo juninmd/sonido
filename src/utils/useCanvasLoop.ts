@@ -1,4 +1,5 @@
 import { type RefObject, useEffect } from "react";
+import { useMotionPref } from "./useMotionPref";
 
 export interface CanvasFrame {
   ctx: CanvasRenderingContext2D;
@@ -27,13 +28,15 @@ export interface CanvasLoop {
  * página para o loop e pinta o quadro parado).
  */
 export function useCanvasLoop(ref: RefObject<HTMLCanvasElement | null>, make: () => CanvasLoop, deps: unknown[]) {
+  // Segue a preferência do SO e a escolhida em `setMotionPref`.
+  const { animate } = useMotionPref();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: as deps vêm de quem chama o hook
   useEffect(() => {
     const cv = ref.current;
     const ctx = cv?.getContext?.("2d");
     if (!cv || !ctx) return;
     const loop = make();
-    const mq = typeof matchMedia !== "undefined" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
-    let reduce = mq?.matches ?? false;
+    const reduce = !animate;
     let inView = true;
     let w = 0;
     let h = 0;
@@ -70,18 +73,6 @@ export function useCanvasLoop(ref: RefObject<HTMLCanvasElement | null>, make: ()
       running = true;
       raf = requestAnimationFrame(frame);
     };
-    const onMotionChange = () => {
-      const next = mq?.matches ?? false;
-      if (next === reduce) return;
-      reduce = next;
-      if (reduce) {
-        stop();
-        paintStill();
-      } else {
-        start();
-      }
-    };
-    mq?.addEventListener?.("change", onMotionChange);
     const io =
       typeof IntersectionObserver === "undefined"
         ? null
@@ -110,11 +101,9 @@ export function useCanvasLoop(ref: RefObject<HTMLCanvasElement | null>, make: ()
       stop();
       ro?.disconnect();
       io?.disconnect();
-      mq?.removeEventListener?.("change", onMotionChange);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-    // biome-ignore lint/correctness/useExhaustiveDependencies: as deps vêm de quem chama o hook
-  }, deps);
+  }, [...deps, animate]);
 }
 
 export const rnd = (a: number, b: number) => a + Math.random() * (b - a);

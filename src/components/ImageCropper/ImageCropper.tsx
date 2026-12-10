@@ -1,4 +1,4 @@
-import { type HTMLAttributes, useId, useRef, useState } from "react";
+import { type HTMLAttributes, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { Button } from "../Button";
 import { useSonido } from "../SonidoProvider";
@@ -26,6 +26,21 @@ export function ImageCropper({ src, onCrop, size = 256, round = true, className,
   const [offset, setOffset] = useState<[number, number]>([0, 0]);
   const [natural, setNatural] = useState<[number, number]>([1, 1]);
   const drag = useRef<[number, number] | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const read = (el: HTMLImageElement) => {
+    setNatural([el.naturalWidth || 1, el.naturalHeight || 1]);
+    setOffset([0, 0]);
+    setLoaded(true);
+  };
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: só a troca de imagem reinicia
+  useEffect(() => {
+    setZoom(1);
+    const el = image.current;
+    // Uma imagem que carregou antes da hidratação não dispara `onLoad`.
+    if (el?.complete && el.naturalWidth) read(el);
+    else setLoaded(false);
+  }, [src]);
 
   // Escala 1 = a imagem cobre o quadro, sem sobra.
   const base = VIEW / Math.min(...natural);
@@ -90,10 +105,8 @@ export function ImageCropper({ src, onCrop, size = 256, round = true, className,
           draggable={false}
           className="sn-crop__image"
           style={{ width, height, translate: `${x}px ${y}px` }}
-          onLoad={(e) => {
-            setNatural([e.currentTarget.naturalWidth || 1, e.currentTarget.naturalHeight || 1]);
-            setOffset([0, 0]);
-          }}
+          onLoad={(e) => read(e.currentTarget)}
+          onError={() => setLoaded(false)}
         />
       </div>
       <label htmlFor={id} className="sn-crop__zoom">
@@ -108,7 +121,7 @@ export function ImageCropper({ src, onCrop, size = 256, round = true, className,
           onChange={(e) => setZoom(Number(e.target.value))}
         />
       </label>
-      <Button size="sm" onClick={crop}>
+      <Button size="sm" onClick={crop} disabled={!loaded}>
         {messages.cropAction}
       </Button>
     </div>

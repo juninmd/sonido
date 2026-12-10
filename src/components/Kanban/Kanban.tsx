@@ -1,4 +1,4 @@
-import { type HTMLAttributes, type ReactNode, useState } from "react";
+import { type HTMLAttributes, type ReactNode, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "./Kanban.css";
@@ -27,6 +27,7 @@ export function Kanban({ label, columns, cards, onMove, className, ...rest }: Ka
   const [dragging, setDragging] = useState<string | null>(null);
   const [over, setOver] = useState<string | null>(null);
   const [announce, setAnnounce] = useState("");
+  const refocus = useRef<{ id: string; column: string }>(undefined);
 
   const move = (card: KanbanCard, column: string) => {
     if (card.column === column) return;
@@ -91,7 +92,16 @@ export function Kanban({ label, columns, cards, onMove, className, ...rest }: Ka
                     className="sn-kanban__move"
                     aria-label={`${messages.moveTo}: ${card.title}`}
                     value={card.column}
-                    onChange={(e) => move(card, e.target.value)}
+                    ref={(el) => {
+                      const next = refocus.current;
+                      if (!el || next?.id !== card.id || next.column !== card.column) return;
+                      refocus.current = undefined;
+                      el.focus();
+                    }}
+                    onChange={(e) => {
+                      refocus.current = { id: card.id, column: e.target.value };
+                      move(card, e.target.value);
+                    }}
                   >
                     {columns.map((c) => (
                       <option key={c.id} value={c.id}>

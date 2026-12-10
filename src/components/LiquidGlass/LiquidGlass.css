@@ -1,0 +1,32 @@
+.sn-liquid {
+  position: relative;
+  background: color-mix(in srgb, var(--sn-color-surface) 38%, transparent);
+  border: 1px solid var(--sn-glass-edge);
+  color: var(--sn-color-text);
+  -webkit-backdrop-filter: var(--sn-liquid-filter, blur(var(--sn-blur)) saturate(160%));
+  backdrop-filter: var(--sn-liquid-filter, blur(var(--sn-blur)) saturate(160%));
+  box-shadow:
+    inset 0 1px 0 var(--sn-glass-edge),
+    inset 0 -1px 0 var(--sn-glass-edge),
+    var(--sn-shadow-card);
+}
+.sn-liquid__defs {
+  position: absolute;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .sn-liquid {
+    background: var(--sn-color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .sn-liquid {
+    background: var(--sn-color-surface);
+  }
+}
+@media (forced-colors: active) {
+  .sn-liquid {
+    border: 1px solid CanvasText;
+  }
+}

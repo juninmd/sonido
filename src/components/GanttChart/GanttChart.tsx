@@ -31,10 +31,21 @@ const DAY = 86_400_000;
 const at = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
 
 /** Cronograma: uma linha por tarefa, datas escritas e barra do início ao fim. É uma tabela, então o leitor de tela lê as datas. */
-export function GanttChart({ tasks, label, today, loading, error, onRetry, className, ...rest }: GanttChartProps) {
+export function GanttChart({
+  tasks: input,
+  label,
+  today,
+  loading,
+  error,
+  onRetry,
+  className,
+  ...rest
+}: GanttChartProps) {
   const { locale, messages } = useSonido();
-  const from = Math.min(...tasks.map((t) => at(t.start)));
-  const to = Math.max(...tasks.map((t) => at(t.end))) + DAY;
+  // Data ausente ou malformada fica de fora em vez de derrubar a formatação.
+  const tasks = input.filter((t) => Number.isFinite(at(t.start)) && Number.isFinite(at(t.end)));
+  const from = tasks.length ? Math.min(...tasks.map((t) => at(t.start))) : 0;
+  const to = (tasks.length ? Math.max(...tasks.map((t) => at(t.end))) : 0) + DAY;
   const span = to - from || DAY;
   const pct = (ms: number) => ((ms - from) / span) * 100;
   const day = new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", timeZone: "UTC" });

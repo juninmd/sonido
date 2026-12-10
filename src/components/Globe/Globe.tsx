@@ -1,6 +1,7 @@
 import { type HTMLAttributes, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useCanvasLoop } from "../../utils/useCanvasLoop";
+import { useMotionPref } from "../../utils/useMotionPref";
 import { useSonido } from "../SonidoProvider";
 import "./Globe.css";
 
@@ -58,6 +59,7 @@ export function Globe({ label, markers = [], arcs = [], autoRotate = true, class
   const [active, setActive] = useState<number | null>(null);
   // Muda a cada interação para redesenhar quando não há animação (movimento reduzido).
   const [paint, setPaint] = useState(0);
+  const { animate } = useMotionPref();
   const data = useRef({ markers, arcs, active, autoRotate });
   data.current = { markers, arcs, active, autoRotate };
 
@@ -129,7 +131,8 @@ export function Globe({ label, markers = [], arcs = [], autoRotate = true, class
         });
       },
     }),
-    [paint],
+    // Com animação o loop já redesenha; só o quadro parado precisa de `paint`.
+    [animate ? 0 : paint],
   );
 
   const nudge = (dLng: number, dLat: number) => {
@@ -151,6 +154,10 @@ export function Globe({ label, markers = [], arcs = [], autoRotate = true, class
         // biome-ignore lint/a11y/noNoninteractiveTabindex: as setas giram o globo
         tabIndex={0}
         role="application"
+        // Quem chega pelo teclado para o giro automático.
+        onFocus={() => {
+          view.current.touched = true;
+        }}
         aria-label={`${label}. ${messages.globeHint}`}
         onKeyDown={(e) => {
           const step: Record<string, [number, number]> = {
@@ -182,7 +189,8 @@ export function Globe({ label, markers = [], arcs = [], autoRotate = true, class
       {markers.length > 0 && (
         <ul className="sn-globe__list">
           {markers.map((m, i) => (
-            <li key={m.label}>
+            // biome-ignore lint/suspicious/noArrayIndexKey: marcadores podem repetir o nome
+            <li key={`${m.label}-${i}`}>
               <button
                 type="button"
                 className="sn-globe__marker"
