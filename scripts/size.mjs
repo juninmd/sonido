@@ -38,7 +38,8 @@ const BUDGET = {
   // 52 kB: +CSS de CodeBlock, TextArea, TagInput, ColorPicker, ToolCallCard e MessageActions (~1,4 kB).
   // 56 kB: +CSS dos outros 15 componentes gratuitos (~2,2 kB).
   // 56,5 kB: paleta em oklch (cada cor tem ~3 caracteres a mais que o hex; +0,2 kB gzip).
-  "dist/sonido.css": 56.5 * KB,
+  // 57,5 kB: +folha de impressão (@media print na base e em DataTable/CodeBlock/Card).
+  "dist/sonido.css": 57.5 * KB,
   // 6,5 kB: idem, os 8 temas em oklch (+0,2 kB).
   "dist/tokens.css": 6.5 * KB,
   // 4,7 kB: +3 textos (resizePanels, rangeStart, rangeEnd) em 3 idiomas.

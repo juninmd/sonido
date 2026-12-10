@@ -118,3 +118,87 @@ table.sn-visually-hidden td {
     text-decoration-thickness: 0.14em;
   }
 }
+
+/* Impressão (CSS Paged Media + CSS Color Adjustment §4.1): o navegador imprime em modo
+ * "economy" por padrão e pode descartar fundos; num tema escuro isso deixaria texto claro
+ * sobre papel branco e gastaria tinta nos fundos. Em vez de torcer por esse ajuste, a
+ * impressão troca a paleta pela clara (mesmos valores de oklch do tema light) e suprime
+ * sombras, vidro e animações. Não força tamanho de papel: @page só dá a margem. */
+@page {
+  margin: 12mm;
+}
+@media print {
+  :root,
+  :root[data-theme],
+  .sn-root,
+  body.sn-body,
+  .sn-theme-dark,
+  .sn-theme-light,
+  .sn-theme-hueco-mundo,
+  .sn-theme-canto,
+  .sn-theme-canto-claro,
+  .sn-theme-dracula,
+  .sn-theme-glass,
+  .sn-theme-aurora {
+    color-scheme: light;
+    --sn-color-bg: oklch(96.8% 0.006 85);
+    --sn-color-surface: oklch(100% 0 0);
+    --sn-color-surface-2: oklch(94.4% 0.009 85);
+    --sn-color-surface-hover: oklch(91.1% 0.012 85);
+    --sn-color-border: oklch(88.4% 0.0134 82);
+    --sn-color-border-soft: oklch(92.9% 0.01 82);
+    --sn-color-border-control: oklch(56.8% 0.02 89);
+    --sn-color-text: oklch(19.8% 0.018 295);
+    --sn-color-text-dim: oklch(44.6% 0.0315 276);
+    --sn-color-text-faint: oklch(49.9% 0.031 274);
+    --sn-color-on-tint: oklch(100% 0 0);
+    --sn-color-accent: oklch(53.9% 0.193 6.5);
+    --sn-color-accent-2: oklch(49.9% 0.221 283.2);
+    --sn-color-accent-2-solid: oklch(49.9% 0.221 283.2);
+    --sn-color-accent-solid: oklch(53.9% 0.193 6.5);
+    --sn-color-aqua: oklch(46.6% 0.08 184.4);
+    --sn-color-gold: oklch(51.9% 0.1058 69.7);
+    --sn-color-success: oklch(44.8% 0.1083 151.3);
+    --sn-color-warning: oklch(49.3% 0.13 48.13);
+    --sn-color-danger: oklch(50.54% 0.1905 27.5);
+    --sn-color-info: oklch(48.8% 0.217 264.4);
+    --sn-color-btn-primary-fg: oklch(100% 0 0);
+    --sn-color-btn-secondary-bg: oklch(100% 0 0);
+    --sn-color-btn-secondary-fg: oklch(20% 0.049 285);
+    --sn-color-btn-secondary-border: oklch(64.8% 0.018 290);
+    --sn-color-btn-ghost-fg: oklch(41.9% 0.068 286.4);
+    --sn-color-btn-danger-fg: oklch(100% 0 0);
+    --sn-glass: rgb(255 255 255 / 0.72);
+    --sn-glass-strong: rgb(255 255 255 / 0.94);
+    --sn-glass-fill: linear-gradient(160deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.75));
+    --sn-glass-edge: rgb(20 18 43 / 0.1);
+    --sn-card-bg: oklch(100% 0 0);
+    --sn-card-border: oklch(88.4% 0.0134 82);
+    --sn-card-blur: none;
+    --sn-shadow-card: none;
+    --sn-shadow-pop: none;
+    --sn-shadow-lift: none;
+  }
+  /* Camadas efêmeras não são conteúdo do documento: some com elas da impressão em vez de
+   * reposicioná-las (recomendação do CSS Paged Media §3.2: display:none suprime a caixa). */
+  :where(.sn-root, body.sn-body) :is(.sn-dialog, .sn-toast, .sn-toasts, .sn-tooltip__bubble, .sn-dock, .sn-scrollprog) {
+    /* sonido-lint-ignore: a peça define display há pouco; a impressão precisa vencer */
+    display: none !important;
+  }
+  :where(.sn-root, body.sn-body) :is([class^="sn-"], [class*=" sn-"]) {
+    /* sonido-lint-ignore: sombra/vidro/animação custam tinta e poluem o papel */
+    box-shadow: none !important;
+    /* sonido-lint-ignore: sombra de texto é tinta no papel */
+    text-shadow: none !important;
+    /* sonido-lint-ignore: backdrop-filter não imprime e pode apagar o fundo */
+    backdrop-filter: none !important;
+    /* sonido-lint-ignore: a folha é estática; transição só atrasa a prévia */
+    transition: none !important;
+    /* sonido-lint-ignore: a folha é estática; animação só atrasa a prévia */
+    animation: none !important;
+  }
+  /* Link de texto corrido mostra o destino: no papel não há hover para revelar. */
+  .sn-link[href^="http"]::after {
+    content: " (" attr(href) ")";
+  }
+}

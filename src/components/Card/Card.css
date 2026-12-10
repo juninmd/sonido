@@ -159,3 +159,9 @@ fieldset.sn-card > legend {
   gap: var(--sn-space-2);
   min-width: 0;
 }
+/* Impressão: cartão partido entre páginas vira dois tocos sem borda. */
+@media print {
+  .sn-card {
+    break-inside: avoid;
+  }
+}
