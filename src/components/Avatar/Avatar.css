@@ -81,3 +81,11 @@
   color: var(--sn-color-text);
   font: 700 max(var(--sn-text-xs), calc(var(--sn-av-size) * 0.34)) / 1 var(--sn-font);
 }
+/* Forced colors: o fundo hsl vira Canvas e o círculo some; as iniciais ficam flutuando.
+ * Contorno na cor de sistema devolve a forma sem mexer no tamanho (outline não desloca). */
+@media (forced-colors: active) {
+  .sn-avatar__img {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
