@@ -82,10 +82,12 @@ export function Lightbox({ images, start = 0, label, onClose, previousLabel, nex
       aria-label={label}
       tabIndex={-1}
       className={cx("sn-lightbox", className)}
+      closedby="any"
       onCancel={(e) => {
         e.preventDefault();
         onClose();
       }}
+      onClose={() => onClose()}
       onClick={onClose}
       onTouchStart={(e) => {
         touchX.current = e.touches[0]?.clientX ?? null;

@@ -191,10 +191,12 @@ export function CommandPalette({
       ref={ref}
       className="sn-palette"
       aria-label={msg.commandPalette}
+      closedby="any"
       onCancel={(e) => {
         e.preventDefault();
         onClose();
       }}
+      onClose={() => onClose()}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

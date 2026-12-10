@@ -216,10 +216,12 @@ function DrawerContent({ className, children, ...rest }: HTMLAttributes<HTMLDivE
       className={cx("sn-drawer", c.responsive && "sn-drawer--responsive", className)}
       aria-labelledby={c.titleId}
       aria-describedby={c.descId}
+      closedby="any"
       onCancel={(e) => {
         e.preventDefault();
         c.setOpen(false);
       }}
+      onClose={() => c.setOpen(false)}
       onClick={(e) => {
         if (e.target === e.currentTarget) c.setOpen(false);
       }}
