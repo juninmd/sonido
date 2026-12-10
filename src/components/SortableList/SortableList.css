@@ -5,6 +5,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  container-type: inline-size;
 }
 .sn-sortable__row {
   display: grid;
@@ -44,7 +45,7 @@
   align-items: center;
   gap: var(--sn-space-1);
 }
-@media (max-width: 520px) {
+@container (max-width: 520px) {
   .sn-sortable__row {
     grid-template-columns: auto minmax(0, 1fr) auto;
   }

@@ -2,6 +2,7 @@
   display: grid;
   gap: var(--sn-space-3);
   min-width: 0;
+  container-type: inline-size;
   padding: var(--sn-space-4);
   border: 1px solid var(--sn-color-border-soft);
   border-radius: var(--sn-radius-lg);
@@ -74,7 +75,7 @@ button.sn-lyrics__line:focus-visible {
   color: var(--sn-color-text);
   background: transparent;
 }
-@media (max-width: 640px) {
+@container (max-width: 640px) {
   .sn-lyrics--cinema .sn-lyrics__line {
     font: 700 var(--sn-text-lg) / 1.35 var(--sn-font-display);
   }
