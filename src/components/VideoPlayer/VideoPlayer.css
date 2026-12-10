@@ -5,7 +5,10 @@
   min-width: 0;
   overflow: hidden;
   border-radius: var(--sn-radius);
-  background: var(--sn-color-surface);
+  background: var(--sn-card-bg);
+  border: 1px solid var(--sn-card-border);
+  backdrop-filter: var(--sn-card-blur);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-card);
 }
 .sn-player__video {
   display: block;

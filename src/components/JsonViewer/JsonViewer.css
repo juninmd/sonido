@@ -3,11 +3,13 @@
   min-width: 0;
   padding: var(--sn-space-3);
   overflow-wrap: anywhere;
-  border: 1px solid var(--sn-color-border-soft);
+  border: 1px solid var(--sn-card-border);
   border-radius: var(--sn-radius);
-  background: var(--sn-color-surface);
+  background: var(--sn-card-bg);
   color: var(--sn-color-text);
   font: 400 var(--sn-text-xs) / 1.6 var(--sn-font-mono);
+  backdrop-filter: var(--sn-card-blur);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-card);
 }
 .sn-json summary {
   min-height: 24px;

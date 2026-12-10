@@ -27,12 +27,16 @@
   gap: var(--sn-space-1);
   margin: var(--sn-space-2) 0;
   padding: var(--sn-space-3);
-  border: 1px solid var(--sn-color-border);
+  border: 1px solid var(--sn-glass-edge);
   border-radius: var(--sn-radius);
-  background: var(--sn-color-surface);
+  background: var(--sn-glass-fill), var(--sn-glass-strong);
   color: var(--sn-color-text);
   font: 400 var(--sn-text-xs) / 1.5 var(--sn-font);
   overflow-wrap: anywhere;
+  backdrop-filter: blur(var(--sn-blur)) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 var(--sn-glass-edge),
+    var(--sn-shadow-card);
 }
 .sn-citation__card a {
   justify-self: start;
