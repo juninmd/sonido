@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.4.0](https://github.com/juninmd/sonido/compare/v3.3.1...v3.4.0) (2026-12-10)
+
+
+### Features
+
+* **textarea:** cresce com field-sizing onde ha suporte, mede so no fallback ([#180](https://github.com/juninmd/sonido/issues/180)) ([8b49bd5](https://github.com/juninmd/sonido/commit/8b49bd5c305bfb34381b5a797ced0e9b8b5385c7))
+
 ## [3.3.1](https://github.com/juninmd/sonido/compare/v3.3.0...v3.3.1) (2026-12-10)
 
 
