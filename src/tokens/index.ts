@@ -5,7 +5,7 @@ export const color = {
   surface2: "var(--sn-color-surface-2)",
   surfaceHover: "var(--sn-color-surface-hover)",
   border: "var(--sn-color-border)",
-  /** Borda de controle (campo, checkbox, switch, radio): 3:1 sobre a superfície, WCAG 1.4.11. */
+  /** Borda de controle (campo, checkbox, switch, radio): pelo menos 3,6:1 sobre o fundo do campo, WCAG 1.4.11 (piso normativo 3:1). */
   borderControl: "var(--sn-color-border-control)",
   text: "var(--sn-color-text)",
   textDim: "var(--sn-color-text-dim)",
