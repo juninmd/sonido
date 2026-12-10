@@ -1,0 +1,35 @@
+.sn-progbtn {
+  min-width: 10rem;
+  font-variant-numeric: tabular-nums;
+}
+.sn-progbtn[aria-disabled="true"] {
+  opacity: 1;
+  filter: none;
+  cursor: progress;
+}
+.sn-progbtn__fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in oklab, var(--sn-color-bg) 40%, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--sn-dur-data) var(--sn-ease);
+}
+[dir="rtl"] .sn-progbtn__fill {
+  transform-origin: right;
+}
+.sn-progbtn--busy .sn-progbtn__fill {
+  transform: scaleX(var(--sn-progbtn));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-progbtn__check path {
+    stroke-dasharray: 24;
+    animation: sn-progbtn-check var(--sn-dur-slow) var(--sn-ease) both;
+  }
+}
+@keyframes sn-progbtn-check {
+  from {
+    stroke-dashoffset: 24;
+  }
+}

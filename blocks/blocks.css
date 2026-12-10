@@ -579,3 +579,19 @@ h1.sn-blk-h {
   display: none;
 }
 /* O link "pular para o conteúdo" é o componente SkipLink do pacote (sn-skip-link). */
+
+/* Visão geral: troca de indicador e de período. */
+.sn-blk-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sn-space-3);
+  min-width: 0;
+}
+/* Largura mínima folgada: valor em reais não quebra no meio do número no celular. */
+.sn-blk-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--sn-space-3);
+}

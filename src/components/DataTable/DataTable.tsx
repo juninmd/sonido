@@ -18,6 +18,8 @@ export interface DataTableProps<T> extends Omit<HTMLAttributes<HTMLElement>, "cl
   /** Legenda acessível da tabela. */
   label: string;
   columns: Column<T>[];
+  /** Chaves de colunas que não aparecem (use com `ColumnToggle`). */
+  hiddenColumns?: ReadonlySet<string>;
   rows: T[];
   rowKey: (row: T) => string;
   onRowClick?: (row: T) => void;
@@ -58,7 +60,8 @@ type Dir = "ascending" | "descending";
 /** Tabela com ordenação por coluna (`aria-sort`) e cabeçalho fixo opcional (`stickyHeader`). */
 export function DataTable<T>({
   label,
-  columns,
+  columns: allColumns,
+  hiddenColumns,
   rows,
   rowKey,
   onRowClick,
@@ -84,9 +87,10 @@ export function DataTable<T>({
   const controlled = sortProp !== undefined;
   const sort = controlled ? sortProp : sortInner;
   const selectable = selected != null && onSelectedChange != null;
+  const columns = hiddenColumns ? allColumns.filter((c) => !hiddenColumns.has(c.key)) : allColumns;
 
   const sorted = useMemo(() => {
-    const col = sort && columns.find((c) => c.key === sort.key);
+    const col = sort && allColumns.find((c) => c.key === sort.key);
     if (controlled || !col?.sort || !sort) return rows;
     const get = col.sort;
     const m = sort.dir === "ascending" ? 1 : -1;
@@ -95,7 +99,7 @@ export function DataTable<T>({
       const y = get(b);
       return (x < y ? -1 : x > y ? 1 : 0) * m;
     });
-  }, [rows, columns, sort, controlled]);
+  }, [rows, allColumns, sort, controlled]);
 
   const cycle = (key: string) => {
     const next: DataTableSort | null =

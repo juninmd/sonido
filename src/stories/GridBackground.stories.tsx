@@ -40,3 +40,9 @@ const meta: Meta<typeof GridBackground> = {
 export default meta;
 
 export const Exemplo: StoryObj<typeof GridBackground> = { render: () => <LiveExample code={code} /> };
+
+const dotsCode = code
+  .replace("<GridBackground />", '<GridBackground variant="dots" />')
+  .replace("Grade fina", "Pontos");
+
+export const Pontos: StoryObj<typeof GridBackground> = { render: () => <LiveExample code={dotsCode} /> };

@@ -1,0 +1,74 @@
+.sn-ring3d {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sn-space-3);
+  min-width: 0;
+  direction: ltr;
+}
+.sn-ring3d__stage {
+  display: grid;
+  justify-content: center;
+  overflow: hidden;
+  padding-block: var(--sn-space-6);
+  perspective: 1100px;
+  border-radius: var(--sn-radius);
+  touch-action: pan-y;
+}
+.sn-ring3d__stage:focus-visible,
+.sn-ring3d__button:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
+.sn-ring3d__ring {
+  display: grid;
+  width: min(var(--sn-ring-width), 70vw);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(-1 * var(--sn-ring-radius))) rotateY(var(--sn-ring-angle));
+  transition: transform var(--sn-dur-data) var(--sn-ease);
+}
+.sn-ring3d__item {
+  grid-area: 1 / 1;
+  display: grid;
+  transform: rotateY(var(--sn-ring-i)) translateZ(var(--sn-ring-radius));
+  backface-visibility: hidden;
+  opacity: 0.45;
+  transition: opacity var(--sn-dur-data) var(--sn-ease);
+}
+.sn-ring3d__item > div {
+  grid-area: 1 / 1;
+  display: grid;
+}
+.sn-ring3d__pick {
+  grid-area: 1 / 1;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sn-radius);
+  background: transparent;
+  cursor: pointer;
+}
+.sn-ring3d__item--front {
+  opacity: 1;
+}
+.sn-ring3d__nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sn-space-3);
+  color: var(--sn-color-text-dim);
+  font: 600 var(--sn-text-sm) / 1 var(--sn-font);
+  font-variant-numeric: tabular-nums;
+}
+.sn-ring3d__button {
+  width: var(--sn-control-h);
+  height: var(--sn-control-h);
+  border: 1px solid var(--sn-color-border-control);
+  border-radius: var(--sn-radius-pill);
+  background: transparent;
+  color: var(--sn-color-text);
+  font-size: var(--sn-text-lg);
+  cursor: pointer;
+}

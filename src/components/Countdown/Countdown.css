@@ -1,0 +1,24 @@
+.sn-countdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sn-space-2);
+  font-family: var(--sn-font);
+}
+.sn-countdown__unit {
+  display: grid;
+  justify-items: center;
+  min-width: 4.5rem;
+  padding: var(--sn-space-2) var(--sn-space-3);
+  border: 1px solid var(--sn-color-border-soft);
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface);
+}
+.sn-countdown__value {
+  color: var(--sn-color-text);
+  font: 700 var(--sn-text-xl) / 1.2 var(--sn-font-display);
+  font-variant-numeric: tabular-nums;
+}
+.sn-countdown__name {
+  color: var(--sn-color-text-dim);
+  font-size: var(--sn-text-xs);
+}

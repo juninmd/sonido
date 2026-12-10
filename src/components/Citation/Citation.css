@@ -1,0 +1,40 @@
+.sn-citation {
+  display: inline;
+}
+.sn-citation__mark {
+  min-width: 24px;
+  height: 24px;
+  margin: 0 2px;
+  padding: 0 var(--sn-space-1);
+  border: 1px solid var(--sn-color-border-control);
+  border-radius: var(--sn-radius-sm);
+  background: var(--sn-color-surface);
+  color: var(--sn-color-text);
+  font: 600 var(--sn-text-xs) / 1 var(--sn-font);
+  vertical-align: text-top;
+  cursor: pointer;
+}
+.sn-citation__mark:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
+.sn-citation__mark[aria-expanded="true"] {
+  border-color: var(--sn-color-accent);
+}
+/* Em bloco, no fluxo: não sai da tela no celular. */
+.sn-citation__card {
+  display: grid;
+  gap: var(--sn-space-1);
+  margin: var(--sn-space-2) 0;
+  padding: var(--sn-space-3);
+  border: 1px solid var(--sn-color-border);
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface);
+  color: var(--sn-color-text);
+  font: 400 var(--sn-text-xs) / 1.5 var(--sn-font);
+  overflow-wrap: anywhere;
+}
+.sn-citation__card a {
+  justify-self: start;
+  padding-block: var(--sn-space-1);
+}

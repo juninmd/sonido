@@ -7,5 +7,6 @@ export { Dashboard, type DashboardProps } from "./Dashboard";
 export { type ComponentRow, DataTableRecipe, type DataTableRecipeProps } from "./DataTableRecipe";
 export { Login, type LoginProps } from "./Login";
 export { NotFound, type NotFoundProps } from "./NotFound";
+export { type Member, Overview, type OverviewProps } from "./Overview";
 export { Pricing, type PricingPlan, type PricingProps } from "./Pricing";
 export { Settings, type SettingsProps } from "./Settings";

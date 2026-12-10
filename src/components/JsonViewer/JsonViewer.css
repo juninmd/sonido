@@ -1,0 +1,38 @@
+.sn-json {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--sn-space-3);
+  overflow-wrap: anywhere;
+  border: 1px solid var(--sn-color-border-soft);
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface);
+  color: var(--sn-color-text);
+  font: 400 var(--sn-text-xs) / 1.6 var(--sn-font-mono);
+}
+.sn-json summary {
+  min-height: 24px;
+  cursor: pointer;
+}
+.sn-json summary:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
+.sn-json__children {
+  margin-inline-start: var(--sn-space-2);
+  padding-inline-start: var(--sn-space-3);
+  border-inline-start: 1px solid var(--sn-color-border-soft);
+}
+.sn-json__key,
+.sn-json__count {
+  color: var(--sn-color-text-dim);
+}
+.sn-json__count {
+  padding: 0 var(--sn-space-1);
+}
+.sn-json__value--string {
+  color: var(--sn-color-success);
+}
+.sn-json__value--number,
+.sn-json__value--boolean {
+  color: var(--sn-color-accent);
+}

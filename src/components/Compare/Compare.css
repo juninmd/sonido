@@ -1,0 +1,94 @@
+/* O divisor é geométrico (esquerda para direita) como o arraste: não espelha em RTL. */
+.sn-compare {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--sn-radius);
+  border: 1px solid var(--sn-color-border-soft);
+  direction: ltr;
+}
+.sn-compare__side {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+.sn-compare__side > * {
+  min-width: 0;
+}
+.sn-compare__side--before {
+  clip-path: inset(0 calc(100% - var(--sn-compare)) 0 0);
+  background: var(--sn-color-surface);
+}
+.sn-compare__tag {
+  position: absolute;
+  top: var(--sn-space-2);
+  left: var(--sn-space-2);
+  padding: var(--sn-space-1) var(--sn-space-2);
+  border-radius: var(--sn-radius-sm);
+  background: var(--sn-color-surface-2);
+  color: var(--sn-color-text);
+  font: 600 var(--sn-text-xs) / 1.2 var(--sn-font);
+}
+.sn-compare__tag--end {
+  left: auto;
+  right: var(--sn-space-2);
+}
+.sn-compare__input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  appearance: none;
+}
+.sn-compare__input::-webkit-slider-thumb {
+  appearance: none;
+  width: 44px;
+  height: 100vh;
+}
+.sn-compare__input::-moz-range-thumb {
+  width: 44px;
+  height: 100%;
+  border: 0;
+}
+.sn-compare__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--sn-compare);
+  z-index: 1;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--sn-color-accent);
+  pointer-events: none;
+}
+.sn-compare__knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--sn-color-accent);
+  border-radius: 50%;
+  background: var(--sn-color-surface);
+  color: var(--sn-color-text);
+  font: 700 var(--sn-text-lg) / 1 var(--sn-font);
+}
+.sn-compare__input:focus-visible ~ .sn-compare__handle .sn-compare__knob {
+  box-shadow: var(--sn-ring);
+}
+@media (forced-colors: active) {
+  .sn-compare__handle {
+    background: Highlight;
+  }
+}

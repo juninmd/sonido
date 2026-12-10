@@ -1,0 +1,75 @@
+.sn-expand {
+  display: flex;
+  gap: var(--sn-space-2);
+  height: 320px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sn-expand__item {
+  display: grid;
+  flex: 1 1 0;
+  min-width: 44px;
+  min-height: 44px;
+  transition: flex-grow var(--sn-dur-slow) var(--sn-ease);
+}
+.sn-expand__item--open {
+  flex-grow: 5;
+}
+.sn-expand__button {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--sn-color-border-soft);
+  border-radius: var(--sn-radius);
+  background: var(--sn-color-surface-2);
+  color: var(--sn-color-text);
+  font-family: var(--sn-font);
+  text-align: start;
+  cursor: pointer;
+}
+.sn-expand__button:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
+.sn-expand__button > * {
+  grid-area: 1 / 1;
+}
+/* Fora do fluxo: a altura da imagem não pode empurrar a legenda para fora do painel. */
+.sn-expand__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sn-expand__caption {
+  position: relative;
+  display: grid;
+  gap: var(--sn-space-1);
+  padding: var(--sn-space-3);
+  background: var(--sn-color-surface);
+  opacity: 0;
+  transition: opacity var(--sn-dur) var(--sn-ease);
+}
+.sn-expand__item--open .sn-expand__caption {
+  opacity: 1;
+}
+.sn-expand__title {
+  font-size: var(--sn-text-sm);
+  font-weight: 700;
+}
+.sn-expand__text {
+  color: var(--sn-color-text-dim);
+  font-size: var(--sn-text-xs);
+}
+@media (max-width: 560px) {
+  .sn-expand {
+    flex-direction: column;
+    height: 420px;
+  }
+}

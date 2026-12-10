@@ -1,0 +1,51 @@
+.sn-sankey {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sn-space-2);
+  min-width: 0;
+  margin: 0;
+  font: 400 var(--sn-text-xs) / 1.3 var(--sn-font);
+  font-variant-numeric: tabular-nums;
+}
+.sn-sankey__readout {
+  margin: 0;
+  color: var(--sn-color-text-dim);
+}
+.sn-sankey__plot {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  direction: ltr;
+}
+.sn-sankey__svg {
+  display: block;
+}
+.sn-sankey__ribbon {
+  fill: color-mix(in oklab, var(--sn-color-accent-2) 32%, transparent);
+  transition: fill var(--sn-dur) var(--sn-ease);
+}
+.sn-sankey__ribbon--on {
+  fill: color-mix(in oklab, var(--sn-color-accent-2) 65%, transparent);
+}
+.sn-sankey__node {
+  fill: var(--sn-color-accent-2);
+}
+.sn-sankey__label {
+  position: absolute;
+  max-width: 40%;
+  overflow: hidden;
+  color: var(--sn-color-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .sn-sankey__ribbon {
+    fill: none;
+    stroke: CanvasText;
+  }
+  .sn-sankey__node {
+    fill: Highlight;
+  }
+}

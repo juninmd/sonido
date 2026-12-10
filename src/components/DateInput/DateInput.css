@@ -1,0 +1,56 @@
+.sn-dateinput {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--sn-font);
+}
+.sn-dateinput__legend {
+  margin-bottom: var(--sn-space-2);
+  padding: 0;
+  color: var(--sn-color-text);
+  font-size: var(--sn-text-sm);
+  font-weight: 600;
+}
+.sn-dateinput__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sn-space-2);
+}
+.sn-dateinput__part {
+  display: grid;
+  gap: var(--sn-space-1);
+  width: 4.5rem;
+  color: var(--sn-color-text-dim);
+  font-size: var(--sn-text-xs);
+}
+.sn-dateinput__part--year {
+  width: 6rem;
+}
+.sn-dateinput__part input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--sn-control-h);
+  padding: 0 var(--sn-space-3);
+  border: 1px solid var(--sn-color-border-control);
+  border-radius: var(--sn-radius-control);
+  background: transparent;
+  color: var(--sn-color-text);
+  font: 400 var(--sn-text-sm) / 1 var(--sn-font);
+  font-variant-numeric: tabular-nums;
+}
+.sn-dateinput__part input:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
+.sn-dateinput--error input {
+  border-color: var(--sn-color-danger);
+}
+.sn-dateinput__msg {
+  margin: var(--sn-space-2) 0 0;
+  color: var(--sn-color-text-dim);
+  font-size: var(--sn-text-xs);
+}
+.sn-dateinput--error .sn-dateinput__msg {
+  color: var(--sn-color-danger);
+}

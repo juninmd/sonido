@@ -1,0 +1,38 @@
+.sn-rotate__stage {
+  display: inline-grid;
+  vertical-align: bottom;
+  text-align: start;
+}
+.sn-rotate__ghost,
+.sn-rotate__word {
+  grid-area: 1 / 1;
+}
+.sn-rotate__ghost {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-rotate--slide .sn-rotate__word {
+    animation: sn-rotate-in var(--sn-dur-slow) var(--sn-ease) both;
+  }
+  .sn-rotate--type .sn-rotate__word::after {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-inline-start: 2px;
+    vertical-align: text-bottom;
+    background: currentColor;
+    animation: sn-rotate-caret 1s steps(2, start) infinite;
+  }
+}
+@keyframes sn-rotate-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+}
+@keyframes sn-rotate-caret {
+  to {
+    visibility: hidden;
+  }
+}

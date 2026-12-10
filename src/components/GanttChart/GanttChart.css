@@ -1,0 +1,70 @@
+.sn-gantt {
+  min-width: 0;
+  color: var(--sn-color-text);
+  font: 400 var(--sn-text-xs) / 1.4 var(--sn-font);
+  font-variant-numeric: tabular-nums;
+}
+.sn-gantt__table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.sn-gantt__table th,
+.sn-gantt__table td {
+  padding: var(--sn-space-2);
+  border-bottom: 1px solid var(--sn-color-border-soft);
+  text-align: start;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.sn-gantt__table thead th {
+  color: var(--sn-color-text-dim);
+}
+.sn-gantt__table thead th:first-child {
+  width: 30%;
+}
+.sn-gantt__table tbody th {
+  font-weight: 600;
+}
+.sn-gantt__dates {
+  display: block;
+  color: var(--sn-color-text-dim);
+}
+.sn-gantt__axis span:last-child {
+  float: right;
+}
+.sn-gantt__track {
+  position: relative;
+  display: block;
+  height: 16px;
+  direction: ltr;
+}
+.sn-gantt__bar {
+  position: absolute;
+  top: 50%;
+  height: 12px;
+  overflow: hidden;
+  border-radius: var(--sn-radius-sm);
+  background: color-mix(in oklab, var(--sn-color-accent-2) 30%, transparent);
+  transform: translateY(-50%);
+}
+.sn-gantt__done {
+  display: block;
+  height: 100%;
+  background: var(--sn-color-accent-2);
+}
+.sn-gantt__today {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--sn-color-accent);
+}
+@media (forced-colors: active) {
+  .sn-gantt__bar {
+    border: 1px solid CanvasText;
+  }
+  .sn-gantt__done {
+    background: Highlight;
+  }
+}
