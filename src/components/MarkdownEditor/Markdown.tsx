@@ -10,7 +10,8 @@ export interface MarkdownProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
 /** Só endereços que não executam nada: web, e-mail, âncora e caminho relativo. */
 const safeHref = (href: string) => (/^(https?:\/\/|mailto:|#|\/(?!\/))/i.test(href) ? href : undefined);
 
-const INLINE = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*]+\*|_[^_]+_)|\[([^\]]+)\]\(([^)\s]+)\)/g;
+const INLINE =
+  /(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*]+\*|(?<![\p{L}\p{N}])_[^_]+_(?![\p{L}\p{N}]))|\[([^\]]+)\]\(([^)\s]+)\)/gu;
 
 function inline(text: string): ReactNode[] {
   const out: ReactNode[] = [];

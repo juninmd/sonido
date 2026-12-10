@@ -3,6 +3,7 @@ import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "./DateInput.css";
 
+/** Para limpar um campo preenchido pela metade (ou trocar de registro), troque a `key`. */
 export interface DateInputProps extends Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "onChange" | "defaultValue"> {
   /** Legenda do grupo, ex.: "Data de nascimento". */
   label: string;

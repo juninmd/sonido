@@ -9,7 +9,7 @@
 
 # Sonido
 
-**The Brazilian React design system: 187 components, 8 themes with real identities, and zero dependencies.**
+**The Brazilian React design system: 240+ components, 8 themes with real identities, and zero dependencies.**
 
 [Live docs](https://juninmd.github.io/sonido/) · [Components](docs/componentes.md) · [Themes](docs/guia/temas.md) · [For AI](docs/guia/ia.md) · [Top-10 comparison](docs/comparativo-concorrentes.md)
 
@@ -17,10 +17,10 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><b><font size="5">296</font></b><br /><sub>registry components</sub></td>
+<td align="center" width="25%"><b><font size="5">351</font></b><br /><sub>registry components</sub></td>
 <td align="center" width="25%"><b><font size="5">8</font></b><br /><sub>complete themes</sub></td>
 <td align="center" width="25%"><b><font size="5">0</font></b><br /><sub>runtime dependencies</sub></td>
-<td align="center" width="25%"><b><font size="5">5.4 kB</font></b><br /><sub>gzip, Button alone (JS)</sub></td>
+<td align="center" width="25%"><b><font size="5">6.5 kB</font></b><br /><sub>gzip, Button alone (JS)</sub></td>
 </tr>
 </table>
 
@@ -32,7 +32,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![MIT](https://img.shields.io/badge/license-MIT-f5b73d?style=flat-square)](LICENSE)
 
-<sub><a href="README.md">Português</a> · <b>English</b> · React 19 · pt-BR / en / es · RTL · 1101 tests in CI</sub>
+<sub><a href="README.md">Português</a> · <b>English</b> · React 19 · pt-BR / en / es · RTL · 1215 tests in CI</sub>
 
 </div>
 
@@ -51,13 +51,13 @@
 </td><td width="50%">
 
 🧱 **Ready-made screens to copy**
-9 full blocks (`Dashboard`, `CheckoutPix`, `Pricing`, `Login`, `AppShell`, …) and 199 shadcn-format items via the CLI. Responsive from 320px to 1280px, covered by CI layout tests.
+10 full blocks (`Dashboard`, `CheckoutPix`, `Pricing`, `Login`, `AppShell`, …) and 255 shadcn-format items via the CLI. Responsive from 320px to 1280px, covered by CI layout tests.
 
 </td></tr>
 <tr><td width="50%">
 
 ♿ **WCAG 2.2 AA verified by construction**
-Axe across all 8 themes with **zero violations** ([report](docs/a11y.md)), 40–44px targets, visible focus, `forced-colors`, reduced motion, RTL via logical properties, and 1101 tests including APG-pattern keyboard behavior.
+Axe across all 8 themes with **zero violations** ([report](docs/a11y.md)), 40–44px targets, visible focus, `forced-colors`, reduced motion, RTL via logical properties, and 1215 tests including APG-pattern keyboard behavior.
 
 </td><td width="50%">
 
@@ -67,8 +67,8 @@ MCP server (`sonido-mcp`), `registry.json`, `llms.txt`, and `sonido lint` embedd
 </td></tr>
 <tr><td width="50%">
 
-📦 **180+ components, size-budgeted bundle**
-Forms, tables, SVG charts, media, data displays, and Brazilian widgets (Pix BR Code, CPF, CNPJ, BRL). Size is locked in CI: 57 kB gzip of total CSS, 8.3 kB for Button alone — and **zero dependencies** beyond React.
+📦 **240+ components, size-budgeted bundle**
+Forms, tables, SVG charts, media, data displays, and Brazilian widgets (Pix BR Code, CPF, CNPJ, BRL). Size is locked in CI: 65.5 kB gzip of total CSS, 8.3 kB for Button alone — and **zero dependencies** beyond React.
 
 </td><td width="50%">
 
@@ -81,6 +81,12 @@ Built-in pt/en/es UI strings via `SonidoProvider`, `Intl` pt-BR formatting, runt
 ---
 
 ## Tour
+
+<p align="center">
+  <img src=".github/assets/novidades.png" alt="Nine Sonido components in the glass theme: liquid glass, candlestick, Sankey, Kanban, funnel, task plan, Gantt, approval card and uptime history" width="920" />
+</p>
+
+**Glass, data and assistant.** `LiquidGlass`, financial and flow charts, Kanban and AI chat parts, in the `glass` theme. Glass turns opaque when the system asks for less transparency.
 
 <table>
 <tr>
@@ -191,7 +197,7 @@ npx @juninmd/sonido lint src blocks
 claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp
 ```
 
-The `registry.json` (296 components, 94 utilities, 9 blocks, 8 themes, tokens) is the single source for the CLI, the MCP server, and `llms.txt` — generated from the TypeScript types and real stories. Details in [Sonido for AI](docs/guia/ia.md).
+The `registry.json` (351 components, 97 utilities, 10 blocks, 8 themes, tokens) is the single source for the CLI, the MCP server, and `llms.txt` — generated from the TypeScript types and real stories. Details in [Sonido for AI](docs/guia/ia.md).
 
 ---
 
@@ -238,7 +244,7 @@ Requires Node 20+ (CI runs on Node 22).
 | 🧩 [Component catalog](docs/componentes.md)              | Full catalog with links to each component's live editor                                           |
 | 🎨 [Themes & tokens](docs/guia/temas.md)                 | All 8 themes, `createTheme`, W3C DTCG export, and `--sn-*` tokens                                 |
 | 💨 [Tailwind CSS v4](docs/guia/tailwind.md)              | Explicit `@layer` order, `@theme inline`, `@custom-variant`, and `@utility` helpers               |
-| 🧱 [Ready-made blocks & CLI](docs/guia/cli-e-blocos.md)  | `create`, `add`, `theme`, `tokens`, `lint`, and all 9 blocks                                      |
+| 🧱 [Ready-made blocks & CLI](docs/guia/cli-e-blocos.md)  | `create`, `add`, `theme`, `tokens`, `lint`, and all 10 blocks                                     |
 | 🤖 [Sonido for AI](docs/guia/ia.md)                      | `sonido-mcp`, `llms.txt`, shadcn registry, and `review_ui`                                        |
 | 🌎 [i18n, RTL & Brazil](docs/guia/i18n.md)               | `SonidoProvider` (pt/en/es), RTL logical properties, CPF, CNPJ, and Pix                           |
 | 🧪 [Quality & accessibility](docs/guia/qualidade.md)     | Axe checks across 8 themes ([report](docs/a11y.md)), visual regression, and size budgets          |

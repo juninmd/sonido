@@ -10,14 +10,28 @@ export interface JsonViewerProps extends HTMLAttributes<HTMLDivElement> {
   openDepth?: number;
 }
 
-function Node({ name, value, depth, openDepth }: { name?: string; value: unknown; depth: number; openDepth: number }) {
+interface NodeProps {
+  name?: string;
+  value: unknown;
+  depth: number;
+  openDepth: number;
+  /** Objetos acima deste, para cortar referência circular. */
+  seen: unknown[];
+}
+
+function Node({ name, value: raw, depth, openDepth, seen }: NodeProps) {
+  const toJSON = (raw as { toJSON?: () => unknown } | null)?.toJSON;
+  const value = typeof toJSON === "function" ? toJSON.call(raw) : raw;
   const key = name === undefined ? null : <span className="sn-json__key">{name}: </span>;
-  if (value === null || typeof value !== "object") {
+  const circular = seen.includes(value);
+  if (value === null || typeof value !== "object" || circular) {
     const kind = value === null ? "null" : typeof value;
     return (
       <div className="sn-json__leaf">
         {key}
-        <span className={`sn-json__value sn-json__value--${kind}`}>{JSON.stringify(value) ?? "undefined"}</span>
+        <span className={`sn-json__value sn-json__value--${kind}`}>
+          {circular ? "[circular]" : typeof value === "bigint" ? `${value}n` : (JSON.stringify(value) ?? "undefined")}
+        </span>
       </div>
     );
   }
@@ -33,7 +47,7 @@ function Node({ name, value, depth, openDepth }: { name?: string; value: unknown
       </summary>
       <div className="sn-json__children">
         {entries.map(([k, v]) => (
-          <Node key={k} name={k} value={v} depth={depth + 1} openDepth={openDepth} />
+          <Node key={k} name={k} value={v} depth={depth + 1} openDepth={openDepth} seen={[...seen, value]} />
         ))}
       </div>
     </details>
@@ -44,7 +58,7 @@ function Node({ name, value, depth, openDepth }: { name?: string; value: unknown
 export function JsonViewer({ value, label, openDepth = 2, className, ...rest }: JsonViewerProps) {
   return (
     <div data-slot="json-viewer" role="group" aria-label={label} className={cx("sn-json", className)} {...rest}>
-      <Node value={value} depth={0} openDepth={openDepth} />
+      <Node value={value} depth={0} openDepth={openDepth} seen={[]} />
     </div>
   );
 }

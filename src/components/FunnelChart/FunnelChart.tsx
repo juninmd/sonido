@@ -26,7 +26,8 @@ export function FunnelChart({ steps, label, format = String, className, ...rest 
       {steps.map((step, i) => {
         const before = steps[i - 1]?.value;
         return (
-          <li key={step.label} className="sn-funnel__step">
+          // biome-ignore lint/suspicious/noArrayIndexKey: etapas em ordem fixa
+          <li key={`${step.label}-${i}`} className="sn-funnel__step">
             <span className="sn-funnel__head">
               <strong>{step.label}</strong>
               <span>

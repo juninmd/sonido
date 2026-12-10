@@ -3,10 +3,12 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--sn-space-2);
   padding: var(--sn-space-3);
-  border: 1px solid var(--sn-color-border-control);
+  border: 1px solid var(--sn-card-border);
   border-radius: var(--sn-radius);
-  background: var(--sn-color-surface);
+  background: var(--sn-card-bg);
   transition: border-color var(--sn-dur) var(--sn-ease);
+  backdrop-filter: var(--sn-card-blur);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-card);
 }
 .sn-prompt:focus-within {
   border-color: var(--sn-color-accent-2);

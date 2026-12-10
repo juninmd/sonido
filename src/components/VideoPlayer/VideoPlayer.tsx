@@ -32,6 +32,10 @@ export function VideoPlayer({ src, label, poster, tracks = [], className, ...res
   const [rate, setRate] = useState(1);
   const [caption, setCaption] = useState<string | null>(null);
   const [fullscreen, setFullscreen] = useState(false);
+  // Com vários players na tela, o teclado vale só para o que está sob o ponteiro ou o foco.
+  const [engaged, setEngaged] = useState(false);
+  const [canPip, setCanPip] = useState(false);
+  useEffect(() => setCanPip("pictureInPictureEnabled" in document), []);
 
   useEffect(() => {
     const change = () => setFullscreen(document.fullscreenElement === root.current);
@@ -52,10 +56,24 @@ export function VideoPlayer({ src, label, poster, tracks = [], className, ...res
     if (el.paused) el.play()?.catch(() => setStatus("paused"));
     else el.pause();
   };
-  const canPip = typeof document !== "undefined" && "pictureInPictureEnabled" in document;
 
   return (
-    <div ref={root} data-slot="video-player" className={cx("sn-player", className)} {...rest}>
+    <div
+      ref={root}
+      data-slot="video-player"
+      className={cx("sn-player", className)}
+      role="group"
+      aria-label={label}
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: com o foco no player, os atalhos de teclado valem
+      tabIndex={0}
+      onPointerEnter={() => setEngaged(true)}
+      onPointerLeave={() => setEngaged(false)}
+      onFocus={() => setEngaged(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setEngaged(false);
+      }}
+      {...rest}
+    >
       {/* biome-ignore lint/a11y/useMediaCaption: as legendas vêm de quem usa, pela prop tracks */}
       <video
         ref={video}
@@ -84,6 +102,7 @@ export function VideoPlayer({ src, label, poster, tracks = [], className, ...res
         ))}
       </video>
       <VideoControls
+        shortcuts={engaged}
         status={status}
         time={time}
         buffered={buffered}

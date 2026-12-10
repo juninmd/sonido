@@ -3,11 +3,13 @@
   position: relative;
   min-width: 0;
   padding: var(--sn-space-5);
-  border: 1px solid var(--sn-color-border-soft);
+  border: 1px solid var(--sn-card-border);
   border-radius: var(--sn-radius);
-  background: var(--sn-color-surface);
+  background: var(--sn-card-bg);
   transform: perspective(800px) rotateX(var(--sn-tilt-x, 0deg)) rotateY(var(--sn-tilt-y, 0deg));
   transition: transform var(--sn-dur) var(--sn-ease);
+  backdrop-filter: var(--sn-card-blur);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-card);
 }
 .sn-tilt--glare::after {
   content: "";

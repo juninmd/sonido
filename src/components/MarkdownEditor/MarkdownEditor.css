@@ -12,9 +12,11 @@
 .sn-mdedit__box {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--sn-color-border-control);
+  border: 1px solid var(--sn-card-border);
   border-radius: var(--sn-radius);
-  background: var(--sn-color-surface);
+  background: var(--sn-card-bg);
+  backdrop-filter: var(--sn-card-blur);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-card);
 }
 .sn-mdedit__box:focus-within {
   border-color: var(--sn-color-accent-2);

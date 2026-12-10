@@ -20,7 +20,7 @@ export interface SankeyRibbon extends SankeyLink {
 }
 
 /** Posiciona nós em colunas (pela distância da origem) e as faixas dentro de cada nó. Ciclos são ignorados. */
-export function sankeyLayout(input: SankeyLink[], height: number, gap = 12) {
+export function sankeyLayout(input: SankeyLink[], height: number, maxGap = 12) {
   const links = input.filter((l) => l.value > 0 && l.from !== l.to);
   const names = [...new Set(links.flatMap((l) => [l.from, l.to]))];
   const column = new Map(names.map((n) => [n, 0]));
@@ -41,6 +41,8 @@ export function sankeyLayout(input: SankeyLink[], height: number, gap = 12) {
   }));
   const columns = Math.max(0, ...nodes.map((n) => n.column)) + 1;
   const groups = Array.from({ length: columns }, (_, c) => nodes.filter((n) => n.column === c));
+  // O vão encolhe quando uma coluna tem nós demais; nunca consome mais que metade da altura.
+  const gap = Math.min(maxGap, height / (2 * Math.max(1, ...groups.map((g) => g.length))));
   // Uma escala só: a coluna mais cheia define quantos px vale cada unidade.
   const scale = Math.min(
     ...groups.map((g) => (height - gap * (g.length - 1)) / (g.reduce((s, n) => s + n.value, 0) || 1)),

@@ -86,7 +86,8 @@ export function CandlestickChart({
               const up = d.close >= d.open;
               return (
                 <div
-                  key={d.label}
+                  // biome-ignore lint/suspicious/noArrayIndexKey: horários se repetem entre dias
+                  key={`${d.label}-${i}`}
                   className={cx("sn-candles__slot", up ? "sn-candles__slot--up" : "sn-candles__slot--down")}
                   onPointerEnter={() => setActive(i)}
                 >
@@ -121,8 +122,9 @@ export function CandlestickChart({
               </tr>
             </thead>
             <tbody>
-              {data.map((d) => (
-                <tr key={d.label}>
+              {data.map((d, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: horários se repetem entre dias
+                <tr key={`${d.label}-${i}`}>
                   <th scope="row">{d.label}</th>
                   <td>{format(d.open)}</td>
                   <td>{format(d.high)}</td>

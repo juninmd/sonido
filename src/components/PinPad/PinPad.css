@@ -37,7 +37,7 @@
   height: 56px;
   border: 1px solid var(--sn-color-border-control);
   border-radius: var(--sn-radius);
-  background: var(--sn-color-surface);
+  background: var(--sn-glass-fill), var(--sn-glass);
   color: var(--sn-color-text);
   font: 600 var(--sn-text-lg) / 1 var(--sn-font);
   cursor: pointer;

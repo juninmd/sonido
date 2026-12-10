@@ -16,14 +16,16 @@ export interface CoverFlowProps extends HTMLAttributes<HTMLElement> {
 }
 
 /** Carrossel em perspectiva: o item do meio fica de frente e os vizinhos inclinados. Setas, teclado e arrasto. */
-export function CoverFlow({ items, label, className, ...rest }: CoverFlowProps) {
+export function CoverFlow({ items, label, className, onKeyDown: outerKeyDown, ...rest }: CoverFlowProps) {
   const { messages } = useSonido();
   const [index, setIndex] = useState(0);
   const start = useRef<number | null>(null);
   const last = items.length - 1;
   const current = Math.min(index, Math.max(0, last));
   const go = (to: number) => setIndex(Math.min(last, Math.max(0, to)));
-  const onKeyDown = (e: KeyboardEvent) => {
+  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+    outerKeyDown?.(e);
+    if (e.defaultPrevented || (e.target as HTMLElement).closest("input, textarea, select, [contenteditable]")) return;
     if (e.key === "ArrowLeft") go(current - 1);
     else if (e.key === "ArrowRight") go(current + 1);
     else return;
@@ -70,13 +72,23 @@ export function CoverFlow({ items, label, className, ...rest }: CoverFlowProps) 
         })}
       </div>
       <div className="sn-coverflow__nav">
-        <button type="button" aria-label={messages.previous} disabled={current === 0} onClick={() => go(current - 1)}>
+        <button
+          type="button"
+          aria-label={messages.previous}
+          aria-disabled={current === 0}
+          onClick={() => go(current - 1)}
+        >
           ‹
         </button>
         <span aria-live="polite">
           {items[current]?.title} · {messages.progressOf(current + 1, items.length)}
         </span>
-        <button type="button" aria-label={messages.next} disabled={current === last} onClick={() => go(current + 1)}>
+        <button
+          type="button"
+          aria-label={messages.next}
+          aria-disabled={current === last}
+          onClick={() => go(current + 1)}
+        >
           ›
         </button>
       </div>
