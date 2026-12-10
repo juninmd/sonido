@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [3.1.1](https://github.com/juninmd/sonido/compare/v3.1.0...v3.1.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **tokens:** borda de controle com folga sobre 3:1 nos 8 temas ([#175](https://github.com/juninmd/sonido/issues/175)) ([65f8597](https://github.com/juninmd/sonido/commit/65f859742e53bc409a2f1116c2246c651781b2e5))
+
 # [3.1.0](https://github.com/juninmd/sonido/compare/v3.0.0...v3.1.0) (2026-12-08)
 
 
