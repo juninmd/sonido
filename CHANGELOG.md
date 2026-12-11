@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [3.19.1](https://github.com/juninmd/sonido/compare/v3.19.0...v3.19.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **sheet:** animação de abertura e saída suave nos quatro lados ([b40c7a3](https://github.com/juninmd/sonido/commit/b40c7a3c652b3751f4676b7de9b0f7f964a76c52))
+
 # [3.19.0](https://github.com/juninmd/sonido/compare/v3.18.0...v3.19.0) (2026-12-11)
 
 
