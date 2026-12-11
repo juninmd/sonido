@@ -102,7 +102,19 @@ Folhas: [glass](folha-7-glass.png), [light](folha-7-light.png).
 | `SplitFlap`   | Placar de palhetas                    |
 | `StreakCard`  | Sequência de dias com a semana        |
 
-A listagem pública só entrega os primeiros 60 itens de cada categoria; o restante não é alcançável por leitura.
+As listas por categoria mostram 60 itens; os nomes de todas as peças foram conferidos na leva seguinte.
+
+## Sétima leva: o que o catálogo completo revelou
+
+Folhas: [glass](folha-8-glass.png), [light](folha-8-light.png). Mapa por família em [cobertura.md](cobertura.md).
+
+| Componente      | O que faz                                |
+| --------------- | ---------------------------------------- |
+| `Terminal`      | Saída de terminal com cópia dos comandos |
+| `SlideButton`   | Confirma deslizando                      |
+| `EmojiPicker`   | Grade de emojis com busca em pt-BR       |
+| `EventCalendar` | Mês com compromissos                     |
+| `BottomNav`     | Navegação de rodapé                      |
 
 ## Material de vidro
 
