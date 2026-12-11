@@ -5,7 +5,7 @@ export function burst(from: Element, opts: { count?: number; colors?: string[] }
   const colors =
     opts.colors ??
     ["--sn-sig-1", "--sn-sig-2", "--sn-sig-3", "--sn-color-gold", "--sn-color-aqua"].map(
-      (v) => css.getPropertyValue(v).trim() || "#ff4d8d",
+      (v) => css.getPropertyValue(v).trim() || "#6366f1",
     );
   const r = from.getBoundingClientRect();
   const cx = r.left + r.width / 2;

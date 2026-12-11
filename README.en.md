@@ -169,16 +169,16 @@ const css = themeToCss(createTheme({ accent: "#0ea5e9", mode: "light" }), ':root
 
 Each theme is a complete identity — surfaces, radii, blur, shadows, and its own button palette (`--sn-color-btn-*`), all in oklch:
 
-| Theme             | `data-theme`  | Vibe                                   |
-| ----------------- | ------------- | -------------------------------------- |
-| Ember _(default)_ | `dark`        | Warm dark, ember→rose→orchid signature |
-| Daybreak          | `light`       | Crisp light porcelain                  |
-| Hueco Mundo       | `hueco-mundo` | Architectural noir, sharp corners      |
-| Canto             | `canto`       | Green-tinted dark widget               |
-| Clear Side        | `canto-claro` | The luminous Canto                     |
-| Dracula           | `dracula`     | Code-editor purple                     |
-| Glass             | `glass`       | Frosted translucent glass              |
-| Aurora            | `aurora`      | Living gradients over dark             |
+| Theme              | `data-theme`  | Vibe                                   |
+| ------------------ | ------------- | -------------------------------------- |
+| Indigo _(default)_ | `dark`        | Neutral dark, restrained indigo accent |
+| Daybreak           | `light`       | Crisp light porcelain                  |
+| Hueco Mundo        | `hueco-mundo` | Architectural noir, sharp corners      |
+| Canto              | `canto`       | Green-tinted dark widget               |
+| Clear Side         | `canto-claro` | The luminous Canto                     |
+| Dracula            | `dracula`     | Code-editor purple                     |
+| Glass              | `glass`       | Frosted translucent glass              |
+| Aurora             | `aurora`      | Living gradients over dark             |
 
 And `data-theme="auto"` follows the system `prefers-color-scheme` in pure CSS — no JS, no flash.
 

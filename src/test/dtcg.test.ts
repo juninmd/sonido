@@ -54,7 +54,7 @@ describe("tokens.dtcg.json (W3C DTCG 2025.10)", () => {
 
   it("accent-2 do tema dark sai em oklch exato, não clipado", () => {
     const tok = (out.dark.color["accent-2"] as unknown as { $value: any }).$value;
-    expect(tok).toMatchObject({ colorSpace: "oklch", components: [0.659, 0.212, 298.47], hex: "#a56bff" });
+    expect(tok).toMatchObject({ colorSpace: "oklch", components: [0.72, 0.13, 300], hex: "#b191ea" });
   });
 
   it("camadas z entram como number (inclusive o zero)", () => {

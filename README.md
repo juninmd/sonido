@@ -169,16 +169,16 @@ const css = themeToCss(createTheme({ accent: "#0ea5e9", mode: "light" }), ':root
 
 Cada tema é uma identidade completa — superfície, raios, blur, sombras e paleta de botões próprios (`--sn-color-btn-*`), todos em oklch:
 
-| Tema             | `data-theme`  | Clima                                       |
-| ---------------- | ------------- | ------------------------------------------- |
-| Brasa _(padrão)_ | `dark`        | Escuro quente, assinatura ember→rose→orchid |
-| Alvorada         | `light`       | Porcelana clara e nítida                    |
-| Hueco Mundo      | `hueco-mundo` | Noir arquitetônico, cantos cortantes        |
-| Canto            | `canto`       | Escuro esverdeado de widget                 |
-| Canto claro      | `canto-claro` | Versão luminosa do Canto                    |
-| Drácula          | `dracula`     | Roxo de editor de código                    |
-| Glass            | `glass`       | Vidro fosco translúcido                     |
-| Aurora           | `aurora`      | Gradientes vivos sobre o escuro             |
+| Tema              | `data-theme`  | Clima                                |
+| ----------------- | ------------- | ------------------------------------ |
+| Índigo _(padrão)_ | `dark`        | Escuro neutro, acento índigo sóbrio  |
+| Alvorada          | `light`       | Porcelana clara e nítida             |
+| Hueco Mundo       | `hueco-mundo` | Noir arquitetônico, cantos cortantes |
+| Canto             | `canto`       | Escuro esverdeado de widget          |
+| Canto claro       | `canto-claro` | Versão luminosa do Canto             |
+| Drácula           | `dracula`     | Roxo de editor de código             |
+| Glass             | `glass`       | Vidro fosco translúcido              |
+| Aurora            | `aurora`      | Gradientes vivos sobre o escuro      |
 
 E `data-theme="auto"` segue o `prefers-color-scheme` do sistema só com CSS, sem JS e sem flash.
 

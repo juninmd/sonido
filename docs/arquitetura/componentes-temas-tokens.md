@@ -18,7 +18,7 @@ Textos internos vêm de `useSonido().messages` (`SonidoProvider`, pt/en/es). Pre
 
 ## Vocabulário
 
-- **tone**: `accent`, `violet`, `aqua`, `gold`, `success`, `warning`, `danger`, `info`, `neutral` (nomes antigos ficam como alias obsoleto). Cor tem função: coral = ação, violeta = foco, aqua = progresso, dourado = destaque.
+- **tone**: `accent`, `violet`, `aqua`, `gold`, `success`, `warning`, `danger`, `info`, `neutral` (nomes antigos ficam como alias obsoleto). Cor tem função: índigo = ação, violeta = foco, aqua = progresso, dourado = destaque.
 - **Estados de dados**: `loading`, `error`, `onRetry`, vazio automático via `DataState`.
 - **Layout**: `Container`, `Section`, `Stack`, `Grid`; espaço só da escala `xs..3xl`.
 
