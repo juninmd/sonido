@@ -115,7 +115,6 @@
 }
 .sn-navrail__link[aria-current="page"] .sn-navrail__icon {
   color: var(--sn-color-accent);
-  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--sn-color-accent) 70%, transparent));
 }
 .sn-navrail__icon {
   display: grid;

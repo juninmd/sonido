@@ -42,7 +42,6 @@
 }
 .sn-spark__end {
   fill: var(--sn-sp-2);
-  filter: drop-shadow(0 0 4px var(--sn-sp-2));
 }
 @keyframes sn-draw {
   to {

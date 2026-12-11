@@ -93,9 +93,7 @@
 }
 @keyframes sn-lead-glow {
   50% {
-    box-shadow:
-      0 0 0 3px var(--sn-color-gold),
-      0 0 28px 6px color-mix(in oklab, var(--sn-color-gold) 50%, transparent);
+    box-shadow: 0 0 0 3px var(--sn-color-gold);
   }
 }
 @keyframes sn-win-in {

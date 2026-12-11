@@ -14,7 +14,6 @@
 .sn-star__full {
   fill: var(--sn-color-gold);
   stroke: var(--sn-color-gold);
-  filter: drop-shadow(0 0 4px color-mix(in oklab, var(--sn-color-gold) 50%, transparent));
 }
 .sn-rating--input button {
   display: grid;

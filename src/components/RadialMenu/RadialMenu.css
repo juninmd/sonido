@@ -89,7 +89,7 @@
 .sn-radial__node[data-active] {
   background: var(--sn-rn);
   color: var(--sn-color-on-accent);
-  box-shadow: 0 8px 24px color-mix(in oklab, var(--sn-rn) 45%, transparent);
+  box-shadow: var(--sn-shadow-pop);
 }
 .sn-radial__label {
   position: absolute;

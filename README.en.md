@@ -24,7 +24,7 @@
 </tr>
 </table>
 
-[![npm](https://img.shields.io/npm/v/@juninmd/sonido?style=flat-square&color=ff3d6e&label=npm)](https://www.npmjs.com/package/@juninmd/sonido)
+[![npm](https://img.shields.io/npm/v/@juninmd/sonido?style=flat-square&color=4766ca&label=npm)](https://www.npmjs.com/package/@juninmd/sonido)
 [![Downloads](https://img.shields.io/npm/dm/@juninmd/sonido?style=flat-square&color=3fe3d3&label=downloads/mo)](https://www.npmjs.com/package/@juninmd/sonido)
 [![Bundle](https://img.shields.io/bundlephobia/minzip/@juninmd/sonido?style=flat-square&color=f5b73d&label=bundle)](https://bundlephobia.com/package/@juninmd/sonido)
 [![CI](https://img.shields.io/github/actions/workflow/status/juninmd/sonido/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/juninmd/sonido/actions/workflows/ci.yml)

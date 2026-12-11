@@ -38,12 +38,11 @@
 .sn-chip:active {
   transform: scale(0.96);
 }
-/* Ligado: tinta do acento com borda e brilho, como os filtros da games-gallery. */
+/* Ligado: tinta do acento com borda, sem brilho. */
 .sn-chip[aria-pressed="true"] {
   color: var(--sn-color-text);
   background: color-mix(in oklab, var(--sn-color-accent) 24%, transparent);
   border-color: var(--sn-color-accent);
-  box-shadow: 0 8px 20px -10px var(--sn-color-accent);
 }
 @media (forced-colors: active) {
   .sn-chip[aria-pressed="true"] {

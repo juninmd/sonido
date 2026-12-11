@@ -62,10 +62,10 @@
   content: "";
   position: absolute;
   bottom: var(--sn-space-1);
-  left: 50%;
+  inset-inline: 0;
   width: 6px;
   height: 6px;
-  margin-left: -3px;
+  margin-inline: auto;
   border-radius: 50%;
   background: var(--sn-color-accent);
 }
