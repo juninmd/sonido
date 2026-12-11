@@ -2,6 +2,19 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.18.0](https://github.com/juninmd/sonido/compare/v3.17.1...v3.18.0) (2026-12-11)
+
+
+### Bug Fixes
+
+* remove a classe morta .sn-blk-stats dos blocos ([dd6392a](https://github.com/juninmd/sonido/commit/dd6392a789814b392fa85dbf520e4997d9a0d4b2))
+* segunda varredura de CSS legado (brilhos, hsl sem contraste, rosa antigo) ([6368d06](https://github.com/juninmd/sonido/commit/6368d06bdf9a229eda2f1dfe6d306df1be06dab6))
+
+
+### Features
+
+* **glass:** vidro líquido, pílula deslizante na navegação e portalTransition [visual:update] ([d41af7f](https://github.com/juninmd/sonido/commit/d41af7f7869d86a438afea227fd8ddd0862de65b))
+
 ## [3.17.1](https://github.com/juninmd/sonido/compare/v3.17.0...v3.17.1) (2026-12-11)
 
 
