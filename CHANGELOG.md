@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [3.17.1](https://github.com/juninmd/sonido/compare/v3.17.0...v3.17.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* remove CSS legado que brigava com o visual plano ([bdc487d](https://github.com/juninmd/sonido/commit/bdc487d79dc4d688af0ac38106e934d40900f9e3))
+
 # [3.17.0](https://github.com/juninmd/sonido/compare/v3.16.0...v3.17.0) (2026-12-11)
 
 
