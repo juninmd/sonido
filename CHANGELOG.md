@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.15.0](https://github.com/juninmd/sonido/compare/v3.14.0...v3.15.0) (2026-12-11)
+
+
+### Features
+
+* botao dividido, menu de criar, texto em movimento e sequencia de dias ([06bc4b0](https://github.com/juninmd/sonido/commit/06bc4b0e2ff1ba1952594fa5f93c7c5b83eb7f8f))
+
 # [3.14.0](https://github.com/juninmd/sonido/compare/v3.13.1...v3.14.0) (2026-12-10)
 
 
