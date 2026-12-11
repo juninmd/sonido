@@ -1,0 +1,31 @@
+.sn-shimmer {
+  color: var(--sn-color-text-dim);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (background-clip: text) {
+    .sn-shimmer {
+      background:
+        linear-gradient(100deg, var(--sn-color-text-dim) 40%, var(--sn-color-text) 50%, var(--sn-color-text-dim) 60%) 0
+        0 / 250% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: sn-shimmer 2s linear infinite;
+    }
+  }
+}
+@keyframes sn-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@media (forced-colors: active) {
+  .sn-shimmer {
+    background: none;
+    color: CanvasText;
+    animation: none;
+  }
+}

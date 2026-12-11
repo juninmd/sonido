@@ -1,0 +1,35 @@
+.sn-flap__board {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  perspective: 300px;
+  direction: ltr;
+}
+.sn-flap__cell {
+  min-width: 1ch;
+  padding: var(--sn-space-1) var(--sn-space-2);
+  border: 1px solid var(--sn-card-border);
+  border-radius: var(--sn-radius-xs);
+  /* A linha do meio é a dobra da palheta. */
+  background: linear-gradient(
+    to bottom,
+    var(--sn-color-surface-hover) 49%,
+    var(--sn-color-border) 50%,
+    var(--sn-color-surface) 51%
+  );
+  color: var(--sn-color-text);
+  font: 700 var(--sn-text-lg) / 1.3 var(--sn-font-mono);
+  text-align: center;
+  animation: sn-flap var(--sn-dur-slow) var(--sn-ease) both;
+  animation-delay: calc(var(--sn-flap-i) * 40ms);
+}
+@keyframes sn-flap {
+  from {
+    transform: rotateX(-90deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sn-flap__cell {
+    animation: none;
+  }
+}

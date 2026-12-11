@@ -1,0 +1,44 @@
+.sn-actionmenu {
+  display: inline-block;
+}
+.sn-actionmenu .sn-actionmenu__button {
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--sn-glass-edge);
+  border-radius: 50%;
+  padding: 0;
+  background: var(--sn-color-btn-primary-bg);
+  color: var(--sn-color-btn-primary-fg);
+  box-shadow:
+    inset 0 1px 0 var(--sn-glass-edge),
+    var(--sn-shadow-card);
+  font: 400 1.75rem / 1 var(--sn-font);
+  cursor: pointer;
+}
+.sn-actionmenu__button span {
+  display: block;
+  transition: transform var(--sn-dur) var(--sn-ease);
+}
+.sn-actionmenu__button[aria-expanded="true"] span {
+  transform: rotate(45deg);
+}
+.sn-actionmenu .sn-actionmenu__button:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
+.sn-actionmenu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--sn-space-3);
+}
+.sn-actionmenu__item small {
+  display: block;
+  color: var(--sn-color-text-dim);
+  font-size: var(--sn-text-xs);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sn-actionmenu__button span {
+    transition: none;
+  }
+}

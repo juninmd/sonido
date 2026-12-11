@@ -35,7 +35,8 @@ const BUDGET = {
   // VideoPlayer, CursorTrail, UptimeBar, PinPad, TableOfContents, CoverFlow, Loader, FlipCard, FunnelChart,
   // JsonViewer, ApprovalCard, ContextMeter, Citation, MessageQueue) e os textos em pt/en/es (~10 kB).
   // 176 kB: correções da homologação (foco, dados vazios, teclado) deixaram o pacote em 175,0 kB.
-  "dist/index.js": 176 * KB,
+  // 177 kB: +SplitButton, ActionMenu, ShimmerText, SplitFlap e StreakCard (~0,9 kB).
+  "dist/index.js": 177 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
@@ -52,7 +53,8 @@ const BUDGET = {
   // 62,5 kB: +CSS dos mesmos 13 componentes (~1,9 kB).
   // 65,5 kB: +CSS dos mesmos 18 componentes (~2,5 kB).
   // 66 kB: +LiquidGlass, ProgressiveBlur, ActionBar, Conversation e TaskPlan (~0,8 kB).
-  "dist/sonido.css": 66 * KB,
+  // 67 kB: +CSS dos mesmos cinco componentes (~0,9 kB).
+  "dist/sonido.css": 67 * KB,
   // 6,5 kB: idem, os 8 temas em oklch (+0,2 kB).
   "dist/tokens.css": 6.5 * KB,
   // 4,7 kB: +3 textos (resizePanels, rangeStart, rangeEnd) em 3 idiomas.
