@@ -4,8 +4,8 @@
   overflow: hidden;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--sn-color-border) 60%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--sn-color-border) 60%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in oklab, var(--sn-color-border) 60%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--sn-color-border) 60%, transparent) 1px, transparent 1px);
   background-size: var(--sn-gridbg-size) var(--sn-gridbg-size);
 }
 .sn-gridbg--dots {

@@ -17,7 +17,7 @@
   padding: 0 var(--sn-space-2);
   border: 0;
   border-radius: var(--sn-radius-xs);
-  background: color-mix(in srgb, var(--sn-color-accent) 12%, transparent);
+  background: color-mix(in oklab, var(--sn-color-accent) 12%, transparent);
   color: var(--sn-color-text);
   font: inherit;
   font-weight: 600;
@@ -25,7 +25,7 @@
 }
 @media (hover: hover) {
   .sn-srcstack__toggle:hover {
-    background: color-mix(in srgb, var(--sn-color-accent) 22%, transparent);
+    background: color-mix(in oklab, var(--sn-color-accent) 22%, transparent);
   }
 }
 .sn-srcstack__toggle:focus-visible {

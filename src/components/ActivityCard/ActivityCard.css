@@ -87,9 +87,9 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid color-mix(in srgb, var(--sn-activity-tone) 35%, transparent);
+  border: 1px solid color-mix(in oklab, var(--sn-activity-tone) 35%, transparent);
   border-radius: var(--sn-radius);
-  background: color-mix(in srgb, var(--sn-activity-tone) 14%, transparent);
+  background: color-mix(in oklab, var(--sn-activity-tone) 14%, transparent);
   color: var(--sn-activity-tone);
 }
 .sn-activity__value {

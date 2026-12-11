@@ -4,9 +4,9 @@
   align-items: center;
   gap: var(--sn-space-1-5);
   padding: 2px var(--sn-space-2-5);
-  border: 1px solid color-mix(in srgb, var(--sn-sv) 32%, transparent);
+  border: 1px solid color-mix(in oklab, var(--sn-sv) 32%, transparent);
   border-radius: var(--sn-radius-pill);
-  background: color-mix(in srgb, var(--sn-sv) 12%, transparent);
+  background: color-mix(in oklab, var(--sn-sv) 12%, transparent);
   color: color-mix(in oklab, var(--sn-sv) 75%, var(--sn-color-text));
   font: 600 var(--sn-text-xs) / 1.6 var(--sn-font);
 }

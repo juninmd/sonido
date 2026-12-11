@@ -18,7 +18,7 @@
   gap: var(--sn-space-1);
   width: 84px;
   border: 0;
-  background: color-mix(in srgb, var(--sn-swipe-tone) 26%, var(--sn-color-surface));
+  background: color-mix(in oklab, var(--sn-swipe-tone) 26%, var(--sn-color-surface));
   color: var(--sn-color-text);
   font: inherit;
   font-size: var(--sn-text-xs);
@@ -27,7 +27,7 @@
 }
 @media (hover: hover) {
   .sn-swipe__action:hover {
-    background: color-mix(in srgb, var(--sn-swipe-tone) 36%, var(--sn-color-surface));
+    background: color-mix(in oklab, var(--sn-swipe-tone) 36%, var(--sn-color-surface));
   }
 }
 .sn-swipe__action:focus-visible {

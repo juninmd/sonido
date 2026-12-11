@@ -1,6 +1,6 @@
 .sn-liquid {
   position: relative;
-  background: color-mix(in srgb, var(--sn-color-surface) 38%, transparent);
+  background: color-mix(in oklab, var(--sn-color-surface) 38%, transparent);
   border: 1px solid var(--sn-glass-edge);
   color: var(--sn-color-text);
   -webkit-backdrop-filter: var(--sn-liquid-filter, blur(var(--sn-blur)) saturate(160%));

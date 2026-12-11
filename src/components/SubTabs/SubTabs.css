@@ -9,7 +9,7 @@
   scrollbar-width: none;
   border: 1px solid var(--sn-color-border-soft);
   border-radius: var(--sn-radius);
-  background: color-mix(in srgb, var(--sn-color-surface-2) 80%, transparent);
+  background: color-mix(in oklab, var(--sn-color-surface-2) 80%, transparent);
   align-self: flex-start;
 }
 .sn-subtabs--dense {
@@ -77,7 +77,7 @@
   font-variant-numeric: tabular-nums;
 }
 .sn-subtab__badge--info {
-  background: color-mix(in srgb, var(--sn-color-accent-2) 24%, transparent);
+  background: color-mix(in oklab, var(--sn-color-accent-2) 24%, transparent);
   color: var(--sn-color-text);
 }
 .sn-subtab__badge--hot {

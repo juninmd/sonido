@@ -50,7 +50,7 @@ button.sn-lyrics__line:focus-visible {
 }
 .sn-lyrics [aria-current="true"] .sn-lyrics__line {
   color: var(--sn-color-text);
-  background: color-mix(in srgb, var(--sn-color-accent) 14%, transparent);
+  background: color-mix(in oklab, var(--sn-color-accent) 14%, transparent);
 }
 .sn-lyrics__source {
   margin: 0;

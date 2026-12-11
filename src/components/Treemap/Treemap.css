@@ -45,7 +45,7 @@
   overflow: hidden;
   border: 2px solid var(--sn-color-surface);
   border-radius: var(--sn-radius-sm);
-  background: linear-gradient(160deg, var(--sn-tile), color-mix(in srgb, var(--sn-tile) 55%, var(--sn-color-bg)));
+  background: var(--sn-tile);
   color: var(--sn-color-on-accent);
   text-align: start;
   font: inherit;
@@ -60,7 +60,6 @@
 }
 .sn-treemap__map--focus .sn-treemap__tile:not(.sn-treemap__tile--lit) {
   opacity: 0.35;
-  filter: saturate(0.5);
 }
 .sn-treemap__name {
   overflow: hidden;

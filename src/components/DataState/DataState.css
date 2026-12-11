@@ -8,5 +8,5 @@
 }
 .sn-datastate__error .sn-empty__icon {
   color: var(--sn-color-danger);
-  background: color-mix(in srgb, var(--sn-color-danger) 14%, transparent);
+  background: color-mix(in oklab, var(--sn-color-danger) 14%, transparent);
 }

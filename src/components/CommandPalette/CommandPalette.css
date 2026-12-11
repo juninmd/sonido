@@ -8,7 +8,7 @@
   color: var(--sn-color-text);
   box-shadow:
     var(--sn-shadow-pop),
-    0 0 0 1px color-mix(in srgb, var(--sn-color-accent-2) 25%, transparent);
+    0 0 0 1px color-mix(in oklab, var(--sn-color-accent-2) 25%, transparent);
   overflow: hidden;
 }
 .sn-palette::backdrop {
@@ -64,11 +64,7 @@
   cursor: pointer;
 }
 .sn-palette__opt[aria-selected="true"] {
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--sn-color-accent) 14%, transparent),
-    color-mix(in srgb, var(--sn-color-accent-2) 8%, transparent)
-  );
+  background: color-mix(in oklab, var(--sn-color-accent) 14%, transparent);
   border-inline-start: 3px solid var(--sn-color-accent);
 }
 .sn-palette__ic {

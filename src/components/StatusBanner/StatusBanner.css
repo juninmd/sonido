@@ -8,8 +8,8 @@
   padding: var(--sn-space-2) var(--sn-space-4);
   font: 500 var(--sn-text-sm) / 1.4 var(--sn-font);
   color: var(--sn-color-text);
-  background: color-mix(in srgb, var(--sn-status-banner-c) 14%, var(--sn-color-surface));
-  border-block-end: 1px solid color-mix(in srgb, var(--sn-status-banner-c) 40%, transparent);
+  background: color-mix(in oklab, var(--sn-status-banner-c) 14%, var(--sn-color-surface));
+  border-block-end: 1px solid color-mix(in oklab, var(--sn-status-banner-c) 40%, transparent);
 }
 .sn-status-banner--sticky {
   position: sticky;

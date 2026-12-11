@@ -5,8 +5,8 @@
   padding-block: var(--sn-space-1);
   padding-inline: var(--sn-space-3) var(--sn-space-1);
   border-radius: var(--sn-radius-control);
-  background: color-mix(in srgb, var(--sn-color-danger) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--sn-color-danger) 35%, transparent);
+  background: color-mix(in oklab, var(--sn-color-danger) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--sn-color-danger) 35%, transparent);
 }
 @media (prefers-reduced-motion: no-preference) {
   .sn-confirm {
@@ -68,13 +68,13 @@
   }
 }
 .sn-confirm__action--yes {
-  border: 1px solid color-mix(in srgb, var(--sn-color-danger) 60%, transparent);
+  border: 1px solid color-mix(in oklab, var(--sn-color-danger) 60%, transparent);
   background: transparent;
   color: var(--sn-color-danger);
 }
 @media (hover: hover) {
   .sn-confirm__action--yes:hover {
-    background: color-mix(in srgb, var(--sn-color-danger) 12%, transparent);
+    background: color-mix(in oklab, var(--sn-color-danger) 12%, transparent);
   }
 }
 @keyframes sn-confirm-in {

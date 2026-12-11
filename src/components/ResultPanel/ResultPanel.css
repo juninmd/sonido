@@ -64,7 +64,7 @@
 }
 @keyframes sn-result-pulse {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 60%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 60%, transparent);
   }
   100% {
     box-shadow: 0 0 0 8px transparent;

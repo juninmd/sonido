@@ -130,7 +130,6 @@ export function createTheme({ accent, mode = "dark" }: ThemeOptions): Record<str
     "--sn-color-btn-danger-bg": danger,
     "--sn-color-btn-danger-fg": onDanger,
     "--sn-color-btn-danger-press": dangerPress,
-    "--sn-color-btn-shine": "rgb(255 255 255 / 0.28)",
     "--sn-gradient": `linear-gradient(135deg, ${actSolid}, ${focus})`,
     "--sn-gradient-soft": `rgb(${ar} ${ag} ${ab} / 0.1)`,
     "--sn-amb-2": act,
@@ -154,7 +153,6 @@ export function createTheme({ accent, mode = "dark" }: ThemeOptions): Record<str
       : `0 1px 2px rgb(${shadowRgb} / 0.05), 0 6px 20px -8px rgb(${shadowRgb} / 0.1)`,
     "--sn-shadow-pop": `0 20px 50px -12px rgb(${shadowRgb} / ${dark ? "0.65" : "0.25"})`,
     "--sn-shadow-lift": `0 10px 24px -10px rgb(${shadowRgb} / ${dark ? "0.45" : "0.18"})`,
-    "--sn-shadow-glow": "0 0 0 transparent",
     "--sn-shadow-thumb": `0 1px 3px rgb(${shadowRgb} / ${dark ? "0.35" : "0.22"})`,
     "--sn-ring": `0 0 0 2px ${focus}, 0 0 0 5px ${focus}47`,
   };

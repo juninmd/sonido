@@ -26,7 +26,7 @@
   border: 1px solid var(--sn-color-border);
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--sn-color-text) 12%, var(--sn-color-surface-2)),
+    color-mix(in oklab, var(--sn-color-text) 12%, var(--sn-color-surface-2)),
     var(--sn-color-surface-2)
   );
 }

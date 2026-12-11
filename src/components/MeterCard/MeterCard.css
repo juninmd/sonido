@@ -108,7 +108,7 @@
 }
 .sn-meter__renew[data-soon] {
   color: color-mix(in oklab, var(--sn-color-accent) 75%, var(--sn-color-text));
-  background: color-mix(in srgb, var(--sn-color-accent) 14%, transparent);
+  background: color-mix(in oklab, var(--sn-color-accent) 14%, transparent);
 }
 .sn-meter__rowpct {
   min-width: 34px;

@@ -58,7 +58,7 @@
   cursor: default;
 }
 .sn-messageactions__btn--active {
-  background: color-mix(in srgb, var(--sn-color-accent-2) 16%, transparent);
+  background: color-mix(in oklab, var(--sn-color-accent-2) 16%, transparent);
   color: var(--sn-color-accent-2);
 }
 .sn-messageactions__btn--nav {
@@ -164,7 +164,7 @@
   box-shadow: var(--sn-ring);
 }
 .sn-messageactions__reason--active {
-  background: color-mix(in srgb, var(--sn-color-accent-2) 16%, var(--sn-color-surface-2));
+  background: color-mix(in oklab, var(--sn-color-accent-2) 16%, var(--sn-color-surface-2));
   color: var(--sn-color-text);
   border-color: var(--sn-color-accent-2);
 }

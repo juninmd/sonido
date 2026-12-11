@@ -63,7 +63,6 @@ describe("identidade visual", () => {
       "color-btn-danger-bg",
       "color-btn-danger-fg",
       "color-btn-danger-press",
-      "color-btn-shine",
     ];
     for (const t of SONIDO_THEMES) {
       const block = themeBlock(t.id);
@@ -72,7 +71,7 @@ describe("identidade visual", () => {
         expect(rawVar(t.id, k), `${t.id} --sn-${k} sem black fixo`).not.toMatch(/\bblack\b/i);
       }
       if (t.id === "dark") continue;
-      for (const s of ["card", "pop", "lift", "glow", "thumb"])
+      for (const s of ["card", "pop", "lift", "thumb"])
         expect(block, `${t.id} --sn-shadow-${s}`).toContain(`--sn-shadow-${s}:`);
     }
   });

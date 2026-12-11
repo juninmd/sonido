@@ -67,7 +67,7 @@ button.sn-stattile {
 }
 @media (hover: hover) {
   button.sn-stattile:hover {
-    border-color: color-mix(in srgb, var(--sn-color-accent) 45%, transparent);
+    border-color: color-mix(in oklab, var(--sn-color-accent) 45%, transparent);
   }
 }
 button.sn-stattile:focus-visible {

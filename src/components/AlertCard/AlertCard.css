@@ -37,7 +37,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  box-shadow: inset 0 0 40px color-mix(in srgb, var(--sn-color-danger) 40%, transparent);
+  box-shadow: inset 0 0 40px color-mix(in oklab, var(--sn-color-danger) 40%, transparent);
 }
 .sn-alertcard__icon {
   display: grid;
@@ -46,7 +46,7 @@
   width: 36px;
   height: 36px;
   border-radius: var(--sn-radius);
-  background: color-mix(in srgb, var(--sn-ac-c) 18%, transparent);
+  background: color-mix(in oklab, var(--sn-ac-c) 18%, transparent);
   color: var(--sn-ac-c);
   font-size: var(--sn-text-lg);
 }
@@ -208,7 +208,7 @@
 @keyframes sn-glow-ring {
   50% {
     box-shadow:
-      0 0 0 3px color-mix(in srgb, var(--sn-color-danger) 30%, transparent),
-      0 0 28px color-mix(in srgb, var(--sn-color-danger) 28%, transparent);
+      0 0 0 3px color-mix(in oklab, var(--sn-color-danger) 30%, transparent),
+      0 0 28px color-mix(in oklab, var(--sn-color-danger) 28%, transparent);
   }
 }

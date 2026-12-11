@@ -22,7 +22,7 @@
   padding: var(--sn-space-8) var(--sn-space-6);
   border: 2px dashed var(--sn-color-accent);
   border-radius: var(--sn-radius-xl);
-  background: color-mix(in srgb, var(--sn-color-accent) 10%, var(--sn-color-surface));
+  background: color-mix(in oklab, var(--sn-color-accent) 10%, var(--sn-color-surface));
   text-align: center;
 }
 .sn-drop-overlay__icon {

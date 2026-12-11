@@ -37,9 +37,9 @@
 
 @media (hover: hover) {
   .sn-card--interactive:hover {
-    transform: translateY(-4px);
+    transform: translateY(-2px);
     box-shadow: var(--sn-shadow-lift);
-    border-color: color-mix(in srgb, var(--sn-sig-1) 40%, transparent);
+    border-color: var(--sn-color-border-control);
   }
 }
 .sn-card--tilt {
@@ -47,7 +47,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .sn-card--tilt:hover {
-    transform: perspective(800px) translateY(-4px) rotateX(var(--sn-rx, 0deg)) rotateY(var(--sn-ry, 0deg));
+    transform: perspective(800px) translateY(-2px) rotateX(var(--sn-rx, 0deg)) rotateY(var(--sn-ry, 0deg));
     transition-duration: var(--sn-dur-fast);
   }
 }

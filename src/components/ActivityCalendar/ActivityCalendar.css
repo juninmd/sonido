@@ -47,15 +47,15 @@
 }
 .sn-activity-calendar__cell[data-level="1"],
 .sn-activity-calendar__swatch[data-level="1"] {
-  background: color-mix(in srgb, var(--sn-color-accent) 22%, var(--sn-color-surface));
+  background: color-mix(in oklab, var(--sn-color-accent) 22%, var(--sn-color-surface));
 }
 .sn-activity-calendar__cell[data-level="2"],
 .sn-activity-calendar__swatch[data-level="2"] {
-  background: color-mix(in srgb, var(--sn-color-accent) 42%, var(--sn-color-surface));
+  background: color-mix(in oklab, var(--sn-color-accent) 42%, var(--sn-color-surface));
 }
 .sn-activity-calendar__cell[data-level="3"],
 .sn-activity-calendar__swatch[data-level="3"] {
-  background: color-mix(in srgb, var(--sn-color-accent) 66%, var(--sn-color-surface));
+  background: color-mix(in oklab, var(--sn-color-accent) 66%, var(--sn-color-surface));
 }
 .sn-activity-calendar__cell[data-level="4"],
 .sn-activity-calendar__swatch[data-level="4"] {

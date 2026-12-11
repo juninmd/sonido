@@ -52,12 +52,11 @@
 }
 .sb-live__btn--primary {
   border-color: transparent;
-  background: var(--sn-gradient);
-  color: var(--sn-color-on-accent);
+  background: var(--sn-color-btn-primary-bg);
+  color: var(--sn-color-btn-primary-fg);
 }
 .sb-live__btn--primary:hover {
-  background: var(--sn-gradient);
-  box-shadow: var(--sn-shadow-glow);
+  background: color-mix(in oklab, var(--sn-color-btn-primary-bg) 88%, var(--sn-color-btn-primary-fg));
 }
 .sb-live__btn:focus-visible {
   outline: 2px solid var(--sn-color-accent-2);

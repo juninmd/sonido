@@ -34,7 +34,7 @@
 .sn-stamp[data-tone="winner"] {
   --sn-st: var(--sn-color-gold);
   border-radius: var(--sn-radius-pill);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sn-color-gold) 18%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--sn-color-gold) 18%, transparent);
 }
 @media (prefers-reduced-motion: no-preference) {
   .sn-stamp[data-slam] {
@@ -63,8 +63,8 @@
 @keyframes sn-seal {
   50% {
     box-shadow:
-      0 0 0 6px color-mix(in srgb, var(--sn-color-gold) 8%, transparent),
-      0 0 18px color-mix(in srgb, var(--sn-color-gold) 35%, transparent);
+      0 0 0 6px color-mix(in oklab, var(--sn-color-gold) 8%, transparent),
+      0 0 18px color-mix(in oklab, var(--sn-color-gold) 35%, transparent);
   }
 }
 @keyframes sn-blink {
