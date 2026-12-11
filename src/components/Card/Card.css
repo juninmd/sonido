@@ -165,3 +165,34 @@ fieldset.sn-card > legend {
     break-inside: avoid;
   }
 }
+
+/* Vidro líquido: aro especular (luz no topo, sombra na base) e reflexo que acompanha o ponteiro. */
+.sn-card--glass::before,
+.sn-card--solid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, white 55%, transparent),
+    transparent 28%,
+    transparent 72%,
+    color-mix(in oklab, var(--sn-sig-1) 45%, transparent)
+  );
+  mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  mask-composite: exclude;
+  opacity: 0.7;
+  transition: opacity var(--sn-dur) var(--sn-ease);
+}
+@media (hover: hover) {
+  .sn-card--interactive:hover::before,
+  .sn-card--tilt:hover::before {
+    opacity: 1;
+  }
+}

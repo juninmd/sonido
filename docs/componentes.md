@@ -238,15 +238,15 @@ Componentes com a prop `tone` usam o mesmo vocabulário: `accent` (ação), `vio
 
 ## Utilitários
 
-| Para quê    | Exportações                                                                                      |
-| ----------- | ------------------------------------------------------------------------------------------------ |
-| Cor         | `accentStyle(hue)` (cor por seção), `toneVar(tone)`, `hueFrom`, `initials`                       |
-| Movimento   | `burst` (confete), `flyTo` (cometa até a bandeja), `easeOutCubic`, `countValue`, `useCanvasLoop` |
-| Preferência | `useReducedMotion`, `useMotionPref`, `getMotionPref`, `setMotionPref`, `shouldAnimate`           |
-| Layout      | `useSize`, `squarify`, `sizeTree`, `isRelated`                                                   |
-| Dados       | `useDataTable`                                                                                   |
-| Formato     | `formatBytes`, `splitBytes`, `formatCount`, `formatAge`, `formatElapsed`, `baseName` (pt-BR)     |
-| Brasil      | `maskBr`, `isValidCpf`, `isValidCnpj`, `formatBrl`, `pixPayload`, `crc16`                        |
-| Tema        | `createTheme`, `themeToCss`, `contrastRatio`, `ensureContrast`, `followSystemTheme`              |
-| Camadas     | `usePopoverPosition`                                                                             |
-| Classes     | `cx`                                                                                             |
+| Para quê    | Exportações                                                                                                                                    |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cor         | `accentStyle(hue)` (cor por seção), `toneVar(tone)`, `hueFrom`, `initials`                                                                     |
+| Movimento   | `burst` (confete), `flyTo` (cometa até a bandeja), `portalTransition` (troca de tela em portal), `easeOutCubic`, `countValue`, `useCanvasLoop` |
+| Preferência | `useReducedMotion`, `useMotionPref`, `getMotionPref`, `setMotionPref`, `shouldAnimate`                                                         |
+| Layout      | `useSize`, `squarify`, `sizeTree`, `isRelated`                                                                                                 |
+| Dados       | `useDataTable`                                                                                                                                 |
+| Formato     | `formatBytes`, `splitBytes`, `formatCount`, `formatAge`, `formatElapsed`, `baseName` (pt-BR)                                                   |
+| Brasil      | `maskBr`, `isValidCpf`, `isValidCnpj`, `formatBrl`, `pixPayload`, `crc16`                                                                      |
+| Tema        | `createTheme`, `themeToCss`, `contrastRatio`, `ensureContrast`, `followSystemTheme`                                                            |
+| Camadas     | `usePopoverPosition`                                                                                                                           |
+| Classes     | `cx`                                                                                                                                           |

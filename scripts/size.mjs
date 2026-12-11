@@ -56,7 +56,8 @@ const BUDGET = {
   // 66 kB: +LiquidGlass, ProgressiveBlur, ActionBar, Conversation e TaskPlan (~0,8 kB).
   // 67 kB: +CSS dos mesmos cinco componentes (~0,9 kB).
   // 68 kB: +CSS dos mesmos cinco componentes (~0,8 kB).
-  "dist/sonido.css": 68 * KB,
+  // 69 kB: vidro líquido (aro especular, pílula deslizante) e portalTransition (~0,4 kB).
+  "dist/sonido.css": 69 * KB,
   // 6,5 kB: idem, os 8 temas em oklch (+0,2 kB).
   "dist/tokens.css": 6.5 * KB,
   // 4,7 kB: +3 textos (resizePanels, rangeStart, rangeEnd) em 3 idiomas.

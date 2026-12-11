@@ -174,3 +174,28 @@
     padding-inline: var(--sn-space-2);
   }
 }
+
+/* Aro especular de vidro líquido. */
+.sn-dock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    170deg,
+    color-mix(in oklab, white 60%, transparent),
+    transparent 35%,
+    transparent 65%,
+    color-mix(in oklab, var(--sn-sig-1) 40%, transparent)
+  );
+  mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  mask-composite: exclude;
+}
+
+.sn-dock {
+  position: relative;
+}

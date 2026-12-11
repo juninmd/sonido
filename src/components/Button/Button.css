@@ -160,3 +160,25 @@
     outline-offset: 2px;
   }
 }
+
+/* Brilho que varre o botão primário ao passar o ponteiro. */
+.sn-button--primary:not(.sn-button--outline)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    color-mix(in oklab, white 38%, transparent) 50%,
+    transparent 65%
+  );
+  translate: -120% 0;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-button--primary:not(.sn-button--outline):hover:not(:disabled, [aria-disabled="true"])::before {
+    translate: 120% 0;
+    transition: translate 0.7s var(--sn-ease);
+  }
+}

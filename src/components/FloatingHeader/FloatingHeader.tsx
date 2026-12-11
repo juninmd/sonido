@@ -1,5 +1,6 @@
 import { type HTMLAttributes, type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { useActiveIndicator } from "../../utils/useActiveIndicator";
 import { useSonido } from "../SonidoProvider";
 import "./FloatingHeader.css";
 
@@ -44,6 +45,8 @@ export function FloatingHeader({
 }: FloatingHeaderProps) {
   const { messages } = useSonido();
   const [open, setOpen] = useState(false);
+  const linksRef = useRef<HTMLUListElement>(null);
+  useActiveIndicator(linksRef, links);
   const panelId = useId();
   const btn = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -80,7 +83,7 @@ export function FloatingHeader({
           {brand}
         </a>
         {links.length > 0 && (
-          <ul className="sn-fheader__links">
+          <ul className="sn-fheader__links" ref={linksRef}>
             {links.map((l) => (
               <li key={l.href + l.label}>
                 <a href={l.href} aria-current={l.current ? "page" : undefined}>
