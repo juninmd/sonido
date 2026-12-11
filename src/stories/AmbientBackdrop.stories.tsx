@@ -51,7 +51,7 @@ const meta: Meta<typeof AmbientBackdrop> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Fundo decorativo com duas manchas desfocadas e vinheta. Sem \`colors\`, usa \`--sn-amb-1/2\` do tema (violeta e coral no padrão; vermelho e osso no Hueco Mundo). Passe cores da capa em foco para tingir a página.`,
+        component: `Fundo decorativo com duas manchas desfocadas e vinheta. Sem \`colors\`, usa \`--sn-amb-1/2\` do tema (índigo e violeta no padrão; carmim e osso no Hueco Mundo). Passe cores da capa em foco para tingir a página.`,
       },
     },
   },

@@ -47,11 +47,6 @@
   padding-inline: max(var(--sn-space-5), (100% - var(--sn-blk-max)) / 2);
   min-width: 0;
 }
-.sn-blk-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: var(--sn-space-3);
-}
 .sn-blk-split {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));

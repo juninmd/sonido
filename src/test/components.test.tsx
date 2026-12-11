@@ -953,6 +953,13 @@ describe("TagInput", () => {
     );
   }
 
+  it("avatar do chip usa luz fixa em oklch (contraste com branco em qualquer matiz)", () => {
+    const { container } = render(<TagInput label="Pessoas" defaultValue={["Yara", "Ana"]} avatar />);
+    const avatars = container.querySelectorAll<HTMLElement>(".sn-taginput__avatar");
+    expect(avatars).toHaveLength(2);
+    for (const a of avatars) expect(a.style.backgroundColor).toMatch(/^oklch\((48%|0\.48) 0\.12 \d+\)$/);
+  });
+
   it("Enter cria o chip e mostra o contador", () => {
     render(<Demo />);
     const input = screen.getByLabelText("E-mails");

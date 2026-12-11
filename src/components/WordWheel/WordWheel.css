@@ -83,7 +83,6 @@
 .sn-wheel__word[data-focus="true"] {
   color: var(--sn-color-text);
   font-weight: 700;
-  text-shadow: 0 0 22px color-mix(in oklab, var(--sn-wheel-c) 70%, transparent);
 }
 .sn-wheel__pointer {
   position: absolute;
@@ -125,9 +124,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .sn-wheel__word {
-    transition:
-      color var(--sn-dur),
-      text-shadow var(--sn-dur);
+    transition: color var(--sn-dur);
   }
   .sn-wheel__word span {
     transition: transform var(--sn-dur-slow);

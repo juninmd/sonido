@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 /**
- * Acento por seção (accentVars do mika): passe um matiz HSL e a área inteira troca o coral
+ * Acento por seção (accentVars do mika): passe um matiz HSL e a área inteira troca o acento
  * por essa cor — botões, anéis, chips e foco seguem juntos.
  */
 export function accentStyle(hue: number, saturation = 85, lightness = 62): CSSProperties {

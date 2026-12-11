@@ -138,7 +138,7 @@
   @media (hover: hover) {
     .sn-m-tilt:hover {
       transform: perspective(300px) rotateY(-12deg) translateY(-1px) scale(1.04);
-      box-shadow: 0 6px 14px rgb(0 0 0 / 0.35);
+      box-shadow: var(--sn-shadow-pop);
     }
   }
   .sn-m-shimmer {

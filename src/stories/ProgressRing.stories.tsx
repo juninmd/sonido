@@ -28,7 +28,7 @@ const meta: Meta<typeof ProgressRing> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Progresso circular com o gradiente assinatura ember→rose→orchid. \`role=progressbar\` com valor; conteúdo central livre.`,
+        component: `Progresso circular com o gradiente assinatura do tema. \`role=progressbar\` com valor; conteúdo central livre.`,
       },
     },
   },

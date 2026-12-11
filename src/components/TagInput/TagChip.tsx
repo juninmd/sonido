@@ -22,7 +22,8 @@ export function TagChip({ tag, marked, dup, avatar, disabled, buttonRef, onRemov
         <span
           className="sn-taginput__avatar"
           style={{
-            backgroundColor: `hsl(${hueFrom(tag)} 62% 44%)`,
+            // oklch com luz fixa: todo matiz fica >= 5,8:1 com branco (o hsl antigo caía a 2,2:1 no amarelo).
+            backgroundColor: `oklch(48% 0.12 ${hueFrom(tag)})`,
             color: "rgb(255 255 255)",
           }}
           aria-hidden

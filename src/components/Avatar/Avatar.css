@@ -12,9 +12,9 @@
   place-items: center;
   overflow: hidden;
   border-radius: 50%;
-  /* Fundo sempre escuro (30% de luz): o pior matiz (60) ainda dá 4,99:1 com branco (WCAG 1.4.3),
-   * então o texto usa on-media (branco nos 8 temas), sem depender do on-accent. */
-  background: hsl(var(--sn-av-h) 50% 30%);
+  /* Fundo oklch com luz fixa: todo matiz dá >= 8,5:1 com branco (WCAG 1.4.3), então o texto
+   * usa on-media (branco nos 8 temas), sem depender do on-accent. */
+  background: oklch(40% 0.09 var(--sn-av-h));
   color: var(--sn-color-on-media);
   font: 700 max(var(--sn-text-xs), calc(var(--sn-av-size) * 0.38)) / 1 var(--sn-font-display);
   letter-spacing: -0.02em;
@@ -81,7 +81,7 @@
   color: var(--sn-color-text);
   font: 700 max(var(--sn-text-xs), calc(var(--sn-av-size) * 0.34)) / 1 var(--sn-font);
 }
-/* Forced colors: o fundo hsl vira Canvas e o círculo some; as iniciais ficam flutuando.
+/* Forced colors: o fundo de cor vira Canvas e o círculo some; as iniciais ficam flutuando.
  * Contorno na cor de sistema devolve a forma sem mexer no tamanho (outline não desloca). */
 @media (forced-colors: active) {
   .sn-avatar__img {

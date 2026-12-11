@@ -16,7 +16,7 @@ export interface ThemeGeneratorProps extends Omit<HTMLAttributes<HTMLElement>, "
 
 /** Escolha uma cor e veja o tema completo, com o contraste AA de cada par conferido e o CSS pronto. */
 export function ThemeGenerator({
-  defaultColor = "#ff3d6e",
+  defaultColor = "#4766ca",
   defaultMode = "dark",
   onChange,
   className,
