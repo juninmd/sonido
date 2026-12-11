@@ -371,6 +371,9 @@ export interface SonidoMessages {
   selectedCount: (n: number) => string;
   scrollToLatest: string;
   planStatus: Record<"pending" | "running" | "done" | "error", string>;
+  moreOptions: string;
+  pending: string;
+  streakDays: (n: number) => string;
 }
 
 export const ptBR: SonidoMessages = {
@@ -732,6 +735,9 @@ export const ptBR: SonidoMessages = {
   selectedCount: (n) => (n === 1 ? "1 selecionado" : `${n} selecionados`),
   scrollToLatest: "Ir para o fim",
   planStatus: { pending: "pendente", running: "em andamento", done: "concluída", error: "falhou" },
+  moreOptions: "Mais opções",
+  pending: "pendente",
+  streakDays: (n) => (n === 1 ? "1 dia seguido" : `${n} dias seguidos`),
 };
 
 export const en: SonidoMessages = {
@@ -1085,6 +1091,9 @@ export const en: SonidoMessages = {
   selectedCount: (n) => `${n} selected`,
   scrollToLatest: "Jump to latest",
   planStatus: { pending: "pending", running: "in progress", done: "done", error: "failed" },
+  moreOptions: "More options",
+  pending: "pending",
+  streakDays: (n) => (n === 1 ? "1 day streak" : `${n} day streak`),
 };
 
 export const es: SonidoMessages = {
@@ -1448,4 +1457,7 @@ export const es: SonidoMessages = {
   selectedCount: (n) => (n === 1 ? "1 seleccionado" : `${n} seleccionados`),
   scrollToLatest: "Ir al final",
   planStatus: { pending: "pendiente", running: "en curso", done: "hecha", error: "falló" },
+  moreOptions: "Más opciones",
+  pending: "pendiente",
+  streakDays: (n) => (n === 1 ? "1 día seguido" : `${n} días seguidos`),
 };

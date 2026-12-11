@@ -90,6 +90,20 @@ Folhas: [glass](folha-6-glass.png), [light](folha-6-light.png).
 | `Conversation`     | Chat que acompanha a resposta                                                         |
 | `TaskPlan`         | Plano de tarefas do assistente                                                        |
 
+## Sexta leva: botões, menus e texto
+
+Folhas: [glass](folha-7-glass.png), [light](folha-7-light.png).
+
+| Componente    | O que faz                             |
+| ------------- | ------------------------------------- |
+| `SplitButton` | Ação principal e alternativas na seta |
+| `ActionMenu`  | Botão de criar que abre as ações      |
+| `ShimmerText` | Texto com reflexo para espera         |
+| `SplitFlap`   | Placar de palhetas                    |
+| `StreakCard`  | Sequência de dias com a semana        |
+
+A listagem pública só entrega os primeiros 60 itens de cada categoria; o restante não é alcançável por leitura.
+
 ## Material de vidro
 
 As peças novas usam o mesmo material dos cartões do Sonido (`--sn-card-*` e `--sn-glass-*`): desfoque nos temas `dark` e `glass`, superfície sólida nos claros e sem desfoque com `prefers-reduced-transparency`. As capturas emulam a preferência normal: com os efeitos de transparência desligados no sistema, o vidro sai opaco. Nenhum gradiente, brilho ou cor nova.
