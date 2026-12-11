@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.16.0](https://github.com/juninmd/sonido/compare/v3.15.0...v3.16.0) (2026-12-11)
+
+
+### Features
+
+* terminal, deslizar para confirmar, emojis, calendario de eventos e rodape ([b5d8c4d](https://github.com/juninmd/sonido/commit/b5d8c4dfa2521ab081c5d05f0378d2af51f41421))
+
 # [3.15.0](https://github.com/juninmd/sonido/compare/v3.14.0...v3.15.0) (2026-12-11)
 
 
