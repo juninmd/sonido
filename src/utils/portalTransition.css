@@ -1,0 +1,50 @@
+html[data-sn-vt]::view-transition-old(root),
+html[data-sn-vt]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-fill-mode: both;
+}
+html[data-sn-vt="forward"]::view-transition-old(root) {
+  animation: sn-portal-out 0.8s cubic-bezier(0.5, 0, 0.2, 1);
+}
+html[data-sn-vt="forward"]::view-transition-new(root) {
+  z-index: 2;
+  animation: sn-portal-open 0.8s cubic-bezier(0.65, 0, 0.2, 1);
+}
+html[data-sn-vt="back"]::view-transition-old(root) {
+  z-index: 3;
+  animation: sn-portal-close 0.7s cubic-bezier(0.65, 0, 0.2, 1);
+}
+html[data-sn-vt="back"]::view-transition-new(root) {
+  z-index: 1;
+  animation: sn-portal-in-back 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes sn-portal-out {
+  to {
+    transform: scale(0.9);
+    filter: blur(18px) brightness(0.5) saturate(1.6);
+  }
+}
+@keyframes sn-portal-open {
+  from {
+    clip-path: circle(0 at var(--sn-vt-x, 50%) var(--sn-vt-y, 0));
+    filter: saturate(2) brightness(1.6);
+  }
+  to {
+    clip-path: circle(150vmax at var(--sn-vt-x, 50%) var(--sn-vt-y, 0));
+  }
+}
+@keyframes sn-portal-close {
+  from {
+    clip-path: circle(150vmax at var(--sn-vt-x, 50%) var(--sn-vt-y, 0));
+  }
+  to {
+    clip-path: circle(0 at var(--sn-vt-x, 50%) var(--sn-vt-y, 0));
+    filter: blur(8px);
+  }
+}
+@keyframes sn-portal-in-back {
+  from {
+    transform: scale(1.12);
+    filter: blur(14px) brightness(0.6);
+  }
+}

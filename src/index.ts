@@ -263,6 +263,7 @@ export { type FlyToOptions, flyTo } from "./utils/flyTo";
 export { baseName, formatAge, formatBytes, formatCount, formatElapsed, splitBytes } from "./utils/format";
 export { hueFrom, initials } from "./utils/hue";
 export { crc16, type PixPayloadOptions, pixPayload } from "./utils/pix";
+export { type PortalTransitionOptions, portalTransition } from "./utils/portalTransition";
 export { mergeProps, mergeRefs, Slot, type SlotProps } from "./utils/Slot";
 export { squarify, type TileRect } from "./utils/squarify";
 export { type FollowSystemThemeOptions, followSystemTheme, systemTheme } from "./utils/systemTheme";

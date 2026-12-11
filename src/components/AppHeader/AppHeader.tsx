@@ -1,5 +1,6 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import { type HTMLAttributes, type ReactNode, useRef } from "react";
 import { cx } from "../../utils/cx";
+import { useActiveIndicator } from "../../utils/useActiveIndicator";
 import { Button } from "../Button";
 import type { HeaderLink } from "../FloatingHeader/FloatingHeader";
 import { useSonido } from "../SonidoProvider";
@@ -48,6 +49,8 @@ export function AppHeader({
   ...rest
 }: AppHeaderProps) {
   const { messages } = useSonido();
+  const linksRef = useRef<HTMLUListElement>(null);
+  useActiveIndicator(linksRef, links);
   const hasTail = search != null || actions != null || onMenu != null;
   return (
     <div
@@ -67,7 +70,7 @@ export function AppHeader({
         </a>
         {links.length > 0 && (
           <nav className="sn-appheader__nav" aria-label={label ?? messages.mainNav}>
-            <ul className="sn-appheader__links">
+            <ul className="sn-appheader__links" ref={linksRef}>
               {links.map((l) => (
                 <li key={l.href + l.label}>
                   <a href={l.href} aria-current={l.current ? "page" : undefined}>
