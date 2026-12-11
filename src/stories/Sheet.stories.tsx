@@ -24,6 +24,33 @@ const code = `function Demo() {
 }
 render(<Demo />);`;
 
+const sidesCode = `function Demo() {
+  const sides = ["right", "left", "top", "bottom"];
+  return (
+    <Stack direction="row" gap="sm">
+      {sides.map((side) => (
+        <Sheet key={side} side={side}>
+          <Sheet.Trigger asChild>
+            <Button variant="secondary">{side}</Button>
+          </Sheet.Trigger>
+          <Sheet.Content>
+            <Sheet.Header>
+              <Sheet.Title>Painel {side}</Sheet.Title>
+              <Sheet.Description>Entra e sai pelo mesmo lado.</Sheet.Description>
+            </Sheet.Header>
+            <Sheet.Footer>
+              <Sheet.Close asChild>
+                <Button variant="secondary">Fechar</Button>
+              </Sheet.Close>
+            </Sheet.Footer>
+          </Sheet.Content>
+        </Sheet>
+      ))}
+    </Stack>
+  );
+}
+render(<Demo />);`;
+
 const meta: Meta<typeof Sheet> = {
   title: "Ações/Sheet",
   component: Sheet,
@@ -37,3 +64,8 @@ const meta: Meta<typeof Sheet> = {
 export default meta;
 
 export const Exemplo: StoryObj<typeof Sheet> = { render: () => <LiveExample code={code} /> };
+
+export const Lados: StoryObj<typeof Sheet> = {
+  parameters: { sonido: { code: sidesCode } },
+  render: () => <LiveExample code={sidesCode} />,
+};
