@@ -86,7 +86,7 @@ describe("identidade visual", () => {
 
   it.each(["dark", "light"] as const)("createTheme gera tema completo %s com contraste AA", (mode) => {
     const vars = createTheme({ accent: "#0ea5e9", mode });
-    expect(vars["--sn-color-btn-primary-bg"]).toContain("linear-gradient(");
+    expect(vars["--sn-color-btn-primary-bg"]).toBe(vars["--sn-color-accent-solid"]);
     expect(vars["--sn-color-btn-primary-press"]).toMatch(/^#[0-9a-f]{6}$/i);
     expect(vars["--sn-shadow-card"]).toBeDefined();
     expect(contrastRatio(vars["--sn-color-text"], vars["--sn-color-bg"])).toBeGreaterThanOrEqual(4.5);

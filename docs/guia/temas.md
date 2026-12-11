@@ -6,22 +6,22 @@
 
 ## Os 8 temas
 
-| Tema           | Ativar                     | Base   |
-| -------------- | -------------------------- | ------ |
-| Brasa (padrão) | nada, é o `:root`          | escuro |
-| Alvorada       | `data-theme="light"`       | claro  |
-| Hueco Mundo    | `data-theme="hueco-mundo"` | escuro |
-| Canto          | `data-theme="canto"`       | escuro |
-| Orvalho        | `data-theme="canto-claro"` | claro  |
-| Drácula        | `data-theme="dracula"`     | escuro |
-| Glass          | `data-theme="glass"`       | escuro |
-| Aurora         | `data-theme="aurora"`      | escuro |
+| Tema            | Ativar                     | Base   |
+| --------------- | -------------------------- | ------ |
+| Índigo (padrão) | nada, é o `:root`          | escuro |
+| Alvorada        | `data-theme="light"`       | claro  |
+| Hueco Mundo     | `data-theme="hueco-mundo"` | escuro |
+| Canto           | `data-theme="canto"`       | escuro |
+| Orvalho         | `data-theme="canto-claro"` | claro  |
+| Drácula         | `data-theme="dracula"`     | escuro |
+| Glass           | `data-theme="glass"`       | escuro |
+| Aurora          | `data-theme="aurora"`      | escuro |
 
 ```ts
 document.documentElement.dataset.theme = "aurora";
 ```
 
-Os ids (`light`, `canto-claro` etc.) são fixos; os nomes exibidos (Brasa, Alvorada, Orvalho) podem mudar sem quebrar nada.
+Os ids (`light`, `canto-claro` etc.) são fixos; os nomes exibidos (Índigo, Alvorada, Orvalho) podem mudar sem quebrar nada.
 
 Ou deixe o usuário escolher com a lavada circular do `ThemeSwitcher`:
 
@@ -67,7 +67,7 @@ Só as variáveis, sem os componentes: `@juninmd/sonido/tokens.css`.
 
 ### Cor com função
 
-A cor diz o que o elemento faz: **coral** é ação, **violeta** é foco, **aqua** é progresso e **dourado** é destaque. Os componentes com a prop `tone` usam o mesmo vocabulário: `accent`, `violet`, `aqua`, `gold`, `success`, `warning`, `danger`, `info` e `neutral`.
+A cor diz o que o elemento faz: **índigo** é ação, **violeta** é foco, **aqua** é progresso e **dourado** é destaque. Os componentes com a prop `tone` usam o mesmo vocabulário: `accent`, `violet`, `aqua`, `gold`, `success`, `warning`, `danger`, `info` e `neutral`.
 
 O gradiente de assinatura aparece só no botão principal, no progresso e no avatar. Controles pequenos (checkbox, switch, abas, paginação, chips) usam `--sn-color-accent-solid`, que passa 4,5:1 com `--sn-color-on-accent` em todos os temas.
 

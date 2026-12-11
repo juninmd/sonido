@@ -17,7 +17,7 @@ export type ButtonSize = "xs" | "sm" | "md" | "lg" | "icon";
 export type ButtonAppearance = "solid" | "outline";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Estilo visual. `primary` usa o gradiente da marca com brilho no hover. */
+  /** Estilo visual. `primary` é o preenchimento sólido da marca; `secondary` é um preenchimento neutro; `ghost` e `link` só têm texto. */
   variant?: ButtonVariant;
   size?: ButtonSize;
   /** `solid` (padrão) preenche o botão; `outline` deixa só a borda e o texto na cor do tom (vibe-code). */

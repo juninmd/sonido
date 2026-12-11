@@ -23,7 +23,6 @@ const code = `function Demo() {
       </Stack>
       <Stack direction="row">
         <Button
-          press
           size="lg"
           iconStart={<Icon name="star" />}
           onClick={(e) => {
@@ -48,6 +47,15 @@ const code = `function Demo() {
         </Button>
         <Button size="icon" variant="secondary" aria-label="Favoritar">
           <Icon name="heart" />
+        </Button>
+      </Stack>
+      <Stack direction="row">
+        <Button disabled>Desabilitado</Button>
+        <Button variant="secondary" disabled>
+          Desabilitado
+        </Button>
+        <Button variant="danger" disabled>
+          Excluir
         </Button>
       </Stack>
       <Stack direction="row">

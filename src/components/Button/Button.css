@@ -1,5 +1,6 @@
 .sn-button {
   --sn-btn-bg: var(--sn-color-btn-secondary-bg);
+  --sn-btn-bg-hover: var(--sn-color-btn-secondary-hover);
   --sn-btn-fg: var(--sn-color-btn-secondary-fg);
   --sn-btn-border: transparent;
   --sn-btn-press: var(--sn-color-surface-hover);
@@ -24,9 +25,9 @@
   isolation: isolate;
   transition:
     transform var(--sn-dur-fast) var(--sn-ease),
-    box-shadow var(--sn-dur) var(--sn-ease),
     background-color var(--sn-dur) var(--sn-ease),
-    border-color var(--sn-dur) var(--sn-ease);
+    border-color var(--sn-dur) var(--sn-ease),
+    color var(--sn-dur) var(--sn-ease);
 }
 /* Carregando sem ícone: o spinner sobrepõe o rótulo (invisível, mas ocupando o espaço) e o botão não muda de tamanho. */
 .sn-button__spinner--solo {
@@ -37,13 +38,14 @@
 .sn-button:has(> .sn-button__spinner--solo) > .sn-button__label {
   opacity: 0;
 }
+/* Hierarquia só por preenchimento: sem borda, sombra nem elevação. O hover muda a cor; o clique, a escala. */
 @media (hover: hover) {
   .sn-button:hover:not(:disabled, [aria-disabled="true"]) {
-    transform: translateY(-1px);
+    background: var(--sn-btn-bg-hover);
   }
 }
 .sn-button:active:not(:disabled, [aria-disabled="true"]) {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 .sn-button:focus-visible {
   outline: none;
@@ -51,102 +53,68 @@
 }
 .sn-button:disabled,
 .sn-button[aria-disabled="true"] {
-  opacity: 0.5;
-  filter: saturate(0.35);
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
 .sn-button--primary {
   --sn-btn-bg: var(--sn-color-btn-primary-bg);
+  --sn-btn-bg-hover: color-mix(in oklab, var(--sn-color-btn-primary-bg) 88%, var(--sn-color-btn-primary-fg));
   --sn-btn-fg: var(--sn-color-btn-primary-fg);
   --sn-btn-border: var(--sn-color-btn-primary-border);
   --sn-btn-press: var(--sn-color-btn-primary-press);
-  --sn-btn-shadow: none;
 }
-/* Sem brilho nem sombra colorida: a cor sólida já é o destaque. O feedback é só o movimento sutil. */
 
 .sn-button--secondary {
   --sn-btn-bg: var(--sn-color-btn-secondary-bg);
+  --sn-btn-bg-hover: var(--sn-color-btn-secondary-hover);
   --sn-btn-fg: var(--sn-color-btn-secondary-fg);
-  --sn-btn-border: var(--sn-color-btn-secondary-border);
-  --sn-btn-shadow: none;
-}
-@media (hover: hover) {
-  .sn-button--secondary:hover:not(:disabled, [aria-disabled="true"]) {
-    --sn-btn-bg: var(--sn-color-btn-secondary-hover);
-  }
 }
 .sn-button--ghost {
   --sn-btn-bg: transparent;
+  --sn-btn-bg-hover: var(--sn-color-btn-ghost-hover);
   --sn-btn-fg: var(--sn-color-btn-ghost-fg);
 }
 @media (hover: hover) {
   .sn-button--ghost:hover:not(:disabled, [aria-disabled="true"]) {
-    --sn-btn-bg: var(--sn-color-btn-ghost-hover);
     --sn-btn-fg: var(--sn-color-text);
   }
 }
 .sn-button--danger {
   --sn-btn-bg: var(--sn-color-btn-danger-bg);
+  --sn-btn-bg-hover: color-mix(in oklab, var(--sn-color-btn-danger-bg) 88%, var(--sn-color-btn-danger-fg));
   --sn-btn-fg: var(--sn-color-btn-danger-fg);
+  --sn-btn-border: var(--sn-color-btn-danger-bg);
   --sn-btn-press: var(--sn-color-btn-danger-press);
 }
 .sn-button--link {
   --sn-btn-bg: transparent;
-  --sn-btn-fg: color-mix(in oklab, var(--sn-color-accent-2) 70%, var(--sn-color-text));
+  --sn-btn-bg-hover: var(--sn-color-btn-ghost-hover);
+  --sn-btn-fg: var(--sn-color-accent);
   min-height: var(--sn-hit-min);
   padding: 0 var(--sn-space-2);
-  font-weight: 600;
-  text-decoration: none;
 }
 /* Ação em texto, sem sublinhado: sublinhar um botão o faz parecer link (WCAG 1.4.1, NN/g). */
-@media (hover: hover) {
-  .sn-button--link:hover:not(:disabled, [aria-disabled="true"]) {
-    --sn-btn-bg: var(--sn-color-btn-ghost-hover);
-    transform: none;
-  }
-}
 
-/* Contorno compacto: só borda e texto, no tom da variante. */
+/* Contorno: só um fio de borda e o texto; ideal para ações auxiliares densas. */
 .sn-button--outline {
   --sn-btn-bg: transparent;
+  --sn-btn-bg-hover: var(--sn-color-btn-ghost-hover);
   --sn-btn-border: var(--sn-color-btn-secondary-border);
-  --sn-btn-fg: var(--sn-color-text-dim);
-  --sn-btn-shadow: none;
-}
-.sn-button--outline::after {
-  display: none;
-}
-@media (hover: hover) {
-  .sn-button--outline:hover:not(:disabled, [aria-disabled="true"]) {
-    --sn-btn-bg: var(--sn-color-btn-ghost-hover);
-    --sn-btn-fg: var(--sn-color-text);
-    box-shadow: none;
-    transform: none;
-  }
+  --sn-btn-fg: var(--sn-color-btn-secondary-fg);
 }
 .sn-button--outline:active:not(:disabled, [aria-disabled="true"]) {
   transform: none;
 }
 .sn-button--outline.sn-button--primary {
-  --sn-btn-border: var(--sn-color-accent);
+  --sn-btn-bg-hover: color-mix(in oklab, var(--sn-color-accent) 12%, transparent);
+  --sn-btn-border: color-mix(in oklab, var(--sn-color-accent) 55%, transparent);
   --sn-btn-fg: var(--sn-color-accent);
 }
-@media (hover: hover) {
-  .sn-button--outline.sn-button--primary:hover:not(:disabled, [aria-disabled="true"]) {
-    --sn-btn-bg: color-mix(in oklab, var(--sn-color-accent) 12%, transparent);
-    --sn-btn-fg: var(--sn-color-accent);
-  }
-}
 .sn-button--outline.sn-button--danger {
-  --sn-btn-border: color-mix(in oklab, var(--sn-color-danger) 65%, transparent);
+  --sn-btn-bg-hover: color-mix(in oklab, var(--sn-color-danger) 12%, transparent);
+  --sn-btn-border: color-mix(in oklab, var(--sn-color-danger) 55%, transparent);
   --sn-btn-fg: var(--sn-color-danger);
-}
-@media (hover: hover) {
-  .sn-button--outline.sn-button--danger:hover:not(:disabled, [aria-disabled="true"]) {
-    --sn-btn-fg: var(--sn-color-danger);
-    --sn-btn-bg: color-mix(in oklab, var(--sn-color-danger) 12%, transparent);
-  }
 }
 
 .sn-button--xs {
@@ -170,9 +138,8 @@
   border-radius: var(--sn-radius);
 }
 .sn-button--icon {
-  width: 40px;
+  width: var(--sn-control-h);
   padding: 0;
-  border-radius: var(--sn-radius-pill);
 }
 
 /* Sombra tátil */

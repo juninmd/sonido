@@ -52,8 +52,8 @@ export const palette = {
   dark: {
     bg: "#07080d",
     surface: "#0e111a",
-    accent: "#ff6a8e",
-    accent2: "#a56bff",
+    accent: "#8aa8f7",
+    accent2: "#b191ea",
     aqua: "#46f0c1",
     gold: "#ffc15e",
     text: "#f4f1ea",
@@ -61,8 +61,8 @@ export const palette = {
   light: {
     bg: "#f6f4f0",
     surface: "#ffffff",
-    accent: "#c2255c",
-    accent2: "#5b3fd9",
+    accent: "#314ec7",
+    accent2: "#6f41c1",
     aqua: "#09685f",
     gold: "#8f5c12",
     text: "#16141d",

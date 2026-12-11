@@ -13,10 +13,10 @@ export interface ThemeOption {
 
 /** Os temas que vêm no Sonido. */
 export const SONIDO_THEMES: ThemeOption[] = [
-  { id: "dark", label: "Brasa", swatch: ["#07080d", "#161a27", "#ff6a8e"] },
-  { id: "light", label: "Alvorada", swatch: ["#f6f4f0", "#ffffff", "#c2255c"] },
-  { id: "hueco-mundo", label: "Hueco Mundo", swatch: ["#050506", "#ede9e0", "#f6506d"] },
-  { id: "canto", label: "Canto", swatch: ["#0a0f16", "#111827", "#4ade80"] },
+  { id: "dark", label: "Índigo", swatch: ["#07080d", "#161a27", "#8aa8f7"] },
+  { id: "light", label: "Alvorada", swatch: ["#f6f4f0", "#ffffff", "#314ec7"] },
+  { id: "hueco-mundo", label: "Hueco Mundo", swatch: ["#050506", "#ede9e0", "#e68582"] },
+  { id: "canto", label: "Canto", swatch: ["#0a0f16", "#111827", "#62d286"] },
   { id: "canto-claro", label: "Orvalho", swatch: ["#f1f5f9", "#ffffff", "#166534"] },
   { id: "dracula", label: "Drácula", swatch: ["#21222c", "#44475a", "#bd93f9"] },
   { id: "glass", label: "Glass", swatch: ["#0b1019", "#2d3c57", "#409cff"] },

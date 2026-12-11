@@ -77,7 +77,7 @@ export interface ThemeOptions {
 
 /** Gera as variáveis `--sn-*` completas de um tema a partir de uma cor. */
 export function createTheme({ accent, mode = "dark" }: ThemeOptions): Record<string, string> {
-  const [h, sat, lit] = toHsl(accent);
+  const [h, sat] = toHsl(accent);
   const dark = mode === "dark";
   const bg = dark ? fromHsl(h, 0.14, 0.05) : fromHsl(h, 0.28, 0.97);
   const surface = dark ? fromHsl(h, 0.12, 0.09) : "#ffffff";
@@ -89,8 +89,6 @@ export function createTheme({ accent, mode = "dark" }: ThemeOptions): Record<str
   const act = ensureContrast(accent, surface, 3);
   const onAccent = contrastRatio("#ffffff", act) >= 4.5 ? "#ffffff" : fromHsl(h, 0.4, 0.08);
   const actSolid = ensureContrast(act, onAccent, 4.5);
-  const btnTop = actSolid;
-  const btnBottom = ensureContrast(fromHsl(h, Math.min(1, sat + 0.05), Math.max(0.18, lit - 0.08)), onAccent, 4.5);
   const btnPress = fromHsl(h, Math.min(1, sat + 0.1), 0.18);
   const focus = ensureContrast(fromHsl((h + 40) % 360, 0.75, dark ? 0.68 : 0.46), surface, 4.5);
   const onDanger = dark ? "#1a0508" : "#ffffff";
@@ -119,9 +117,9 @@ export function createTheme({ accent, mode = "dark" }: ThemeOptions): Record<str
     "--sn-color-accent-solid": actSolid,
     "--sn-color-accent-2": focus,
     "--sn-color-accent-2-solid": ensureContrast(focus, onAccent, 4.5),
-    "--sn-color-btn-primary-bg": `linear-gradient(180deg, ${btnTop}, ${btnBottom})`,
+    "--sn-color-btn-primary-bg": actSolid,
     "--sn-color-btn-primary-fg": onAccent,
-    "--sn-color-btn-primary-border": fromHsl(h, Math.min(1, sat + 0.05), dark ? 0.62 : 0.32),
+    "--sn-color-btn-primary-border": actSolid,
     "--sn-color-btn-primary-press": btnPress,
     "--sn-color-btn-secondary-bg": dark ? surface2 : surface,
     "--sn-color-btn-secondary-fg": text,

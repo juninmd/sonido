@@ -8,10 +8,10 @@ export type ColorKey = "accent" | "accent-2" | "aqua" | "gold" | "bg" | "surface
 /** Cores-base dos 8 temas (espelham tokens.css; um teste garante que não divergem). */
 export const THEME_BASES: Record<ThemeBase, { label: string; colors: Record<ColorKey, string> }> = {
   dark: {
-    label: "Brasa",
+    label: "Índigo",
     colors: {
-      accent: "#ff6a8e",
-      "accent-2": "#a56bff",
+      accent: "#8aa8f7",
+      "accent-2": "#b191ea",
       aqua: "#46f0c1",
       gold: "#ffc15e",
       bg: "#07080d",
@@ -23,8 +23,8 @@ export const THEME_BASES: Record<ThemeBase, { label: string; colors: Record<Colo
   light: {
     label: "Alvorada",
     colors: {
-      accent: "#c2255c",
-      "accent-2": "#5b3fd9",
+      accent: "#314ec7",
+      "accent-2": "#6f41c1",
       aqua: "#09685f",
       gold: "#8f5c12",
       bg: "#f6f4f0",
@@ -36,7 +36,7 @@ export const THEME_BASES: Record<ThemeBase, { label: string; colors: Record<Colo
   "hueco-mundo": {
     label: "Hueco Mundo",
     colors: {
-      accent: "#f6506d",
+      accent: "#e68582",
       "accent-2": "#d6d0c4",
       aqua: "#86efac",
       gold: "#fcd34d",
@@ -49,7 +49,7 @@ export const THEME_BASES: Record<ThemeBase, { label: string; colors: Record<Colo
   canto: {
     label: "Canto",
     colors: {
-      accent: "#4ade80",
+      accent: "#62d286",
       "accent-2": "#38bdf8",
       aqua: "#2dd4bf",
       gold: "#fbbf24",
@@ -142,9 +142,9 @@ export function themeEditorVars({ colors: c, radius, font }: ThemeEditorState): 
     "--sn-color-border": `color-mix(in oklab, ${c.surface} 80%, ${c.text} 14%)`,
     "--sn-color-text-dim": `color-mix(in oklab, ${c.text} 72%, ${c.bg})`,
     "--sn-color-accent-solid": ensureContrast(c.accent, c["on-accent"]),
-    "--sn-color-btn-primary-bg": `linear-gradient(180deg, ${ensureContrast(c.accent, c["on-accent"])}, color-mix(in oklab, ${ensureContrast(c.accent, c["on-accent"])} 84%, ${c.bg}))`,
+    "--sn-color-btn-primary-bg": ensureContrast(c.accent, c["on-accent"]),
     "--sn-color-btn-primary-fg": c["on-accent"],
-    "--sn-color-btn-primary-border": `color-mix(in oklab, ${c.accent} 70%, ${c.text})`,
+    "--sn-color-btn-primary-border": ensureContrast(c.accent, c["on-accent"]),
     "--sn-color-btn-primary-press": `color-mix(in oklab, ${c.accent} 55%, ${c.bg})`,
     "--sn-color-btn-secondary-bg": `color-mix(in oklab, ${c.surface} 88%, ${c.text} 6%)`,
     "--sn-color-btn-secondary-fg": c.text,
