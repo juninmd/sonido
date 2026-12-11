@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.17.0](https://github.com/juninmd/sonido/compare/v3.16.0...v3.17.0) (2026-12-11)
+
+
+### Features
+
+* refaz os botões e a cor de marca (índigo sóbrio, preenchimento sem borda) ([be5c495](https://github.com/juninmd/sonido/commit/be5c495d7b62c8f2f024dd69e8863d90b643718f))
+
 # [3.16.0](https://github.com/juninmd/sonido/compare/v3.15.0...v3.16.0) (2026-12-11)
 
 
