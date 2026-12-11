@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.19.0](https://github.com/juninmd/sonido/compare/v3.18.0...v3.19.0) (2026-12-11)
+
+
+### Features
+
+* **label:** required, optional, invalid and disabled states ([5e99036](https://github.com/juninmd/sonido/commit/5e99036bc175722dcecddc7934ffa6babd98cc7d))
+
 # [3.18.0](https://github.com/juninmd/sonido/compare/v3.17.1...v3.18.0) (2026-12-11)
 
 
