@@ -43,6 +43,8 @@ export interface DialogProps {
   footer?: ReactNode;
   /** `modal` centralizado ou `drawer` lateral (games-gallery). */
   variant?: "modal" | "drawer";
+  /** Lado de onde o `drawer` entra (padrão `right`). Sem efeito em `modal`. */
+  side?: "right" | "left" | "top" | "bottom";
   className?: string;
 }
 
@@ -58,6 +60,7 @@ function DialogClassic({
   children,
   footer,
   variant = "modal",
+  side = "right",
   className,
 }: DialogProps & { title: string }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -88,7 +91,7 @@ function DialogClassic({
     <dialog
       data-slot="dialog"
       ref={ref}
-      className={cx("sn-dialog", `sn-dialog--${variant}`, className)}
+      className={cx("sn-dialog", `sn-dialog--${variant}`, variant === "drawer" && `sn-dialog--${side}`, className)}
       aria-labelledby={titleId}
       aria-describedby={description ? descId : undefined}
       closedby="any"
@@ -145,6 +148,7 @@ interface DialogCtx {
   titleId: string;
   descId: string;
   variant: "modal" | "drawer";
+  side: "right" | "left" | "top" | "bottom";
   portal: boolean;
 }
 const Ctx = createContext<DialogCtx | null>(null);
@@ -160,6 +164,7 @@ function DialogRoot({
   onOpenChange,
   onClose,
   variant = "modal",
+  side = "right",
   portal = false,
   children,
 }: DialogProps) {
@@ -175,7 +180,9 @@ function DialogRoot({
     },
     [open, onOpenChange, onClose],
   );
-  return <Ctx.Provider value={{ open: isOpen, setOpen, titleId, descId, variant, portal }}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={{ open: isOpen, setOpen, titleId, descId, variant, side, portal }}>{children}</Ctx.Provider>
+  );
 }
 
 export interface AsChildProps extends HTMLAttributes<HTMLElement> {
@@ -244,7 +251,12 @@ function DialogContent({ className, children, showClose = true, ...rest }: Dialo
     // biome-ignore lint/a11y/useKeyWithClickEvents: clique no fundo fecha; o Esc já é tratado pelo <dialog>
     <dialog
       ref={ref}
-      className={cx("sn-dialog", `sn-dialog--${c.variant}`, className)}
+      className={cx(
+        "sn-dialog",
+        `sn-dialog--${c.variant}`,
+        c.variant === "drawer" && `sn-dialog--${c.side}`,
+        className,
+      )}
       aria-labelledby={c.titleId}
       aria-describedby={c.descId}
       closedby="any"
