@@ -45,7 +45,7 @@
   margin: -28px;
   border: 2px solid var(--sn-color-border);
   border-radius: var(--sn-radius-lg);
-  background: color-mix(in srgb, var(--sn-color-surface) 92%, transparent);
+  background: color-mix(in oklab, var(--sn-color-surface) 92%, transparent);
   backdrop-filter: blur(var(--sn-blur));
   box-shadow: var(--sn-card-inset), var(--sn-shadow-pop);
   color: var(--sn-rn);
@@ -89,7 +89,7 @@
 .sn-radial__node[data-active] {
   background: var(--sn-rn);
   color: var(--sn-color-on-accent);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--sn-rn) 45%, transparent);
+  box-shadow: 0 8px 24px color-mix(in oklab, var(--sn-rn) 45%, transparent);
 }
 .sn-radial__label {
   position: absolute;

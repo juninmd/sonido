@@ -17,7 +17,7 @@
   backdrop-filter: blur(var(--sn-blur));
   box-shadow:
     var(--sn-shadow-card),
-    0 0 calc(var(--lvl, 0) * 24px) color-mix(in srgb, var(--sn-orb-c) 60%, transparent);
+    0 0 calc(var(--lvl, 0) * 24px) color-mix(in oklab, var(--sn-orb-c) 60%, transparent);
   color: var(--sn-orb-c);
   cursor: pointer;
   transition:

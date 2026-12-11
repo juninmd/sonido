@@ -41,7 +41,7 @@
 /* Ligado: tinta do acento com borda e brilho, como os filtros da games-gallery. */
 .sn-chip[aria-pressed="true"] {
   color: var(--sn-color-text);
-  background: color-mix(in srgb, var(--sn-color-accent) 24%, transparent);
+  background: color-mix(in oklab, var(--sn-color-accent) 24%, transparent);
   border-color: var(--sn-color-accent);
   box-shadow: 0 8px 20px -10px var(--sn-color-accent);
 }

@@ -42,7 +42,7 @@
 .sn-duel__side[data-lead] .sn-duel__portrait {
   box-shadow:
     0 0 0 3px var(--sn-color-gold),
-    0 0 0 6px color-mix(in srgb, var(--sn-color-gold) 30%, transparent);
+    0 0 0 6px color-mix(in oklab, var(--sn-color-gold) 30%, transparent);
 }
 .sn-duel__crown {
   position: absolute;
@@ -51,7 +51,7 @@
   width: 50px;
   margin-inline-start: -25px;
   fill: var(--sn-color-gold);
-  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--sn-color-gold) 55%, transparent));
+  filter: drop-shadow(0 2px 6px color-mix(in oklab, var(--sn-color-gold) 55%, transparent));
 }
 .sn-duel__win {
   color: var(--sn-color-gold);
@@ -95,7 +95,7 @@
   50% {
     box-shadow:
       0 0 0 3px var(--sn-color-gold),
-      0 0 28px 6px color-mix(in srgb, var(--sn-color-gold) 50%, transparent);
+      0 0 28px 6px color-mix(in oklab, var(--sn-color-gold) 50%, transparent);
   }
 }
 @keyframes sn-win-in {

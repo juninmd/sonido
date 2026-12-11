@@ -18,11 +18,11 @@
 }
 @media (hover: hover) {
   .sn-annotated__word:hover {
-    background: color-mix(in srgb, var(--sn-color-accent) 14%, transparent);
+    background: color-mix(in oklab, var(--sn-color-accent) 14%, transparent);
   }
 }
 .sn-annotated__word[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--sn-color-accent) 22%, transparent);
+  background: color-mix(in oklab, var(--sn-color-accent) 22%, transparent);
   color: var(--sn-color-text);
 }
 .sn-annotated__panel {

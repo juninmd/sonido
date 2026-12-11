@@ -18,7 +18,7 @@
 }
 @media (hover: hover) {
   .sn-togglecard:hover {
-    border-color: color-mix(in srgb, var(--sn-color-text) 25%, var(--sn-color-border));
+    border-color: color-mix(in oklab, var(--sn-color-text) 25%, var(--sn-color-border));
   }
 }
 .sn-togglecard:focus-visible {
@@ -26,8 +26,8 @@
   box-shadow: var(--sn-ring);
 }
 .sn-togglecard[aria-pressed="true"] {
-  border-color: color-mix(in srgb, var(--sn-color-accent) 45%, transparent);
-  background: color-mix(in srgb, var(--sn-color-accent) 7%, var(--sn-color-surface));
+  border-color: color-mix(in oklab, var(--sn-color-accent) 45%, transparent);
+  background: color-mix(in oklab, var(--sn-color-accent) 7%, var(--sn-color-surface));
 }
 .sn-togglecard__icon {
   display: grid;
@@ -50,7 +50,7 @@
 }
 .sn-togglecard[aria-pressed="true"] .sn-togglecard__icon {
   color: var(--sn-color-accent);
-  background: color-mix(in srgb, var(--sn-color-accent) 15%, transparent);
+  background: color-mix(in oklab, var(--sn-color-accent) 15%, transparent);
 }
 .sn-togglecard__body {
   display: grid;

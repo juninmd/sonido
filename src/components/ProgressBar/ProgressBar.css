@@ -31,7 +31,7 @@
 }
 .sn-progress--overlay .sn-progress__track {
   border-radius: 0;
-  background: color-mix(in srgb, var(--sn-color-bg) 70%, transparent);
+  background: color-mix(in oklab, var(--sn-color-bg) 70%, transparent);
 }
 .sn-progress__bar {
   height: 100%;

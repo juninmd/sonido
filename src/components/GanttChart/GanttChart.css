@@ -31,7 +31,7 @@
   color: var(--sn-color-text-dim);
 }
 .sn-gantt__axis span:last-child {
-  float: right;
+  float: inline-end;
 }
 .sn-gantt__track {
   position: relative;

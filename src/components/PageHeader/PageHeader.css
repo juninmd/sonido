@@ -27,9 +27,9 @@
   flex: none;
   width: 44px;
   height: 44px;
-  border: 1px solid color-mix(in srgb, var(--sn-color-accent) 35%, transparent);
+  border: 1px solid color-mix(in oklab, var(--sn-color-accent) 35%, transparent);
   border-radius: var(--sn-radius-control);
-  background: color-mix(in srgb, var(--sn-color-accent) 14%, transparent);
+  background: color-mix(in oklab, var(--sn-color-accent) 14%, transparent);
   color: var(--sn-color-accent);
 }
 

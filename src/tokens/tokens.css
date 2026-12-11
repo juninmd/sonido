@@ -50,7 +50,6 @@
   --sn-color-btn-danger-bg: oklch(50% 0.15 25);
   --sn-color-btn-danger-fg: oklch(100% 0 0);
   --sn-color-btn-danger-press: oklch(44% 0.15 25);
-  --sn-color-btn-shine: rgb(255 255 255 / 0.12);
   /* Assinatura: azul → índigo → violeta */
   --sn-sig-1: oklch(72% 0.13 240);
   --sn-sig-2: oklch(68% 0.16 268);
@@ -117,8 +116,10 @@
   --sn-shadow-card: 0 18px 36px -20px rgb(0 0 0 / 0.9);
   --sn-shadow-pop: 0 20px 50px -12px rgb(0 0 0 / 0.65);
   --sn-shadow-lift: 0 30px 60px -22px rgb(0 0 0 / 0.85);
-  --sn-shadow-glow: 0 0 0 transparent;
   --sn-shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.35);
+  /* @deprecated Sem efeito desde o visual plano; ficam só para não quebrar quem lê. Remover no próximo major. */
+  --sn-color-btn-shine: transparent;
+  --sn-shadow-glow: none;
   --sn-ring: 0 0 0 2px oklch(74% 0.12 268), 0 0 0 5px color-mix(in oklab, oklch(74% 0.12 268) 28%, transparent);
   --sn-blur: 18px;
   --sn-press-depth: 4px;
@@ -196,7 +197,6 @@
   --sn-color-btn-danger-bg: oklch(50% 0.19 27);
   --sn-color-btn-danger-fg: oklch(100% 0 0);
   --sn-color-btn-danger-press: oklch(40% 0.14 26);
-  --sn-color-btn-shine: rgb(255 255 255 / 0.12);
   --sn-glass: rgb(255 255 255 / 0.72);
   --sn-glass-strong: rgb(255 255 255 / 0.94);
   --sn-scrim: rgb(20 18 43 / 0.35);
@@ -213,7 +213,6 @@
   --sn-shadow-card: 0 1px 2px rgb(20 18 43 / 0.05), 0 6px 20px -8px rgb(20 18 43 / 0.1);
   --sn-shadow-pop: 0 20px 50px -12px rgb(20 18 43 / 0.25);
   --sn-shadow-lift: 0 10px 24px -10px rgb(20 18 43 / 0.18);
-  --sn-shadow-glow: 0 0 0 transparent;
   --sn-shadow-thumb: 0 1px 3px rgb(20 18 43 / 0.22);
   --sn-ring: 0 0 0 2px oklch(48% 0.19 268), 0 0 0 5px color-mix(in oklab, oklch(48% 0.19 268) 25%, transparent);
   --sn-amb-1: oklch(88% 0.06 268);
@@ -262,7 +261,6 @@
   --sn-color-btn-danger-bg: oklch(50% 0.15 25);
   --sn-color-btn-danger-fg: oklch(100% 0 0);
   --sn-color-btn-danger-press: oklch(44% 0.15 25);
-  --sn-color-btn-shine: rgb(255 255 255 / 0.12);
   --sn-gradient-soft: color-mix(in oklab, oklch(52% 0.15 22) 14%, transparent);
   --sn-sig-1: oklch(39.6% 0.133 25.7);
   --sn-sig-2: oklch(52% 0.15 22);
@@ -291,7 +289,6 @@
   --sn-shadow-card: 0 2px 0 0 rgb(237 233 224 / 0.06), 0 12px 28px -12px rgb(0 0 0 / 0.85);
   --sn-shadow-pop: 0 20px 50px -12px rgb(0 0 0 / 0.9);
   --sn-shadow-lift: 0 10px 24px -10px rgb(0 0 0 / 0.65);
-  --sn-shadow-glow: 0 0 0 transparent;
   --sn-shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.5);
   --sn-ring: 0 0 0 2px oklch(85.9% 0.0176 85), 0 0 0 5px rgb(237 233 224 / 0.22);
 }
@@ -342,7 +339,6 @@
   --sn-color-btn-danger-bg: oklch(50% 0.15 25);
   --sn-color-btn-danger-fg: oklch(100% 0 0);
   --sn-color-btn-danger-press: oklch(44% 0.15 25);
-  --sn-color-btn-shine: rgb(255 255 255 / 0.12);
   --sn-gradient-soft: rgb(74 222 128 / 0.12);
   --sn-glass: rgb(17 24 39 / 0.62);
   --sn-glass-strong: rgb(17 24 39 / 0.94);
@@ -366,7 +362,6 @@
   --sn-shadow-card: 0 8px 24px -8px rgb(0 0 0 / 0.55);
   --sn-shadow-pop: 0 20px 50px -12px rgb(0 0 0 / 0.65);
   --sn-shadow-lift: 0 10px 24px -10px rgb(0 0 0 / 0.45);
-  --sn-shadow-glow: 0 0 0 transparent;
   --sn-shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.35);
   --sn-ring: 0 0 0 2px oklch(75.4% 0.139 232.66), 0 0 0 5px rgb(74 222 128 / 0.3);
 }
@@ -417,7 +412,6 @@
   --sn-color-btn-danger-bg: oklch(50% 0.19 27);
   --sn-color-btn-danger-fg: oklch(100% 0 0);
   --sn-color-btn-danger-press: oklch(40% 0.14 26);
-  --sn-color-btn-shine: rgb(255 255 255 / 0.12);
   --sn-gradient-soft: rgb(21 128 61 / 0.12);
   --sn-glass: rgb(255 255 255 / 0.72);
   --sn-glass-strong: rgb(255 255 255 / 0.94);
@@ -441,7 +435,6 @@
   --sn-shadow-card: 0 1px 2px rgb(15 23 42 / 0.06), 0 4px 12px -4px rgb(15 23 42 / 0.08);
   --sn-shadow-pop: 0 20px 50px -12px rgb(15 23 42 / 0.25);
   --sn-shadow-lift: 0 10px 24px -10px rgb(15 23 42 / 0.18);
-  --sn-shadow-glow: 0 0 0 transparent;
   --sn-shadow-thumb: 0 1px 3px rgb(15 23 42 / 0.22);
   --sn-ring: 0 0 0 2px oklch(50% 0.1193 242.75), 0 0 0 5px rgb(21 128 61 / 0.3);
 }
@@ -492,7 +485,6 @@
   --sn-color-btn-danger-bg: oklch(50% 0.15 25);
   --sn-color-btn-danger-fg: oklch(100% 0 0);
   --sn-color-btn-danger-press: oklch(44% 0.15 25);
-  --sn-color-btn-shine: rgb(255 255 255 / 0.12);
   --sn-gradient-soft: rgb(189 147 249 / 0.12);
   --sn-glass: rgb(40 42 54 / 0.62);
   --sn-glass-strong: rgb(40 42 54 / 0.94);
@@ -516,7 +508,6 @@
   --sn-shadow-card: 0 8px 24px -8px rgb(0 0 0 / 0.55);
   --sn-shadow-pop: 0 20px 50px -12px rgb(0 0 0 / 0.65);
   --sn-shadow-lift: 0 10px 24px -10px rgb(0 0 0 / 0.45);
-  --sn-shadow-glow: 0 0 0 transparent;
   --sn-shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.35);
   --sn-ring: 0 0 0 2px oklch(75.5% 0.183 346.8), 0 0 0 5px rgb(189 147 249 / 0.3);
 }
@@ -567,7 +558,6 @@
   --sn-color-btn-danger-bg: oklch(50% 0.15 25);
   --sn-color-btn-danger-fg: oklch(100% 0 0);
   --sn-color-btn-danger-press: oklch(44% 0.15 25);
-  --sn-color-btn-shine: rgb(255 255 255 / 0.12);
   --sn-gradient-soft: rgb(64 156 255 / 0.12);
   --sn-blur: 28px;
   --sn-glass: rgb(22 30 46 / 0.44);
@@ -597,7 +587,6 @@
   --sn-shadow-card: 0 12px 32px -12px rgb(0 0 0 / 0.6);
   --sn-shadow-pop: 0 24px 60px -14px rgb(0 0 0 / 0.72);
   --sn-shadow-lift: 0 14px 32px -12px rgb(0 0 0 / 0.55);
-  --sn-shadow-glow: 0 0 0 transparent;
   --sn-shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.35);
   --sn-ring: 0 0 0 2px oklch(81.7% 0.119 228), 0 0 0 5px rgb(64 156 255 / 0.3);
 }
@@ -648,7 +637,6 @@
   --sn-color-btn-danger-bg: oklch(50% 0.15 25);
   --sn-color-btn-danger-fg: oklch(100% 0 0);
   --sn-color-btn-danger-press: oklch(44% 0.15 25);
-  --sn-color-btn-shine: rgb(255 255 255 / 0.12);
   --sn-gradient-soft: rgb(255 155 228 / 0.12);
   --sn-glass: rgb(19 16 43 / 0.6);
   --sn-glass-strong: rgb(19 16 43 / 0.94);
@@ -672,7 +660,6 @@
   --sn-shadow-card: 0 8px 24px -8px rgb(0 0 0 / 0.55);
   --sn-shadow-pop: 0 20px 50px -12px rgb(0 0 0 / 0.65);
   --sn-shadow-lift: 0 10px 24px -10px rgb(0 0 0 / 0.45);
-  --sn-shadow-glow: 0 0 0 transparent;
   --sn-shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.35);
   --sn-ring: 0 0 0 2px oklch(66.1% 0.19 285.5), 0 0 0 5px rgb(255 155 228 / 0.3);
 }
@@ -727,7 +714,6 @@
     --sn-color-btn-danger-bg: oklch(50% 0.19 27);
     --sn-color-btn-danger-fg: oklch(100% 0 0);
     --sn-color-btn-danger-press: oklch(40% 0.14 26);
-    --sn-color-btn-shine: rgb(255 255 255 / 0.12);
     --sn-glass: rgb(255 255 255 / 0.72);
     --sn-glass-strong: rgb(255 255 255 / 0.94);
     --sn-scrim: rgb(20 18 43 / 0.35);
@@ -744,7 +730,6 @@
     --sn-shadow-card: 0 1px 2px rgb(20 18 43 / 0.05), 0 6px 20px -8px rgb(20 18 43 / 0.1);
     --sn-shadow-pop: 0 20px 50px -12px rgb(20 18 43 / 0.25);
     --sn-shadow-lift: 0 10px 24px -10px rgb(20 18 43 / 0.18);
-    --sn-shadow-glow: 0 0 0 transparent;
     --sn-shadow-thumb: 0 1px 3px rgb(20 18 43 / 0.22);
     --sn-ring: 0 0 0 2px oklch(48% 0.19 268), 0 0 0 5px color-mix(in oklab, oklch(48% 0.19 268) 25%, transparent);
     --sn-amb-1: oklch(88% 0.06 268);

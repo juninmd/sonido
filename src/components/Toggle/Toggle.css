@@ -47,8 +47,7 @@
   box-shadow: var(--sn-ring);
 }
 .sn-toggle:disabled {
-  opacity: 0.5;
-  filter: saturate(0.35);
+  opacity: 0.45;
   cursor: not-allowed;
 }
 @media (forced-colors: active) {

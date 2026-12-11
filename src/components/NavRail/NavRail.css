@@ -6,7 +6,7 @@
   max-width: 100%;
   padding: var(--sn-space-4) var(--sn-space-3);
   border-inline-end: 1px solid var(--sn-color-border-soft);
-  background: color-mix(in srgb, var(--sn-color-surface) 70%, transparent);
+  background: color-mix(in oklab, var(--sn-color-surface) 70%, transparent);
   backdrop-filter: blur(calc(var(--sn-blur) * 0.78));
 }
 .sn-navrail--compact {
@@ -115,7 +115,7 @@
 }
 .sn-navrail__link[aria-current="page"] .sn-navrail__icon {
   color: var(--sn-color-accent);
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--sn-color-accent) 70%, transparent));
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--sn-color-accent) 70%, transparent));
 }
 .sn-navrail__icon {
   display: grid;

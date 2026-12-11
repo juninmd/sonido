@@ -11,8 +11,8 @@
 .sn-badge--soft {
   /* Puxa o tom para o texto: passa 4.5:1 em qualquer tema sem perder a cor. */
   color: color-mix(in oklab, var(--sn-badge-c) 70%, var(--sn-color-text));
-  background: color-mix(in srgb, var(--sn-badge-c) 16%, transparent);
-  border: 1px solid color-mix(in srgb, var(--sn-badge-c) 28%, transparent);
+  background: color-mix(in oklab, var(--sn-badge-c) 16%, transparent);
+  border: 1px solid color-mix(in oklab, var(--sn-badge-c) 28%, transparent);
 }
 .sn-badge--solid {
   color: var(--sn-color-on-accent);

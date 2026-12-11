@@ -39,7 +39,7 @@
   background: linear-gradient(
     0deg,
     var(--sn-color-surface) 18%,
-    color-mix(in srgb, var(--sn-color-surface) 40%, transparent) 70%,
+    color-mix(in oklab, var(--sn-color-surface) 40%, transparent) 70%,
     transparent
   );
 }

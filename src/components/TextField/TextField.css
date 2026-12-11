@@ -61,7 +61,7 @@
 }
 /* sonido-lint-ignore: idem */
 .sn-field--error .sn-field__control:focus {
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sn-color-danger) 25%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--sn-color-danger) 25%, transparent);
 }
 .sn-field--error .sn-field__msg {
   color: var(--sn-color-danger);

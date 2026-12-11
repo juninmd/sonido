@@ -26,7 +26,7 @@
   box-shadow: var(--sn-ring);
 }
 .sn-tree__item.is-selected {
-  background: color-mix(in srgb, var(--sn-color-accent-2) 22%, transparent);
+  background: color-mix(in oklab, var(--sn-color-accent-2) 22%, transparent);
 }
 .sn-tree__chev {
   display: grid;

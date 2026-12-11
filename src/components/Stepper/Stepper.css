@@ -45,7 +45,7 @@
 .sn-stepper__step[data-state="current"] .sn-stepper__dot {
   border-color: var(--sn-color-accent);
   color: var(--sn-color-accent);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--sn-color-accent) 18%, transparent);
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--sn-color-accent) 18%, transparent);
   animation: sn-step-pulse 2s var(--sn-ease) infinite;
 }
 /* Conector entre passos */
@@ -114,7 +114,7 @@
 }
 @keyframes sn-step-pulse {
   50% {
-    box-shadow: 0 0 0 10px color-mix(in srgb, var(--sn-color-accent) 6%, transparent);
+    box-shadow: 0 0 0 10px color-mix(in oklab, var(--sn-color-accent) 6%, transparent);
   }
 }
 @media (prefers-reduced-motion: reduce) {

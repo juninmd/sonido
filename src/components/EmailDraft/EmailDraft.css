@@ -141,7 +141,7 @@
   box-shadow: var(--sn-ring);
 }
 .sn-emaildraft__tone--active {
-  background: color-mix(in srgb, var(--sn-color-accent-2) 16%, var(--sn-color-surface-2));
+  background: color-mix(in oklab, var(--sn-color-accent-2) 16%, var(--sn-color-surface-2));
   border-color: var(--sn-color-accent-2);
   color: var(--sn-color-text);
 }

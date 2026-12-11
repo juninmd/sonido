@@ -38,9 +38,9 @@
   min-height: 28px;
   padding-block: 0;
   padding-inline: var(--sn-space-2-5) var(--sn-space-1);
-  border: 1px solid color-mix(in srgb, var(--sn-omni-chip) 45%, transparent);
+  border: 1px solid color-mix(in oklab, var(--sn-omni-chip) 45%, transparent);
   border-radius: var(--sn-radius-pill);
-  background: color-mix(in srgb, var(--sn-omni-chip) 16%, transparent);
+  background: color-mix(in oklab, var(--sn-omni-chip) 16%, transparent);
   color: var(--sn-color-text);
   font: 600 var(--sn-text-sm) / 1 var(--sn-font);
 }

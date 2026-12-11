@@ -50,9 +50,9 @@
   max-width: min(80vw, 24rem);
   padding: var(--sn-space-3) var(--sn-space-4);
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--sn-color-accent-2) 35%, transparent);
+  border: 1px solid color-mix(in oklab, var(--sn-color-accent-2) 35%, transparent);
   border-radius: var(--sn-radius-xl);
-  background: color-mix(in srgb, var(--sn-color-surface) 90%, transparent);
+  background: color-mix(in oklab, var(--sn-color-surface) 90%, transparent);
   backdrop-filter: blur(var(--sn-blur));
   box-shadow: var(--sn-card-inset), var(--sn-shadow-pop);
 }
@@ -91,9 +91,9 @@
 .sn-thinking__tool {
   justify-self: start;
   padding: 2px var(--sn-space-2-5);
-  border: 1px solid color-mix(in srgb, var(--sn-color-info) 35%, transparent);
+  border: 1px solid color-mix(in oklab, var(--sn-color-info) 35%, transparent);
   border-radius: var(--sn-radius-pill);
-  background: color-mix(in srgb, var(--sn-color-info) 12%, transparent);
+  background: color-mix(in oklab, var(--sn-color-info) 12%, transparent);
   color: color-mix(in oklab, var(--sn-color-info) 70%, var(--sn-color-text));
   font: 600 var(--sn-text-xs) / 1.6 var(--sn-font);
   font-variant-numeric: tabular-nums;
@@ -127,7 +127,7 @@
 }
 .sn-thinking__steps li[data-status="done"] > i {
   background: var(--sn-color-success);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--sn-color-success) 50%, transparent);
+  box-shadow: 0 0 8px color-mix(in oklab, var(--sn-color-success) 50%, transparent);
 }
 .sn-thinking__steps li[data-status="done"] {
   text-decoration: line-through;

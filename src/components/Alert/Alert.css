@@ -7,8 +7,8 @@
   gap: var(--sn-space-3);
   padding: var(--sn-space-3) var(--sn-space-4);
   border-radius: var(--sn-radius);
-  background: color-mix(in srgb, var(--sn-alert-c) 10%, var(--sn-color-surface));
-  border: 1px solid color-mix(in srgb, var(--sn-alert-c) 35%, transparent);
+  background: color-mix(in oklab, var(--sn-alert-c) 10%, var(--sn-color-surface));
+  border: 1px solid color-mix(in oklab, var(--sn-alert-c) 35%, transparent);
 }
 .sn-alert--success {
   --sn-alert-c: var(--sn-color-success);

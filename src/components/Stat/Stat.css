@@ -53,15 +53,15 @@
 }
 .sn-stat__delta--up {
   color: var(--sn-color-success);
-  background: color-mix(in srgb, var(--sn-color-success) 14%, transparent);
+  background: color-mix(in oklab, var(--sn-color-success) 14%, transparent);
 }
 .sn-stat__delta--down {
   color: var(--sn-color-danger);
-  background: color-mix(in srgb, var(--sn-color-danger) 14%, transparent);
+  background: color-mix(in oklab, var(--sn-color-danger) 14%, transparent);
 }
 .sn-stat__delta--neutral {
   color: var(--sn-color-text-dim);
-  background: color-mix(in srgb, var(--sn-color-text-dim) 14%, transparent);
+  background: color-mix(in oklab, var(--sn-color-text-dim) 14%, transparent);
 }
 .sn-stat__hint {
   font-size: var(--sn-text-xs);

@@ -90,7 +90,8 @@ export function LivePlayground({ code: initial }: { code: string }) {
   return (
     <LiveProvider code={code} scope={scope} noInline enableTypeScript={false} theme={themes.nightOwl}>
       <div className="sb-live">
-        <div className="sb-live__preview">
+        {/* sb-unstyled: sem isto o CSS das docs do Storybook (fora de @layer) pinta links de azul sublinhado, até o Button com href. */}
+        <div className="sb-live__preview sb-unstyled">
           <LivePreview />
           <LiveError className="sb-live__error" />
         </div>

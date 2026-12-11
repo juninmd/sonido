@@ -54,7 +54,7 @@ Todo valor visual vem de uma variável `--sn-*`, definida nos 8 temas:
 | Espaço    | `--sn-space-1` a `--sn-space-8`, com meios-passos `-1-5` e `-2-5` para controles densos      |
 | Tipo      | `--sn-text-xs` (13px), `--sn-text-sm` (15px), `--sn-text-lg` (18px), `--sn-font-display`     |
 | Raio      | `--sn-radius-xs` a `--sn-radius-xl`, `--sn-radius-control`, `--sn-radius-pill`               |
-| Sombra    | `--sn-shadow-card`, `--sn-shadow-lift`, `--sn-shadow-pop`, `--sn-shadow-glow`                |
+| Sombra    | `--sn-shadow-card`, `--sn-shadow-lift`, `--sn-shadow-pop`                                    |
 | Movimento | `--sn-dur-fast`, `--sn-dur`, `--sn-dur-slow`, `--sn-dur-data` (zeram com movimento reduzido) |
 
 Em JS:

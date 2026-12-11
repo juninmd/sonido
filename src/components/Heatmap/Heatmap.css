@@ -27,7 +27,7 @@
 .sn-heat__legend i {
   aspect-ratio: 1;
   border-radius: 3px;
-  background: color-mix(in srgb, var(--sn-color-text) 7%, transparent);
+  background: color-mix(in oklab, var(--sn-color-text) 7%, transparent);
   transition: background-color var(--sn-dur-fast);
 }
 @media (hover: hover) {
@@ -37,13 +37,13 @@
   }
 }
 [data-l="1"]:is(.sn-heat__cell, .sn-heat__legend i) {
-  background: color-mix(in srgb, var(--sn-heat) 24%, var(--sn-color-surface));
+  background: color-mix(in oklab, var(--sn-heat) 24%, var(--sn-color-surface));
 }
 [data-l="2"]:is(.sn-heat__cell, .sn-heat__legend i) {
-  background: color-mix(in srgb, var(--sn-heat) 48%, var(--sn-color-surface));
+  background: color-mix(in oklab, var(--sn-heat) 48%, var(--sn-color-surface));
 }
 [data-l="3"]:is(.sn-heat__cell, .sn-heat__legend i) {
-  background: color-mix(in srgb, var(--sn-heat) 74%, var(--sn-color-surface));
+  background: color-mix(in oklab, var(--sn-heat) 74%, var(--sn-color-surface));
 }
 [data-l="4"]:is(.sn-heat__cell, .sn-heat__legend i) {
   background: var(--sn-heat);

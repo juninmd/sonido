@@ -18,11 +18,11 @@
 }
 /* Afundado: mais escuro que o fundo, sombra para dentro. */
 .sn-surface--recessed {
-  background: color-mix(in srgb, var(--sn-color-bg) 72%, transparent);
+  background: color-mix(in oklab, var(--sn-color-bg) 72%, transparent);
   border: 1px solid var(--sn-color-border-soft);
 }
 .sn-surface--tinted {
-  background-color: color-mix(in srgb, var(--sn-surface-tone) 10%, transparent);
+  background-color: color-mix(in oklab, var(--sn-surface-tone) 10%, transparent);
 }
 .sn-surface--pad-none {
   padding: 0;
@@ -59,7 +59,7 @@
   border-radius: inherit;
   background: radial-gradient(
     180px circle at var(--sn-mx, 30%) var(--sn-my, 0%),
-    color-mix(in srgb, var(--sn-color-text) 55%, transparent),
+    color-mix(in oklab, var(--sn-color-text) 55%, transparent),
     transparent 70%
   );
   -webkit-mask:

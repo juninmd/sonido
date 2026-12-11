@@ -16,8 +16,8 @@
   border: 2px solid var(--sn-color-accent);
   border-radius: 50%;
   box-shadow:
-    0 0 18px color-mix(in srgb, var(--sn-color-accent) 40%, transparent),
-    inset 0 0 14px color-mix(in srgb, var(--sn-color-accent) 40%, transparent);
+    0 0 18px color-mix(in oklab, var(--sn-color-accent) 40%, transparent),
+    inset 0 0 14px color-mix(in oklab, var(--sn-color-accent) 40%, transparent);
   animation: sn-burst-ring 0.7s var(--sn-ease) forwards;
 }
 .sn-burst__at b {
