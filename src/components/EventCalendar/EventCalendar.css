@@ -1,0 +1,101 @@
+.sn-events {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sn-space-3);
+  box-sizing: border-box;
+  max-width: 420px;
+  padding: var(--sn-space-3);
+  border: 1px solid var(--sn-card-border);
+  border-radius: var(--sn-radius);
+  background: var(--sn-card-bg);
+  -webkit-backdrop-filter: var(--sn-card-blur);
+  backdrop-filter: var(--sn-card-blur);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-card);
+  color: var(--sn-color-text);
+  font: 400 var(--sn-text-sm) / 1.4 var(--sn-font);
+  font-variant-numeric: tabular-nums;
+}
+.sn-events__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sn-events__head button,
+.sn-events__day {
+  min-width: 0;
+  height: var(--sn-hit-min);
+  border: 0;
+  border-radius: var(--sn-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.sn-events__head button {
+  width: var(--sn-hit-min);
+  font-size: var(--sn-text-lg);
+}
+.sn-events__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  color: var(--sn-color-text-dim);
+  font-size: var(--sn-text-xs);
+  text-align: center;
+}
+.sn-events__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sn-events__day {
+  position: relative;
+  width: 100%;
+}
+.sn-events__day--busy {
+  font-weight: 700;
+}
+.sn-events__day--busy::after {
+  content: "";
+  position: absolute;
+  bottom: var(--sn-space-1);
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--sn-color-accent);
+}
+@media (hover: hover) {
+  .sn-events__day:hover,
+  .sn-events__head button:hover {
+    background: var(--sn-color-surface-hover);
+  }
+}
+.sn-events__day[aria-pressed="true"] {
+  background: var(--sn-color-surface-hover);
+  box-shadow: inset 0 0 0 2px var(--sn-color-accent);
+}
+.sn-events__day:focus-visible,
+.sn-events__head button:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
+.sn-events__list {
+  display: grid;
+  gap: var(--sn-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sn-events__list time {
+  color: var(--sn-color-text-dim);
+}
+@media (forced-colors: active) {
+  .sn-events__day--busy::after {
+    background: Highlight;
+  }
+}

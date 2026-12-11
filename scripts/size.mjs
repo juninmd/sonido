@@ -36,7 +36,8 @@ const BUDGET = {
   // JsonViewer, ApprovalCard, ContextMeter, Citation, MessageQueue) e os textos em pt/en/es (~10 kB).
   // 176 kB: correções da homologação (foco, dados vazios, teclado) deixaram o pacote em 175,0 kB.
   // 177 kB: +SplitButton, ActionMenu, ShimmerText, SplitFlap e StreakCard (~0,9 kB).
-  "dist/index.js": 177 * KB,
+  // 179 kB: +Terminal, SlideButton, EmojiPicker, EventCalendar e BottomNav (~1,8 kB).
+  "dist/index.js": 179 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
@@ -54,7 +55,8 @@ const BUDGET = {
   // 65,5 kB: +CSS dos mesmos 18 componentes (~2,5 kB).
   // 66 kB: +LiquidGlass, ProgressiveBlur, ActionBar, Conversation e TaskPlan (~0,8 kB).
   // 67 kB: +CSS dos mesmos cinco componentes (~0,9 kB).
-  "dist/sonido.css": 67 * KB,
+  // 68 kB: +CSS dos mesmos cinco componentes (~0,8 kB).
+  "dist/sonido.css": 68 * KB,
   // 6,5 kB: idem, os 8 temas em oklch (+0,2 kB).
   "dist/tokens.css": 6.5 * KB,
   // 4,7 kB: +3 textos (resizePanels, rangeStart, rangeEnd) em 3 idiomas.
@@ -63,7 +65,8 @@ const BUDGET = {
   // 5,6 kB: +~45 textos dos seis componentes novos em pt/en/es nas mensagens.
   // 6,3 kB: +~28 textos dos 15 componentes da segunda rodada.
   // 6,6 kB: +textos desses componentes nas mensagens pt-BR que o Button carrega (~0,2 kB).
-  "só o Button (JS no app)": 6.6 * KB,
+  // 7,1 kB: +textos desses componentes nas mensagens pt-BR que o Button carrega (~0,3 kB).
+  "só o Button (JS no app)": 7.1 * KB,
   // CSS por componente: base (tokens dos 8 temas + base + motion em @layer) + Button.
   // 8,2 kB: tokens dos 8 temas em oklch (+0,7 kB sobre 7,3).
   // 8,6 kB: +folha de impressão e scroll-padding/touch-action na base (PRs da série de pesquisas).

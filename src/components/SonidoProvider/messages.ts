@@ -374,6 +374,8 @@ export interface SonidoMessages {
   moreOptions: string;
   pending: string;
   streakDays: (n: number) => string;
+  search: string;
+  eventCount: (n: number) => string;
 }
 
 export const ptBR: SonidoMessages = {
@@ -738,6 +740,8 @@ export const ptBR: SonidoMessages = {
   moreOptions: "Mais opções",
   pending: "pendente",
   streakDays: (n) => (n === 1 ? "1 dia seguido" : `${n} dias seguidos`),
+  search: "Buscar",
+  eventCount: (n) => (n === 0 ? "Nada marcado" : n === 1 ? "1 compromisso" : `${n} compromissos`),
 };
 
 export const en: SonidoMessages = {
@@ -1094,6 +1098,8 @@ export const en: SonidoMessages = {
   moreOptions: "More options",
   pending: "pending",
   streakDays: (n) => (n === 1 ? "1 day streak" : `${n} day streak`),
+  search: "Search",
+  eventCount: (n) => (n === 0 ? "Nothing scheduled" : n === 1 ? "1 event" : `${n} events`),
 };
 
 export const es: SonidoMessages = {
@@ -1460,4 +1466,6 @@ export const es: SonidoMessages = {
   moreOptions: "Más opciones",
   pending: "pendiente",
   streakDays: (n) => (n === 1 ? "1 día seguido" : `${n} días seguidos`),
+  search: "Buscar",
+  eventCount: (n) => (n === 0 ? "Nada programado" : n === 1 ? "1 evento" : `${n} eventos`),
 };

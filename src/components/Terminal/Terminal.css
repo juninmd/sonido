@@ -1,0 +1,40 @@
+.sn-terminal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sn-space-2);
+  margin: 0;
+  padding: var(--sn-space-3);
+  border: 1px solid var(--sn-card-border);
+  border-radius: var(--sn-radius);
+  background: var(--sn-card-bg);
+  -webkit-backdrop-filter: var(--sn-card-blur);
+  backdrop-filter: var(--sn-card-blur);
+  box-shadow: var(--sn-card-inset), var(--sn-shadow-card);
+}
+.sn-terminal__title {
+  color: var(--sn-color-text-dim);
+  font: 600 var(--sn-text-xs) / 1.4 var(--sn-font);
+}
+.sn-terminal__body {
+  max-height: 320px;
+  margin: 0;
+  overflow: auto;
+  color: var(--sn-color-text);
+  font: 400 var(--sn-text-xs) / 1.7 var(--sn-font-mono);
+  direction: ltr;
+}
+.sn-terminal__body:focus-visible {
+  outline: none;
+  box-shadow: var(--sn-ring);
+}
+.sn-terminal__line--command::before {
+  content: "$ ";
+  color: var(--sn-color-success);
+  user-select: none;
+}
+.sn-terminal__line--output {
+  color: var(--sn-color-text-dim);
+}
+.sn-terminal__line--error {
+  color: var(--sn-color-danger);
+}
