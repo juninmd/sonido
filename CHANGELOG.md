@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [3.19.2](https://github.com/juninmd/sonido/compare/v3.19.1...v3.19.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **cli:** validate theme, locale and title before generating files ([#204](https://github.com/juninmd/sonido/issues/204)) ([7d8bf91](https://github.com/juninmd/sonido/commit/7d8bf916702fa02b6070dae95446f81196c5e867))
+
 ## [3.19.1](https://github.com/juninmd/sonido/compare/v3.19.0...v3.19.1) (2026-12-11)
 
 
