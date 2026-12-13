@@ -72,6 +72,42 @@ const fail = (msg) => {
   process.exit(1);
 };
 
+// Valores vindos da linha de comando entram em index.html/src/sonido.tsx/App.tsx/CSS gerado:
+// tema e nome de tema são slugs (sem aspas/espaço, sem quebrar atributo ou string),
+// locale é BCP47 das bases com mensagens embutidas (pt, en, es). Inválido sai com código 1.
+const THEMES = ["dark", "light", "hueco-mundo", "canto", "canto-claro", "dracula", "glass", "aurora"];
+const THEME_SLUG = /^[a-z][a-z0-9-]*$/;
+const LOCALE_RE = /^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$/;
+const LOCALE_BASES = ["pt", "en", "es"];
+
+function checkTheme(value) {
+  const v = String(value ?? "");
+  if (v === "auto" || THEME_SLUG.test(v)) return v;
+  fail(`--theme "${v}" inválido. Temas: ${THEMES.join(", ")}, auto ou nome personalizado em slug (ex.: minha-marca).`);
+}
+
+function checkThemeName(value) {
+  const v = String(value ?? "");
+  if (THEME_SLUG.test(v)) return v;
+  fail(
+    `--name "${v}" inválido. Use um slug /^[a-z][a-z0-9-]*$/ (ex.: minha-marca). Temas embutidos: ${THEMES.join(", ")}.`,
+  );
+}
+
+function checkLocale(value) {
+  const v = String(value ?? "");
+  let intlOk = true;
+  try {
+    new Intl.Locale(v);
+  } catch {
+    intlOk = false;
+  }
+  if (intlOk && LOCALE_RE.test(v) && LOCALE_BASES.includes(v.split("-")[0].toLowerCase())) return v;
+  fail(`--locale "${v}" inválido. Idiomas suportados: pt-BR, en-US ou es (bases pt, en e es, ex.: es-AR).`);
+}
+
+const escapeHtmlText = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 function write(file, content, force, log) {
   if (existsSync(file) && !force) {
     log.push(`  pulado   ${rel(file)} (já existe; use --force)`);
@@ -267,8 +303,8 @@ const commands = {
     const target = resolve(name);
     if (existsSync(target) && readdirSync(target).length && !opts.force)
       fail(`${rel(target)} já existe e não está vazia. Use outra pasta ou --force.`);
-    const theme = opts.theme ?? "dark";
-    const locale = opts.locale ?? "pt-BR";
+    const theme = checkTheme(opts.theme ?? "dark");
+    const locale = checkLocale(opts.locale ?? "pt-BR");
     const slug =
       basename(target)
         .toLowerCase()
@@ -276,14 +312,22 @@ const commands = {
         .replace(/[̀-ͯ]/g, "")
         .replace(/[^a-z0-9-]+/g, "-")
         .replace(/^-+|-+$/g, "") || "meu-app";
+    // O título vai para o HTML (<title>), para uma string JS (BRAND em App.tsx) e para o README:
+    // controles/newline são trocados por espaço (newline quebraria a string) e cada destino
+    // recebe a forma escapada dele, sem confiar no texto cru.
+    // biome-ignore lint/suspicious/noControlCharactersInRegex: o título vem do usuário e controles/newline precisam sair antes do HTML/JS gerado
+    const title = String(opts.title ?? basename(target)).replace(/[\u0000-\u001f\u007f]/g, " ");
+    const titleHtml = escapeHtmlText(title);
+    const titleJs = JSON.stringify(title).slice(1, -1);
     const vars = {
       name: slug,
-      title: (opts.title ?? basename(target)).replace(/[<>"`{}\\]/g, ""),
+      title,
       lang: locale,
       themeAttr: theme === "auto" ? "" : ` data-theme="${theme}"`,
     };
     const fill = (text, file) => {
-      const out = text.replace(/\{\{(\w+)\}\}/g, (m, k) => vars[k] ?? m);
+      const titleFor = file === "index.html" ? titleHtml : file === "App.tsx" ? titleJs : title;
+      const out = text.replace(/\{\{(\w+)\}\}/g, (m, k) => (k === "title" ? titleFor : (vars[k] ?? m)));
       // O index.html do modelo é HTML válido (passa no lint): idioma e tema trocados aqui.
       return file === "index.html"
         ? out.replace('lang="pt-BR"', `lang="${vars.lang}"`).replace(' data-theme="dark"', vars.themeAttr)
@@ -323,8 +367,8 @@ const commands = {
 
   init(_args, opts) {
     const dir = resolve(opts.dir ?? "src");
-    const theme = opts.theme ?? "dark";
-    const locale = opts.locale ?? "pt-BR";
+    const theme = checkTheme(opts.theme ?? "dark");
+    const locale = checkLocale(opts.locale ?? "pt-BR");
     const log = [];
     write(
       join(dir, "sonido.tsx"),
@@ -373,9 +417,9 @@ export function Sonido({ children }: { children: ReactNode }) {
 
   async theme([accent], opts) {
     if (!accent || !/^#?[0-9a-f]{6}$/i.test(accent)) fail('passe a cor da marca em hex. Ex.: sonido theme "#0ea5e9"');
+    const name = checkThemeName(opts.name ?? "minha-marca");
     const { createTheme, themeToCss, contrastRatio } = await import(pathToFileURL(join(DIST, "theme.js")).href);
     const hex = accent.startsWith("#") ? accent : `#${accent}`;
-    const name = opts.name ?? "minha-marca";
     const v = createTheme({ accent: hex, mode: opts.mode === "light" ? "light" : "dark" });
     const r = (a, b) => contrastRatio(v[a], v[b]).toFixed(1);
     const css = `/* Tema "${name}" gerado por: npx @juninmd/sonido theme ${hex}

@@ -130,6 +130,62 @@ describe("CLI sonido", () => {
     expect(readFileSync(join(dir, "src/sonido.tsx"), "utf8")).toContain("followSystemTheme();");
   });
 
+  it("rejeita --theme/--locale com injeção em init e create, sem criar arquivos", () => {
+    const dir = mkdtempSync(join(tmpdir(), "sonido-cli-"));
+    for (const payload of ['x"; export const pwned=1; //', 'x" onload="alert(1)', "dark theme", "-dark"]) {
+      const r = run(dir, "init", "--theme", payload);
+      expect(r.status, payload).toBe(1);
+      expect(r.stderr).toContain("--theme");
+      expect(r.stderr).toContain("dark, light, hueco-mundo");
+      expect(existsSync(join(dir, "src/sonido.tsx"))).toBe(false);
+    }
+    for (const payload of ['en" onload="alert(1)', "</html><script>alert(1)</script>", "xx-YY", "en_US"]) {
+      const r = run(dir, "init", "--locale", payload);
+      expect(r.status, payload).toBe(1);
+      expect(r.stderr).toContain("--locale");
+      expect(r.stderr).toContain("pt-BR, en-US ou es");
+      expect(existsSync(join(dir, "src/sonido.tsx"))).toBe(false);
+    }
+    // create valida antes de copiar o modelo: payload não vira arquivo.
+    const badTheme = run(dir, "create", "app-mau", "--theme", 'x"; export const pwned=1; //');
+    expect(badTheme.status).toBe(1);
+    expect(existsSync(join(dir, "app-mau/index.html"))).toBe(false);
+    expect(existsSync(join(dir, "app-mau/src/App.tsx"))).toBe(false);
+    const badLocale = run(dir, "create", "app-mau2", "--locale", 'x" onload="alert(1)');
+    expect(badLocale.status).toBe(1);
+    expect(existsSync(join(dir, "app-mau2/index.html"))).toBe(false);
+    // Slug personalizado e locale regional de base suportada continuam valendo.
+    expect(run(dir, "init", "--theme", "minha-marca", "--locale", "es-AR").status).toBe(0);
+    const setup = readFileSync(join(dir, "src/sonido.tsx"), "utf8");
+    expect(setup).toContain('dataset.theme = "minha-marca"');
+    expect(setup).toContain('locale="es-AR"');
+  });
+
+  it("escapa --title com aspas, quebra de linha e tags nos destinos gerados", () => {
+    const dir = mkdtempSync(join(tmpdir(), "sonido-cli-"));
+    const title = 'Loja"\n</title><script>alert(1)</script>';
+    expect(run(dir, "create", "loja-titulo", "--title", title).status).toBe(0);
+    const app = join(dir, "loja-titulo");
+    const brand = readFileSync(join(app, "src/App.tsx"), "utf8")
+      .split("\n")
+      .find((l) => l.includes("const BRAND ="));
+    // String JS numa linha só, com a aspa escapada: o payload fica como texto, não como código.
+    expect(brand).toContain('const BRAND = "Loja\\" </title><script>alert(1)</script>";');
+    const html = readFileSync(join(app, "index.html"), "utf8");
+    expect(html).toContain('<title>Loja" &lt;/title&gt;&lt;script&gt;alert(1)&lt;/script&gt;</title>');
+    expect(html).not.toContain("</title><script>alert(1)</script>");
+  });
+
+  it("theme rejeita --name com injeção no CSS gerado", () => {
+    for (const payload of ['x"]{pwned:1}/*', "minha marca", '"><svg onload="alert(1)">', "-oceano"]) {
+      const r = run(ROOT, "theme", "#0ea5e9", "--name", payload);
+      expect(r.status, payload).toBe(1);
+      expect(r.stderr).toContain("--name");
+      expect(r.stderr).toContain("minha-marca");
+      expect(r.stdout).not.toContain(payload);
+    }
+  });
+
   it("falha com mensagem útil para bloco inexistente", () => {
     const r = run(ROOT, "add", "nada");
     expect(r.status).toBe(1);
