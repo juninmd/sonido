@@ -190,6 +190,29 @@ describe("servidor MCP", () => {
     });
   }, 180_000);
 
+  it("create_theme rejeita name/mode com injeção e aceita slug válido", async () => {
+    const temLib = existsSync(join(ROOT, "dist/theme.js"));
+    const r = await rpc([
+      call(1, "create_theme", { accent: "#0ea5e9", name: 'x"; export const pwned=1; //' }),
+      call(2, "create_theme", { accent: "#0ea5e9", name: 'x" onload="alert(1)' }),
+      call(3, "create_theme", { accent: "#0ea5e9", name: "Minha Marca" }),
+      call(4, "create_theme", { accent: "#0ea5e9", name: "" }),
+      call(5, "create_theme", { accent: "#0ea5e9", mode: 'dark"; } pwned { x: 1; //' }),
+      ...(temLib ? [call(6, "create_theme", { accent: "#0ea5e9", name: "oceano-profundo" })] : []),
+    ]);
+    for (const id of [1, 2, 3, 4]) {
+      expect(r[id].result.isError).toBe(true);
+      expect(r[id].result.content[0].text).toContain("minha-marca");
+      expect(r[id].result.content[0].text).not.toContain("data-theme=");
+    }
+    expect(r[5].result.isError).toBe(true);
+    expect(r[5].result.content[0].text).toContain('mode deve ser "dark" ou "light"');
+    if (!temLib) return;
+    expect(r[6].result.isError).toBeUndefined();
+    expect(r[6].result.content[0].text).toContain('[data-theme="oceano-profundo"]');
+    expect(r[6].result.content[0].text).not.toContain("pwned");
+  }, 60_000);
+
   it("get_tokens recusa tema inexistente em vez de cair nos tokens do dark", async () => {
     const r = await rpc([
       call(1, "get_tokens", { theme: "nao-existe" }),

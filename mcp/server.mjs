@@ -32,6 +32,9 @@ const fold = (s) =>
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase();
 
+// O name do create_theme vira seletor CSS (:root[data-theme="..."]): só slug seguro, sem aspas/espaço.
+const THEME_SLUG = /^[a-z][a-z0-9-]*$/;
+
 function find(name) {
   const c = byName.get(fold(name));
   if (c) return c;
@@ -364,13 +367,20 @@ const TOOLS = [
       properties: {
         accent: { type: "string", description: "Cor hex, ex.: #0ea5e9" },
         mode: { type: "string", enum: ["dark", "light"] },
-        name: { type: "string", description: "Nome do tema (data-theme)." },
+        name: {
+          type: "string",
+          pattern: "^[a-z][a-z0-9-]*$",
+          description: "Nome do tema (data-theme) em slug, ex.: minha-marca.",
+        },
       },
       required: ["accent"],
     },
     run: async ({ accent, mode = "dark", name = "minha-marca" }) => {
       if (!/^#?(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(accent)))
         throw new Error(`accent deve ser cor hex de 3 ou 6 dígitos, ex.: #0ea5e9. Recebido: "${accent}".`);
+      if (typeof name !== "string" || !THEME_SLUG.test(name))
+        throw new Error(`name deve ser um slug válido (/^[a-z][a-z0-9-]*$/), ex.: "minha-marca". Recebido: "${name}".`);
+      if (mode !== "dark" && mode !== "light") throw new Error(`mode deve ser "dark" ou "light". Recebido: "${mode}".`);
       const { createTheme, themeToCss, contrastRatio } = await import(pathToFileURL(themeLib).href);
       const v = createTheme({ accent, mode });
       const r = (a, b) => contrastRatio(v[a], v[b]).toFixed(1);
