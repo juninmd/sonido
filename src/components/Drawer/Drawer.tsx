@@ -207,7 +207,8 @@ function DrawerContent({ className, children, ...rest }: HTMLAttributes<HTMLDivE
     c.setSnap(best);
   };
 
-  const y = dragY ?? offsetFor(c.snap);
+  // Em dvh (e não em px de window.innerHeight) o servidor e o cliente geram o mesmo estilo na hidratação.
+  const y = dragY != null ? `${dragY}px` : `${+((max - (c.snapPoints[c.snap] ?? max)) * 100).toFixed(4)}dvh`;
   const dialog = (
     // biome-ignore lint/a11y/useKeyWithClickEvents: clique no fundo fecha; o Esc já é tratado pelo <dialog>
     <dialog
@@ -229,7 +230,7 @@ function DrawerContent({ className, children, ...rest }: HTMLAttributes<HTMLDivE
       <div
         ref={panel}
         className={cx("sn-drawer__panel", dragY != null && "sn-drawer__panel--drag")}
-        style={{ height: `${max * 100}dvh`, ["--sn-drawer-y" as string]: `${y}px` }}
+        style={{ height: `${max * 100}dvh`, ["--sn-drawer-y" as string]: y }}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}

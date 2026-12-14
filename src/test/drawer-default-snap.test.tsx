@@ -28,13 +28,13 @@ describe("Drawer defaultSnap com open controlado", () => {
   it("reabre na parada padrão, não na última parada usada", () => {
     const { rerender, container } = render(<Gaveta open />);
     const panel = () => container.ownerDocument.querySelector<HTMLElement>(".sn-drawer__panel") as HTMLElement;
-    const offsetParada0 = `${(0.92 - 0.5) * window.innerHeight}px`;
+    const offsetParada0 = "42dvh";
 
     expect(panel().style.getPropertyValue("--sn-drawer-y")).toBe(offsetParada0);
 
     // Usuário muda para a parada 1 (o alça avança para a próxima).
     fireEvent.click(document.querySelector("[data-slot='drawer-handle']") as HTMLElement);
-    expect(panel().style.getPropertyValue("--sn-drawer-y")).toBe("0px");
+    expect(panel().style.getPropertyValue("--sn-drawer-y")).toBe("0dvh");
 
     // O pai fecha e reabre pelo próprio estado, sem passar por Drawer.Trigger.
     rerender(<Gaveta open={false} />);
