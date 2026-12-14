@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.20.0](https://github.com/juninmd/sonido/compare/v3.19.2...v3.20.0) (2026-12-14)
+
+
+### Features
+
+* seletor de período, sonido diff/update, SonidoIcon e teste de hidratação ([#205](https://github.com/juninmd/sonido/issues/205)) ([91a084c](https://github.com/juninmd/sonido/commit/91a084c1c9e349758b62fc394fe8de2dc11005c1))
+
 ## [3.19.2](https://github.com/juninmd/sonido/compare/v3.19.1...v3.19.2) (2026-12-13)
 
 
