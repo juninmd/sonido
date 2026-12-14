@@ -53,7 +53,7 @@ Logo abaixo do top 10: Fluent UI (`@fluentui/react-components`, 736 mil/sem, 313
 - **Acessibilidade verificada, não declarada**: relatório axe WCAG 2.2 AA nos 8 temas (`docs/a11y.md`), teclado medido contra Radix no comparativo anterior (50/51 comportamentos). Radix e React Aria são a referência mundial da área; o Sonido passou perto neles nos padrões medidos.
 - **Blocos de tela + CLI** (`create`, `add`, `lint` de regras de UI): só o shadcn tem modelo equivalente, e o Sonido ainda publica o pacote com versionamento semântico por cima.
 - **Superfície para agentes de IA**: servidor MCP, `registry.json`, `llms.txt` e lint de UI embutidos. É a frente em que o Sonido está à frente do top 10 (o shadcn tem MCP de busca de componentes; os demais, não).
-- **Cobertura de componentes**: 187 pastas (inclui gráficos, mídia, Pix/BCB e blocos), mais que os catálogos típicos de MUI/Mantine/AntD quando contados como pacotes inteiros; e 390 exports no barrel.
+- **Cobertura de componentes**: mais de 250 pastas (inclui gráficos, mídia, Pix/BCB e blocos), mais que os catálogos típicos de MUI/Mantine/AntD quando contados como pacotes inteiros; e 390 exports no barrel.
 
 ## Onde o Sonido perde (e o que fechar)
 

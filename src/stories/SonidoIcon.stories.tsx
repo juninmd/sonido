@@ -6,18 +6,18 @@ const code = `function Demo() {
   const [q, setQ] = useState("");
   const lista = sonidoIconNames.filter((n) => n.includes(q.trim().toLowerCase()));
   return (
-    <div style={{ display: "grid", gap: 12, maxWidth: 520 }}>
+    <Stack gap="md" style={{ maxWidth: 520 }}>
       <TextField label="Buscar ícone" value={q} onChange={(e) => setQ(e.target.value)} />
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(88px, 1fr))", gap: 8 }}>
+      <Grid min="88px" gap="sm">
         {lista.map((n) => (
-          <div key={n} style={{ display: "grid", justifyItems: "center", gap: 6, padding: 10, color: "var(--sn-color-text)" }}>
+          <Stack key={n} gap="sm" style={{ alignItems: "center" }}>
             <SonidoIcon name={n} size={24} />
-            <span style={{ fontSize: 13, color: "var(--sn-color-text-dim)" }}>{n}</span>
-          </div>
+            <Text tone="dim" size="xs">{n}</Text>
+          </Stack>
         ))}
-      </div>
-      {lista.length === 0 && <p>Nenhum ícone com esse nome.</p>}
-    </div>
+      </Grid>
+      {lista.length === 0 && <Text tone="dim">Nenhum ícone com esse nome.</Text>}
+    </Stack>
   );
 }
 

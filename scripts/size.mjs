@@ -37,7 +37,8 @@ const BUDGET = {
   // 176 kB: correções da homologação (foco, dados vazios, teclado) deixaram o pacote em 175,0 kB.
   // 177 kB: +SplitButton, ActionMenu, ShimmerText, SplitFlap e StreakCard (~0,9 kB).
   // 179 kB: +Terminal, SlideButton, EmojiPicker, EventCalendar e BottomNav (~1,8 kB).
-  "dist/index.js": 179 * KB,
+  // 182 kB: +DateRangePicker (intervalo no Calendar) e SonidoIcon com 46 traços (~3,5 kB).
+  "dist/index.js": 182 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
