@@ -190,6 +190,7 @@ export * from "./components/SkipLink";
 export * from "./components/SlideButton";
 export * from "./components/Slider";
 export * from "./components/SmartRecommendation";
+export * from "./components/SonidoIcon";
 export * from "./components/SonidoProvider";
 export * from "./components/SortableList";
 export * from "./components/SourceStack";
