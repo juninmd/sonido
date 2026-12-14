@@ -64,6 +64,7 @@ export * from "./components/DataState";
 export * from "./components/DataTable";
 export * from "./components/DateInput";
 export * from "./components/DatePicker";
+export * from "./components/DateRangePicker";
 export * from "./components/DecisionInbox";
 export * from "./components/DeviceFrame";
 export * from "./components/Dialog";

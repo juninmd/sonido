@@ -75,6 +75,10 @@
   background: var(--sn-color-accent-solid, var(--sn-color-accent));
   color: var(--sn-color-on-accent);
 }
+.sn-calendar__day.is-in-range {
+  background: color-mix(in oklab, var(--sn-color-accent-solid, var(--sn-color-accent)) 28%, transparent);
+  border-radius: 0;
+}
 .sn-calendar__day:disabled {
   opacity: 0.35;
   cursor: not-allowed;

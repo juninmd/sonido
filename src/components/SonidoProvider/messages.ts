@@ -10,6 +10,8 @@ export interface SonidoMessages {
   previousMonth: string;
   nextMonth: string;
   chooseDate: string;
+  chooseRange: string;
+  lastDays: (n: number) => string;
   noResults: string;
   dropFiles: string;
   browseFiles: string;
@@ -389,6 +391,8 @@ export const ptBR: SonidoMessages = {
   previousMonth: "Mês anterior",
   nextMonth: "Próximo mês",
   chooseDate: "Escolher data",
+  chooseRange: "Escolher período",
+  lastDays: (n) => `Últimos ${n} dias`,
   noResults: "Nada encontrado",
   dropFiles: "Arraste arquivos aqui",
   browseFiles: "ou clique para escolher",
@@ -755,6 +759,8 @@ export const en: SonidoMessages = {
   previousMonth: "Previous month",
   nextMonth: "Next month",
   chooseDate: "Choose date",
+  chooseRange: "Choose date range",
+  lastDays: (n) => `Last ${n} days`,
   noResults: "No results",
   dropFiles: "Drop files here",
   browseFiles: "or click to browse",
@@ -1113,6 +1119,8 @@ export const es: SonidoMessages = {
   previousMonth: "Mes anterior",
   nextMonth: "Mes siguiente",
   chooseDate: "Elegir fecha",
+  chooseRange: "Elegir período",
+  lastDays: (n) => `Últimos ${n} días`,
   noResults: "Sin resultados",
   dropFiles: "Arrastra archivos aquí",
   browseFiles: "o haz clic para elegir",
