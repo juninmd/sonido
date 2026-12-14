@@ -3,9 +3,20 @@ import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "./Calendar.css";
 
+/** Intervalo de datas. `end` fica `null` enquanto só o primeiro clique foi dado. */
+export interface DateRange {
+  start: Date | null;
+  end: Date | null;
+}
+
 export interface CalendarProps extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "autoFocus" | "className"> {
-  value: Date | null;
-  onChange: (date: Date) => void;
+  /** Data escolhida (modo de data única). */
+  value?: Date | null;
+  onChange?: (date: Date) => void;
+  /** Liga o modo intervalo: o 1º clique define o início, o 2º o fim (invertido se vier antes). */
+  range?: DateRange;
+  /** Chamado a cada clique no modo intervalo; com `end: null` o intervalo ainda está aberto. */
+  onRangeChange?: (range: DateRange) => void;
   min?: Date;
   max?: Date;
   /** Desabilita dias específicos (feriados, fins de semana...). */
@@ -36,8 +47,10 @@ const MAX_SPAN = 366;
 
 /** Calendário mensal acessível: setas, Home/End e PageUp/PageDown navegam. */
 export function Calendar({
-  value,
+  value = null,
   onChange,
+  range,
+  onRangeChange,
   min,
   max,
   isDisabled,
@@ -47,7 +60,7 @@ export function Calendar({
   ...rest
 }: CalendarProps) {
   const { locale, messages } = useSonido();
-  const [focus, setFocus] = useState(() => startOfDay(value ?? new Date()));
+  const [focus, setFocus] = useState(() => startOfDay(range?.start ?? value ?? new Date()));
   const grid = useRef<HTMLTableElement>(null);
   const moved = useRef(false);
 
@@ -75,6 +88,15 @@ export function Calendar({
   const title = raw.charAt(0).toLocaleUpperCase(locale) + raw.slice(1);
   const dayLabel = new Intl.DateTimeFormat(locale, { dateStyle: "full" });
   const today = startOfDay(new Date());
+
+  const lo = range?.start && range.end && range.end < range.start ? range.end : range?.start;
+  const hi = range?.start && range.end && range.end < range.start ? range.start : range?.end;
+  const pick = (d: Date) => {
+    if (!range) return onChange?.(d);
+    const open = range.start && !range.end;
+    if (!open || !range.start) return onRangeChange?.({ start: d, end: null });
+    onRangeChange?.(d < range.start ? { start: d, end: range.start } : { start: range.start, end: d });
+  };
 
   const go = (d: Date) => {
     moved.current = true;
@@ -158,7 +180,9 @@ export function Calendar({
               {week.map((d) => {
                 const outside = d.getMonth() !== focus.getMonth();
                 const disabled = off(d);
-                const sel = same(value, d);
+                const edge = range ? same(lo ?? null, d) || same(hi ?? null, d) : false;
+                const inside = !!lo && !!hi && d > startOfDay(lo) && d < startOfDay(hi);
+                const sel = range ? edge : same(value, d);
                 return (
                   <td key={key(d)}>
                     <button
@@ -167,18 +191,19 @@ export function Calendar({
                       tabIndex={same(focus, d) ? 0 : -1}
                       aria-label={dayLabel.format(d)}
                       aria-current={same(today, d) ? "date" : undefined}
-                      aria-pressed={sel}
+                      aria-pressed={sel || inside}
                       data-autofocus={autoFocus && same(focus, d) ? "" : undefined}
                       disabled={disabled}
                       className={cx(
                         "sn-calendar__day",
                         outside && "is-outside",
                         sel && "is-selected",
+                        inside && "is-in-range",
                         same(today, d) && "is-today",
                       )}
                       onClick={() => {
                         go(d);
-                        onChange(d);
+                        pick(d);
                       }}
                     >
                       {d.getDate()}

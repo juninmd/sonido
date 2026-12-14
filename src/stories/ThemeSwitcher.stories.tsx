@@ -3,9 +3,10 @@ import { LiveExample } from "../../.storybook/live";
 import { ThemeSwitcher } from "../index";
 
 const code = `function Demo() {
-  const [value, setValue] = useState(
-    document.documentElement.getAttribute("data-theme") || "dark",
-  );
+  const [value, setValue] = useState("dark");
+  useEffect(() => {
+    setValue(document.documentElement.getAttribute("data-theme") || "dark");
+  }, []);
   return (
     <Stack gap="md" style={{ minHeight: 330 }}>
       <Stack direction="row">

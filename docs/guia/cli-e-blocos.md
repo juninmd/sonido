@@ -46,7 +46,13 @@ npx @juninmd/sonido add button dialog             # componentes em components/ui
 npx @juninmd/sonido theme "#0ea5e9" --mode light  # tema da marca
 npx @juninmd/sonido tokens --format tailwind --out src/sonido-tailwind.css
 npx @juninmd/sonido lint src --strict             # use no CI do seu app
+npx @juninmd/sonido diff                          # o que mudou no pacote desde o seu add
+npx @juninmd/sonido update                        # atualiza o que você não editou
 ```
+
+### `sonido.lock.json`
+
+O `add` grava a versão e um hash de cada arquivo copiado. O `diff` compara cada arquivo com o que o pacote gera hoje e diz se há atualização, se você editou ou se o arquivo foi copiado antes do lock (nesse caso não há como saber). O `update` só sobrescreve o que você não editou; `--force` sobrescreve também os editados. Versione o arquivo junto com o código.
 
 ### `components.json`
 

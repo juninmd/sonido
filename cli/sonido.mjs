@@ -5,6 +5,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFi
 import { createRequire } from "node:module";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { classify, LOCK_FILE, readLock, sha, unifiedDiff, writeLock } from "./sync.mjs";
 
 const PKG = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BLOCKS = join(PKG, "blocks");
@@ -25,6 +26,8 @@ Uso: npx @juninmd/sonido <comando> [opções]
   add <nome...>           Copia componentes (button, dialog, data-table...) ou blocos prontos
                           para o seu projeto, com as dependências. O código vira seu.
   list                    Lista os blocos e os componentes.
+  diff [nome...]          Mostra o que mudou no pacote desde o seu add (sem nome: tudo que o lock registra).
+  update [nome...]        Atualiza o que você não editou; arquivos editados ficam como estão (use --force).
   theme <#hex>            Gera um tema com contraste AA a partir da cor da marca.
   tokens                  Exporta os tokens (dtcg para Figma, tailwind ou css).
   mcp                     Inicia o servidor MCP para agentes.
@@ -111,11 +114,12 @@ const escapeHtmlText = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").rep
 function write(file, content, force, log) {
   if (existsSync(file) && !force) {
     log.push(`  pulado   ${rel(file)} (já existe; use --force)`);
-    return;
+    return false;
   }
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, content);
   log.push(`  criado   ${rel(file)}`);
+  return true;
 }
 
 function out(text, file) {
@@ -227,7 +231,8 @@ async function toJs(file, src) {
   return r.outputText;
 }
 
-async function addComponents(names, opts, log) {
+/** Os arquivos que o `add` grava hoje para esses componentes (já com prefixo, aliases e js aplicados). */
+async function componentFiles(names, opts) {
   const cfg = readConfig() ?? DEFAULT_CONFIG;
   const ui = opts.dir ? resolve(opts.dir) : aliasDir(cfg.aliases.ui);
   const utilsDir = aliasDir(cfg.aliases.utils);
@@ -237,11 +242,12 @@ async function addComponents(names, opts, log) {
       ? `${cfg.aliases.utils}/${u}`
       : relative(join(ui, "X"), join(utilsDir, u)).replace(/\\/g, "/");
   const ext = (f) => (cfg.tsx === false ? f.replace(/\.tsx$/, ".jsx").replace(/\.ts$/, ".js") : f);
+  const files = [];
   for (const c of comps) {
     for (const f of readdirSync(join(COMPONENTS, c))) {
       let src = rewrite(readFileSync(join(COMPONENTS, c, f), "utf8"), { utilsImport, prefix: cfg.prefix });
       if (cfg.tsx === false && /\.tsx?$/.test(f)) src = await toJs(f, src);
-      write(join(ui, c, ext(f)), src, opts.force, log);
+      files.push({ file: join(ui, c, ext(f)), src });
     }
   }
   for (const u of utils) {
@@ -249,9 +255,34 @@ async function addComponents(names, opts, log) {
     if (!f) continue;
     let src = rewrite(readFileSync(join(UTILS, f), "utf8"), { utilsImport: (x) => `./${x}`, prefix: cfg.prefix });
     if (cfg.tsx === false) src = await toJs(f, src);
-    write(join(utilsDir, ext(f)), src, opts.force, log);
+    files.push({ file: join(utilsDir, ext(f)), src });
   }
-  return { comps, utils, npm, ui, cfg };
+  return { comps, utils, npm, ui, cfg, files };
+}
+
+const lockKey = (file) => rel(file).replace(/\\/g, "/");
+
+async function addComponents(names, opts, log) {
+  const plan = await componentFiles(names, opts);
+  const lock = readLock(cwd);
+  for (const { file, src } of plan.files) if (write(file, src, opts.force, log)) lock.files[lockKey(file)] = sha(src);
+  writeLock(cwd, { ...lock, version, components: [...lock.components, ...names] });
+  return plan;
+}
+
+/** Estado de cada arquivo registrado frente ao que o pacote gera hoje. */
+async function syncPlan(names, opts) {
+  const lock = readLock(cwd);
+  const wanted = names.map((n) => findComponent(n) ?? fail(`"${n}" não é um componente. Veja: sonido list.`));
+  const targets = wanted.length ? wanted : lock.components.filter((c) => findComponent(c));
+  if (!targets.length) fail(`nada registrado em ${LOCK_FILE}. Rode sonido add <componente> antes, ou passe os nomes.`);
+  const { files } = await componentFiles(targets, opts);
+  const items = files.map(({ file, src }) => {
+    const key = lockKey(file);
+    const local = existsSync(file) ? readFileSync(file, "utf8") : null;
+    return { file, key, src, local, state: classify({ local, next: src, base: lock.files[key] }) };
+  });
+  return { lock, targets, items };
 }
 
 const commands = {
@@ -262,6 +293,51 @@ const commands = {
     const comps = componentNames().map(kebab);
     if (comps.length) process.stdout.write(`\nComponentes (${comps.length}):\n  ${comps.join(", ")}\n`);
     process.stdout.write(`\nCopie com: npx @juninmd/sonido add ${manifest.blocks[0].name} button dialog\n`);
+  },
+
+  async diff(names, opts) {
+    const { lock, items } = await syncPlan(names, opts);
+    const label = {
+      igual: "igual",
+      atualizar: "atualização disponível",
+      editado: "editado por você",
+      "sem-registro": "sem registro (não dá para saber se você editou)",
+      ausente: "ausente",
+    };
+    process.stdout.write(`Pacote ${lock.version ?? "?"} (no add) → ${version} (instalado)\n`);
+    for (const it of items) {
+      process.stdout.write(`  ${label[it.state].padEnd(24)} ${it.key}\n`);
+      if (it.state === "igual" || it.state === "ausente") continue;
+      const d = unifiedDiff(it.local, it.src, it.key);
+      if (d) process.stdout.write(`${d.split("\n").slice(0, 60).join("\n")}\n`);
+    }
+    const n = items.filter((i) => i.state === "atualizar").length;
+    process.stdout.write(
+      `\n${n ? `${n} arquivo(s) podem ser atualizados com sonido update.` : "Nada para atualizar sem sobrescrever edições."}\n`,
+    );
+  },
+
+  async update(names, opts) {
+    const { lock, items } = await syncPlan(names, opts);
+    const files = { ...lock.files };
+    const skipped = [];
+    let done = 0;
+    for (const it of items) {
+      const apply = it.state === "atualizar" || it.state === "ausente" || (opts.force && it.state !== "igual");
+      if (apply) {
+        mkdirSync(dirname(it.file), { recursive: true });
+        writeFileSync(it.file, it.src);
+        done++;
+        process.stdout.write(`  atualizado ${it.key}\n`);
+      } else if (it.state !== "igual") skipped.push(it);
+      if (apply || it.state === "igual") files[it.key] = sha(it.src);
+    }
+    writeLock(cwd, { ...lock, version, files });
+    for (const it of skipped)
+      process.stdout.write(
+        `  pulado     ${it.key} (${it.state === "editado" ? "você editou" : "sem registro"}; rode sonido diff ou use --force)\n`,
+      );
+    process.stdout.write(`\n${done} arquivo(s) atualizado(s), ${skipped.length} pulado(s).\n`);
   },
 
   async add(names, opts) {
