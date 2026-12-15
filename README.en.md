@@ -46,7 +46,7 @@
 <tr><td width="50%">
 
 🎨 **8 real themes, not just dark/light**
-`dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass`, and `aurora` each swap palette, radii, blur, and button colors. `--sn-*` tokens in oklch, exported as strict DTCG, Tailwind v4, and Figma-ready.
+`dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass`, and `aurora` each swap palette, blur, and button colors. `--sn-*` tokens in oklch, exported as strict DTCG, Tailwind v4, and Figma-ready.
 
 </td><td width="50%">
 
@@ -90,7 +90,7 @@ Built-in pt/en/es UI strings via `SonidoProvider`, `Intl` pt-BR formatting, runt
 
 <table>
 <tr>
-<td width="50%"><img src=".github/assets/themes.png" alt="All 8 Sonido themes side by side showing cards, badges, and per-theme button colors" /><br/><b>8 theme identities</b> &ndash; theme-specific button palettes, card surfaces, and radii via <code>data-theme</code>.</td>
+<td width="50%"><img src=".github/assets/themes.png" alt="All 8 Sonido themes side by side showing cards, badges, and pill buttons in each theme's action color" /><br/><b>8 theme identities</b> &ndash; neutral surfaces, pill buttons, and an action color per <code>data-theme</code>; radii are shared by all 8.</td>
 <td width="50%"><img src=".github/assets/gallery.png" alt="Real Sonido components: RouteMap with WCAG 1.4.1 cues, Sunburst, PixCard, TimerCard, Treemap, and Badge" /><br/><b>Component gallery</b> &ndash; SVG charts, Brazilian widgets (Pix BR Code), and live data displays.</td>
 </tr>
 <tr>
@@ -167,7 +167,7 @@ const css = themeToCss(createTheme({ accent: "#0ea5e9", mode: "light" }), ':root
 
 ## Themes
 
-Each theme is a complete identity — surfaces, radii, blur, shadows, and its own button palette (`--sn-color-btn-*`), all in oklch:
+Each theme is a complete identity — surfaces, blur, shadows, and its own button palette (shared radii) (`--sn-color-btn-*`), all in oklch:
 
 | Theme              | `data-theme`  | Vibe                                   |
 | ------------------ | ------------- | -------------------------------------- |
