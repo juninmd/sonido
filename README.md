@@ -46,7 +46,7 @@
 <tr><td width="50%">
 
 🎨 **8 temas de verdade, não só dark/light**
-`dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass` e `aurora` trocam paleta, raio, desfoque e cores de botão. Tokens `--sn-*` em oklch, exportados em DTCG estrito, Tailwind v4 e Figma-ready.
+`dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass` e `aurora` trocam paleta, desfoque e cores de botão. Tokens `--sn-*` em oklch, exportados em DTCG estrito, Tailwind v4 e Figma-ready.
 
 </td><td width="50%">
 
