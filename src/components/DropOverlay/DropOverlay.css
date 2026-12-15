@@ -31,7 +31,7 @@
 }
 .sn-drop-overlay__label {
   margin: 0;
-  font: 700 var(--sn-text-lg) / 1.3 var(--sn-font-display);
+  font: var(--sn-weight-display) var(--sn-text-lg) / 1.3 var(--sn-font-display);
   color: var(--sn-color-text);
 }
 .sn-drop-overlay__hint {

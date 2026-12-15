@@ -41,7 +41,7 @@
   color: var(--sn-color-accent-2);
 }
 .sn-upload__label {
-  font: 700 var(--sn-text-md) / 1.3 var(--sn-font-display);
+  font: var(--sn-weight-display) var(--sn-text-md) / 1.3 var(--sn-font-display);
 }
 .sn-upload__hint {
   color: var(--sn-color-text-dim);

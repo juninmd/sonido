@@ -26,7 +26,7 @@ const code = `function Demo() {
           key: "c",
           title: "Quais temas existem?",
           content:
-            "Oito: Índigo, Alvorada, Hueco Mundo, Canto, Orvalho, Drácula, Glass e Aurora.",
+            "Oito: Grafite, Alvorada, Hueco Mundo, Canto, Orvalho, Drácula, Glass e Aurora.",
         },
       ]}
     />

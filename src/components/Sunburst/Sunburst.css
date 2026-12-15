@@ -52,7 +52,7 @@
   cursor: default;
 }
 .sn-sunburst__center strong {
-  font: 700 var(--sn-text-lg) / 1.1 var(--sn-font-display);
+  font: var(--sn-weight-display) var(--sn-text-lg) / 1.1 var(--sn-font-display);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }

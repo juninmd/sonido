@@ -25,7 +25,7 @@
   pointer-events: none;
 }
 .sn-donut__center b {
-  font: 700 26px / 1.1 var(--sn-font-display);
+  font: var(--sn-weight-hero) 26px / 1.1 var(--sn-font-display);
   font-variant-numeric: tabular-nums;
 }
 .sn-donut__center span {

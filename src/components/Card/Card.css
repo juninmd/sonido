@@ -60,7 +60,7 @@
 }
 .sn-card__title {
   margin: 0;
-  font: 700 var(--sn-text-lg) / 1.2 var(--sn-font-display);
+  font: var(--sn-weight-display) var(--sn-text-lg) / 1.2 var(--sn-font-display);
   letter-spacing: -0.02em;
 }
 .sn-card__body {
@@ -125,7 +125,7 @@ fieldset.sn-card > legend {
   float: inline-start;
   inline-size: 100%;
   padding: 0;
-  font: 700 var(--sn-text-lg) / 1.2 var(--sn-font-display);
+  font: var(--sn-weight-display) var(--sn-text-lg) / 1.2 var(--sn-font-display);
   letter-spacing: -0.02em;
 }
 

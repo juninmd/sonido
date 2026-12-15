@@ -2,26 +2,34 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   min-height: 100%;
+  box-sizing: border-box;
+  /* Respiro em volta do menu solto. */
+  padding-block: var(--sn-space-3);
+  padding-inline-start: var(--sn-space-3);
 }
 .sn-sidebar-layout[data-mobile] {
   grid-template-columns: minmax(0, 1fr);
+  padding: 0;
 }
 .sn-sidebar-inset {
   min-width: 0;
 }
 .sn-sidebar {
   position: sticky;
-  top: 0;
+  top: var(--sn-space-3);
   display: flex;
   flex-direction: column;
   gap: var(--sn-space-3);
   box-sizing: border-box;
   width: 260px;
-  height: var(--sn-sidebar-height, 100dvh);
+  /* Menu solto da borda: painel arredondado com respiro em volta. */
+  height: calc(var(--sn-sidebar-height, 100dvh) - 2 * var(--sn-space-3));
   padding: var(--sn-space-4) var(--sn-space-3);
   overflow: hidden;
   background: var(--sn-color-surface);
-  border-inline-end: 1px solid var(--sn-color-border-soft);
+  border: 1px solid var(--sn-color-border-soft);
+  border-radius: var(--sn-radius-lg);
+  box-shadow: var(--sn-shadow-card);
   color: var(--sn-color-text);
   /* sonido-lint-ignore: recolher muda a largura real e empurra o conteúdo */
   transition: width var(--sn-dur) var(--sn-ease);
@@ -158,6 +166,8 @@
   inset-inline-start: 0;
   z-index: var(--sn-z-modal);
   width: min(300px, 86vw);
+  height: auto;
+  border-radius: 0;
   box-shadow: var(--sn-shadow-pop);
   transform: translateX(-105%);
   /* Fechada, sai da ordem do Tab e do leitor de tela; o visibility espera o deslize terminar. */

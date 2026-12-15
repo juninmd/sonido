@@ -73,7 +73,7 @@
 }
 .sn-themegen__h {
   margin: 0;
-  font: 700 var(--sn-text-xl) / 1.1 var(--sn-font-display);
+  font: var(--sn-weight-hero) var(--sn-text-xl) / 1.1 var(--sn-font-display);
 }
 .sn-themegen__p {
   margin: 0;

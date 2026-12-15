@@ -20,11 +20,8 @@
   inset-inline-start: var(--sn-space-1);
   width: calc((100% - 2 * var(--sn-space-1)) / var(--sn-seg-n));
   border-radius: var(--sn-radius-pill);
-  background: color-mix(in oklab, var(--sn-color-accent) 22%, var(--sn-color-surface-hover));
-  box-shadow:
-    inset 0 0 0 1px color-mix(in oklab, var(--sn-color-accent) 55%, transparent),
-    0 8px 22px -10px var(--sn-color-accent),
-    inset 0 1px 0 var(--sn-glass-edge);
+  /* Opção ativa é um bloco de tinta (preto no claro, branco no escuro). */
+  background: var(--sn-color-accent-solid);
   transform: translateX(calc(var(--sn-seg-i) * 100% + var(--sn-seg-drag)));
   transition: transform var(--sn-dur) var(--sn-ease-spring);
 }
@@ -69,7 +66,7 @@
   }
 }
 .sn-segmented__option[aria-checked="true"] {
-  color: var(--sn-color-text);
+  color: var(--sn-color-on-accent);
 }
 .sn-segmented__option:disabled {
   opacity: 0.45;

@@ -22,7 +22,7 @@
 .sn-gauge__value {
   margin-top: calc(-1 * var(--sn-space-6));
   color: var(--sn-color-text);
-  font: 700 var(--sn-text-xl) / 1.2 var(--sn-font-display);
+  font: var(--sn-weight-hero) var(--sn-text-xl) / 1.2 var(--sn-font-display);
   font-variant-numeric: tabular-nums;
 }
 .sn-gauge__label {

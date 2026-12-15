@@ -38,11 +38,11 @@
 .sn-chip:active {
   transform: scale(0.96);
 }
-/* Ligado: tinta do acento com borda, sem brilho. */
+/* Ligado: pílula de tinta cheia (preta no claro, branca no escuro). */
 .sn-chip[aria-pressed="true"] {
-  color: var(--sn-color-text);
-  background: color-mix(in oklab, var(--sn-color-accent) 24%, transparent);
-  border-color: var(--sn-color-accent);
+  color: var(--sn-color-on-accent);
+  background: var(--sn-color-accent-solid);
+  border-color: var(--sn-color-accent-solid);
 }
 @media (forced-colors: active) {
   .sn-chip[aria-pressed="true"] {

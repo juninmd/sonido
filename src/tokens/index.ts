@@ -50,22 +50,22 @@ export const easing = {
 /** Valores crus do tema escuro (padrão), úteis para docs e canvas. */
 export const palette = {
   dark: {
-    bg: "#07080d",
-    surface: "#0e111a",
-    accent: "#8aa8f7",
-    accent2: "#b191ea",
+    bg: "#0f1013",
+    surface: "#181a1f",
+    accent: "#f3f4f6",
+    accent2: "#c4b0ff",
     aqua: "#46f0c1",
     gold: "#ffc15e",
-    text: "#f4f1ea",
+    text: "#f3f4f6",
   },
   light: {
-    bg: "#f6f4f0",
+    bg: "#f3f4f7",
     surface: "#ffffff",
-    accent: "#314ec7",
-    accent2: "#6f41c1",
+    accent: "#111318",
+    accent2: "#6532d6",
     aqua: "#09685f",
     gold: "#8f5c12",
-    text: "#16141d",
+    text: "#111318",
   },
 } as const;
 

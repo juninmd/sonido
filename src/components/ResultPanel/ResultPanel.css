@@ -11,7 +11,7 @@
 }
 .sn-result__title {
   margin: 0;
-  font: 700 var(--sn-text-xl) / 1.2 var(--sn-font-display);
+  font: var(--sn-weight-hero) var(--sn-text-xl) / 1.2 var(--sn-font-display);
 }
 .sn-result__desc {
   margin: 0;
