@@ -46,7 +46,7 @@ const BUDGET = {
   // 44 kB: +CSS dos 6 componentes do games-gallery (~1,2 kB).
   // 46 kB: +CSS de VideoControls, AppHeader, Stepper, Hero e PosterCard (~0,6 kB).
   // 48 kB: +CSS dos 19 componentes shadcn novos (~1,3 kB gzip).
-  // 49 kB: identidade da games-gallery nos temas Brasa e Alvorada e detalhes de Card, SegmentedControl e StatTile (~0,1 kB).
+  // 49 kB: identidade da games-gallery nos temas Grafite e Alvorada e detalhes de Card, SegmentedControl e StatTile (~0,1 kB).
   // 52 kB: +CSS de CodeBlock, TextArea, TagInput, ColorPicker, ToolCallCard e MessageActions (~1,4 kB).
   // 56 kB: +CSS dos outros 15 componentes gratuitos (~2,2 kB).
   // 56,5 kB: paleta em oklch (cada cor tem ~3 caracteres a mais que o hex; +0,2 kB gzip).

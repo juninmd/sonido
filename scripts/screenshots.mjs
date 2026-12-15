@@ -213,7 +213,7 @@ for (const [mode, outName, shots] of [
 
 // 3. themes.png: classe .sn-theme-<id> aplicada por quadro para ativar todos os tokens de cada tema
 const THEMES = [
-  { id: "dark", cls: "", label: "Brasa (dark)", hint: "padrão" },
+  { id: "dark", cls: "", label: "Grafite (dark)", hint: "padrão" },
   { id: "light", cls: "sn-theme-light", label: "Alvorada (light)", hint: 'data-theme="light"' },
   { id: "hueco-mundo", cls: "sn-theme-hueco-mundo", label: "Hueco Mundo", hint: 'data-theme="hueco-mundo"' },
   { id: "canto", cls: "sn-theme-canto", label: "Canto", hint: 'data-theme="canto"' },

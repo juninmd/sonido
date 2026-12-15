@@ -28,7 +28,7 @@ const code = `function Demo() {
       />
       <CodeBlock code={install} language="bash" />
       <CodeBlock
-        code={'{"tema":"brasa","componentes":164,"temas":8,"acessivel":true}'}
+        code={'{"tema":"hueco-mundo","componentes":164,"temas":8,"acessivel":true}'}
         language="json"
         showLineNumbers
         wrap
