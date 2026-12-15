@@ -90,7 +90,7 @@ Textos internos pt/en/es via `SonidoProvider`, formatação `Intl` pt-BR, densid
 
 <table>
 <tr>
-<td width="50%"><img src=".github/assets/themes.png" alt="Os 8 temas do Sonido lado a lado mostrando cartões, badges e botões com cores próprias por tema" /><br/><b>8 temas com identidade própria</b> &ndash; paletas de botões, superfícies e raios específicos em <code>data-theme</code>.</td>
+<td width="50%"><img src=".github/assets/themes.png" alt="Os 8 temas do Sonido lado a lado mostrando cartões, badges e botões em pílula com a cor de ação de cada tema" /><br/><b>8 temas com identidade própria</b> &ndash; superfícies neutras, botões em pílula e cor de ação próprios em <code>data-theme</code>; os raios são comuns aos 8.</td>
 <td width="50%"><img src=".github/assets/gallery.png" alt="Componentes reais do Sonido: RouteMap com pistas WCAG 1.4.1, Sunburst, PixCard, TimerCard, Treemap e Badge" /><br/><b>Catálogo completo</b> &ndash; gráficos SVG, widgets brasileiros (Pix BR Code) e exibições interativas.</td>
 </tr>
 <tr>
@@ -167,7 +167,7 @@ const css = themeToCss(createTheme({ accent: "#0ea5e9", mode: "light" }), ':root
 
 ## Temas
 
-Cada tema é uma identidade completa — superfície, raios, blur, sombras e paleta de botões próprios (`--sn-color-btn-*`), todos em oklch:
+Cada tema é uma identidade completa — superfície, blur, sombras e paleta de botões próprios (raios comuns) (`--sn-color-btn-*`), todos em oklch:
 
 | Tema               | `data-theme`  | Clima                                |
 | ------------------ | ------------- | ------------------------------------ |
