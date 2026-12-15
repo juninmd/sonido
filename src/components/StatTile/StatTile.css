@@ -1,6 +1,6 @@
 .sn-stattile {
   --sn-st-c: var(--sn-color-text-dim);
-  --sn-st-bg: var(--sn-color-surface-2);
+  --sn-st-bg: var(--sn-color-surface);
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
@@ -8,12 +8,13 @@
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  min-height: 80px;
+  min-height: 96px;
   padding: var(--sn-space-4);
-  border: 1px solid var(--sn-color-border);
-  border-radius: var(--sn-radius);
+  /* Borda quase invisível + sombra larga e fraca. */
+  border: 1px solid var(--sn-color-border-soft);
+  border-radius: var(--sn-radius-lg);
   background: var(--sn-st-bg);
-  box-shadow: var(--sn-card-inset);
+  box-shadow: var(--sn-shadow-card);
   color: var(--sn-color-text);
   font: inherit;
   text-align: start;
@@ -47,7 +48,7 @@
 .sn-stattile__value {
   margin-top: var(--sn-space-1-5);
   overflow: hidden;
-  font: 700 var(--sn-text-lg) / 1.1 var(--sn-font-display);
+  font: var(--sn-weight-hero) var(--sn-text-xl) / 1.1 var(--sn-font-display);
   font-variant-numeric: tabular-nums;
   text-overflow: ellipsis;
   white-space: nowrap;

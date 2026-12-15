@@ -73,6 +73,6 @@
   border-radius: var(--sn-radius-pill);
 }
 .sn-tabs--pill .sn-tab[aria-selected="true"] {
-  background: var(--sn-color-surface);
-  box-shadow: var(--sn-shadow-card);
+  background: var(--sn-color-accent-solid);
+  color: var(--sn-color-on-accent);
 }

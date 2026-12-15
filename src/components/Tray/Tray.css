@@ -12,7 +12,7 @@
   font-size: var(--sn-text-xs);
 }
 .sn-tray__total {
-  font: 700 var(--sn-text-xl) / 1.1 var(--sn-font-display);
+  font: var(--sn-weight-hero) var(--sn-text-xl) / 1.1 var(--sn-font-display);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }

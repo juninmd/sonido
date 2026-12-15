@@ -20,7 +20,7 @@
   font: 700 var(--sn-text-md) / 1.2 var(--sn-font);
 }
 .sn-duel__side b {
-  font: 700 34px / 1 var(--sn-font-display);
+  font: var(--sn-weight-hero) 34px / 1 var(--sn-font-display);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
@@ -60,7 +60,7 @@
 }
 .sn-duel__vs {
   color: var(--sn-color-accent);
-  font: 700 26px / 1 var(--sn-font-display);
+  font: var(--sn-weight-hero) 26px / 1 var(--sn-font-display);
   letter-spacing: 0.08em;
 }
 @media (prefers-reduced-motion: no-preference) {

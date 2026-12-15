@@ -151,7 +151,7 @@
 }
 .sn-themeed__h {
   margin: 0;
-  font: 700 var(--sn-text-lg) / 1.2 var(--sn-font-display);
+  font: var(--sn-weight-display) var(--sn-text-lg) / 1.2 var(--sn-font-display);
 }
 .sn-themeed__p {
   margin: 0;

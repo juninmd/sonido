@@ -4,10 +4,15 @@
   gap: var(--sn-space-4);
   width: 248px;
   max-width: 100%;
+  box-sizing: border-box;
+  /* Menu solto da borda: painel arredondado com respiro em volta. */
+  margin: var(--sn-space-3);
+  margin-inline-end: 0;
   padding: var(--sn-space-4) var(--sn-space-3);
-  border-inline-end: 1px solid var(--sn-color-border-soft);
-  background: color-mix(in oklab, var(--sn-color-surface) 70%, transparent);
-  backdrop-filter: blur(calc(var(--sn-blur) * 0.78));
+  border: 1px solid var(--sn-color-border-soft);
+  border-radius: var(--sn-radius-lg);
+  background: var(--sn-color-surface);
+  box-shadow: var(--sn-shadow-card);
 }
 .sn-navrail--compact {
   width: 88px;
@@ -15,7 +20,7 @@
 }
 .sn-navrail__brand {
   padding: var(--sn-space-1) var(--sn-space-2-5) var(--sn-space-2);
-  font: 700 var(--sn-text-lg) / 1 var(--sn-font-display);
+  font: var(--sn-weight-display) var(--sn-text-lg) / 1 var(--sn-font-display);
   letter-spacing: -0.03em;
 }
 .sn-navrail__group {
@@ -97,11 +102,11 @@
 .sn-navrail__link::before {
   content: "";
   position: absolute;
-  inset-inline-start: -12px;
-  top: 8px;
-  bottom: 8px;
-  width: 4px;
-  border-radius: 0 var(--sn-radius-xs) var(--sn-radius-xs) 0;
+  inset-inline-start: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 3px;
   background: var(--sn-color-accent-solid, var(--sn-color-accent));
   transform: scaleY(0);
   transition: transform var(--sn-dur) var(--sn-ease-spring);

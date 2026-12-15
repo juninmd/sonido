@@ -76,8 +76,8 @@ describe("identidade visual", () => {
     }
   });
 
-  it("os 8 temas têm identidades distintas de raio e superfície", () => {
-    expect(rawVar("hueco-mundo", "radius-lg")).toBe("8px");
+  it("os 8 temas dividem a mesma geometria e mudam só cor e superfície", () => {
+    for (const t of SONIDO_THEMES) expect(rawVar(t.id, "radius-lg"), t.id).toBe("24px");
     expect(rawVar("glass", "radius-lg")).toBe("24px");
     expect(rawVar("glass", "card-blur")).toContain("blur(");
     expect(rawVar("canto-claro", "shadow-card")).not.toContain("20 18 43");

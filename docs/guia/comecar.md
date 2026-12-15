@@ -83,15 +83,14 @@ O Sonido não depende do Tailwind, mas convive com ele. Siga a ordem de camadas 
 
 ## Fontes
 
-Os tokens usam **Inter** no texto e **Bricolage Grotesque** nos títulos, com fallback para as fontes do sistema. Para usar as fontes do design:
+Os tokens usam **Inter** no texto e nos títulos (com peso leve), com fallback para as fontes do sistema. Se **Plus Jakarta Sans** estiver carregada, os títulos passam a usá-la sozinhos. Para usar a fonte do design:
 
 ```bash
-npm install @fontsource-variable/inter @fontsource-variable/bricolage-grotesque
+npm install @fontsource-variable/inter
 ```
 
 ```ts
 import "@fontsource-variable/inter";
-import "@fontsource-variable/bricolage-grotesque";
 ```
 
 ## Primeiro componente
