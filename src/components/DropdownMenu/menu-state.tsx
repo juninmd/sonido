@@ -1,5 +1,6 @@
 /** Estado, foco e posicionamento do núcleo de menus (não exportado pelo index). */
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { onViewportChange } from "../../utils/viewport-listener";
 
 export type FocusOnOpen = "first" | "last" | "none";
 export type Mode = "below-start" | "below-end" | "below-center" | "side" | "point";
@@ -201,22 +202,7 @@ export function useFloating(ref: Box<HTMLElement | null>, source: () => Anchor |
   });
   useEffect(() => {
     if (!enabled) return;
-    let frame = 0;
-    const schedule = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        update();
-      });
-    };
-    const opts = { capture: true, passive: true } as const;
-    window.addEventListener("resize", schedule, { passive: true });
-    window.addEventListener("scroll", schedule, opts);
-    return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("resize", schedule);
-      window.removeEventListener("scroll", schedule, opts);
-    };
+    return onViewportChange(update);
   }, [enabled, update]);
   return pos;
 }

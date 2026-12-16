@@ -1,4 +1,5 @@
 import { type RefObject, useLayoutEffect, useState } from "react";
+import { onViewportChange } from "./viewport-listener";
 
 export type Placement = "bottom-start" | "bottom-end" | "top-start" | "top-end";
 
@@ -38,22 +39,7 @@ export function usePopoverPosition(
       setPos((prev) => (prev.top === top && prev.left === left && prev.side === side ? prev : { top, left, side }));
     };
     update();
-    let frame = 0;
-    const schedule = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        update();
-      });
-    };
-    const opts = { capture: true, passive: true } as const;
-    window.addEventListener("resize", schedule, { passive: true });
-    window.addEventListener("scroll", schedule, opts);
-    return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("resize", schedule);
-      window.removeEventListener("scroll", schedule, opts);
-    };
+    return onViewportChange(update);
   }, [open, anchor, layer, placement, offset]);
   return pos;
 }

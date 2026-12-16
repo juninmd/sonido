@@ -3,6 +3,7 @@ import { cx } from "../../utils/cx";
 import { Button } from "../Button";
 import { useSonido } from "../SonidoProvider";
 import "./Tour.css";
+import { onViewportChange } from "../../utils/viewport-listener";
 
 export interface TourStep {
   /** Seletor CSS do elemento destacado. Sem ele (ou sem achar), o passo fica no centro. */
@@ -58,22 +59,7 @@ export function Tour({ steps, open, onClose, className, ...rest }: TourProps) {
     target?.scrollIntoView?.({ block: "center", inline: "nearest" });
     measure();
     // Uma medição por quadro: scroll dispara dezenas de eventos e cada medição força layout.
-    let frame = 0;
-    const schedule = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        measure();
-      });
-    };
-    const opts = { capture: true, passive: true } as const;
-    window.addEventListener("resize", schedule, { passive: true });
-    window.addEventListener("scroll", schedule, opts);
-    return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("resize", schedule);
-      window.removeEventListener("scroll", schedule, opts);
-    };
+    return onViewportChange(measure);
   }, [open, step?.target, measure]);
 
   // Abaixo do destaque quando cabe; senão acima; sempre dentro da tela.
