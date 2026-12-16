@@ -42,7 +42,7 @@ jobs:
     # renderização seja a mesma das imagens de referência, geradas pelo workflow visual-update.yml.
     runs-on: ubuntu-latest
     needs: check
-    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -65,7 +65,7 @@ jobs:
     # o app em 12 larguras (320px a 1920px), em 7 aparelhos (celular e tablet, em pé e deitado) e redimensionando.
     runs-on: ubuntu-latest
     needs: check
-    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
