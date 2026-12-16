@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "activity-calendar",
+  "type": "registry:block",
+  "title": "ActivityCalendar",
+  "description": "Um ano em dias (CalendarHeatmap do franca-segura): 53 semanas em colunas, sete dias em linhas.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/activity-calendar-demo.tsx",
+      "type": "registry:component",
+      "content": "import { ActivityCalendar } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const pad = (n) => String(n).padStart(2, \"0\");\n  const iso = (d) => d.getFullYear() + \"-\" + pad(d.getMonth() + 1) + \"-\" + pad(d.getDate());\n  const start = new Date(2026, 0, 1);\n  const data = Array.from({ length: 365 }, (_, i) => {\n    const d = new Date(start);\n    d.setDate(start.getDate() + i);\n    const value = Math.max(0, Math.round(3 + Math.sin(i / 5) * 2 + (i % 7 === 0 ? 4 : 0)));\n    return { date: iso(d), value };\n  });\n  return (\n    <ActivityCalendar\n      start=\"2026-01-01\"\n      data={data}\n      label=\"Ocorrências por dia em 2026\"\n      onSelect={() => {}}\n    />\n  );\n}\n"
+    }
+  ]
+}

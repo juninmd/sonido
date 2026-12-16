@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "filter-menu",
+  "type": "registry:block",
+  "title": "FilterMenu",
+  "description": "Painel de filtros por grupo: grupos recolhíveis, chips removíveis das escolhas e navegação por setas em um foco só.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/filter-menu-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { FilterMenu } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [filters, setFilters] = useState({ etapa: [\"novo\"] });\n  const groups = [\n    {\n      id: \"etapa\",\n      label: \"Etapa\",\n      options: [\n        { id: \"novo\", label: \"Lead novo\" },\n        { id: \"qualificado\", label: \"Qualificado\" },\n        { id: \"ganho\", label: \"Ganho\" },\n      ],\n    },\n    {\n      id: \"tamanho\",\n      label: \"Tamanho da conta\",\n      chipPrefix: \"Conta: \",\n      options: [\n        { id: \"pequena\", label: \"Até R$ 5 mil\" },\n        { id: \"media\", label: \"R$ 5 a 50 mil\" },\n        { id: \"grande\", label: \"Acima de R$ 50 mil\" },\n      ],\n    },\n    {\n      id: \"regiao\",\n      label: \"Região\",\n      options: [\n        { id: \"sul\", label: \"Sul\" },\n        { id: \"sudeste\", label: \"Sudeste\" },\n        { id: \"nordeste\", label: \"Nordeste\" },\n      ],\n    },\n  ];\n  return <FilterMenu groups={groups} value={filters} onChange={setFilters} defaultOpen={[\"etapa\", \"tamanho\"]} />;\n}\n"
+    }
+  ]
+}

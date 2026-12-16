@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "compare",
+  "type": "registry:block",
+  "title": "Compare",
+  "description": "Antes e depois com divisor arrastável. Por baixo é um `input range`, então teclado e toque já funcionam.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/compare-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Compare, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const panel = (title, background) => (\n    <div style={{ height: 220, display: \"grid\", placeItems: \"center\", background }}>\n      <Text weight=\"strong\">{title}</Text>\n    </div>\n  );\n  return (\n    <Compare\n      beforeLabel=\"Antes\"\n      afterLabel=\"Depois\"\n      before={panel(\"Planilha solta\", \"var(--sn-color-surface)\")}\n      after={panel(\"Painel organizado\", \"var(--sn-color-surface-hover)\")}\n    />\n  );\n}\n"
+    }
+  ]
+}

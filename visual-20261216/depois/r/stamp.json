@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stamp",
+  "type": "registry:block",
+  "title": "Stamp",
+  "description": "Carimbo de veredito (treta-aovivo) e selo de vencedor (eleicoes-radar).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/stamp-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, Stack, Stamp } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [kValue, setKValue] = useState(0);\n  return (\n    <Stack direction=\"row\" gap=\"lg\" key={kValue}>\n      <Stamp tone=\"true\">Verdadeiro</Stamp>\n      <Stamp tone=\"false\">Falso</Stamp>\n      <Stamp tone=\"misleading\">Enganoso</Stamp>\n      <Stamp tone=\"imprecise\">Impreciso</Stamp>\n      <Stamp tone=\"none\">Sem evidência</Stamp>\n      <Stamp tone=\"pending\">Checando…</Stamp>\n      <Stamp tone=\"winner\">★ Eleito</Stamp>\n      <Button\n        size=\"sm\"\n        variant=\"ghost\"\n        onClick={() => {\n          setKValue(kValue + 1);\n        }}\n      >\n        Carimbar de novo\n      </Button>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

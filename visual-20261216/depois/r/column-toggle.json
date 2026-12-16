@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "column-toggle",
+  "type": "registry:block",
+  "title": "ColumnToggle",
+  "description": "Botão \"Colunas\" para escolher o que a tabela mostra. A última coluna visível não pode ser escondida.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/column-toggle-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { ColumnToggle, DataTable, Stack, formatBrl } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [hidden, setHidden] = useState(new Set());\n  const columns = [\n    { key: \"name\", label: \"Nome\", render: (r) => r.name, sort: (r) => r.name },\n    { key: \"city\", label: \"Cidade\", render: (r) => r.city },\n    { key: \"total\", label: \"Total\", align: \"end\", render: (r) => formatBrl(r.total) },\n  ];\n  const rows = [\n    { name: \"Ana\", city: \"Recife\", total: 289.9 },\n    { name: \"Bruno\", city: \"Curitiba\", total: 74.5 },\n  ];\n  return (\n    <Stack gap=\"sm\">\n      <Stack direction=\"row\">\n        <ColumnToggle columns={columns} hiddenColumns={hidden} onChange={setHidden} />\n      </Stack>\n      <DataTable label=\"Clientes\" columns={columns} hiddenColumns={hidden} rows={rows} rowKey={(r) => r.name} />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

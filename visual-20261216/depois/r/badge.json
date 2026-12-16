@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:block",
+  "title": "Badge",
+  "description": "Pílula para status, contagem e categoria.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/badge-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Badge, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const t = [\n    \"neutral\",\n    \"accent\",\n    \"violet\",\n    \"aqua\",\n    \"gold\",\n    \"info\",\n    \"success\",\n    \"warning\",\n    \"danger\",\n  ];\n  return (\n    <Stack>\n      <Stack direction=\"row\">\n        {t.map((x) => (\n          <Badge key={x} tone={x}>\n            {x}\n          </Badge>\n        ))}\n      </Stack>\n      <Stack direction=\"row\">\n        <Badge tone=\"success\" dot>\n          Instalado\n        </Badge>\n        <Badge tone=\"accent\" live>\n          Ao vivo\n        </Badge>\n        <Badge tone=\"gold\" appearance=\"solid\" icon={<Icon name=\"star\" size={14} />}>\n          4.8\n        </Badge>\n        <Badge tone=\"accent\" appearance=\"solid\">\n          Novo\n        </Badge>\n        <Badge tone=\"info\" appearance=\"solid\">\n          Info\n        </Badge>\n        <Badge appearance=\"count\">12</Badge>\n        <Badge appearance=\"count\">248</Badge>\n      </Stack>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

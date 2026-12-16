@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-ring",
+  "type": "registry:block",
+  "title": "ProgressRing",
+  "description": "Anel de progresso com traço em gradiente (LevelRing do games-gallery).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/progress-ring-demo.tsx",
+      "type": "registry:component",
+      "content": "import { ProgressRing, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack direction=\"row\" gap=\"xl\">\n      <ProgressRing value={0.35} label=\"Nível\" size={64}>\n        7\n      </ProgressRing>\n      <ProgressRing value={0.72} label=\"Meta diária\" size={88} thickness={8}>\n        72%\n      </ProgressRing>\n      <ProgressRing value={1} label=\"Concluído\" size={56}>\n        ✓\n      </ProgressRing>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "title-bar",
+  "type": "registry:block",
+  "title": "TitleBar",
+  "description": "Barra de título para janela sem moldura nativa (Tauri, Electron): área de arrastar, minimizar,",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/title-bar-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Stack, Text, TitleBar } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const [maximized, setMaximized] = useState(false);\n  const [log, setLog] = useState(\"Nenhuma ação ainda.\");\n  return (\n    <Stack>\n      <TitleBar\n        title=\"Games Gallery\"\n        icon={<Icon name=\"grid\" />}\n        maximized={maximized}\n        onMinimize={() => setLog(\"Minimizar\")}\n        onToggleMaximize={() => setMaximized((m) => !m)}\n        onClose={() => setLog(\"Fechar\")}\n      />\n      <Text tone=\"dim\">Última ação: {log}</Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

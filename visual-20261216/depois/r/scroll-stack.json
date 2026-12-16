@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-stack",
+  "type": "registry:block",
+  "title": "ScrollStack",
+  "description": "Cartões que se empilham conforme a página rola: cada um gruda um pouco abaixo do anterior.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/scroll-stack-demo.tsx",
+      "type": "registry:component",
+      "content": "import { ScrollStack, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const items = [\"Cadastre os produtos\", \"Receba pedidos\", \"Cobre por Pix\", \"Acompanhe o caixa\"].map((title) => (\n    <Stack key={title} gap=\"xs\" style={{ minHeight: 140 }}>\n      <Text weight=\"strong\" size=\"lg\">\n        {title}\n      </Text>\n      <Text tone=\"dim\">Role para ver o próximo passo subir.</Text>\n    </Stack>\n  ));\n  return <ScrollStack items={items} />;\n}\n"
+    }
+  ]
+}

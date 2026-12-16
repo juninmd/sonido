@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gauge",
+  "type": "registry:block",
+  "title": "Gauge",
+  "description": "Medidor em meia-lua para um valor dentro de um intervalo: uso de disco, cota, pontuação.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/gauge-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Gauge, Slider, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [value, setValue] = useState(72);\n  const zones = [\n    { from: 70, tone: \"warning\" },\n    { from: 90, tone: \"danger\" },\n  ];\n  return (\n    <Stack gap=\"md\">\n      <Stack direction=\"row\">\n        <Gauge label=\"Disco usado\" value={value} zones={zones} format={(n) => n + \"%\"} />\n        <Gauge label=\"Nota da loja\" value={4.7} max={5} tone=\"success\" />\n      </Stack>\n      <Slider label=\"Uso\" value={value} onChange={setValue} />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

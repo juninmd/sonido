@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero",
+  "type": "registry:block",
+  "title": "Hero",
+  "description": "Destaque de página com título que sobe palavra por palavra (games-gallery).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/hero-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Artwork, Button, Hero, ProgressRing, Stack, Switch } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nconst destaques = [\n  { titulo: \"Outer Wilds Echoes of the Eye\", cor: \"%23b5651d\" },\n  { titulo: \"Hades II\", cor: \"%23612b8a\" },\n  { titulo: \"Celeste\", cor: \"%231f6f8b\" },\n];\nexport default function Demo() {\n  const [slide, setSlide] = useState(0);\n  const [collapsible, setCollapsible] = useState(false);\n  const atual = destaques[slide];\n  return (\n    <Stack gap=\"lg\">\n      <Switch checked={collapsible} onChange={setCollapsible} label=\"Recolher ao rolar\" />\n      <Hero\n        key={slide}\n        collapsible={collapsible}\n        title={atual.titulo}\n        backdrop={`data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4'><rect width='4' height='4' fill='${atual.cor}'/></svg>`}\n        ambient\n        slides={destaques.length}\n        slideIndex={slide}\n        onSlideChange={setSlide}\n        arrows\n        poster={<Artwork title={atual.titulo} />}\n        meta={<span>Destaque {slide + 1} de {destaques.length}</span>}\n        actions={\n          <Button press size=\"lg\" iconStart={<Icon name=\"play\" />}>\n            Continuar\n          </Button>\n        }\n        aside={\n          <ProgressRing value={0.68} size={140} thickness={10} label=\"Progresso\">\n            68%\n          </ProgressRing>\n        }\n      >\n        Um laço temporal de 22 minutos e um sistema solar inteiro para entender.\n      </Hero>\n      {collapsible && <div style={{ height: 900 }} />}\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-upload",
+  "type": "registry:block",
+  "title": "FileUpload",
+  "description": "Área de soltar arquivos sobre um `<input type=\"file\">` nativo: teclado, leitor de tela e celular funcionam.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/file-upload-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { FileUpload } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [files, setFiles] = useState([\n    new File([\"x\".repeat(182000)], \"nota-fiscal-novembro.pdf\"),\n    new File([\"x\".repeat(48000)], \"comprovante.png\"),\n  ]);\n  return (\n    <div style={{ maxWidth: 420 }}>\n      <FileUpload label=\"Comprovantes\" files={files} onChange={setFiles} accept=\"image/*,.pdf\" maxSize={5 * 1024 * 1024} hint=\"PDF ou imagem, até 5 MB.\" />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

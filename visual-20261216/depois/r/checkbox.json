@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "type": "registry:block",
+  "title": "Checkbox",
+  "description": "Caixa de seleção com traço animado. Use quando a escolha precisa de \"Salvar\".",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/checkbox-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Checkbox, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [checked, setChecked] = useState(true);\n  const [checked2, setChecked2] = useState(false);\n  return (\n    <Stack>\n      <Checkbox defaultChecked label=\"Não controlado\" description=\"Sem checked: o estado fica no componente.\" />\n      <Checkbox\n        checked={checked}\n        onChange={setChecked}\n        label=\"Notificar ofertas\"\n        description=\"Quando um jogo da lista de desejos baixar de preço.\"\n      />\n      <Checkbox\n        checked={checked2}\n        onChange={setChecked2}\n        label=\"Sincronizar conquistas\"\n      />\n      <Checkbox\n        checked={false}\n        indeterminate\n        onChange={() => {}}\n        label=\"Selecionar todos\"\n      />\n      <Checkbox\n        checked={false}\n        onChange={() => {}}\n        label=\"Aceitar os termos de uso\"\n        error=\"É obrigatório aceitar para continuar.\"\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

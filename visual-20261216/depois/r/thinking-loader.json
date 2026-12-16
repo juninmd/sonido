@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thinking-loader",
+  "type": "registry:block",
+  "title": "ThinkingLoader",
+  "description": "Pílula de espera do assistente: spinner de oito raios e rótulo que passa pelas fases até virar conclusão.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/thinking-loader-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Stack, ThinkingLoader } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack gap=\"md\">\n      <ThinkingLoader phases={[\"Pensando\", \"Buscando na web\", \"Lendo as fontes\", \"Escrevendo a resposta\"]} interval={1600} />\n      <ThinkingLoader done doneLabel=\"Pensou por 4,2s\" />\n      <ThinkingLoader variant=\"plain\" size=\"sm\" loop phases={[\"Procurando\", \"Comparando\", \"Resumindo\"]} interval={1200} />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

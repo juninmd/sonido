@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "expand-gallery",
+  "type": "registry:block",
+  "title": "ExpandGallery",
+  "description": "Painéis lado a lado em que o escolhido se abre. No celular empilha na vertical.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/expand-gallery-demo.tsx",
+      "type": "registry:component",
+      "content": "import { ExpandGallery, cx } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst art = (a, b) =>\n  \"data:image/svg+xml,\" +\n  encodeURIComponent(\n    '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"600\" height=\"400\"><defs><linearGradient id=\"g\" x2=\"1\" y2=\"1\">' +\n      '<stop stop-color=\"' + a + '\"/><stop offset=\"1\" stop-color=\"' + b + '\"/></linearGradient></defs>' +\n      '<rect width=\"600\" height=\"400\" fill=\"url(#g)\"/><circle cx=\"430\" cy=\"130\" r=\"70\" fill=\"white\" opacity=\"0.7\"/>' +\n      '<path d=\"M0 400 220 200 360 330 450 250 600 400Z\" fill=\"black\" opacity=\"0.35\"/></svg>',\n  );\n\nexport default function Demo() {\n  return (\n    <ExpandGallery\n      items={[\n        { title: \"Serra\", description: \"Trilha de dois dias\", src: art(\"#315c8c\", \"#7b4fb0\") },\n        { title: \"Litoral\", description: \"Praia e barco\", src: art(\"#0f7c74\", \"#2f9bd0\") },\n        { title: \"Sertão\", description: \"Estrada e céu\", src: art(\"#a8562a\", \"#c99a2e\") },\n        { title: \"Mata\", description: \"Cachoeiras\", src: art(\"#2c6b3f\", \"#7ca63a\") },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

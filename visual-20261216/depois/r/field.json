@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "type": "registry:block",
+  "title": "Field",
+  "description": "Campo de formulário montado em partes: `Field.Label`, `Field.Group`, `Field.Description` e `Field.Error`",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/field-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Field, Input, InputGroup, Label, Switch } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [email, setEmail] = useState(\"ana@\");\n  const invalid = !email.includes(\".\");\n  return (\n    <Field.Group style={{ maxWidth: 420 }}>\n      <Field invalid={invalid}>\n        <Field.Label htmlFor=\"email\">E-mail</Field.Label>\n        <InputGroup>\n          <InputGroup.Addon>@</InputGroup.Addon>\n          <InputGroup.Input\n            id=\"email\"\n            value={email}\n            aria-invalid={invalid}\n            aria-describedby=\"email-ajuda email-erro\"\n            onChange={(e) => setEmail(e.target.value)}\n          />\n        </InputGroup>\n        <Field.Description id=\"email-ajuda\">Usaremos só para avisar sobre a conta.</Field.Description>\n        <Field.Error id=\"email-erro\" errors={invalid ? [{ message: \"Falta o domínio, ex.: ana@exemplo.com\" }] : []} />\n      </Field>\n      <Field orientation=\"horizontal\">\n        <Switch defaultChecked label=\"Receber avisos por e-mail\" />\n      </Field>\n    </Field.Group>\n  );\n}\n"
+    }
+  ]
+}

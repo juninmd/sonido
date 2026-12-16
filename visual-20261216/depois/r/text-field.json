@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-field",
+  "type": "registry:block",
+  "title": "TextField",
+  "description": "Campo de texto com rótulo, dica e erro ligados por `aria-describedby`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/text-field-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Grid, TextField, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const [value, setValue] = useState(\"juninmd@\");\n  return (\n    <Grid min=\"240px\">\n      <TextField\n        label=\"Nome da coleção\"\n        placeholder=\"Ex.: Zerar em 2027\"\n        hint=\"Aparece no topo da biblioteca.\"\n        iconEnd={<Icon name=\"star\" />}\n      />\n      <TextField\n        label=\"E-mail\"\n        icon={<Icon name=\"mail\" />}\n        value={value}\n        onChange={(x) => {\n          setValue(x.target.value);\n        }}\n        error={\n          /^\\S+@\\S+\\.\\S+$/.test(value)\n            ? undefined\n            : \"Digite um e-mail válido, como nome@site.com.\"\n        }\n      />\n      <TextField multiline label=\"Anotações\" placeholder=\"O que você achou do final?\" />\n      <TextField compact hideLabel label=\"Nova tag\" placeholder=\"+ tag (Enter)\" style={{ width: 144 }} />\n    </Grid>\n  );\n}\n"
+    }
+  ]
+}

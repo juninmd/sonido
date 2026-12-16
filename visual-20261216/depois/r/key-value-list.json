@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "key-value-list",
+  "type": "registry:block",
+  "title": "KeyValueList",
+  "description": "Lista de pares rótulo/valor (InfoRow do mika): duas colunas no desktop e empilhada no celular.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/key-value-list-demo.tsx",
+      "type": "registry:component",
+      "content": "import { KeyValueList } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <KeyValueList\n      label=\"Detalhes do arquivo\"\n      items={[\n        { label: \"Formato\", value: \"FLAC\" },\n        { label: \"Duração\", value: \"4:18\" },\n        { label: \"Tamanho\", value: \"38,4 MB\" },\n        { label: \"Chave\", value: \"b7f3c1a9e2d4\", mono: true },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

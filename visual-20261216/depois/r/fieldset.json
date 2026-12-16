@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fieldset",
+  "type": "registry:block",
+  "title": "Fieldset",
+  "description": "Agrupa campos relacionados (endereço, preferências) com legenda. `disabled` desliga todos de uma vez.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/fieldset-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Fieldset, TextField } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Fieldset legend=\"Endereço de entrega\" description=\"Usamos só para este pedido.\">\n      <TextField label=\"Rua\" autoComplete=\"street-address\" />\n      <TextField label=\"Cidade\" autoComplete=\"address-level2\" />\n    </Fieldset>\n  );\n}\n"
+    }
+  ]
+}

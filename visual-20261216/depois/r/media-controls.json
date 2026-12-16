@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "media-controls",
+  "type": "registry:block",
+  "title": "MediaControls",
+  "description": "Controle de reprodução de áudio ou vídeo (PlayerBar do ytm-desktop). O estado vive no app:",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/media-controls-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, MediaControls } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [status, setStatus] = useState(\"paused\");\n  const [current, setCurrent] = useState(42);\n  const [volume, setVolume] = useState(0.7);\n  const [muted, setMuted] = useState(false);\n  const [shuffle, setShuffle] = useState(false);\n  const [repeat, setRepeat] = useState(\"off\");\n  return (\n    <MediaControls\n      status={status}\n      title=\"Nightcall\"\n      subtitle=\"Kavinsky\"\n      time={{ current, duration: 258 }}\n      onSeek={setCurrent}\n      onPlayPause={() => setStatus(status === \"playing\" ? \"paused\" : \"playing\")}\n      onNext={() => setCurrent(0)}\n      onPrevious={() => setCurrent(0)}\n      volume={volume}\n      onVolumeChange={setVolume}\n      muted={muted}\n      onMuteToggle={() => setMuted(!muted)}\n      shuffle={shuffle}\n      onShuffleToggle={() => setShuffle(!shuffle)}\n      repeat={repeat}\n      onRepeatCycle={() =>\n        setRepeat(repeat === \"off\" ? \"all\" : repeat === \"all\" ? \"one\" : \"off\")\n      }\n      actions={<Button size=\"sm\" variant=\"ghost\">Curtir</Button>}\n    />\n  );\n}\n"
+    }
+  ]
+}

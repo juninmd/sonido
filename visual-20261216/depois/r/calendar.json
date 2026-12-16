@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar",
+  "type": "registry:block",
+  "title": "Calendar",
+  "description": "Calendário mensal acessível: setas, Home/End e PageUp/PageDown navegam.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/calendar-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Calendar, Card, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [dia, setDia] = useState(new Date(2026, 10, 28));\n  return (\n    <Stack gap=\"md\" align=\"start\">\n      <Card>\n        <Calendar value={dia} onChange={setDia} isDisabled={(d) => d.getDay() === 0} />\n      </Card>\n      <Text size=\"xs\" tone=\"dim\">\n        Domingos bloqueados. Escolhido: {dia.toLocaleDateString(\"pt-BR\")}\n      </Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

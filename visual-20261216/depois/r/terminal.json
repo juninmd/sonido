@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal",
+  "type": "registry:block",
+  "title": "Terminal",
+  "description": "Saída de terminal para documentação e logs, com os comandos separados da resposta.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/terminal-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Terminal } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Terminal\n      label=\"Instalação\"\n      copyable\n      lines={[\n        { kind: \"command\", text: \"npm install @juninmd/sonido\" },\n        { text: \"added 1 package in 2s\" },\n        { kind: \"command\", text: \"npx sonido lint src\" },\n        { kind: \"error\", text: \"src/App.tsx: botão sem type\" },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

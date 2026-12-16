@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block",
+  "type": "registry:block",
+  "title": "CodeBlock",
+  "description": "Bloco de código para ler e copiar: cabeçalho com nome, números, linhas marcadas e cor própria por linguagem.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/code-block-demo.tsx",
+      "type": "registry:component",
+      "content": "import { CodeBlock, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const config = [\n    'import { defineAgent } from \"@acme/agents\";',\n    \"\",\n    \"export const reviewer = defineAgent({\",\n    '  name: \"Code reviewer\",',\n    '  model: \"claude-opus\",',\n    '  tools: [\"github\", \"linear\"],',\n    \"  // Perguntar antes de qualquer coisa sair do repositório\",\n    '  approval: { required: true, timeout: \"2h\" },',\n    \"  maxSteps: 24,\",\n    \"});\",\n  ].join(\"\\n\");\n  const install = [\"$ npm create sonido meu-app\", \"$ cd meu-app\", \"$ npm run dev\"].join(\"\\n\");\n  return (\n    <Stack gap=\"lg\">\n      <Text tone=\"dim\">Configuração de um agente revisor, um comando de terminal e um JSON:</Text>\n      <CodeBlock\n        code={config}\n        language=\"ts\"\n        filename=\"agents/reviewer.ts\"\n        showLineNumbers\n        highlightLines={[8]}\n      />\n      <CodeBlock code={install} language=\"bash\" />\n      <CodeBlock\n        code={'{\"tema\":\"hueco-mundo\",\"componentes\":164,\"temas\":8,\"acessivel\":true}'}\n        language=\"json\"\n        showLineNumbers\n        wrap\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

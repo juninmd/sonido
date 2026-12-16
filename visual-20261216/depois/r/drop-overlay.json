@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drop-overlay",
+  "type": "registry:block",
+  "title": "DropOverlay",
+  "description": "Camada de \"solte aqui\" na janela inteira, para importar arrastando arquivos de qualquer lugar.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/drop-overlay-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { DropOverlay, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const [files, setFiles] = useState([]);\n  return (\n    <Stack>\n      <Text>Arraste imagens para qualquer lugar da página.</Text>\n      <Text tone=\"dim\">{files.length ? files.map((f) => f.name).join(\", \") : \"Nada solto ainda.\"}</Text>\n      <DropOverlay\n        accept={[\"image/*\"]}\n        hint=\"A imagem vira a capa do jogo aberto.\"\n        icon={<Icon name=\"star\" />}\n        onDrop={setFiles}\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "markdown",
+  "type": "registry:block",
+  "title": "Markdown",
+  "description": "Mostra Markdown como elementos React: nada de HTML cru, então texto de terceiros não injeta script.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/markdown-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Card, Markdown, MarkdownEditor, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [text, setText] = useState(\n    \"## Novidades\\n\\nAgora o pedido sai com **Pix** e _recibo_.\\n\\n- Estoque em tempo real\\n- [Ajuda](https://example.com)\",\n  );\n  return (\n    <Stack gap=\"md\">\n      <MarkdownEditor label=\"Descrição do produto\" value={text} onChange={setText} />\n      <Card>\n        <Markdown source={text} />\n      </Card>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

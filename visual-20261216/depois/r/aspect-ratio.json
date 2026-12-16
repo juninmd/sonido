@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-ratio",
+  "type": "registry:block",
+  "title": "AspectRatio",
+  "description": "Caixa com proporção fixa. Os filhos diretos ocupam a caixa inteira (ex.: `<img>`, `<video>`).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/aspect-ratio-demo.tsx",
+      "type": "registry:component",
+      "content": "import { AspectRatio, Card, Grid, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Grid min=\"220px\">\n      <AspectRatio ratio={16 / 9}>\n        <Card surface=\"solid\" padding=\"md\">\n          <Text tone=\"dim\">16 / 9</Text>\n        </Card>\n      </AspectRatio>\n      <AspectRatio ratio={1}>\n        <Card surface=\"solid\" padding=\"md\">\n          <Text tone=\"dim\">1 / 1</Text>\n        </Card>\n      </AspectRatio>\n    </Grid>\n  );\n}\n"
+    }
+  ]
+}

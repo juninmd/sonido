@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tree-view",
+  "type": "registry:block",
+  "title": "TreeView",
+  "description": "Árvore (padrão tree ARIA): setas navegam e abrem/fecham, Home/End, digitar pula para o item.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/tree-view-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, Dialog, TreeView } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [sel, setSel] = useState(\"button\");\n  const items = [\n    {\n      id: \"src\",\n      label: \"src\",\n      meta: \"12\",\n      children: [\n        {\n          id: \"components\",\n          label: \"components\",\n          children: [\n            { id: \"button\", label: \"Button.tsx\", meta: \"2 KB\" },\n            { id: \"dialog\", label: \"Dialog.tsx\", meta: \"3 KB\" },\n          ],\n        },\n        { id: \"tokens\", label: \"tokens.css\", meta: \"9 KB\" },\n      ],\n    },\n    { id: \"readme\", label: \"README.md\", meta: \"6 KB\" },\n  ];\n  return (\n    <div style={{ maxWidth: 320 }}>\n      <TreeView label=\"Arquivos\" items={items} selected={sel} onSelect={setSel} defaultExpanded={[\"src\", \"components\"]} />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

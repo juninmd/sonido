@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "presence-orb",
+  "type": "registry:block",
+  "title": "PresenceOrb",
+  "description": "Orbe de presença do mika: um só indicador para \"o que o assistente está fazendo\".",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/presence-orb-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { PresenceOrb, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst ST = [\n  \"idle\",\n  \"listening\",\n  \"thinking\",\n  \"speaking\",\n  \"confirming\",\n  \"error\",\n  \"offline\",\n  \"muted\",\n];\nexport default function Demo() {\n  const t0 = performance.now();\n  const lvl = () => {\n    const t = (performance.now() - t0) / 1000;\n    return Math.abs(Math.sin(t * 5) * Math.sin(t * 1.7));\n  };\n  const [state, setState] = useState(\"speaking\");\n  return (\n    <Stack>\n      <Stack direction=\"row\" gap=\"xl\">\n        {ST.map((x) => (\n          <PresenceOrb\n            key={x}\n            state={x}\n            level={lvl}\n            showLabel={false}\n            onClick={() => {\n              setState(x);\n            }}\n          />\n        ))}\n      </Stack>\n      <PresenceOrb state={state} level={lvl} size={56} />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

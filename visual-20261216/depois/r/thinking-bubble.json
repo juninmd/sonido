@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thinking-bubble",
+  "type": "registry:block",
+  "title": "ThinkingBubble",
+  "description": "Bolha de \"pensando\" do mika: vidro com mancha em gradiente, pontos que respiram, ferramenta e passos.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/thinking-bubble-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { BreathingDots, OrbitSpinner, Stack, Switch, ThinkingBubble } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [long, setLong] = useState(false);\n  return (\n    <Stack direction=\"row\" gap=\"xl\" align=\"start\">\n      <ThinkingBubble\n        long={long}\n        transcript=\"Qual é a previsão para amanhã em Franca?\"\n        tool=\"weather.forecast\"\n        steps={[\n          { id: 1, label: \"Entender o pedido\", status: \"done\" },\n          { id: 2, label: \"Buscar a previsão\", status: \"active\" },\n          { id: 3, label: \"Responder em voz\", status: \"pending\" },\n        ]}\n      />\n      <Stack>\n        <Stack direction=\"row\">\n          <BreathingDots />\n          <OrbitSpinner />\n        </Stack>\n        <Switch checked={long} onChange={setLong} label=\"Demorando (órbita)\" />\n      </Stack>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

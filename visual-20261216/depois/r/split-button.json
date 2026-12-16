@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-button",
+  "type": "registry:block",
+  "title": "SplitButton",
+  "description": "Ação principal em um clique, alternativas na seta ao lado.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/split-button-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { SplitButton, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [last, setLast] = useState(\"nada ainda\");\n  return (\n    <Stack gap=\"sm\" align=\"start\">\n      <SplitButton\n        onClick={() => setLast(\"salvo\")}\n        actions={[\n          { id: \"new\", label: \"Salvar e criar outro\", onSelect: () => setLast(\"salvo, novo formulário\") },\n          { id: \"draft\", label: \"Salvar rascunho\", onSelect: () => setLast(\"rascunho salvo\") },\n        ]}\n      >\n        Salvar pedido\n      </SplitButton>\n      <Text tone=\"dim\" size=\"xs\">{last}</Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-bar",
+  "type": "registry:block",
+  "title": "ActionBar",
+  "description": "Barra flutuante de ações em lote, presa ao pé da área enquanto há seleção.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/action-bar-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { ActionBar, Button, Checkbox, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const orders = [\"Pedido #1040\", \"Pedido #1041\", \"Pedido #1042\"];\n  const [selected, setSelected] = useState([orders[0], orders[1]]);\n  return (\n    <Stack gap=\"md\">\n      {orders.map((order) => (\n        <Checkbox\n          key={order}\n          label={order}\n          checked={selected.includes(order)}\n          onChange={() =>\n            setSelected(selected.includes(order) ? selected.filter((o) => o !== order) : [...selected, order])\n          }\n        />\n      ))}\n      <ActionBar count={selected.length} onClear={() => setSelected([])}>\n        <Button size=\"sm\">Marcar como enviado</Button>\n        <Button size=\"sm\" variant=\"secondary\">Exportar</Button>\n      </ActionBar>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

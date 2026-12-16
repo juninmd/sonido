@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prompt-input",
+  "type": "registry:block",
+  "title": "PromptInput",
+  "description": "Compositor de mensagem para assistente: cresce com o texto, Enter envia, Shift+Enter quebra linha,",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/prompt-input-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Badge, PromptInput, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [busy, setBusy] = useState(false);\n  const [sent, setSent] = useState(\"\");\n  return (\n    <Stack gap=\"md\">\n      <PromptInput\n        label=\"Mensagem para o assistente\"\n        placeholder=\"Pergunte alguma coisa\"\n        accept=\"image/*,.pdf,.csv\"\n        busy={busy}\n        onStop={() => setBusy(false)}\n        onSubmit={(text, files) => {\n          setSent(text || files.length + \" anexo(s)\");\n          setBusy(true);\n        }}\n        tools={<Badge tone=\"violet\">Modo análise</Badge>}\n      />\n      <Text tone=\"dim\" size=\"xs\">\n        {sent ? \"Enviado: \" + sent : \"Nada enviado ainda.\"}\n      </Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

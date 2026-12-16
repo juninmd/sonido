@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "emoji-burst",
+  "type": "registry:block",
+  "title": "EmojiBurst",
+  "description": "Área que solta emojis e um anel de onda no ponto do toque (EmojiReaction do mika). Máx. 12 rajadas vivas.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/emoji-burst-demo.tsx",
+      "type": "registry:component",
+      "content": "import { EmojiBurst } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <EmojiBurst>\n      <div\n        style={{\n          height: 170,\n          display: \"grid\",\n          placeItems: \"center\",\n          borderRadius: 20,\n          border: \"1px dashed var(--sn-color-border)\",\n          color: \"var(--sn-color-text-dim)\",\n          userSelect: \"none\",\n          cursor: \"pointer\",\n        }}\n      >\n        Clique em qualquer lugar aqui\n      </div>\n    </EmojiBurst>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navigation-menu",
+  "type": "registry:block",
+  "title": "NavigationMenu",
+  "description": "Navegação com painéis: `NavigationMenu.List`, `Item`, `Trigger`, `Content` e `Link`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/navigation-menu-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Item, NavigationMenu, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <NavigationMenu>\n      <NavigationMenu.List>\n        <NavigationMenu.Item value=\"produtos\">\n          <NavigationMenu.Trigger>Produtos</NavigationMenu.Trigger>\n          <NavigationMenu.Content>\n            <Stack gap=\"xs\">\n              <NavigationMenu.Link href=\"#componentes\">Componentes</NavigationMenu.Link>\n              <NavigationMenu.Link href=\"#tokens\">Tokens</NavigationMenu.Link>\n            </Stack>\n          </NavigationMenu.Content>\n        </NavigationMenu.Item>\n        <NavigationMenu.Item value=\"recursos\">\n          <NavigationMenu.Trigger>Recursos</NavigationMenu.Trigger>\n          <NavigationMenu.Content>\n            <Stack gap=\"xs\">\n              <NavigationMenu.Link href=\"#docs\">Documentação</NavigationMenu.Link>\n              <NavigationMenu.Link href=\"#changelog\">Changelog</NavigationMenu.Link>\n            </Stack>\n          </NavigationMenu.Content>\n        </NavigationMenu.Item>\n        <NavigationMenu.Item>\n          <NavigationMenu.Link href=\"#precos\" active>\n            Preços\n          </NavigationMenu.Link>\n        </NavigationMenu.Item>\n      </NavigationMenu.List>\n    </NavigationMenu>\n  );\n}\n"
+    }
+  ]
+}

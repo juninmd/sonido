@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:block",
+  "title": "Tabs",
+  "description": "`<Tabs items value onChange label />` (API por itens) ou composável:",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/tabs-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Stack, Tabs, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [value, setValue] = useState(\"lib\");\n  const [value2, setValue2] = useState(\"grid\");\n  return (\n    <Stack>\n      <Tabs\n        label=\"Seções\"\n        value={value}\n        onChange={setValue}\n        items={[\n          { key: \"lib\", label: \"Biblioteca\", badge: 248 },\n          { key: \"wish\", label: \"Desejos\", badge: 12 },\n          { key: \"stats\", label: \"Estatísticas\" },\n        ]}\n      />\n      <Tabs\n        label=\"Visualização\"\n        variant=\"pill\"\n        fullWidth\n        value={value2}\n        onChange={setValue2}\n        items={[\n          { key: \"grid\", label: \"Grade\" },\n          { key: \"list\", label: \"Lista\" },\n          { key: \"table\", label: \"Tabela\" },\n        ]}\n      />\n      <Tabs.Root defaultValue=\"resumo\">\n        <Tabs.List label=\"Pedido\">\n          <Tabs.Trigger value=\"resumo\">Resumo</Tabs.Trigger>\n          <Tabs.Trigger value=\"itens\" badge={3}>\n            Itens\n          </Tabs.Trigger>\n        </Tabs.List>\n        <Tabs.Content value=\"resumo\">Pedido confirmado.</Tabs.Content>\n        <Tabs.Content value=\"itens\">Três itens no carrinho.</Tabs.Content>\n      </Tabs.Root>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

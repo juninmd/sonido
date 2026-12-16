@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "live-badge",
+  "type": "registry:block",
+  "title": "LiveBadge",
+  "description": "Selo \"AO VIVO\" com o ponto de tally (treta-aovivo / eleicoes-radar).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/live-badge-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Equalizer, LiveBadge, Stack, Switch } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [live, setLive] = useState(true);\n  return (\n    <Stack direction=\"row\" gap=\"lg\">\n      <LiveBadge live={live} />\n      <Stack direction=\"row\" gap=\"sm\" wrap={false}>\n        Ana falando\n        <Equalizer active={live} color=\"var(--sn-color-aqua)\" />\n      </Stack>\n      <Stack direction=\"row\" gap=\"sm\" wrap={false}>\n        Bruno\n        <Equalizer active={live} color=\"var(--sn-color-accent-2)\" />\n      </Stack>\n      <Switch checked={live} onChange={setLive} label=\"Transmitindo\" />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

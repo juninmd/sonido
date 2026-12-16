@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb",
+  "type": "registry:block",
+  "title": "Breadcrumb",
+  "description": "Trilha de navegação. O último item é a página atual.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/breadcrumb-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Breadcrumb } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Breadcrumb\n      items={[\n        { label: \"Início\", href: \"#\" },\n        { label: \"Biblioteca\", href: \"#\" },\n        { label: \"RPG\", href: \"#\" },\n        { label: \"Hollow Knight\" },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

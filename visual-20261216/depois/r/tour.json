@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tour",
+  "type": "registry:block",
+  "title": "Tour",
+  "description": "Passo a passo guiado que destaca partes da tela, um de cada vez.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/tour-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, Stack, Tour } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [open, setOpen] = useState(false);\n  return (\n    <Stack gap=\"md\">\n      <Stack direction=\"row\">\n        <Button id=\"tour-novo\">Novo pedido</Button>\n        <Button id=\"tour-exportar\" variant=\"secondary\">\n          Exportar\n        </Button>\n      </Stack>\n      <Stack direction=\"row\">\n        <Button variant=\"ghost\" onClick={() => setOpen(true)}>\n          Fazer o tour\n        </Button>\n      </Stack>\n      <Tour\n        open={open}\n        onClose={() => setOpen(false)}\n        steps={[\n          { target: \"#tour-novo\", title: \"Comece aqui\", body: \"Registre a primeira venda.\" },\n          { target: \"#tour-exportar\", title: \"Leve seus dados\", body: \"Baixe tudo em planilha.\" },\n          { title: \"Pronto\", body: \"Você já sabe o essencial.\" },\n        ]}\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:block",
+  "title": "Tooltip",
+  "description": "Dica no hover e no foco, ligada por `aria-describedby`. Só CSS, sem portal; onde há anchor positioning",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/tooltip-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Button, Kbd, Stack, Tooltip } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  return (\n    <Stack direction=\"row\" style={{ paddingTop: \"var(--sn-space-6)\" }}>\n      <Tooltip content=\"Adicionar aos favoritos\">\n        <Button size=\"icon\" variant=\"secondary\" aria-label=\"Favoritar\">\n          <Icon name=\"heart\" />\n        </Button>\n      </Tooltip>\n      <Tooltip content={<>Buscar <Kbd>/</Kbd></>}>\n        <Button variant=\"secondary\" iconStart={<Icon name=\"search\" />}>\n          Buscar\n        </Button>\n      </Tooltip>\n      <Tooltip content=\"Abaixo também\" side=\"bottom\">\n        <Button variant=\"ghost\">Passe o mouse</Button>\n      </Tooltip>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

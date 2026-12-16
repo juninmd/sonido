@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar",
+  "type": "registry:block",
+  "title": "Sidebar",
+  "description": "Barra lateral de app em partes: `Sidebar.Header`, `Sidebar.Content`, `Sidebar.Group`, `Sidebar.Item`,",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/sidebar-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Item, Kbd, Menu, Sidebar, SidebarProvider, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const [page, setPage] = useState(\"inicio\");\n  const items = [\n    [\"inicio\", \"Início\", \"home\"],\n    [\"biblioteca\", \"Biblioteca\", \"grid\", 12],\n    [\"favoritos\", \"Favoritos\", \"heart\"],\n    [\"relatorios\", \"Relatórios\", \"chart\", \"novo\"],\n  ];\n  return (\n    <div style={{ height: 420, \"--sn-sidebar-height\": \"420px\", border: \"1px solid var(--sn-color-border)\", borderRadius: \"var(--sn-radius-lg)\", overflow: \"hidden\" }}>\n      <SidebarProvider breakpoint={520} style={{ height: \"100%\" }}>\n        <Sidebar style={{ height: \"100%\" }}>\n          <Sidebar.Header>\n            <Text weight=\"strong\" style={{ paddingInline: \"var(--sn-space-2-5)\" }}>Sonido</Text>\n          </Sidebar.Header>\n          <Sidebar.Content>\n            <Sidebar.Group label=\"Menu\">\n              {items.map(([key, label, icon, badge]) => (\n                <Sidebar.Item\n                  key={key}\n                  href={\"#\" + key}\n                  icon={<Icon name={icon} />}\n                  badge={badge}\n                  active={page === key}\n                  onClick={(e) => {\n                    e.preventDefault();\n                    setPage(key);\n                  }}\n                >\n                  {label}\n                </Sidebar.Item>\n              ))}\n            </Sidebar.Group>\n          </Sidebar.Content>\n          <Sidebar.Footer>\n            <Sidebar.Item href=\"#conta\" icon={<Icon name=\"user\" />}>\n              Antonio\n            </Sidebar.Item>\n          </Sidebar.Footer>\n        </Sidebar>\n        <Sidebar.Inset style={{ padding: \"var(--sn-space-5)\" }}>\n          <Stack gap=\"md\">\n            <Stack direction=\"row\" gap=\"sm\" align=\"center\">\n              <Sidebar.Trigger />\n              <Text size=\"xs\" tone=\"dim\"><Kbd>Ctrl</Kbd> + <Kbd>B</Kbd></Text>\n            </Stack>\n            <Text as=\"h3\" size=\"lg\" weight=\"strong\">Página: {page}</Text>\n          </Stack>\n        </Sidebar.Inset>\n      </SidebarProvider>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

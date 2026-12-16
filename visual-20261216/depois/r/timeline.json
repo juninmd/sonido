@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline",
+  "type": "registry:block",
+  "title": "Timeline",
+  "description": "Linha do tempo vertical para agenda, histórico e atividades.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/timeline-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Timeline } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  return (\n    <Timeline\n      events={[\n        {\n          key: 1,\n          title: \"Platinou Hades\",\n          time: \"Hoje, 14:20\",\n          tone: \"gold\",\n          icon: <Icon name=\"star\" />,\n          now: true,\n        },\n        {\n          key: 2,\n          title: \"Comprou Celeste\",\n          time: \"Ontem\",\n          tone: \"accent\",\n          description: \"R$ 18,99 na promoção.\",\n        },\n        { key: 3, title: \"Começou Outer Wilds\", time: \"3 dias atrás\", tone: \"aqua\" },\n        { key: 4, title: \"Criou a conta\", time: \"Jan 2024\", tone: \"neutral\" },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

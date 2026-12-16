@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-input",
+  "type": "registry:block",
+  "title": "DateInput",
+  "description": "Data digitada em três campos, na ordem do idioma. Melhor que calendário para datas conhecidas, como nascimento.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/date-input-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { DateInput, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [date, setDate] = useState(\"\");\n  return (\n    <Stack gap=\"sm\">\n      <DateInput label=\"Data de nascimento\" value={date} onChange={setDate} hint=\"Ex.: 28 11 1990\" />\n      <Text tone=\"dim\" size=\"xs\">\n        {\"Valor: \" + (date || \"incompleto\")}\n      </Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-banner",
+  "type": "registry:block",
+  "title": "StatusBanner",
+  "description": "Faixa de estado do app inteiro (sem conexão, modo leitura, manutenção) acima do conteúdo.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/status-banner-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Button, Stack, StatusBanner, useOnline } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const online = useOnline();\n  return (\n    <Stack>\n      <StatusBanner show={!online} sticky={false} icon={<Icon name=\"gear\" />}>\n        Sem conexão. Mostrando os dados salvos.\n      </StatusBanner>\n      <StatusBanner tone=\"info\" sticky={false} icon={<Icon name=\"star\" />}>\n        Modo leitura: a sincronização volta às 22h.\n      </StatusBanner>\n      <StatusBanner\n        tone=\"danger\"\n        sticky={false}\n        action={\n          <Button size=\"sm\" variant=\"secondary\">\n            Tentar agora\n          </Button>\n        }\n      >\n        A Steam não respondeu.\n      </StatusBanner>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "facet-list",
+  "type": "registry:block",
+  "title": "FacetList",
+  "description": "Filtro de escolha única com miniatura e contagem por linha; ganha busca (sem acento) quando a lista é longa (games-gallery).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/facet-list-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { FacetList } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst plataformas = [\n  { id: \"ps2\", label: \"PlayStation 2\", count: 42, color: \"#2f4ea1\" },\n  { id: \"snes\", label: \"Super Nintendo\", count: 31, color: \"#7b5ea7\" },\n  { id: \"gc\", label: \"GameCube\", count: 18, color: \"#5b4b9a\" },\n  { id: \"gba\", label: \"Game Boy Advance\", count: 15, color: \"#4b3f8f\" },\n  { id: \"md\", label: \"Mega Drive\", count: 12, color: \"#1f1f1f\" },\n  { id: \"n64\", label: \"Nintendo 64\", count: 9, color: \"#2f8f4b\" },\n  { id: \"psp\", label: \"PSP\", count: 7, color: \"#333a4a\" },\n  { id: \"pc\", label: \"PC\", count: 120, color: \"#3b6ea5\" },\n  { id: \"dc\", label: \"Dreamcast\", count: 4, color: \"#e06b2f\" },\n];\n\nexport default function Demo() {\n  const [value, setValue] = useState(null);\n  return (\n    <FacetList title=\"Plataformas\" facets={plataformas} value={value} onChange={setValue} />\n  );\n}\n"
+    }
+  ]
+}

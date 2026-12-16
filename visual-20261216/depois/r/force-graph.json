@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "force-graph",
+  "type": "registry:block",
+  "title": "ForceGraph",
+  "description": "Grafo de força em canvas, sem dependências: nós se repelem, arestas puxam conforme o peso.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/force-graph-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { ForceGraph, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [last, setLast] = useState(\"—\");\n  const nodes = [\n    { id: \"a\", label: \"Banco central mantém a Selic\", group: \"Economia\" },\n    { id: \"b\", label: \"Dólar fecha em queda\", group: \"Economia\" },\n    { id: \"c\", label: \"Bolsa renova máxima\", group: \"Economia\" },\n    { id: \"d\", label: \"Seleção convoca elenco\", group: \"Esporte\" },\n    { id: \"e\", label: \"Final da Copa tem recorde\", group: \"Esporte\" },\n    { id: \"f\", label: \"Nova IA gera vídeo\", group: \"Tecnologia\" },\n  ];\n  const edges = [\n    { source: \"a\", target: \"b\", weight: 0.8 }, { source: \"b\", target: \"c\", weight: 0.6 },\n    { source: \"d\", target: \"e\", weight: 0.9 }, { source: \"a\", target: \"c\", weight: 0.4 },\n  ];\n  return (\n    <Stack gap=\"sm\">\n      <ForceGraph label=\"Correlação entre notícias\" nodes={nodes} edges={edges} height={320} onNodeClick={(n) => setLast(n.label)} />\n      <Text>Último clique: {last}</Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

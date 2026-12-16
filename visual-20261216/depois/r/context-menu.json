@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu",
+  "type": "registry:block",
+  "title": "ContextMenu",
+  "description": "Menu de contexto acessível: mesmas peças do DropdownMenu, Esc e Tab fecham e devolvem o foco ao elemento anterior.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/context-menu-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Card, ContextMenu, Item, Separator, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [last, setLast] = useState(\"nada ainda\");\n  return (\n    <Stack gap=\"md\">\n      <ContextMenu>\n        <ContextMenu.Trigger>\n          <Card>\n            <Text size=\"sm\">Clique direito aqui, ou foque e pressione Shift+F10</Text>\n          </Card>\n        </ContextMenu.Trigger>\n        <ContextMenu.Content>\n          <ContextMenu.Item onSelect={() => setLast(\"Copiar\")}>\n            Copiar\n            <ContextMenu.Shortcut>⌘C</ContextMenu.Shortcut>\n          </ContextMenu.Item>\n          <ContextMenu.Item onSelect={() => setLast(\"Colar\")}>\n            Colar\n            <ContextMenu.Shortcut>⌘V</ContextMenu.Shortcut>\n          </ContextMenu.Item>\n          <ContextMenu.Separator />\n          <ContextMenu.Sub>\n            <ContextMenu.SubTrigger>Mover para</ContextMenu.SubTrigger>\n            <ContextMenu.SubContent>\n              <ContextMenu.Item onSelect={() => setLast(\"Arquivo\")}>Arquivados</ContextMenu.Item>\n              <ContextMenu.Item onSelect={() => setLast(\"Lixeira\")}>Lixeira</ContextMenu.Item>\n            </ContextMenu.SubContent>\n          </ContextMenu.Sub>\n          <ContextMenu.Separator />\n          <ContextMenu.Item variant=\"destructive\" onSelect={() => setLast(\"Excluir\")}>\n            Excluir\n          </ContextMenu.Item>\n        </ContextMenu.Content>\n      </ContextMenu>\n      <Text tone=\"dim\" size=\"xs\">\n        {\"Última ação: \"}\n        <b>{last}</b>\n      </Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}
