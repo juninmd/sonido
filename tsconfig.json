@@ -17,5 +17,5 @@
       "@juninmd/sonido": ["./src/index.ts"]
     }
   },
-  "include": ["src", ".storybook", "blocks", "vite.config.ts"]
+  "include": ["src", ".storybook", "blocks", "vite.config.ts", "vite-css-layers.ts"]
 }
