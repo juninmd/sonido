@@ -20,6 +20,7 @@ const code = `function Demo() {
       <Tabs
         label="Visualização"
         variant="pill"
+        fullWidth
         value={value2}
         onChange={setValue2}
         items={[

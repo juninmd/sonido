@@ -76,3 +76,14 @@
   background: var(--sn-color-accent-solid);
   color: var(--sn-color-on-accent);
 }
+
+/* Largura cheia: o tablist ocupa a linha e as abas dividem igual. */
+.sn-tabs--full {
+  display: flex;
+  width: 100%;
+}
+.sn-tabs--full .sn-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+}
