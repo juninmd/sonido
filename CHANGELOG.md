@@ -2,6 +2,14 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [3.21.1](https://github.com/juninmd/sonido/compare/v3.21.0...v3.21.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **registry:** exemplos copiados compilam com hooks e zod ([3034108](https://github.com/juninmd/sonido/commit/30341089927144c1ad43af5d329e282ae1d80273))
+* **site:** tipos do Astro sem depender do astro sync ([c3f3fc8](https://github.com/juninmd/sonido/commit/c3f3fc8bf48da1f51910a2552ed22f154bfcdf4f))
+
 # [3.21.0](https://github.com/juninmd/sonido/compare/v3.20.0...v3.21.0) (2026-12-15)
 
 
