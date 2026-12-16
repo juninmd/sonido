@@ -57,11 +57,22 @@ export function Tour({ steps, open, onClose, className, ...rest }: TourProps) {
     const target = step?.target ? document.querySelector(step.target) : null;
     target?.scrollIntoView?.({ block: "center", inline: "nearest" });
     measure();
-    window.addEventListener("resize", measure);
-    window.addEventListener("scroll", measure, true);
+    // Uma medição por quadro: scroll dispara dezenas de eventos e cada medição força layout.
+    let frame = 0;
+    const schedule = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        measure();
+      });
+    };
+    const opts = { capture: true, passive: true } as const;
+    window.addEventListener("resize", schedule, { passive: true });
+    window.addEventListener("scroll", schedule, opts);
     return () => {
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("scroll", measure, true);
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("scroll", schedule, opts);
     };
   }, [open, step?.target, measure]);
 
