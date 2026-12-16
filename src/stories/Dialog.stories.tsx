@@ -132,8 +132,8 @@ const sizes = `function Demo() {
         description="O tamanho lg dá 760px para tabelas e formulários em duas colunas."
       >
         <Grid min="160px">
-          <Stat label="Mensal" value="R$ 29" />
-          <Stat label="Anual" value="R$ 290" />
+          <Stat label="Mensal" value={29} format={(n) => "R$ " + n} />
+          <Stat label="Anual" value={290} format={(n) => "R$ " + n} />
         </Grid>
       </Dialog>
       <Dialog open={open === "xl"} onClose={close} size="xl" hideTitle flush title="Galeria do jogo">
