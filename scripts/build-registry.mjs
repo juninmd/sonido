@@ -16,6 +16,12 @@ const norm = (p) => p.replaceAll("\\", "/");
 const SRC_PREFIX = `${norm(SRC)}/`;
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 const HOME = pkg.homepage.replace(/\/$/, "");
+// Endereço da página do componente no site (site/src/lib/registry.ts usa a mesma regra): DataTable → data-table.
+const pageSlug = (s) =>
+  s
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .replace(/([A-Z])([A-Z][a-z])/g, "$1-$2")
+    .toLowerCase();
 const RULES_MD = readFileSync(join(ROOT, "cli/ui-rules.md"), "utf8");
 
 const program = ts.createProgram([join(SRC, "index.ts")], {
@@ -68,7 +74,9 @@ const HOOKS = ["useState", "useEffect", "useRef", "useMemo", "useCallback"];
 const ICON =
   "// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n";
 
-export function toCopy(code) {
+export function toCopy(source) {
+  // `React.useState` funciona no editor ao vivo (React está no escopo), mas não colado num arquivo: vira import.
+  const code = source.replace(/\bReact\.(use[A-Z]\w*)/g, "$1");
   const ids = new Set(code.match(/\b[A-Za-z_][A-Za-z0-9_]*\b/g) ?? []);
   const lib = [...names].filter((n) => ids.has(n)).sort();
   const hooks = HOOKS.filter((h) => ids.has(h));
@@ -78,6 +86,7 @@ export function toCopy(code) {
   const lines = [];
   if (hooks.length) lines.push(`import { ${hooks.join(", ")} } from "react";`);
   if (lib.length) lines.push(`import { ${lib.join(", ")} } from "@juninmd/sonido";`);
+  if (/\bz\./.test(code)) lines.push('import { z } from "zod";');
   lines.push('import "@juninmd/sonido/styles.css";');
   return `${lines.join("\n")}\n\n${ids.has("Icon") ? `${ICON}\n` : ""}${body}`;
 }
@@ -150,8 +159,10 @@ for (const sym of exportsList) {
       slots: meta.slots,
       props: propsOf(target),
       example: story?.code ? toCopy(story.code) : null,
-      docs: story?.title
-        ? `${HOME}/?path=/docs/${encodeURIComponent(story.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-"))}--docs`
+      // Página do componente no site (exemplo, editor ao vivo e props); o Storybook fica em /storybook/.
+      docs: story?.code ? `${HOME}/componentes/${pageSlug(sym.name)}/` : null,
+      story: story?.title
+        ? `${HOME}/storybook/?path=/docs/${encodeURIComponent(story.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-"))}--docs`
         : null,
       source: file,
     });
@@ -191,7 +202,8 @@ for (const c of components) {
     .filter((x) => x.name !== c.name)
     .map((x) => x.name)
     .sort();
-  if (!c.group && main) Object.assign(c, { group: main.group, docs: main.docs });
+  if (!c.group && main) Object.assign(c, { group: main.group, docs: main.docs, story: main.story });
+  if (!c.docs && main) c.docs = main.docs;
   if (main && main.name !== c.name) c.parent = main.name;
   else if (siblings.length > 0) c.subcomponents = siblings;
 }
