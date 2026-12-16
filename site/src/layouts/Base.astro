@@ -1,0 +1,83 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
+import "../../../src/tokens/tokens.css";
+import "../../../src/base.css";
+import "../../../src/motion.css";
+import "../styles/site.css";
+import banner from "../../../.github/assets/banner-dark.png";
+import favicon from "../assets/favicon.svg?url";
+import Search from "../components/Search.tsx";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Página cheia (landing): sem a largura de leitura. */
+  wide?: boolean;
+}
+
+const {
+  title,
+  description = "Design system React em português: mais de 250 componentes, 8 temas, blocos de tela prontos, CLI e servidor MCP para agentes. Acessível (AA) e leve.",
+} = Astro.props;
+const home = Astro.url.pathname === import.meta.env.BASE_URL;
+const fullTitle = title ? `${title} · Sonido` : "Sonido · design system React";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = new URL(banner.src, Astro.site);
+---
+
+<!doctype html>
+<html lang="pt-BR" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Ordem das camadas antes de qualquer CSS: tokens < base < componentes < movimento. CSS do site fica fora delas. -->
+    <style is:inline>
+      @layer sonido.tokens, sonido.base, sonido.components, sonido.motion;
+    </style>
+    <!-- Tema salvo antes da pintura (sem piscar). Sem JS ou sem escolha, "auto" segue o sistema só com CSS. -->
+    <script is:inline>
+      try {
+        var t = localStorage.getItem("sonido-theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    {
+      home && (
+        <script is:inline>
+          // Links antigos do Storybook (/sonido/?path=/docs/...) continuam valendo: o Storybook mudou para /storybook/.
+          if (/[?&](path|id)=/.test(location.search)) location.replace("storybook/" + location.search + location.hash);
+        </script>
+      )
+    }
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={favicon} type="image/svg+xml" />
+    <link rel="sitemap" href={`${import.meta.env.BASE_URL}sitemap-index.xml`} />
+    <link rel="alternate" type="text/plain" title="llms.txt" href={`${import.meta.env.BASE_URL}llms.txt`} />
+    <meta name="theme-color" content="#16171b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3f4f7" media="(prefers-color-scheme: light)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sonido" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body class="sn-body site">
+    <a class="site-skip" href="#principal">Pular para o conteúdo</a>
+    <SiteHeader>
+      <Search slot="search" client:idle base={import.meta.env.BASE_URL} />
+    </SiteHeader>
+    <main id="principal" class:list={["site-main", { "site-main--wide": Astro.props.wide }]}>
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

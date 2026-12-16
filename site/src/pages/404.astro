@@ -1,0 +1,27 @@
+---
+import { Button } from "@sonido/Button";
+import Base from "../layouts/Base.astro";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Base title="Página não encontrada">
+  <!-- Endereços antigos do Storybook (/sonido/?path=... ou /sonido/iframe.html) seguem para /storybook/. -->
+  <script is:inline define:vars={{ base }}>
+    var p = location.pathname;
+    if (p.indexOf(base + "iframe.html") === 0 || p.indexOf(base + "index.json") === 0) {
+      location.replace(base + "storybook/" + p.slice(base.length) + location.search + location.hash);
+    }
+  </script>
+  <div class="site-404">
+    <div>
+      <p class="site-eyebrow">Erro 404</p>
+      <h1 class="site-h1">Esta página não existe</h1>
+      <p class="site-lead" style="margin-inline:auto">O endereço pode ter mudado. Procure pelo nome com a busca no topo, ou volte ao início.</p>
+      <div class="site-hero__actions" style="justify-content:center">
+        <Button href={base}>Ir para o início</Button>
+        <Button href={`${base}componentes/`} variant="secondary">Ver os componentes</Button>
+      </div>
+    </div>
+  </div>
+</Base>

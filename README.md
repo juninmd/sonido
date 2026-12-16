@@ -11,13 +11,13 @@
 
 **O design system React brasileiro: 240+ componentes, 8 temas com identidade própria e zero dependências.**
 
-[sonido.dev](https://juninmd.github.io/sonido/) · [Componentes](docs/componentes.md) · [Temas](docs/guia/temas.md) · [Para IA](docs/guia/ia.md) · [Comparativo com o top 10](docs/comparativo-concorrentes.md)
+[Documentação](https://juninmd.github.io/sonido/) · [Componentes](docs/componentes.md) · [Temas](docs/guia/temas.md) · [Para IA](docs/guia/ia.md) · [Comparativo com o top 10](docs/comparativo-concorrentes.md)
 
 <br />
 
 <table>
 <tr>
-<td align="center" width="25%"><b><font size="5">351</font></b><br /><sub>componentes no registry</sub></td>
+<td align="center" width="25%"><b><font size="5">363</font></b><br /><sub>componentes no registry</sub></td>
 <td align="center" width="25%"><b><font size="5">8</font></b><br /><sub>temas completos</sub></td>
 <td align="center" width="25%"><b><font size="5">0</font></b><br /><sub>dependências de runtime</sub></td>
 <td align="center" width="25%"><b><font size="5">6,5 kB</font></b><br /><sub>gzip só o Button (JS)</sub></td>
@@ -51,7 +51,7 @@
 </td><td width="50%">
 
 🧱 **Telas prontas para copiar**
-10 blocos completos (`Dashboard`, `CheckoutPix`, `Pricing`, `Login`, `AppShell`, …) e 255 itens compatíveis com o formato shadcn, via CLI. Responsivo de 320px a 1280px, testado em CI.
+10 blocos completos (`Dashboard`, `CheckoutPix`, `Pricing`, `Login`, `AppShell`, …) e 267 itens compatíveis com o formato shadcn, via CLI. Responsivo de 320px a 1280px, testado em CI.
 
 </td></tr>
 <tr><td width="50%">
@@ -132,7 +132,7 @@ import "@juninmd/sonido/css/Button.css";
 </table>
 
 > [!TIP]
-> Cada página do [Storybook](https://juninmd.github.io/sonido/) traz editor ao vivo com o botão **Copiar código** — e os exemplos são montados nos testes do Vitest, então exemplo na doc é exemplo que compila.
+> Cada página da [documentação](https://juninmd.github.io/sonido/componentes/) e do [Storybook](https://juninmd.github.io/sonido/storybook/) traz editor ao vivo com o botão **Copiar código** — e os exemplos são montados nos testes do Vitest, então exemplo na doc é exemplo que compila.
 
 ## Uso
 
@@ -197,7 +197,7 @@ npx @juninmd/sonido lint src blocks
 claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp
 ```
 
-O `registry.json` (351 componentes, 97 utilitários, 10 blocos, 8 temas, tokens) é a fonte única da CLI, do MCP e do `llms.txt` — gerado dos tipos TypeScript e das histórias reais. Detalhes em [Sonido para IA](docs/guia/ia.md).
+O `registry.json` (363 componentes, 99 utilitários, 10 blocos, 8 temas, tokens) é a fonte única da CLI, do MCP e do `llms.txt` — gerado dos tipos TypeScript e das histórias reais. Detalhes em [Sonido para IA](docs/guia/ia.md).
 
 ---
 

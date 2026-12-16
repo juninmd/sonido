@@ -1,0 +1,129 @@
+---
+import { SONIDO_THEMES } from "@sonido/ThemeSwitcher";
+import Logo from "./Logo.astro";
+
+const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname;
+const links = [
+  { href: `${base}comecar/`, label: "Começar" },
+  { href: `${base}componentes/`, label: "Componentes" },
+  { href: `${base}blocos/`, label: "Blocos" },
+  { href: `${base}temas/`, label: "Temas" },
+  { href: `${base}ia/`, label: "IA e CLI" },
+];
+const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
+const themes = [{ id: "auto", label: "Automático", swatch: [] as string[] }, ...SONIDO_THEMES];
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-brand" href={base} aria-label="Sonido, página inicial">
+      <Logo />
+      <span class="site-brand__name">Sonido</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Principal">
+      <button class="site-iconbtn site-nav__toggle" type="button" popovertarget="site-menu" aria-controls="site-menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
+          ><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          ></path></svg
+        >
+        <span class="site-sr">Menu</span>
+      </button>
+      <ul id="site-menu" class="site-nav__list" popover="auto">
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} aria-current={current(l.href)}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href={`${base}storybook/`}>Storybook</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__tools">
+      <slot name="search" />
+      <button class="site-iconbtn" type="button" popovertarget="site-themes" aria-controls="site-themes">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
+          ><path
+            d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.6-1.9-.3-1.4.8-2.6 2.2-2.6H18a3 3 0 0 0 3-3c0-5-4-8.5-9-8.5zM7.5 12.5h0M9 8h0M14.5 7.5h0"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path></svg
+        >
+        <span class="site-sr">Tema</span>
+      </button>
+      <div id="site-themes" class="site-themes" popover="auto" role="group" aria-label="Tema do site">
+        <p class="site-themes__title">Tema</p>
+        {
+          themes.map((t) => (
+            <button type="button" class="site-themes__item" data-theme-id={t.id} aria-pressed="false">
+              <span class="site-themes__swatch" aria-hidden="true">
+                {t.swatch.length ? (
+                  t.swatch.map((c) => <span style={`background:${c}`} />)
+                ) : (
+                  <span class="site-themes__auto" />
+                )}
+              </span>
+              {t.label}
+            </button>
+          ))
+        }
+      </div>
+      <a class="site-iconbtn" href="https://github.com/juninmd/sonido" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
+          ><path
+            fill="currentColor"
+            d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"
+          ></path></svg
+        >
+        <span class="site-sr">GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Troca de tema: grava a escolha e anima a troca com uma lavada circular a partir do clique
+  // (View Transitions, só com movimento liberado). "auto" segue o sistema só com CSS.
+  const root = document.documentElement;
+  const KEY = "sonido-theme";
+  const sync = () => {
+    const now = root.dataset.theme ?? "auto";
+    for (const b of document.querySelectorAll<HTMLButtonElement>("[data-theme-id]")) {
+      b.setAttribute("aria-pressed", String(b.dataset.themeId === now));
+    }
+  };
+  const apply = (id: string) => {
+    root.dataset.theme = id;
+    try {
+      if (id === "auto") localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, id);
+    } catch {}
+    sync();
+  };
+  document.addEventListener("click", (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>("[data-theme-id]");
+    if (!btn) return;
+    const id = btn.dataset.themeId!;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || still) return apply(id);
+    const r = btn.getBoundingClientRect();
+    root.style.setProperty("--site-wash-x", `${r.left + r.width / 2}px`);
+    root.style.setProperty("--site-wash-y", `${r.top + r.height / 2}px`);
+    root.classList.add("site-washing");
+    document.startViewTransition(() => apply(id)).finished.finally(() => root.classList.remove("site-washing"));
+  });
+  window.addEventListener("storage", (e) => {
+    if (e.key === KEY) {
+      root.dataset.theme = e.newValue ?? "auto";
+      sync();
+    }
+  });
+  sync();
+</script>

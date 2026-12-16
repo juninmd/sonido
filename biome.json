@@ -5,6 +5,9 @@
       "**",
       "!dist",
       "!storybook-static",
+      "!site/dist",
+      "!site/.astro",
+      "!site/src/generated",
       "!coverage",
       "!CHANGELOG.md",
       "!package-lock.json",
@@ -51,5 +54,22 @@
     "linter": {
       "enabled": true
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useConst": "off",
+            "useImportType": "off"
+          },
+          "correctness": {
+            "noUnusedVariables": "off",
+            "noUnusedImports": "off"
+          }
+        }
+      }
+    }
+  ]
 }

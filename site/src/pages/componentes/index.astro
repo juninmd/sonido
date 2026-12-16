@@ -1,0 +1,89 @@
+---
+import Base from "../../layouts/Base.astro";
+import { groups, kebab, stats } from "../../lib/registry";
+
+const base = import.meta.env.BASE_URL;
+const all = groups();
+---
+
+<Base title="Componentes" description={`Os ${stats.components} componentes do Sonido por grupo, cada um com exemplo funcionando e todas as props.`}>
+  <header class="site-pagehead">
+    <p class="site-eyebrow">Catálogo</p>
+    <h1 class="site-h1">Componentes</h1>
+    <p class="site-lead">
+      {stats.components} componentes com página própria, em {all.length} grupos. Todos com exemplo, editor ao vivo e as props
+      tiradas do código.
+    </p>
+  </header>
+
+  <div class="site-filter" role="search">
+    <label class="site-sr" for="filtro">Filtrar componentes</label>
+    <input id="filtro" type="search" placeholder="Filtrar por nome ou descrição" autocomplete="off" spellcheck="false" />
+    <output class="site-filter__count" for="filtro" aria-live="polite">{stats.components} componentes</output>
+  </div>
+
+  <nav aria-label="Grupos">
+    <ul class="site-chips">
+      {
+        all.map((g) => (
+          <li>
+            <a href={`#${g.slug}`}>
+              {g.name} <span>{g.items.length}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  {
+    all.map((g) => (
+      <section class="site-group" id={g.slug} aria-labelledby={`g-${g.slug}`} data-group>
+        <div class="site-group__head">
+          <h2 id={`g-${g.slug}`} class="site-h3">
+            {g.name}
+          </h2>
+          <p>{g.blurb}</p>
+        </div>
+        <ul class="site-complist">
+          {g.items.map((c) => (
+            <li data-search={`${c.name} ${c.description}`.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "")}>
+              <a href={`${base}componentes/${kebab(c.name)}/`}>
+                <strong>{c.name}</strong>
+                <span>{c.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+  <p class="site-empty" hidden data-empty>Nenhum componente com esse nome. Tente a busca no topo (Ctrl K).</p>
+</Base>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>("#filtro")!;
+  const count = document.querySelector<HTMLOutputElement>(".site-filter__count")!;
+  const empty = document.querySelector<HTMLElement>("[data-empty]")!;
+  const items = [...document.querySelectorAll<HTMLLIElement>("li[data-search]")];
+  const groups = [...document.querySelectorAll<HTMLElement>("[data-group]")];
+  const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").trim();
+  const run = () => {
+    const q = norm(input.value);
+    let shown = 0;
+    for (const li of items) {
+      const ok = !q || li.dataset.search!.includes(q);
+      li.hidden = !ok;
+      if (ok) shown++;
+    }
+    for (const g of groups) g.hidden = !g.querySelector("li:not([hidden])");
+    empty.hidden = shown > 0;
+    count.value = `${shown} ${shown === 1 ? "componente" : "componentes"}`;
+  };
+  input.addEventListener("input", run);
+  const q = new URLSearchParams(location.search).get("q");
+  if (q) {
+    input.value = q;
+    run();
+  }
+</script>
