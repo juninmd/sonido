@@ -177,7 +177,7 @@ html {
   background: var(--sn-color-surface-2);
 }
 
-.site-nav__toggle {
+.site-iconbtn.site-nav__toggle {
   display: none;
 }
 
@@ -203,8 +203,8 @@ html {
     order: 3;
     flex: none;
   }
-  .site-nav__toggle {
-    display: inline-flex;
+  .site-iconbtn.site-nav__toggle {
+    display: inline-grid;
   }
   .site-nav__list:not(:popover-open) {
     display: none;
