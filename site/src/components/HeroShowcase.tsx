@@ -33,7 +33,13 @@ export default function HeroShowcase() {
             +18% na {range === "semana" ? "semana" : "mês"}
           </Badge>
         </div>
-        <Sparkline data={data} fluid height={64} tone="signature" label={`Lições por dia no ${range}`} />
+        <Sparkline
+          data={data}
+          fluid
+          height={64}
+          tone="signature"
+          label={`Lições por dia ${range === "semana" ? "na semana" : "no mês"}`}
+        />
         <SegmentedControl
           label="Período"
           size="sm"

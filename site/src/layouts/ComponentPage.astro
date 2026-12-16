@@ -14,9 +14,7 @@ const prev = components[i - 1];
 const next = components[i + 1];
 const base = import.meta.env.BASE_URL;
 const subs = (c.subcomponents ?? []).map((n) => findComponent(n)).filter((s) => s !== undefined);
-const install = [c.import, c.cssImport ? `import "${c.cssImport}"; // só o CSS deste componente` : ""]
-  .filter(Boolean)
-  .join("\n");
+const install = [c.import, c.cssImport ? `${c.cssImport} // só o CSS deste componente` : ""].filter(Boolean).join("\n");
 // Mesmo endereço do registry, mas relativo: funciona também no preview local.
 const story = c.story ? `${base}${c.story.slice(c.story.indexOf("storybook/"))}` : `${base}storybook/`;
 const toc = [
