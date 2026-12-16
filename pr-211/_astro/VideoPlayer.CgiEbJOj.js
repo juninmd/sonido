@@ -1,0 +1,1 @@
+import{t as e}from"./VideoPlayer.DZ_4lPzj.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{label:`Apresentação do produto`,src:`data:video/mp4;base64,`,tracks:[{src:`data:text/vtt,WEBVTT`,lang:`pt-BR`,label:`Português`}]})}export{r as default};

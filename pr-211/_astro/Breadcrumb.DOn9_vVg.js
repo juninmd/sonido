@@ -1,0 +1,1 @@
+import{t as e}from"./Breadcrumb.5vU4Av0I.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{items:[{label:`Início`,href:`#`},{label:`Biblioteca`,href:`#`},{label:`RPG`,href:`#`},{label:`Hollow Knight`}]})}export{r as default};

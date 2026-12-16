@@ -1,0 +1,1 @@
+import{n as e,t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r({colors:t,position:r=`fixed`,animated:i=!0,className:a,...o}){let s=t?{"--sn-amb-1":t[0],"--sn-amb-2":t[1]}:void 0;return(0,n.jsx)(`div`,{"data-slot":`ambient-backdrop`,...o,"aria-hidden":!0,className:e(`sn-ambient`,`sn-ambient--${r}`,i&&`sn-ambient--animated`,a),style:s})}export{r as t};

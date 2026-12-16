@@ -1,0 +1,1 @@
+import{t as e}from"./ThemeEditor.XNyizn0D.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{name:`minha-marca`,onApply:e=>{for(let[t,n]of Object.entries(e))document.documentElement.style.setProperty(t,n)}})}export{r as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./PixCard.DgF7Ebpn.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{pixKey:`contato@sonido.dev`,name:`Sonido Pagamentos`,city:`Sao Paulo`,amount:49.9,txid:`PEDIDO42`})}export{r as default};

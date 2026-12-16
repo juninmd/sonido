@@ -1,0 +1,1 @@
+import{n as e,t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r({ratio:t=16/9,className:r,style:i,...a}){return(0,n.jsx)(`div`,{"data-slot":`aspect-ratio`,className:e(`sn-aspect-ratio`,r),style:{aspectRatio:String(t),...i},...a})}export{r as t};

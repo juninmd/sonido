@@ -1,0 +1,1 @@
+import{t as e}from"./FunnelChart.B9oq1EeV.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{label:`Funil de compra`,steps:[{label:`Visitas`,value:12e3},{label:`Produto`,value:6400},{label:`Carrinho`,value:2100},{label:`Compra`,value:940}]})}export{r as default};

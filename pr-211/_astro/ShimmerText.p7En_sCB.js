@@ -1,0 +1,1 @@
+import{n as e,t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r({className:t,children:r,...i}){return(0,n.jsx)(`span`,{"data-slot":`shimmer-text`,className:e(`sn-shimmer`,t),...i,children:r})}export{r as t};

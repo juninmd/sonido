@@ -1,0 +1,1 @@
+import{t as e}from"./CopyField.DPut2vRw.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{label:`Link personalizado`,value:`https://app.exemplo.com/addon/qualities=4k,1080p,720p|audio=dublado,legendado|fallback=1/manifest.json`})}export{r as default};

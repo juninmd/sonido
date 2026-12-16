@@ -1,0 +1,1 @@
+import{t as e}from"./Skeleton.C-RNCt79.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(`div`,{style:{maxWidth:420},children:(0,n.jsx)(e,{media:!0,rows:3})})}export{r as default};

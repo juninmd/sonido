@@ -1,0 +1,1 @@
+import{t as e}from"./KeyValueList.C2uoKmi4.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{label:`Detalhes do arquivo`,items:[{label:`Formato`,value:`FLAC`},{label:`Duração`,value:`4:18`},{label:`Tamanho`,value:`38,4 MB`},{label:`Chave`,value:`b7f3c1a9e2d4`,mono:!0}]})}export{r as default};

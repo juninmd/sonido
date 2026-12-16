@@ -1,0 +1,1 @@
+function e(){return typeof CSS<`u`&&typeof CSS.supports==`function`&&CSS.supports(`anchor-name: --sn-a`)&&typeof HTMLElement<`u`&&`showPopover`in HTMLElement.prototype}function t(e){return`--sn-a-${e.replace(/[^a-zA-Z0-9]/g,``)}`}export{e as n,t};

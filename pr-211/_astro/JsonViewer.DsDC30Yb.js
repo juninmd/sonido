@@ -1,0 +1,1 @@
+import{t as e}from"./JsonViewer.BpYwICAV.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{label:`Resposta da API`,value:{id:`ped_1042`,pago:!0,total:189.9,itens:[{sku:`CAF-01`,qtd:2}],cupom:null}})}export{r as default};

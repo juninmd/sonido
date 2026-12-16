@@ -1,0 +1,1 @@
+@layer sonido.components{.sn-ascii{pointer-events:none;color:var(--sn-color-text-faint);border-radius:inherit;position:absolute;inset:0;overflow:hidden}.sn-ascii__canvas{width:100%;height:100%;display:block}@media (forced-colors:active){.sn-ascii{display:none}}@media print{.sn-ascii{display:none}}}

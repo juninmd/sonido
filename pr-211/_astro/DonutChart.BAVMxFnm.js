@@ -1,0 +1,1 @@
+import{t as e}from"./DonutChart.fkQz0q6E.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{label:`Ouvintes por dispositivo`,centerValue:`58%`,centerLabel:`no celular`,data:[{label:`Celular`,value:58},{label:`Desktop`,value:27},{label:`TV`,value:9},{label:`Carro`,value:6}]})}export{r as default};

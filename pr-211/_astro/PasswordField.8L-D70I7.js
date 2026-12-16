@@ -1,0 +1,1 @@
+import{t as e}from"./PasswordField.yY_wevgs.js";import{r as t}from"./Stack.lkF18PCC.js";import{t as n}from"./jsx-runtime.JXLYCgal.js";var r=n();function i(){return(0,r.jsxs)(t,{gap:`lg`,children:[(0,r.jsx)(e,{label:`Senha atual`}),(0,r.jsx)(e,{label:`Nova senha`,strength:!0})]})}export{i as default};
