@@ -110,6 +110,7 @@ Leia [`cli/ui-rules.md`](cli/ui-rules.md) antes de mexer em qualquer tela: layou
 - **Nunca desative ou pule um teste** para o CI passar.
 - `biome-ignore` só com motivo concreto no comentário.
 - **Imagens de referência visual** são geradas no CI, na imagem oficial do Playwright. Se a mudança altera o visual de propósito, faça um commit com `[visual:update]` na mensagem e depois mais um commit normal para o CI rodar de novo.
+- **Ao subir o `@playwright/test`**, suba junto a tag da imagem `mcr.microsoft.com/playwright:vX.Y.Z-noble` em `.github/workflows/ci.yml` (jobs `visual` e `app`) e em `visual-update.yml`. Com versões diferentes, o Chromium esperado não existe na imagem e todos os testes Playwright falham. A imagem nova pode trazer outras fontes do sistema (o `--sn-font-mono` usa a monospace do sistema), então confira o job `visual` e, se só a fonte mudou, regenere com `[visual:update]`.
 
 ## Commits
 
