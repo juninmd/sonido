@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import { inline, registry } from "../lib/registry";
+
+const items = [...registry.utilities].filter((u) => u.description).sort((a, b) => a.name.localeCompare(b.name));
+const hooks = items.filter((u) => /^use[A-Z]/.test(u.name));
+const rest = items.filter((u) => !/^use[A-Z]/.test(u.name));
+---
+
+<Base title="Utilitários" description="Hooks e utilitários do Sonido: CPF, CNPJ, Pix, real, datas, contraste, movimento e mais.">
+  <header class="site-pagehead">
+    <p class="site-eyebrow">Referência</p>
+    <h1 class="site-h1">Hooks e utilitários</h1>
+    <p class="site-lead">
+      O que os componentes usam por dentro também está exportado: formatação pt-BR, validação de documentos, BR Code do Pix,
+      contraste de cor e preferências de movimento.
+    </p>
+  </header>
+  {
+    [
+      ["hooks", "Hooks", hooks],
+      ["funcoes", "Funções e constantes", rest],
+    ].map(([id, title, list]) => (
+      <section class="site-section" aria-labelledby={id as string}>
+        <h2 id={id as string}>{title as string}</h2>
+        <ul class="site-utils">
+          {(list as typeof items).map((u) => (
+            <li id={u.name}>
+              <code>{u.name}</code>
+              <p set:html={inline(u.description.split("\n")[0])} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>

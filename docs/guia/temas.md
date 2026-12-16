@@ -85,7 +85,7 @@ const css = themeToCss(tema, ':root[data-theme="marca"]');
 Sem código:
 
 - **CLI:** `npx @juninmd/sonido theme "#0ea5e9" --mode light --name marca --out src/marca.css`
-- **Na documentação:** o [`ThemeGenerator`](https://juninmd.github.io/sonido/?path=/docs/temas-themegenerator--docs) e o [`ThemeEditor`](https://juninmd.github.io/sonido/?path=/docs/temas-themeeditor--docs) mostram o contraste de cada par na tela e copiam o CSS.
+- **Na documentação:** o [`ThemeGenerator`](https://juninmd.github.io/sonido/componentes/theme-generator/) e o [`ThemeEditor`](https://juninmd.github.io/sonido/componentes/theme-editor/) mostram o contraste de cada par na tela e copiam o CSS.
 
 ## Figma
 

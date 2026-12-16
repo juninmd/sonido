@@ -1,0 +1,25 @@
+---
+// Marca do Sonido: ondas de som em barras, no gradiente de assinatura do tema ativo.
+interface Props {
+  size?: number;
+}
+const { size = 28 } = Astro.props;
+const id = `site-logo-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg class="site-logo" viewBox="0 0 32 32" width={size} height={size} aria-hidden="true">
+  <defs>
+    <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" style="stop-color: var(--sn-color-accent-2)"></stop>
+      <stop offset="0.55" style="stop-color: var(--sn-color-aqua)"></stop>
+      <stop offset="1" style="stop-color: var(--sn-color-gold)"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="9" fill={`url(#${id})`}></rect>
+  <g class="site-logo__bars">
+    <rect x="7" y="12" width="3" height="8" rx="1.5"></rect>
+    <rect x="12.5" y="8" width="3" height="16" rx="1.5"></rect>
+    <rect x="18" y="5.5" width="3" height="21" rx="1.5"></rect>
+    <rect x="23.5" y="10.5" width="3" height="11" rx="1.5"></rect>
+  </g>
+</svg>

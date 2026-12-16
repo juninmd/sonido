@@ -1,0 +1,111 @@
+---
+import { Avatar } from "@sonido/Avatar";
+import { Badge } from "@sonido/Badge";
+import { Button } from "@sonido/Button";
+import { CodeBlock } from "@sonido/CodeBlock";
+import { ProgressBar } from "@sonido/ProgressBar";
+import { Sparkline } from "@sonido/Sparkline";
+import { SONIDO_THEMES } from "@sonido/ThemeSwitcher";
+import ThemeLab from "../components/ThemeLab.tsx";
+import Base from "../layouts/Base.astro";
+import { registry } from "../lib/registry";
+
+const light = new Set(["light", "canto-claro"]);
+const tokens = [
+  ["Cor", "--sn-color-bg, --sn-color-surface, --sn-color-text, --sn-color-accent"],
+  ["Espaço", "--sn-space-1 a --sn-space-8, com meios-passos -1-5 e -2-5"],
+  ["Tipo", "--sn-text-xs (13px), --sn-text-sm (15px), --sn-text-lg (18px), --sn-font-display"],
+  ["Raio", "--sn-radius-xs a --sn-radius-xl, --sn-radius-control, --sn-radius-pill"],
+  ["Sombra", "--sn-shadow-card, --sn-shadow-lift, --sn-shadow-pop"],
+  ["Movimento", "--sn-dur-fast, --sn-dur, --sn-dur-slow, --sn-dur-data (zeram com movimento reduzido)"],
+];
+const tailwind = `/* A ordem das camadas vem primeiro: o Sonido fica entre o preflight e as utilities. */
+@layer theme, base, sonido.tokens, sonido.base, sonido.components, sonido.motion, components, utilities;
+@import "tailwindcss";
+@import "@juninmd/sonido/styles.css";
+@import "${registry.tailwind.match(/"([^"]+)"/)?.[1] ?? "@juninmd/sonido/tailwind.css"}";`;
+---
+
+<Base title="Temas e tokens" description="Os 8 temas do Sonido, os tokens --sn-* e como gerar o tema da sua marca com contraste AA.">
+  <header class="site-pagehead">
+    <p class="site-eyebrow">Temas</p>
+    <h1 class="site-h1">Oito temas com identidade própria</h1>
+    <p class="site-lead">
+      Cada tema troca paleta, vidro, sombras e as cores dos botões, sempre com contraste AA. Os ids são fixos; os nomes
+      exibidos podem mudar sem quebrar nada.
+    </p>
+  </header>
+
+  <div class="site-themegrid">
+    {
+      SONIDO_THEMES.map((t) => (
+        <div class={`site-themecard sn-theme-${t.id}`}>
+          <div class="site-themecard__head">
+            <span class="site-themecard__name">{t.label}</span>
+            <Badge tone="neutral">{light.has(t.id) ? "claro" : "escuro"}</Badge>
+          </div>
+          <div class="site-themecard__preview">
+            <div style="display:flex;align-items:center;gap:.75rem">
+              <Avatar name="Ana Souza" size={32} />
+              <div style="flex:1;min-width:0">
+                <div style="font-weight:600">Ana Souza</div>
+                <div style="font-size:var(--sn-text-xs);color:var(--sn-color-text-dim)">12 lições esta semana</div>
+              </div>
+              <Badge tone="success" dot>Ativa</Badge>
+            </div>
+            <Sparkline data={[3, 5, 4, 7, 6, 9, 11]} fluid height={40} tone="signature" label={`Tendência no tema ${t.label}`} />
+            <ProgressBar value={0.72} label={`Meta no tema ${t.label}`} tone="signature" size="sm" />
+          </div>
+          <code style="font-size:var(--sn-text-xs)">{t.id === "dark" ? "padrão (sem data-theme)" : `data-theme="${t.id}"`}</code>
+          <button type="button" class="sn-button sn-button--secondary sn-button--sm" data-theme-id={t.id} aria-pressed="false">
+            <span class="sn-button__label">Usar no site</span>
+          </button>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="site-prose" style="max-width:50rem">
+    <h2>Ativar um tema</h2>
+    <p>
+      No site inteiro, com <code>data-theme</code> no <code>&lt;html&gt;</code>. Use <code>data-theme="auto"</code> para seguir o
+      claro ou escuro do sistema só com CSS. Num pedaço da tela, com a classe <code>sn-theme-&lt;id&gt;</code> em qualquer
+      elemento, como nos cartões acima.
+    </p>
+    <CodeBlock client:visible language="tsx" copyable code={`document.documentElement.dataset.theme = "aurora";\n\n// ou deixe a pessoa escolher, com a lavada circular:\nimport { ThemeSwitcher } from "@juninmd/sonido";\n<ThemeSwitcher value={tema} onChange={setTema} />;`} />
+
+    <h2>Tokens</h2>
+    <p>Todo valor visual vem de uma variável <code>--sn-*</code>, definida nos {registry.themes.length} temas.</p>
+    <div class="site-table-wrap">
+      <table class="site-table">
+        <thead><tr><th scope="col">Família</th><th scope="col">Exemplos</th></tr></thead>
+        <tbody>{tokens.map(([f, e]) => <tr><td>{f}</td><td><code>{e}</code></td></tr>)}</tbody>
+      </table>
+    </div>
+    <p>
+      A cor diz o que o elemento faz: índigo é ação, violeta é foco, aqua é progresso e dourado é destaque. A prop
+      <code>tone</code> usa o mesmo vocabulário: {registry.tones.map((t, i) => <><code>{t}</code>{i < registry.tones.length - 1 ? ", " : "."}</>)}
+    </p>
+    <p>
+      Densidade em tempo real com <code>data-density</code>: {registry.density.map((d, i) => <><code>{d}</code>{i < registry.density.length - 1 ? ", " : "."}</>)}
+    </p>
+
+    <h2 id="marca">Tema da sua marca</h2>
+    <p>
+      Escolha a cor e o gerador ajusta os pares de texto e fundo até todos passarem no contraste AA. Copie o CSS pronto, ou
+      faça o mesmo no código com <code>createTheme</code> e <code>themeToCss</code>.
+    </p>
+  </div>
+  <div style="margin-top:1.5rem">
+    <ThemeLab client:visible />
+  </div>
+
+  <div class="site-prose" style="max-width:50rem">
+    <h2 id="tailwind">Com Tailwind v4</h2>
+    <p>
+      A linha de <code>@layer</code> vem primeiro: sem ela, o preflight zera botões e campos do Sonido, ou as utilities deixam
+      de sobrescrever as classes <code>sn-</code>.
+    </p>
+    <CodeBlock client:visible language="css" copyable code={tailwind} />
+  </div>
+</Base>

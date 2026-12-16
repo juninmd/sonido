@@ -1,6 +1,6 @@
 # Documentação do Sonido
 
-A referência interativa de cada componente está na **[documentação ao vivo](https://juninmd.github.io/sonido/)** (Storybook com editor em cada exemplo). Os guias abaixo explicam como usar o Sonido no seu projeto.
+A referência interativa de cada componente está na **[documentação](https://juninmd.github.io/sonido/)** (com exemplo ao vivo e editor em cada componente; o [Storybook](https://juninmd.github.io/sonido/storybook/) continua como playground). Os guias abaixo explicam como usar o Sonido no seu projeto.
 
 ## Guias
 

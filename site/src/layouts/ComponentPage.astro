@@ -1,0 +1,169 @@
+---
+import { CodeBlock } from "@sonido/CodeBlock";
+import { components, findComponent, groupSlug, inline, kebab } from "../lib/registry";
+import Base from "./Base.astro";
+
+interface Props {
+  name: string;
+}
+
+// Página de um componente. As rotas vêm de site/src/generated/pages (uma por componente, com o exemplo no slot "demo").
+const c = findComponent(Astro.props.name)!;
+const i = components.indexOf(c);
+const prev = components[i - 1];
+const next = components[i + 1];
+const base = import.meta.env.BASE_URL;
+const subs = (c.subcomponents ?? []).map((n) => findComponent(n)).filter((s) => s !== undefined);
+const install = [c.import, c.cssImport ? `import "${c.cssImport}"; // só o CSS deste componente` : ""]
+  .filter(Boolean)
+  .join("\n");
+// Mesmo endereço do registry, mas relativo: funciona também no preview local.
+const story = c.story ? `${base}${c.story.slice(c.story.indexOf("storybook/"))}` : `${base}storybook/`;
+const toc = [
+  ["exemplo", "Exemplo"],
+  ["importar", "Importar"],
+  ["props", "Props"],
+  ...(subs.length ? [["partes", "Partes"]] : []),
+];
+// Nome do item no registry do shadcn (public/r/<nome>.json), de onde o playground lê o exemplo.
+const registryName = c.name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+const plain = (s: string) => s.replace(/`/g, "").replace(/\*\*/g, "");
+---
+
+<Base title={c.name} description={`${c.name}: ${plain(c.description)}`}>
+  <div class="site-doc">
+    <article>
+      <ol class="site-crumbs">
+        <li><a href={`${base}componentes/`}>Componentes</a></li>
+        <li><a href={`${base}componentes/#${groupSlug(c.group)}`}>{c.group}</a></li>
+      </ol>
+      <h1 class="site-h1 site-h1--doc">{c.name}</h1>
+      <p class="site-lead" set:html={inline(c.description)} />
+      {c.summary && <p class="site-prose site-summary" set:html={inline(c.summary)} />}
+
+      <section class="site-section" aria-labelledby="exemplo">
+        <h2 id="exemplo">Exemplo</h2>
+        <div class="site-preview">
+          <div class="site-preview__stage">
+            <slot name="demo" />
+          </div>
+          <div class="site-preview__bar">
+            <small>Exemplo de {c.name}</small>
+            <a class="sn-button sn-button--secondary sn-button--sm" href={`${base}playground/?c=${registryName}`}>
+              <span class="sn-button__label">Editar ao vivo</span>
+            </a>
+          </div>
+          <details class="site-preview__code">
+            <summary>Ver o código</summary>
+            <CodeBlock client:visible code={c.example!} language="tsx" copyable maxHeight={480} />
+          </details>
+        </div>
+      </section>
+
+      <section class="site-section" aria-labelledby="importar">
+        <h2 id="importar">Importar</h2>
+        <CodeBlock client:visible code={install} language="tsx" copyable />
+      </section>
+
+      <section class="site-section" aria-labelledby="props">
+        <h2 id="props">Props</h2>
+        {
+          c.props.length ? (
+            <div class="site-table-wrap">
+              <table class="site-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Prop</th>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Descrição</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.props.map((p) => (
+                    <tr>
+                      <td>
+                        <code>{p.name}</code>
+                        {p.required && (
+                          <span class="site-required" title="Obrigatória">
+                            *<span class="site-sr"> obrigatória</span>
+                          </span>
+                        )}
+                      </td>
+                      <td>
+                        <code>{p.type}</code>
+                      </td>
+                      <td set:html={inline(p.description) || "—"} />
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p class="site-prose">Sem props próprias: aceita os atributos do elemento HTML.</p>
+          )
+        }
+      </section>
+
+      {
+        subs.length > 0 && (
+          <section class="site-section" aria-labelledby="partes">
+            <h2 id="partes">Partes</h2>
+            <ul class="site-utils">
+              {subs.map((s) => (
+                <li>
+                  {s.example ? (
+                    <a href={`${base}componentes/${kebab(s.name)}/`}>
+                      <code>{s.name}</code>
+                    </a>
+                  ) : (
+                    <code>{s.name}</code>
+                  )}
+                  <p set:html={inline(s.description)} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <nav class="site-pager" aria-label="Outros componentes">
+        {
+          prev ? (
+            <a href={`${base}componentes/${kebab(prev.name)}/`} rel="prev">
+              <small>Anterior</small>
+              {prev.name}
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next && (
+            <a href={`${base}componentes/${kebab(next.name)}/`} rel="next">
+              <small>Próximo</small>
+              {next.name}
+            </a>
+          )
+        }
+      </nav>
+    </article>
+
+    <aside class="site-toc" aria-label="Nesta página">
+      <p>Nesta página</p>
+      <ul>
+        {
+          toc.map(([id, label]) => (
+            <li>
+              <a href={`#${id}`}>{label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <p>Mais</p>
+      <ul>
+        <li><a href={story}>Abrir no Storybook</a></li>
+        <li><a href={`https://github.com/juninmd/sonido/blob/main/${c.source}`} rel="noopener">Ver o código-fonte</a></li>
+      </ul>
+    </aside>
+  </div>
+</Base>

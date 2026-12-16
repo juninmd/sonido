@@ -57,10 +57,13 @@ describe("SSR e hidratação dos exemplos", () => {
       const host = document.createElement("div");
       host.innerHTML = html;
       document.body.append(host);
+      let root: ReturnType<typeof hydrateRoot> | undefined;
       await act(async () => {
-        hydrateRoot(host, toElement(code));
+        root = hydrateRoot(host, toElement(code));
       });
       const problems = errors.mock.calls.map((c) => String(c[0]).slice(0, 200));
+      // Desmonta antes de sair: sem isso o React agenda trabalho que roda depois que o jsdom já foi desmontado.
+      act(() => root?.unmount());
       host.remove();
       expect(problems).toEqual([]);
     });

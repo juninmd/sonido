@@ -1,0 +1,52 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
+import "../../../../src/tokens/tokens.css";
+import "../../../../src/base.css";
+import "../../../../src/motion.css";
+import "../../styles/site.css";
+import BlockHost from "../../components/BlockHost.tsx";
+import { type Block, registry } from "../../lib/registry";
+
+export function getStaticPaths() {
+  return registry.blocks.map((b) => ({ params: { name: b.name }, props: { b } }));
+}
+
+const { b } = Astro.props as { b: Block };
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="pt-BR" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style is:inline>
+      @layer sonido.tokens, sonido.base, sonido.components, sonido.motion;
+    </style>
+    <script is:inline>
+      try {
+        var t = localStorage.getItem("sonido-theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+      if (location.search.indexOf("embed") > -1) document.documentElement.dataset.embed = "";
+    </script>
+    <title>{b.title} · Blocos · Sonido</title>
+    <meta name="description" content={b.description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <style>
+      [data-embed] .site-blockbar {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="sn-body">
+    <div class="site-blockbar">
+      <a href={`${base}blocos/`}>← Blocos</a>
+      <strong>{b.title}</strong>
+      <code>{b.add}</code>
+      <a href={`https://github.com/juninmd/sonido/blob/main/blocks/${b.file}`} rel="noopener" style="margin-inline-start:auto">Ver o código</a>
+    </div>
+    <BlockHost client:load name={b.export} />
+  </body>
+</html>

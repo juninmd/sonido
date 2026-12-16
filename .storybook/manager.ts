@@ -5,7 +5,9 @@ addons.setConfig({
   theme: create({
     base: "dark",
     brandTitle: "Sonido",
-    brandUrl: "https://github.com/juninmd/sonido",
+    // A marca leva de volta ao site da documentação (o Storybook é publicado em /sonido/storybook/).
+    brandUrl: "https://juninmd.github.io/sonido/",
+    brandTarget: "_self",
     colorPrimary: "#8aa8f7",
     colorSecondary: "#8aa8f7",
     appBg: "#0c0d10",

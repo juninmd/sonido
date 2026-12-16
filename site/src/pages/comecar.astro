@@ -1,0 +1,126 @@
+---
+import { CodeBlock } from "@sonido/CodeBlock";
+import Base from "../layouts/Base.astro";
+import { registry } from "../lib/registry";
+
+const base = import.meta.env.BASE_URL;
+const vite = `// src/main.tsx
+import { createRoot } from "react-dom/client";
+import { SonidoProvider } from "@juninmd/sonido";
+import "@juninmd/sonido/styles.css";
+import { App } from "./App";
+
+createRoot(document.getElementById("root")!).render(
+  <SonidoProvider locale="pt-BR">
+    <App />
+  </SonidoProvider>,
+);`;
+const next = `// app/layout.tsx
+import "@juninmd/sonido/styles.css";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="pt-BR" data-theme="auto">
+      <body className="sn-body">{children}</body>
+    </html>
+  );
+}`;
+const first = `import { Button, Container, Grid, Section, Stat } from "@juninmd/sonido";
+
+export function Semana() {
+  return (
+    <Container>
+      <Section title="Sua semana" action={<Button>Nova meta</Button>}>
+        <Grid min="200px" max={3}>
+          <Stat label="Horas" value={86} />
+          <Stat label="Lições" value={42} />
+          <Stat label="Sequência" value={12} />
+        </Grid>
+      </Section>
+    </Container>
+  );
+}`;
+const entries = [
+  ["@juninmd/sonido", "Componentes, hooks e utilitários (ESM, tree-shaking)"],
+  ["@juninmd/sonido/styles.css", `Todo o CSS, com os tokens dos ${registry.themes.length} temas`],
+  ["@juninmd/sonido/tokens", "Tokens em JS (color, space, duration…)"],
+  ["@juninmd/sonido/tokens.css", "Só as variáveis --sn-*"],
+  ["@juninmd/sonido/tokens.json", "Tokens no formato W3C DTCG (Figma, Style Dictionary)"],
+  ["@juninmd/sonido/tailwind.css", "@theme do Tailwind v4 apontando para os tokens"],
+  ["@juninmd/sonido/theme", "createTheme, themeToCss, contrastRatio"],
+];
+---
+
+<Base title="Começar" description="Instale o Sonido em um app novo com a CLI ou em um projeto React 19 que já existe.">
+  <header class="site-pagehead">
+    <p class="site-eyebrow">Guia</p>
+    <h1 class="site-h1">Começar</h1>
+    <p class="site-lead">
+      O Sonido precisa de React 19 e de um bundler com ESM (Vite, Next.js, Remix, Rsbuild). A CLI pede Node 20 ou mais novo.
+    </p>
+  </header>
+
+  <ol class="site-steps site-prose" style="max-width: 50rem">
+    <li>
+      <h2>Crie um app novo, ou pule para o passo 2</h2>
+      <p>
+        Sai um app Vite + React + TypeScript com barra lateral responsiva, rotas de exemplo, as telas copiadas para
+        <code>src/blocks</code> e um <code>AGENTS.md</code> com as regras de UI para o seu agente.
+      </p>
+      <CodeBlock client:visible language="bash" copyable code={`npx @juninmd/sonido create meu-app --title "Minha Loja"\ncd meu-app && npm install && npm run dev`} />
+      <p style="margin-top:.75rem">Opções úteis: <code>--theme auto</code>, <code>--theme aurora</code>, <code>--locale en-US</code>.</p>
+    </li>
+    <li>
+      <h2>Instale em um projeto que já existe</h2>
+      <CodeBlock client:visible language="bash" copyable code={registry.install} />
+      <p style="margin-top:.75rem">
+        Ou deixe a CLI preparar provider, estilos, tema e <code>components.json</code>:
+        <code>npx @juninmd/sonido init --theme auto</code>.
+      </p>
+    </li>
+    <li>
+      <h2>Importe o CSS uma vez, na raiz</h2>
+      <p>
+        E coloque <code>class="sn-body"</code> no <code>&lt;body&gt;</code> para herdar fonte, cor e fundo do tema.
+        Com <code>data-theme="auto"</code> no <code>&lt;html&gt;</code>, o tema segue o claro ou escuro do sistema.
+      </p>
+      <CodeBlock client:visible language="tsx" filename="Vite" copyable code={vite} />
+      <div style="margin-top:1rem"><CodeBlock client:visible language="tsx" filename="Next.js (App Router)" copyable code={next} /></div>
+      <p style="margin-top:.75rem">O pacote já sai com <code>"use client"</code>, então funciona direto em Server Components.</p>
+    </li>
+    <li>
+      <h2>Carregue as fontes (opcional)</h2>
+      <p>
+        Os tokens usam Inter no texto e Plus Jakarta Sans nos títulos, com as fontes do sistema como reserva.
+      </p>
+      <CodeBlock client:visible language="bash" copyable code="npm install @fontsource-variable/inter @fontsource-variable/plus-jakarta-sans" />
+    </li>
+    <li>
+      <h2>Monte a primeira tela</h2>
+      <p>
+        Use <code>Container</code>, <code>Section</code>, <code>Stack</code> e <code>Grid</code> no lugar de
+        <code>div</code> com flex e margens à mão: o espaço segue a escala e nada vaza no celular.
+      </p>
+      <CodeBlock client:visible language="tsx" copyable code={first} />
+    </li>
+  </ol>
+
+  <section class="site-section site-prose" aria-labelledby="entradas" style="max-width: 50rem">
+    <h2 id="entradas">Pontos de entrada do pacote</h2>
+    <div class="site-table-wrap">
+      <table class="site-table">
+        <thead><tr><th scope="col">Import</th><th scope="col">O que é</th></tr></thead>
+        <tbody>{entries.map(([i, d]) => <tr><td><code>{i}</code></td><td>{d}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="site-section" aria-labelledby="depois">
+    <h2 id="depois" class="site-h3" style="margin-bottom:1rem">Próximos passos</h2>
+    <ul class="site-cards">
+      <li><a class="site-card" href={`${base}componentes/`}><span class="site-h3">Componentes</span><p>O catálogo com exemplo e props de cada um.</p></a></li>
+      <li><a class="site-card" href={`${base}temas/`}><span class="site-h3">Temas e tokens</span><p>Os 8 temas, tokens e o tema da sua marca.</p></a></li>
+      <li><a class="site-card" href={`${base}blocos/`}><span class="site-h3">Blocos</span><p>Telas inteiras para copiar com a CLI.</p></a></li>
+    </ul>
+  </section>
+</Base>

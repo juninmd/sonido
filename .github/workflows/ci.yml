@@ -35,6 +35,7 @@ jobs:
       - name: Orçamento de tamanho (gzip)
         run: npm run size
       - run: npm run build:docs
+      - run: npm run build:site
 
   visual:
     # Regressão visual dos componentes (Playwright). Roda na imagem oficial do Playwright para que a

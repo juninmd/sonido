@@ -1,0 +1,35 @@
+---
+import Base from "../../layouts/Base.astro";
+import { registry } from "../../lib/registry";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Base title="Blocos" description="Telas inteiras feitas só com componentes do Sonido: painel, checkout com Pix, login, preços e mais. Copie com a CLI.">
+  <header class="site-pagehead">
+    <p class="site-eyebrow">Blocos</p>
+    <h1 class="site-h1">Telas prontas para copiar</h1>
+    <p class="site-lead">
+      Telas inteiras feitas só com componentes do Sonido. Copie com <code>npx @juninmd/sonido add &lt;bloco&gt;</code>: o
+      código vira seu e segue os 8 temas, o idioma e o RTL do <code>SonidoProvider</code>.
+    </p>
+  </header>
+  <ul class="site-cards" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr))">
+    {
+      registry.blocks.map((b) => (
+        <li class="site-block" id={b.name}>
+          <a href={`${base}blocos/${b.name}/`} class="site-blockframe" aria-label={`Abrir ${b.title} em tela cheia`}>
+            <iframe src={`${base}blocos/${b.name}/?embed`} title={`Prévia: ${b.title}`} loading="lazy" tabindex="-1" aria-hidden="true" />
+          </a>
+          <div>
+            <h2 class="site-h3">
+              <a href={`${base}blocos/${b.name}/`} style="color:inherit;text-decoration:none">{b.title}</a>
+            </h2>
+            <p style="margin:.35rem 0 .6rem;color:var(--sn-color-text-dim);font-size:var(--sn-text-sm)">{b.description}</p>
+            <code>{b.add}</code>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

@@ -1,0 +1,63 @@
+---
+import { stats } from "../lib/registry";
+import Logo from "./Logo.astro";
+
+const base = import.meta.env.BASE_URL;
+const cols = [
+  {
+    title: "Documentação",
+    links: [
+      { href: `${base}comecar/`, label: "Começar" },
+      { href: `${base}componentes/`, label: "Componentes" },
+      { href: `${base}blocos/`, label: "Blocos" },
+      { href: `${base}temas/`, label: "Temas e tokens" },
+      { href: `${base}utilitarios/`, label: "Utilitários" },
+    ],
+  },
+  {
+    title: "Ferramentas",
+    links: [
+      { href: `${base}ia/`, label: "IA, MCP e CLI" },
+      { href: `${base}storybook/`, label: "Storybook" },
+      { href: `${base}llms.txt`, label: "llms.txt" },
+      { href: `${base}registry.json`, label: "Registry shadcn" },
+    ],
+  },
+  {
+    title: "Projeto",
+    links: [
+      { href: "https://github.com/juninmd/sonido", label: "GitHub" },
+      { href: "https://www.npmjs.com/package/@juninmd/sonido", label: "npm" },
+      { href: "https://github.com/juninmd/sonido/blob/main/CHANGELOG.md", label: "Novidades" },
+      { href: "https://github.com/juninmd/sonido/issues", label: "Abrir uma issue" },
+    ],
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="site-brand" href={base}>
+        <Logo />
+        <span class="site-brand__name">Sonido</span>
+      </a>
+      <p>Design system React em português, feito para apps que respondem ao toque.</p>
+      <p class="site-footer__meta">v{stats.version} · Licença MIT</p>
+    </div>
+    {
+      cols.map((c) => (
+        <nav class="site-footer__col" aria-label={c.title}>
+          <h2>{c.title}</h2>
+          <ul>
+            {c.links.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+  </div>
+</footer>

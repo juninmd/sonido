@@ -25,10 +25,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:docs
+      # Site (Astro) na raiz e o Storybook em /storybook/.
+      - run: npm run build:site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: storybook-static
+          path: site/dist
   deploy:
     needs: build
     runs-on: ubuntu-latest

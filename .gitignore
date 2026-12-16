@@ -13,3 +13,5 @@ e2e/.app
 e2e/.pack
 e2e/report
 e2e/results
+site/.astro
+site/src/generated

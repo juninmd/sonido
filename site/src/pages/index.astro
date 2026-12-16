@@ -1,0 +1,220 @@
+---
+import { Badge } from "@sonido/Badge";
+import { Button } from "@sonido/Button";
+import { CopyField } from "@sonido/CopyField";
+import { ProgressBar } from "@sonido/ProgressBar";
+import { SonidoIcon } from "@sonido/SonidoIcon";
+import { Terminal } from "@sonido/Terminal";
+import { SONIDO_THEMES } from "@sonido/ThemeSwitcher";
+import HeroShowcase from "../components/HeroShowcase.tsx";
+import Base from "../layouts/Base.astro";
+import { groups, registry, stats } from "../lib/registry";
+
+const base = import.meta.env.BASE_URL;
+const all = groups();
+const icon: Record<string, string> = {
+  Ações: "bolt",
+  Formulários: "edit",
+  Layout: "home",
+  Exibição: "eye",
+  Feedback: "bell",
+  Superfícies: "copy",
+  Navegação: "menu",
+  Dados: "trend",
+  Widgets: "pix",
+  Mídia: "sun",
+  Movimento: "refresh",
+  IA: "spark",
+  Assistente: "user",
+  Temas: "moon",
+};
+const brasil = ["formatBrl", "isValidCpf", "isValidCnpj", "maskBr", "pixPayload", "parseLocaleNumber"]
+  .map((n) => registry.utilities.find((u) => u.name === n))
+  .filter((u) => u !== undefined);
+---
+
+<Base wide>
+  <div class="site-band site-hero">
+    <div>
+      <p class="site-eyebrow">Design system React em português · v{stats.version}</p>
+      <h1 class="site-h1">
+        Interfaces que respondem ao toque. <span class="site-gradient-text">Prontas em português.</span>
+      </h1>
+      <p class="site-lead">
+        {stats.components} componentes com exemplo, {stats.themes} temas com identidade própria, telas prontas para copiar e um
+        catálogo que o seu agente de IA lê. Acessível por padrão, sem dependências além do React.
+      </p>
+      <div class="site-hero__actions">
+        <Button href={`${base}comecar/`} size="lg">Começar agora</Button>
+        <Button href={`${base}componentes/`} variant="secondary" size="lg">Ver os componentes</Button>
+      </div>
+      <div class="site-install">
+        <CopyField client:visible label="Instalar com npm" value={registry.install} />
+      </div>
+    </div>
+    <HeroShowcase client:idle />
+  </div>
+
+  <section class="site-band" aria-label="Em números" style="padding-top: 0">
+    <dl class="site-stats">
+      <div class="site-stat"><dt class="site-sr">Componentes</dt><dd style="margin:0"><strong>{stats.exports}</strong><span>exports de componente</span></dd></div>
+      <div class="site-stat"><dt class="site-sr">Temas</dt><dd style="margin:0"><strong>{stats.themes}</strong><span>temas completos, mais o automático</span></dd></div>
+      <div class="site-stat"><dt class="site-sr">Blocos</dt><dd style="margin:0"><strong>{stats.blocks}</strong><span>telas prontas para copiar</span></dd></div>
+      <div class="site-stat"><dt class="site-sr">Utilitários</dt><dd style="margin:0"><strong>{stats.utilities}</strong><span>hooks e utilitários</span></dd></div>
+      <div class="site-stat"><dt class="site-sr">Dependências</dt><dd style="margin:0"><strong>0</strong><span>dependências além do React</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="site-band" aria-labelledby="t-catalogo">
+    <div class="site-band__head">
+      <p class="site-eyebrow">Catálogo</p>
+      <h2 id="t-catalogo" class="site-h2">Do botão ao checkout com Pix.</h2>
+      <p class="site-lead">
+        Cada componente tem página própria com exemplo funcionando, editor ao vivo e todas as props, tiradas direto do
+        código.
+      </p>
+    </div>
+    <ul class="site-bento">
+      {
+        all.map((g, i) => (
+          <li class:list={["site-reveal", { "site-bento__wide": i < 2 }]}>
+            <a class="site-card" href={`${base}componentes/#${g.slug}`}>
+              <span class="site-card__icon" aria-hidden="true">
+                <SonidoIcon name={(icon[g.name] ?? "spark") as never} />
+              </span>
+              <span class="site-h3">{g.name}</span>
+              <p>{g.blurb}</p>
+              <span class="site-card__meta">
+                <Badge tone="neutral" appearance="count">
+                  {g.items.length}
+                </Badge>
+                {g.items
+                  .slice(0, 3)
+                  .map((c) => c.name)
+                  .join(", ")}
+                …
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="site-band" aria-labelledby="t-temas">
+    <div class="site-band__head">
+      <p class="site-eyebrow">Temas</p>
+      <h2 id="t-temas" class="site-h2">Oito temas, não só claro e escuro.</h2>
+      <p class="site-lead">
+        Cada tema troca paleta, vidro, sombras e as cores dos botões. Aplique no site inteiro com
+        <code>data-theme</code> ou em um pedaço da tela com a classe <code>sn-theme-*</code>. Teste aqui mesmo:
+      </p>
+    </div>
+    <div class="site-themegrid">
+      {
+        SONIDO_THEMES.map((t) => (
+          <div class={`site-themecard site-reveal sn-theme-${t.id}`}>
+            <div class="site-themecard__head">
+              <span class="site-themecard__name">{t.label}</span>
+              <code>{t.id}</code>
+            </div>
+            <div class="site-themecard__preview" aria-hidden="true">
+              <ProgressBar value={0.68} label={`Prévia do tema ${t.label}`} tone="signature" size="sm" />
+              <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+                <Badge tone="accent">Novo</Badge>
+                <Badge tone="success" dot>
+                  Pago
+                </Badge>
+              </div>
+            </div>
+            <button type="button" class="sn-button sn-button--secondary sn-button--sm" data-theme-id={t.id} aria-pressed="false">
+              Usar no site
+            </button>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="site-band site-split" aria-labelledby="t-ia">
+    <div>
+      <p class="site-eyebrow">IA e CLI</p>
+      <h2 id="t-ia" class="site-h2">Seu agente usa a API de verdade.</h2>
+      <p class="site-lead">Agentes erram quando inventam props. O Sonido entrega o catálogo real em vários formatos.</p>
+      <ul class="site-checks">
+        <li><span><strong>Servidor MCP</strong> com busca por intenção, props, tokens, blocos e revisão de UI.</span></li>
+        <li><span><strong>llms.txt</strong> e <strong>registry.json</strong> gerados do código a cada versão.</span></li>
+        <li><span><strong>CLI</strong> que cria um app completo, copia telas e confere a UI com <code>sonido lint</code>.</span></li>
+      </ul>
+      <div class="site-hero__actions">
+        <Button href={`${base}ia/`} variant="secondary">Ver como ligar</Button>
+      </div>
+    </div>
+    <Terminal
+      client:visible
+      label="Terminal"
+      copyable
+      lines={[
+        { text: "npx @juninmd/sonido create meu-app", kind: "command" },
+        { text: "✓ App Vite + React criado com casca responsiva e 7 rotas", kind: "output" },
+        { text: "claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp", kind: "command" },
+        { text: "✓ Servidor MCP pronto: 11 ferramentas", kind: "output" },
+        { text: "npx @juninmd/sonido lint src", kind: "command" },
+        { text: "✓ Nenhum problema de UI encontrado", kind: "output" },
+      ]}
+    />
+  </section>
+
+  <section class="site-band" aria-labelledby="t-blocos">
+    <div class="site-band__head">
+      <p class="site-eyebrow">Blocos</p>
+      <h2 id="t-blocos" class="site-h2">Telas inteiras para começar do meio.</h2>
+      <p class="site-lead">Copie com um comando e o código passa a ser seu.</p>
+    </div>
+    <ul class="site-cards">
+      {
+        registry.blocks.slice(0, 6).map((b) => (
+          <li class="site-reveal">
+            <a class="site-card" href={`${base}blocos/${b.name}/`}>
+              <span class="site-h3">{b.title}</span>
+              <p>{b.description}</p>
+              <span class="site-card__meta">
+                <code>{b.add}</code>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p style="margin-top:1.5rem"><a href={`${base}blocos/`}>Ver os {stats.blocks} blocos</a></p>
+  </section>
+
+  <section class="site-band" aria-labelledby="t-brasil">
+    <div class="site-band__head">
+      <p class="site-eyebrow">Feito no Brasil</p>
+      <h2 id="t-brasil" class="site-h2">CPF, CNPJ, Pix e real, sem mais uma biblioteca.</h2>
+      <p class="site-lead">Máscaras, validação e o BR Code do Pix vêm no pacote, com textos em pt-BR, inglês e espanhol.</p>
+    </div>
+    <ul class="site-utils">
+      {
+        brasil.map((u) => (
+          <li class="site-reveal">
+            <code>{u.name}</code>
+            <p>{u.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="site-band" aria-labelledby="t-cta">
+    <div class="site-cta site-reveal">
+      <h2 id="t-cta" class="site-h2">Pronto para a primeira tela?</h2>
+      <p class="site-lead">Crie um app em um comando ou instale em um projeto que já existe.</p>
+      <div class="site-hero__actions">
+        <Button href={`${base}comecar/`} size="lg">Começar agora</Button>
+        <Button href="https://github.com/juninmd/sonido" variant="ghost" size="lg">Código no GitHub</Button>
+      </div>
+    </div>
+  </section>
+</Base>
