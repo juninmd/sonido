@@ -92,8 +92,10 @@
   }
   .sn-dialog--xl .sn-dialog__panel,
   .sn-dialog--full .sn-dialog__panel {
+    box-sizing: border-box;
     min-height: 100%;
     align-content: start;
+    border: 0;
     border-radius: 0;
   }
 }
