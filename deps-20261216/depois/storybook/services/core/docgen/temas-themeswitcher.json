@@ -1,0 +1,196 @@
+{
+  "components": {
+    "temas-themeswitcher": {
+      "id": "temas-themeswitcher",
+      "path": "./src/stories/ThemeSwitcher.stories.tsx",
+      "name": "ThemeSwitcher",
+      "description": "Troca de tema com \"lavada\" circular a partir do clique (ai-session-monitor), via View Transitions\nquando o navegador tem (senão, uma camada animada). Aplica `data-theme` e chama `onChange`; a lavada some\ncom reduced-motion.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ThemeSwitcher",
+        "exportName": "ThemeSwitcher",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThemeSwitcherProps",
+              "fileName": "src/components/ThemeSwitcher/ThemeSwitcher.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeSwitcherProps",
+                "fileName": "src/components/ThemeSwitcher/ThemeSwitcher.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThemeSwitcherProps",
+              "fileName": "src/components/ThemeSwitcher/ThemeSwitcher.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeSwitcherProps",
+                "fileName": "src/components/ThemeSwitcher/ThemeSwitcher.tsx"
+              }
+            ]
+          },
+          "themes": {
+            "name": "themes",
+            "required": false,
+            "type": {
+              "name": "ThemeOption[]",
+              "element": {
+                "name": "ThemeOption"
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[\n  { id: \"dark\", label: \"Grafite\", swatch: [\"#0f1013\", \"#181a1f\", \"#f3f4f6\"] },\n  { id: \"light\", label: \"Alvorada\", swatch: [\"#f3f4f7\", \"#ffffff\", \"#111318\"] },\n  { id: \"hueco-mundo\", label: \"Hueco Mundo\", swatch: [\"#050506\", \"#ede9e0\", \"#e68582\"] },\n  { id: \"canto\", label: \"Canto\", swatch: [\"#0a0f16\", \"#111827\", \"#62d286\"] },\n  { id: \"canto-claro\", label: \"Orvalho\", swatch: [\"#f1f5f9\", \"#ffffff\", \"#166534\"] },\n  { id: \"dracula\", label: \"Drácula\", swatch: [\"#21222c\", \"#44475a\", \"#bd93f9\"] },\n  { id: \"glass\", label: \"Glass\", swatch: [\"#0b1019\", \"#2d3c57\", \"#409cff\"] },\n  { id: \"aurora\", label: \"Aurora\", swatch: [\"#0b091c\", \"#38307a\", \"#ff9be4\"] },\n]"
+            },
+            "parent": {
+              "name": "ThemeSwitcherProps",
+              "fileName": "src/components/ThemeSwitcher/ThemeSwitcher.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeSwitcherProps",
+                "fileName": "src/components/ThemeSwitcher/ThemeSwitcher.tsx"
+              }
+            ]
+          },
+          "target": {
+            "name": "target",
+            "required": false,
+            "type": {
+              "name": "() => HTMLElement"
+            },
+            "description": "Onde aplicar `data-theme`. Padrão: `<html>`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThemeSwitcherProps",
+              "fileName": "src/components/ThemeSwitcher/ThemeSwitcher.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeSwitcherProps",
+                "fileName": "src/components/ThemeSwitcher/ThemeSwitcher.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThemeSwitcherProps",
+              "fileName": "src/components/ThemeSwitcher/ThemeSwitcher.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeSwitcherProps",
+                "fileName": "src/components/ThemeSwitcher/ThemeSwitcher.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "themes": {
+          "name": "themes",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "ThemeOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ThemeOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeOption[]"
+            },
+            "defaultValue": {
+              "summary": "array",
+              "detail": "[\n  {\n    id: 'dark',\n    label: 'Grafite',\n    swatch: [\n      '#0f1013',\n      '#181a1f',\n      '#f3f4f6'\n    ]\n  },\n  {\n    id: 'light',\n    label: 'Alvorada',\n    swatch: [\n      '#f3f4f7',\n      '#ffffff',\n      '#111318'\n    ]\n  },\n  {\n    id: 'hueco-mundo',\n    label: 'Hueco Mundo',\n    swatch: [\n      '#050506',\n      '#ede9e0',\n      '#e68582'\n    ]\n  },\n  {\n    id: 'canto',\n    label: 'Canto',\n    swatch: [\n      '#0a0f16',\n      '#111827',\n      '#62d286'\n    ]\n  },\n  {\n    id: 'canto-claro',\n    label: 'Orvalho',\n    swatch: [\n      '#f1f5f9',\n      '#ffffff',\n      '#166534'\n    ]\n  },\n  {\n    id: 'dracula',\n    label: 'Drácula',\n    swatch: [\n      '#21222c',\n      '#44475a',\n      '#bd93f9'\n    ]\n  },\n  {\n    id: 'glass',\n    label: 'Glass',\n    swatch: [\n      '#0b1019',\n      '#2d3c57',\n      '#409cff'\n    ]\n  },\n  {\n    id: 'aurora',\n    label: 'Aurora',\n    swatch: [\n      '#0b091c',\n      '#38307a',\n      '#ff9be4'\n    ]\n  }\n]"
+            }
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "Onde aplicar `data-theme`. Padrão: `<html>`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => HTMLElement"
+          },
+          "table": {
+            "type": {
+              "summary": "() => HTMLElement"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

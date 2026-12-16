@@ -1,0 +1,242 @@
+{
+  "components": {
+    "feedback-emptystate": {
+      "id": "feedback-emptystate",
+      "path": "./src/stories/EmptyState.stories.tsx",
+      "name": "EmptyState",
+      "description": "Estado vazio ou de erro recuperável, com ação opcional.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EmptyState",
+        "exportName": "EmptyState",
+        "filePath": "src/index.ts",
+        "props": {
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmptyStateProps",
+              "fileName": "src/components/EmptyState/EmptyState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStateProps",
+                "fileName": "src/components/EmptyState/EmptyState.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmptyStateProps",
+              "fileName": "src/components/EmptyState/EmptyState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStateProps",
+                "fileName": "src/components/EmptyState/EmptyState.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmptyStateProps",
+              "fileName": "src/components/EmptyState/EmptyState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStateProps",
+                "fileName": "src/components/EmptyState/EmptyState.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ação principal, ex.: `<Button>Tentar de novo</Button>`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmptyStateProps",
+              "fileName": "src/components/EmptyState/EmptyState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStateProps",
+                "fileName": "src/components/EmptyState/EmptyState.tsx"
+              }
+            ]
+          },
+          "titleAs": {
+            "name": "titleAs",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"p\" | \"h1\" | \"h2\" | \"h3\"",
+              "value": [
+                {
+                  "value": "\"p\""
+                },
+                {
+                  "value": "\"h1\""
+                },
+                {
+                  "value": "\"h2\""
+                },
+                {
+                  "value": "\"h3\""
+                }
+              ]
+            },
+            "description": "Elemento do título; use um heading quando o estado vazio ocupa a página ou seção.",
+            "defaultValue": {
+              "value": "\"p\""
+            },
+            "parent": {
+              "name": "EmptyStateProps",
+              "fileName": "src/components/EmptyState/EmptyState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStateProps",
+                "fileName": "src/components/EmptyState/EmptyState.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmptyStateProps",
+              "fileName": "src/components/EmptyState/EmptyState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStateProps",
+                "fileName": "src/components/EmptyState/EmptyState.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "icon": {
+          "name": "icon",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "Ação principal, ex.: `<Button>Tentar de novo</Button>`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "titleAs": {
+          "name": "titleAs",
+          "description": "Elemento do título; use um heading quando o estado vazio ocupa a página ou seção.",
+          "type": {
+            "required": false,
+            "raw": "\"p\" | \"h1\" | \"h2\" | \"h3\"",
+            "name": "enum",
+            "value": [
+              "p",
+              "h1",
+              "h2",
+              "h3"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"p\" | \"h1\" | \"h2\" | \"h3\""
+            },
+            "defaultValue": {
+              "summary": "\"p\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

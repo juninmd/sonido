@@ -1,0 +1,21 @@
+{
+  "components": {
+    "exibição-terminal": {
+      "id": "exibição-terminal",
+      "name": "Terminal",
+      "path": "./src/stories/Terminal.stories.tsx",
+      "import": "import { LiveExample, Terminal } from '@juninmd/sonido';",
+      "stories": {
+        "exibição-terminal--exemplo": {
+          "id": "exibição-terminal--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

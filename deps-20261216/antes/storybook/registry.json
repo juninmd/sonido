@@ -1,0 +1,4389 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "sonido",
+  "homepage": "https://juninmd.github.io/sonido",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "accordion",
+      "type": "registry:block",
+      "title": "Accordion",
+      "description": "Seções expansíveis com altura animada (grid 0fr → 1fr).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/accordion-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "action-bar",
+      "type": "registry:block",
+      "title": "ActionBar",
+      "description": "Barra flutuante de ações em lote, presa ao pé da área enquanto há seleção.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/action-bar-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "action-menu",
+      "type": "registry:block",
+      "title": "ActionMenu",
+      "description": "Botão redondo de criar que abre as ações possíveis. Teclado e foco vêm do menu do Sonido.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/action-menu-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "activity-calendar",
+      "type": "registry:block",
+      "title": "ActivityCalendar",
+      "description": "Um ano em dias (CalendarHeatmap do franca-segura): 53 semanas em colunas, sete dias em linhas.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/activity-calendar-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "activity-card",
+      "type": "registry:block",
+      "title": "ActivityCard",
+      "description": "Atividade em andamento (chamada, timer, música, rota, entrega) num card do Sonido.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/activity-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "agenda-rail",
+      "type": "registry:block",
+      "title": "AgendaRail",
+      "description": "Linha do dia do canto-widget: reuniões, tarefas com horário e janelas livres num trilho,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/agenda-rail-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "alert",
+      "type": "registry:block",
+      "title": "Alert",
+      "description": "Mensagem em linha. `danger` usa `role=\"alert\"`; os demais, `role=\"status\"`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/alert-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "alert-card",
+      "type": "registry:block",
+      "title": "AlertCard",
+      "description": "Notificação viva do canto-widget: cada tipo chega de um jeito (cai, treme, rajada, sobe, geada, névoa, brilho)",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/alert-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "alert-dialog",
+      "type": "registry:block",
+      "title": "AlertDialog",
+      "description": "Diálogo de confirmação sobre `<dialog>` nativo, para ações destrutivas ou irreversíveis.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/alert-dialog-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ambient-backdrop",
+      "type": "registry:block",
+      "title": "AmbientBackdrop",
+      "description": "Fundo atmosférico com duas manchas de cor desfocadas e vinheta (games-gallery + nerd-watch).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/ambient-backdrop-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "annotated-text",
+      "type": "registry:block",
+      "title": "AnnotatedText",
+      "description": "Texto com palavras interativas (InteractiveText do pobre-lingo): cada token com `id` abre um",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/annotated-text-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "app-header",
+      "type": "registry:block",
+      "title": "AppHeader",
+      "description": "Barra superior responsiva de uma linha: marca, links, busca e ações. Usa container query, então",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/app-header-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "approval-card",
+      "type": "registry:block",
+      "title": "ApprovalCard",
+      "description": "Pedido de permissão de um assistente de IA antes de executar uma ação.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/approval-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "area-chart",
+      "type": "registry:block",
+      "title": "AreaChart",
+      "description": "AreaChart com estados de carregando, erro e vazio (mesmo contrato do BarChart).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/area-chart-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "artwork",
+      "type": "registry:block",
+      "title": "Artwork",
+      "description": "Arte (capa, pôster) com fade-in e placeholder em gradiente de cor estável derivada do título (nerd-watch + games-gallery).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/artwork-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ascii-field",
+      "type": "registry:block",
+      "title": "AsciiField",
+      "description": "Fundo de caracteres em canvas, na cor do texto do tema. Use dentro de um pai posicionado.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/ascii-field-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "aspect-ratio",
+      "type": "registry:block",
+      "title": "AspectRatio",
+      "description": "Caixa com proporção fixa. Os filhos diretos ocupam a caixa inteira (ex.: `<img>`, `<video>`).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/aspect-ratio-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "audio-clip-player",
+      "type": "registry:block",
+      "title": "AudioClipPlayer",
+      "description": "Player de um trecho curto (SentenceAudioPlayer do pobre-lingo): áudio nativo com controles e",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/audio-clip-player-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "avatar",
+      "type": "registry:block",
+      "title": "Avatar",
+      "description": "Foto ou iniciais com cor estável derivada do nome.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/avatar-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "badge",
+      "type": "registry:block",
+      "title": "Badge",
+      "description": "Pílula para status, contagem e categoria.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/badge-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "bar-chart",
+      "type": "registry:block",
+      "title": "BarChart",
+      "description": "Gráfico de barras só com CSS (nerd-watch): texto nítido, marcas focáveis e tabela para leitores de tela.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/bar-chart-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "battery-meter",
+      "type": "registry:block",
+      "title": "BatteryMeter",
+      "description": "Bateria com cor por nível: verde, âmbar abaixo de 50% e vermelho (piscando) abaixo de `low`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/battery-meter-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "bento",
+      "type": "registry:block",
+      "title": "Bento",
+      "description": "Grade bento (BentoGrid do mika). Itens podem ocupar 2 colunas com `.sn-bento__wide`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/bento-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "black-hole",
+      "type": "registry:block",
+      "title": "BlackHole",
+      "description": "Buraco negro em canvas (faxina): partículas caem em espiral enquanto algo é apagado e o total",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/black-hole-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "border-beam",
+      "type": "registry:block",
+      "title": "BorderBeam",
+      "description": "Um feixe de luz percorre a borda: marca o item que está em andamento ou merece atenção.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/border-beam-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "bottom-nav",
+      "type": "registry:block",
+      "title": "BottomNav",
+      "description": "Navegação de rodapé para telas pequenas: de três a cinco destinos, ao alcance do polegar.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/bottom-nav-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "brand-reveal",
+      "type": "registry:block",
+      "title": "BrandReveal",
+      "description": "Abertura de marca: uma bolha de vidro incha, vira ladrilho e revela a marca.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/brand-reveal-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "breadcrumb",
+      "type": "registry:block",
+      "title": "Breadcrumb",
+      "description": "Trilha de navegação. O último item é a página atual.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/breadcrumb-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button",
+      "type": "registry:block",
+      "title": "Button",
+      "description": "Botão base do Sonido. Para ícone sozinho, use `size=\"icon\"` e `aria-label`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/button-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button-group",
+      "type": "registry:block",
+      "title": "ButtonGroup",
+      "description": "Grupo de botões. Partes: `ButtonGroup.Separator` e `ButtonGroup.Text` (também exportadas como `ButtonGroupSeparator` e `ButtonGroupText`).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/button-group-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "calendar",
+      "type": "registry:block",
+      "title": "Calendar",
+      "description": "Calendário mensal acessível: setas, Home/End e PageUp/PageDown navegam.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/calendar-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "call-card",
+      "type": "registry:block",
+      "title": "CallCard",
+      "description": "Chamada recebida (recusar e atender) ou aviso de que alguém entrou na call.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/call-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "candlestick-chart",
+      "type": "registry:block",
+      "title": "CandlestickChart",
+      "description": "Abertura, máxima, mínima e fechamento por período. Alta é vazada e baixa é cheia,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/candlestick-chart-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "captions",
+      "type": "registry:block",
+      "title": "Captions",
+      "description": "Faixa de legenda sobre o vídeo (player-captions-view do nerd-watch). Mostra uma fala por vez e,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/captions-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "card",
+      "type": "registry:block",
+      "title": "Card",
+      "description": "Contêiner de conteúdo, montado em partes: `Card.Media`, `Card.Header`, `Card.Title`, `Card.Description`,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "card-stack",
+      "type": "registry:block",
+      "title": "CardStack",
+      "description": "Pilha de cartões: arraste para a direita para salvar, para a esquerda para pular.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/card-stack-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "carousel",
+      "type": "registry:block",
+      "title": "Carousel",
+      "description": "Faixa horizontal com scroll-snap e setas que rolam uma página (nerd-watch).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/carousel-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "case3-d",
+      "type": "registry:block",
+      "title": "Case3D",
+      "description": "Caixa 3D em CSS (capa de jogo, disco, livro) com capa, contracapa e lombada.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/case3-d-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "change-summary",
+      "type": "registry:block",
+      "title": "ChangeSummary",
+      "description": "Resumo do que mudou desde a última vez: uma métrica por linha, com a tendência em palavra e cor.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/change-summary-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "checkbox",
+      "type": "registry:block",
+      "title": "Checkbox",
+      "description": "Caixa de seleção com traço animado. Use quando a escolha precisa de \"Salvar\".",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/checkbox-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "citation",
+      "type": "registry:block",
+      "title": "Citation",
+      "description": "Marca de fonte dentro de uma resposta: abre o trecho e o link no próprio lugar.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/citation-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "code-block",
+      "type": "registry:block",
+      "title": "CodeBlock",
+      "description": "Bloco de código para ler e copiar: cabeçalho com nome, números, linhas marcadas e cor própria por linguagem.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/code-block-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "collapsible",
+      "type": "registry:block",
+      "title": "Collapsible",
+      "description": "Partes: `Collapsible.Trigger` e `Collapsible.Content` (também exportadas como `CollapsibleTrigger` e `CollapsibleContent`).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/collapsible-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "color-picker",
+      "type": "registry:block",
+      "title": "ColorPicker",
+      "description": "Botão com amostra que abre o cartão de cor (`ColorPickerPanel`) num `Popover`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/color-picker-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "column-toggle",
+      "type": "registry:block",
+      "title": "ColumnToggle",
+      "description": "Botão \"Colunas\" para escolher o que a tabela mostra. A última coluna visível não pode ser escondida.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/column-toggle-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "combobox",
+      "type": "registry:block",
+      "title": "Combobox",
+      "description": "Campo com sugestões (padrão combobox ARIA 1.2): digite para filtrar, setas para navegar, Enter escolhe.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/combobox-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "command-palette",
+      "type": "registry:block",
+      "title": "CommandPalette",
+      "description": "Paleta de comandos (Ctrl+K): busca sem acento ou filtro próprio, itens dinâmicos, limite, grupos, ↑↓ e Enter.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/command-palette-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "comment-thread",
+      "type": "registry:block",
+      "title": "CommentThread",
+      "description": "Um comentário com respostas: autor, hora, menções destacadas, status dobrável do assistente e respostas novas.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/comment-thread-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "compare",
+      "type": "registry:block",
+      "title": "Compare",
+      "description": "Antes e depois com divisor arrastável. Por baixo é um `input range`, então teclado e toque já funcionam.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/compare-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "confirm-button",
+      "type": "registry:block",
+      "title": "ConfirmButton",
+      "description": "Ação destrutiva em dois passos, inline (canto-widget).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/confirm-button-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "container",
+      "type": "registry:block",
+      "title": "Container",
+      "description": "Centraliza o conteúdo da página com largura máxima e margem lateral. Uma por região da página.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/container-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "context-menu",
+      "type": "registry:block",
+      "title": "ContextMenu",
+      "description": "Menu de contexto acessível: mesmas peças do DropdownMenu, Esc e Tab fecham e devolvem o foco ao elemento anterior.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/context-menu-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "context-meter",
+      "type": "registry:block",
+      "title": "ContextMeter",
+      "description": "Quanto da janela de contexto do modelo está ocupado, e por quê.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/context-meter-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "conversation",
+      "type": "registry:block",
+      "title": "Conversation",
+      "description": "Área de chat que acompanha a resposta enquanto a pessoa está no fim e para de puxar quando ela sobe.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/conversation-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "copy-field",
+      "type": "registry:block",
+      "title": "CopyField",
+      "description": "Campo só de leitura com botão de copiar: o valor quebra em várias linhas (links longos não",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/copy-field-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "countdown",
+      "type": "registry:block",
+      "title": "Countdown",
+      "description": "Contagem regressiva em dias, horas, minutos e segundos para lançamentos e prazos de oferta.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/countdown-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "count-up",
+      "type": "registry:block",
+      "title": "CountUp",
+      "description": "Número que anima até o valor (rAF, easeOutExpo). Instantâneo com reduced-motion.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/count-up-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "cover-flow",
+      "type": "registry:block",
+      "title": "CoverFlow",
+      "description": "Carrossel em perspectiva: o item do meio fica de frente e os vizinhos inclinados. Setas, teclado e arrasto.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/cover-flow-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "cursor-trail",
+      "type": "registry:block",
+      "title": "CursorTrail",
+      "description": "Efeito decorativo que acompanha o mouse dentro do pai posicionado. Não esconde o cursor do sistema,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/cursor-trail-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "data-state",
+      "type": "registry:block",
+      "title": "DataState",
+      "description": "Os quatro estados de uma região de dados (carregando, erro, vazio e pronto) com o mesmo desenho",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/data-state-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "DataTable",
+      "description": "Tabela com ordenação por coluna (`aria-sort`) e cabeçalho fixo opcional (`stickyHeader`).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/data-table-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "date-input",
+      "type": "registry:block",
+      "title": "DateInput",
+      "description": "Data digitada em três campos, na ordem do idioma. Melhor que calendário para datas conhecidas, como nascimento.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/date-input-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "date-picker",
+      "type": "registry:block",
+      "title": "DatePicker",
+      "description": "Campo de data: abre um `Calendar` num `Popover`. Fecha ao escolher, com Esc ou clique fora.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/date-picker-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "date-range-picker",
+      "type": "registry:block",
+      "title": "DateRangePicker",
+      "description": "Campo de período: abre um `Calendar` em modo intervalo num `Popover`, com atalhos. Fecha ao completar o intervalo.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/date-range-picker-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "decision-inbox",
+      "type": "registry:block",
+      "title": "DecisionInbox",
+      "description": "Decisões abertas com duas respostas rápidas cada; ao responder, a linha confirma e dobra.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/decision-inbox-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "device-frame",
+      "type": "registry:block",
+      "title": "DeviceFrame",
+      "description": "Moldura de notebook ou celular em CSS puro, para documentação, landing e blocos. Segue o tema.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/device-frame-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dialog",
+      "type": "registry:block",
+      "title": "Dialog",
+      "description": "Diálogo sobre `<dialog>` nativo: foco preso, Esc e clique no fundo fecham.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/dialog-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "directions-card",
+      "type": "registry:block",
+      "title": "DirectionsCard",
+      "description": "Navegação passo a passo: seta da manobra, distância, rua e chegada.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/directions-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dock",
+      "type": "registry:block",
+      "title": "Dock",
+      "description": "Dock flutuante que amplia sob o ponteiro, estilo macOS (games-gallery).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/dock-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "donut-chart",
+      "type": "registry:block",
+      "title": "DonutChart",
+      "description": "DonutChart com estados de carregando, erro e vazio (mesmo contrato do BarChart).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/donut-chart-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "drawer",
+      "type": "registry:block",
+      "title": "Drawer",
+      "description": "Gaveta que sobe da base da tela, com alça e pontos de parada (`snapPoints`).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/drawer-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dropdown-menu",
+      "type": "registry:block",
+      "title": "DropdownMenu",
+      "description": "Menu suspenso (WAI-ARIA menu button): setas, Home/End, Esc devolve o foco ao gatilho,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/dropdown-menu-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "drop-overlay",
+      "type": "registry:block",
+      "title": "DropOverlay",
+      "description": "Camada de \"solte aqui\" na janela inteira, para importar arrastando arquivos de qualquer lugar.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/drop-overlay-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "duel",
+      "type": "registry:block",
+      "title": "Duel",
+      "description": "Placar de duelo (treta-aovivo / eleicoes-radar): VS, coroa que cai e balança no líder, anel dourado que brilha.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/duel-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "email-draft",
+      "type": "registry:block",
+      "title": "EmailDraft",
+      "description": "Rascunho de e-mail escrito pelo agente, para revisar: destinatário, tom, edição inline, anexo e enviar ou descartar com desfazer.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/email-draft-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "emoji-burst",
+      "type": "registry:block",
+      "title": "EmojiBurst",
+      "description": "Área que solta emojis e um anel de onda no ponto do toque (EmojiReaction do mika). Máx. 12 rajadas vivas.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/emoji-burst-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "emoji-picker",
+      "type": "registry:block",
+      "title": "EmojiPicker",
+      "description": "Grade de emojis com busca por nome, sem acento nem biblioteca.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/emoji-picker-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "empty-state",
+      "type": "registry:block",
+      "title": "EmptyState",
+      "description": "Estado vazio ou de erro recuperável, com ação opcional.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/empty-state-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "event-calendar",
+      "type": "registry:block",
+      "title": "EventCalendar",
+      "description": "Mês com os compromissos marcados; o dia escolhido lista os seus logo abaixo.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/event-calendar-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "expand-gallery",
+      "type": "registry:block",
+      "title": "ExpandGallery",
+      "description": "Painéis lado a lado em que o escolhido se abre. No celular empilha na vertical.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/expand-gallery-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "facet-list",
+      "type": "registry:block",
+      "title": "FacetList",
+      "description": "Filtro de escolha única com miniatura e contagem por linha; ganha busca (sem acento) quando a lista é longa (games-gallery).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/facet-list-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "field",
+      "type": "registry:block",
+      "title": "Field",
+      "description": "Campo de formulário montado em partes: `Field.Label`, `Field.Group`, `Field.Description` e `Field.Error`",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/field-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "fieldset",
+      "type": "registry:block",
+      "title": "Fieldset",
+      "description": "Agrupa campos relacionados (endereço, preferências) com legenda. `disabled` desliga todos de uma vez.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/fieldset-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "file-upload",
+      "type": "registry:block",
+      "title": "FileUpload",
+      "description": "Área de soltar arquivos sobre um `<input type=\"file\">` nativo: teclado, leitor de tela e celular funcionam.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/file-upload-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "filter-chips",
+      "type": "registry:block",
+      "title": "FilterChips",
+      "description": "Grupo de filtros com `aria-pressed`. No modo simples, clicar no ativo desliga o filtro;",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/filter-chips-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "filter-menu",
+      "type": "registry:block",
+      "title": "FilterMenu",
+      "description": "Painel de filtros por grupo: grupos recolhíveis, chips removíveis das escolhas e navegação por setas em um foco só.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/filter-menu-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "flip-card",
+      "type": "registry:block",
+      "title": "FlipCard",
+      "description": "Cartão de duas faces que vira por botão. A face escondida sai do foco e do leitor de tela.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/flip-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "floating-header",
+      "type": "registry:block",
+      "title": "FloatingHeader",
+      "description": "Cabeçalho em pílula de vidro que flutua sobre o conteúdo. Usa container query:",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/floating-header-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "force-graph",
+      "type": "registry:block",
+      "title": "ForceGraph",
+      "description": "Grafo de força em canvas, sem dependências: nós se repelem, arestas puxam conforme o peso.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/force-graph-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "form",
+      "type": "registry:block",
+      "title": "Form",
+      "description": "Formulário ligado ao `useForm`: `Form.Field`, `Form.Message` e `Form.Submit`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/form-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "funnel-chart",
+      "type": "registry:block",
+      "title": "FunnelChart",
+      "description": "Funil de conversão: cada barra é proporcional à primeira etapa e mostra quanto sobrou da anterior.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/funnel-chart-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "gantt-chart",
+      "type": "registry:block",
+      "title": "GanttChart",
+      "description": "Cronograma: uma linha por tarefa, datas escritas e barra do início ao fim. É uma tabela, então o leitor de tela lê as datas.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/gantt-chart-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "gauge",
+      "type": "registry:block",
+      "title": "Gauge",
+      "description": "Medidor em meia-lua para um valor dentro de um intervalo: uso de disco, cota, pontuação.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/gauge-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "globe",
+      "type": "registry:block",
+      "title": "Globe",
+      "description": "Globo de pontos com marcadores e arcos. Gira arrastando, com as setas ou escolhendo um marcador.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/globe-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "grid",
+      "type": "registry:block",
+      "title": "Grid",
+      "description": "Grade responsiva sem media query: colunas com largura mínima que se reorganizam de 320px a telas largas.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/grid-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "grid-background",
+      "type": "registry:block",
+      "title": "GridBackground",
+      "description": "Fundo de grade fina para seções e heróis; use dentro de um pai posicionado.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/grid-background-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "grouped-bar-chart",
+      "type": "registry:block",
+      "title": "GroupedBarChart",
+      "description": "GroupedBarChart com estados de carregando, erro e vazio (mesmo contrato do BarChart).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/grouped-bar-chart-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "heatmap",
+      "type": "registry:block",
+      "title": "Heatmap",
+      "description": "Mapa de calor em cinco faixas de uma matiz, com entrada escalonada (franca-segura + canto-heat).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/heatmap-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hero",
+      "type": "registry:block",
+      "title": "Hero",
+      "description": "Destaque de página com título que sobe palavra por palavra (games-gallery).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/hero-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hold-button",
+      "type": "registry:block",
+      "title": "HoldButton",
+      "description": "Confirma segurando o botão: soltar antes cancela. Funciona com toque, mouse, Espaço e Enter.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/hold-button-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hourly-forecast",
+      "type": "registry:block",
+      "title": "HourlyForecast",
+      "description": "Linha de previsão por hora com ícones animados. A primeira coluna fica destacada.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/hourly-forecast-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hover-card",
+      "type": "registry:block",
+      "title": "HoverCard",
+      "description": "Cartão de pré-visualização: `HoverCard.Trigger` e `HoverCard.Content`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/hover-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "image-cropper",
+      "type": "registry:block",
+      "title": "ImageCropper",
+      "description": "Recorte quadrado para foto de perfil: arraste ou use as setas para mover e o controle para aproximar.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/image-cropper-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input-group",
+      "type": "registry:block",
+      "title": "InputGroup",
+      "description": "Campo com elementos colados, montado em partes: `InputGroup.Addon`, `InputGroup.Input`,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/input-group-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input-otp",
+      "type": "registry:block",
+      "title": "InputOTP",
+      "description": "Código OTP montado em partes: `InputOTP.Group`, `InputOTP.Slot` e `InputOTP.Separator`",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/input-otp-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "item",
+      "type": "registry:block",
+      "title": "Item",
+      "description": "Linha de lista: `Item.Media`, `Item.Content`, `Item.Title`, `Item.Description`, `Item.Actions` e `Item.Group`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/item-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "json-viewer",
+      "type": "registry:block",
+      "title": "JsonViewer",
+      "description": "Árvore recolhível de um JSON, com `<details>` nativo: teclado e leitor de tela de graça.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/json-viewer-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "kanban",
+      "type": "registry:block",
+      "title": "Kanban",
+      "description": "Quadro de tarefas em colunas. Arraste o cartão ou use \"Mover para\", que funciona no teclado e no toque.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/kanban-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "kbd",
+      "type": "registry:block",
+      "title": "Kbd",
+      "description": "Tecla de atalho. Ex.: `<Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/kbd-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "key-value-list",
+      "type": "registry:block",
+      "title": "KeyValueList",
+      "description": "Lista de pares rótulo/valor (InfoRow do mika): duas colunas no desktop e empilhada no celular.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/key-value-list-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "label",
+      "type": "registry:block",
+      "title": "Label",
+      "description": "Rótulo de campo. Ligue ao controle com `htmlFor` (ou envolva o controle).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/label-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "legend",
+      "type": "registry:block",
+      "title": "Legend",
+      "description": "Legenda de gráfico: amostra de cor + rótulo, na ordem das séries.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/legend-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "lens",
+      "type": "registry:block",
+      "title": "Lens",
+      "description": "Lupa arrastável com aro de vidro, para gráficos densos e mapas. Setas movem, Shift acelera, + e − mudam o zoom.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/lens-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "lightbox",
+      "type": "registry:block",
+      "title": "Lightbox",
+      "description": "Visualizador em tela cheia: ← → e deslize para navegar, Esc fecha só ele (não o diálogo por baixo).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/lightbox-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "like-button",
+      "type": "registry:block",
+      "title": "LikeButton",
+      "description": "Coração que enche e solta faíscas ao curtir, com contador.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/like-button-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "liquid-glass",
+      "type": "registry:block",
+      "title": "LiquidGlass",
+      "description": "Vidro que curva o fundo nas bordas, como uma lente. A refração só existe no Chromium; nos outros",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/liquid-glass-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "live-badge",
+      "type": "registry:block",
+      "title": "LiveBadge",
+      "description": "Selo \"AO VIVO\" com o ponto de tally (treta-aovivo / eleicoes-radar).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/live-badge-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "loader",
+      "type": "registry:block",
+      "title": "Loader",
+      "description": "Indicador de espera com mais presença que o `Spinner`. Com movimento reduzido, fica parado.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/loader-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "logo-marquee",
+      "type": "registry:block",
+      "title": "LogoMarquee",
+      "description": "Faixa infinita de logos: loop sem emenda, pausa no hover e no foco, linha estática com movimento reduzido.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/logo-marquee-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "lyrics",
+      "type": "registry:block",
+      "title": "Lyrics",
+      "description": "Letra sincronizada (LyricsPanel do ytm-desktop): a linha ativa fica centralizada e clicável.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/lyrics-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "magnetic",
+      "type": "registry:block",
+      "title": "Magnetic",
+      "description": "Puxa o conteúdo de leve na direção do mouse. Envolva um único botão de destaque.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/magnetic-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "markdown",
+      "type": "registry:block",
+      "title": "Markdown",
+      "description": "Mostra Markdown como elementos React: nada de HTML cru, então texto de terceiros não injeta script.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/markdown-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "markdown-editor",
+      "type": "registry:block",
+      "title": "MarkdownEditor",
+      "description": "Editor de texto com formatação em Markdown: barra de ferramentas, atalhos Ctrl+B e Ctrl+I e prévia.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/markdown-editor-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "marquee",
+      "type": "registry:block",
+      "title": "Marquee",
+      "description": "Faixa infinita de qualquer conteúdo, horizontal ou vertical. Vira lista estática com movimento reduzido.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/marquee-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "masked-field",
+      "type": "registry:block",
+      "title": "MaskedField",
+      "description": "Campo com máscara brasileira (CPF, CNPJ, CEP, telefone) e validação ao sair do campo.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/masked-field-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "media-controls",
+      "type": "registry:block",
+      "title": "MediaControls",
+      "description": "Controle de reprodução de áudio ou vídeo (PlayerBar do ytm-desktop). O estado vive no app:",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/media-controls-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "media-shelf",
+      "type": "registry:block",
+      "title": "MediaShelf",
+      "description": "Prateleira de mídia: o `Carousel` com os quatro estados de uma região de dados (carregando,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/media-shelf-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "menu",
+      "type": "registry:block",
+      "title": "Menu",
+      "description": "Menu suspenso (padrão WAI-ARIA menu button): setas, Home/End, Esc e clique fora fecham.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/menu-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "menubar",
+      "type": "registry:block",
+      "title": "Menubar",
+      "description": "Barra de menus: `Menubar.Menu` com `Menubar.Trigger`, `Menubar.Content`, `Menubar.Item`,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/menubar-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "message-actions",
+      "type": "registry:block",
+      "title": "MessageActions",
+      "description": "Barra silenciosa sob a resposta do assistente: copiar, gerar de novo, avaliar, ouvir e trocar de versão.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/message-actions-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "message-queue",
+      "type": "registry:block",
+      "title": "MessageQueue",
+      "description": "Fila do que a pessoa escreveu enquanto o assistente ainda respondia.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/message-queue-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "meter-card",
+      "type": "registry:block",
+      "title": "MeterCard",
+      "description": "Cartão de consumo/cota (ai-session-monitor): anel, barras por janela, selo de renovação e alerta pulsante.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/meter-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "motion",
+      "type": "registry:block",
+      "title": "Motion",
+      "description": "Atalho para as classes `sn-m-*` de motion.css. Troque a `key` para tocar de novo.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/motion-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "navigation-menu",
+      "type": "registry:block",
+      "title": "NavigationMenu",
+      "description": "Navegação com painéis: `NavigationMenu.List`, `Item`, `Trigger`, `Content` e `Link`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/navigation-menu-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "nav-rail",
+      "type": "registry:block",
+      "title": "NavRail",
+      "description": "Menu lateral agrupado por intenção, com indicador em gradiente (nerd-watch).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/nav-rail-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "number-input",
+      "type": "registry:block",
+      "title": "NumberInput",
+      "description": "Campo numérico com − e + (spinbutton ARIA): setas, PageUp/PageDown e Home/End. Entende vírgula decimal.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/number-input-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "odometer",
+      "type": "registry:block",
+      "title": "Odometer",
+      "description": "Odômetro do eleicoes-radar: cada dígito é uma coluna 0–9 que rola até o valor novo.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/odometer-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "omni-search",
+      "type": "registry:block",
+      "title": "OmniSearch",
+      "description": "Busca principal: filtros viram chips removíveis, Backspace no vazio desfaz o último, \"/\" foca e há sugestões rápidas.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/omni-search-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "page-header",
+      "type": "registry:block",
+      "title": "PageHeader",
+      "description": "Cabeçalho canônico de página (PageHero do mika): ícone, pílulas, título, ações e números.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/page-header-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pagination",
+      "type": "registry:block",
+      "title": "Pagination",
+      "description": "Paginação acessível com anterior/próxima e página atual em `aria-current`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/pagination-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "password-field",
+      "type": "registry:block",
+      "title": "PasswordField",
+      "description": "Senha com botão de mostrar e, no cadastro, medidor de força com os requisitos marcados ao digitar.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/password-field-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pin-pad",
+      "type": "registry:block",
+      "title": "PinPad",
+      "description": "Teclado numérico na tela para PIN em caixa, quiosque e ponto. Também aceita o teclado físico.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/pin-pad-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pix-card",
+      "type": "registry:block",
+      "title": "PixCard",
+      "description": "Card de cobrança Pix: valor, recebedor e o \"copia e cola\" (BR Code com CRC) com botão de copiar.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/pix-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "player-card",
+      "type": "registry:block",
+      "title": "PlayerCard",
+      "description": "O que está tocando: capa, equalizador, posição da faixa e controles.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/player-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "popover",
+      "type": "registry:block",
+      "title": "Popover",
+      "description": "Camada flutuante ancorada no gatilho: vira quando falta espaço, fecha com Esc",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/popover-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "poster-card",
+      "type": "registry:block",
+      "title": "PosterCard",
+      "description": "Cartão de mídia: arte com selo, nota, progresso e número de ranking, mais nome, fatos e ações. É o tijolo",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/poster-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "presence-orb",
+      "type": "registry:block",
+      "title": "PresenceOrb",
+      "description": "Orbe de presença do mika: um só indicador para \"o que o assistente está fazendo\".",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/presence-orb-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "profile-menu",
+      "type": "registry:block",
+      "title": "ProfileMenu",
+      "description": "Cartão da conta para o menu do avatar: pessoa, progresso do perfil e ações.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/profile-menu-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "progress-bar",
+      "type": "registry:block",
+      "title": "ProgressBar",
+      "description": "Barra de progresso linear, determinada ou indeterminada.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/progress-bar-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "progress-button",
+      "type": "registry:block",
+      "title": "ProgressButton",
+      "description": "Botão que mostra o andamento dentro dele: baixar, exportar, enviar. Mantém o foco durante a ação.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/progress-button-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "progressive-blur",
+      "type": "registry:block",
+      "title": "ProgressiveBlur",
+      "description": "Desfoque que cresce em direção à borda: some o conteúdo sob uma barra sem um corte duro.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/progressive-blur-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "progress-ring",
+      "type": "registry:block",
+      "title": "ProgressRing",
+      "description": "Anel de progresso com traço em gradiente (LevelRing do games-gallery).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/progress-ring-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "progress-tracker",
+      "type": "registry:block",
+      "title": "ProgressTracker",
+      "description": "Checklist de primeiros passos: barra de progresso e passos que se marcam, com auto-play para demonstração.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/progress-tracker-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "prompt-input",
+      "type": "registry:block",
+      "title": "PromptInput",
+      "description": "Compositor de mensagem para assistente: cresce com o texto, Enter envia, Shift+Enter quebra linha,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/prompt-input-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "qr-code",
+      "type": "registry:block",
+      "title": "QrCode",
+      "description": "QR Code em SVG, sem dependência. Fica sempre escuro sobre claro, que é o que as câmeras leem.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/qr-code-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "quote",
+      "type": "registry:block",
+      "title": "Quote",
+      "description": "Citação com autoria, no corpo do texto ou como destaque.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/quote-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radar-chart",
+      "type": "registry:block",
+      "title": "RadarChart",
+      "description": "RadarChart com estados de carregando, erro e vazio (mesmo contrato dos outros gráficos).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/radar-chart-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radial-clock",
+      "type": "registry:block",
+      "title": "RadialClock",
+      "description": "Relógio de 24 h (franca-segura): fatia por hora com raio pela raiz da área, pico de 3 h em vermelho, setas navegam.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/radial-clock-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radial-menu",
+      "type": "registry:block",
+      "title": "RadialMenu",
+      "description": "Menu radial do mika (NeuralWheel): nós de vidro num círculo, ligados ao centro por linhas finas,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/radial-menu-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radio-group",
+      "type": "registry:block",
+      "title": "RadioGroup",
+      "description": "Grupo de rádio nativo (setas funcionam sozinhas).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/radio-group-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "rating",
+      "type": "registry:block",
+      "title": "Rating",
+      "description": "Avaliação em estrelas (gold = avaliação). Interativa como radiogroup.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/rating-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "reaction-bar",
+      "type": "registry:block",
+      "title": "ReactionBar",
+      "description": "Curtir, comentar, repostar e compartilhar numa pílula só, com contadores que rolam ao mudar.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/reaction-bar-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "resizable",
+      "type": "registry:block",
+      "title": "Resizable",
+      "description": "Painéis redimensionáveis: `Resizable.Panel` e `Resizable.Handle` (também `ResizablePanel` e `ResizableHandle`).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/resizable-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "result-panel",
+      "type": "registry:block",
+      "title": "ResultPanel",
+      "description": "Painel de resultado ao vivo: o que a pessoa montou, o selo de \"atualizado agora\" e as ações.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/result-panel-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ring-carousel",
+      "type": "registry:block",
+      "title": "RingCarousel",
+      "description": "Carrossel em anel 3D: arraste, use as setas ou toque num cartão para trazê-lo à frente.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/ring-carousel-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "route-map",
+      "type": "registry:block",
+      "title": "RouteMap",
+      "description": "Mapa de trajeto do canto-widget (aba Mapa): rota desenhada ao entrar, brilho, trechos coloridos",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/route-map-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sankey-chart",
+      "type": "registry:block",
+      "title": "SankeyChart",
+      "description": "Fluxo de um total entre etapas: a espessura de cada faixa é o valor.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/sankey-chart-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "save-indicator",
+      "type": "registry:block",
+      "title": "SaveIndicator",
+      "description": "Estado do salvamento automático (SettingsSaveIndicator do mika): ponto, giro, check e erro em pílula viva.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/save-indicator-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "scan-progress",
+      "type": "registry:block",
+      "title": "ScanProgress",
+      "description": "Números ao vivo de uma tarefa longa (faxina): quantos itens, ritmo e tempo, com o item atual.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/scan-progress-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "scroll-area",
+      "type": "registry:block",
+      "title": "ScrollArea",
+      "description": "Área com rolagem nativa e barra fina de vidro que aparece no hover, no foco e enquanto rola.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/scroll-area-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "scroll-progress",
+      "type": "registry:block",
+      "title": "ScrollProgress",
+      "description": "Barra fina no topo da página que cresce com a rolagem (progresso de leitura).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/scroll-progress-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "scroll-stack",
+      "type": "registry:block",
+      "title": "ScrollStack",
+      "description": "Cartões que se empilham conforme a página rola: cada um gruda um pouco abaixo do anterior.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/scroll-stack-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "search-field",
+      "type": "registry:block",
+      "title": "SearchField",
+      "description": "Campo de busca: Esc limpa, ↓ entrega o foco à lista, botão de limpar.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/search-field-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "section",
+      "type": "registry:block",
+      "title": "Section",
+      "description": "Bloco de página com título, descrição, ação e espaço vertical da escala. Empilhe seções",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/section-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "segmented-bar",
+      "type": "registry:block",
+      "title": "SegmentedBar",
+      "description": "Um todo dividido em partes: barra horizontal em blocos, legenda e tabela oculta para leitores de tela.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/segmented-bar-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "segmented-control",
+      "type": "registry:block",
+      "title": "SegmentedControl",
+      "description": "Escolha única entre poucas opções, com um polegar que desliza e pode ser arrastado.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/segmented-control-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "select",
+      "type": "registry:block",
+      "title": "Select",
+      "description": "`<select>` nativo estilizado: acessível e bom no celular.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/select-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "select-menu",
+      "type": "registry:block",
+      "title": "SelectMenu",
+      "description": "Select personalizado (padrão \"select-only combobox\" do WAI-ARIA APG): botão que abre uma lista",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/select-menu-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "separator",
+      "type": "registry:block",
+      "title": "Separator",
+      "description": "Linha fina que separa conteúdo. Com `decorative={false}` vira `role=\"separator\"`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/separator-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "setting-row",
+      "type": "registry:block",
+      "title": "SettingRow",
+      "description": "Linha de configuração: título, descrição, resumo da escolha e o controle logo abaixo, tudo num grupo rotulado.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/setting-row-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "shader-background",
+      "type": "registry:block",
+      "title": "ShaderBackground",
+      "description": "Fundo animado em WebGL com as cores do tema; use dentro de um pai posicionado.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/shader-background-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sheet",
+      "type": "registry:block",
+      "title": "Sheet",
+      "description": "`Sheet` compatível com shadcn: painel lateral deslizante construído sobre `Dialog` (`variant=\"drawer\"`).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/sheet-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "shimmer-text",
+      "type": "registry:block",
+      "title": "ShimmerText",
+      "description": "Texto com um reflexo que passa, para dizer \"ainda trabalhando\" sem girar nada.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/shimmer-text-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sidebar",
+      "type": "registry:block",
+      "title": "Sidebar",
+      "description": "Barra lateral de app em partes: `Sidebar.Header`, `Sidebar.Content`, `Sidebar.Group`, `Sidebar.Item`,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/sidebar-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "signature-pad",
+      "type": "registry:block",
+      "title": "SignaturePad",
+      "description": "Área para assinar com dedo, caneta ou mouse, com desfazer e limpar.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/signature-pad-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "site-footer",
+      "type": "registry:block",
+      "title": "SiteFooter",
+      "description": "Rodapé de site com marca, colunas de links e linha legal.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/site-footer-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "skeleton",
+      "type": "registry:block",
+      "title": "Skeleton",
+      "description": "Placeholder com brilho enquanto o conteúdo carrega.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/skeleton-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "skip-link",
+      "type": "registry:block",
+      "title": "SkipLink",
+      "description": "Link \"Pular para o conteúdo\": invisível até receber foco do teclado, quando aparece",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/skip-link-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "slide-button",
+      "type": "registry:block",
+      "title": "SlideButton",
+      "description": "Confirma deslizando até o fim. É um `input type=\"range\"`: no teclado, a tecla End leva ao fim,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/slide-button-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "slider",
+      "type": "registry:block",
+      "title": "Slider",
+      "description": "`<input type=\"range\">` com trilho em gradiente e valor ao vivo.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/slider-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "smart-recommendation",
+      "type": "registry:block",
+      "title": "SmartRecommendation",
+      "description": "Cartão de sugestão com sinal de confiança, alternativas para trocar e aceitar com desfazer.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/smart-recommendation-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sonido-icon",
+      "type": "registry:block",
+      "title": "SonidoIcon",
+      "description": "Ícone de traço do Sonido (`SonidoIcon`, para não colidir com o `Icon` que o seu app já tenha). Decorativo por padrão; passe `label` quando ele for a única informação do controle.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/sonido-icon-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sonido-provider",
+      "type": "registry:block",
+      "title": "SonidoProvider",
+      "description": "Configura idioma (datas, números, textos internos), direção (`rtl`) e densidade dos componentes.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/sonido-provider-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sortable-list",
+      "type": "registry:block",
+      "title": "SortableList",
+      "description": "Lista com ordem ajustável (fila do ytm-desktop): arraste uma linha ou use os botões de subir e",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/sortable-list-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "source-stack",
+      "type": "registry:block",
+      "title": "SourceStack",
+      "description": "\"3 fontes · Folha · InfoMoney +1\": a mesma história em outras fontes, a um clique de distância",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/source-stack-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sparkline",
+      "type": "registry:block",
+      "title": "Sparkline",
+      "description": "Minigráfico de linha com área em gradiente e ponto final destacado.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/sparkline-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "speech-bubble",
+      "type": "registry:block",
+      "title": "SpeechBubble",
+      "description": "Balão de fala do mika: vidro, ponta, filete em gradiente e revelação suave do texto em streaming.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/speech-bubble-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "spinner",
+      "type": "registry:block",
+      "title": "Spinner",
+      "description": "Indicador de carregamento circular. Decorativo por padrão.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/spinner-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "split-button",
+      "type": "registry:block",
+      "title": "SplitButton",
+      "description": "Ação principal em um clique, alternativas na seta ao lado.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/split-button-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "split-flap",
+      "type": "registry:block",
+      "title": "SplitFlap",
+      "description": "Placar de palhetas, como o de aeroporto: cada letra vira quando muda.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/split-flap-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "spotlight",
+      "type": "registry:block",
+      "title": "Spotlight",
+      "description": "Superfície em que um foco de luz acompanha o ponteiro, acendendo o fundo e a borda por perto.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/spotlight-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stack",
+      "type": "registry:block",
+      "title": "Stack",
+      "description": "Empilha ou alinha filhos com espaço da escala. Use no lugar de `div` com `display: flex` e `gap` em px:",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/stack-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stacked-columns",
+      "type": "registry:block",
+      "title": "StackedColumns",
+      "description": "Colunas empilhadas (N séries por categoria) em CSS, com eixo, legenda e tabela oculta para leitores de tela.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/stacked-columns-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stamp",
+      "type": "registry:block",
+      "title": "Stamp",
+      "description": "Carimbo de veredito (treta-aovivo) e selo de vencedor (eleicoes-radar).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/stamp-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stat",
+      "type": "registry:block",
+      "title": "Stat",
+      "description": "Cartão de KPI: número animado, variação colorida e sparkline.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/stat-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stat-tile",
+      "type": "registry:block",
+      "title": "StatTile",
+      "description": "Bloco de número compacto (StatTile do mika): rótulo espaçado, valor que sobe ao mudar, tom e clique opcional.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/stat-tile-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "status-banner",
+      "type": "registry:block",
+      "title": "StatusBanner",
+      "description": "Faixa de estado do app inteiro (sem conexão, modo leitura, manutenção) acima do conteúdo.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/status-banner-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stepper",
+      "type": "registry:block",
+      "title": "Stepper",
+      "description": "Passos de um fluxo (onboarding, checkout). Concluído, atual e pendente.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/stepper-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "streak-card",
+      "type": "registry:block",
+      "title": "StreakCard",
+      "description": "Sequência de dias cumpridos, com a semana marcada.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/streak-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sub-tabs",
+      "type": "registry:block",
+      "title": "SubTabs",
+      "description": "O controle segmentado pequeno que fica sob o cabeçalho de uma aba (Status, GitHub, Steam).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/sub-tabs-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sunburst",
+      "type": "registry:block",
+      "title": "Sunburst",
+      "description": "Anéis hierárquicos (faxina): clique num anel para entrar e no centro para voltar.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/sunburst-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "surface",
+      "type": "registry:block",
+      "title": "Surface",
+      "description": "Material de vidro do Sonido como bloco simples, para montar componentes próprios.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/surface-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "swipe-row",
+      "type": "registry:block",
+      "title": "SwipeRow",
+      "description": "Linha que revela ações ao ser arrastada para o lado. Arrastar nunca é o único caminho:",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/swipe-row-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "switch",
+      "type": "registry:block",
+      "title": "Switch",
+      "description": "Interruptor liga/desliga sobre `<input type=\"checkbox\" role=\"switch\">`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/switch-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "table",
+      "type": "registry:block",
+      "title": "Table",
+      "description": "Tabela em partes: `Table.Header`, `Table.Body`, `Table.Footer`, `Table.Row`, `Table.Head`, `Table.Cell`, `Table.Caption`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/table-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "table-of-contents",
+      "type": "registry:block",
+      "title": "TableOfContents",
+      "description": "Índice da página que marca a seção visível enquanto a pessoa rola.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/table-of-contents-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tabs",
+      "type": "registry:block",
+      "title": "Tabs",
+      "description": "`<Tabs items value onChange label />` (API por itens) ou composável:",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/tabs-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tag-input",
+      "type": "registry:block",
+      "title": "TagInput",
+      "description": "Vários valores num campo só, como chips: cola lista inteira, valida cada um e edita com o teclado.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/tag-input-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "task-plan",
+      "type": "registry:block",
+      "title": "TaskPlan",
+      "description": "Plano de um assistente de IA: o que já fez, o que está fazendo e o que falta.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/task-plan-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "terminal",
+      "type": "registry:block",
+      "title": "Terminal",
+      "description": "Saída de terminal para documentação e logs, com os comandos separados da resposta.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/terminal-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "testimonial-wall",
+      "type": "registry:block",
+      "title": "TestimonialWall",
+      "description": "Parede de depoimentos: colunas que rolam em direções alternadas e param ao passar o mouse ou focar.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/testimonial-wall-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "text",
+      "type": "registry:block",
+      "title": "Text",
+      "description": "Texto do corpo na escala de 3 tamanhos do Sonido. Use no lugar de `style={{ fontSize, color }}`:",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/text-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "text-area",
+      "type": "registry:block",
+      "title": "TextArea",
+      "description": "Área de texto multilinha: cresce com o texto até `maxRows`, com contador, expandir e atalho de envio.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/text-area-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "text-field",
+      "type": "registry:block",
+      "title": "TextField",
+      "description": "Campo de texto com rótulo, dica e erro ligados por `aria-describedby`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/text-field-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "text-reveal",
+      "type": "registry:block",
+      "title": "TextReveal",
+      "description": "Texto que se revela quando entra na tela. O leitor de tela recebe a frase inteira de uma vez;",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/text-reveal-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "text-rotate",
+      "type": "registry:block",
+      "title": "TextRotate",
+      "description": "Alterna palavras no meio de uma frase sem mexer no layout (reserva a largura da maior).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/text-rotate-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "theme-editor",
+      "type": "registry:block",
+      "title": "ThemeEditor",
+      "description": "Editor de tema ao vivo: parte de um dos 8 temas, troca as cores, o raio e a fonte de títulos,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/theme-editor-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "theme-generator",
+      "type": "registry:block",
+      "title": "ThemeGenerator",
+      "description": "Escolha uma cor e veja o tema completo, com o contraste AA de cada par conferido e o CSS pronto.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/theme-generator-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "theme-switcher",
+      "type": "registry:block",
+      "title": "ThemeSwitcher",
+      "description": "Troca de tema com \"lavada\" circular a partir do clique (ai-session-monitor), via View Transitions",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/theme-switcher-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "thinking-bubble",
+      "type": "registry:block",
+      "title": "ThinkingBubble",
+      "description": "Bolha de \"pensando\" do mika: vidro com mancha em gradiente, pontos que respiram, ferramenta e passos.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/thinking-bubble-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "thinking-loader",
+      "type": "registry:block",
+      "title": "ThinkingLoader",
+      "description": "Pílula de espera do assistente: spinner de oito raios e rótulo que passa pelas fases até virar conclusão.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/thinking-loader-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tilt-card",
+      "type": "registry:block",
+      "title": "TiltCard",
+      "description": "Cartão que se inclina em 3D na direção do mouse. Fica parado no toque e com movimento reduzido.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/tilt-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "timeline",
+      "type": "registry:block",
+      "title": "Timeline",
+      "description": "Linha do tempo vertical para agenda, histórico e atividades.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/timeline-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "time-picker",
+      "type": "registry:block",
+      "title": "TimePicker",
+      "description": "Campo de hora do dia: digite ou escolha da lista, no mesmo visual do `TextField`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/time-picker-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "timer-card",
+      "type": "registry:block",
+      "title": "TimerCard",
+      "description": "Timer de cozinha, pomodoro, cronômetro ou gravação: tempo grande, pausar e parar.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/timer-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tips-panel",
+      "type": "registry:block",
+      "title": "TipsPanel",
+      "description": "Grade de dicas curtas, uma ação por dica; ao agir, a dica vira concluída.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/tips-panel-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "title-bar",
+      "type": "registry:block",
+      "title": "TitleBar",
+      "description": "Barra de título para janela sem moldura nativa (Tauri, Electron): área de arrastar, minimizar,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/title-bar-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toast-provider",
+      "type": "registry:block",
+      "title": "ToastProvider",
+      "description": "Coloque uma vez no topo do app. Os toasts se empilham (até `visibleToasts` à vista), abrem ao passar o mouse,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/toast-provider-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toggle",
+      "type": "registry:block",
+      "title": "Toggle",
+      "description": "Botão de duas posições (ligado/desligado) com `aria-pressed`. Para um conjunto, use `ToggleGroup`.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/toggle-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toggle-card",
+      "type": "registry:block",
+      "title": "ToggleCard",
+      "description": "Cartão que liga/desliga um recurso inteiro (FeatureCard do mika): `aria-pressed`, ícone tinge e o check desenha.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/toggle-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toggle-group",
+      "type": "registry:block",
+      "title": "ToggleGroup",
+      "description": "Grupo de botões ligado/desligado. Partes: `ToggleGroup.Item` (também exportada como `ToggleGroupItem`).",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/toggle-group-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tool-call-card",
+      "type": "registry:block",
+      "title": "ToolCallCard",
+      "description": "Uma chamada de ferramenta do agente em uma linha, com status e duração; abre para argumentos e resultado.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/tool-call-card-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tooltip",
+      "type": "registry:block",
+      "title": "Tooltip",
+      "description": "Dica no hover e no foco, ligada por `aria-describedby`. Só CSS, sem portal; onde há anchor positioning",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/tooltip-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tour",
+      "type": "registry:block",
+      "title": "Tour",
+      "description": "Passo a passo guiado que destaca partes da tela, um de cada vez.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/tour-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tray",
+      "type": "registry:block",
+      "title": "Tray",
+      "description": "Bandeja (faxina \"Órbita\"): junta itens marcados em qualquer lugar da tela, mostra o total e",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/tray-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "treemap",
+      "type": "registry:block",
+      "title": "Treemap",
+      "description": "Mapa de blocos proporcional ao tamanho (faxina). Clique abre a pasta; setas movem o foco",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/treemap-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tree-view",
+      "type": "registry:block",
+      "title": "TreeView",
+      "description": "Árvore (padrão tree ARIA): setas navegam e abrem/fecham, Home/End, digitar pula para o item.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/tree-view-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "uptime-bar",
+      "type": "registry:block",
+      "title": "UptimeBar",
+      "description": "Histórico de disponibilidade de um serviço, um traço por dia, com o percentual do período.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/uptime-bar-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "video-controls",
+      "type": "registry:block",
+      "title": "VideoControls",
+      "description": "Barra de controles sobre o palco de vídeo. Coloque dentro de um pai com `position: relative`:",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/video-controls-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "video-player",
+      "type": "registry:block",
+      "title": "VideoPlayer",
+      "description": "`<video>` já ligado aos controles do Sonido: busca, volume, velocidade, legendas, PiP, tela cheia e atalhos.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/video-player-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "virtual-list",
+      "type": "registry:block",
+      "title": "VirtualList",
+      "description": "Lista virtualizada: renderiza só as linhas visíveis. 100 mil itens rolam como 20.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/virtual-list-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "visually-hidden",
+      "type": "registry:block",
+      "title": "VisuallyHidden",
+      "description": "Texto só para leitor de tela: fica na árvore de acessibilidade e some da tela.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/visually-hidden-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "weather-icon",
+      "type": "registry:block",
+      "title": "WeatherIcon",
+      "description": "Condição do tempo como uma pequena cena animada (canto-widget). `night` troca o sol pela lua.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/weather-icon-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "weather-sky",
+      "type": "registry:block",
+      "title": "WeatherSky",
+      "description": "Cartão com o céu vivo do canto-widget: gradiente por condição e canvas com sol, estrelas,",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/weather-sky-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "week-strip",
+      "type": "registry:block",
+      "title": "WeekStrip",
+      "description": "Faixa de dias para escolher um: dia da semana, número, selo de contagem e marca de hoje, com foco itinerante.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/week-strip-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "wheel-picker",
+      "type": "registry:block",
+      "title": "WheelPicker",
+      "description": "Roda de seleção com scroll-snap nativo (horário, quantidade, data curta). Uma ou mais colunas.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/wheel-picker-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "word-wheel",
+      "type": "registry:block",
+      "title": "WordWheel",
+      "description": "Roda de palavras: itens em três anéis que giram com inércia. Arraste para girar, setas para passar de",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/word-wheel-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "block-app-shell",
+      "type": "registry:block",
+      "title": "Casca de app",
+      "description": "Barra lateral com links, barra do topo e conteúdo. Desktop aberta, tablet só ícones, celular em gaveta; acompanha o redimensionamento.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/blocks/AppShell.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/AppShell.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/icons.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/icons.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/blocks.css",
+          "type": "registry:file",
+          "target": "components/sonido/blocks/blocks.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "block-dashboard",
+      "type": "registry:block",
+      "title": "Painel de vendas",
+      "description": "Navegação lateral, indicadores, gráfico da semana, tendência e tabela dos últimos pedidos.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/blocks/Dashboard.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/Dashboard.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/icons.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/icons.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/blocks.css",
+          "type": "registry:file",
+          "target": "components/sonido/blocks/blocks.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "block-login",
+      "type": "registry:block",
+      "title": "Entrar",
+      "description": "Tela de login com validação no envio, lembrar de mim, esqueci a senha e carregamento no botão.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/blocks/Login.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/Login.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/icons.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/icons.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/blocks.css",
+          "type": "registry:file",
+          "target": "components/sonido/blocks/blocks.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "block-checkout-pix",
+      "type": "registry:block",
+      "title": "Checkout com Pix",
+      "description": "Checkout em 3 passos: nome e CPF validado, cobrança Pix (BR Code com CRC16) e confirmação.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/blocks/CheckoutPix.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/CheckoutPix.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/icons.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/icons.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/blocks.css",
+          "type": "registry:file",
+          "target": "components/sonido/blocks/blocks.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "block-settings",
+      "type": "registry:block",
+      "title": "Configurações",
+      "description": "Perfil, notificações, aparência com os 8 temas e zona de perigo com confirmação.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/blocks/Settings.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/Settings.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/icons.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/icons.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/blocks.css",
+          "type": "registry:file",
+          "target": "components/sonido/blocks/blocks.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "block-customers",
+      "type": "registry:block",
+      "title": "Lista de clientes",
+      "description": "Busca sem acento, filtro por plano com contagem, tabela ordenável, paginação e estado vazio.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/blocks/Customers.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/Customers.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/icons.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/icons.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/blocks.css",
+          "type": "registry:file",
+          "target": "components/sonido/blocks/blocks.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "block-pricing",
+      "type": "registry:block",
+      "title": "Preços",
+      "description": "Planos com ciclo mensal ou anual, desconto, plano em destaque e lista do que cada um inclui.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/blocks/Pricing.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/Pricing.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/icons.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/icons.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/blocks.css",
+          "type": "registry:file",
+          "target": "components/sonido/blocks/blocks.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "block-not-found",
+      "type": "registry:block",
+      "title": "Página 404",
+      "description": "Página não encontrada com o endereço procurado, link para o início e botão de voltar.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/blocks/NotFound.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/NotFound.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/icons.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/icons.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/blocks.css",
+          "type": "registry:file",
+          "target": "components/sonido/blocks/blocks.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "block-data-table-recipe",
+      "type": "registry:block",
+      "title": "Tabela de dados",
+      "description": "Receita de tabela com busca, filtro por status, ordenação, seleção com ação em massa, colunas visíveis e paginação.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/blocks/DataTableRecipe.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/DataTableRecipe.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/icons.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/icons.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/blocks.css",
+          "type": "registry:file",
+          "target": "components/sonido/blocks/blocks.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "block-overview",
+      "type": "registry:block",
+      "title": "Visão geral",
+      "description": "Saudação, troca de indicador e período, gráfico, origem das visitas, equipe com filtro e colunas, e exportação com andamento.",
+      "dependencies": [
+        "@juninmd/sonido"
+      ],
+      "files": [
+        {
+          "path": "components/sonido/blocks/Overview.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/Overview.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/icons.tsx",
+          "type": "registry:component",
+          "target": "components/sonido/blocks/icons.tsx"
+        },
+        {
+          "path": "components/sonido/blocks/blocks.css",
+          "type": "registry:file",
+          "target": "components/sonido/blocks/blocks.css"
+        }
+      ]
+    }
+  ]
+}

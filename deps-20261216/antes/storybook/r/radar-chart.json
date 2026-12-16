@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radar-chart",
+  "type": "registry:block",
+  "title": "RadarChart",
+  "description": "RadarChart com estados de carregando, erro e vazio (mesmo contrato dos outros gráficos).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/radar-chart-demo.tsx",
+      "type": "registry:component",
+      "content": "import { RadarChart } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <RadarChart\n      label=\"Notas da aula de conversa\"\n      showValues\n      max={100}\n      data={[\n        { label: \"Fluência\", value: 82 },\n        { label: \"Vocabulário\", value: 68 },\n        { label: \"Precisão\", value: 54 },\n        { label: \"Interação\", value: 76 },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

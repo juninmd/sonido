@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lyrics",
+  "type": "registry:block",
+  "title": "Lyrics",
+  "description": "Letra sincronizada (LyricsPanel do ytm-desktop): a linha ativa fica centralizada e clicável.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/lyrics-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Lyrics } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [active, setActive] = useState(2);\n  const lines = [\n    { time: 0, text: \"(intro)\" },\n    { time: 12, text: \"I'm giving you a night call\" },\n    { time: 16, text: \"to tell you how I feel\" },\n    { time: 21, text: \"I want to drive you through the night\" },\n    { time: 26, text: \"down the hills\" },\n  ];\n  return (\n    <Lyrics\n      lines={lines}\n      activeIndex={active}\n      onSeek={(seconds) => setActive(lines.findIndex((line) => line.time === seconds))}\n      source=\"LRCLIB\"\n    />\n  );\n}\n"
+    }
+  ]
+}

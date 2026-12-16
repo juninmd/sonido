@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-kanban": {
+      "id": "dados-kanban",
+      "name": "Kanban",
+      "path": "./src/stories/Kanban.stories.tsx",
+      "import": "import { Kanban, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-kanban--exemplo": {
+          "id": "dados-kanban--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

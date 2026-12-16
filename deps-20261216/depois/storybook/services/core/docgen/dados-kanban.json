@@ -1,0 +1,165 @@
+{
+  "components": {
+    "dados-kanban": {
+      "id": "dados-kanban",
+      "path": "./src/stories/Kanban.stories.tsx",
+      "name": "Kanban",
+      "description": "Quadro de tarefas em colunas. Arraste o cartão ou use \"Mover para\", que funciona no teclado e no toque.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Kanban",
+        "exportName": "Kanban",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do quadro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KanbanProps",
+              "fileName": "src/components/Kanban/Kanban.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KanbanProps",
+                "fileName": "src/components/Kanban/Kanban.tsx"
+              }
+            ]
+          },
+          "columns": {
+            "name": "columns",
+            "required": true,
+            "type": {
+              "name": "{ id: string; title: string; }[]",
+              "element": {
+                "name": "{ id: string; title: string; }"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "KanbanProps",
+              "fileName": "src/components/Kanban/Kanban.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KanbanProps",
+                "fileName": "src/components/Kanban/Kanban.tsx"
+              }
+            ]
+          },
+          "cards": {
+            "name": "cards",
+            "required": true,
+            "type": {
+              "name": "KanbanCard[]",
+              "element": {
+                "name": "KanbanCard"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "KanbanProps",
+              "fileName": "src/components/Kanban/Kanban.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KanbanProps",
+                "fileName": "src/components/Kanban/Kanban.tsx"
+              }
+            ]
+          },
+          "onMove": {
+            "name": "onMove",
+            "required": true,
+            "type": {
+              "name": "(cardId: string, column: string) => void"
+            },
+            "description": "Pedido de mudança de coluna; atualize `cards` em resposta.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KanbanProps",
+              "fileName": "src/components/Kanban/Kanban.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KanbanProps",
+                "fileName": "src/components/Kanban/Kanban.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Nome do quadro.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "columns": {
+          "name": "columns",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "{ id: string; title: string; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ id: string; title: string; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "{ id: string; title: string; }[]"
+            }
+          }
+        },
+        "cards": {
+          "name": "cards",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "KanbanCard[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "KanbanCard"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "KanbanCard[]"
+            }
+          }
+        },
+        "onMove": {
+          "name": "onMove",
+          "description": "Pedido de mudança de coluna; atualize `cards` em resposta.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(cardId: string, column: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(cardId: string, column: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

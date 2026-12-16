@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-textfield": {
+      "id": "formulários-textfield",
+      "name": "TextField",
+      "path": "./src/stories/TextField.stories.tsx",
+      "import": "import { LiveExample, TextField } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-textfield--exemplo": {
+          "id": "formulários-textfield--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

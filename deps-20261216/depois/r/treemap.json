@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "treemap",
+  "type": "registry:block",
+  "title": "Treemap",
+  "description": "Mapa de blocos proporcional ao tamanho (faxina). Clique abre a pasta; setas movem o foco",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/treemap-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Treemap } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst GB = 1024 ** 3;\nconst disco = {\n  name: \"C:\",\n  children: [\n    {\n      name: \"Users\",\n      children: [\n        { name: \"Downloads\", children: [{ name: \"iso\", value: 18 * GB }, { name: \"vídeos\", value: 9.4 * GB }] },\n        { name: \"AppData\", children: [{ name: \"npm-cache\", value: 7.8 * GB }, { name: \"Temp\", value: 5.5 * GB }] },\n        { name: \"Projetos\", children: [{ name: \"node_modules\", value: 14.2 * GB }, { name: \"target\", value: 8.6 * GB }] },\n        { name: \"Fotos\", value: 22 * GB },\n      ],\n    },\n    { name: \"Windows\", children: [{ name: \"WinSxS\", value: 11 * GB }, { name: \"System32\", value: 6 * GB }] },\n    { name: \"Program Files\", children: [{ name: \"Steam\", value: 48 * GB }, { name: \"Adobe\", value: 9 * GB }] },\n    { name: \"pagefile.sys\", value: 16 * GB },\n  ],\n};\n\nexport default function Demo() {\n  return <Treemap data={disco} label=\"Uso do disco C:\" height={300} />;\n}\n"
+    }
+  ]
+}

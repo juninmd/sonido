@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-carousel": {
+      "id": "superfícies-carousel",
+      "name": "Carousel",
+      "path": "./src/stories/Carousel.stories.tsx",
+      "import": "import { Carousel, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-carousel--exemplo": {
+          "id": "superfícies-carousel--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:block",
+  "title": "Spinner",
+  "description": "Indicador de carregamento circular. Decorativo por padrão.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/spinner-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Spinner, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack direction=\"row\" style={{ color: \"var(--sn-color-accent-2)\" }}>\n      <Spinner size={16} />\n      <Spinner size={24} />\n      <Spinner size={32} label=\"Carregando\" />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

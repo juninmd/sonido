@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-drawer": {
+      "id": "superfícies-drawer",
+      "name": "Drawer",
+      "path": "./src/stories/Drawer.stories.tsx",
+      "import": "import { Drawer, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-drawer--exemplo": {
+          "id": "superfícies-drawer--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

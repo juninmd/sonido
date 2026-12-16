@@ -1,0 +1,195 @@
+{
+  "components": {
+    "assistente-smartrecommendation": {
+      "id": "assistente-smartrecommendation",
+      "path": "./src/stories/SmartRecommendation.stories.tsx",
+      "name": "SmartRecommendation",
+      "description": "Cartão de sugestão com sinal de confiança, alternativas para trocar e aceitar com desfazer.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SmartRecommendation",
+        "exportName": "SmartRecommendation",
+        "filePath": "src/index.ts",
+        "props": {
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "RecommendationOption[]",
+              "element": {
+                "name": "RecommendationOption"
+              }
+            },
+            "description": "A primeira é a recomendada; o resto são as alternativas.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SmartRecommendationProps",
+              "fileName": "src/components/SmartRecommendation/SmartRecommendation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SmartRecommendationProps",
+                "fileName": "src/components/SmartRecommendation/SmartRecommendation.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do cartão. Padrão: texto interno \"Recomendação inteligente\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "SmartRecommendationProps",
+              "fileName": "src/components/SmartRecommendation/SmartRecommendation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SmartRecommendationProps",
+                "fileName": "src/components/SmartRecommendation/SmartRecommendation.tsx"
+              }
+            ]
+          },
+          "onAccept": {
+            "name": "onAccept",
+            "required": false,
+            "type": {
+              "name": "(option: RecommendationOption) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SmartRecommendationProps",
+              "fileName": "src/components/SmartRecommendation/SmartRecommendation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SmartRecommendationProps",
+                "fileName": "src/components/SmartRecommendation/SmartRecommendation.tsx"
+              }
+            ]
+          },
+          "onUndo": {
+            "name": "onUndo",
+            "required": false,
+            "type": {
+              "name": "(option: RecommendationOption) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SmartRecommendationProps",
+              "fileName": "src/components/SmartRecommendation/SmartRecommendation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SmartRecommendationProps",
+                "fileName": "src/components/SmartRecommendation/SmartRecommendation.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Começa com o motivo visível. Padrão `true`.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "SmartRecommendationProps",
+              "fileName": "src/components/SmartRecommendation/SmartRecommendation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SmartRecommendationProps",
+                "fileName": "src/components/SmartRecommendation/SmartRecommendation.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "options": {
+          "name": "options",
+          "description": "A primeira é a recomendada; o resto são as alternativas.",
+          "type": {
+            "required": true,
+            "raw": "RecommendationOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "RecommendationOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "RecommendationOption[]"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Título do cartão. Padrão: texto interno \"Recomendação inteligente\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onAccept": {
+          "name": "onAccept",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(option: RecommendationOption) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(option: RecommendationOption) => void"
+            }
+          }
+        },
+        "onUndo": {
+          "name": "onUndo",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(option: RecommendationOption) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(option: RecommendationOption) => void"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Começa com o motivo visível. Padrão `true`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

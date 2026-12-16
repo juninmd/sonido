@@ -1,0 +1,199 @@
+{
+  "components": {
+    "feedback-progresstracker": {
+      "id": "feedback-progresstracker",
+      "path": "./src/stories/ProgressTracker.stories.tsx",
+      "name": "ProgressTracker",
+      "description": "Checklist de primeiros passos: barra de progresso e passos que se marcam, com auto-play para demonstração.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProgressTracker",
+        "exportName": "ProgressTracker",
+        "filePath": "src/index.ts",
+        "props": {
+          "steps": {
+            "name": "steps",
+            "required": true,
+            "type": {
+              "name": "ProgressStep[]",
+              "element": {
+                "name": "ProgressStep"
+              }
+            },
+            "description": "Passos curtos de uma lista (até uns oito leem bem).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressTrackerProps",
+              "fileName": "src/components/ProgressTracker/ProgressTracker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressTrackerProps",
+                "fileName": "src/components/ProgressTracker/ProgressTracker.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título acima da barra. Padrão: texto interno \"Primeiros passos\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressTrackerProps",
+              "fileName": "src/components/ProgressTracker/ProgressTracker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressTrackerProps",
+                "fileName": "src/components/ProgressTracker/ProgressTracker.tsx"
+              }
+            ]
+          },
+          "autoPlay": {
+            "name": "autoPlay",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marca um passo de cada vez e recomeça no fim; qualquer interação para.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ProgressTrackerProps",
+              "fileName": "src/components/ProgressTracker/ProgressTracker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressTrackerProps",
+                "fileName": "src/components/ProgressTracker/ProgressTracker.tsx"
+              }
+            ]
+          },
+          "interval": {
+            "name": "interval",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Pausa entre dois passos automáticos, em ms.",
+            "defaultValue": {
+              "value": "2200"
+            },
+            "parent": {
+              "name": "ProgressTrackerProps",
+              "fileName": "src/components/ProgressTracker/ProgressTracker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressTrackerProps",
+                "fileName": "src/components/ProgressTracker/ProgressTracker.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(steps: ProgressStep[]) => void"
+            },
+            "description": "Chamado com os passos e seus estados a cada mudança feita pela pessoa.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressTrackerProps",
+              "fileName": "src/components/ProgressTracker/ProgressTracker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressTrackerProps",
+                "fileName": "src/components/ProgressTracker/ProgressTracker.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "steps": {
+          "name": "steps",
+          "description": "Passos curtos de uma lista (até uns oito leem bem).",
+          "type": {
+            "required": true,
+            "raw": "ProgressStep[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ProgressStep"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ProgressStep[]"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Título acima da barra. Padrão: texto interno \"Primeiros passos\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "autoPlay": {
+          "name": "autoPlay",
+          "description": "Marca um passo de cada vez e recomeça no fim; qualquer interação para.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "interval": {
+          "name": "interval",
+          "description": "Pausa entre dois passos automáticos, em ms.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2200"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Chamado com os passos e seus estados a cada mudança feita pela pessoa.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(steps: ProgressStep[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(steps: ProgressStep[]) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

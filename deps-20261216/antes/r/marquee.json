@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee",
+  "type": "registry:block",
+  "title": "Marquee",
+  "description": "Faixa infinita de qualquer conteúdo, horizontal ou vertical. Vira lista estática com movimento reduzido.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/marquee-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Card, Marquee, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const items = [\"Pix aprovado\", \"Pedido enviado\", \"Estoque reposto\", \"Cliente novo\", \"Meta batida\"].map(\n    (text) => (\n      <Card key={text}>\n        <Text>{text}</Text>\n      </Card>\n    ),\n  );\n  return (\n    <Stack gap=\"lg\">\n      <Marquee>{items}</Marquee>\n      <Marquee direction=\"up\" speed={25} style={{ height: 260 }}>\n        {items}\n      </Marquee>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

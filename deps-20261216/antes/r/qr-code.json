@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "qr-code",
+  "type": "registry:block",
+  "title": "QrCode",
+  "description": "QR Code em SVG, sem dependência. Fica sempre escuro sobre claro, que é o que as câmeras leem.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/qr-code-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { QrCode, Stack, TextField } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [text, setText] = useState(\"https://juninmd.github.io/sonido/\");\n  return (\n    <Stack gap=\"md\" align=\"start\">\n      <QrCode value={text} label=\"Abrir a documentação\" />\n      <TextField label=\"Conteúdo\" value={text} maxLength={200} onChange={(e) => setText(e.target.value)} />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

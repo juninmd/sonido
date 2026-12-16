@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "globe",
+  "type": "registry:block",
+  "title": "Globe",
+  "description": "Globo de pontos com marcadores e arcos. Gira arrastando, com as setas ou escolhendo um marcador.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/globe-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Globe } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Globe\n      label=\"Centros de distribuição\"\n      markers={[\n        { label: \"São Paulo\", lat: -23.5, lng: -46.6 },\n        { label: \"Recife\", lat: -8, lng: -34.9 },\n        { label: \"Lisboa\", lat: 38.7, lng: -9.1 },\n        { label: \"Nova York\", lat: 40.7, lng: -74 },\n      ]}\n      arcs={[\n        [0, 1],\n        [0, 2],\n        [0, 3],\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

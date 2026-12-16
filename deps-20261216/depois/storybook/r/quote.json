@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quote",
+  "type": "registry:block",
+  "title": "Quote",
+  "description": "Citação com autoria, no corpo do texto ou como destaque.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/quote-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Avatar, Quote, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack gap=\"lg\">\n      <Quote author=\"Ana Souza\" source=\"Loja Flor de Sal\" avatar={<Avatar name=\"Ana Souza\" />}>\n        O fechamento do dia agora leva cinco minutos.\n      </Quote>\n      <Quote variant=\"pull\" tone=\"aqua\">\n        Menos telas, menos dúvida.\n      </Quote>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

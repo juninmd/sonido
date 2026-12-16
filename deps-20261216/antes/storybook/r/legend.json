@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "legend",
+  "type": "registry:block",
+  "title": "Legend",
+  "description": "Legenda de gráfico: amostra de cor + rótulo, na ordem das séries.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/legend-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Legend, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Legend\n      label=\"Séries do gráfico\"\n      items={[\n        { label: \"Concluídos\", tone: \"info\" },\n        { label: \"Revisões\", tone: \"warning\" },\n        { label: \"Abandonados\", tone: \"danger\" },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,543 @@
+{
+  "components": {
+    "widgets-alertcard": {
+      "id": "widgets-alertcard",
+      "path": "./src/stories/AlertCard.stories.tsx",
+      "name": "AlertCard",
+      "description": "Notificação viva do canto-widget: cada tipo chega de um jeito (cai, treme, rajada, sobe, geada, névoa, brilho)\ne espera com uma cena animada atrás (agenda, tarefas, CI, PR, clima…). Sem cena com reduced-motion.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AlertCard",
+        "exportName": "AlertCard",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertCardProps",
+              "fileName": "src/components/AlertCard/AlertCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertCardProps",
+                "fileName": "src/components/AlertCard/AlertCard.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertCardProps",
+              "fileName": "src/components/AlertCard/AlertCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertCardProps",
+                "fileName": "src/components/AlertCard/AlertCard.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ícone ou emoji à esquerda.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertCardProps",
+              "fileName": "src/components/AlertCard/AlertCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertCardProps",
+                "fileName": "src/components/AlertCard/AlertCard.tsx"
+              }
+            ]
+          },
+          "meta": {
+            "name": "meta",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Hora/meta à direita do título.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertCardProps",
+              "fileName": "src/components/AlertCard/AlertCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertCardProps",
+                "fileName": "src/components/AlertCard/AlertCard.tsx"
+              }
+            ]
+          },
+          "scene": {
+            "name": "scene",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"calendar\" | \"ticks\" | \"sparks\" | \"bugs\" | \"branches\" | \"bubbles\" | \"rays\" | \"pulse\" | \"rain\" | \"storm\" | \"flood\" | \"snow\" | \"cold\" | \"heat\" | \"dry\" | \"wind\" | \"uv\" | \"smoke\" | \"fog\"",
+              "value": [
+                {
+                  "value": "\"calendar\""
+                },
+                {
+                  "value": "\"ticks\""
+                },
+                {
+                  "value": "\"sparks\""
+                },
+                {
+                  "value": "\"bugs\""
+                },
+                {
+                  "value": "\"branches\""
+                },
+                {
+                  "value": "\"bubbles\""
+                },
+                {
+                  "value": "\"rays\""
+                },
+                {
+                  "value": "\"pulse\""
+                },
+                {
+                  "value": "\"rain\""
+                },
+                {
+                  "value": "\"storm\""
+                },
+                {
+                  "value": "\"flood\""
+                },
+                {
+                  "value": "\"snow\""
+                },
+                {
+                  "value": "\"cold\""
+                },
+                {
+                  "value": "\"heat\""
+                },
+                {
+                  "value": "\"dry\""
+                },
+                {
+                  "value": "\"wind\""
+                },
+                {
+                  "value": "\"uv\""
+                },
+                {
+                  "value": "\"smoke\""
+                },
+                {
+                  "value": "\"fog\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"bubbles\""
+            },
+            "parent": {
+              "name": "AlertCardProps",
+              "fileName": "src/components/AlertCard/AlertCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertCardProps",
+                "fileName": "src/components/AlertCard/AlertCard.tsx"
+              }
+            ]
+          },
+          "enter": {
+            "name": "enter",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"drop\" | \"shake\" | \"gust\" | \"rise\" | \"frost\" | \"mist\" | \"glow\"",
+              "value": [
+                {
+                  "value": "\"drop\""
+                },
+                {
+                  "value": "\"shake\""
+                },
+                {
+                  "value": "\"gust\""
+                },
+                {
+                  "value": "\"rise\""
+                },
+                {
+                  "value": "\"frost\""
+                },
+                {
+                  "value": "\"mist\""
+                },
+                {
+                  "value": "\"glow\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"rise\""
+            },
+            "parent": {
+              "name": "AlertCardProps",
+              "fileName": "src/components/AlertCard/AlertCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertCardProps",
+                "fileName": "src/components/AlertCard/AlertCard.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"danger\" | \"warning\" | \"accent\" | \"neutral\" | \"warn\" | \"muted\"",
+              "value": [
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"neutral\""
+                },
+                {
+                  "value": "\"warn\""
+                },
+                {
+                  "value": "\"muted\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"accent\""
+            },
+            "parent": {
+              "name": "AlertCardProps",
+              "fileName": "src/components/AlertCard/AlertCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertCardProps",
+                "fileName": "src/components/AlertCard/AlertCard.tsx"
+              }
+            ]
+          },
+          "sky": {
+            "name": "sky",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Cor do céu atrás do cartão.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertCardProps",
+              "fileName": "src/components/AlertCard/AlertCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertCardProps",
+                "fileName": "src/components/AlertCard/AlertCard.tsx"
+              }
+            ]
+          },
+          "severe": {
+            "name": "severe",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Grave: anel pulsante, vinheta de alarme e cena mais intensa.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AlertCardProps",
+              "fileName": "src/components/AlertCard/AlertCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertCardProps",
+                "fileName": "src/components/AlertCard/AlertCard.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertCardProps",
+              "fileName": "src/components/AlertCard/AlertCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertCardProps",
+                "fileName": "src/components/AlertCard/AlertCard.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertCardProps",
+              "fileName": "src/components/AlertCard/AlertCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertCardProps",
+                "fileName": "src/components/AlertCard/AlertCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Ícone ou emoji à esquerda.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "meta": {
+          "name": "meta",
+          "description": "Hora/meta à direita do título.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "scene": {
+          "name": "scene",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"calendar\" | \"ticks\" | \"sparks\" | \"bugs\" | \"branches\" | \"bubbles\" | \"rays\" | \"pulse\" | \"rain\" | \"storm\" | \"flood\" | \"snow\" | \"cold\" | \"heat\" | \"dry\" | \"wind\" | \"uv\" | \"smoke\" | \"fog\"",
+            "name": "enum",
+            "value": [
+              "calendar",
+              "ticks",
+              "sparks",
+              "bugs",
+              "branches",
+              "bubbles",
+              "rays",
+              "pulse",
+              "rain",
+              "storm",
+              "flood",
+              "snow",
+              "cold",
+              "heat",
+              "dry",
+              "wind",
+              "uv",
+              "smoke",
+              "fog"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"calendar\" | \"ticks\" | \"sparks\" | \"bugs\" | \"branches\" | \"bubbles\" | \"rays\" | \"pulse\" | \"rain\" | \"storm\" | \"flood\" | \"snow\" | \"cold\" | \"heat\" | \"dry\" | \"wind\" | \"uv\" | \"smoke\" | \"fog\""
+            },
+            "defaultValue": {
+              "summary": "\"bubbles\""
+            }
+          }
+        },
+        "enter": {
+          "name": "enter",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"drop\" | \"shake\" | \"gust\" | \"rise\" | \"frost\" | \"mist\" | \"glow\"",
+            "name": "enum",
+            "value": [
+              "drop",
+              "shake",
+              "gust",
+              "rise",
+              "frost",
+              "mist",
+              "glow"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"drop\" | \"shake\" | \"gust\" | \"rise\" | \"frost\" | \"mist\" | \"glow\""
+            },
+            "defaultValue": {
+              "summary": "\"rise\""
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"danger\" | \"warning\" | \"accent\" | \"neutral\" | \"warn\" | \"muted\"",
+            "name": "enum",
+            "value": [
+              "danger",
+              "warning",
+              "accent",
+              "neutral",
+              "warn",
+              "muted"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"danger\" | \"warning\" | \"accent\" | \"neutral\" | \"warn\" | \"muted\""
+            },
+            "defaultValue": {
+              "summary": "\"accent\""
+            }
+          }
+        },
+        "sky": {
+          "name": "sky",
+          "description": "Cor do céu atrás do cartão.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "severe": {
+          "name": "severe",
+          "description": "Grave: anel pulsante, vinheta de alarme e cena mais intensa.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

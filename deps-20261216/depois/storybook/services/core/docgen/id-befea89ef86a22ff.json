@@ -1,0 +1,341 @@
+{
+  "components": {
+    "superfícies-carousel": {
+      "id": "superfícies-carousel",
+      "path": "./src/stories/Carousel.stories.tsx",
+      "name": "Carousel",
+      "description": "Faixa horizontal com scroll-snap e setas que rolam uma página (nerd-watch).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Carousel",
+        "exportName": "Carousel",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título da faixa (também rotula a região).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselProps",
+                "fileName": "src/components/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ícone decorativo antes do título.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselProps",
+                "fileName": "src/components/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ação no cabeçalho, ex.: \"Ver tudo\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselProps",
+                "fileName": "src/components/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselProps",
+                "fileName": "src/components/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "itemWidth": {
+            "name": "itemWidth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Largura de cada item.",
+            "defaultValue": {
+              "value": "160"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselProps",
+                "fileName": "src/components/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "fill": {
+            "name": "fill",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra o conteúdo em bloco, sem trilho nem setas. Use quando o conteúdo é um único estado\n(vazio, erro, esqueleto) que precisa ocupar a largura toda.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselProps",
+                "fileName": "src/components/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "rail": {
+            "name": "rail",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"stretch\" | \"auto\"",
+              "value": [
+                {
+                  "value": "\"stretch\""
+                },
+                {
+                  "value": "\"auto\""
+                }
+              ]
+            },
+            "description": "`auto` alinha os itens ao topo: cartões de alturas diferentes não se esticam até a mais alta.\n`stretch` (padrão) iguala a altura dos itens.",
+            "defaultValue": {
+              "value": "\"stretch\""
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselProps",
+                "fileName": "src/components/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "emptyLabel": {
+            "name": "emptyLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Texto mostrado quando não há itens. Sem ele, a faixa vazia fica sem texto.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselProps",
+                "fileName": "src/components/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselProps",
+                "fileName": "src/components/Carousel/Carousel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "Título da faixa (também rotula a região).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Ícone decorativo antes do título.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "Ação no cabeçalho, ex.: \"Ver tudo\".",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "itemWidth": {
+          "name": "itemWidth",
+          "description": "Largura de cada item.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "160"
+            }
+          }
+        },
+        "fill": {
+          "name": "fill",
+          "description": "Mostra o conteúdo em bloco, sem trilho nem setas. Use quando o conteúdo é um único estado\n(vazio, erro, esqueleto) que precisa ocupar a largura toda.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "rail": {
+          "name": "rail",
+          "description": "`auto` alinha os itens ao topo: cartões de alturas diferentes não se esticam até a mais alta.\n`stretch` (padrão) iguala a altura dos itens.",
+          "type": {
+            "required": false,
+            "raw": "\"stretch\" | \"auto\"",
+            "name": "enum",
+            "value": [
+              "stretch",
+              "auto"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"stretch\" | \"auto\""
+            },
+            "defaultValue": {
+              "summary": "\"stretch\""
+            }
+          }
+        },
+        "emptyLabel": {
+          "name": "emptyLabel",
+          "description": "Texto mostrado quando não há itens. Sem ele, a faixa vazia fica sem texto.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

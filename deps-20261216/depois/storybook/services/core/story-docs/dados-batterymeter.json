@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-batterymeter": {
+      "id": "dados-batterymeter",
+      "name": "BatteryMeter",
+      "path": "./src/stories/BatteryMeter.stories.tsx",
+      "import": "import { BatteryMeter, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-batterymeter--exemplo": {
+          "id": "dados-batterymeter--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

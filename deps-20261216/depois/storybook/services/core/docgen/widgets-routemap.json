@@ -1,0 +1,341 @@
+{
+  "components": {
+    "widgets-routemap": {
+      "id": "widgets-routemap",
+      "path": "./src/stories/RouteMap.stories.tsx",
+      "name": "RouteMap",
+      "description": "Mapa de trajeto do canto-widget (aba Mapa): rota desenhada ao entrar, brilho, trechos coloridos\npelo trânsito, pino que cresce ao passar o mouse, ponto \"você está aqui\" com pulso e selo ao vivo.\nO fundo é uma grade estilizada; troque por tiles reais via `className`/children se quiser.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RouteMap",
+        "exportName": "RouteMap",
+        "filePath": "src/index.ts",
+        "props": {
+          "segments": {
+            "name": "segments",
+            "required": true,
+            "type": {
+              "name": "RouteSegment[]",
+              "element": {
+                "name": "RouteSegment"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RouteMapProps",
+              "fileName": "src/components/RouteMap/RouteMap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RouteMapProps",
+                "fileName": "src/components/RouteMap/RouteMap.tsx"
+              }
+            ]
+          },
+          "me": {
+            "name": "me",
+            "required": false,
+            "type": {
+              "name": "[number, number]"
+            },
+            "description": "Onde você está: ponto com anel pulsante.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RouteMapProps",
+              "fileName": "src/components/RouteMap/RouteMap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RouteMapProps",
+                "fileName": "src/components/RouteMap/RouteMap.tsx"
+              }
+            ]
+          },
+          "pins": {
+            "name": "pins",
+            "required": false,
+            "type": {
+              "name": "MapPin[]",
+              "element": {
+                "name": "MapPin"
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "RouteMapProps",
+              "fileName": "src/components/RouteMap/RouteMap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RouteMapProps",
+                "fileName": "src/components/RouteMap/RouteMap.tsx"
+              }
+            ]
+          },
+          "selected": {
+            "name": "selected",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RouteMapProps",
+              "fileName": "src/components/RouteMap/RouteMap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RouteMapProps",
+                "fileName": "src/components/RouteMap/RouteMap.tsx"
+              }
+            ]
+          },
+          "onSelectPin": {
+            "name": "onSelectPin",
+            "required": false,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RouteMapProps",
+              "fileName": "src/components/RouteMap/RouteMap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RouteMapProps",
+                "fileName": "src/components/RouteMap/RouteMap.tsx"
+              }
+            ]
+          },
+          "live": {
+            "name": "live",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra o selo \"ao vivo\" piscando.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RouteMapProps",
+              "fileName": "src/components/RouteMap/RouteMap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RouteMapProps",
+                "fileName": "src/components/RouteMap/RouteMap.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RouteMapProps",
+              "fileName": "src/components/RouteMap/RouteMap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RouteMapProps",
+                "fileName": "src/components/RouteMap/RouteMap.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "220"
+            },
+            "parent": {
+              "name": "RouteMapProps",
+              "fileName": "src/components/RouteMap/RouteMap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RouteMapProps",
+                "fileName": "src/components/RouteMap/RouteMap.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RouteMapProps",
+              "fileName": "src/components/RouteMap/RouteMap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RouteMapProps",
+                "fileName": "src/components/RouteMap/RouteMap.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "segments": {
+          "name": "segments",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "RouteSegment[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "RouteSegment"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "RouteSegment[]"
+            }
+          }
+        },
+        "me": {
+          "name": "me",
+          "description": "Onde você está: ponto com anel pulsante.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "[number, number]"
+          },
+          "table": {
+            "type": {
+              "summary": "[number, number]"
+            }
+          }
+        },
+        "pins": {
+          "name": "pins",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "MapPin[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MapPin"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "MapPin[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onSelectPin": {
+          "name": "onSelectPin",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "live": {
+          "name": "live",
+          "description": "Mostra o selo \"ao vivo\" piscando.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "220"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

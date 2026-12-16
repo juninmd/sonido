@@ -1,0 +1,131 @@
+{
+  "components": {
+    "superfícies-liquidglass": {
+      "id": "superfícies-liquidglass",
+      "path": "./src/stories/LiquidGlass.stories.tsx",
+      "name": "LiquidGlass",
+      "description": "Vidro que curva o fundo nas bordas, como uma lente. A refração só existe no Chromium; nos outros\nnavegadores fica o vidro fosco, e com transparência reduzida fica opaco. Use em peças pequenas\n(barras, pílulas, controles): o filtro custa caro em áreas grandes.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LiquidGlass",
+        "exportName": "LiquidGlass",
+        "filePath": "src/index.ts",
+        "props": {
+          "radius": {
+            "name": "radius",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Raio dos cantos em px.",
+            "defaultValue": {
+              "value": "24"
+            },
+            "parent": {
+              "name": "LiquidGlassProps",
+              "fileName": "src/components/LiquidGlass/LiquidGlass.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LiquidGlassProps",
+                "fileName": "src/components/LiquidGlass/LiquidGlass.tsx"
+              }
+            ]
+          },
+          "bevel": {
+            "name": "bevel",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Largura da borda que curva o que está atrás, em px.",
+            "defaultValue": {
+              "value": "16"
+            },
+            "parent": {
+              "name": "LiquidGlassProps",
+              "fileName": "src/components/LiquidGlass/LiquidGlass.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LiquidGlassProps",
+                "fileName": "src/components/LiquidGlass/LiquidGlass.tsx"
+              }
+            ]
+          },
+          "refraction": {
+            "name": "refraction",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Quanto a borda desloca o fundo, em px. `0` deixa só o vidro fosco.",
+            "defaultValue": {
+              "value": "24"
+            },
+            "parent": {
+              "name": "LiquidGlassProps",
+              "fileName": "src/components/LiquidGlass/LiquidGlass.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LiquidGlassProps",
+                "fileName": "src/components/LiquidGlass/LiquidGlass.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "radius": {
+          "name": "radius",
+          "description": "Raio dos cantos em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "24"
+            }
+          }
+        },
+        "bevel": {
+          "name": "bevel",
+          "description": "Largura da borda que curva o que está atrás, em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "16"
+            }
+          }
+        },
+        "refraction": {
+          "name": "refraction",
+          "description": "Quanto a borda desloca o fundo, em px. `0` deixa só o vidro fosco.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "24"
+            }
+          }
+        }
+      }
+    }
+  }
+}

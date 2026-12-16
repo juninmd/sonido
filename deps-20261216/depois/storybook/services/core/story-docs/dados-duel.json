@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-duel": {
+      "id": "dados-duel",
+      "name": "Duel",
+      "path": "./src/stories/Duel.stories.tsx",
+      "import": "import { Duel, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-duel--exemplo": {
+          "id": "dados-duel--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

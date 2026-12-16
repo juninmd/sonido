@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:block",
+  "title": "Switch",
+  "description": "Interruptor liga/desliga sobre `<input type=\"checkbox\" role=\"switch\">`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/switch-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Stack, Switch } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [checked, setChecked] = useState(true);\n  const [checked2, setChecked2] = useState(false);\n  return (\n    <Stack>\n      <Switch\n        checked={checked}\n        onChange={setChecked}\n        label=\"Sons de acerto\"\n        description=\"Toca um efeito ao acertar um exercício.\"\n      />\n      <Switch checked={checked2} onChange={setChecked2} label=\"Modo TV\" />\n      <Switch defaultChecked label=\"Sem estado externo\" description=\"Não controlado: o estado fica no componente.\" />\n      <Switch\n        checked={false}\n        onChange={() => {}}\n        label=\"Compartilhar progresso\"\n        error=\"Conecte uma conta para compartilhar.\"\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

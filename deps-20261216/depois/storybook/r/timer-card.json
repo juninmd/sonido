@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timer-card",
+  "type": "registry:block",
+  "title": "TimerCard",
+  "description": "Timer de cozinha, pomodoro, cronômetro ou gravação: tempo grande, pausar e parar.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/timer-card-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Stack, Text, TimerCard } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [log, setLog] = useState(\"rodando\");\n  return (\n    <Stack style={{ maxWidth: 400 }}>\n      <TimerCard duration={10} onDone={() => setLog(\"acabou!\")} onStop={() => setLog(\"parado\")} />\n      <TimerCard duration={25 * 60} label=\"Foco\" tone=\"accent\" autoStart={false} />\n      <TimerCard label=\"Gravando tela\" startAt={51} onStop={() => {}} />\n      <TimerCard wave startAt={89} onStop={() => {}} />\n      <TimerCard wave label=\"Nota de voz\" tone=\"aqua\" />\n      <Text as=\"p\" tone=\"dim\">Primeiro timer: {log}</Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lightbox",
+  "type": "registry:block",
+  "title": "Lightbox",
+  "description": "Visualizador em tela cheia: ← → e deslize para navegar, Esc fecha só ele (não o diálogo por baixo).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/lightbox-demo.tsx",
+      "type": "registry:component",
+      "content": "import { ImageGallery } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const mk = (n) => {\n    const svg = '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"500\"><rect width=\"800\" height=\"500\" fill=\"hsl(' + n * 70 + ',60%,45%)\"/><text x=\"400\" y=\"270\" font-size=\"80\" fill=\"white\" text-anchor=\"middle\">' + n + \"</text></svg>\";\n    return { url: \"data:image/svg+xml;utf8,\" + encodeURIComponent(svg), alt: \"Imagem \" + n, credit: \"Sonido\" };\n  };\n  const images = [1, 2, 3, 4].map(mk);\n  return <ImageGallery images={images} label=\"Galeria de exemplo\" />;\n}\n"
+    }
+  ]
+}

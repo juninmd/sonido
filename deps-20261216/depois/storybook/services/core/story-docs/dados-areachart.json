@@ -1,0 +1,45 @@
+{
+  "components": {
+    "dados-areachart": {
+      "id": "dados-areachart",
+      "name": "AreaChart",
+      "path": "./src/stories/AreaChart.stories.tsx",
+      "import": "import { AreaChart, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-areachart--exemplo": {
+          "id": "dados-areachart--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        },
+        "dados-areachart--erro": {
+          "id": "dados-areachart--erro",
+          "name": "Erro",
+          "snippet": "const Erro = () => (\n  <AreaChart\n    label=\"Ouvintes por dia\"\n    labels={[]}\n    series={[]}\n    error=\"Não deu para carregar os ouvintes. A conexão caiu às 14h32.\"\n    onRetry={() => {}}\n  />\n);",
+          "template": [
+            "const Erro = () => (\n  <AreaChart\n    label=\"Ouvintes por dia\"\n    labels={[]}\n    series={[]}\n    error=\"Não deu para carregar os ouvintes. A conexão caiu às 14h32.\"\n    onRetry={() => {}}\n  />\n);"
+          ]
+        },
+        "dados-areachart--carregando": {
+          "id": "dados-areachart--carregando",
+          "name": "Carregando",
+          "snippet": "const Carregando = () => <AreaChart label=\"Ouvintes por dia\" labels={[]} series={[]} loading />;",
+          "template": [
+            "const Carregando = () => <AreaChart label=\"Ouvintes por dia\" labels={[]} series={[]} loading />;"
+          ]
+        },
+        "dados-areachart--vazio": {
+          "id": "dados-areachart--vazio",
+          "name": "Vazio",
+          "snippet": "const Vazio = () => <AreaChart label=\"Ouvintes por dia\" labels={[]} series={[]} emptyTitle=\"Nenhum ouvinte ainda\" />;",
+          "template": [
+            "const Vazio = () => <AreaChart label=\"Ouvintes por dia\" labels={[]} series={[]} emptyTitle=\"Nenhum ouvinte ainda\" />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

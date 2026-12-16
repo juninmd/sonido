@@ -1,0 +1,652 @@
+{
+  "components": {
+    "superfícies-hero": {
+      "id": "superfícies-hero",
+      "path": "./src/stories/Hero.stories.tsx",
+      "name": "Hero",
+      "description": "Destaque de página com título que sobe palavra por palavra (games-gallery).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Hero",
+        "exportName": "Hero",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "meta": {
+            "name": "meta",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Linha de metadados (gênero, ano, horas…).",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Botões de ação.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "backdrop": {
+            "name": "backdrop",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Imagem de fundo desfocada; sem ela, usa o ambiente do tema.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "ambient": {
+            "name": "ambient",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Luz de fundo (halo) vinda do `backdrop`, no canto da faixa. Sem `backdrop`, não faz nada.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "slides": {
+            "name": "slides",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Quantidade de slides do destaque. Com mais de um, mostra a paginação; o conteúdo do slide\ncontinua com o chamador (ex.: trocar `key` e os textos a cada `onSlideChange`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "slideIndex": {
+            "name": "slideIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Slide atual, de 0 até `slides - 1`. Padrão 0.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "onSlideChange": {
+            "name": "onSlideChange",
+            "required": false,
+            "type": {
+              "name": "(index: number) => void"
+            },
+            "description": "Chamado com o índice ao trocar de slide por ponto ou seta.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "dots": {
+            "name": "dots",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Pontos de paginação (quando há `slides`). Padrão `true`.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "arrows": {
+            "name": "arrows",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Setas anterior e próxima, nas pontas da paginação. Padrão `false`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "aside": {
+            "name": "aside",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Conteúdo à direita (capa, anel de progresso).",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "poster": {
+            "name": "poster",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Capa ao lado do título, ex.: `<Artwork />`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Conteúdo sob os metadados, ex.: sinopse.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "collapsible": {
+            "name": "collapsible",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Fica sticky e encolhe com o scroll até sobrar uma faixa de `collapsedHeight` px.\nExpõe o progresso 0..1 em `--sn-hero-p` e ganha `sn-hero--collapsed` no fim.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "collapsedHeight": {
+            "name": "collapsedHeight",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Altura da faixa que continua visível quando recolhido.",
+            "defaultValue": {
+              "value": "132"
+            },
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "stickyOffset": {
+            "name": "stickyOffset",
+            "required": false,
+            "type": {
+              "name": "StickyOffset | undefined"
+            },
+            "description": "Distância do topo em px (ex.: altura da barra do app), ou função que a mede.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "titleAs": {
+            "name": "titleAs",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"h1\" | \"h2\"",
+              "value": [
+                {
+                  "value": "\"h1\""
+                },
+                {
+                  "value": "\"h2\""
+                }
+              ]
+            },
+            "description": "Elemento do título. Use `h2` quando a página já tem outro `h1` (ex.: destaque dentro de uma tela).",
+            "defaultValue": {
+              "value": "\"h1\""
+            },
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/components/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/components/Hero/Hero.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "meta": {
+          "name": "meta",
+          "description": "Linha de metadados (gênero, ano, horas…).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Botões de ação.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "backdrop": {
+          "name": "backdrop",
+          "description": "Imagem de fundo desfocada; sem ela, usa o ambiente do tema.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ambient": {
+          "name": "ambient",
+          "description": "Luz de fundo (halo) vinda do `backdrop`, no canto da faixa. Sem `backdrop`, não faz nada.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "slides": {
+          "name": "slides",
+          "description": "Quantidade de slides do destaque. Com mais de um, mostra a paginação; o conteúdo do slide\ncontinua com o chamador (ex.: trocar `key` e os textos a cada `onSlideChange`).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "slideIndex": {
+          "name": "slideIndex",
+          "description": "Slide atual, de 0 até `slides - 1`. Padrão 0.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "onSlideChange": {
+          "name": "onSlideChange",
+          "description": "Chamado com o índice ao trocar de slide por ponto ou seta.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(index: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(index: number) => void"
+            }
+          }
+        },
+        "dots": {
+          "name": "dots",
+          "description": "Pontos de paginação (quando há `slides`). Padrão `true`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "arrows": {
+          "name": "arrows",
+          "description": "Setas anterior e próxima, nas pontas da paginação. Padrão `false`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "aside": {
+          "name": "aside",
+          "description": "Conteúdo à direita (capa, anel de progresso).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "poster": {
+          "name": "poster",
+          "description": "Capa ao lado do título, ex.: `<Artwork />`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Conteúdo sob os metadados, ex.: sinopse.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "collapsible": {
+          "name": "collapsible",
+          "description": "Fica sticky e encolhe com o scroll até sobrar uma faixa de `collapsedHeight` px.\nExpõe o progresso 0..1 em `--sn-hero-p` e ganha `sn-hero--collapsed` no fim.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "collapsedHeight": {
+          "name": "collapsedHeight",
+          "description": "Altura da faixa que continua visível quando recolhido.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "132"
+            }
+          }
+        },
+        "stickyOffset": {
+          "name": "stickyOffset",
+          "description": "Distância do topo em px (ex.: altura da barra do app), ou função que a mede.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StickyOffset | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "StickyOffset | undefined"
+            }
+          }
+        },
+        "titleAs": {
+          "name": "titleAs",
+          "description": "Elemento do título. Use `h2` quando a página já tem outro `h1` (ex.: destaque dentro de uma tela).",
+          "type": {
+            "required": false,
+            "raw": "\"h1\" | \"h2\"",
+            "name": "enum",
+            "value": [
+              "h1",
+              "h2"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"h1\" | \"h2\""
+            },
+            "defaultValue": {
+              "summary": "\"h1\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

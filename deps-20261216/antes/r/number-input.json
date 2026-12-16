@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-input",
+  "type": "registry:block",
+  "title": "NumberInput",
+  "description": "Campo numérico com − e + (spinbutton ARIA): setas, PageUp/PageDown e Home/End. Entende vírgula decimal.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/number-input-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { NumberInput, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [qtd, setQtd] = useState(2);\n  const [preco, setPreco] = useState(49.9);\n  return (\n    <Stack gap=\"lg\" style={{ maxWidth: 240 }}>\n      <NumberInput label=\"Quantidade\" value={qtd} onChange={setQtd} min={1} max={10} />\n      <NumberInput label=\"Preço\" value={preco} onChange={setPreco} min={0} step={0.5} format={{ style: \"currency\", currency: \"BRL\" }} />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

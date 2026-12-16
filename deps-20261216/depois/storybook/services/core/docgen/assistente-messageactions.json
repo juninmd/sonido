@@ -1,0 +1,631 @@
+{
+  "components": {
+    "assistente-messageactions": {
+      "id": "assistente-messageactions",
+      "path": "./src/stories/MessageActions.stories.tsx",
+      "name": "MessageActions",
+      "description": "Barra silenciosa sob a resposta do assistente: copiar, gerar de novo, avaliar, ouvir e trocar de versão.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MessageActions",
+        "exportName": "MessageActions",
+        "filePath": "src/index.ts",
+        "props": {
+          "text": {
+            "name": "text",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto da mensagem: vai para a área de transferência e calibra a leitura em voz alta.",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "MessageActionKey[]",
+              "element": {
+                "name": "enum",
+                "raw": "\"copy\" | \"feedback\" | \"regenerate\" | \"speak\"",
+                "value": [
+                  {
+                    "value": "\"copy\""
+                  },
+                  {
+                    "value": "\"feedback\""
+                  },
+                  {
+                    "value": "\"regenerate\""
+                  },
+                  {
+                    "value": "\"speak\""
+                  }
+                ]
+              }
+            },
+            "description": "Quais ações mostrar e em que ordem.",
+            "defaultValue": {
+              "value": "[\"copy\", \"regenerate\", \"feedback\", \"speak\"]"
+            },
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          },
+          "versions": {
+            "name": "versions",
+            "required": false,
+            "type": {
+              "name": "number | string[] | undefined"
+            },
+            "description": "Todas as versões, ou só quantas são. Com duas ou mais, aparece o alternador ‹ 2 / 3 ›.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          },
+          "version": {
+            "name": "version",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Versão atual (0-based), controlada.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          },
+          "defaultVersion": {
+            "name": "defaultVersion",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Versão inicial quando não controlada. Padrão: a última.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          },
+          "onVersionChange": {
+            "name": "onVersionChange",
+            "required": false,
+            "type": {
+              "name": "(index: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          },
+          "onCopy": {
+            "name": "onCopy",
+            "required": false,
+            "type": {
+              "name": "(text?: string | undefined) => void"
+            },
+            "description": "Chamado depois de copiar, com o texto.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          },
+          "onRegenerate": {
+            "name": "onRegenerate",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Chamado ao gerar de novo. Adicione uma versão a `versions` e o alternador mostra a nova.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          },
+          "regenerating": {
+            "name": "regenerating",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mantém o ícone girando enquanto a nova versão é escrita.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          },
+          "onFeedback": {
+            "name": "onFeedback",
+            "required": false,
+            "type": {
+              "name": "(kind: MessageFeedback, reason?: string | undefined) => void"
+            },
+            "description": "Chamado com o voto na hora, `null` ao tirar, e de novo com o motivo quando o retorno é enviado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          },
+          "reasons": {
+            "name": "reasons",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Motivos rápidos do retorno negativo. A última opção abre o campo de texto livre.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          },
+          "onSpeak": {
+            "name": "onSpeak",
+            "required": false,
+            "type": {
+              "name": "(playing: boolean) => void"
+            },
+            "description": "Chamado quando a leitura começa (`true`) e para (`false`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          },
+          "speaking": {
+            "name": "speaking",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Leitura controlada; ligue ao seu tocador. Sem ele, a barra toca pelo tempo do texto.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          },
+          "speakDuration": {
+            "name": "speakDuration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Duração da leitura não controlada, em ms.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          },
+          "quiet": {
+            "name": "quiet",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Apagado até a mensagem (ancestral `[data-sn-message]`) ou a barra receberem foco ou hover. Padrão `true`.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível da barra.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MessageActionsProps",
+              "fileName": "src/components/MessageActions/MessageActions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageActionsProps",
+                "fileName": "src/components/MessageActions/MessageActions.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "text": {
+          "name": "text",
+          "description": "Texto da mensagem: vai para a área de transferência e calibra a leitura em voz alta.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Quais ações mostrar e em que ordem.",
+          "type": {
+            "required": false,
+            "raw": "MessageActionKey[]",
+            "name": "array",
+            "value": {
+              "raw": "\"copy\" | \"feedback\" | \"regenerate\" | \"speak\"",
+              "name": "enum",
+              "value": [
+                "copy",
+                "feedback",
+                "regenerate",
+                "speak"
+              ]
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "MessageActionKey[]"
+            },
+            "defaultValue": {
+              "summary": "['copy', 'regenerate', 'feedback', 'speak']"
+            }
+          }
+        },
+        "versions": {
+          "name": "versions",
+          "description": "Todas as versões, ou só quantas são. Com duas ou mais, aparece o alternador ‹ 2 / 3 ›.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | string[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | string[] | undefined"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "version": {
+          "name": "version",
+          "description": "Versão atual (0-based), controlada.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "defaultVersion": {
+          "name": "defaultVersion",
+          "description": "Versão inicial quando não controlada. Padrão: a última.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onVersionChange": {
+          "name": "onVersionChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(index: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(index: number) => void"
+            }
+          }
+        },
+        "onCopy": {
+          "name": "onCopy",
+          "description": "Chamado depois de copiar, com o texto.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(text?: string | undefined) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(text?: string | undefined) => void"
+            }
+          }
+        },
+        "onRegenerate": {
+          "name": "onRegenerate",
+          "description": "Chamado ao gerar de novo. Adicione uma versão a `versions` e o alternador mostra a nova.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "regenerating": {
+          "name": "regenerating",
+          "description": "Mantém o ícone girando enquanto a nova versão é escrita.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onFeedback": {
+          "name": "onFeedback",
+          "description": "Chamado com o voto na hora, `null` ao tirar, e de novo com o motivo quando o retorno é enviado.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(kind: MessageFeedback, reason?: string | undefined) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(kind: MessageFeedback, reason?: string | undefined) => void"
+            }
+          }
+        },
+        "reasons": {
+          "name": "reasons",
+          "description": "Motivos rápidos do retorno negativo. A última opção abre o campo de texto livre.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "onSpeak": {
+          "name": "onSpeak",
+          "description": "Chamado quando a leitura começa (`true`) e para (`false`).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(playing: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(playing: boolean) => void"
+            }
+          }
+        },
+        "speaking": {
+          "name": "speaking",
+          "description": "Leitura controlada; ligue ao seu tocador. Sem ele, a barra toca pelo tempo do texto.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "speakDuration": {
+          "name": "speakDuration",
+          "description": "Duração da leitura não controlada, em ms.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "quiet": {
+          "name": "quiet",
+          "description": "Apagado até a mensagem (ancestral `[data-sn-message]`) ou a barra receberem foco ou hover. Padrão `true`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível da barra.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

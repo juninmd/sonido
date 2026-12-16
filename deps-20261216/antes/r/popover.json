@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:block",
+  "title": "Popover",
+  "description": "Camada flutuante ancorada no gatilho: vira quando falta espaço, fecha com Esc",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/popover-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Button, Popover, Stack, Text, TextField } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack direction=\"row\" wrap={false} align=\"stretch\">\n      <Popover\n        label=\"Compartilhar\"\n        trigger={(p) => (\n          <Button variant=\"secondary\" {...p}>\n            Compartilhar\n          </Button>\n        )}\n      >\n        {(close) => (\n          <Stack gap=\"sm\">\n            <strong>Compartilhar lista</strong>\n            <TextField label=\"Link\" defaultValue=\"https://sonido.dev/l/42\" />\n            <Button onClick={close}>Copiar e fechar</Button>\n          </Stack>\n        )}\n      </Popover>\n      <Popover\n        label=\"Ajuda\"\n        placement=\"bottom-end\"\n        trigger={(p) => (\n          <Button variant=\"ghost\" {...p}>\n            O que é isso?\n          </Button>\n        )}\n      >\n        <Text as=\"p\">Alinha pelo fim do gatilho com placement=\"bottom-end\".</Text>\n      </Popover>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

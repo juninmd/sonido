@@ -1,0 +1,71 @@
+{
+  "components": {
+    "ações-buttongroup": {
+      "id": "ações-buttongroup",
+      "path": "./src/stories/ButtonGroup.stories.tsx",
+      "name": "ButtonGroup",
+      "description": "Grupo de botões. Partes: `ButtonGroup.Separator` e `ButtonGroup.Text` (também exportadas como `ButtonGroupSeparator` e `ButtonGroupText`).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ButtonGroup",
+        "exportName": "ButtonGroup",
+        "filePath": "src/index.ts",
+        "props": {
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "Direção da fileira de botões. Os cantos internos ficam retos e as bordas se encontram.",
+            "defaultValue": {
+              "value": "\"horizontal\""
+            },
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/ButtonGroup/ButtonGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonGroupProps",
+                "fileName": "src/components/ButtonGroup/ButtonGroup.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "orientation": {
+          "name": "orientation",
+          "description": "Direção da fileira de botões. Os cantos internos ficam retos e as bordas se encontram.",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

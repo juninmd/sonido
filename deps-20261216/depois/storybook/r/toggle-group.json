@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group",
+  "type": "registry:block",
+  "title": "ToggleGroup",
+  "description": "Grupo de botões ligado/desligado. Partes: `ToggleGroup.Item` (também exportada como `ToggleGroupItem`).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/toggle-group-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Item, Markdown, Stack, ToggleGroup } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [align, setAlign] = useState(\"left\");\n  const [tags, setTags] = useState([\"pdf\"]);\n  return (\n    <Stack>\n      <ToggleGroup type=\"single\" value={align} onValueChange={setAlign} aria-label=\"Alinhamento\">\n        <ToggleGroup.Item value=\"left\">Esquerda</ToggleGroup.Item>\n        <ToggleGroup.Item value=\"center\">Centro</ToggleGroup.Item>\n        <ToggleGroup.Item value=\"right\">Direita</ToggleGroup.Item>\n      </ToggleGroup>\n      <ToggleGroup type=\"multiple\" value={tags} onValueChange={setTags} variant=\"outline\" aria-label=\"Formatos\">\n        <ToggleGroup.Item value=\"pdf\">PDF</ToggleGroup.Item>\n        <ToggleGroup.Item value=\"docx\">DOCX</ToggleGroup.Item>\n        <ToggleGroup.Item value=\"md\">Markdown</ToggleGroup.Item>\n      </ToggleGroup>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

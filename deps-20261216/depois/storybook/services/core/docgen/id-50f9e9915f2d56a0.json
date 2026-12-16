@@ -1,0 +1,86 @@
+{
+  "components": {
+    "formulários-fieldset": {
+      "id": "formulários-fieldset",
+      "path": "./src/stories/Fieldset.stories.tsx",
+      "name": "Fieldset",
+      "description": "Agrupa campos relacionados (endereço, preferências) com legenda. `disabled` desliga todos de uma vez.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Fieldset",
+        "exportName": "Fieldset",
+        "filePath": "src/index.ts",
+        "props": {
+          "legend": {
+            "name": "legend",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Nome do grupo, lido junto com cada campo de dentro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldsetProps",
+              "fileName": "src/components/Fieldset/Fieldset.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldsetProps",
+                "fileName": "src/components/Fieldset/Fieldset.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Explicação do grupo, ligada ao fieldset.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldsetProps",
+              "fileName": "src/components/Fieldset/Fieldset.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldsetProps",
+                "fileName": "src/components/Fieldset/Fieldset.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "legend": {
+          "name": "legend",
+          "description": "Nome do grupo, lido junto com cada campo de dentro.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Explicação do grupo, ligada ao fieldset.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

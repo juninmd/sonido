@@ -1,0 +1,263 @@
+{
+  "components": {
+    "superfícies-sourcestack": {
+      "id": "superfícies-sourcestack",
+      "path": "./src/stories/SourceStack.stories.tsx",
+      "name": "SourceStack",
+      "description": "\"3 fontes · Folha · InfoMoney +1\": a mesma história em outras fontes, a um clique de distância\nem vez de repetida em cartões separados. Some com menos de duas fontes.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SourceStack",
+        "exportName": "SourceStack",
+        "filePath": "src/index.ts",
+        "props": {
+          "source": {
+            "name": "source",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Fonte do item principal.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SourceStackProps",
+              "fileName": "src/components/SourceStack/SourceStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SourceStackProps",
+                "fileName": "src/components/SourceStack/SourceStack.tsx"
+              }
+            ]
+          },
+          "count": {
+            "name": "count",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Total de fontes distintas, incluindo `source`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SourceStackProps",
+              "fileName": "src/components/SourceStack/SourceStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SourceStackProps",
+                "fileName": "src/components/SourceStack/SourceStack.tsx"
+              }
+            ]
+          },
+          "links": {
+            "name": "links",
+            "required": true,
+            "type": {
+              "name": "SourceLink[]",
+              "element": {
+                "name": "SourceLink"
+              }
+            },
+            "description": "As outras fontes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SourceStackProps",
+              "fileName": "src/components/SourceStack/SourceStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SourceStackProps",
+                "fileName": "src/components/SourceStack/SourceStack.tsx"
+              }
+            ]
+          },
+          "preview": {
+            "name": "preview",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Quantos nomes aparecem na linha antes do \"+N\".",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "SourceStackProps",
+              "fileName": "src/components/SourceStack/SourceStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SourceStackProps",
+                "fileName": "src/components/SourceStack/SourceStack.tsx"
+              }
+            ]
+          },
+          "formatCount": {
+            "name": "formatCount",
+            "required": false,
+            "type": {
+              "name": "(count: number) => string"
+            },
+            "description": "Texto do botão: recebe o total.",
+            "defaultValue": {
+              "value": "(n) => `${n} fontes`"
+            },
+            "parent": {
+              "name": "SourceStackProps",
+              "fileName": "src/components/SourceStack/SourceStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SourceStackProps",
+                "fileName": "src/components/SourceStack/SourceStack.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto do botão no nome acessível.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SourceStackProps",
+              "fileName": "src/components/SourceStack/SourceStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SourceStackProps",
+                "fileName": "src/components/SourceStack/SourceStack.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SourceStackProps",
+              "fileName": "src/components/SourceStack/SourceStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SourceStackProps",
+                "fileName": "src/components/SourceStack/SourceStack.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "source": {
+          "name": "source",
+          "description": "Fonte do item principal.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "count": {
+          "name": "count",
+          "description": "Total de fontes distintas, incluindo `source`.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "links": {
+          "name": "links",
+          "description": "As outras fontes.",
+          "type": {
+            "required": true,
+            "raw": "SourceLink[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SourceLink"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SourceLink[]"
+            }
+          }
+        },
+        "preview": {
+          "name": "preview",
+          "description": "Quantos nomes aparecem na linha antes do \"+N\".",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "formatCount": {
+          "name": "formatCount",
+          "description": "Texto do botão: recebe o total.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(count: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(count: number) => string"
+            },
+            "defaultValue": {
+              "summary": "n => `${ n } fontes`"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Texto do botão no nome acessível.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

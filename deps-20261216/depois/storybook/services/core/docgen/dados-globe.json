@@ -1,0 +1,179 @@
+{
+  "components": {
+    "dados-globe": {
+      "id": "dados-globe",
+      "path": "./src/stories/Globe.stories.tsx",
+      "name": "Globe",
+      "description": "Globo de pontos com marcadores e arcos. Gira arrastando, com as setas ou escolhendo um marcador.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Globe",
+        "exportName": "Globe",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível do globo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GlobeProps",
+              "fileName": "src/components/Globe/Globe.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GlobeProps",
+                "fileName": "src/components/Globe/Globe.tsx"
+              }
+            ]
+          },
+          "markers": {
+            "name": "markers",
+            "required": false,
+            "type": {
+              "name": "GlobeMarker[]",
+              "element": {
+                "name": "GlobeMarker"
+              }
+            },
+            "description": "Pontos marcados; cada um vira um botão que gira o globo até ele.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "GlobeProps",
+              "fileName": "src/components/Globe/Globe.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GlobeProps",
+                "fileName": "src/components/Globe/Globe.tsx"
+              }
+            ]
+          },
+          "arcs": {
+            "name": "arcs",
+            "required": false,
+            "type": {
+              "name": "[number, number][]",
+              "element": {
+                "name": "[number, number]"
+              }
+            },
+            "description": "Ligações entre marcadores, por índice, desenhadas em arco.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "GlobeProps",
+              "fileName": "src/components/Globe/Globe.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GlobeProps",
+                "fileName": "src/components/Globe/Globe.tsx"
+              }
+            ]
+          },
+          "autoRotate": {
+            "name": "autoRotate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Gira sozinho até a pessoa interagir.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "GlobeProps",
+              "fileName": "src/components/Globe/Globe.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GlobeProps",
+                "fileName": "src/components/Globe/Globe.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Nome acessível do globo.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "markers": {
+          "name": "markers",
+          "description": "Pontos marcados; cada um vira um botão que gira o globo até ele.",
+          "type": {
+            "required": false,
+            "raw": "GlobeMarker[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "GlobeMarker"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "GlobeMarker[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "arcs": {
+          "name": "arcs",
+          "description": "Ligações entre marcadores, por índice, desenhadas em arco.",
+          "type": {
+            "required": false,
+            "raw": "[number, number][]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "[number, number]"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "[number, number][]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "autoRotate": {
+          "name": "autoRotate",
+          "description": "Gira sozinho até a pessoa interagir.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

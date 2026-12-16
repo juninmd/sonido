@@ -1,0 +1,86 @@
+{
+  "components": {
+    "exibição-flipcard": {
+      "id": "exibição-flipcard",
+      "path": "./src/stories/FlipCard.stories.tsx",
+      "name": "FlipCard",
+      "description": "Cartão de duas faces que vira por botão. A face escondida sai do foco e do leitor de tela.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FlipCard",
+        "exportName": "FlipCard",
+        "filePath": "src/index.ts",
+        "props": {
+          "front": {
+            "name": "front",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FlipCardProps",
+              "fileName": "src/components/FlipCard/FlipCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FlipCardProps",
+                "fileName": "src/components/FlipCard/FlipCard.tsx"
+              }
+            ]
+          },
+          "back": {
+            "name": "back",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FlipCardProps",
+              "fileName": "src/components/FlipCard/FlipCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FlipCardProps",
+                "fileName": "src/components/FlipCard/FlipCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "front": {
+          "name": "front",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "back": {
+          "name": "back",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

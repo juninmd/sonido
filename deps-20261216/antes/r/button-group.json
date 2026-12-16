@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group",
+  "type": "registry:block",
+  "title": "ButtonGroup",
+  "description": "Grupo de botões. Partes: `ButtonGroup.Separator` e `ButtonGroup.Text` (também exportadas como `ButtonGroupSeparator` e `ButtonGroupText`).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/button-group-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Button, ButtonGroup, Separator, Stack, Text, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack>\n      <ButtonGroup aria-label=\"Zoom\">\n        <Button variant=\"secondary\">−</Button>\n        <ButtonGroup.Text>100%</ButtonGroup.Text>\n        <Button variant=\"secondary\">+</Button>\n      </ButtonGroup>\n      <ButtonGroup aria-label=\"Salvar\">\n        <Button>Salvar</Button>\n        <ButtonGroup.Separator />\n        <Button variant=\"secondary\">Mais opções</Button>\n      </ButtonGroup>\n      <ButtonGroup orientation=\"vertical\" aria-label=\"Ordenar\">\n        <Button variant=\"secondary\">Recentes</Button>\n        <Button variant=\"secondary\">Antigos</Button>\n      </ButtonGroup>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

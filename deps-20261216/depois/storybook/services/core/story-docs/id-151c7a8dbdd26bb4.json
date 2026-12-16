@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-borderbeam": {
+      "id": "superfícies-borderbeam",
+      "name": "BorderBeam",
+      "path": "./src/stories/BorderBeam.stories.tsx",
+      "import": "import { BorderBeam, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-borderbeam--exemplo": {
+          "id": "superfícies-borderbeam--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

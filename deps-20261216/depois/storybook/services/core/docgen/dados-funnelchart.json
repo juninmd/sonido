@@ -1,0 +1,130 @@
+{
+  "components": {
+    "dados-funnelchart": {
+      "id": "dados-funnelchart",
+      "path": "./src/stories/FunnelChart.stories.tsx",
+      "name": "FunnelChart",
+      "description": "Funil de conversão: cada barra é proporcional à primeira etapa e mostra quanto sobrou da anterior.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FunnelChart",
+        "exportName": "FunnelChart",
+        "filePath": "src/index.ts",
+        "props": {
+          "steps": {
+            "name": "steps",
+            "required": true,
+            "type": {
+              "name": "FunnelStep[]",
+              "element": {
+                "name": "FunnelStep"
+              }
+            },
+            "description": "Etapas em ordem, da entrada à conversão.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FunnelChartProps",
+              "fileName": "src/components/FunnelChart/FunnelChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FunnelChartProps",
+                "fileName": "src/components/FunnelChart/FunnelChart.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título acessível.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FunnelChartProps",
+              "fileName": "src/components/FunnelChart/FunnelChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FunnelChartProps",
+                "fileName": "src/components/FunnelChart/FunnelChart.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "(n: number) => string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "String"
+            },
+            "parent": {
+              "name": "FunnelChartProps",
+              "fileName": "src/components/FunnelChart/FunnelChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FunnelChartProps",
+                "fileName": "src/components/FunnelChart/FunnelChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "steps": {
+          "name": "steps",
+          "description": "Etapas em ordem, da entrada à conversão.",
+          "type": {
+            "required": true,
+            "raw": "FunnelStep[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "FunnelStep"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "FunnelStep[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Título acessível.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(n: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(n: number) => string"
+            },
+            "defaultValue": {
+              "summary": "String"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menubar",
+  "type": "registry:block",
+  "title": "Menubar",
+  "description": "Barra de menus: `Menubar.Menu` com `Menubar.Trigger`, `Menubar.Content`, `Menubar.Item`,",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/menubar-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Item, Menu, Menubar, Separator, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [last, setLast] = useState(\"nada ainda\");\n  const pick = (label) => () => setLast(label);\n  return (\n    <Stack gap=\"md\">\n      <Menubar>\n        <Menubar.Menu value=\"arquivo\">\n          <Menubar.Trigger>Arquivo</Menubar.Trigger>\n          <Menubar.Content>\n            <Menubar.Item onSelect={pick(\"Novo\")}>\n              Novo\n              <Menubar.Shortcut>⌘N</Menubar.Shortcut>\n            </Menubar.Item>\n            <Menubar.Item onSelect={pick(\"Abrir\")}>Abrir</Menubar.Item>\n            <Menubar.Separator />\n            <Menubar.Item onSelect={pick(\"Salvar\")}>\n              Salvar\n              <Menubar.Shortcut>⌘S</Menubar.Shortcut>\n            </Menubar.Item>\n          </Menubar.Content>\n        </Menubar.Menu>\n        <Menubar.Menu value=\"editar\">\n          <Menubar.Trigger>Editar</Menubar.Trigger>\n          <Menubar.Content>\n            <Menubar.Item onSelect={pick(\"Desfazer\")}>Desfazer</Menubar.Item>\n            <Menubar.Item onSelect={pick(\"Refazer\")}>Refazer</Menubar.Item>\n          </Menubar.Content>\n        </Menubar.Menu>\n      </Menubar>\n      <Text tone=\"dim\" size=\"xs\">\n        {\"Última ação: \"}\n        <b>{last}</b>\n      </Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

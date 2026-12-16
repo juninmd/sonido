@@ -1,0 +1,453 @@
+# Sonido (@juninmd/sonido)
+
+> Design system React do juninmd: mais de 250 componentes, blocos de tela prontos, CLI, 8 temas, i18n, utilitários do Brasil, tokens para Figma e Tailwind e servidor MCP para agentes. React 18+, ESM, CSS em um arquivo, sem dependências além do React.
+
+Instale com `npm install @juninmd/sonido`, importe `@juninmd/sonido/styles.css` uma vez e use os componentes (ou por componente: `@juninmd/sonido/css/base.css` + `./css/<Nome>.css`).
+Temas por atributo: `<html data-theme="light">`. Densidade: `data-density="compact|comfortable|spacious"`. Idioma/RTL: `<SonidoProvider locale="en-US" dir="rtl" density="comfortable">`.
+Servidor MCP para agentes: `npx -y -p @juninmd/sonido sonido-mcp` (tools + `get_tailwind_setup` + `prompts`). CLI: `npx @juninmd/sonido init | add <bloco> | theme <#hex> | tokens`.
+Tokens para Figma (W3C DTCG): `@juninmd/sonido/tokens.json`. Tailwind v4 (`@theme inline`, `@custom-variant`, `@utility`): `@import "@juninmd/sonido/tailwind.css"`.
+
+## Guia de escolha rápida (Quando usar / Evitar)
+
+| Necessidade / Intenção | Use | Evite |
+| --- | --- | --- |
+| Confirmação destrutiva / modal crítico | `AlertDialog` (ou `ConfirmButton` inline) | `window.confirm` ou `Dialog` genérico sem ação explícita |
+| Diálogo modal geral | `Dialog` | `<div>` com `position: fixed` manual |
+| Painel lateral / gaveta mobile | `Sheet` ou `Drawer` | `Dialog` manual em canto de tela |
+| Notificação temporária | `Toast` (`useToast`) | `Alert` flutuante com `position: fixed` |
+| Código 2FA / OTP | `InputOTP` | Vários `<input maxLength={1}>` soltos |
+| Região assíncrona (carregando/erro/vazio) | `DataState` (ou props `loading`/`error`/`onRetry` em tabelas/gráficos) | Ternário sem estado de erro ou recuperação |
+| Tabelas densas e controles compactos | `DataTable` / `Table` + `data-density="compact"` | CSS ad-hoc encolhendo `font-size < 13px` |
+| Escolha única de modo/opção | `SegmentedControl`, `Tabs`, `SubTabs` ou `RadioGroup` | Fileira de vários `<Button>` disputando destaque |
+| Estilização customizada com Tailwind v4 | `@import "@juninmd/sonido/tailwind.css"` (`bg-sn-surface`, `sn-compact:`, `sn-focus-ring`) | Cores hex cruas (`bg-[#...]`) que quebram os 8 temas |
+
+## Regras de UI (resumo)
+
+- Layout com `Container`, `Section`, `Stack` e `Grid`; espaço só da escala (`gap="sm|md|lg|xl"`), nunca `gap` em px.
+- Texto em 3 tamanhos com `Text` (13, 15 e 18px), nada abaixo de 13px, rótulos em frase normal.
+- Toda região de dados com carregando, erro e vazio (`DataState`, ou `loading`/`error`/`onRetry` em tabela, lista e gráficos).
+- Sem sobrelinha ou selo acima do título, sem Card dentro de Card, uma ação primária por seção.
+- Sem rolagem lateral em 390px. Alvos de toque de 24px ou mais. Movimento de 140 a 240ms, nunca `transition: all`.
+- Comece pelos blocos prontos e confira com `npx @juninmd/sonido lint src` (ou a ferramenta MCP `review_ui`).
+- [Regras completas](https://juninmd.github.io/sonido/ui-rules.md)
+
+## Blocos (telas prontas)
+
+- Casca de app (`npx @juninmd/sonido add app-shell`): Barra lateral com links, barra do topo e conteúdo. Desktop aberta, tablet só ícones, celular em gaveta; acompanha o redimensionamento. Usa Sidebar, SidebarProvider, SkipLink.
+- Painel de vendas (`npx @juninmd/sonido add dashboard`): Navegação lateral, indicadores, gráfico da semana, tendência e tabela dos últimos pedidos. Usa Badge, BarChart, Button, DataState, DataTable, NavRail, PageHeader, Sparkline.
+- Entrar (`npx @juninmd/sonido add login`): Tela de login com validação no envio, lembrar de mim, esqueci a senha e carregamento no botão. Usa Button, Card, Checkbox, TextField.
+- Checkout com Pix (`npx @juninmd/sonido add checkout-pix`): Checkout em 3 passos: nome e CPF validado, cobrança Pix (BR Code com CRC16) e confirmação. Usa Alert, Button, Card, MaskedField, PixCard, Stepper, TextField.
+- Configurações (`npx @juninmd/sonido add settings`): Perfil, notificações, aparência com os 8 temas e zona de perigo com confirmação. Usa Button, Card, ConfirmButton, PageHeader, Select, Switch, Tabs, TextField, ThemeSwitcher.
+- Lista de clientes (`npx @juninmd/sonido add customers`): Busca sem acento, filtro por plano com contagem, tabela ordenável, paginação e estado vazio. Usa Avatar, Badge, Button, DataState, DataTable, EmptyState, FilterChips, PageHeader, Pagination, SearchField.
+- Preços (`npx @juninmd/sonido add pricing`): Planos com ciclo mensal ou anual, desconto, plano em destaque e lista do que cada um inclui. Usa Badge, Button, Card, Tabs.
+- Página 404 (`npx @juninmd/sonido add not-found`): Página não encontrada com o endereço procurado, link para o início e botão de voltar. Usa Button.
+- Tabela de dados (`npx @juninmd/sonido add data-table-recipe`): Receita de tabela com busca, filtro por status, ordenação, seleção com ação em massa, colunas visíveis e paginação. Usa Badge, Button, DataState, DataTable, FilterChips, Menu, Pagination, SearchField, Select.
+- Visão geral (`npx @juninmd/sonido add overview`): Saudação, troca de indicador e período, gráfico, origem das visitas, equipe com filtro e colunas, e exportação com andamento. Usa AreaChart, Avatar, Badge, ColumnToggle, DataTable, PageHeader, ProgressButton, SegmentedBar, SegmentedControl, Stat, TextField.
+
+- [Catálogo completo para LLMs](https://juninmd.github.io/sonido/llms-full.txt): props e exemplo de cada componente
+- [Registry JSON](https://juninmd.github.io/sonido/registry.json): compatível com `npx shadcn add https://juninmd.github.io/sonido/r/<nome>.json`
+
+## Superfícies
+
+- [Accordion](https://juninmd.github.io/sonido/componentes/accordion/): Seções expansíveis com altura animada (grid 0fr → 1fr).
+- [AmbientBackdrop](https://juninmd.github.io/sonido/componentes/ambient-backdrop/): Fundo atmosférico com duas manchas de cor desfocadas e vinheta (games-gallery + nerd-watch).
+- [Artwork](https://juninmd.github.io/sonido/componentes/artwork/): Arte (capa, pôster) com fade-in e placeholder em gradiente de cor estável derivada do título (nerd-watch + games-gallery).
+- [AsciiField](https://juninmd.github.io/sonido/componentes/ascii-field/): Fundo de caracteres em canvas, na cor do texto do tema. Use dentro de um pai posicionado.
+- [Bento](https://juninmd.github.io/sonido/componentes/bento/): Grade bento (BentoGrid do mika). Itens podem ocupar 2 colunas com `.sn-bento__wide`.
+- [BorderBeam](https://juninmd.github.io/sonido/componentes/border-beam/): Um feixe de luz percorre a borda: marca o item que está em andamento ou merece atenção.
+- [Card](https://juninmd.github.io/sonido/componentes/card/): Contêiner de conteúdo, montado em partes: `Card.Media`, `Card.Header`, `Card.Title`, `Card.Description`,
+- [CardBody](https://juninmd.github.io/sonido/componentes/card/): Área de conteúdo principal do `Card`.
+- [CardDescription](https://juninmd.github.io/sonido/componentes/card/): Subtítulo ou linha de apoio do `Card`.
+- [CardFooter](https://juninmd.github.io/sonido/componentes/card/): Rodapé do `Card` para ações ou metadados finais.
+- [CardHeader](https://juninmd.github.io/sonido/componentes/card/): Cabeçalho do cartão; agrupa título, descrição ou ações curtas no topo.
+- [CardMedia](https://juninmd.github.io/sonido/componentes/card/): Faixa de mídia no topo do `Card`; aceita imagem (`src`) ou conteúdo customizado com fallback no gradiente do tema.
+- [CardTitle](https://juninmd.github.io/sonido/componentes/card/): Título principal do `Card`.
+- [Carousel](https://juninmd.github.io/sonido/componentes/carousel/): Faixa horizontal com scroll-snap e setas que rolam uma página (nerd-watch).
+- [Dialog](https://juninmd.github.io/sonido/componentes/dialog/): Diálogo sobre `<dialog>` nativo: foco preso, Esc e clique no fundo fecham.
+- [Drawer](https://juninmd.github.io/sonido/componentes/drawer/): Gaveta que sobe da base da tela, com alça e pontos de parada (`snapPoints`).
+- [GridBackground](https://juninmd.github.io/sonido/componentes/grid-background/): Fundo de grade fina para seções e heróis; use dentro de um pai posicionado.
+- [Hero](https://juninmd.github.io/sonido/componentes/hero/): Destaque de página com título que sobe palavra por palavra (games-gallery).
+- [HoverCard](https://juninmd.github.io/sonido/componentes/hover-card/): Cartão de pré-visualização: `HoverCard.Trigger` e `HoverCard.Content`.
+- [HoverCardContent](https://juninmd.github.io/sonido/componentes/hover-card/): Conteúdo do cartão, em portal. Fica aberto enquanto o ponteiro estiver sobre ele.
+- [HoverCardTrigger](https://juninmd.github.io/sonido/componentes/hover-card/): Envolve o elemento que dispara o cartão (link, botão). Hover abre após atraso; foco abre na hora.
+- [ImageGallery](https://juninmd.github.io/sonido/componentes/lightbox/): Faixa de miniaturas que abre o {@link Lightbox} na imagem escolhida.
+- [Lightbox](https://juninmd.github.io/sonido/componentes/lightbox/): Visualizador em tela cheia: ← → e deslize para navegar, Esc fecha só ele (não o diálogo por baixo).
+- [LiquidGlass](https://juninmd.github.io/sonido/componentes/liquid-glass/): Vidro que curva o fundo nas bordas, como uma lente. A refração só existe no Chromium; nos outros
+- [MediaShelf](https://juninmd.github.io/sonido/componentes/media-shelf/): Prateleira de mídia: o `Carousel` com os quatro estados de uma região de dados (carregando,
+- [PageHeader](https://juninmd.github.io/sonido/componentes/page-header/): Cabeçalho canônico de página (PageHero do mika): ícone, pílulas, título, ações e números.
+- [Popover](https://juninmd.github.io/sonido/componentes/popover/): Camada flutuante ancorada no gatilho: vira quando falta espaço, fecha com Esc
+- [PosterCard](https://juninmd.github.io/sonido/componentes/poster-card/): Cartão de mídia: arte com selo, nota, progresso e número de ranking, mais nome, fatos e ações. É o tijolo
+- [ProgressiveBlur](https://juninmd.github.io/sonido/componentes/progressive-blur/): Desfoque que cresce em direção à borda: some o conteúdo sob uma barra sem um corte duro.
+- [ShaderBackground](https://juninmd.github.io/sonido/componentes/shader-background/): Fundo animado em WebGL com as cores do tema; use dentro de um pai posicionado.
+- [SourceStack](https://juninmd.github.io/sonido/componentes/source-stack/): "3 fontes · Folha · InfoMoney +1": a mesma história em outras fontes, a um clique de distância
+- [Spotlight](https://juninmd.github.io/sonido/componentes/spotlight/): Superfície em que um foco de luz acompanha o ponteiro, acendendo o fundo e a borda por perto.
+- [Surface](https://juninmd.github.io/sonido/componentes/surface/): Material de vidro do Sonido como bloco simples, para montar componentes próprios.
+- [TiltCard](https://juninmd.github.io/sonido/componentes/tilt-card/): Cartão que se inclina em 3D na direção do mouse. Fica parado no toque e com movimento reduzido.
+
+## Ações
+
+- [ActionBar](https://juninmd.github.io/sonido/componentes/action-bar/): Barra flutuante de ações em lote, presa ao pé da área enquanto há seleção.
+- [ActionMenu](https://juninmd.github.io/sonido/componentes/action-menu/): Botão redondo de criar que abre as ações possíveis. Teclado e foco vêm do menu do Sonido.
+- [AlertDialog](https://juninmd.github.io/sonido/componentes/alert-dialog/): Diálogo de confirmação sobre `<dialog>` nativo, para ações destrutivas ou irreversíveis.
+- [AlertDialogAction](https://juninmd.github.io/sonido/componentes/alert-dialog/): Confirma a ação e fecha o diálogo. Use `onClick` para o efeito.
+- [AlertDialogCancel](https://juninmd.github.io/sonido/componentes/alert-dialog/): Fecha sem confirmar. É o botão que recebe o foco quando o diálogo abre.
+- [AlertDialogContent](https://juninmd.github.io/sonido/componentes/alert-dialog/): O `<dialog role="alertdialog">` com o painel. Esc fecha; clique no fundo não.
+- [AlertDialogDescription](https://juninmd.github.io/sonido/componentes/alert-dialog/): Texto explicativo do diálogo de alerta (`aria-describedby`).
+- [AlertDialogFooter](https://juninmd.github.io/sonido/componentes/alert-dialog/): Rodapé do diálogo de alerta com os botões `AlertDialog.Cancel` e `AlertDialog.Action`.
+- [AlertDialogHeader](https://juninmd.github.io/sonido/componentes/alert-dialog/): Cabeçalho do diálogo de alerta; agrupa `AlertDialog.Title` e `AlertDialog.Description`.
+- [AlertDialogTitle](https://juninmd.github.io/sonido/componentes/alert-dialog/): Título acessível do diálogo de alerta (`aria-labelledby`).
+- [AlertDialogTrigger](https://juninmd.github.io/sonido/componentes/alert-dialog/): Abre o diálogo. Com `asChild`, usa o seu próprio elemento.
+- [Button](https://juninmd.github.io/sonido/componentes/button/): Botão base do Sonido. Para ícone sozinho, use `size="icon"` e `aria-label`.
+- [ButtonGroup](https://juninmd.github.io/sonido/componentes/button-group/): Grupo de botões. Partes: `ButtonGroup.Separator` e `ButtonGroup.Text` (também exportadas como `ButtonGroupSeparator` e `ButtonGroupText`).
+- [ButtonGroupSeparator](https://juninmd.github.io/sonido/componentes/button-group/): Divisor visual entre dois botões do grupo.
+- [ButtonGroupText](https://juninmd.github.io/sonido/componentes/button-group/): Texto ou rótulo estático dentro do grupo, com a mesma altura dos botões.
+- [CardStack](https://juninmd.github.io/sonido/componentes/card-stack/): Pilha de cartões: arraste para a direita para salvar, para a esquerda para pular.
+- [ConfirmButton](https://juninmd.github.io/sonido/componentes/confirm-button/): Ação destrutiva em dois passos, inline (canto-widget).
+- [HoldButton](https://juninmd.github.io/sonido/componentes/hold-button/): Confirma segurando o botão: soltar antes cancela. Funciona com toque, mouse, Espaço e Enter.
+- [LikeButton](https://juninmd.github.io/sonido/componentes/like-button/): Coração que enche e solta faíscas ao curtir, com contador.
+- [ProgressButton](https://juninmd.github.io/sonido/componentes/progress-button/): Botão que mostra o andamento dentro dele: baixar, exportar, enviar. Mantém o foco durante a ação.
+- [Sheet](https://juninmd.github.io/sonido/componentes/sheet/): `Sheet` compatível com shadcn: painel lateral deslizante construído sobre `Dialog` (`variant="drawer"`).
+- [SheetClose](https://juninmd.github.io/sonido/componentes/sheet/): Botão ou wrapper que fecha o `Sheet`.
+- [SheetContent](https://juninmd.github.io/sonido/componentes/sheet/): Conteúdo do painel lateral deslizante `Sheet`.
+- [SheetDescription](https://juninmd.github.io/sonido/componentes/sheet/): Descrição complementar no cabeçalho do `Sheet`.
+- [SheetFooter](https://juninmd.github.io/sonido/componentes/sheet/): Rodapé do `Sheet` para ações finais.
+- [SheetHeader](https://juninmd.github.io/sonido/componentes/sheet/): Cabeçalho do `Sheet`; agrupa `SheetTitle` e `SheetDescription`.
+- [SheetTitle](https://juninmd.github.io/sonido/componentes/sheet/): Título acessível do painel lateral `Sheet`.
+- [SheetTrigger](https://juninmd.github.io/sonido/componentes/sheet/): Gatilho que abre o painel lateral `Sheet`.
+- [SlideButton](https://juninmd.github.io/sonido/componentes/slide-button/): Confirma deslizando até o fim. É um `input type="range"`: no teclado, a tecla End leva ao fim,
+- [SortableList](https://juninmd.github.io/sonido/componentes/sortable-list/): Lista com ordem ajustável (fila do ytm-desktop): arraste uma linha ou use os botões de subir e
+- [SplitButton](https://juninmd.github.io/sonido/componentes/split-button/): Ação principal em um clique, alternativas na seta ao lado.
+- [SwipeRow](https://juninmd.github.io/sonido/componentes/swipe-row/): Linha que revela ações ao ser arrastada para o lado. Arrastar nunca é o único caminho:
+- [Toggle](https://juninmd.github.io/sonido/componentes/toggle/): Botão de duas posições (ligado/desligado) com `aria-pressed`. Para um conjunto, use `ToggleGroup`.
+- [ToggleGroup](https://juninmd.github.io/sonido/componentes/toggle-group/): Grupo de botões ligado/desligado. Partes: `ToggleGroup.Item` (também exportada como `ToggleGroupItem`).
+- [ToggleGroupItem](https://juninmd.github.io/sonido/componentes/toggle-group/): Item de `ToggleGroup`. Herda variante, tamanho e estado desabilitado do grupo.
+- [Tray](https://juninmd.github.io/sonido/componentes/tray/): Bandeja (faxina "Órbita"): junta itens marcados em qualquer lugar da tela, mostra o total e
+
+## Dados
+
+- [ActivityCalendar](https://juninmd.github.io/sonido/componentes/activity-calendar/): Um ano em dias (CalendarHeatmap do franca-segura): 53 semanas em colunas, sete dias em linhas.
+- [AreaChart](https://juninmd.github.io/sonido/componentes/area-chart/): AreaChart com estados de carregando, erro e vazio (mesmo contrato do BarChart).
+- [BarChart](https://juninmd.github.io/sonido/componentes/bar-chart/): Gráfico de barras só com CSS (nerd-watch): texto nítido, marcas focáveis e tabela para leitores de tela.
+- [BatteryMeter](https://juninmd.github.io/sonido/componentes/battery-meter/): Bateria com cor por nível: verde, âmbar abaixo de 50% e vermelho (piscando) abaixo de `low`.
+- [CandlestickChart](https://juninmd.github.io/sonido/componentes/candlestick-chart/): Abertura, máxima, mínima e fechamento por período. Alta é vazada e baixa é cheia,
+- [ChangeSummary](https://juninmd.github.io/sonido/componentes/change-summary/): Resumo do que mudou desde a última vez: uma métrica por linha, com a tendência em palavra e cor.
+- [ColumnToggle](https://juninmd.github.io/sonido/componentes/column-toggle/): Botão "Colunas" para escolher o que a tabela mostra. A última coluna visível não pode ser escondida.
+- [CountUp](https://juninmd.github.io/sonido/componentes/count-up/): Número que anima até o valor (rAF, easeOutExpo). Instantâneo com reduced-motion.
+- [DataTable](https://juninmd.github.io/sonido/componentes/data-table/): Tabela com ordenação por coluna (`aria-sort`) e cabeçalho fixo opcional (`stickyHeader`).
+- [DonutChart](https://juninmd.github.io/sonido/componentes/donut-chart/): DonutChart com estados de carregando, erro e vazio (mesmo contrato do BarChart).
+- [DropOverlay](https://juninmd.github.io/sonido/componentes/drop-overlay/): Camada de "solte aqui" na janela inteira, para importar arrastando arquivos de qualquer lugar.
+- [Duel](https://juninmd.github.io/sonido/componentes/duel/): Placar de duelo (treta-aovivo / eleicoes-radar): VS, coroa que cai e balança no líder, anel dourado que brilha.
+- [EventCalendar](https://juninmd.github.io/sonido/componentes/event-calendar/): Mês com os compromissos marcados; o dia escolhido lista os seus logo abaixo.
+- [FacetList](https://juninmd.github.io/sonido/componentes/facet-list/): Filtro de escolha única com miniatura e contagem por linha; ganha busca (sem acento) quando a lista é longa (games-gallery).
+- [ForceGraph](https://juninmd.github.io/sonido/componentes/force-graph/): Grafo de força em canvas, sem dependências: nós se repelem, arestas puxam conforme o peso.
+- [FunnelChart](https://juninmd.github.io/sonido/componentes/funnel-chart/): Funil de conversão: cada barra é proporcional à primeira etapa e mostra quanto sobrou da anterior.
+- [GanttChart](https://juninmd.github.io/sonido/componentes/gantt-chart/): Cronograma: uma linha por tarefa, datas escritas e barra do início ao fim. É uma tabela, então o leitor de tela lê as datas.
+- [Gauge](https://juninmd.github.io/sonido/componentes/gauge/): Medidor em meia-lua para um valor dentro de um intervalo: uso de disco, cota, pontuação.
+- [Globe](https://juninmd.github.io/sonido/componentes/globe/): Globo de pontos com marcadores e arcos. Gira arrastando, com as setas ou escolhendo um marcador.
+- [GroupedBarChart](https://juninmd.github.io/sonido/componentes/grouped-bar-chart/): GroupedBarChart com estados de carregando, erro e vazio (mesmo contrato do BarChart).
+- [Heatmap](https://juninmd.github.io/sonido/componentes/heatmap/): Mapa de calor em cinco faixas de uma matiz, com entrada escalonada (franca-segura + canto-heat).
+- [Item](https://juninmd.github.io/sonido/componentes/item/): Linha de lista: `Item.Media`, `Item.Content`, `Item.Title`, `Item.Description`, `Item.Actions` e `Item.Group`.
+- [ItemActions](https://juninmd.github.io/sonido/componentes/item/): Botões ou controles à direita do item.
+- [ItemContent](https://juninmd.github.io/sonido/componentes/item/): Bloco de texto do item (título e descrição), ocupa o espaço restante.
+- [ItemDescription](https://juninmd.github.io/sonido/componentes/item/): Descrição curta abaixo do título.
+- [ItemGroup](https://juninmd.github.io/sonido/componentes/item/): Agrupa `Item`s em uma coluna.
+- [ItemMedia](https://juninmd.github.io/sonido/componentes/item/): Mídia à esquerda do item: ícone, imagem ou avatar.
+- [ItemTitle](https://juninmd.github.io/sonido/componentes/item/): Título do item.
+- [Kanban](https://juninmd.github.io/sonido/componentes/kanban/): Quadro de tarefas em colunas. Arraste o cartão ou use "Mover para", que funciona no teclado e no toque.
+- [KeyValueList](https://juninmd.github.io/sonido/componentes/key-value-list/): Lista de pares rótulo/valor (InfoRow do mika): duas colunas no desktop e empilhada no celular.
+- [Legend](https://juninmd.github.io/sonido/componentes/legend/): Legenda de gráfico: amostra de cor + rótulo, na ordem das séries.
+- [Lens](https://juninmd.github.io/sonido/componentes/lens/): Lupa arrastável com aro de vidro, para gráficos densos e mapas. Setas movem, Shift acelera, + e − mudam o zoom.
+- [MeterCard](https://juninmd.github.io/sonido/componentes/meter-card/): Cartão de consumo/cota (ai-session-monitor): anel, barras por janela, selo de renovação e alerta pulsante.
+- [Odometer](https://juninmd.github.io/sonido/componentes/odometer/): Odômetro do eleicoes-radar: cada dígito é uma coluna 0–9 que rola até o valor novo.
+- [ProgressBar](https://juninmd.github.io/sonido/componentes/progress-bar/): Barra de progresso linear, determinada ou indeterminada.
+- [ProgressRing](https://juninmd.github.io/sonido/componentes/progress-ring/): Anel de progresso com traço em gradiente (LevelRing do games-gallery).
+- [RadarChart](https://juninmd.github.io/sonido/componentes/radar-chart/): RadarChart com estados de carregando, erro e vazio (mesmo contrato dos outros gráficos).
+- [RadialClock](https://juninmd.github.io/sonido/componentes/radial-clock/): Relógio de 24 h (franca-segura): fatia por hora com raio pela raiz da área, pico de 3 h em vermelho, setas navegam.
+- [SankeyChart](https://juninmd.github.io/sonido/componentes/sankey-chart/): Fluxo de um total entre etapas: a espessura de cada faixa é o valor.
+- [SegmentedBar](https://juninmd.github.io/sonido/componentes/segmented-bar/): Um todo dividido em partes: barra horizontal em blocos, legenda e tabela oculta para leitores de tela.
+- [Sparkline](https://juninmd.github.io/sonido/componentes/sparkline/): Minigráfico de linha com área em gradiente e ponto final destacado.
+- [StackedColumns](https://juninmd.github.io/sonido/componentes/stacked-columns/): Colunas empilhadas (N séries por categoria) em CSS, com eixo, legenda e tabela oculta para leitores de tela.
+- [Stat](https://juninmd.github.io/sonido/componentes/stat/): Cartão de KPI: número animado, variação colorida e sparkline.
+- [StatTile](https://juninmd.github.io/sonido/componentes/stat-tile/): Bloco de número compacto (StatTile do mika): rótulo espaçado, valor que sobe ao mudar, tom e clique opcional.
+- [Sunburst](https://juninmd.github.io/sonido/componentes/sunburst/): Anéis hierárquicos (faxina): clique num anel para entrar e no centro para voltar.
+- [Table](https://juninmd.github.io/sonido/componentes/table/): Tabela em partes: `Table.Header`, `Table.Body`, `Table.Footer`, `Table.Row`, `Table.Head`, `Table.Cell`, `Table.Caption`.
+- [TableBody](https://juninmd.github.io/sonido/componentes/table/): Corpo (`<tbody>`).
+- [TableCaption](https://juninmd.github.io/sonido/componentes/table/): Legenda da tabela, mostrada embaixo.
+- [TableCell](https://juninmd.github.io/sonido/componentes/table/): Célula (`<td>`).
+- [TableFooter](https://juninmd.github.io/sonido/componentes/table/): Rodapé (`<tfoot>`), por exemplo para totais.
+- [TableHead](https://juninmd.github.io/sonido/componentes/table/): Célula de cabeçalho (`<th>`). `scope="col"` por padrão.
+- [TableHeader](https://juninmd.github.io/sonido/componentes/table/): Cabeçalho (`<thead>`).
+- [TableRow](https://juninmd.github.io/sonido/componentes/table/): Linha (`<tr>`). Use `data-state="selected"` para destacar.
+- [Timeline](https://juninmd.github.io/sonido/componentes/timeline/): Linha do tempo vertical para agenda, histórico e atividades.
+- [Treemap](https://juninmd.github.io/sonido/componentes/treemap/): Mapa de blocos proporcional ao tamanho (faxina). Clique abre a pasta; setas movem o foco
+- [VirtualList](https://juninmd.github.io/sonido/componentes/virtual-list/): Lista virtualizada: renderiza só as linhas visíveis. 100 mil itens rolam como 20.
+- [WordWheel](https://juninmd.github.io/sonido/componentes/word-wheel/): Roda de palavras: itens em três anéis que giram com inércia. Arraste para girar, setas para passar de
+
+## Widgets
+
+- [ActivityCard](https://juninmd.github.io/sonido/componentes/activity-card/): Atividade em andamento (chamada, timer, música, rota, entrega) num card do Sonido.
+- [ActivityIcon](https://juninmd.github.io/sonido/componentes/activity-card/): Ícone num quadrado tingido com a cor da atividade (mesmo desenho do ícone do PageHeader).
+- [AgendaRail](https://juninmd.github.io/sonido/componentes/agenda-rail/): Linha do dia do canto-widget: reuniões, tarefas com horário e janelas livres num trilho,
+- [AlertCard](https://juninmd.github.io/sonido/componentes/alert-card/): Notificação viva do canto-widget: cada tipo chega de um jeito (cai, treme, rajada, sobe, geada, névoa, brilho)
+- [CallCard](https://juninmd.github.io/sonido/componentes/call-card/): Chamada recebida (recusar e atender) ou aviso de que alguém entrou na call.
+- [CountdownRing](https://juninmd.github.io/sonido/componentes/agenda-rail/): Anel de reunião em andamento: o arco esvazia até o fim e mostra os minutos restantes.
+- [DirectionsCard](https://juninmd.github.io/sonido/componentes/directions-card/): Navegação passo a passo: seta da manobra, distância, rua e chegada.
+- [HourlyForecast](https://juninmd.github.io/sonido/componentes/hourly-forecast/): Linha de previsão por hora com ícones animados. A primeira coluna fica destacada.
+- [LogoMarquee](https://juninmd.github.io/sonido/componentes/logo-marquee/): Faixa infinita de logos: loop sem emenda, pausa no hover e no foco, linha estática com movimento reduzido.
+- [Marquee](https://juninmd.github.io/sonido/componentes/marquee/): Faixa infinita de qualquer conteúdo, horizontal ou vertical. Vira lista estática com movimento reduzido.
+- [NowLine](https://juninmd.github.io/sonido/componentes/agenda-rail/): A linha vermelha do agora, com o ponto que bate (canto-now-dot).
+- [PixCard](https://juninmd.github.io/sonido/componentes/pix-card/): Card de cobrança Pix: valor, recebedor e o "copia e cola" (BR Code com CRC) com botão de copiar.
+- [PlayerCard](https://juninmd.github.io/sonido/componentes/player-card/): O que está tocando: capa, equalizador, posição da faixa e controles.
+- [RouteMap](https://juninmd.github.io/sonido/componentes/route-map/): Mapa de trajeto do canto-widget (aba Mapa): rota desenhada ao entrar, brilho, trechos coloridos
+- [TestimonialWall](https://juninmd.github.io/sonido/componentes/testimonial-wall/): Parede de depoimentos: colunas que rolam em direções alternadas e param ao passar o mouse ou focar.
+- [TimerCard](https://juninmd.github.io/sonido/componentes/timer-card/): Timer de cozinha, pomodoro, cronômetro ou gravação: tempo grande, pausar e parar.
+- [TrafficGauge](https://juninmd.github.io/sonido/componentes/route-map/): Medidor de trânsito: arco que varre e muda de cor conforme o atraso (map-gauge).
+- [WeatherIcon](https://juninmd.github.io/sonido/componentes/weather-icon/): Condição do tempo como uma pequena cena animada (canto-widget). `night` troca o sol pela lua.
+- [WeatherSky](https://juninmd.github.io/sonido/componentes/weather-sky/): Cartão com o céu vivo do canto-widget: gradiente por condição e canvas com sol, estrelas,
+
+## Feedback
+
+- [Alert](https://juninmd.github.io/sonido/componentes/alert/): Mensagem em linha. `danger` usa `role="alert"`; os demais, `role="status"`.
+- [DataState](https://juninmd.github.io/sonido/componentes/data-state/): Os quatro estados de uma região de dados (carregando, erro, vazio e pronto) com o mesmo desenho
+- [EmptyState](https://juninmd.github.io/sonido/componentes/empty-state/): Estado vazio ou de erro recuperável, com ação opcional.
+- [Equalizer](https://juninmd.github.io/sonido/componentes/live-badge/): Indicador de fala (onda de 4 barras) do treta-aovivo; com reduced-motion as barras ficam paradas, não somem.
+- [LiveBadge](https://juninmd.github.io/sonido/componentes/live-badge/): Selo "AO VIVO" com o ponto de tally (treta-aovivo / eleicoes-radar).
+- [Loader](https://juninmd.github.io/sonido/componentes/loader/): Indicador de espera com mais presença que o `Spinner`. Com movimento reduzido, fica parado.
+- [ProgressTracker](https://juninmd.github.io/sonido/componentes/progress-tracker/): Checklist de primeiros passos: barra de progresso e passos que se marcam, com auto-play para demonstração.
+- [SaveIndicator](https://juninmd.github.io/sonido/componentes/save-indicator/): Estado do salvamento automático (SettingsSaveIndicator do mika): ponto, giro, check e erro em pílula viva.
+- [ScanProgress](https://juninmd.github.io/sonido/componentes/scan-progress/): Números ao vivo de uma tarefa longa (faxina): quantos itens, ritmo e tempo, com o item atual.
+- [ScrollProgress](https://juninmd.github.io/sonido/componentes/scroll-progress/): Barra fina no topo da página que cresce com a rolagem (progresso de leitura).
+- [Skeleton](https://juninmd.github.io/sonido/componentes/skeleton/): Placeholder com brilho enquanto o conteúdo carrega.
+- [Spinner](https://juninmd.github.io/sonido/componentes/spinner/): Indicador de carregamento circular. Decorativo por padrão.
+- [Stamp](https://juninmd.github.io/sonido/componentes/stamp/): Carimbo de veredito (treta-aovivo) e selo de vencedor (eleicoes-radar).
+- [StatusBanner](https://juninmd.github.io/sonido/componentes/status-banner/): Faixa de estado do app inteiro (sem conexão, modo leitura, manutenção) acima do conteúdo.
+- [TipsPanel](https://juninmd.github.io/sonido/componentes/tips-panel/): Grade de dicas curtas, uma ação por dica; ao agir, a dica vira concluída.
+- [ToastProvider](https://juninmd.github.io/sonido/componentes/toast-provider/): Coloque uma vez no topo do app. Os toasts se empilham (até `visibleToasts` à vista), abrem ao passar o mouse,
+- [Tour](https://juninmd.github.io/sonido/componentes/tour/): Passo a passo guiado que destaca partes da tela, um de cada vez.
+- [UptimeBar](https://juninmd.github.io/sonido/componentes/uptime-bar/): Histórico de disponibilidade de um serviço, um traço por dia, com o percentual do período.
+
+## Exibição
+
+- [AnnotatedText](https://juninmd.github.io/sonido/componentes/annotated-text/): Texto com palavras interativas (InteractiveText do pobre-lingo): cada token com `id` abre um
+- [Avatar](https://juninmd.github.io/sonido/componentes/avatar/): Foto ou iniciais com cor estável derivada do nome.
+- [AvatarGroup](https://juninmd.github.io/sonido/componentes/avatar/): Avatares sobrepostos com contador do excedente.
+- [Badge](https://juninmd.github.io/sonido/componentes/badge/): Pílula para status, contagem e categoria.
+- [CodeBlock](https://juninmd.github.io/sonido/componentes/code-block/): Bloco de código para ler e copiar: cabeçalho com nome, números, linhas marcadas e cor própria por linguagem.
+- [Countdown](https://juninmd.github.io/sonido/componentes/countdown/): Contagem regressiva em dias, horas, minutos e segundos para lançamentos e prazos de oferta.
+- [FlipCard](https://juninmd.github.io/sonido/componentes/flip-card/): Cartão de duas faces que vira por botão. A face escondida sai do foco e do leitor de tela.
+- [JsonViewer](https://juninmd.github.io/sonido/componentes/json-viewer/): Árvore recolhível de um JSON, com `<details>` nativo: teclado e leitor de tela de graça.
+- [Kbd](https://juninmd.github.io/sonido/componentes/kbd/): Tecla de atalho. Ex.: `<Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>`.
+- [QrCode](https://juninmd.github.io/sonido/componentes/qr-code/): QR Code em SVG, sem dependência. Fica sempre escuro sobre claro, que é o que as câmeras leem.
+- [Quote](https://juninmd.github.io/sonido/componentes/quote/): Citação com autoria, no corpo do texto ou como destaque.
+- [SonidoIcon](https://juninmd.github.io/sonido/componentes/sonido-icon/): Ícone de traço do Sonido (`SonidoIcon`, para não colidir com o `Icon` que o seu app já tenha). Decorativo por padrão; passe `label` quando ele for a única informação do controle.
+- [StreakCard](https://juninmd.github.io/sonido/componentes/streak-card/): Sequência de dias cumpridos, com a semana marcada.
+- [Terminal](https://juninmd.github.io/sonido/componentes/terminal/): Saída de terminal para documentação e logs, com os comandos separados da resposta.
+- [Tooltip](https://juninmd.github.io/sonido/componentes/tooltip/): Dica no hover e no foco, ligada por `aria-describedby`. Só CSS, sem portal; onde há anchor positioning
+
+## Navegação
+
+- [AppHeader](https://juninmd.github.io/sonido/componentes/app-header/): Barra superior responsiva de uma linha: marca, links, busca e ações. Usa container query, então
+- [BottomNav](https://juninmd.github.io/sonido/componentes/bottom-nav/): Navegação de rodapé para telas pequenas: de três a cinco destinos, ao alcance do polegar.
+- [Breadcrumb](https://juninmd.github.io/sonido/componentes/breadcrumb/): Trilha de navegação. O último item é a página atual.
+- [Command](https://juninmd.github.io/sonido/componentes/command-palette/): `Command` do shadcn = `CommandPalette` (o tipo `Command` continua sendo o item da lista).
+- [CommandPalette](https://juninmd.github.io/sonido/componentes/command-palette/): Paleta de comandos (Ctrl+K): busca sem acento ou filtro próprio, itens dinâmicos, limite, grupos, ↑↓ e Enter.
+- [ContextMenu](https://juninmd.github.io/sonido/componentes/context-menu/): Menu de contexto acessível: mesmas peças do DropdownMenu, Esc e Tab fecham e devolvem o foco ao elemento anterior.
+- [ContextMenuCheckboxItem](https://juninmd.github.io/sonido/componentes/context-menu/): Item com caixa de seleção (`checked` / `onCheckedChange`) do menu de contexto.
+- [ContextMenuContent](https://juninmd.github.io/sonido/componentes/context-menu/): Painel do menu de contexto, em portal, no ponto de abertura.
+- [ContextMenuItem](https://juninmd.github.io/sonido/componentes/context-menu/): Item clicável do menu de contexto (`onSelect` e `danger`).
+- [ContextMenuLabel](https://juninmd.github.io/sonido/componentes/context-menu/): Rótulo não interativo para agrupar seções do menu de contexto.
+- [ContextMenuRadioGroup](https://juninmd.github.io/sonido/componentes/context-menu/): Grupo de escolha única (`value` / `onValueChange`) dentro do menu de contexto.
+- [ContextMenuRadioItem](https://juninmd.github.io/sonido/componentes/context-menu/): Opção individual de rádio dentro de `ContextMenuRadioGroup`.
+- [ContextMenuSeparator](https://juninmd.github.io/sonido/componentes/context-menu/): Linha separadora horizontal entre grupos do menu de contexto.
+- [ContextMenuShortcut](https://juninmd.github.io/sonido/componentes/context-menu/): Atalho de teclado alinhado à extremidade final do item do menu de contexto.
+- [ContextMenuSub](https://juninmd.github.io/sonido/componentes/context-menu/): Contêiner de submenu aninhado dentro do menu de contexto.
+- [ContextMenuSubContent](https://juninmd.github.io/sonido/componentes/context-menu/): Painel flutuante de um submenu aninhado do menu de contexto.
+- [ContextMenuSubTrigger](https://juninmd.github.io/sonido/componentes/context-menu/): Gatilho que abre o submenu aninhado (`ContextMenuSubContent`) via hover, clique ou seta direita.
+- [ContextMenuTrigger](https://juninmd.github.io/sonido/componentes/context-menu/): Área que abre o menu de contexto. Clique direito, tecla Menu ou Shift+F10 com foco dentro dela.
+- [Dock](https://juninmd.github.io/sonido/componentes/dock/): Dock flutuante que amplia sob o ponteiro, estilo macOS (games-gallery).
+- [DropdownMenu](https://juninmd.github.io/sonido/componentes/dropdown-menu/): Menu suspenso (WAI-ARIA menu button): setas, Home/End, Esc devolve o foco ao gatilho,
+- [DropdownMenuCheckboxItem](https://juninmd.github.io/sonido/componentes/dropdown-menu/): Item com caixa de seleção (`checked` / `onCheckedChange`) do menu suspenso.
+- [DropdownMenuContent](https://juninmd.github.io/sonido/componentes/dropdown-menu/): Painel do menu, em portal, ancorado ao gatilho.
+- [DropdownMenuItem](https://juninmd.github.io/sonido/componentes/dropdown-menu/): Item clicável do menu suspenso (`onSelect` e `danger`).
+- [DropdownMenuLabel](https://juninmd.github.io/sonido/componentes/dropdown-menu/): Rótulo não interativo para agrupar seções do menu suspenso.
+- [DropdownMenuRadioGroup](https://juninmd.github.io/sonido/componentes/dropdown-menu/): Grupo de escolha única (`value` / `onValueChange`) dentro do menu suspenso.
+- [DropdownMenuRadioItem](https://juninmd.github.io/sonido/componentes/dropdown-menu/): Opção individual de rádio dentro de `DropdownMenuRadioGroup`.
+- [DropdownMenuSeparator](https://juninmd.github.io/sonido/componentes/dropdown-menu/): Linha separadora horizontal entre grupos do menu suspenso.
+- [DropdownMenuShortcut](https://juninmd.github.io/sonido/componentes/dropdown-menu/): Atalho de teclado alinhado à extremidade final do item do menu suspenso.
+- [DropdownMenuSub](https://juninmd.github.io/sonido/componentes/dropdown-menu/): Contêiner de submenu aninhado dentro do menu suspenso.
+- [DropdownMenuSubContent](https://juninmd.github.io/sonido/componentes/dropdown-menu/): Painel flutuante de um submenu aninhado do menu suspenso.
+- [DropdownMenuSubTrigger](https://juninmd.github.io/sonido/componentes/dropdown-menu/): Gatilho que abre o submenu aninhado (`DropdownMenuSubContent`) via hover, clique ou seta direita.
+- [DropdownMenuTrigger](https://juninmd.github.io/sonido/componentes/dropdown-menu/): Botão que abre o menu (Enter, Espaço, clique, ou setas para cima/baixo). Devolve o foco ao fechar.
+- [FloatingHeader](https://juninmd.github.io/sonido/componentes/floating-header/): Cabeçalho em pílula de vidro que flutua sobre o conteúdo. Usa container query:
+- [Menu](https://juninmd.github.io/sonido/componentes/menu/): Menu suspenso (padrão WAI-ARIA menu button): setas, Home/End, Esc e clique fora fecham.
+- [Menubar](https://juninmd.github.io/sonido/componentes/menubar/): Barra de menus: `Menubar.Menu` com `Menubar.Trigger`, `Menubar.Content`, `Menubar.Item`,
+- [MenubarContent](https://juninmd.github.io/sonido/componentes/menubar/): Painel do menu, abaixo do título, em portal.
+- [MenubarItem](https://juninmd.github.io/sonido/componentes/menubar/): Item clicável de um menu da barra (`onSelect` e `danger`).
+- [MenubarLabel](https://juninmd.github.io/sonido/componentes/menubar/): Rótulo não interativo para agrupar opções de um menu na barra.
+- [MenubarMenu](https://juninmd.github.io/sonido/componentes/menubar/): Um menu da barra: agrupa o gatilho e o painel.
+- [MenubarSeparator](https://juninmd.github.io/sonido/componentes/menubar/): Linha separadora horizontal entre grupos dentro da barra de menus.
+- [MenubarShortcut](https://juninmd.github.io/sonido/componentes/menubar/): Atalho de teclado alinhado à extremidade final do item da barra de menus.
+- [MenubarTrigger](https://juninmd.github.io/sonido/componentes/menubar/): Título do menu na barra. Clique abre/fecha; com um menu aberto, o hover troca para este.
+- [NavigationMenu](https://juninmd.github.io/sonido/componentes/navigation-menu/): Navegação com painéis: `NavigationMenu.List`, `Item`, `Trigger`, `Content` e `Link`.
+- [NavigationMenuContent](https://juninmd.github.io/sonido/componentes/navigation-menu/): Painel do item aberto. Esc fecha e devolve o foco ao gatilho; sair do item fecha.
+- [NavigationMenuItem](https://juninmd.github.io/sonido/componentes/navigation-menu/): Item da lista: agrupa um gatilho e o seu painel.
+- [NavigationMenuLink](https://juninmd.github.io/sonido/componentes/navigation-menu/): Link dentro de um painel ou direto na lista (sem painel).
+- [NavigationMenuList](https://juninmd.github.io/sonido/componentes/navigation-menu/): Lista de itens da navegação.
+- [NavigationMenuTrigger](https://juninmd.github.io/sonido/componentes/navigation-menu/): Botão do item que abre o painel. Hover troca quando outro painel já está aberto.
+- [NavRail](https://juninmd.github.io/sonido/componentes/nav-rail/): Menu lateral agrupado por intenção, com indicador em gradiente (nerd-watch).
+- [Pagination](https://juninmd.github.io/sonido/componentes/pagination/): Paginação acessível com anterior/próxima e página atual em `aria-current`.
+- [ProfileMenu](https://juninmd.github.io/sonido/componentes/profile-menu/): Cartão da conta para o menu do avatar: pessoa, progresso do perfil e ações.
+- [Sidebar](https://juninmd.github.io/sonido/componentes/sidebar/): Barra lateral de app em partes: `Sidebar.Header`, `Sidebar.Content`, `Sidebar.Group`, `Sidebar.Item`,
+- [SidebarProvider](https://juninmd.github.io/sonido/componentes/sidebar/): Layout com Sidebar: guarda o estado, registra Ctrl+B e põe a barra e o conteúdo lado a lado.
+- [SiteFooter](https://juninmd.github.io/sonido/componentes/site-footer/): Rodapé de site com marca, colunas de links e linha legal.
+- [Stepper](https://juninmd.github.io/sonido/componentes/stepper/): Passos de um fluxo (onboarding, checkout). Concluído, atual e pendente.
+- [SubTabs](https://juninmd.github.io/sonido/componentes/sub-tabs/): O controle segmentado pequeno que fica sob o cabeçalho de uma aba (Status, GitHub, Steam).
+- [TableOfContents](https://juninmd.github.io/sonido/componentes/table-of-contents/): Índice da página que marca a seção visível enquanto a pessoa rola.
+- [Tabs](https://juninmd.github.io/sonido/componentes/tabs/): `<Tabs items value onChange label />` (API por itens) ou composável:
+- [TreeView](https://juninmd.github.io/sonido/componentes/tree-view/): Árvore (padrão tree ARIA): setas navegam e abrem/fecham, Home/End, digitar pula para o item.
+
+## IA
+
+- [ApprovalCard](https://juninmd.github.io/sonido/componentes/approval-card/): Pedido de permissão de um assistente de IA antes de executar uma ação.
+- [Citation](https://juninmd.github.io/sonido/componentes/citation/): Marca de fonte dentro de uma resposta: abre o trecho e o link no próprio lugar.
+- [ContextMeter](https://juninmd.github.io/sonido/componentes/context-meter/): Quanto da janela de contexto do modelo está ocupado, e por quê.
+- [Conversation](https://juninmd.github.io/sonido/componentes/conversation/): Área de chat que acompanha a resposta enquanto a pessoa está no fim e para de puxar quando ela sobe.
+- [MessageQueue](https://juninmd.github.io/sonido/componentes/message-queue/): Fila do que a pessoa escreveu enquanto o assistente ainda respondia.
+- [TaskPlan](https://juninmd.github.io/sonido/componentes/task-plan/): Plano de um assistente de IA: o que já fez, o que está fazendo e o que falta.
+
+## Layout
+
+- [AspectRatio](https://juninmd.github.io/sonido/componentes/aspect-ratio/): Caixa com proporção fixa. Os filhos diretos ocupam a caixa inteira (ex.: `<img>`, `<video>`).
+- [Collapsible](https://juninmd.github.io/sonido/componentes/collapsible/): Partes: `Collapsible.Trigger` e `Collapsible.Content` (também exportadas como `CollapsibleTrigger` e `CollapsibleContent`).
+- [CollapsibleContent](https://juninmd.github.io/sonido/componentes/collapsible/): Conteúdo escondível. Fica no DOM com `hidden` quando fechado.
+- [CollapsibleTrigger](https://juninmd.github.io/sonido/componentes/collapsible/): Botão que abre e fecha o conteúdo. Repassa `aria-expanded` e `aria-controls` automaticamente.
+- [Container](https://juninmd.github.io/sonido/componentes/container/): Centraliza o conteúdo da página com largura máxima e margem lateral. Uma por região da página.
+- [Grid](https://juninmd.github.io/sonido/componentes/grid/): Grade responsiva sem media query: colunas com largura mínima que se reorganizam de 320px a telas largas.
+- [GridItem](https://juninmd.github.io/sonido/componentes/grid/): Célula de `Grid` que ocupa mais de uma coluna: `<Grid.Item span={2}>`.
+- [Resizable](https://juninmd.github.io/sonido/componentes/resizable/): Painéis redimensionáveis: `Resizable.Panel` e `Resizable.Handle` (também `ResizablePanel` e `ResizableHandle`).
+- [ResizableHandle](https://juninmd.github.io/sonido/componentes/resizable/): Divisória entre dois painéis. Foco com Tab; setas movem (Shift dobra o passo); Home e End vão aos limites.
+- [ResizablePanel](https://juninmd.github.io/sonido/componentes/resizable/): Painel de um `ResizablePanelGroup`. O tamanho vem do grupo.
+- [ResizablePanelGroup](https://juninmd.github.io/sonido/componentes/resizable/): Grupo de painéis redimensionáveis. Os painéis e divisórias devem ser filhos diretos.
+- [ScrollArea](https://juninmd.github.io/sonido/componentes/scroll-area/): Área com rolagem nativa e barra fina de vidro que aparece no hover, no foco e enquanto rola.
+- [Section](https://juninmd.github.io/sonido/componentes/section/): Bloco de página com título, descrição, ação e espaço vertical da escala. Empilhe seções
+- [Separator](https://juninmd.github.io/sonido/componentes/separator/): Linha fina que separa conteúdo. Com `decorative={false}` vira `role="separator"`.
+- [SkipLink](https://juninmd.github.io/sonido/componentes/skip-link/): Link "Pular para o conteúdo": invisível até receber foco do teclado, quando aparece
+- [Stack](https://juninmd.github.io/sonido/componentes/stack/): Empilha ou alinha filhos com espaço da escala. Use no lugar de `div` com `display: flex` e `gap` em px:
+- [Text](https://juninmd.github.io/sonido/componentes/text/): Texto do corpo na escala de 3 tamanhos do Sonido. Use no lugar de `style={{ fontSize, color }}`:
+- [TitleBar](https://juninmd.github.io/sonido/componentes/title-bar/): Barra de título para janela sem moldura nativa (Tauri, Electron): área de arrastar, minimizar,
+- [VisuallyHidden](https://juninmd.github.io/sonido/componentes/visually-hidden/): Texto só para leitor de tela: fica na árvore de acessibilidade e some da tela.
+
+## Mídia
+
+- [AudioClipPlayer](https://juninmd.github.io/sonido/componentes/audio-clip-player/): Player de um trecho curto (SentenceAudioPlayer do pobre-lingo): áudio nativo com controles e
+- [Captions](https://juninmd.github.io/sonido/componentes/captions/): Faixa de legenda sobre o vídeo (player-captions-view do nerd-watch). Mostra uma fala por vez e,
+- [Compare](https://juninmd.github.io/sonido/componentes/compare/): Antes e depois com divisor arrastável. Por baixo é um `input range`, então teclado e toque já funcionam.
+- [CoverFlow](https://juninmd.github.io/sonido/componentes/cover-flow/): Carrossel em perspectiva: o item do meio fica de frente e os vizinhos inclinados. Setas, teclado e arrasto.
+- [DeviceFrame](https://juninmd.github.io/sonido/componentes/device-frame/): Moldura de notebook ou celular em CSS puro, para documentação, landing e blocos. Segue o tema.
+- [ExpandGallery](https://juninmd.github.io/sonido/componentes/expand-gallery/): Painéis lado a lado em que o escolhido se abre. No celular empilha na vertical.
+- [Lyrics](https://juninmd.github.io/sonido/componentes/lyrics/): Letra sincronizada (LyricsPanel do ytm-desktop): a linha ativa fica centralizada e clicável.
+- [MediaControls](https://juninmd.github.io/sonido/componentes/media-controls/): Controle de reprodução de áudio ou vídeo (PlayerBar do ytm-desktop). O estado vive no app:
+- [RingCarousel](https://juninmd.github.io/sonido/componentes/ring-carousel/): Carrossel em anel 3D: arraste, use as setas ou toque num cartão para trazê-lo à frente.
+- [VideoControls](https://juninmd.github.io/sonido/componentes/video-controls/): Barra de controles sobre o palco de vídeo. Coloque dentro de um pai com `position: relative`:
+- [VideoPlayer](https://juninmd.github.io/sonido/componentes/video-player/): `<video>` já ligado aos controles do Sonido: busca, volume, velocidade, legendas, PiP, tela cheia e atalhos.
+
+## Movimento
+
+- [BlackHole](https://juninmd.github.io/sonido/componentes/black-hole/): Buraco negro em canvas (faxina): partículas caem em espiral enquanto algo é apagado e o total
+- [BrandReveal](https://juninmd.github.io/sonido/componentes/brand-reveal/): Abertura de marca: uma bolha de vidro incha, vira ladrilho e revela a marca.
+- [Case3D](https://juninmd.github.io/sonido/componentes/case3-d/): Caixa 3D em CSS (capa de jogo, disco, livro) com capa, contracapa e lombada.
+- [CursorTrail](https://juninmd.github.io/sonido/componentes/cursor-trail/): Efeito decorativo que acompanha o mouse dentro do pai posicionado. Não esconde o cursor do sistema,
+- [Magnetic](https://juninmd.github.io/sonido/componentes/magnetic/): Puxa o conteúdo de leve na direção do mouse. Envolva um único botão de destaque.
+- [Motion](https://juninmd.github.io/sonido/componentes/motion/): Atalho para as classes `sn-m-*` de motion.css. Troque a `key` para tocar de novo.
+- [ScrollStack](https://juninmd.github.io/sonido/componentes/scroll-stack/): Cartões que se empilham conforme a página rola: cada um gruda um pouco abaixo do anterior.
+- [ShimmerText](https://juninmd.github.io/sonido/componentes/shimmer-text/): Texto com um reflexo que passa, para dizer "ainda trabalhando" sem girar nada.
+- [SplitFlap](https://juninmd.github.io/sonido/componentes/split-flap/): Placar de palhetas, como o de aeroporto: cada letra vira quando muda.
+- [TextReveal](https://juninmd.github.io/sonido/componentes/text-reveal/): Texto que se revela quando entra na tela. O leitor de tela recebe a frase inteira de uma vez;
+- [TextRotate](https://juninmd.github.io/sonido/componentes/text-rotate/): Alterna palavras no meio de uma frase sem mexer no layout (reserva a largura da maior).
+
+## Assistente
+
+- [BreathingDots](https://juninmd.github.io/sonido/componentes/thinking-bubble/): Três pontos que respiram (mika). Com reduced-motion ficam parados e visíveis.
+- [CommentThread](https://juninmd.github.io/sonido/componentes/comment-thread/): Um comentário com respostas: autor, hora, menções destacadas, status dobrável do assistente e respostas novas.
+- [DecisionInbox](https://juninmd.github.io/sonido/componentes/decision-inbox/): Decisões abertas com duas respostas rápidas cada; ao responder, a linha confirma e dobra.
+- [EmailDraft](https://juninmd.github.io/sonido/componentes/email-draft/): Rascunho de e-mail escrito pelo agente, para revisar: destinatário, tom, edição inline, anexo e enviar ou descartar com desfazer.
+- [EmojiBurst](https://juninmd.github.io/sonido/componentes/emoji-burst/): Área que solta emojis e um anel de onda no ponto do toque (EmojiReaction do mika). Máx. 12 rajadas vivas.
+- [MessageActions](https://juninmd.github.io/sonido/componentes/message-actions/): Barra silenciosa sob a resposta do assistente: copiar, gerar de novo, avaliar, ouvir e trocar de versão.
+- [OrbitSpinner](https://juninmd.github.io/sonido/componentes/thinking-bubble/): Quatro pontos em órbita (mika); parado vira um anel estático.
+- [PresenceOrb](https://juninmd.github.io/sonido/componentes/presence-orb/): Orbe de presença do mika: um só indicador para "o que o assistente está fazendo".
+- [PromptInput](https://juninmd.github.io/sonido/componentes/prompt-input/): Compositor de mensagem para assistente: cresce com o texto, Enter envia, Shift+Enter quebra linha,
+- [RadialMenu](https://juninmd.github.io/sonido/componentes/radial-menu/): Menu radial do mika (NeuralWheel): nós de vidro num círculo, ligados ao centro por linhas finas,
+- [ReactionBar](https://juninmd.github.io/sonido/componentes/reaction-bar/): Curtir, comentar, repostar e compartilhar numa pílula só, com contadores que rolam ao mudar.
+- [SmartRecommendation](https://juninmd.github.io/sonido/componentes/smart-recommendation/): Cartão de sugestão com sinal de confiança, alternativas para trocar e aceitar com desfazer.
+- [SpeechBubble](https://juninmd.github.io/sonido/componentes/speech-bubble/): Balão de fala do mika: vidro, ponta, filete em gradiente e revelação suave do texto em streaming.
+- [ThinkingBubble](https://juninmd.github.io/sonido/componentes/thinking-bubble/): Bolha de "pensando" do mika: vidro com mancha em gradiente, pontos que respiram, ferramenta e passos.
+- [ThinkingLoader](https://juninmd.github.io/sonido/componentes/thinking-loader/): Pílula de espera do assistente: spinner de oito raios e rótulo que passa pelas fases até virar conclusão.
+- [ToolCallCard](https://juninmd.github.io/sonido/componentes/tool-call-card/): Uma chamada de ferramenta do agente em uma linha, com status e duração; abre para argumentos e resultado.
+- [ToolCallGroup](https://juninmd.github.io/sonido/componentes/tool-call-card/): Agrupa várias chamadas sob um cabeçalho que resume quantas foram e quanto levaram no total.
+
+## Formulários
+
+- [Calendar](https://juninmd.github.io/sonido/componentes/calendar/): Calendário mensal acessível: setas, Home/End e PageUp/PageDown navegam.
+- [Checkbox](https://juninmd.github.io/sonido/componentes/checkbox/): Caixa de seleção com traço animado. Use quando a escolha precisa de "Salvar".
+- [ColorPicker](https://juninmd.github.io/sonido/componentes/color-picker/): Botão com amostra que abre o cartão de cor (`ColorPickerPanel`) num `Popover`.
+- [ColorPickerPanel](https://juninmd.github.io/sonido/componentes/color-picker/): O cartão do seletor de cor: área de saturação e brilho, matiz, opacidade opcional, hexadecimal e amostras.
+- [Combobox](https://juninmd.github.io/sonido/componentes/combobox/): Campo com sugestões (padrão combobox ARIA 1.2): digite para filtrar, setas para navegar, Enter escolhe.
+- [CopyField](https://juninmd.github.io/sonido/componentes/copy-field/): Campo só de leitura com botão de copiar: o valor quebra em várias linhas (links longos não
+- [DateInput](https://juninmd.github.io/sonido/componentes/date-input/): Data digitada em três campos, na ordem do idioma. Melhor que calendário para datas conhecidas, como nascimento.
+- [DatePicker](https://juninmd.github.io/sonido/componentes/date-picker/): Campo de data: abre um `Calendar` num `Popover`. Fecha ao escolher, com Esc ou clique fora.
+- [DateRangePicker](https://juninmd.github.io/sonido/componentes/date-range-picker/): Campo de período: abre um `Calendar` em modo intervalo num `Popover`, com atalhos. Fecha ao completar o intervalo.
+- [EmojiPicker](https://juninmd.github.io/sonido/componentes/emoji-picker/): Grade de emojis com busca por nome, sem acento nem biblioteca.
+- [Field](https://juninmd.github.io/sonido/componentes/field/): Campo de formulário montado em partes: `Field.Label`, `Field.Group`, `Field.Description` e `Field.Error`
+- [FieldDescription](https://juninmd.github.io/sonido/componentes/field/): Texto de apoio abaixo do controle. Ligue ao controle com `aria-describedby`.
+- [FieldError](https://juninmd.github.io/sonido/componentes/field/): Mensagem de erro do campo. Não renderiza nada sem mensagem.
+- [FieldGroup](https://juninmd.github.io/sonido/componentes/field/): Agrupa vários `Field` numa coluna com espaço entre eles.
+- [FieldLabel](https://juninmd.github.io/sonido/componentes/field/): Rótulo do `Field`. Use `htmlFor` com o `id` do controle.
+- [Fieldset](https://juninmd.github.io/sonido/componentes/fieldset/): Agrupa campos relacionados (endereço, preferências) com legenda. `disabled` desliga todos de uma vez.
+- [FileUpload](https://juninmd.github.io/sonido/componentes/file-upload/): Área de soltar arquivos sobre um `<input type="file">` nativo: teclado, leitor de tela e celular funcionam.
+- [FilterChips](https://juninmd.github.io/sonido/componentes/filter-chips/): Grupo de filtros com `aria-pressed`. No modo simples, clicar no ativo desliga o filtro;
+- [FilterMenu](https://juninmd.github.io/sonido/componentes/filter-menu/): Painel de filtros por grupo: grupos recolhíveis, chips removíveis das escolhas e navegação por setas em um foco só.
+- [Form](https://juninmd.github.io/sonido/componentes/form/): Formulário ligado ao `useForm`: `Form.Field`, `Form.Message` e `Form.Submit`.
+- [ImageCropper](https://juninmd.github.io/sonido/componentes/image-cropper/): Recorte quadrado para foto de perfil: arraste ou use as setas para mover e o controle para aproximar.
+- [InputGroup](https://juninmd.github.io/sonido/componentes/input-group/): Campo com elementos colados, montado em partes: `InputGroup.Addon`, `InputGroup.Input`,
+- [InputGroupAddon](https://juninmd.github.io/sonido/componentes/input-group/): Bloco de conteúdo colado ao campo (ícone, unidade, moeda). Decorativo por padrão.
+- [InputGroupButton](https://juninmd.github.io/sonido/componentes/input-group/): Botão compacto dentro do `InputGroup` (ex.: "Copiar", "Buscar").
+- [InputGroupInput](https://juninmd.github.io/sonido/componentes/input-group/): Campo de texto sem borda própria, dentro do `InputGroup`.
+- [InputGroupText](https://juninmd.github.io/sonido/componentes/input-group/): Texto fixo dentro do grupo (ex.: "https://", "R$").
+- [InputOTP](https://juninmd.github.io/sonido/componentes/input-otp/): Código OTP montado em partes: `InputOTP.Group`, `InputOTP.Slot` e `InputOTP.Separator`
+- [InputOTPGroup](https://juninmd.github.io/sonido/componentes/input-otp/): Sequência de caixinhas visualmente unida.
+- [InputOTPSeparator](https://juninmd.github.io/sonido/componentes/input-otp/): Traço entre grupos de caixinhas, ex.: 123-456.
+- [InputOTPSlot](https://juninmd.github.io/sonido/componentes/input-otp/): Uma caixinha do código. Mostra o dígito na posição `index`; clicar nela move o cursor até ali.
+- [Label](https://juninmd.github.io/sonido/componentes/label/): Rótulo de campo. Ligue ao controle com `htmlFor` (ou envolva o controle).
+- [Markdown](https://juninmd.github.io/sonido/componentes/markdown/): Mostra Markdown como elementos React: nada de HTML cru, então texto de terceiros não injeta script.
+- [MarkdownEditor](https://juninmd.github.io/sonido/componentes/markdown-editor/): Editor de texto com formatação em Markdown: barra de ferramentas, atalhos Ctrl+B e Ctrl+I e prévia.
+- [MaskedField](https://juninmd.github.io/sonido/componentes/masked-field/): Campo com máscara brasileira (CPF, CNPJ, CEP, telefone) e validação ao sair do campo.
+- [NumberInput](https://juninmd.github.io/sonido/componentes/number-input/): Campo numérico com − e + (spinbutton ARIA): setas, PageUp/PageDown e Home/End. Entende vírgula decimal.
+- [OmniSearch](https://juninmd.github.io/sonido/componentes/omni-search/): Busca principal: filtros viram chips removíveis, Backspace no vazio desfaz o último, "/" foca e há sugestões rápidas.
+- [PasswordField](https://juninmd.github.io/sonido/componentes/password-field/): Senha com botão de mostrar e, no cadastro, medidor de força com os requisitos marcados ao digitar.
+- [PinPad](https://juninmd.github.io/sonido/componentes/pin-pad/): Teclado numérico na tela para PIN em caixa, quiosque e ponto. Também aceita o teclado físico.
+- [RadioGroup](https://juninmd.github.io/sonido/componentes/radio-group/): Grupo de rádio nativo (setas funcionam sozinhas).
+- [Rating](https://juninmd.github.io/sonido/componentes/rating/): Avaliação em estrelas (gold = avaliação). Interativa como radiogroup.
+- [ResultPanel](https://juninmd.github.io/sonido/componentes/result-panel/): Painel de resultado ao vivo: o que a pessoa montou, o selo de "atualizado agora" e as ações.
+- [SearchField](https://juninmd.github.io/sonido/componentes/search-field/): Campo de busca: Esc limpa, ↓ entrega o foco à lista, botão de limpar.
+- [SegmentedControl](https://juninmd.github.io/sonido/componentes/segmented-control/): Escolha única entre poucas opções, com um polegar que desliza e pode ser arrastado.
+- [Select](https://juninmd.github.io/sonido/componentes/select/): `<select>` nativo estilizado: acessível e bom no celular.
+- [SelectMenu](https://juninmd.github.io/sonido/componentes/select-menu/): Select personalizado (padrão "select-only combobox" do WAI-ARIA APG): botão que abre uma lista
+- [SettingRow](https://juninmd.github.io/sonido/componentes/setting-row/): Linha de configuração: título, descrição, resumo da escolha e o controle logo abaixo, tudo num grupo rotulado.
+- [SettingSwitch](https://juninmd.github.io/sonido/componentes/setting-row/): Opção liga/desliga em cartão: o `Switch` inteiro (rótulo e descrição) é a área de toque.
+- [SignaturePad](https://juninmd.github.io/sonido/componentes/signature-pad/): Área para assinar com dedo, caneta ou mouse, com desfazer e limpar.
+- [Slider](https://juninmd.github.io/sonido/componentes/slider/): `<input type="range">` com trilho em gradiente e valor ao vivo.
+- [Switch](https://juninmd.github.io/sonido/componentes/switch/): Interruptor liga/desliga sobre `<input type="checkbox" role="switch">`.
+- [TagInput](https://juninmd.github.io/sonido/componentes/tag-input/): Vários valores num campo só, como chips: cola lista inteira, valida cada um e edita com o teclado.
+- [TextArea](https://juninmd.github.io/sonido/componentes/text-area/): Área de texto multilinha: cresce com o texto até `maxRows`, com contador, expandir e atalho de envio.
+- [TextField](https://juninmd.github.io/sonido/componentes/text-field/): Campo de texto com rótulo, dica e erro ligados por `aria-describedby`.
+- [TimePicker](https://juninmd.github.io/sonido/componentes/time-picker/): Campo de hora do dia: digite ou escolha da lista, no mesmo visual do `TextField`.
+- [ToggleCard](https://juninmd.github.io/sonido/componentes/toggle-card/): Cartão que liga/desliga um recurso inteiro (FeatureCard do mika): `aria-pressed`, ícone tinge e o check desenha.
+- [WeekStrip](https://juninmd.github.io/sonido/componentes/week-strip/): Faixa de dias para escolher um: dia da semana, número, selo de contagem e marca de hoje, com foco itinerante.
+- [WheelPicker](https://juninmd.github.io/sonido/componentes/wheel-picker/): Roda de seleção com scroll-snap nativo (horário, quantidade, data curta). Uma ou mais colunas.
+
+## Temas
+
+- [SonidoProvider](https://juninmd.github.io/sonido/componentes/sonido-provider/): Configura idioma (datas, números, textos internos), direção (`rtl`) e densidade dos componentes.
+- [ThemeEditor](https://juninmd.github.io/sonido/componentes/theme-editor/): Editor de tema ao vivo: parte de um dos 8 temas, troca as cores, o raio e a fonte de títulos,
+- [ThemeGenerator](https://juninmd.github.io/sonido/componentes/theme-generator/): Escolha uma cor e veja o tema completo, com o contraste AA de cada par conferido e o CSS pronto.
+- [ThemeSwitcher](https://juninmd.github.io/sonido/componentes/theme-switcher/): Troca de tema com "lavada" circular a partir do clique (ai-session-monitor), via View Transitions

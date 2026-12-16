@@ -1,0 +1,154 @@
+{
+  "components": {
+    "navegação-menubar": {
+      "id": "navegação-menubar",
+      "path": "./src/stories/Menubar.stories.tsx",
+      "name": "Menubar",
+      "description": "Barra de menus: `Menubar.Menu` com `Menubar.Trigger`, `Menubar.Content`, `Menubar.Item`,\n`Menubar.Separator`. Setas entre menus, Esc devolve o foco ao título, Tab fecha.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Menubar",
+        "exportName": "Menubar",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "Menu aberto (valor de `Menubar.Menu`), controlado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenubarProps",
+              "fileName": "src/components/Menubar/Menubar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenubarProps",
+                "fileName": "src/components/Menubar/Menubar.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "Menu aberto ao montar, não controlado.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "MenubarProps",
+              "fileName": "src/components/Menubar/Menubar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenubarProps",
+                "fileName": "src/components/Menubar/Menubar.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenubarProps",
+              "fileName": "src/components/Menubar/Menubar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenubarProps",
+                "fileName": "src/components/Menubar/Menubar.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenubarProps",
+              "fileName": "src/components/Menubar/Menubar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenubarProps",
+                "fileName": "src/components/Menubar/Menubar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Menu aberto (valor de `Menubar.Menu`), controlado.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Menu aberto ao montar, não controlado.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string | null) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

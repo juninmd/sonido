@@ -1,0 +1,1 @@
+import{t as e}from"./AudioClipPlayer.BkGEyXLK.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{src:`https://example.com/frase.mp3`,label:`Frase em inglês: I have been learning English for two years.`,attribution:`Tatoeba, CC BY 2.0`,rates:[1,.75]})}export{r as default};

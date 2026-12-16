@@ -1,0 +1,336 @@
+{
+  "components": {
+    "superfícies-card": {
+      "id": "superfícies-card",
+      "path": "./src/stories/Card.stories.tsx",
+      "name": "Card",
+      "description": "Contêiner de conteúdo, montado em partes: `Card.Media`, `Card.Header`, `Card.Title`, `Card.Description`,\n`Card.Body` e `Card.Footer` (também exportadas como `CardHeader`, `CardTitle`...). Use só as que precisar.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Card",
+        "exportName": "Card",
+        "filePath": "src/index.ts",
+        "props": {
+          "surface": {
+            "name": "surface",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"glass\" | \"solid\"",
+              "value": [
+                {
+                  "value": "\"glass\""
+                },
+                {
+                  "value": "\"solid\""
+                }
+              ]
+            },
+            "description": "`glass` = vidro com blur (games-gallery); `solid` = superfície opaca.",
+            "defaultValue": {
+              "value": "\"glass\""
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardProps",
+                "fileName": "src/components/Card/Card.tsx"
+              }
+            ]
+          },
+          "interactive": {
+            "name": "interactive",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Eleva no hover.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardProps",
+                "fileName": "src/components/Card/Card.tsx"
+              }
+            ]
+          },
+          "tilt": {
+            "name": "tilt",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Inclinação 3D + spotlight seguindo o ponteiro (games-gallery / nerd-watch).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardProps",
+                "fileName": "src/components/Card/Card.tsx"
+              }
+            ]
+          },
+          "padding": {
+            "name": "padding",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardProps",
+                "fileName": "src/components/Card/Card.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"div\" | \"section\" | \"article\" | \"form\" | \"li\" | \"fieldset\"",
+              "value": [
+                {
+                  "value": "\"div\""
+                },
+                {
+                  "value": "\"section\""
+                },
+                {
+                  "value": "\"article\""
+                },
+                {
+                  "value": "\"form\""
+                },
+                {
+                  "value": "\"li\""
+                },
+                {
+                  "value": "\"fieldset\""
+                }
+              ]
+            },
+            "description": "Elemento da superfície. Use `form`/`section`/`fieldset` quando a semântica importa.",
+            "defaultValue": {
+              "value": "\"div\""
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardProps",
+                "fileName": "src/components/Card/Card.tsx"
+              }
+            ]
+          },
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Torna o cartão inteiro um link para `href`: o conteúdo vira o link e cobre a superfície, com foco visível.\n`actions` fica fora do link, então botões dentro dele não aninham.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardProps",
+                "fileName": "src/components/Card/Card.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Botões do cartão (ex.: remover, marcar). Ficam acima do link, fora dele.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardProps",
+                "fileName": "src/components/Card/Card.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "surface": {
+          "name": "surface",
+          "description": "`glass` = vidro com blur (games-gallery); `solid` = superfície opaca.",
+          "type": {
+            "required": false,
+            "raw": "\"glass\" | \"solid\"",
+            "name": "enum",
+            "value": [
+              "glass",
+              "solid"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"glass\" | \"solid\""
+            },
+            "defaultValue": {
+              "summary": "\"glass\""
+            }
+          }
+        },
+        "interactive": {
+          "name": "interactive",
+          "description": "Eleva no hover.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "tilt": {
+          "name": "tilt",
+          "description": "Inclinação 3D + spotlight seguindo o ponteiro (games-gallery / nerd-watch).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "padding": {
+          "name": "padding",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "Elemento da superfície. Use `form`/`section`/`fieldset` quando a semântica importa.",
+          "type": {
+            "required": false,
+            "raw": "\"div\" | \"section\" | \"article\" | \"form\" | \"li\" | \"fieldset\"",
+            "name": "enum",
+            "value": [
+              "div",
+              "section",
+              "article",
+              "form",
+              "li",
+              "fieldset"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"div\" | \"section\" | \"article\" | \"form\" | \"li\" | \"fieldset\""
+            },
+            "defaultValue": {
+              "summary": "\"div\""
+            }
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "Torna o cartão inteiro um link para `href`: o conteúdo vira o link e cobre a superfície, com foco visível.\n`actions` fica fora do link, então botões dentro dele não aninham.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Botões do cartão (ex.: remover, marcar). Ficam acima do link, fora dele.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

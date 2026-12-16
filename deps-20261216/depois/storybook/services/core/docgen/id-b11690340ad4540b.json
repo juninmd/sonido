@@ -1,0 +1,432 @@
+{
+  "components": {
+    "superfícies-artwork": {
+      "id": "superfícies-artwork",
+      "path": "./src/stories/Artwork.stories.tsx",
+      "name": "Artwork",
+      "description": "Arte (capa, pôster) com fade-in e placeholder em gradiente de cor estável derivada do título (nerd-watch + games-gallery).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Artwork",
+        "exportName": "Artwork",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ArtworkProps",
+              "fileName": "src/components/Artwork/Artwork.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtworkProps",
+                "fileName": "src/components/Artwork/Artwork.tsx"
+              }
+            ]
+          },
+          "src": {
+            "name": "src",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ArtworkProps",
+              "fileName": "src/components/Artwork/Artwork.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtworkProps",
+                "fileName": "src/components/Artwork/Artwork.tsx"
+              }
+            ]
+          },
+          "fallbackSrc": {
+            "name": "fallbackSrc",
+            "required": false,
+            "type": {
+              "name": "string | string[] | undefined"
+            },
+            "description": "Imagens de reserva, tentadas em ordem quando a anterior falha.\nAceita uma URL ou uma lista; sem nenhuma que carregue, fica o gradiente com as iniciais.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ArtworkProps",
+              "fileName": "src/components/Artwork/Artwork.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtworkProps",
+                "fileName": "src/components/Artwork/Artwork.tsx"
+              }
+            ]
+          },
+          "ratio": {
+            "name": "ratio",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"poster\" | \"square\" | \"wide\"",
+              "value": [
+                {
+                  "value": "\"poster\""
+                },
+                {
+                  "value": "\"square\""
+                },
+                {
+                  "value": "\"wide\""
+                }
+              ]
+            },
+            "description": "Proporção da capa.",
+            "defaultValue": {
+              "value": "\"poster\""
+            },
+            "parent": {
+              "name": "ArtworkProps",
+              "fileName": "src/components/Artwork/Artwork.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtworkProps",
+                "fileName": "src/components/Artwork/Artwork.tsx"
+              }
+            ]
+          },
+          "fit": {
+            "name": "fit",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"cover\" | \"contain\"",
+              "value": [
+                {
+                  "value": "\"cover\""
+                },
+                {
+                  "value": "\"contain\""
+                }
+              ]
+            },
+            "description": "`contain` mostra a arte inteira, sem cortar, sobre uma cópia desfocada dela mesma\n(bom para capas de proporções variadas, como caixas de jogos de cada console).",
+            "defaultValue": {
+              "value": "\"cover\""
+            },
+            "parent": {
+              "name": "ArtworkProps",
+              "fileName": "src/components/Artwork/Artwork.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtworkProps",
+                "fileName": "src/components/Artwork/Artwork.tsx"
+              }
+            ]
+          },
+          "badge": {
+            "name": "badge",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Selo no canto (ex.: plataforma, nota).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ArtworkProps",
+              "fileName": "src/components/Artwork/Artwork.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtworkProps",
+                "fileName": "src/components/Artwork/Artwork.tsx"
+              }
+            ]
+          },
+          "referrerPolicy": {
+            "name": "referrerPolicy",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\"",
+              "value": [
+                {
+                  "value": "\"\""
+                },
+                {
+                  "value": "\"no-referrer\""
+                },
+                {
+                  "value": "\"no-referrer-when-downgrade\""
+                },
+                {
+                  "value": "\"origin\""
+                },
+                {
+                  "value": "\"origin-when-cross-origin\""
+                },
+                {
+                  "value": "\"same-origin\""
+                },
+                {
+                  "value": "\"strict-origin\""
+                },
+                {
+                  "value": "\"strict-origin-when-cross-origin\""
+                },
+                {
+                  "value": "\"unsafe-url\""
+                }
+              ]
+            },
+            "description": "Repassado ao `<img>`, ex.: `\"no-referrer\"` para CDNs que bloqueiam hotlink.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ArtworkProps",
+              "fileName": "src/components/Artwork/Artwork.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtworkProps",
+                "fileName": "src/components/Artwork/Artwork.tsx"
+              }
+            ]
+          },
+          "decorative": {
+            "name": "decorative",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A imagem só ilustra um nome que já está escrito ao lado: o leitor de tela pula a imagem (`alt=\"\"`).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ArtworkProps",
+              "fileName": "src/components/Artwork/Artwork.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtworkProps",
+                "fileName": "src/components/Artwork/Artwork.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Largura fixa (miniatura): número em px ou valor CSS, ex.: `64` ou `\"4.5rem\"`. A altura segue `ratio`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ArtworkProps",
+              "fileName": "src/components/Artwork/Artwork.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtworkProps",
+                "fileName": "src/components/Artwork/Artwork.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ArtworkProps",
+              "fileName": "src/components/Artwork/Artwork.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtworkProps",
+                "fileName": "src/components/Artwork/Artwork.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "src": {
+          "name": "src",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "fallbackSrc": {
+          "name": "fallbackSrc",
+          "description": "Imagens de reserva, tentadas em ordem quando a anterior falha.\nAceita uma URL ou uma lista; sem nenhuma que carregue, fica o gradiente com as iniciais.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | string[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | undefined"
+            }
+          }
+        },
+        "ratio": {
+          "name": "ratio",
+          "description": "Proporção da capa.",
+          "type": {
+            "required": false,
+            "raw": "\"poster\" | \"square\" | \"wide\"",
+            "name": "enum",
+            "value": [
+              "poster",
+              "square",
+              "wide"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"poster\" | \"square\" | \"wide\""
+            },
+            "defaultValue": {
+              "summary": "\"poster\""
+            }
+          }
+        },
+        "fit": {
+          "name": "fit",
+          "description": "`contain` mostra a arte inteira, sem cortar, sobre uma cópia desfocada dela mesma\n(bom para capas de proporções variadas, como caixas de jogos de cada console).",
+          "type": {
+            "required": false,
+            "raw": "\"cover\" | \"contain\"",
+            "name": "enum",
+            "value": [
+              "cover",
+              "contain"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"cover\" | \"contain\""
+            },
+            "defaultValue": {
+              "summary": "\"cover\""
+            }
+          }
+        },
+        "badge": {
+          "name": "badge",
+          "description": "Selo no canto (ex.: plataforma, nota).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "referrerPolicy": {
+          "name": "referrerPolicy",
+          "description": "Repassado ao `<img>`, ex.: `\"no-referrer\"` para CDNs que bloqueiam hotlink.",
+          "type": {
+            "required": false,
+            "raw": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\"",
+            "name": "enum",
+            "value": [
+              "",
+              "no-referrer",
+              "no-referrer-when-downgrade",
+              "origin",
+              "origin-when-cross-origin",
+              "same-origin",
+              "strict-origin",
+              "strict-origin-when-cross-origin",
+              "unsafe-url"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\""
+            }
+          }
+        },
+        "decorative": {
+          "name": "decorative",
+          "description": "A imagem só ilustra um nome que já está escrito ao lado: o leitor de tela pula a imagem (`alt=\"\"`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Largura fixa (miniatura): número em px ou valor CSS, ex.: `64` ou `\"4.5rem\"`. A altura segue `ratio`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "movimento-textreveal": {
+      "id": "movimento-textreveal",
+      "name": "TextReveal",
+      "path": "./src/stories/TextReveal.stories.tsx",
+      "import": "import { LiveExample, TextReveal } from '@juninmd/sonido';",
+      "stories": {
+        "movimento-textreveal--exemplo": {
+          "id": "movimento-textreveal--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

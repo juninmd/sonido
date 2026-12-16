@@ -1,0 +1,21 @@
+{
+  "components": {
+    "mídia-captions": {
+      "id": "mídia-captions",
+      "name": "Captions",
+      "path": "./src/stories/Captions.stories.tsx",
+      "import": "import { Captions, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "mídia-captions--exemplo": {
+          "id": "mídia-captions--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

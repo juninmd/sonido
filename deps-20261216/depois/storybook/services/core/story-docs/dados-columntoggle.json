@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-columntoggle": {
+      "id": "dados-columntoggle",
+      "name": "ColumnToggle",
+      "path": "./src/stories/ColumnToggle.stories.tsx",
+      "import": "import { ColumnToggle, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-columntoggle--exemplo": {
+          "id": "dados-columntoggle--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

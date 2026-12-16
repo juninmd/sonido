@@ -1,0 +1,21 @@
+{
+  "components": {
+    "exibição-countdown": {
+      "id": "exibição-countdown",
+      "name": "Countdown",
+      "path": "./src/stories/Countdown.stories.tsx",
+      "import": "import { Countdown, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "exibição-countdown--exemplo": {
+          "id": "exibição-countdown--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

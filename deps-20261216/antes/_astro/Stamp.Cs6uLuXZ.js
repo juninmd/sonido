@@ -1,0 +1,1 @@
+import{n as e,t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r({tone:t,children:r,slam:i=!0,className:a,...o}){return(0,n.jsx)(`span`,{"data-slot":`stamp`,...o,className:e(`sn-stamp`,a),"data-tone":t,"data-slam":i||void 0,children:r})}export{r as t};

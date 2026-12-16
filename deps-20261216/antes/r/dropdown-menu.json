@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu",
+  "type": "registry:block",
+  "title": "DropdownMenu",
+  "description": "Menu suspenso (WAI-ARIA menu button): setas, Home/End, Esc devolve o foco ao gatilho,",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/dropdown-menu-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { DropdownMenu, Item, Label, RadioGroup, Separator, Stack, Text, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [side, setSide] = useState(true);\n  const [view, setView] = useState(\"lista\");\n  const [last, setLast] = useState(\"nada ainda\");\n  return (\n    <Stack direction=\"row\" align=\"start\">\n      <DropdownMenu>\n        <DropdownMenu.Trigger>Ações</DropdownMenu.Trigger>\n        <DropdownMenu.Content>\n          <DropdownMenu.Label>Conta</DropdownMenu.Label>\n          <DropdownMenu.Item onSelect={() => setLast(\"Perfil\")}>\n            Perfil\n            <DropdownMenu.Shortcut>⌘P</DropdownMenu.Shortcut>\n          </DropdownMenu.Item>\n          <DropdownMenu.Item disabled>Configurações</DropdownMenu.Item>\n          <DropdownMenu.Separator />\n          <DropdownMenu.CheckboxItem checked={side} onCheckedChange={setSide}>\n            Barra lateral\n          </DropdownMenu.CheckboxItem>\n          <DropdownMenu.Label>Visão</DropdownMenu.Label>\n          <DropdownMenu.RadioGroup value={view} onValueChange={setView}>\n            <DropdownMenu.RadioItem value=\"lista\">Lista</DropdownMenu.RadioItem>\n            <DropdownMenu.RadioItem value=\"grade\">Grade</DropdownMenu.RadioItem>\n          </DropdownMenu.RadioGroup>\n          <DropdownMenu.Separator />\n          <DropdownMenu.Sub>\n            <DropdownMenu.SubTrigger>Compartilhar</DropdownMenu.SubTrigger>\n            <DropdownMenu.SubContent>\n              <DropdownMenu.Item onSelect={() => setLast(\"E-mail\")}>E-mail</DropdownMenu.Item>\n              <DropdownMenu.Item onSelect={() => setLast(\"Link\")}>Copiar link</DropdownMenu.Item>\n            </DropdownMenu.SubContent>\n          </DropdownMenu.Sub>\n          <DropdownMenu.Separator />\n          <DropdownMenu.Item variant=\"destructive\" onSelect={() => setLast(\"Sair\")}>\n            Sair\n          </DropdownMenu.Item>\n        </DropdownMenu.Content>\n      </DropdownMenu>\n      <Text tone=\"dim\" size=\"xs\">\n        {\"Última ação: \"}\n        <b>{last}</b>\n      </Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

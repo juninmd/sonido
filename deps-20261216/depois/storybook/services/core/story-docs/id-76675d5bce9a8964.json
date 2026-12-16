@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-sourcestack": {
+      "id": "superfícies-sourcestack",
+      "name": "SourceStack",
+      "path": "./src/stories/SourceStack.stories.tsx",
+      "import": "import { LiveExample, SourceStack } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-sourcestack--exemplo": {
+          "id": "superfícies-sourcestack--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

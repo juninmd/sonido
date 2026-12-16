@@ -1,0 +1,337 @@
+{
+  "components": {
+    "formulários-maskedfield": {
+      "id": "formulários-maskedfield",
+      "path": "./src/stories/MaskedField.stories.tsx",
+      "name": "MaskedField",
+      "description": "Campo com máscara brasileira (CPF, CNPJ, CEP, telefone) e validação ao sair do campo.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MaskedField",
+        "exportName": "MaskedField",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MaskedFieldProps",
+              "fileName": "src/components/MaskedField/MaskedField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MaskedFieldProps",
+                "fileName": "src/components/MaskedField/MaskedField.tsx"
+              }
+            ]
+          },
+          "mask": {
+            "name": "mask",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"cpf\" | \"cnpj\" | \"cep\" | \"phone\"",
+              "value": [
+                {
+                  "value": "\"cpf\""
+                },
+                {
+                  "value": "\"cnpj\""
+                },
+                {
+                  "value": "\"cep\""
+                },
+                {
+                  "value": "\"phone\""
+                }
+              ]
+            },
+            "description": "cpf, cnpj, cep ou phone (celular e fixo).",
+            "defaultValue": null,
+            "parent": {
+              "name": "MaskedFieldProps",
+              "fileName": "src/components/MaskedField/MaskedField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MaskedFieldProps",
+                "fileName": "src/components/MaskedField/MaskedField.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Valor só com dígitos.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MaskedFieldProps",
+              "fileName": "src/components/MaskedField/MaskedField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MaskedFieldProps",
+                "fileName": "src/components/MaskedField/MaskedField.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(digits: string, masked: string) => void"
+            },
+            "description": "Recebe os dígitos e o texto mascarado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MaskedFieldProps",
+              "fileName": "src/components/MaskedField/MaskedField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MaskedFieldProps",
+                "fileName": "src/components/MaskedField/MaskedField.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MaskedFieldProps",
+              "fileName": "src/components/MaskedField/MaskedField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MaskedFieldProps",
+                "fileName": "src/components/MaskedField/MaskedField.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Erro externo; tem prioridade sobre a validação embutida.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MaskedFieldProps",
+              "fileName": "src/components/MaskedField/MaskedField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MaskedFieldProps",
+                "fileName": "src/components/MaskedField/MaskedField.tsx"
+              }
+            ]
+          },
+          "validate": {
+            "name": "validate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Valida CPF/CNPJ (dígitos verificadores) e o tamanho ao sair do campo. Padrão: true.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "MaskedFieldProps",
+              "fileName": "src/components/MaskedField/MaskedField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MaskedFieldProps",
+                "fileName": "src/components/MaskedField/MaskedField.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MaskedFieldProps",
+              "fileName": "src/components/MaskedField/MaskedField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MaskedFieldProps",
+                "fileName": "src/components/MaskedField/MaskedField.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MaskedFieldProps",
+              "fileName": "src/components/MaskedField/MaskedField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MaskedFieldProps",
+                "fileName": "src/components/MaskedField/MaskedField.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "mask": {
+          "name": "mask",
+          "description": "cpf, cnpj, cep ou phone (celular e fixo).",
+          "type": {
+            "required": true,
+            "raw": "\"cpf\" | \"cnpj\" | \"cep\" | \"phone\"",
+            "name": "enum",
+            "value": [
+              "cpf",
+              "cnpj",
+              "cep",
+              "phone"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"cpf\" | \"cnpj\" | \"cep\" | \"phone\""
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Valor só com dígitos.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Recebe os dígitos e o texto mascarado.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(digits: string, masked: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(digits: string, masked: string) => void"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erro externo; tem prioridade sobre a validação embutida.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "validate": {
+          "name": "validate",
+          "description": "Valida CPF/CNPJ (dígitos verificadores) e o tamanho ao sair do campo. Padrão: true.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

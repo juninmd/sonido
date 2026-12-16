@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-popover": {
+      "id": "superfícies-popover",
+      "name": "Popover",
+      "path": "./src/stories/Popover.stories.tsx",
+      "import": "import { LiveExample, Popover } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-popover--exemplo": {
+          "id": "superfícies-popover--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

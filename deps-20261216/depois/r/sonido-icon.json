@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sonido-icon",
+  "type": "registry:block",
+  "title": "SonidoIcon",
+  "description": "Ícone de traço do Sonido (`SonidoIcon`, para não colidir com o `Icon` que o seu app já tenha). Decorativo por padrão; passe `label` quando ele for a única informação do controle.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/sonido-icon-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Grid, SonidoIcon, Stack, Text, TextField, sonidoIconNames } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [q, setQ] = useState(\"\");\n  const lista = sonidoIconNames.filter((n) => n.includes(q.trim().toLowerCase()));\n  return (\n    <Stack gap=\"md\" style={{ maxWidth: 520 }}>\n      <TextField label=\"Buscar ícone\" value={q} onChange={(e) => setQ(e.target.value)} />\n      <Grid min=\"88px\" gap=\"sm\">\n        {lista.map((n) => (\n          <Stack key={n} gap=\"sm\" style={{ alignItems: \"center\" }}>\n            <SonidoIcon name={n} size={24} />\n            <Text tone=\"dim\" size=\"xs\">{n}</Text>\n          </Stack>\n        ))}\n      </Grid>\n      {lista.length === 0 && <Text tone=\"dim\">Nenhum ícone com esse nome.</Text>}\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

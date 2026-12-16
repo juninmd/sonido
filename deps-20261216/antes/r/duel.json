@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "duel",
+  "type": "registry:block",
+  "title": "Duel",
+  "description": "Placar de duelo (treta-aovivo / eleicoes-radar): VS, coroa que cai e balança no líder, anel dourado que brilha.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/duel-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, Duel, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [aValue, setAValue] = useState(12);\n  const [bValue, setBValue] = useState(9);\n  return (\n    <Stack>\n      <Duel\n        a={{\n          id: \"a\",\n          name: \"Ana Lima\",\n          score: aValue,\n          detail: \"2 mentiras · 5 acertos\",\n        }}\n        b={{\n          id: \"b\",\n          name: \"Bruno Reis\",\n          score: bValue,\n          detail: \"4 mentiras · 3 acertos\",\n        }}\n      />\n      <Stack direction=\"row\" justify=\"center\">\n        <Button\n          size=\"sm\"\n          variant=\"secondary\"\n          onClick={() => {\n            setAValue(aValue + 3);\n          }}\n        >\n          +3 Ana\n        </Button>\n        <Button\n          size=\"sm\"\n          variant=\"secondary\"\n          onClick={() => {\n            setBValue(bValue + 3);\n          }}\n        >\n          +3 Bruno\n        </Button>\n      </Stack>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

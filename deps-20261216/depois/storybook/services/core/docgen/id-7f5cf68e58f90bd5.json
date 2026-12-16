@@ -1,0 +1,279 @@
+{
+  "components": {
+    "formulários-textfield": {
+      "id": "formulários-textfield",
+      "path": "./src/stories/TextField.stories.tsx",
+      "name": "TextField",
+      "description": "Campo de texto com rótulo, dica e erro ligados por `aria-describedby`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TextField",
+        "exportName": "TextField",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Common",
+              "fileName": "src/components/TextField/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Common",
+                "fileName": "src/components/TextField/TextField.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Common",
+              "fileName": "src/components/TextField/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Common",
+                "fileName": "src/components/TextField/TextField.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Mensagem de erro: marca `aria-invalid` e substitui a dica.",
+            "defaultValue": null,
+            "parent": {
+              "name": "Common",
+              "fileName": "src/components/TextField/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Common",
+                "fileName": "src/components/TextField/TextField.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ícone à esquerda (só input).",
+            "defaultValue": null,
+            "parent": {
+              "name": "Common",
+              "fileName": "src/components/TextField/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Common",
+                "fileName": "src/components/TextField/TextField.tsx"
+              }
+            ]
+          },
+          "iconEnd": {
+            "name": "iconEnd",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ícone à direita (só input), decorativo. Para botão, use `action` ao lado do campo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "Common",
+              "fileName": "src/components/TextField/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Common",
+                "fileName": "src/components/TextField/TextField.tsx"
+              }
+            ]
+          },
+          "compact": {
+            "name": "compact",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Versão compacta (32px) para uso em linha: tags, preços, contadores.",
+            "defaultValue": null,
+            "parent": {
+              "name": "Common",
+              "fileName": "src/components/TextField/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Common",
+                "fileName": "src/components/TextField/TextField.tsx"
+              }
+            ]
+          },
+          "hideLabel": {
+            "name": "hideLabel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Esconde o rótulo visualmente; ele continua lido por leitores de tela.",
+            "defaultValue": null,
+            "parent": {
+              "name": "Common",
+              "fileName": "src/components/TextField/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Common",
+                "fileName": "src/components/TextField/TextField.tsx"
+              }
+            ]
+          },
+          "multiline": {
+            "name": "multiline",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "src/components/TextField/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/TextField/TextField.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Mensagem de erro: marca `aria-invalid` e substitui a dica.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Ícone à esquerda (só input).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "iconEnd": {
+          "name": "iconEnd",
+          "description": "Ícone à direita (só input), decorativo. Para botão, use `action` ao lado do campo.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "compact": {
+          "name": "compact",
+          "description": "Versão compacta (32px) para uso em linha: tags, preços, contadores.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "hideLabel": {
+          "name": "hideLabel",
+          "description": "Esconde o rótulo visualmente; ele continua lido por leitores de tela.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "multiline": {
+          "name": "multiline",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

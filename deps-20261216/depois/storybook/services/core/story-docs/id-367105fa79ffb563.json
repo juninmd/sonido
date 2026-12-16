@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-card": {
+      "id": "superfícies-card",
+      "name": "Card",
+      "path": "./src/stories/Card.stories.tsx",
+      "import": "import { Card, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-card--exemplo": {
+          "id": "superfícies-card--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

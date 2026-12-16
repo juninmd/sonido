@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion",
+  "type": "registry:block",
+  "title": "Motion",
+  "description": "Atalho para as classes `sn-m-*` de motion.css. Troque a `key` para tocar de novo.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/motion-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst M = [\n  [\"sn-m-rise\", \"rise\"],\n  [\"sn-m-pop\", \"pop\"],\n  [\"sn-m-drop\", \"drop\"],\n  [\"sn-m-slide\", \"slide\"],\n  [\"sn-m-unfold\", \"unfold\"],\n  [\"sn-m-roll\", \"roll\"],\n  [\"sn-m-star\", \"star\"],\n  [\"sn-m-bump\", \"bump\"],\n  [\"sn-m-shake\", \"shake\"],\n  [\"sn-m-flash\", \"flash\"],\n  [\"sn-m-tick-up\", \"tick-up\"],\n  [\"sn-m-tick-down\", \"tick-down\"],\n];\nconst L = [\n  [\"sn-m-ping\", \"ping\"],\n  [\"sn-m-blink\", \"blink\"],\n  [\"sn-m-glow\", \"glow\"],\n  [\"sn-m-halo\", \"halo\"],\n  [\"sn-m-float\", \"float\"],\n  [\"sn-m-wiggle\", \"wiggle\"],\n  [\"sn-m-spin\", \"spin\"],\n  [\"sn-m-shimmer\", \"shimmer\"],\n];\nconst box = {\n  padding: \"var(--sn-space-2-5) var(--sn-space-3)\",\n  borderRadius: \"var(--sn-radius-control)\",\n  border: \"1px solid var(--sn-color-border)\",\n  background: \"var(--sn-color-surface)\",\n  font: \"600 var(--sn-text-xs) var(--sn-font-mono)\",\n  display: \"inline-block\",\n};\nexport default function Demo() {\n  const [kValue, setKValue] = useState(0);\n  return (\n    <Stack>\n      <Stack direction=\"row\">\n        <Button\n          size=\"sm\"\n          onClick={() => {\n            setKValue(kValue + 1);\n          }}\n        >\n          Tocar de novo\n        </Button>\n        <Text size=\"xs\" tone=\"dim\">Uma vez</Text>\n      </Stack>\n      <Stack direction=\"row\" key={kValue}>\n        {M.map((m, i) => (\n          <span key={m[0]} className={m[0]} style={Object.assign({ \"--i\": i }, box)}>\n            {m[1]}\n          </span>\n        ))}\n      </Stack>\n      <Text size=\"xs\" tone=\"dim\">Em loop</Text>\n      <Stack direction=\"row\">\n        {L.map((m) => (\n          <span\n            key={m[0]}\n            className={m[0]}\n            style={Object.assign({}, box, {\n              color: m[1] === \"ping\" ? \"var(--sn-color-danger)\" : undefined,\n            })}\n          >\n            {m[1]}\n          </span>\n        ))}\n      </Stack>\n      <Stack direction=\"row\">\n        <span className=\"sn-m-strike\" data-fresh key={\"s\" + kValue} style={box}>\n          tarefa riscada\n        </span>\n        <span className=\"sn-m-raise\" style={box}>\n          raise (hover)\n        </span>\n        <span className=\"sn-m-tilt\" style={box}>\n          tilt (hover)\n        </span>\n      </Stack>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

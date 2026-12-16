@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-state",
+  "type": "registry:block",
+  "title": "DataState",
+  "description": "Os quatro estados de uma região de dados (carregando, erro, vazio e pronto) com o mesmo desenho",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/data-state-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, DataState, DataTable, Stack, SubTabs } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [state, setState] = useState(\"loading\");\n  const rows = [\n    { id: 1, titulo: \"Hades\", horas: 62 },\n    { id: 2, titulo: \"Celeste\", horas: 18 },\n  ];\n  return (\n    <Stack gap=\"lg\">\n      <SubTabs\n        label=\"Estado\"\n        value={state}\n        onChange={setState}\n        items={[\n          { key: \"loading\", label: \"Carregando\" },\n          { key: \"error\", label: \"Erro\" },\n          { key: \"empty\", label: \"Vazio\" },\n          { key: \"ready\", label: \"Pronto\" },\n        ]}\n      />\n      <DataState\n        loading={state === \"loading\"}\n        error={state === \"error\" && \"A loja não respondeu. Confira sua conexão.\"}\n        onRetry={() => setState(\"ready\")}\n        empty={state === \"empty\"}\n        emptyDescription=\"Adicione um jogo para ver as horas aqui.\"\n        minHeight=\"180px\"\n        id=\"horas-por-jogo\"\n        action={\n          <Button size=\"sm\" variant=\"secondary\">\n            Ver status\n          </Button>\n        }\n      >\n        <DataTable\n          label=\"Horas por jogo\"\n          rows={rows}\n          rowKey={(r) => String(r.id)}\n          columns={[\n            { key: \"titulo\", label: \"Título\", render: (r) => r.titulo },\n            { key: \"horas\", label: \"Horas\", align: \"end\", render: (r) => r.horas + \"h\" },\n          ]}\n        />\n      </DataState>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

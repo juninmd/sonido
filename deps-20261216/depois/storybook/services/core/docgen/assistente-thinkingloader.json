@@ -1,0 +1,337 @@
+{
+  "components": {
+    "assistente-thinkingloader": {
+      "id": "assistente-thinkingloader",
+      "path": "./src/stories/ThinkingLoader.stories.tsx",
+      "name": "ThinkingLoader",
+      "description": "Pílula de espera do assistente: spinner de oito raios e rótulo que passa pelas fases até virar conclusão.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ThinkingLoader",
+        "exportName": "ThinkingLoader",
+        "filePath": "src/index.ts",
+        "props": {
+          "phases": {
+            "name": "phases",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Rótulos em sequência, um por vez.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThinkingLoaderProps",
+              "fileName": "src/components/ThinkingLoader/ThinkingLoader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThinkingLoaderProps",
+                "fileName": "src/components/ThinkingLoader/ThinkingLoader.tsx"
+              }
+            ]
+          },
+          "interval": {
+            "name": "interval",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Tempo de cada fase em ms quando não há `phase` controlada.",
+            "defaultValue": {
+              "value": "2200"
+            },
+            "parent": {
+              "name": "ThinkingLoaderProps",
+              "fileName": "src/components/ThinkingLoader/ThinkingLoader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThinkingLoaderProps",
+                "fileName": "src/components/ThinkingLoader/ThinkingLoader.tsx"
+              }
+            ]
+          },
+          "phase": {
+            "name": "phase",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Índice controlado da fase; presente, o relógio para.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThinkingLoaderProps",
+              "fileName": "src/components/ThinkingLoader/ThinkingLoader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThinkingLoaderProps",
+                "fileName": "src/components/ThinkingLoader/ThinkingLoader.tsx"
+              }
+            ]
+          },
+          "loop": {
+            "name": "loop",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Recomeça depois da última fase em vez de parar nela.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ThinkingLoaderProps",
+              "fileName": "src/components/ThinkingLoader/ThinkingLoader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThinkingLoaderProps",
+                "fileName": "src/components/ThinkingLoader/ThinkingLoader.tsx"
+              }
+            ]
+          },
+          "done": {
+            "name": "done",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Vira um check com o rótulo de conclusão. Voltar a `false` recomeça.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ThinkingLoaderProps",
+              "fileName": "src/components/ThinkingLoader/ThinkingLoader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThinkingLoaderProps",
+                "fileName": "src/components/ThinkingLoader/ThinkingLoader.tsx"
+              }
+            ]
+          },
+          "doneLabel": {
+            "name": "doneLabel",
+            "required": false,
+            "type": {
+              "name": "string | ((seconds: string) => string) | undefined"
+            },
+            "description": "Rótulo de conclusão: texto ou função com os segundos decorridos formatados.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThinkingLoaderProps",
+              "fileName": "src/components/ThinkingLoader/ThinkingLoader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThinkingLoaderProps",
+                "fileName": "src/components/ThinkingLoader/ThinkingLoader.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "ThinkingLoaderProps",
+              "fileName": "src/components/ThinkingLoader/ThinkingLoader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThinkingLoaderProps",
+                "fileName": "src/components/ThinkingLoader/ThinkingLoader.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"pill\" | \"plain\"",
+              "value": [
+                {
+                  "value": "\"pill\""
+                },
+                {
+                  "value": "\"plain\""
+                }
+              ]
+            },
+            "description": "`pill` com borda, ou `plain` só o spinner e o texto.",
+            "defaultValue": {
+              "value": "\"pill\""
+            },
+            "parent": {
+              "name": "ThinkingLoaderProps",
+              "fileName": "src/components/ThinkingLoader/ThinkingLoader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThinkingLoaderProps",
+                "fileName": "src/components/ThinkingLoader/ThinkingLoader.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "phases": {
+          "name": "phases",
+          "description": "Rótulos em sequência, um por vez.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "interval": {
+          "name": "interval",
+          "description": "Tempo de cada fase em ms quando não há `phase` controlada.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2200"
+            }
+          }
+        },
+        "phase": {
+          "name": "phase",
+          "description": "Índice controlado da fase; presente, o relógio para.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "loop": {
+          "name": "loop",
+          "description": "Recomeça depois da última fase em vez de parar nela.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "done": {
+          "name": "done",
+          "description": "Vira um check com o rótulo de conclusão. Voltar a `false` recomeça.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "doneLabel": {
+          "name": "doneLabel",
+          "description": "Rótulo de conclusão: texto ou função com os segundos decorridos formatados.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ((seconds: string) => string) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ((seconds: string) => string) | undefined"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`pill` com borda, ou `plain` só o spinner e o texto.",
+          "type": {
+            "required": false,
+            "raw": "\"pill\" | \"plain\"",
+            "name": "enum",
+            "value": [
+              "pill",
+              "plain"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"pill\" | \"plain\""
+            },
+            "defaultValue": {
+              "summary": "\"pill\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

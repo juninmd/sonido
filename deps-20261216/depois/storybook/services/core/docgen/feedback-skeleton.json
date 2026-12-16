@@ -1,0 +1,217 @@
+{
+  "components": {
+    "feedback-skeleton": {
+      "id": "feedback-skeleton",
+      "path": "./src/stories/Skeleton.stories.tsx",
+      "name": "Skeleton",
+      "description": "Placeholder com brilho enquanto o conteúdo carrega.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Skeleton",
+        "exportName": "Skeleton",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto anunciado aos leitores de tela.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/components/Skeleton/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonProps",
+                "fileName": "src/components/Skeleton/Skeleton.tsx"
+              }
+            ]
+          },
+          "rows": {
+            "name": "rows",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/components/Skeleton/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonProps",
+                "fileName": "src/components/Skeleton/Skeleton.tsx"
+              }
+            ]
+          },
+          "media": {
+            "name": "media",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra um bloco de mídia (capa/avatar) à esquerda.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/components/Skeleton/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonProps",
+                "fileName": "src/components/Skeleton/Skeleton.tsx"
+              }
+            ]
+          },
+          "shape": {
+            "name": "shape",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"text\" | \"poster\" | \"wide\" | \"square\"",
+              "value": [
+                {
+                  "value": "\"text\""
+                },
+                {
+                  "value": "\"poster\""
+                },
+                {
+                  "value": "\"wide\""
+                },
+                {
+                  "value": "\"square\""
+                }
+              ]
+            },
+            "description": "Desenha só um bloco de mídia no formato pedido, sem linhas de texto. `poster` (2:3) e `wide`\n(16:9) reservam o lugar de capas em prateleiras e grades.",
+            "defaultValue": {
+              "value": "\"text\""
+            },
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/components/Skeleton/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonProps",
+                "fileName": "src/components/Skeleton/Skeleton.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/components/Skeleton/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonProps",
+                "fileName": "src/components/Skeleton/Skeleton.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Texto anunciado aos leitores de tela.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "media": {
+          "name": "media",
+          "description": "Mostra um bloco de mídia (capa/avatar) à esquerda.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "shape": {
+          "name": "shape",
+          "description": "Desenha só um bloco de mídia no formato pedido, sem linhas de texto. `poster` (2:3) e `wide`\n(16:9) reservam o lugar de capas em prateleiras e grades.",
+          "type": {
+            "required": false,
+            "raw": "\"text\" | \"poster\" | \"wide\" | \"square\"",
+            "name": "enum",
+            "value": [
+              "text",
+              "poster",
+              "wide",
+              "square"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"text\" | \"poster\" | \"wide\" | \"square\""
+            },
+            "defaultValue": {
+              "summary": "\"text\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

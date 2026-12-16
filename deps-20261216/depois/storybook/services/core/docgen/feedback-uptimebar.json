@@ -1,0 +1,92 @@
+{
+  "components": {
+    "feedback-uptimebar": {
+      "id": "feedback-uptimebar",
+      "path": "./src/stories/UptimeBar.stories.tsx",
+      "name": "UptimeBar",
+      "description": "Histórico de disponibilidade de um serviço, um traço por dia, com o percentual do período.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "UptimeBar",
+        "exportName": "UptimeBar",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do serviço.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UptimeBarProps",
+              "fileName": "src/components/UptimeBar/UptimeBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UptimeBarProps",
+                "fileName": "src/components/UptimeBar/UptimeBar.tsx"
+              }
+            ]
+          },
+          "days": {
+            "name": "days",
+            "required": true,
+            "type": {
+              "name": "UptimeDay[]",
+              "element": {
+                "name": "UptimeDay"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UptimeBarProps",
+              "fileName": "src/components/UptimeBar/UptimeBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UptimeBarProps",
+                "fileName": "src/components/UptimeBar/UptimeBar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Nome do serviço.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "days": {
+          "name": "days",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "UptimeDay[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "UptimeDay"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "UptimeDay[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

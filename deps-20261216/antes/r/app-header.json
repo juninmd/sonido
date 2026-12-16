@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-header",
+  "type": "registry:block",
+  "title": "AppHeader",
+  "description": "Barra superior responsiva de uma linha: marca, links, busca e ações. Usa container query, então",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/app-header-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { AppHeader, Button, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const [open, setOpen] = useState(false);\n  return (\n    <AppHeader\n      brand={<Text weight=\"strong\">Sonido</Text>}\n      brandIcon={<Icon name=\"film\" />}\n      brandHref=\"#\"\n      links={[\n        { label: \"Componentes\", href: \"#\", current: true },\n        { label: \"Blocos\", href: \"#\" },\n        { label: \"Temas\", href: \"#\" },\n      ]}\n      search={<Button size=\"sm\" variant=\"secondary\" iconStart={<Icon name=\"search\" />}>Buscar…</Button>}\n      searchCompact={<Button size=\"icon\" variant=\"secondary\" aria-label=\"Buscar\"><Icon name=\"search\" /></Button>}\n      actions={<Button size=\"sm\" variant=\"primary\">Instalar</Button>}\n      onMenu={() => setOpen(!open)}\n      menuOpen={open}\n    />\n  );\n}\n"
+    }
+  ]
+}

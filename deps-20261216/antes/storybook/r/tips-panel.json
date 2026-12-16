@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tips-panel",
+  "type": "registry:block",
+  "title": "TipsPanel",
+  "description": "Grade de dicas curtas, uma ação por dica; ao agir, a dica vira concluída.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/tips-panel-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Kbd, TipsPanel } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const tips = [\n    {\n      id: \"busca\",\n      title: \"Busca rápida\",\n      description: (\n        <span>\n          Aperte <Kbd>Ctrl</Kbd> <Kbd>K</Kbd> para chegar a qualquer tela.\n        </span>\n      ),\n      action: \"Experimentar\",\n      primary: true,\n    },\n    {\n      id: \"tema\",\n      title: \"Troque o tema\",\n      description: \"Oito temas com contraste conferido. O dark é o padrão.\",\n      action: \"Ver os temas\",\n    },\n    {\n      id: \"cli\",\n      title: \"Crie um app\",\n      description: \"npx @juninmd/sonido create meu-app sobe o Vite com o pacote.\",\n      action: \"Começar\",\n    },\n    {\n      id: \"blocos\",\n      title: \"Blocos prontos\",\n      description: \"Painel, login, checkout Pix e preços para começar do cópia e cola.\",\n      action: \"Explorar\",\n      done: true,\n    },\n  ];\n  return <TipsPanel tips={tips} onClose={() => {}} />;\n}\n"
+    }
+  ]
+}

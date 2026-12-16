@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sonido-provider",
+  "type": "registry:block",
+  "title": "SonidoProvider",
+  "description": "Configura idioma (datas, números, textos internos), direção (`rtl`) e densidade dos componentes.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/sonido-provider-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, Calendar, Card, Combobox, NumberInput, SonidoProvider, Stack, en, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [lang, setLang] = useState(\"en-US\");\n  const [density, setDensity] = useState(\"comfortable\");\n  const [dia, setDia] = useState(new Date(2026, 10, 28));\n  const [n, setN] = useState(1234.5);\n  return (\n    <Stack gap=\"lg\">\n      <Stack direction=\"row\" gap=\"sm\" align=\"center\">\n        {[\"pt-BR\", \"en-US\", \"es-AR\", \"ar-EG\"].map((l) => (\n          <Button key={l} size=\"sm\" variant={l === lang ? \"primary\" : \"secondary\"} onClick={() => setLang(l)}>\n            {l}\n          </Button>\n        ))}\n        {[\"compact\", \"comfortable\", \"spacious\"].map((d) => (\n          <Button key={d} size=\"sm\" variant={d === density ? \"primary\" : \"ghost\"} onClick={() => setDensity(d)}>\n            {d}\n          </Button>\n        ))}\n      </Stack>\n      <SonidoProvider locale={lang} dir={lang.startsWith(\"ar\") ? \"rtl\" : \"ltr\"} density={density}>\n        <Stack direction=\"row\" gap=\"xl\" align=\"start\">\n          <Calendar value={dia} onChange={setDia} />\n          <Card>\n            <Stack gap=\"md\">\n              <NumberInput label=\"Valor\" value={n} onChange={setN} step={0.5} />\n              <Combobox label=\"Busca\" options={[]} value={null} onChange={() => {}} clearable />\n              <Button>Aplicar</Button>\n            </Stack>\n          </Card>\n        </Stack>\n      </SonidoProvider>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

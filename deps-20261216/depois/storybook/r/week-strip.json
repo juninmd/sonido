@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "week-strip",
+  "type": "registry:block",
+  "title": "WeekStrip",
+  "description": "Faixa de dias para escolher um: dia da semana, número, selo de contagem e marca de hoje, com foco itinerante.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/week-strip-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Stack, Text, WeekStrip, localIsoDate } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const hoje = new Date();\n  const dia = (n) => localIsoDate(new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + n));\n  const [value, setValue] = useState(null);\n  return (\n    <Stack>\n      <WeekStrip\n        label=\"Próximos 7 dias\"\n        value={value}\n        onChange={setValue}\n        counts={{ [dia(0)]: 2, [dia(2)]: 5, [dia(5)]: 1 }}\n      />\n      <div style={{ width: 320, maxWidth: \"100%\" }}>\n        <WeekStrip label=\"Próximos 7 dias, em 320 px\" value={value} onChange={setValue} />\n      </div>\n      <Text size=\"xs\" tone=\"dim\">\n        {value ? \"Filtrando \" + value : \"Todos os dias\"}\n      </Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

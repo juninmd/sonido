@@ -1,0 +1,358 @@
+{
+  "components": {
+    "layout-titlebar": {
+      "id": "layout-titlebar",
+      "path": "./src/stories/TitleBar.stories.tsx",
+      "name": "TitleBar",
+      "description": "Barra de título para janela sem moldura nativa (Tauri, Electron): área de arrastar, minimizar,\nmaximizar/restaurar, fechar e bordas de redimensionar. Não depende do shell: tudo chega por callbacks (games-gallery).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TitleBar",
+        "exportName": "TitleBar",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Nome do app ou da janela.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TitleBarProps",
+              "fileName": "src/components/TitleBar/TitleBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleBarProps",
+                "fileName": "src/components/TitleBar/TitleBar.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Marca decorativa antes do título.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TitleBarProps",
+              "fileName": "src/components/TitleBar/TitleBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleBarProps",
+                "fileName": "src/components/TitleBar/TitleBar.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Conteúdo no meio da barra, ex.: busca. Não arrasta a janela.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TitleBarProps",
+              "fileName": "src/components/TitleBar/TitleBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleBarProps",
+                "fileName": "src/components/TitleBar/TitleBar.tsx"
+              }
+            ]
+          },
+          "maximized": {
+            "name": "maximized",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A janela está maximizada: troca o ícone do botão e some com as bordas de redimensionar.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TitleBarProps",
+              "fileName": "src/components/TitleBar/TitleBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleBarProps",
+                "fileName": "src/components/TitleBar/TitleBar.tsx"
+              }
+            ]
+          },
+          "onMinimize": {
+            "name": "onMinimize",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TitleBarProps",
+              "fileName": "src/components/TitleBar/TitleBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleBarProps",
+                "fileName": "src/components/TitleBar/TitleBar.tsx"
+              }
+            ]
+          },
+          "onToggleMaximize": {
+            "name": "onToggleMaximize",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TitleBarProps",
+              "fileName": "src/components/TitleBar/TitleBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleBarProps",
+                "fileName": "src/components/TitleBar/TitleBar.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TitleBarProps",
+              "fileName": "src/components/TitleBar/TitleBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleBarProps",
+                "fileName": "src/components/TitleBar/TitleBar.tsx"
+              }
+            ]
+          },
+          "onResizeStart": {
+            "name": "onResizeStart",
+            "required": false,
+            "type": {
+              "name": "(edge: ResizeEdge, event: PointerEvent<HTMLDivElement>) => void"
+            },
+            "description": "Com esta função, as 8 bordas da janela viram alças de redimensionar (botão principal do mouse).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TitleBarProps",
+              "fileName": "src/components/TitleBar/TitleBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleBarProps",
+                "fileName": "src/components/TitleBar/TitleBar.tsx"
+              }
+            ]
+          },
+          "dragRegionProps": {
+            "name": "dragRegionProps",
+            "required": false,
+            "type": {
+              "name": "Record<string, string>"
+            },
+            "description": "Atributos que marcam a área de arrastar para o shell nativo. Padrão: `data-tauri-drag-region`.",
+            "defaultValue": {
+              "value": "{ \"data-tauri-drag-region\": \"\" }"
+            },
+            "parent": {
+              "name": "TitleBarProps",
+              "fileName": "src/components/TitleBar/TitleBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleBarProps",
+                "fileName": "src/components/TitleBar/TitleBar.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TitleBarProps",
+              "fileName": "src/components/TitleBar/TitleBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleBarProps",
+                "fileName": "src/components/TitleBar/TitleBar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "Nome do app ou da janela.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Marca decorativa antes do título.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Conteúdo no meio da barra, ex.: busca. Não arrasta a janela.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "maximized": {
+          "name": "maximized",
+          "description": "A janela está maximizada: troca o ícone do botão e some com as bordas de redimensionar.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onMinimize": {
+          "name": "onMinimize",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onToggleMaximize": {
+          "name": "onToggleMaximize",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onResizeStart": {
+          "name": "onResizeStart",
+          "description": "Com esta função, as 8 bordas da janela viram alças de redimensionar (botão principal do mouse).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(edge: ResizeEdge, event: PointerEvent<HTMLDivElement>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(edge: ResizeEdge, event: PointerEvent<HTMLDivElement>) => void"
+            }
+          }
+        },
+        "dragRegionProps": {
+          "name": "dragRegionProps",
+          "description": "Atributos que marcam a área de arrastar para o shell nativo. Padrão: `data-tauri-drag-region`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Record<string, string>"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, string>"
+            },
+            "defaultValue": {
+              "summary": "{ 'data-tauri-drag-region': '' }"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

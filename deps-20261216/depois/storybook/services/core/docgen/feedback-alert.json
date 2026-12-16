@@ -1,0 +1,275 @@
+{
+  "components": {
+    "feedback-alert": {
+      "id": "feedback-alert",
+      "path": "./src/stories/Alert.stories.tsx",
+      "name": "Alert",
+      "description": "Mensagem em linha. `danger` usa `role=\"alert\"`; os demais, `role=\"status\"`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Alert",
+        "exportName": "Alert",
+        "filePath": "src/index.ts",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"info\""
+            },
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ação à direita, ex.: botão \"Tentar de novo\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Troca o ícone padrão do tom.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "onDismiss": {
+            "name": "onDismiss",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra o botão de fechar; a mensagem some quando `onDismiss` é chamado pelo pai.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/Alert/Alert.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "info",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"info\" | \"success\" | \"warning\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "\"info\""
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "Ação à direita, ex.: botão \"Tentar de novo\".",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Troca o ícone padrão do tom.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onDismiss": {
+          "name": "onDismiss",
+          "description": "Mostra o botão de fechar; a mensagem some quando `onDismiss` é chamado pelo pai.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

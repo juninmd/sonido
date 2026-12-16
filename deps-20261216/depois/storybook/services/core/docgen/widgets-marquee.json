@@ -1,0 +1,223 @@
+{
+  "components": {
+    "widgets-marquee": {
+      "id": "widgets-marquee",
+      "path": "./src/stories/Marquee.stories.tsx",
+      "name": "Marquee",
+      "description": "Faixa infinita de qualquer conteúdo, horizontal ou vertical. Vira lista estática com movimento reduzido.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Marquee",
+        "exportName": "Marquee",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Itens da faixa.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MarqueeProps",
+              "fileName": "src/components/Marquee/Marquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarqueeProps",
+                "fileName": "src/components/Marquee/Marquee.tsx"
+              }
+            ]
+          },
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"left\" | \"right\" | \"up\" | \"down\"",
+              "value": [
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"up\""
+                },
+                {
+                  "value": "\"down\""
+                }
+              ]
+            },
+            "description": "Sentido do movimento. `up` e `down` exigem uma altura na raiz.",
+            "defaultValue": {
+              "value": "\"left\""
+            },
+            "parent": {
+              "name": "MarqueeProps",
+              "fileName": "src/components/Marquee/Marquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarqueeProps",
+                "fileName": "src/components/Marquee/Marquee.tsx"
+              }
+            ]
+          },
+          "speed": {
+            "name": "speed",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Velocidade em px/s, igual em qualquer tamanho.",
+            "defaultValue": {
+              "value": "40"
+            },
+            "parent": {
+              "name": "MarqueeProps",
+              "fileName": "src/components/Marquee/Marquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarqueeProps",
+                "fileName": "src/components/Marquee/Marquee.tsx"
+              }
+            ]
+          },
+          "pauseOnHover": {
+            "name": "pauseOnHover",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Para com o mouse em cima.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "MarqueeProps",
+              "fileName": "src/components/Marquee/Marquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarqueeProps",
+                "fileName": "src/components/Marquee/Marquee.tsx"
+              }
+            ]
+          },
+          "pausable": {
+            "name": "pausable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra o botão de pausar (WCAG 2.2.2 pede um jeito de parar o que se move sozinho).",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "MarqueeProps",
+              "fileName": "src/components/Marquee/Marquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarqueeProps",
+                "fileName": "src/components/Marquee/Marquee.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Itens da faixa.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "direction": {
+          "name": "direction",
+          "description": "Sentido do movimento. `up` e `down` exigem uma altura na raiz.",
+          "type": {
+            "required": false,
+            "raw": "\"left\" | \"right\" | \"up\" | \"down\"",
+            "name": "enum",
+            "value": [
+              "left",
+              "right",
+              "up",
+              "down"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"left\" | \"right\" | \"up\" | \"down\""
+            },
+            "defaultValue": {
+              "summary": "\"left\""
+            }
+          }
+        },
+        "speed": {
+          "name": "speed",
+          "description": "Velocidade em px/s, igual em qualquer tamanho.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "40"
+            }
+          }
+        },
+        "pauseOnHover": {
+          "name": "pauseOnHover",
+          "description": "Para com o mouse em cima.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "pausable": {
+          "name": "pausable",
+          "description": "Mostra o botão de pausar (WCAG 2.2.2 pede um jeito de parar o que se move sozinho).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

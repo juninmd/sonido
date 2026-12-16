@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sparkline",
+  "type": "registry:block",
+  "title": "Sparkline",
+  "description": "Minigráfico de linha com área em gradiente e ponto final destacado.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/sparkline-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Sparkline, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const d = [4, 6, 5, 8, 7, 10, 9, 13, 12, 15];\n  return (\n    <Stack direction=\"row\" gap=\"xl\">\n      <Sparkline data={d} label=\"Tendência\" />\n      <Sparkline data={d.slice().reverse()} tone=\"danger\" label=\"Queda\" />\n      <Sparkline data={[3, 3, 5, 4, 6, 6, 7]} tone=\"aqua\" area={false} label=\"Uso\" />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

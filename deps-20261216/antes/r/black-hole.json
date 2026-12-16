@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "black-hole",
+  "type": "registry:block",
+  "title": "BlackHole",
+  "description": "Buraco negro em canvas (faxina): partículas caem em espiral enquanto algo é apagado e o total",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/black-hole-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { BlackHole, Button, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [freed, setFreed] = useState(0);\n  const engolir = () => {\n    setFreed(null);\n    setTimeout(() => setFreed(18.4 * 1024 ** 3), 1800);\n  };\n  return (\n    <Stack style={{ maxWidth: 480 }}>\n      <BlackHole freed={freed} />\n      <Button variant=\"primary\" size=\"sm\" onClick={engolir} disabled={freed === null}>\n        Engolir 18,4 GB\n      </Button>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

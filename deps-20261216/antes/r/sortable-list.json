@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sortable-list",
+  "type": "registry:block",
+  "title": "SortableList",
+  "description": "Lista com ordem ajustável (fila do ytm-desktop): arraste uma linha ou use os botões de subir e",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/sortable-list-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { SortableList } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [items, setItems] = useState([\n    { id: \"1\", label: \"Nightcall\", meta: \"4:18\" },\n    { id: \"2\", label: \"Midnight City\", meta: \"4:03\" },\n    { id: \"3\", label: \"Intro\", meta: \"2:08\" },\n  ]);\n  const move = (from, to) => {\n    const next = items.slice();\n    const moved = next.splice(from, 1)[0];\n    next.splice(to, 0, moved);\n    setItems(next);\n  };\n  return (\n    <SortableList\n      label=\"Fila de reprodução\"\n      items={items}\n      onReorder={move}\n      onRemove={(id) => setItems(items.filter((item) => item.id !== id))}\n    />\n  );\n}\n"
+    }
+  ]
+}

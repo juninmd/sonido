@@ -1,0 +1,414 @@
+{
+  "components": {
+    "formulários-selectmenu": {
+      "id": "formulários-selectmenu",
+      "path": "./src/stories/SelectMenu.stories.tsx",
+      "name": "SelectMenu",
+      "description": "Select personalizado (padrão \"select-only combobox\" do WAI-ARIA APG): botão que abre uma lista\ncom o visual do tema. Setas, Home, End, Enter, Espaço, Esc e busca por digitação funcionam como\nno `<select>` nativo. Para formulários simples no celular, o `Select` nativo continua disponível.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SelectMenu",
+        "exportName": "SelectMenu",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectMenuProps",
+              "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectMenuProps",
+                "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+              }
+            ]
+          },
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "SelectMenuOption[]",
+              "element": {
+                "name": "SelectMenuOption"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectMenuProps",
+              "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectMenuProps",
+                "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Valor escolhido (`\"\"` ou um valor que não existe = nenhum).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectMenuProps",
+              "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectMenuProps",
+                "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectMenuProps",
+              "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectMenuProps",
+                "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto mostrado enquanto nada está escolhido.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectMenuProps",
+              "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectMenuProps",
+                "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectMenuProps",
+              "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectMenuProps",
+                "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Mensagem de erro: marca `aria-invalid` e substitui a dica.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectMenuProps",
+              "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectMenuProps",
+                "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+              }
+            ]
+          },
+          "compact": {
+            "name": "compact",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Versão compacta (32px) para uso em linha.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectMenuProps",
+              "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectMenuProps",
+                "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+              }
+            ]
+          },
+          "hideLabel": {
+            "name": "hideLabel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Esconde o rótulo visualmente; ele continua lido por leitores de tela.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectMenuProps",
+              "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectMenuProps",
+                "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectMenuProps",
+              "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectMenuProps",
+                "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Com `name`, o valor entra em formulários nativos por um campo oculto.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectMenuProps",
+              "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectMenuProps",
+                "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectMenuProps",
+              "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectMenuProps",
+                "fileName": "src/components/SelectMenu/SelectMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "options": {
+          "name": "options",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "SelectMenuOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SelectMenuOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SelectMenuOption[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Valor escolhido (`\"\"` ou um valor que não existe = nenhum).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Texto mostrado enquanto nada está escolhido.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Mensagem de erro: marca `aria-invalid` e substitui a dica.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "compact": {
+          "name": "compact",
+          "description": "Versão compacta (32px) para uso em linha.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "hideLabel": {
+          "name": "hideLabel",
+          "description": "Esconde o rótulo visualmente; ele continua lido por leitores de tela.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Com `name`, o valor entra em formulários nativos por um campo oculto.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

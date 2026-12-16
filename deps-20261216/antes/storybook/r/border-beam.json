@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "border-beam",
+  "type": "registry:block",
+  "title": "BorderBeam",
+  "description": "Um feixe de luz percorre a borda: marca o item que está em andamento ou merece atenção.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/border-beam-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { BorderBeam, Stack, Switch, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [active, setActive] = useState(true);\n  return (\n    <Stack gap=\"md\">\n      <BorderBeam active={active}>\n        <Stack gap=\"xs\">\n          <Text weight=\"strong\">Importando 1.240 produtos</Text>\n          <Text tone=\"dim\">O feixe para quando termina.</Text>\n        </Stack>\n      </BorderBeam>\n      <Switch label=\"Em andamento\" checked={active} onChange={setActive} />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bento",
+  "type": "registry:block",
+  "title": "Bento",
+  "description": "Grade bento (BentoGrid do mika). Itens podem ocupar 2 colunas com `.sn-bento__wide`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/bento-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Bento, Card, CardBody, CardTitle } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const c = (t, w) => (\n    <Card key={t} surface=\"solid\" className={w ? \"sn-bento__wide\" : \"\"}>\n      <CardTitle>{t}</CardTitle>\n      <CardBody>{w ? \"Ocupa duas colunas.\" : \"Base de 220px.\"}</CardBody>\n    </Card>\n  );\n  return (\n    <Bento minItem={220}>\n      {c(\"Agenda\", true)}\n      {c(\"Clima\")}\n      {c(\"Tarefas\")}\n      {c(\"Notas\")}\n      {c(\"Trânsito\", true)}\n    </Bento>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "exibição-badge": {
+      "id": "exibição-badge",
+      "name": "Badge",
+      "path": "./src/stories/Badge.stories.tsx",
+      "import": "import { Badge, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "exibição-badge--exemplo": {
+          "id": "exibição-badge--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

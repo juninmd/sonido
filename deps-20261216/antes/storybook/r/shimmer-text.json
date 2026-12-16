@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shimmer-text",
+  "type": "registry:block",
+  "title": "ShimmerText",
+  "description": "Texto com um reflexo que passa, para dizer \"ainda trabalhando\" sem girar nada.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/shimmer-text-demo.tsx",
+      "type": "registry:component",
+      "content": "import { ShimmerText } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return <ShimmerText>Conferindo as vendas do dia…</ShimmerText>;\n}\n"
+    }
+  ]
+}

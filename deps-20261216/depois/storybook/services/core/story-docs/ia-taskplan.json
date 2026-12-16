@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ia-taskplan": {
+      "id": "ia-taskplan",
+      "name": "TaskPlan",
+      "path": "./src/stories/TaskPlan.stories.tsx",
+      "import": "import { LiveExample, TaskPlan } from '@juninmd/sonido';",
+      "stories": {
+        "ia-taskplan--exemplo": {
+          "id": "ia-taskplan--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

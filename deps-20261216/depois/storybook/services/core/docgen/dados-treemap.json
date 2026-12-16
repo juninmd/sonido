@@ -1,0 +1,425 @@
+{
+  "components": {
+    "dados-treemap": {
+      "id": "dados-treemap",
+      "path": "./src/stories/Treemap.stories.tsx",
+      "name": "Treemap",
+      "description": "Mapa de blocos proporcional ao tamanho (faxina). Clique abre a pasta; setas movem o foco\npara o vizinho na direção, Enter abre e Backspace volta. Passar o mouse acende o caminho.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Treemap",
+        "exportName": "Treemap",
+        "filePath": "src/index.ts",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "TreeNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreemapProps",
+              "fileName": "src/components/Treemap/Treemap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreemapProps",
+                "fileName": "src/components/Treemap/Treemap.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível do mapa.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreemapProps",
+              "fileName": "src/components/Treemap/Treemap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreemapProps",
+                "fileName": "src/components/Treemap/Treemap.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Altura em px.",
+            "defaultValue": {
+              "value": "320"
+            },
+            "parent": {
+              "name": "TreemapProps",
+              "fileName": "src/components/Treemap/Treemap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreemapProps",
+                "fileName": "src/components/Treemap/Treemap.tsx"
+              }
+            ]
+          },
+          "formatValue": {
+            "name": "formatValue",
+            "required": false,
+            "type": {
+              "name": "(value: number) => string"
+            },
+            "description": "Formata o valor de cada bloco (padrão: bytes).",
+            "defaultValue": {
+              "value": "formatBytes"
+            },
+            "parent": {
+              "name": "TreemapProps",
+              "fileName": "src/components/Treemap/Treemap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreemapProps",
+                "fileName": "src/components/Treemap/Treemap.tsx"
+              }
+            ]
+          },
+          "onOpen": {
+            "name": "onOpen",
+            "required": false,
+            "type": {
+              "name": "(node: TreeNode) => void"
+            },
+            "description": "Chamado ao abrir uma pasta (navegação).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreemapProps",
+              "fileName": "src/components/Treemap/Treemap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreemapProps",
+                "fileName": "src/components/Treemap/Treemap.tsx"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": false,
+            "type": {
+              "name": "(node: TreeNode) => void"
+            },
+            "description": "Chamado ao clicar numa folha (sem filhos).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreemapProps",
+              "fileName": "src/components/Treemap/Treemap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreemapProps",
+                "fileName": "src/components/Treemap/Treemap.tsx"
+              }
+            ]
+          },
+          "breadcrumb": {
+            "name": "breadcrumb",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra o caminho com links para voltar.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TreemapProps",
+              "fileName": "src/components/Treemap/Treemap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreemapProps",
+                "fileName": "src/components/Treemap/Treemap.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Carregando: mostra o esqueleto no lugar do conteúdo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreemapProps",
+              "fileName": "src/components/Treemap/Treemap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreemapProps",
+                "fileName": "src/components/Treemap/Treemap.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Erro ao carregar: `true` ou o texto do erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreemapProps",
+              "fileName": "src/components/Treemap/Treemap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreemapProps",
+                "fileName": "src/components/Treemap/Treemap.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra \"Tentar de novo\" no estado de erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreemapProps",
+              "fileName": "src/components/Treemap/Treemap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreemapProps",
+                "fileName": "src/components/Treemap/Treemap.tsx"
+              }
+            ]
+          },
+          "emptyTitle": {
+            "name": "emptyTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do estado vazio (sem dados).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreemapProps",
+              "fileName": "src/components/Treemap/Treemap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreemapProps",
+                "fileName": "src/components/Treemap/Treemap.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreemapProps",
+              "fileName": "src/components/Treemap/Treemap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreemapProps",
+                "fileName": "src/components/Treemap/Treemap.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "TreeNode"
+          },
+          "table": {
+            "type": {
+              "summary": "TreeNode"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível do mapa.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Altura em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "320"
+            }
+          }
+        },
+        "formatValue": {
+          "name": "formatValue",
+          "description": "Formata o valor de cada bloco (padrão: bytes).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => string"
+            },
+            "defaultValue": {
+              "summary": "formatBytes"
+            }
+          }
+        },
+        "onOpen": {
+          "name": "onOpen",
+          "description": "Chamado ao abrir uma pasta (navegação).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(node: TreeNode) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(node: TreeNode) => void"
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "Chamado ao clicar numa folha (sem filhos).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(node: TreeNode) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(node: TreeNode) => void"
+            }
+          }
+        },
+        "breadcrumb": {
+          "name": "breadcrumb",
+          "description": "Mostra o caminho com links para voltar.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Carregando: mostra o esqueleto no lugar do conteúdo.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erro ao carregar: `true` ou o texto do erro.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "Mostra \"Tentar de novo\" no estado de erro.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "emptyTitle": {
+          "name": "emptyTitle",
+          "description": "Título do estado vazio (sem dados).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

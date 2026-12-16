@@ -1,0 +1,320 @@
+{
+  "components": {
+    "dados-gauge": {
+      "id": "dados-gauge",
+      "path": "./src/stories/Gauge.stories.tsx",
+      "name": "Gauge",
+      "description": "Medidor em meia-lua para um valor dentro de um intervalo: uso de disco, cota, pontuação.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Gauge",
+        "exportName": "Gauge",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do que está sendo medido.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GaugeProps",
+              "fileName": "src/components/Gauge/Gauge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GaugeProps",
+                "fileName": "src/components/Gauge/Gauge.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GaugeProps",
+              "fileName": "src/components/Gauge/Gauge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GaugeProps",
+                "fileName": "src/components/Gauge/Gauge.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "GaugeProps",
+              "fileName": "src/components/Gauge/Gauge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GaugeProps",
+                "fileName": "src/components/Gauge/Gauge.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "100"
+            },
+            "parent": {
+              "name": "GaugeProps",
+              "fileName": "src/components/Gauge/Gauge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GaugeProps",
+                "fileName": "src/components/Gauge/Gauge.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "(n: number) => string"
+            },
+            "description": "Formata o número do centro.",
+            "defaultValue": {
+              "value": "String"
+            },
+            "parent": {
+              "name": "GaugeProps",
+              "fileName": "src/components/Gauge/Gauge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GaugeProps",
+                "fileName": "src/components/Gauge/Gauge.tsx"
+              }
+            ]
+          },
+          "zones": {
+            "name": "zones",
+            "required": false,
+            "type": {
+              "name": "GaugeZone[]",
+              "element": {
+                "name": "GaugeZone"
+              }
+            },
+            "description": "Faixas que trocam a cor conforme o valor, ex.: alerta acima de 80.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "GaugeProps",
+              "fileName": "src/components/Gauge/Gauge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GaugeProps",
+                "fileName": "src/components/Gauge/Gauge.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"violet\""
+                },
+                {
+                  "value": "\"aqua\""
+                },
+                {
+                  "value": "\"gold\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"accent\""
+            },
+            "parent": {
+              "name": "GaugeProps",
+              "fileName": "src/components/Gauge/Gauge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GaugeProps",
+                "fileName": "src/components/Gauge/Gauge.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Nome do que está sendo medido.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "Formata o número do centro.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(n: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(n: number) => string"
+            },
+            "defaultValue": {
+              "summary": "String"
+            }
+          }
+        },
+        "zones": {
+          "name": "zones",
+          "description": "Faixas que trocam a cor conforme o valor, ex.: alerta acima de 80.",
+          "type": {
+            "required": false,
+            "raw": "GaugeZone[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "GaugeZone"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "GaugeZone[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "accent",
+              "violet",
+              "aqua",
+              "gold",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            },
+            "defaultValue": {
+              "summary": "\"accent\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

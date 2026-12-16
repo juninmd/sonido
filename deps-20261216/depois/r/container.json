@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "container",
+  "type": "registry:block",
+  "title": "Container",
+  "description": "Centraliza o conteúdo da página com largura máxima e margem lateral. Uma por região da página.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/container-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Button, Card, Container, Stack, TextField } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Container size=\"sm\" gutter={false}>\n      <Card>\n        <Stack gap=\"md\">\n          <strong>Formulário estreito</strong>\n          <TextField label=\"Nome da coleção\" placeholder=\"Ex.: Zerar em 2027\" />\n          <Stack direction=\"row\" justify=\"end\">\n            <Button>Criar coleção</Button>\n          </Stack>\n        </Stack>\n      </Card>\n    </Container>\n  );\n}\n"
+    }
+  ]
+}

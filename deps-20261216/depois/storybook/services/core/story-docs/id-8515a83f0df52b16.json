@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-textarea": {
+      "id": "formulários-textarea",
+      "name": "TextArea",
+      "path": "./src/stories/TextArea.stories.tsx",
+      "import": "import { LiveExample, TextArea } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-textarea--exemplo": {
+          "id": "formulários-textarea--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

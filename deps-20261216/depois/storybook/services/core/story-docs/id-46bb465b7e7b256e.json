@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ações-sortablelist": {
+      "id": "ações-sortablelist",
+      "name": "SortableList",
+      "path": "./src/stories/SortableList.stories.tsx",
+      "import": "import { LiveExample, SortableList } from '@juninmd/sonido';",
+      "stories": {
+        "ações-sortablelist--exemplo": {
+          "id": "ações-sortablelist--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

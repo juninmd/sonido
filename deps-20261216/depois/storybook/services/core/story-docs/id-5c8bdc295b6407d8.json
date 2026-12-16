@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-dropdownmenu": {
+      "id": "navegação-dropdownmenu",
+      "name": "DropdownMenu",
+      "path": "./src/stories/DropdownMenu.stories.tsx",
+      "import": "import { DropdownMenu, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-dropdownmenu--exemplo": {
+          "id": "navegação-dropdownmenu--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

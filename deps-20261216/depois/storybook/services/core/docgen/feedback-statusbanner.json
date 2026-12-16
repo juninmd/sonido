@@ -1,0 +1,284 @@
+{
+  "components": {
+    "feedback-statusbanner": {
+      "id": "feedback-statusbanner",
+      "path": "./src/stories/StatusBanner.stories.tsx",
+      "name": "StatusBanner",
+      "description": "Faixa de estado do app inteiro (sem conexão, modo leitura, manutenção) acima do conteúdo.\nO que já está na tela fica como está; `danger` usa `role=\"alert\"`, os demais `role=\"status\"` (games-gallery).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StatusBanner",
+        "exportName": "StatusBanner",
+        "filePath": "src/index.ts",
+        "props": {
+          "show": {
+            "name": "show",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Esconde o banner sem desmontar o pai.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "StatusBannerProps",
+              "fileName": "src/components/StatusBanner/StatusBanner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusBannerProps",
+                "fileName": "src/components/StatusBanner/StatusBanner.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"warning\""
+            },
+            "parent": {
+              "name": "StatusBannerProps",
+              "fileName": "src/components/StatusBanner/StatusBanner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusBannerProps",
+                "fileName": "src/components/StatusBanner/StatusBanner.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ícone decorativo à esquerda.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusBannerProps",
+              "fileName": "src/components/StatusBanner/StatusBanner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusBannerProps",
+                "fileName": "src/components/StatusBanner/StatusBanner.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusBannerProps",
+              "fileName": "src/components/StatusBanner/StatusBanner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusBannerProps",
+                "fileName": "src/components/StatusBanner/StatusBanner.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ação curta à direita, ex.: \"Tentar agora\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusBannerProps",
+              "fileName": "src/components/StatusBanner/StatusBanner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusBannerProps",
+                "fileName": "src/components/StatusBanner/StatusBanner.tsx"
+              }
+            ]
+          },
+          "sticky": {
+            "name": "sticky",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Gruda no topo da área que rola.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "StatusBannerProps",
+              "fileName": "src/components/StatusBanner/StatusBanner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusBannerProps",
+                "fileName": "src/components/StatusBanner/StatusBanner.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusBannerProps",
+              "fileName": "src/components/StatusBanner/StatusBanner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusBannerProps",
+                "fileName": "src/components/StatusBanner/StatusBanner.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "show": {
+          "name": "show",
+          "description": "Esconde o banner sem desmontar o pai.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "info",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"info\" | \"success\" | \"warning\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "\"warning\""
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Ícone decorativo à esquerda.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "Ação curta à direita, ex.: \"Tentar agora\".",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sticky": {
+          "name": "sticky",
+          "description": "Gruda no topo da área que rola.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

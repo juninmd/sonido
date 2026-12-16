@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-changesummary": {
+      "id": "dados-changesummary",
+      "name": "ChangeSummary",
+      "path": "./src/stories/ChangeSummary.stories.tsx",
+      "import": "import { ChangeSummary, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-changesummary--exemplo": {
+          "id": "dados-changesummary--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

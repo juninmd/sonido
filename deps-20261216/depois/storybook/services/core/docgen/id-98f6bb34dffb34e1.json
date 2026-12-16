@@ -1,0 +1,272 @@
+{
+  "components": {
+    "formulários-segmentedcontrol": {
+      "id": "formulários-segmentedcontrol",
+      "path": "./src/stories/SegmentedControl.stories.tsx",
+      "name": "SegmentedControl",
+      "description": "Escolha única entre poucas opções, com um polegar que desliza e pode ser arrastado.\nradiogroup com foco itinerante: setas trocam, Home/End vão às pontas.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SegmentedControl",
+        "exportName": "SegmentedControl",
+        "filePath": "src/index.ts",
+        "props": {
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "SegmentedOption<V>[]",
+              "element": {
+                "name": "SegmentedOption<V>"
+              }
+            },
+            "description": "De 2 a 6 opções.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: V) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo acessível do grupo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "block": {
+            "name": "block",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Ocupa toda a largura do pai.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/components/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "options": {
+          "name": "options",
+          "description": "De 2 a 6 opções.",
+          "type": {
+            "required": true,
+            "raw": "SegmentedOption<V>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SegmentedOption<V>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SegmentedOption<V>[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: V) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: V) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Rótulo acessível do grupo.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "block": {
+          "name": "block",
+          "description": "Ocupa toda a largura do pai.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "components": {
+    "superfícies-asciifield": {
+      "id": "superfícies-asciifield",
+      "path": "./src/stories/AsciiField.stories.tsx",
+      "name": "AsciiField",
+      "description": "Fundo de caracteres em canvas, na cor do texto do tema. Use dentro de um pai posicionado.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AsciiField",
+        "exportName": "AsciiField",
+        "filePath": "src/index.ts",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"trail\" | \"wave\"",
+              "value": [
+                {
+                  "value": "\"trail\""
+                },
+                {
+                  "value": "\"wave\""
+                }
+              ]
+            },
+            "description": "`trail` acende caracteres por onde o ponteiro passa; `wave` desenha uma onda que corre.",
+            "defaultValue": {
+              "value": "\"trail\""
+            },
+            "parent": {
+              "name": "AsciiFieldProps",
+              "fileName": "src/components/AsciiField/AsciiField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFieldProps",
+                "fileName": "src/components/AsciiField/AsciiField.tsx"
+              }
+            ]
+          },
+          "chars": {
+            "name": "chars",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Do mais fraco ao mais forte.",
+            "defaultValue": {
+              "value": "\".:-=+*#%@\""
+            },
+            "parent": {
+              "name": "AsciiFieldProps",
+              "fileName": "src/components/AsciiField/AsciiField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFieldProps",
+                "fileName": "src/components/AsciiField/AsciiField.tsx"
+              }
+            ]
+          },
+          "cellSize": {
+            "name": "cellSize",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Lado da célula em px.",
+            "defaultValue": {
+              "value": "16"
+            },
+            "parent": {
+              "name": "AsciiFieldProps",
+              "fileName": "src/components/AsciiField/AsciiField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFieldProps",
+                "fileName": "src/components/AsciiField/AsciiField.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "`trail` acende caracteres por onde o ponteiro passa; `wave` desenha uma onda que corre.",
+          "type": {
+            "required": false,
+            "raw": "\"trail\" | \"wave\"",
+            "name": "enum",
+            "value": [
+              "trail",
+              "wave"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"trail\" | \"wave\""
+            },
+            "defaultValue": {
+              "summary": "\"trail\""
+            }
+          }
+        },
+        "chars": {
+          "name": "chars",
+          "description": "Do mais fraco ao mais forte.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\".:-=+*#%@\""
+            }
+          }
+        },
+        "cellSize": {
+          "name": "cellSize",
+          "description": "Lado da célula em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "16"
+            }
+          }
+        }
+      }
+    }
+  }
+}

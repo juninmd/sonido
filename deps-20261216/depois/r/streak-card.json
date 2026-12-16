@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streak-card",
+  "type": "registry:block",
+  "title": "StreakCard",
+  "description": "Sequência de dias cumpridos, com a semana marcada.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/streak-card-demo.tsx",
+      "type": "registry:component",
+      "content": "import { StreakCard } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <div style={{ maxWidth: 360 }}>\n      <StreakCard\n        title=\"Caixa fechado no prazo\"\n        streak={12}\n        days={[\"seg\", \"ter\", \"qua\", \"qui\", \"sex\", \"sáb\", \"dom\"].map((label, i) => ({ label, done: i < 5 }))}\n      />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

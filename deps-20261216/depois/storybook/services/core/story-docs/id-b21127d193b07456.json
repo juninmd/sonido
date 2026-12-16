@@ -1,0 +1,21 @@
+{
+  "components": {
+    "mídia-deviceframe": {
+      "id": "mídia-deviceframe",
+      "name": "DeviceFrame",
+      "path": "./src/stories/DeviceFrame.stories.tsx",
+      "import": "import { DeviceFrame, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "mídia-deviceframe--exemplo": {
+          "id": "mídia-deviceframe--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

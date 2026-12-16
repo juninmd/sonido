@@ -1,0 +1,266 @@
+{
+  "components": {
+    "widgets-callcard": {
+      "id": "widgets-callcard",
+      "path": "./src/stories/CallCard.stories.tsx",
+      "name": "CallCard",
+      "description": "Chamada recebida (recusar e atender) ou aviso de que alguém entrou na call.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CallCard",
+        "exportName": "CallCard",
+        "filePath": "src/index.ts",
+        "props": {
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CallCardProps",
+              "fileName": "src/components/ActivityCard/ActivityCards.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CallCardProps",
+                "fileName": "src/components/ActivityCard/ActivityCards.tsx"
+              }
+            ]
+          },
+          "subtitle": {
+            "name": "subtitle",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Origem da chamada (ex.: \"Celular\", \"Vídeo\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "CallCardProps",
+              "fileName": "src/components/ActivityCard/ActivityCards.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CallCardProps",
+                "fileName": "src/components/ActivityCard/ActivityCards.tsx"
+              }
+            ]
+          },
+          "avatar": {
+            "name": "avatar",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CallCardProps",
+              "fileName": "src/components/ActivityCard/ActivityCards.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CallCardProps",
+                "fileName": "src/components/ActivityCard/ActivityCards.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"incoming\" | \"joined\"",
+              "value": [
+                {
+                  "value": "\"incoming\""
+                },
+                {
+                  "value": "\"joined\""
+                }
+              ]
+            },
+            "description": "`incoming` = recusar e atender; `joined` = alguém entrou na chamada.",
+            "defaultValue": {
+              "value": "\"incoming\""
+            },
+            "parent": {
+              "name": "CallCardProps",
+              "fileName": "src/components/ActivityCard/ActivityCards.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CallCardProps",
+                "fileName": "src/components/ActivityCard/ActivityCards.tsx"
+              }
+            ]
+          },
+          "onAccept": {
+            "name": "onAccept",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CallCardProps",
+              "fileName": "src/components/ActivityCard/ActivityCards.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CallCardProps",
+                "fileName": "src/components/ActivityCard/ActivityCards.tsx"
+              }
+            ]
+          },
+          "onDecline": {
+            "name": "onDecline",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CallCardProps",
+              "fileName": "src/components/ActivityCard/ActivityCards.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CallCardProps",
+                "fileName": "src/components/ActivityCard/ActivityCards.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CallCardProps",
+              "fileName": "src/components/ActivityCard/ActivityCards.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CallCardProps",
+                "fileName": "src/components/ActivityCard/ActivityCards.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "subtitle": {
+          "name": "subtitle",
+          "description": "Origem da chamada (ex.: \"Celular\", \"Vídeo\").",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "avatar": {
+          "name": "avatar",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`incoming` = recusar e atender; `joined` = alguém entrou na chamada.",
+          "type": {
+            "required": false,
+            "raw": "\"incoming\" | \"joined\"",
+            "name": "enum",
+            "value": [
+              "incoming",
+              "joined"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"incoming\" | \"joined\""
+            },
+            "defaultValue": {
+              "summary": "\"incoming\""
+            }
+          }
+        },
+        "onAccept": {
+          "name": "onAccept",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onDecline": {
+          "name": "onDecline",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

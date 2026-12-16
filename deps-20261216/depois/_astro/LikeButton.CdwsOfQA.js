@@ -1,0 +1,1 @@
+import{t as e}from"./LikeButton.th-CaeB0.js";import{r as t}from"./Stack.lkF18PCC.js";import{t as n}from"./jsx-runtime.JXLYCgal.js";var r=n();function i(){return(0,r.jsxs)(t,{direction:`row`,children:[(0,r.jsx)(e,{count:128}),(0,r.jsx)(e,{defaultLiked:!0,count:2400}),(0,r.jsx)(e,{label:`Salvar nos favoritos`})]})}export{i as default};

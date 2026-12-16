@@ -1,0 +1,489 @@
+{
+  "components": {
+    "dados-radarchart": {
+      "id": "dados-radarchart",
+      "path": "./src/stories/RadarChart.stories.tsx",
+      "name": "RadarChart",
+      "description": "RadarChart com estados de carregando, erro e vazio (mesmo contrato dos outros gráficos).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RadarChart",
+        "exportName": "RadarChart",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título acessível do gráfico (também vira a legenda da tabela).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadarChartProps",
+                "fileName": "src/components/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "RadarDatum[]",
+              "element": {
+                "name": "RadarDatum"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadarChartProps",
+                "fileName": "src/components/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Valor do anel externo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadarChartProps",
+                "fileName": "src/components/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Lado do SVG em px.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadarChartProps",
+                "fileName": "src/components/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "levels": {
+            "name": "levels",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Quantos anéis de grade desenhar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadarChartProps",
+                "fileName": "src/components/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"violet\""
+                },
+                {
+                  "value": "\"aqua\""
+                },
+                {
+                  "value": "\"gold\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "Tom da série única.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadarChartProps",
+                "fileName": "src/components/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "showValues": {
+            "name": "showValues",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra a lista de valores abaixo do gráfico.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadarChartProps",
+                "fileName": "src/components/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "(value: number, max: number) => string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadarChartProps",
+                "fileName": "src/components/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Carregando: mostra o esqueleto no lugar do gráfico.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadarChartProps",
+                "fileName": "src/components/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Erro ao carregar: `true` ou o texto do erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadarChartProps",
+                "fileName": "src/components/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra \"Tentar de novo\" no estado de erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadarChartProps",
+                "fileName": "src/components/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "emptyTitle": {
+            "name": "emptyTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do estado vazio (sem dados).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadarChartProps",
+                "fileName": "src/components/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadarChartProps",
+                "fileName": "src/components/RadarChart/RadarChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Título acessível do gráfico (também vira a legenda da tabela).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "RadarDatum[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "RadarDatum"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "RadarDatum[]"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Valor do anel externo.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Lado do SVG em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "levels": {
+          "name": "levels",
+          "description": "Quantos anéis de grade desenhar.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "Tom da série única.",
+          "type": {
+            "required": false,
+            "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "accent",
+              "violet",
+              "aqua",
+              "gold",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            }
+          }
+        },
+        "showValues": {
+          "name": "showValues",
+          "description": "Mostra a lista de valores abaixo do gráfico.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number, max: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number, max: number) => string"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Carregando: mostra o esqueleto no lugar do gráfico.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erro ao carregar: `true` ou o texto do erro.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "Mostra \"Tentar de novo\" no estado de erro.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "emptyTitle": {
+          "name": "emptyTitle",
+          "description": "Título do estado vazio (sem dados).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

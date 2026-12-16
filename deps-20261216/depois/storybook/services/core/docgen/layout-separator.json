@@ -1,0 +1,108 @@
+{
+  "components": {
+    "layout-separator": {
+      "id": "layout-separator",
+      "path": "./src/stories/Separator.stories.tsx",
+      "name": "Separator",
+      "description": "Linha fina que separa conteúdo. Com `decorative={false}` vira `role=\"separator\"`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Separator",
+        "exportName": "Separator",
+        "filePath": "src/index.ts",
+        "props": {
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "`horizontal` (padrão) ocupa a largura; `vertical` ocupa a altura do pai.",
+            "defaultValue": {
+              "value": "\"horizontal\""
+            },
+            "parent": {
+              "name": "SeparatorProps",
+              "fileName": "src/components/Separator/Separator.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SeparatorProps",
+                "fileName": "src/components/Separator/Separator.tsx"
+              }
+            ]
+          },
+          "decorative": {
+            "name": "decorative",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Decorativo: some da árvore de acessibilidade (`role=\"none\"`). Use `false` quando separar seções de verdade.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "SeparatorProps",
+              "fileName": "src/components/Separator/Separator.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SeparatorProps",
+                "fileName": "src/components/Separator/Separator.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "orientation": {
+          "name": "orientation",
+          "description": "`horizontal` (padrão) ocupa a largura; `vertical` ocupa a altura do pai.",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            }
+          }
+        },
+        "decorative": {
+          "name": "decorative",
+          "description": "Decorativo: some da árvore de acessibilidade (`role=\"none\"`). Use `false` quando separar seções de verdade.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

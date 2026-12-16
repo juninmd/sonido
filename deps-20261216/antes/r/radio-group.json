@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "type": "registry:block",
+  "title": "RadioGroup",
+  "description": "Grupo de rádio nativo (setas funcionam sozinhas).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/radio-group-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Grid, RadioGroup } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [value, setValue] = useState(\"m\");\n  const [value2, setValue2] = useState(\"pro\");\n  return (\n    <Grid min=\"260px\">\n      <RadioGroup\n        label=\"Dificuldade\"\n        value={value}\n        onChange={setValue}\n        options={[\n          { value: \"f\", label: \"Fácil\" },\n          { value: \"m\", label: \"Normal\" },\n          { value: \"d\", label: \"Difícil\", description: \"Sem checkpoints\" },\n        ]}\n      />\n      <RadioGroup\n        label=\"Plano\"\n        variant=\"cards\"\n        value={value2}\n        onChange={setValue2}\n        options={[\n          { value: \"free\", label: \"Grátis\", description: \"1 perfil\" },\n          { value: \"pro\", label: \"Pro\", description: \"Perfis ilimitados\" },\n        ]}\n        error=\"Escolha um plano para continuar.\"\n      />\n    </Grid>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "device-frame",
+  "type": "registry:block",
+  "title": "DeviceFrame",
+  "description": "Moldura de notebook ou celular em CSS puro, para documentação, landing e blocos. Segue o tema.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/device-frame-demo.tsx",
+      "type": "registry:component",
+      "content": "import { DeviceFrame, Sparkline, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nfunction Tela() {\n  return (\n    <Stack gap=\"xs\" style={{ padding: \"var(--sn-space-3)\", height: \"100%\" }}>\n      <Text size=\"xs\" weight=\"strong\">Painel</Text>\n      <Text size=\"xs\" tone=\"dim\">Receita do mês</Text>\n      <Text size=\"lg\" weight=\"strong\">R$ 48,2 mil</Text>\n      <Sparkline fluid area label=\"Receita nos últimos 12 meses\" data={[12, 18, 15, 22, 28, 25, 31, 35, 33, 41, 44, 48]} />\n    </Stack>\n  );\n}\n\nexport default function Demo() {\n  return (\n    <Stack direction=\"row\" gap=\"lg\" align=\"end\" justify=\"center\">\n      <DeviceFrame device=\"laptop\" label=\"Painel do Sonido num notebook\" style={{ width: \"min(100%, 380px)\" }}>\n        <Tela />\n      </DeviceFrame>\n      <DeviceFrame device=\"phone\" label=\"Painel do Sonido num celular\" style={{ width: 110 }}>\n        <Tela />\n      </DeviceFrame>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

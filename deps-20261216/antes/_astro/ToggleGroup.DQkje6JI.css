@@ -1,0 +1,1 @@
+@layer sonido.components{.sn-toggle-group{align-items:center;gap:var(--sn-space-1);padding:var(--sn-space-1);border-radius:var(--sn-radius-control);background:var(--sn-glass-fill), var(--sn-glass);border:1px solid var(--sn-glass-edge);flex-wrap:wrap;display:inline-flex}.sn-toggle-group__item{min-width:0}}

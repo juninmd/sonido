@@ -1,0 +1,53 @@
+{
+  "components": {
+    "dados-radarchart": {
+      "id": "dados-radarchart",
+      "name": "RadarChart",
+      "path": "./src/stories/RadarChart.stories.tsx",
+      "import": "import { LiveExample, RadarChart } from '@juninmd/sonido';",
+      "stories": {
+        "dados-radarchart--exemplo": {
+          "id": "dados-radarchart--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        },
+        "dados-radarchart--com-valores": {
+          "id": "dados-radarchart--com-valores",
+          "name": "Com Valores",
+          "snippet": "const ComValores = () => (\n  <RadarChart\n    label=\"Habilidades\"\n    size={340}\n    showValues\n    data={[\n      { label: \"Escuta\", value: 90 },\n      { label: \"Fala\", value: 62 },\n      { label: \"Leitura\", value: 84 },\n      { label: \"Escrita\", value: 71 },\n      { label: \"Gramática\", value: 58 },\n    ]}\n  />\n);",
+          "template": [
+            "const ComValores = () => (\n  <RadarChart\n    label=\"Habilidades\"\n    size={340}\n    showValues\n    data={[\n      { label: \"Escuta\", value: 90 },\n      { label: \"Fala\", value: 62 },\n      { label: \"Leitura\", value: 84 },\n      { label: \"Escrita\", value: 71 },\n      { label: \"Gramática\", value: 58 },\n    ]}\n  />\n);"
+          ]
+        },
+        "dados-radarchart--erro": {
+          "id": "dados-radarchart--erro",
+          "name": "Erro",
+          "snippet": "const Erro = () => (\n  <RadarChart label=\"Habilidades\" size={340} data={[]} error=\"Não deu para carregar as notas.\" onRetry={() => {}} />\n);",
+          "template": [
+            "const Erro = () => (\n  <RadarChart label=\"Habilidades\" size={340} data={[]} error=\"Não deu para carregar as notas.\" onRetry={() => {}} />\n);"
+          ]
+        },
+        "dados-radarchart--carregando": {
+          "id": "dados-radarchart--carregando",
+          "name": "Carregando",
+          "snippet": "const Carregando = () => <RadarChart label=\"Habilidades\" size={340} data={[]} loading />;",
+          "template": [
+            "const Carregando = () => <RadarChart label=\"Habilidades\" size={340} data={[]} loading />;"
+          ]
+        },
+        "dados-radarchart--vazio": {
+          "id": "dados-radarchart--vazio",
+          "name": "Vazio",
+          "snippet": "const Vazio = () => <RadarChart label=\"Habilidades\" size={340} data={[]} emptyTitle=\"Nenhuma nota ainda\" />;",
+          "template": [
+            "const Vazio = () => <RadarChart label=\"Habilidades\" size={340} data={[]} emptyTitle=\"Nenhuma nota ainda\" />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

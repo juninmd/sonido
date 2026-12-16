@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-generator",
+  "type": "registry:block",
+  "title": "ThemeGenerator",
+  "description": "Escolha uma cor e veja o tema completo, com o contraste AA de cada par conferido e o CSS pronto.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/theme-generator-demo.tsx",
+      "type": "registry:component",
+      "content": "import { ThemeGenerator } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return <ThemeGenerator defaultColor=\"#0ea5e9\" />;\n}\n"
+    }
+  ]
+}

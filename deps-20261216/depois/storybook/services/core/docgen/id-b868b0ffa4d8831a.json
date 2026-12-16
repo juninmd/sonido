@@ -1,0 +1,430 @@
+{
+  "components": {
+    "formulários-datepicker": {
+      "id": "formulários-datepicker",
+      "path": "./src/stories/DatePicker.stories.tsx",
+      "name": "DatePicker",
+      "description": "Campo de data: abre um `Calendar` num `Popover`. Fecha ao escolher, com Esc ou clique fora.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DatePicker",
+        "exportName": "DatePicker",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "Date | null"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(date: Date | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "DateTimeFormatOptions"
+            },
+            "description": "Formato da data no campo. Padrão: `dateStyle: \"medium\"` no locale do provider.",
+            "defaultValue": {
+              "value": "{ dateStyle: \"medium\" }"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "src/components/Calendar/Calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarProps",
+                "fileName": "src/components/Calendar/Calendar.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "src/components/Calendar/Calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarProps",
+                "fileName": "src/components/Calendar/Calendar.tsx"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "(date: Date) => boolean"
+            },
+            "description": "Desabilita dias específicos (feriados, fins de semana...).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "src/components/Calendar/Calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarProps",
+                "fileName": "src/components/Calendar/Calendar.tsx"
+              }
+            ]
+          },
+          "weekStartsOn": {
+            "name": "weekStartsOn",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 1",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Primeiro dia da semana: 0 = domingo (padrão no Brasil), 1 = segunda.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "src/components/Calendar/Calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarProps",
+                "fileName": "src/components/Calendar/Calendar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Date | null"
+          },
+          "table": {
+            "type": {
+              "summary": "Date | null"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(date: Date | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: Date | null) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "Formato da data no campo. Padrão: `dateStyle: \"medium\"` no locale do provider.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DateTimeFormatOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "DateTimeFormatOptions"
+            },
+            "defaultValue": {
+              "summary": "{ dateStyle: 'medium' }"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Desabilita dias específicos (feriados, fins de semana...).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(date: Date) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: Date) => boolean"
+            }
+          }
+        },
+        "weekStartsOn": {
+          "name": "weekStartsOn",
+          "description": "Primeiro dia da semana: 0 = domingo (padrão no Brasil), 1 = segunda.",
+          "type": {
+            "required": false,
+            "raw": "0 | 1",
+            "name": "enum",
+            "value": [
+              0,
+              1
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 1"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-heatmap": {
+      "id": "dados-heatmap",
+      "name": "Heatmap",
+      "path": "./src/stories/Heatmap.stories.tsx",
+      "import": "import { Heatmap, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-heatmap--exemplo": {
+          "id": "dados-heatmap--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

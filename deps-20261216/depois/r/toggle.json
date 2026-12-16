@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle",
+  "type": "registry:block",
+  "title": "Toggle",
+  "description": "Botão de duas posições (ligado/desligado) com `aria-pressed`. Para um conjunto, use `ToggleGroup`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/toggle-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Stack, Toggle } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [bold, setBold] = useState(true);\n  const [mute, setMute] = useState(false);\n  return (\n    <Stack direction=\"row\">\n      <Toggle pressed={bold} onPressedChange={setBold} aria-label=\"Negrito\">\n        <b>B</b>\n      </Toggle>\n      <Toggle pressed={mute} onPressedChange={setMute} variant=\"outline\">\n        {mute ? \"Som desligado\" : \"Som ligado\"}\n      </Toggle>\n      <Toggle defaultPressed size=\"sm\">Sem estado externo</Toggle>\n      <Toggle disabled>Indisponível</Toggle>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

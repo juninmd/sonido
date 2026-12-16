@@ -1,0 +1,262 @@
+{
+  "components": {
+    "movimento-brandreveal": {
+      "id": "movimento-brandreveal",
+      "path": "./src/stories/BrandReveal.stories.tsx",
+      "name": "BrandReveal",
+      "description": "Abertura de marca: uma bolha de vidro incha, vira ladrilho e revela a marca.\nCom movimento reduzido mostra o estado final direto.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BrandReveal",
+        "exportName": "BrandReveal",
+        "filePath": "src/index.ts",
+        "props": {
+          "mark": {
+            "name": "mark",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A marca (letra, svg ou imagem). Fica oculta para leitor de tela; o nome vem de `label`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandRevealProps",
+              "fileName": "src/components/BrandReveal/BrandReveal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandRevealProps",
+                "fileName": "src/components/BrandReveal/BrandReveal.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome da marca para leitor de tela.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandRevealProps",
+              "fileName": "src/components/BrandReveal/BrandReveal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandRevealProps",
+                "fileName": "src/components/BrandReveal/BrandReveal.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Lado do ladrilho em px.",
+            "defaultValue": {
+              "value": "150"
+            },
+            "parent": {
+              "name": "BrandRevealProps",
+              "fileName": "src/components/BrandReveal/BrandReveal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandRevealProps",
+                "fileName": "src/components/BrandReveal/BrandReveal.tsx"
+              }
+            ]
+          },
+          "duration": {
+            "name": "duration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Duração total em ms.",
+            "defaultValue": {
+              "value": "1400"
+            },
+            "parent": {
+              "name": "BrandRevealProps",
+              "fileName": "src/components/BrandReveal/BrandReveal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandRevealProps",
+                "fileName": "src/components/BrandReveal/BrandReveal.tsx"
+              }
+            ]
+          },
+          "playKey": {
+            "name": "playKey",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Troque o valor para tocar de novo (ex.: um contador).",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "BrandRevealProps",
+              "fileName": "src/components/BrandReveal/BrandReveal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandRevealProps",
+                "fileName": "src/components/BrandReveal/BrandReveal.tsx"
+              }
+            ]
+          },
+          "onDone": {
+            "name": "onDone",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Chamado ao terminar (na hora, com movimento reduzido).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandRevealProps",
+              "fileName": "src/components/BrandReveal/BrandReveal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandRevealProps",
+                "fileName": "src/components/BrandReveal/BrandReveal.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandRevealProps",
+              "fileName": "src/components/BrandReveal/BrandReveal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandRevealProps",
+                "fileName": "src/components/BrandReveal/BrandReveal.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "mark": {
+          "name": "mark",
+          "description": "A marca (letra, svg ou imagem). Fica oculta para leitor de tela; o nome vem de `label`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome da marca para leitor de tela.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Lado do ladrilho em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "150"
+            }
+          }
+        },
+        "duration": {
+          "name": "duration",
+          "description": "Duração total em ms.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1400"
+            }
+          }
+        },
+        "playKey": {
+          "name": "playKey",
+          "description": "Troque o valor para tocar de novo (ex.: um contador).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "onDone": {
+          "name": "onDone",
+          "description": "Chamado ao terminar (na hora, com movimento reduzido).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

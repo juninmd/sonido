@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-eventcalendar": {
+      "id": "dados-eventcalendar",
+      "name": "EventCalendar",
+      "path": "./src/stories/EventCalendar.stories.tsx",
+      "import": "import { EventCalendar, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-eventcalendar--exemplo": {
+          "id": "dados-eventcalendar--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

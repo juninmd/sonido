@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dock",
+  "type": "registry:block",
+  "title": "Dock",
+  "description": "Dock flutuante que amplia sob o ponteiro, estilo macOS (games-gallery).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/dock-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Dock } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const [value, setValue] = useState(\"home\");\n  return (\n    <div style={{ paddingTop: \"var(--sn-space-7)\" }}>\n      <Dock\n        position=\"inline\"\n        value={value}\n        onChange={setValue}\n        items={[\n          { key: \"home\", label: \"Início\", icon: <Icon name=\"home\" /> },\n          { key: \"lib\", label: \"Biblioteca\", icon: <Icon name=\"grid\" /> },\n          { key: \"fav\", label: \"Favoritos\", icon: <Icon name=\"heart\" />, count: 4 },\n          {\n            key: \"deals\",\n            label: \"Ofertas\",\n            icon: <Icon name=\"tag\" />,\n            count: 12,\n            group: true,\n          },\n          { key: \"stats\", label: \"Estatísticas\", icon: <Icon name=\"chart\" /> },\n          { key: \"prefs\", label: \"Ajustes\", icon: <Icon name=\"gear\" />, group: true },\n        ]}\n      />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

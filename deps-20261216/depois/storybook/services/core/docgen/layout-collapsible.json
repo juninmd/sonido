@@ -1,0 +1,159 @@
+{
+  "components": {
+    "layout-collapsible": {
+      "id": "layout-collapsible",
+      "path": "./src/stories/Collapsible.stories.tsx",
+      "name": "Collapsible",
+      "description": "Partes: `Collapsible.Trigger` e `Collapsible.Content` (também exportadas como `CollapsibleTrigger` e `CollapsibleContent`).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Collapsible",
+        "exportName": "Collapsible",
+        "filePath": "src/index.ts",
+        "props": {
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controlado: passe `open` e `onOpenChange`. Sem `open`, o estado fica interno.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollapsibleProps",
+              "fileName": "src/components/Collapsible/Collapsible.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CollapsibleProps",
+                "fileName": "src/components/Collapsible/Collapsible.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Valor inicial no modo não controlado.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CollapsibleProps",
+              "fileName": "src/components/Collapsible/Collapsible.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CollapsibleProps",
+                "fileName": "src/components/Collapsible/Collapsible.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollapsibleProps",
+              "fileName": "src/components/Collapsible/Collapsible.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CollapsibleProps",
+                "fileName": "src/components/Collapsible/Collapsible.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CollapsibleProps",
+              "fileName": "src/components/Collapsible/Collapsible.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CollapsibleProps",
+                "fileName": "src/components/Collapsible/Collapsible.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "open": {
+          "name": "open",
+          "description": "Controlado: passe `open` e `onOpenChange`. Sem `open`, o estado fica interno.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Valor inicial no modo não controlado.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

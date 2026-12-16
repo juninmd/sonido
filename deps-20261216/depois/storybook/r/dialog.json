@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "type": "registry:block",
+  "title": "Dialog",
+  "description": "Diálogo sobre `<dialog>` nativo: foco preso, Esc e clique no fundo fecham.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/dialog-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, Dialog, ProgressRing, Stack, Text, TextField, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [open, setOpen] = useState(false);\n  const [open2, setOpen2] = useState(false);\n  return (\n    <Stack direction=\"row\">\n      <Button\n        onClick={() => {\n          setOpen(true);\n        }}\n      >\n        Abrir modal\n      </Button>\n      <Button\n        variant=\"secondary\"\n        onClick={() => {\n          setOpen2(true);\n        }}\n      >\n        Abrir drawer\n      </Button>\n      <Dialog\n        open={open}\n        onClose={() => {\n          setOpen(false);\n        }}\n        title=\"Adicionar jogo\"\n        description=\"Escolha a pasta onde o jogo está instalado.\"\n        footer={[\n          <Button\n            key={1}\n            variant=\"ghost\"\n            onClick={() => {\n              setOpen(false);\n            }}\n          >\n            Cancelar\n          </Button>,\n          <Button\n            key={2}\n            onClick={() => {\n              setOpen(false);\n            }}\n          >\n            Adicionar\n          </Button>,\n        ]}\n      />\n      <Dialog\n        variant=\"drawer\"\n        open={open2}\n        onClose={() => {\n          setOpen2(false);\n        }}\n        title=\"Detalhes\"\n        description=\"Painel lateral para informações extras.\"\n      >\n        <ProgressRing value={0.72} label=\"Progresso\" size={96}>\n          72%\n        </ProgressRing>\n      </Dialog>\n      <Dialog\n        portal\n        trigger={(p) => (\n          <Button variant=\"secondary\" {...p}>\n            Abrir com trigger\n          </Button>\n        )}\n        title=\"Trigger e portal\"\n        description=\"O gatilho recebe onClick e os atributos ARIA; o <dialog> é montado no body.\"\n      >\n        <Text as=\"p\" size=\"xs\">Sem estado controlado: abrir, Esc e o X fecham sozinhos.</Text>\n      </Dialog>\n      <Dialog>\n        <Dialog.Trigger asChild>\n          <Button variant=\"danger\">Excluir projeto</Button>\n        </Dialog.Trigger>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>Excluir “sonido-site”?</Dialog.Title>\n            <Dialog.Description>Isso apaga 14 páginas e o histórico.</Dialog.Description>\n          </Dialog.Header>\n          <TextField label=\"Digite o nome para confirmar\" placeholder=\"sonido-site\" />\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">Cancelar</Button>\n            </Dialog.Close>\n            <Dialog.Close asChild>\n              <Button variant=\"danger\">Excluir</Button>\n            </Dialog.Close>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

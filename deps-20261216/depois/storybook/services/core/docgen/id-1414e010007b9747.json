@@ -1,0 +1,122 @@
+{
+  "components": {
+    "exibição-jsonviewer": {
+      "id": "exibição-jsonviewer",
+      "path": "./src/stories/JsonViewer.stories.tsx",
+      "name": "JsonViewer",
+      "description": "Árvore recolhível de um JSON, com `<details>` nativo: teclado e leitor de tela de graça.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "JsonViewer",
+        "exportName": "JsonViewer",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "unknown"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "JsonViewerProps",
+              "fileName": "src/components/JsonViewer/JsonViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "JsonViewerProps",
+                "fileName": "src/components/JsonViewer/JsonViewer.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível, ex.: \"Resposta da API\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "JsonViewerProps",
+              "fileName": "src/components/JsonViewer/JsonViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "JsonViewerProps",
+                "fileName": "src/components/JsonViewer/JsonViewer.tsx"
+              }
+            ]
+          },
+          "openDepth": {
+            "name": "openDepth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Até que profundidade começa aberto.",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "JsonViewerProps",
+              "fileName": "src/components/JsonViewer/JsonViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "JsonViewerProps",
+                "fileName": "src/components/JsonViewer/JsonViewer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "unknown"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível, ex.: \"Resposta da API\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "openDepth": {
+          "name": "openDepth",
+          "description": "Até que profundidade começa aberto.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        }
+      }
+    }
+  }
+}

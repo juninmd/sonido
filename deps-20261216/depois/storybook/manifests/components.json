@@ -1,0 +1,2877 @@
+{
+  "v": 1,
+  "components": {
+    "superfícies-accordion": {
+      "id": "superfícies-accordion",
+      "name": "Accordion",
+      "description": "Seções expansíveis com altura animada (grid 0fr → 1fr).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-d39d415678ee0d3d.json#/components/superfícies-accordion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-d39d415678ee0d3d.json#/components/superfícies-accordion"
+      }
+    },
+    "ações-actionbar": {
+      "id": "ações-actionbar",
+      "name": "ActionBar",
+      "description": "Barra flutuante de ações em lote, presa ao pé da área enquanto há seleção.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-7e52e45afbdada81.json#/components/ações-actionbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-7e52e45afbdada81.json#/components/ações-actionbar"
+      }
+    },
+    "ações-actionmenu": {
+      "id": "ações-actionmenu",
+      "name": "ActionMenu",
+      "description": "Botão redondo de criar que abre as ações possíveis. Teclado e foco vêm do menu do Sonido.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-510ec77af995299b.json#/components/ações-actionmenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-510ec77af995299b.json#/components/ações-actionmenu"
+      }
+    },
+    "dados-activitycalendar": {
+      "id": "dados-activitycalendar",
+      "name": "ActivityCalendar",
+      "description": "Um ano em dias (CalendarHeatmap do franca-segura): 53 semanas em colunas, sete dias em linhas.\nAs setas andam um dia, uma semana, e Home/End vão às pontas; cada célula tem valor e data no rótulo.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-activitycalendar.json#/components/dados-activitycalendar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-activitycalendar.json#/components/dados-activitycalendar"
+      }
+    },
+    "widgets-activitycard": {
+      "id": "widgets-activitycard",
+      "name": "ActivityCard",
+      "description": "Atividade em andamento (chamada, timer, música, rota, entrega) num card do Sonido.\nSegue o tema: superfície, borda e raio do `Card`, com a cor do `tone` no ícone e nos valores.",
+      "docgen": {
+        "$ref": "../services/core/docgen/widgets-activitycard.json#/components/widgets-activitycard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/widgets-activitycard.json#/components/widgets-activitycard"
+      }
+    },
+    "widgets-agendarail": {
+      "id": "widgets-agendarail",
+      "name": "AgendaRail",
+      "description": "Linha do dia do canto-widget: reuniões, tarefas com horário e janelas livres num trilho,\ncom a linha do \"agora\" e um ponto que bate. Eventos em andamento ganham o anel de contagem.",
+      "docgen": {
+        "$ref": "../services/core/docgen/widgets-agendarail.json#/components/widgets-agendarail"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/widgets-agendarail.json#/components/widgets-agendarail"
+      }
+    },
+    "feedback-alert": {
+      "id": "feedback-alert",
+      "name": "Alert",
+      "description": "Mensagem em linha. `danger` usa `role=\"alert\"`; os demais, `role=\"status\"`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-alert.json#/components/feedback-alert"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-alert.json#/components/feedback-alert"
+      }
+    },
+    "widgets-alertcard": {
+      "id": "widgets-alertcard",
+      "name": "AlertCard",
+      "description": "Notificação viva do canto-widget: cada tipo chega de um jeito (cai, treme, rajada, sobe, geada, névoa, brilho)\ne espera com uma cena animada atrás (agenda, tarefas, CI, PR, clima…). Sem cena com reduced-motion.",
+      "docgen": {
+        "$ref": "../services/core/docgen/widgets-alertcard.json#/components/widgets-alertcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/widgets-alertcard.json#/components/widgets-alertcard"
+      }
+    },
+    "ações-alertdialog": {
+      "id": "ações-alertdialog",
+      "name": "AlertDialog",
+      "description": "Diálogo de confirmação sobre `<dialog>` nativo, para ações destrutivas ou irreversíveis.\nPartes: `AlertDialog.Trigger`, `Content`, `Header`, `Title`, `Description`, `Footer`, `Action`, `Cancel`\n(também exportadas como `AlertDialogTrigger`, `AlertDialogAction`...).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-a1779a9f95f9601c.json#/components/ações-alertdialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-a1779a9f95f9601c.json#/components/ações-alertdialog"
+      }
+    },
+    "superfícies-ambientbackdrop": {
+      "id": "superfícies-ambientbackdrop",
+      "name": "AmbientBackdrop",
+      "description": "Fundo atmosférico com duas manchas de cor desfocadas e vinheta (games-gallery + nerd-watch).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-829837fefab496c5.json#/components/superfícies-ambientbackdrop"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-829837fefab496c5.json#/components/superfícies-ambientbackdrop"
+      }
+    },
+    "exibição-annotatedtext": {
+      "id": "exibição-annotatedtext",
+      "name": "AnnotatedText",
+      "description": "Texto com palavras interativas (InteractiveText do pobre-lingo): cada token com `id` abre um\núnico popover ancorado, em vez de um por palavra. Sem `renderPanel`, só dispara `onWordClick`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-a92e29ab16de9a82.json#/components/exibição-annotatedtext"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-a92e29ab16de9a82.json#/components/exibição-annotatedtext"
+      }
+    },
+    "navegação-appheader": {
+      "id": "navegação-appheader",
+      "name": "AppHeader",
+      "description": "Barra superior responsiva de uma linha: marca, links, busca e ações. Usa container query, então\nela se adapta à largura do próprio contêiner e nunca quebra em duas linhas no celular.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-cb2b118bd850edc8.json#/components/navegação-appheader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-cb2b118bd850edc8.json#/components/navegação-appheader"
+      }
+    },
+    "ia-approvalcard": {
+      "id": "ia-approvalcard",
+      "name": "ApprovalCard",
+      "description": "Pedido de permissão de um assistente de IA antes de executar uma ação.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ia-approvalcard.json#/components/ia-approvalcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ia-approvalcard.json#/components/ia-approvalcard"
+      }
+    },
+    "dados-areachart": {
+      "id": "dados-areachart",
+      "name": "AreaChart",
+      "description": "AreaChart com estados de carregando, erro e vazio (mesmo contrato do BarChart).",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-areachart.json#/components/dados-areachart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-areachart.json#/components/dados-areachart"
+      }
+    },
+    "superfícies-artwork": {
+      "id": "superfícies-artwork",
+      "name": "Artwork",
+      "description": "Arte (capa, pôster) com fade-in e placeholder em gradiente de cor estável derivada do título (nerd-watch + games-gallery).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-b11690340ad4540b.json#/components/superfícies-artwork"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-b11690340ad4540b.json#/components/superfícies-artwork"
+      }
+    },
+    "superfícies-asciifield": {
+      "id": "superfícies-asciifield",
+      "name": "AsciiField",
+      "description": "Fundo de caracteres em canvas, na cor do texto do tema. Use dentro de um pai posicionado.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-7c289fa9a197cbe8.json#/components/superfícies-asciifield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-7c289fa9a197cbe8.json#/components/superfícies-asciifield"
+      }
+    },
+    "layout-aspectratio": {
+      "id": "layout-aspectratio",
+      "name": "AspectRatio",
+      "description": "Caixa com proporção fixa. Os filhos diretos ocupam a caixa inteira (ex.: `<img>`, `<video>`).",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-aspectratio.json#/components/layout-aspectratio"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-aspectratio.json#/components/layout-aspectratio"
+      }
+    },
+    "mídia-audioclipplayer": {
+      "id": "mídia-audioclipplayer",
+      "name": "AudioClipPlayer",
+      "description": "Player de um trecho curto (SentenceAudioPlayer do pobre-lingo): áudio nativo com controles e\num botão que alterna a velocidade de reprodução.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-75ea0ff3007a0618.json#/components/mídia-audioclipplayer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-75ea0ff3007a0618.json#/components/mídia-audioclipplayer"
+      }
+    },
+    "exibição-avatar": {
+      "id": "exibição-avatar",
+      "name": "Avatar",
+      "description": "Foto ou iniciais com cor estável derivada do nome.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-64ea57d172d56716.json#/components/exibição-avatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-64ea57d172d56716.json#/components/exibição-avatar"
+      }
+    },
+    "exibição-badge": {
+      "id": "exibição-badge",
+      "name": "Badge",
+      "description": "Pílula para status, contagem e categoria.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-0a22dac38a5a423e.json#/components/exibição-badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-0a22dac38a5a423e.json#/components/exibição-badge"
+      }
+    },
+    "dados-barchart": {
+      "id": "dados-barchart",
+      "name": "BarChart",
+      "description": "Gráfico de barras só com CSS (nerd-watch): texto nítido, marcas focáveis e tabela para leitores de tela.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-barchart.json#/components/dados-barchart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-barchart.json#/components/dados-barchart"
+      }
+    },
+    "dados-batterymeter": {
+      "id": "dados-batterymeter",
+      "name": "BatteryMeter",
+      "description": "Bateria com cor por nível: verde, âmbar abaixo de 50% e vermelho (piscando) abaixo de `low`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-batterymeter.json#/components/dados-batterymeter"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-batterymeter.json#/components/dados-batterymeter"
+      }
+    },
+    "superfícies-bento": {
+      "id": "superfícies-bento",
+      "name": "Bento",
+      "description": "Grade bento (BentoGrid do mika). Itens podem ocupar 2 colunas com `.sn-bento__wide`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-1830ea0096a41473.json#/components/superfícies-bento"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-1830ea0096a41473.json#/components/superfícies-bento"
+      }
+    },
+    "movimento-blackhole": {
+      "id": "movimento-blackhole",
+      "name": "BlackHole",
+      "description": "Buraco negro em canvas (faxina): partículas caem em espiral enquanto algo é apagado e o total\nconta até o valor final. Sem animação mostra um quadro parado e o número direto.",
+      "docgen": {
+        "$ref": "../services/core/docgen/movimento-blackhole.json#/components/movimento-blackhole"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/movimento-blackhole.json#/components/movimento-blackhole"
+      }
+    },
+    "superfícies-borderbeam": {
+      "id": "superfícies-borderbeam",
+      "name": "BorderBeam",
+      "description": "Um feixe de luz percorre a borda: marca o item que está em andamento ou merece atenção.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-151c7a8dbdd26bb4.json#/components/superfícies-borderbeam"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-151c7a8dbdd26bb4.json#/components/superfícies-borderbeam"
+      }
+    },
+    "navegação-bottomnav": {
+      "id": "navegação-bottomnav",
+      "name": "BottomNav",
+      "description": "Navegação de rodapé para telas pequenas: de três a cinco destinos, ao alcance do polegar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-5d01278dc5461e9a.json#/components/navegação-bottomnav"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-5d01278dc5461e9a.json#/components/navegação-bottomnav"
+      }
+    },
+    "movimento-brandreveal": {
+      "id": "movimento-brandreveal",
+      "name": "BrandReveal",
+      "description": "Abertura de marca: uma bolha de vidro incha, vira ladrilho e revela a marca.\nCom movimento reduzido mostra o estado final direto.",
+      "docgen": {
+        "$ref": "../services/core/docgen/movimento-brandreveal.json#/components/movimento-brandreveal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/movimento-brandreveal.json#/components/movimento-brandreveal"
+      }
+    },
+    "navegação-breadcrumb": {
+      "id": "navegação-breadcrumb",
+      "name": "Breadcrumb",
+      "description": "Trilha de navegação. O último item é a página atual.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-7bddfb0a7d41a2d3.json#/components/navegação-breadcrumb"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-7bddfb0a7d41a2d3.json#/components/navegação-breadcrumb"
+      }
+    },
+    "ações-button": {
+      "id": "ações-button",
+      "name": "Button",
+      "description": "Botão base do Sonido. Para ícone sozinho, use `size=\"icon\"` e `aria-label`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-35ca866fbe2919ce.json#/components/ações-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-35ca866fbe2919ce.json#/components/ações-button"
+      }
+    },
+    "ações-buttongroup": {
+      "id": "ações-buttongroup",
+      "name": "ButtonGroup",
+      "description": "Grupo de botões. Partes: `ButtonGroup.Separator` e `ButtonGroup.Text` (também exportadas como `ButtonGroupSeparator` e `ButtonGroupText`).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-a5c4e45673bfaf41.json#/components/ações-buttongroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-a5c4e45673bfaf41.json#/components/ações-buttongroup"
+      }
+    },
+    "formulários-calendar": {
+      "id": "formulários-calendar",
+      "name": "Calendar",
+      "description": "Calendário mensal acessível: setas, Home/End e PageUp/PageDown navegam.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-cd8074039cd13622.json#/components/formulários-calendar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-cd8074039cd13622.json#/components/formulários-calendar"
+      }
+    },
+    "widgets-callcard": {
+      "id": "widgets-callcard",
+      "name": "CallCard",
+      "description": "Chamada recebida (recusar e atender) ou aviso de que alguém entrou na call.",
+      "docgen": {
+        "$ref": "../services/core/docgen/widgets-callcard.json#/components/widgets-callcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/widgets-callcard.json#/components/widgets-callcard"
+      }
+    },
+    "dados-candlestickchart": {
+      "id": "dados-candlestickchart",
+      "name": "CandlestickChart",
+      "description": "Abertura, máxima, mínima e fechamento por período. Alta é vazada e baixa é cheia,\nentão a direção não depende de distinguir verde de vermelho.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-candlestickchart.json#/components/dados-candlestickchart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-candlestickchart.json#/components/dados-candlestickchart"
+      }
+    },
+    "mídia-captions": {
+      "id": "mídia-captions",
+      "name": "Captions",
+      "description": "Faixa de legenda sobre o vídeo (player-captions-view do nerd-watch). Mostra uma fala por vez e,\ncom `onOffsetChange`, deixa adiantar ou atrasar em passos de 100 ms.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-1c4a59bd6f53f7d4.json#/components/mídia-captions"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-1c4a59bd6f53f7d4.json#/components/mídia-captions"
+      }
+    },
+    "superfícies-card": {
+      "id": "superfícies-card",
+      "name": "Card",
+      "description": "Contêiner de conteúdo, montado em partes: `Card.Media`, `Card.Header`, `Card.Title`, `Card.Description`,\n`Card.Body` e `Card.Footer` (também exportadas como `CardHeader`, `CardTitle`...). Use só as que precisar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-367105fa79ffb563.json#/components/superfícies-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-367105fa79ffb563.json#/components/superfícies-card"
+      }
+    },
+    "ações-cardstack": {
+      "id": "ações-cardstack",
+      "name": "CardStack",
+      "description": "Pilha de cartões: arraste para a direita para salvar, para a esquerda para pular.\nBotões e setas fazem o mesmo, o resultado é anunciado e dá para desfazer.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-f26931133ed6b644.json#/components/ações-cardstack"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-f26931133ed6b644.json#/components/ações-cardstack"
+      }
+    },
+    "superfícies-carousel": {
+      "id": "superfícies-carousel",
+      "name": "Carousel",
+      "description": "Faixa horizontal com scroll-snap e setas que rolam uma página (nerd-watch).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-befea89ef86a22ff.json#/components/superfícies-carousel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-befea89ef86a22ff.json#/components/superfícies-carousel"
+      }
+    },
+    "movimento-case3d": {
+      "id": "movimento-case3d",
+      "name": "Case3D",
+      "description": "Caixa 3D em CSS (capa de jogo, disco, livro) com capa, contracapa e lombada.\nCom `interactive`, gira arrastando ou com as setas (é um `slider` de 0 a 359°) (games-gallery).",
+      "docgen": {
+        "$ref": "../services/core/docgen/movimento-case3d.json#/components/movimento-case3d"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/movimento-case3d.json#/components/movimento-case3d"
+      }
+    },
+    "dados-changesummary": {
+      "id": "dados-changesummary",
+      "name": "ChangeSummary",
+      "description": "Resumo do que mudou desde a última vez: uma métrica por linha, com a tendência em palavra e cor.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-changesummary.json#/components/dados-changesummary"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-changesummary.json#/components/dados-changesummary"
+      }
+    },
+    "formulários-checkbox": {
+      "id": "formulários-checkbox",
+      "name": "Checkbox",
+      "description": "Caixa de seleção com traço animado. Use quando a escolha precisa de \"Salvar\".",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-1af9f8dc5467b16d.json#/components/formulários-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-1af9f8dc5467b16d.json#/components/formulários-checkbox"
+      }
+    },
+    "ia-citation": {
+      "id": "ia-citation",
+      "name": "Citation",
+      "description": "Marca de fonte dentro de uma resposta: abre o trecho e o link no próprio lugar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ia-citation.json#/components/ia-citation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ia-citation.json#/components/ia-citation"
+      }
+    },
+    "exibição-codeblock": {
+      "id": "exibição-codeblock",
+      "name": "CodeBlock",
+      "description": "Bloco de código para ler e copiar: cabeçalho com nome, números, linhas marcadas e cor própria por linguagem.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-de9d65fa43e2e65b.json#/components/exibição-codeblock"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-de9d65fa43e2e65b.json#/components/exibição-codeblock"
+      }
+    },
+    "layout-collapsible": {
+      "id": "layout-collapsible",
+      "name": "Collapsible",
+      "description": "Partes: `Collapsible.Trigger` e `Collapsible.Content` (também exportadas como `CollapsibleTrigger` e `CollapsibleContent`).",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-collapsible.json#/components/layout-collapsible"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-collapsible.json#/components/layout-collapsible"
+      }
+    },
+    "formulários-colorpicker": {
+      "id": "formulários-colorpicker",
+      "name": "ColorPicker",
+      "description": "Botão com amostra que abre o cartão de cor (`ColorPickerPanel`) num `Popover`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-7a7999664358a831.json#/components/formulários-colorpicker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-7a7999664358a831.json#/components/formulários-colorpicker"
+      }
+    },
+    "dados-columntoggle": {
+      "id": "dados-columntoggle",
+      "name": "ColumnToggle",
+      "description": "Botão \"Colunas\" para escolher o que a tabela mostra. A última coluna visível não pode ser escondida.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-columntoggle.json#/components/dados-columntoggle"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-columntoggle.json#/components/dados-columntoggle"
+      }
+    },
+    "formulários-combobox": {
+      "id": "formulários-combobox",
+      "name": "Combobox",
+      "description": "Campo com sugestões (padrão combobox ARIA 1.2): digite para filtrar, setas para navegar, Enter escolhe.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-80cea432c18be5df.json#/components/formulários-combobox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-80cea432c18be5df.json#/components/formulários-combobox"
+      }
+    },
+    "navegação-commandpalette": {
+      "id": "navegação-commandpalette",
+      "name": "CommandPalette",
+      "description": "Paleta de comandos (Ctrl+K): busca sem acento ou filtro próprio, itens dinâmicos, limite, grupos, ↑↓ e Enter.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-95cd8cd3b71c8e2e.json#/components/navegação-commandpalette"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-95cd8cd3b71c8e2e.json#/components/navegação-commandpalette"
+      }
+    },
+    "assistente-commentthread": {
+      "id": "assistente-commentthread",
+      "name": "CommentThread",
+      "description": "Um comentário com respostas: autor, hora, menções destacadas, status dobrável do assistente e respostas novas.",
+      "docgen": {
+        "$ref": "../services/core/docgen/assistente-commentthread.json#/components/assistente-commentthread"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/assistente-commentthread.json#/components/assistente-commentthread"
+      }
+    },
+    "mídia-compare": {
+      "id": "mídia-compare",
+      "name": "Compare",
+      "description": "Antes e depois com divisor arrastável. Por baixo é um `input range`, então teclado e toque já funcionam.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-79b3fa89d453313e.json#/components/mídia-compare"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-79b3fa89d453313e.json#/components/mídia-compare"
+      }
+    },
+    "ações-confirmbutton": {
+      "id": "ações-confirmbutton",
+      "name": "ConfirmButton",
+      "description": "Ação destrutiva em dois passos, inline (canto-widget).\nEsc cancela, o foco vai para \"Cancelar\" e volta ao gatilho ao fechar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-d0126f1d02ed0bfe.json#/components/ações-confirmbutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-d0126f1d02ed0bfe.json#/components/ações-confirmbutton"
+      }
+    },
+    "layout-container": {
+      "id": "layout-container",
+      "name": "Container",
+      "description": "Centraliza o conteúdo da página com largura máxima e margem lateral. Uma por região da página.",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-container.json#/components/layout-container"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-container.json#/components/layout-container"
+      }
+    },
+    "navegação-contextmenu": {
+      "id": "navegação-contextmenu",
+      "name": "ContextMenu",
+      "description": "Menu de contexto acessível: mesmas peças do DropdownMenu, Esc e Tab fecham e devolvem o foco ao elemento anterior.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-7d0bf5515c33cc16.json#/components/navegação-contextmenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-7d0bf5515c33cc16.json#/components/navegação-contextmenu"
+      }
+    },
+    "ia-contextmeter": {
+      "id": "ia-contextmeter",
+      "name": "ContextMeter",
+      "description": "Quanto da janela de contexto do modelo está ocupado, e por quê.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ia-contextmeter.json#/components/ia-contextmeter"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ia-contextmeter.json#/components/ia-contextmeter"
+      }
+    },
+    "ia-conversation": {
+      "id": "ia-conversation",
+      "name": "Conversation",
+      "description": "Área de chat que acompanha a resposta enquanto a pessoa está no fim e para de puxar quando ela sobe.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ia-conversation.json#/components/ia-conversation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ia-conversation.json#/components/ia-conversation"
+      }
+    },
+    "formulários-copyfield": {
+      "id": "formulários-copyfield",
+      "name": "CopyField",
+      "description": "Campo só de leitura com botão de copiar: o valor quebra em várias linhas (links longos não\ncortam), o botão confirma só quando a escrita termina e o resultado é anunciado em `role=\"status\"`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-61c1a66c907fd8bb.json#/components/formulários-copyfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-61c1a66c907fd8bb.json#/components/formulários-copyfield"
+      }
+    },
+    "dados-countup": {
+      "id": "dados-countup",
+      "name": "CountUp",
+      "description": "Número que anima até o valor (rAF, easeOutExpo). Instantâneo com reduced-motion.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-countup.json#/components/dados-countup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-countup.json#/components/dados-countup"
+      }
+    },
+    "exibição-countdown": {
+      "id": "exibição-countdown",
+      "name": "Countdown",
+      "description": "Contagem regressiva em dias, horas, minutos e segundos para lançamentos e prazos de oferta.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-434344e37ca6ddfe.json#/components/exibição-countdown"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-434344e37ca6ddfe.json#/components/exibição-countdown"
+      }
+    },
+    "mídia-coverflow": {
+      "id": "mídia-coverflow",
+      "name": "CoverFlow",
+      "description": "Carrossel em perspectiva: o item do meio fica de frente e os vizinhos inclinados. Setas, teclado e arrasto.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-ff8a938117e75d52.json#/components/mídia-coverflow"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-ff8a938117e75d52.json#/components/mídia-coverflow"
+      }
+    },
+    "movimento-cursortrail": {
+      "id": "movimento-cursortrail",
+      "name": "CursorTrail",
+      "description": "Efeito decorativo que acompanha o mouse dentro do pai posicionado. Não esconde o cursor do sistema,\nnão aparece no toque nem com movimento reduzido.",
+      "docgen": {
+        "$ref": "../services/core/docgen/movimento-cursortrail.json#/components/movimento-cursortrail"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/movimento-cursortrail.json#/components/movimento-cursortrail"
+      }
+    },
+    "feedback-datastate": {
+      "id": "feedback-datastate",
+      "name": "DataState",
+      "description": "Os quatro estados de uma região de dados (carregando, erro, vazio e pronto) com o mesmo desenho\nem todo o app. Envolva tabelas, listas e gráficos que dependem de rede.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-datastate.json#/components/feedback-datastate"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-datastate.json#/components/feedback-datastate"
+      }
+    },
+    "dados-datatable": {
+      "id": "dados-datatable",
+      "name": "DataTable",
+      "description": "Tabela com ordenação por coluna (`aria-sort`) e cabeçalho fixo opcional (`stickyHeader`).",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-datatable.json#/components/dados-datatable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-datatable.json#/components/dados-datatable"
+      }
+    },
+    "formulários-dateinput": {
+      "id": "formulários-dateinput",
+      "name": "DateInput",
+      "description": "Data digitada em três campos, na ordem do idioma. Melhor que calendário para datas conhecidas, como nascimento.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-b213e4ab373331dc.json#/components/formulários-dateinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-b213e4ab373331dc.json#/components/formulários-dateinput"
+      }
+    },
+    "formulários-datepicker": {
+      "id": "formulários-datepicker",
+      "name": "DatePicker",
+      "description": "Campo de data: abre um `Calendar` num `Popover`. Fecha ao escolher, com Esc ou clique fora.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-b868b0ffa4d8831a.json#/components/formulários-datepicker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-b868b0ffa4d8831a.json#/components/formulários-datepicker"
+      }
+    },
+    "formulários-daterangepicker": {
+      "id": "formulários-daterangepicker",
+      "name": "DateRangePicker",
+      "description": "Campo de período: abre um `Calendar` em modo intervalo num `Popover`, com atalhos. Fecha ao completar o intervalo.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-caf2d310bc31b4a7.json#/components/formulários-daterangepicker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-caf2d310bc31b4a7.json#/components/formulários-daterangepicker"
+      }
+    },
+    "assistente-decisioninbox": {
+      "id": "assistente-decisioninbox",
+      "name": "DecisionInbox",
+      "description": "Decisões abertas com duas respostas rápidas cada; ao responder, a linha confirma e dobra.",
+      "docgen": {
+        "$ref": "../services/core/docgen/assistente-decisioninbox.json#/components/assistente-decisioninbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/assistente-decisioninbox.json#/components/assistente-decisioninbox"
+      }
+    },
+    "mídia-deviceframe": {
+      "id": "mídia-deviceframe",
+      "name": "DeviceFrame",
+      "description": "Moldura de notebook ou celular em CSS puro, para documentação, landing e blocos. Segue o tema.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-b21127d193b07456.json#/components/mídia-deviceframe"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-b21127d193b07456.json#/components/mídia-deviceframe"
+      }
+    },
+    "superfícies-dialog": {
+      "id": "superfícies-dialog",
+      "name": "Dialog",
+      "description": "Diálogo sobre `<dialog>` nativo: foco preso, Esc e clique no fundo fecham.\n\nDois jeitos de usar:\n- pronto: `<Dialog title=\"...\" footer={...} trigger={...}>`;\n- em partes: `<Dialog><Dialog.Trigger asChild>...</Dialog.Trigger><Dialog.Content><Dialog.Header>\n  <Dialog.Title/><Dialog.Description/></Dialog.Header>...<Dialog.Footer><Dialog.Close asChild/></Dialog.Footer>\n  </Dialog.Content></Dialog>`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-2a79a874c782fea5.json#/components/superfícies-dialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-2a79a874c782fea5.json#/components/superfícies-dialog"
+      }
+    },
+    "widgets-directionscard": {
+      "id": "widgets-directionscard",
+      "name": "DirectionsCard",
+      "description": "Navegação passo a passo: seta da manobra, distância, rua e chegada.",
+      "docgen": {
+        "$ref": "../services/core/docgen/widgets-directionscard.json#/components/widgets-directionscard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/widgets-directionscard.json#/components/widgets-directionscard"
+      }
+    },
+    "navegação-dock": {
+      "id": "navegação-dock",
+      "name": "Dock",
+      "description": "Dock flutuante que amplia sob o ponteiro, estilo macOS (games-gallery).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-f8a18c387423ac79.json#/components/navegação-dock"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-f8a18c387423ac79.json#/components/navegação-dock"
+      }
+    },
+    "dados-donutchart": {
+      "id": "dados-donutchart",
+      "name": "DonutChart",
+      "description": "DonutChart com estados de carregando, erro e vazio (mesmo contrato do BarChart).",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-donutchart.json#/components/dados-donutchart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-donutchart.json#/components/dados-donutchart"
+      }
+    },
+    "superfícies-drawer": {
+      "id": "superfícies-drawer",
+      "name": "Drawer",
+      "description": "Gaveta que sobe da base da tela, com alça e pontos de parada (`snapPoints`).\nPartes: `Drawer.Trigger`, `Content`, `Handle`, `Header`, `Title`, `Description`, `Body`, `Footer`, `Close`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-16999d115391da64.json#/components/superfícies-drawer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-16999d115391da64.json#/components/superfícies-drawer"
+      }
+    },
+    "dados-dropoverlay": {
+      "id": "dados-dropoverlay",
+      "name": "DropOverlay",
+      "description": "Camada de \"solte aqui\" na janela inteira, para importar arrastando arquivos de qualquer lugar.\nComplementa o `FileUpload`, que continua sendo o caminho por teclado (games-gallery).",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-dropoverlay.json#/components/dados-dropoverlay"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-dropoverlay.json#/components/dados-dropoverlay"
+      }
+    },
+    "navegação-dropdownmenu": {
+      "id": "navegação-dropdownmenu",
+      "name": "DropdownMenu",
+      "description": "Menu suspenso (WAI-ARIA menu button): setas, Home/End, Esc devolve o foco ao gatilho,\nTab fecha, clique fora fecha. Itens de marcar e de rádio ficam abertos ao escolher.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-5c8bdc295b6407d8.json#/components/navegação-dropdownmenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-5c8bdc295b6407d8.json#/components/navegação-dropdownmenu"
+      }
+    },
+    "dados-duel": {
+      "id": "dados-duel",
+      "name": "Duel",
+      "description": "Placar de duelo (treta-aovivo / eleicoes-radar): VS, coroa que cai e balança no líder, anel dourado que brilha.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-duel.json#/components/dados-duel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-duel.json#/components/dados-duel"
+      }
+    },
+    "assistente-emaildraft": {
+      "id": "assistente-emaildraft",
+      "name": "EmailDraft",
+      "description": "Rascunho de e-mail escrito pelo agente, para revisar: destinatário, tom, edição inline, anexo e enviar ou descartar com desfazer.",
+      "docgen": {
+        "$ref": "../services/core/docgen/assistente-emaildraft.json#/components/assistente-emaildraft"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/assistente-emaildraft.json#/components/assistente-emaildraft"
+      }
+    },
+    "assistente-emojiburst": {
+      "id": "assistente-emojiburst",
+      "name": "EmojiBurst",
+      "description": "Área que solta emojis e um anel de onda no ponto do toque (EmojiReaction do mika). Máx. 12 rajadas vivas.",
+      "docgen": {
+        "$ref": "../services/core/docgen/assistente-emojiburst.json#/components/assistente-emojiburst"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/assistente-emojiburst.json#/components/assistente-emojiburst"
+      }
+    },
+    "formulários-emojipicker": {
+      "id": "formulários-emojipicker",
+      "name": "EmojiPicker",
+      "description": "Grade de emojis com busca por nome, sem acento nem biblioteca.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-cba97483c0b4f948.json#/components/formulários-emojipicker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-cba97483c0b4f948.json#/components/formulários-emojipicker"
+      }
+    },
+    "feedback-emptystate": {
+      "id": "feedback-emptystate",
+      "name": "EmptyState",
+      "description": "Estado vazio ou de erro recuperável, com ação opcional.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-emptystate.json#/components/feedback-emptystate"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-emptystate.json#/components/feedback-emptystate"
+      }
+    },
+    "feedback-errorboundary": {
+      "id": "feedback-errorboundary",
+      "name": "ErrorBoundary",
+      "description": "Prende um erro de render dentro de uma região: o resto da tela continua usável e a região oferece \"Tentar de novo\" (games-gallery).",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-errorboundary.json#/components/feedback-errorboundary"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-errorboundary.json#/components/feedback-errorboundary"
+      }
+    },
+    "dados-eventcalendar": {
+      "id": "dados-eventcalendar",
+      "name": "EventCalendar",
+      "description": "Mês com os compromissos marcados; o dia escolhido lista os seus logo abaixo.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-eventcalendar.json#/components/dados-eventcalendar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-eventcalendar.json#/components/dados-eventcalendar"
+      }
+    },
+    "mídia-expandgallery": {
+      "id": "mídia-expandgallery",
+      "name": "ExpandGallery",
+      "description": "Painéis lado a lado em que o escolhido se abre. No celular empilha na vertical.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-03b4b198c32a9183.json#/components/mídia-expandgallery"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-03b4b198c32a9183.json#/components/mídia-expandgallery"
+      }
+    },
+    "dados-facetlist": {
+      "id": "dados-facetlist",
+      "name": "FacetList",
+      "description": "Filtro de escolha única com miniatura e contagem por linha; ganha busca (sem acento) quando a lista é longa (games-gallery).",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-facetlist.json#/components/dados-facetlist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-facetlist.json#/components/dados-facetlist"
+      }
+    },
+    "formulários-field": {
+      "id": "formulários-field",
+      "name": "Field",
+      "description": "Campo de formulário montado em partes: `Field.Label`, `Field.Group`, `Field.Description` e `Field.Error`\n(também exportadas como `FieldLabel`, `FieldGroup`...).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-f18ea733858a2fb0.json#/components/formulários-field"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-f18ea733858a2fb0.json#/components/formulários-field"
+      }
+    },
+    "formulários-fieldset": {
+      "id": "formulários-fieldset",
+      "name": "Fieldset",
+      "description": "Agrupa campos relacionados (endereço, preferências) com legenda. `disabled` desliga todos de uma vez.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-50f9e9915f2d56a0.json#/components/formulários-fieldset"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-50f9e9915f2d56a0.json#/components/formulários-fieldset"
+      }
+    },
+    "formulários-fileupload": {
+      "id": "formulários-fileupload",
+      "name": "FileUpload",
+      "description": "Área de soltar arquivos sobre um `<input type=\"file\">` nativo: teclado, leitor de tela e celular funcionam.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-8fd7780289f2818f.json#/components/formulários-fileupload"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-8fd7780289f2818f.json#/components/formulários-fileupload"
+      }
+    },
+    "formulários-filterchips": {
+      "id": "formulários-filterchips",
+      "name": "FilterChips",
+      "description": "Grupo de filtros com `aria-pressed`. No modo simples, clicar no ativo desliga o filtro;\nno modo `multiple`, cada chip liga/desliga sozinho e \"todos\" limpa a seleção.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-5a392746145c2fe5.json#/components/formulários-filterchips"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-5a392746145c2fe5.json#/components/formulários-filterchips"
+      }
+    },
+    "formulários-filtermenu": {
+      "id": "formulários-filtermenu",
+      "name": "FilterMenu",
+      "description": "Painel de filtros por grupo: grupos recolhíveis, chips removíveis das escolhas e navegação por setas em um foco só.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-91a080dc775844e1.json#/components/formulários-filtermenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-91a080dc775844e1.json#/components/formulários-filtermenu"
+      }
+    },
+    "exibição-flipcard": {
+      "id": "exibição-flipcard",
+      "name": "FlipCard",
+      "description": "Cartão de duas faces que vira por botão. A face escondida sai do foco e do leitor de tela.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-2d27ade570f61692.json#/components/exibição-flipcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-2d27ade570f61692.json#/components/exibição-flipcard"
+      }
+    },
+    "navegação-floatingheader": {
+      "id": "navegação-floatingheader",
+      "name": "FloatingHeader",
+      "description": "Cabeçalho em pílula de vidro que flutua sobre o conteúdo. Usa container query:\nabaixo de 460px de largura do pai troca os links por um menu compacto.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-a0a3c540dde798a9.json#/components/navegação-floatingheader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-a0a3c540dde798a9.json#/components/navegação-floatingheader"
+      }
+    },
+    "dados-forcegraph": {
+      "id": "dados-forcegraph",
+      "name": "ForceGraph",
+      "description": "Grafo de força em canvas, sem dependências: nós se repelem, arestas puxam conforme o peso.\nPasse o mouse para ver o rótulo; a lista oculta dá acesso por teclado e leitor de tela.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-forcegraph.json#/components/dados-forcegraph"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-forcegraph.json#/components/dados-forcegraph"
+      }
+    },
+    "formulários-form": {
+      "id": "formulários-form",
+      "name": "Form",
+      "description": "Formulário ligado ao `useForm`: `Form.Field`, `Form.Message` e `Form.Submit`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-d9d93f6365beafaa.json#/components/formulários-form"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-d9d93f6365beafaa.json#/components/formulários-form"
+      }
+    },
+    "dados-formatadores": {
+      "id": "dados-formatadores",
+      "name": "Formatadores",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-formatadores.json#/components/dados-formatadores"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-formatadores.json#/components/dados-formatadores"
+      }
+    },
+    "dados-funnelchart": {
+      "id": "dados-funnelchart",
+      "name": "FunnelChart",
+      "description": "Funil de conversão: cada barra é proporcional à primeira etapa e mostra quanto sobrou da anterior.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-funnelchart.json#/components/dados-funnelchart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-funnelchart.json#/components/dados-funnelchart"
+      }
+    },
+    "dados-ganttchart": {
+      "id": "dados-ganttchart",
+      "name": "GanttChart",
+      "description": "Cronograma: uma linha por tarefa, datas escritas e barra do início ao fim. É uma tabela, então o leitor de tela lê as datas.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-ganttchart.json#/components/dados-ganttchart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-ganttchart.json#/components/dados-ganttchart"
+      }
+    },
+    "dados-gauge": {
+      "id": "dados-gauge",
+      "name": "Gauge",
+      "description": "Medidor em meia-lua para um valor dentro de um intervalo: uso de disco, cota, pontuação.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-gauge.json#/components/dados-gauge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-gauge.json#/components/dados-gauge"
+      }
+    },
+    "dados-globe": {
+      "id": "dados-globe",
+      "name": "Globe",
+      "description": "Globo de pontos com marcadores e arcos. Gira arrastando, com as setas ou escolhendo um marcador.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-globe.json#/components/dados-globe"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-globe.json#/components/dados-globe"
+      }
+    },
+    "layout-grid": {
+      "id": "layout-grid",
+      "name": "Grid",
+      "description": "Grade responsiva sem media query: colunas com largura mínima que se reorganizam de 320px a telas largas.\nUse `<Grid.Item span={2}>` para itens que ocupam mais de uma coluna.",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-grid.json#/components/layout-grid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-grid.json#/components/layout-grid"
+      }
+    },
+    "superfícies-gridbackground": {
+      "id": "superfícies-gridbackground",
+      "name": "GridBackground",
+      "description": "Fundo de grade fina para seções e heróis; use dentro de um pai posicionado.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-92ffdb60df763685.json#/components/superfícies-gridbackground"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-92ffdb60df763685.json#/components/superfícies-gridbackground"
+      }
+    },
+    "dados-groupedbarchart": {
+      "id": "dados-groupedbarchart",
+      "name": "GroupedBarChart",
+      "description": "GroupedBarChart com estados de carregando, erro e vazio (mesmo contrato do BarChart).",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-groupedbarchart.json#/components/dados-groupedbarchart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-groupedbarchart.json#/components/dados-groupedbarchart"
+      }
+    },
+    "dados-heatmap": {
+      "id": "dados-heatmap",
+      "name": "Heatmap",
+      "description": "Mapa de calor em cinco faixas de uma matiz, com entrada escalonada (franca-segura + canto-heat).",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-heatmap.json#/components/dados-heatmap"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-heatmap.json#/components/dados-heatmap"
+      }
+    },
+    "superfícies-hero": {
+      "id": "superfícies-hero",
+      "name": "Hero",
+      "description": "Destaque de página com título que sobe palavra por palavra (games-gallery).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-4afd025453f88bc5.json#/components/superfícies-hero"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-4afd025453f88bc5.json#/components/superfícies-hero"
+      }
+    },
+    "ações-holdbutton": {
+      "id": "ações-holdbutton",
+      "name": "HoldButton",
+      "description": "Confirma segurando o botão: soltar antes cancela. Funciona com toque, mouse, Espaço e Enter.\nLeitor de tela e controle por voz, que só \"clicam\", confirmam com dois cliques seguidos.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-2bf04926780eb2bf.json#/components/ações-holdbutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-2bf04926780eb2bf.json#/components/ações-holdbutton"
+      }
+    },
+    "widgets-hourlyforecast": {
+      "id": "widgets-hourlyforecast",
+      "name": "HourlyForecast",
+      "description": "Linha de previsão por hora com ícones animados. A primeira coluna fica destacada.",
+      "docgen": {
+        "$ref": "../services/core/docgen/widgets-hourlyforecast.json#/components/widgets-hourlyforecast"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/widgets-hourlyforecast.json#/components/widgets-hourlyforecast"
+      }
+    },
+    "superfícies-hovercard": {
+      "id": "superfícies-hovercard",
+      "name": "HoverCard",
+      "description": "Cartão de pré-visualização: `HoverCard.Trigger` e `HoverCard.Content`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-930ddc046f69ba5b.json#/components/superfícies-hovercard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-930ddc046f69ba5b.json#/components/superfícies-hovercard"
+      }
+    },
+    "formulários-imagecropper": {
+      "id": "formulários-imagecropper",
+      "name": "ImageCropper",
+      "description": "Recorte quadrado para foto de perfil: arraste ou use as setas para mover e o controle para aproximar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-dea1969778986912.json#/components/formulários-imagecropper"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-dea1969778986912.json#/components/formulários-imagecropper"
+      }
+    },
+    "formulários-inputgroup": {
+      "id": "formulários-inputgroup",
+      "name": "InputGroup",
+      "description": "Campo com elementos colados, montado em partes: `InputGroup.Addon`, `InputGroup.Input`,\n`InputGroup.Button` e `InputGroup.Text` (também exportadas como `InputGroupAddon`, `InputGroupInput`...).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-ff1a29a6c9dea4e3.json#/components/formulários-inputgroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-ff1a29a6c9dea4e3.json#/components/formulários-inputgroup"
+      }
+    },
+    "formulários-inputotp": {
+      "id": "formulários-inputotp",
+      "name": "InputOTP",
+      "description": "Código OTP montado em partes: `InputOTP.Group`, `InputOTP.Slot` e `InputOTP.Separator`\n(também exportadas como `InputOTPGroup`, `InputOTPSlot` e `InputOTPSeparator`).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-3b194eb41265c001.json#/components/formulários-inputotp"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-3b194eb41265c001.json#/components/formulários-inputotp"
+      }
+    },
+    "dados-item": {
+      "id": "dados-item",
+      "name": "Item",
+      "description": "Linha de lista: `Item.Media`, `Item.Content`, `Item.Title`, `Item.Description`, `Item.Actions` e `Item.Group`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-item.json#/components/dados-item"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-item.json#/components/dados-item"
+      }
+    },
+    "exibição-jsonviewer": {
+      "id": "exibição-jsonviewer",
+      "name": "JsonViewer",
+      "description": "Árvore recolhível de um JSON, com `<details>` nativo: teclado e leitor de tela de graça.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-1414e010007b9747.json#/components/exibição-jsonviewer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-1414e010007b9747.json#/components/exibição-jsonviewer"
+      }
+    },
+    "dados-kanban": {
+      "id": "dados-kanban",
+      "name": "Kanban",
+      "description": "Quadro de tarefas em colunas. Arraste o cartão ou use \"Mover para\", que funciona no teclado e no toque.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-kanban.json#/components/dados-kanban"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-kanban.json#/components/dados-kanban"
+      }
+    },
+    "exibição-kbd": {
+      "id": "exibição-kbd",
+      "name": "Kbd",
+      "description": "Tecla de atalho. Ex.: `<Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-80b83fcf23fb2a2a.json#/components/exibição-kbd"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-80b83fcf23fb2a2a.json#/components/exibição-kbd"
+      }
+    },
+    "dados-keyvaluelist": {
+      "id": "dados-keyvaluelist",
+      "name": "KeyValueList",
+      "description": "Lista de pares rótulo/valor (InfoRow do mika): duas colunas no desktop e empilhada no celular.\nUsa `dl`, então o leitor de tela anuncia cada par como termo e definição.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-keyvaluelist.json#/components/dados-keyvaluelist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-keyvaluelist.json#/components/dados-keyvaluelist"
+      }
+    },
+    "formulários-label": {
+      "id": "formulários-label",
+      "name": "Label",
+      "description": "Rótulo de campo. Ligue ao controle com `htmlFor` (ou envolva o controle).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-e42302715356c27a.json#/components/formulários-label"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-e42302715356c27a.json#/components/formulários-label"
+      }
+    },
+    "dados-legend": {
+      "id": "dados-legend",
+      "name": "Legend",
+      "description": "Legenda de gráfico: amostra de cor + rótulo, na ordem das séries.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-legend.json#/components/dados-legend"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-legend.json#/components/dados-legend"
+      }
+    },
+    "dados-lens": {
+      "id": "dados-lens",
+      "name": "Lens",
+      "description": "Lupa arrastável com aro de vidro, para gráficos densos e mapas. Setas movem, Shift acelera, + e − mudam o zoom.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-lens.json#/components/dados-lens"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-lens.json#/components/dados-lens"
+      }
+    },
+    "superfícies-lightbox": {
+      "id": "superfícies-lightbox",
+      "name": "Lightbox",
+      "description": "Visualizador em tela cheia: ← → e deslize para navegar, Esc fecha só ele (não o diálogo por baixo).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-6270a4c127541dfc.json#/components/superfícies-lightbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-6270a4c127541dfc.json#/components/superfícies-lightbox"
+      }
+    },
+    "ações-likebutton": {
+      "id": "ações-likebutton",
+      "name": "LikeButton",
+      "description": "Coração que enche e solta faíscas ao curtir, com contador.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-ea88aa185fe79fd1.json#/components/ações-likebutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-ea88aa185fe79fd1.json#/components/ações-likebutton"
+      }
+    },
+    "superfícies-liquidglass": {
+      "id": "superfícies-liquidglass",
+      "name": "LiquidGlass",
+      "description": "Vidro que curva o fundo nas bordas, como uma lente. A refração só existe no Chromium; nos outros\nnavegadores fica o vidro fosco, e com transparência reduzida fica opaco. Use em peças pequenas\n(barras, pílulas, controles): o filtro custa caro em áreas grandes.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-ce1b55504b3f929f.json#/components/superfícies-liquidglass"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-ce1b55504b3f929f.json#/components/superfícies-liquidglass"
+      }
+    },
+    "feedback-livebadge": {
+      "id": "feedback-livebadge",
+      "name": "LiveBadge",
+      "description": "Selo \"AO VIVO\" com o ponto de tally (treta-aovivo / eleicoes-radar).",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-livebadge.json#/components/feedback-livebadge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-livebadge.json#/components/feedback-livebadge"
+      }
+    },
+    "feedback-loader": {
+      "id": "feedback-loader",
+      "name": "Loader",
+      "description": "Indicador de espera com mais presença que o `Spinner`. Com movimento reduzido, fica parado.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-loader.json#/components/feedback-loader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-loader.json#/components/feedback-loader"
+      }
+    },
+    "widgets-logomarquee": {
+      "id": "widgets-logomarquee",
+      "name": "LogoMarquee",
+      "description": "Faixa infinita de logos: loop sem emenda, pausa no hover e no foco, linha estática com movimento reduzido.",
+      "docgen": {
+        "$ref": "../services/core/docgen/widgets-logomarquee.json#/components/widgets-logomarquee"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/widgets-logomarquee.json#/components/widgets-logomarquee"
+      }
+    },
+    "mídia-lyrics": {
+      "id": "mídia-lyrics",
+      "name": "Lyrics",
+      "description": "Letra sincronizada (LyricsPanel do ytm-desktop): a linha ativa fica centralizada e clicável.\nSem `time`, mostra o texto como veio, sem fingir sincronia.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-62357626e93131eb.json#/components/mídia-lyrics"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-62357626e93131eb.json#/components/mídia-lyrics"
+      }
+    },
+    "movimento-magnetic": {
+      "id": "movimento-magnetic",
+      "name": "Magnetic",
+      "description": "Puxa o conteúdo de leve na direção do mouse. Envolva um único botão de destaque.\nNão age no toque nem com movimento reduzido.",
+      "docgen": {
+        "$ref": "../services/core/docgen/movimento-magnetic.json#/components/movimento-magnetic"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/movimento-magnetic.json#/components/movimento-magnetic"
+      }
+    },
+    "formulários-markdowneditor": {
+      "id": "formulários-markdowneditor",
+      "name": "MarkdownEditor",
+      "description": "Editor de texto com formatação em Markdown: barra de ferramentas, atalhos Ctrl+B e Ctrl+I e prévia.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-b3fe6631f4d4d7c8.json#/components/formulários-markdowneditor"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-b3fe6631f4d4d7c8.json#/components/formulários-markdowneditor"
+      }
+    },
+    "widgets-marquee": {
+      "id": "widgets-marquee",
+      "name": "Marquee",
+      "description": "Faixa infinita de qualquer conteúdo, horizontal ou vertical. Vira lista estática com movimento reduzido.",
+      "docgen": {
+        "$ref": "../services/core/docgen/widgets-marquee.json#/components/widgets-marquee"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/widgets-marquee.json#/components/widgets-marquee"
+      }
+    },
+    "formulários-maskedfield": {
+      "id": "formulários-maskedfield",
+      "name": "MaskedField",
+      "description": "Campo com máscara brasileira (CPF, CNPJ, CEP, telefone) e validação ao sair do campo.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-501f28809db1577f.json#/components/formulários-maskedfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-501f28809db1577f.json#/components/formulários-maskedfield"
+      }
+    },
+    "mídia-mediacontrols": {
+      "id": "mídia-mediacontrols",
+      "name": "MediaControls",
+      "description": "Controle de reprodução de áudio ou vídeo (PlayerBar do ytm-desktop). O estado vive no app:\no componente só desenha o transporte, o tempo e o volume e devolve as ações.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-596e813cdc6e81db.json#/components/mídia-mediacontrols"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-596e813cdc6e81db.json#/components/mídia-mediacontrols"
+      }
+    },
+    "superfícies-mediashelf": {
+      "id": "superfícies-mediashelf",
+      "name": "MediaShelf",
+      "description": "Prateleira de mídia: o `Carousel` com os quatro estados de uma região de dados (carregando,\nerro, vazio, pronto) e esqueletos no formato do pôster. Use em qualquer faixa que vem da rede.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-ceeff69ccada78e1.json#/components/superfícies-mediashelf"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-ceeff69ccada78e1.json#/components/superfícies-mediashelf"
+      }
+    },
+    "navegação-menu": {
+      "id": "navegação-menu",
+      "name": "Menu",
+      "description": "Menu suspenso (padrão WAI-ARIA menu button): setas, Home/End, Esc e clique fora fecham.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-2a99e74882371cc9.json#/components/navegação-menu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-2a99e74882371cc9.json#/components/navegação-menu"
+      }
+    },
+    "navegação-menubar": {
+      "id": "navegação-menubar",
+      "name": "Menubar",
+      "description": "Barra de menus: `Menubar.Menu` com `Menubar.Trigger`, `Menubar.Content`, `Menubar.Item`,\n`Menubar.Separator`. Setas entre menus, Esc devolve o foco ao título, Tab fecha.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-0c64fe4d071f1ca6.json#/components/navegação-menubar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-0c64fe4d071f1ca6.json#/components/navegação-menubar"
+      }
+    },
+    "assistente-messageactions": {
+      "id": "assistente-messageactions",
+      "name": "MessageActions",
+      "description": "Barra silenciosa sob a resposta do assistente: copiar, gerar de novo, avaliar, ouvir e trocar de versão.",
+      "docgen": {
+        "$ref": "../services/core/docgen/assistente-messageactions.json#/components/assistente-messageactions"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/assistente-messageactions.json#/components/assistente-messageactions"
+      }
+    },
+    "ia-messagequeue": {
+      "id": "ia-messagequeue",
+      "name": "MessageQueue",
+      "description": "Fila do que a pessoa escreveu enquanto o assistente ainda respondia.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ia-messagequeue.json#/components/ia-messagequeue"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ia-messagequeue.json#/components/ia-messagequeue"
+      }
+    },
+    "dados-metercard": {
+      "id": "dados-metercard",
+      "name": "MeterCard",
+      "description": "Cartão de consumo/cota (ai-session-monitor): anel, barras por janela, selo de renovação e alerta pulsante.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-metercard.json#/components/dados-metercard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-metercard.json#/components/dados-metercard"
+      }
+    },
+    "movimento-motion": {
+      "id": "movimento-motion",
+      "name": "Motion",
+      "description": "Atalho para as classes `sn-m-*` de motion.css. Troque a `key` para tocar de novo.",
+      "docgen": {
+        "$ref": "../services/core/docgen/movimento-motion.json#/components/movimento-motion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/movimento-motion.json#/components/movimento-motion"
+      }
+    },
+    "movimento-usemotionpref": {
+      "id": "movimento-usemotionpref",
+      "name": "useMotionPref",
+      "docgen": {
+        "$ref": "../services/core/docgen/movimento-usemotionpref.json#/components/movimento-usemotionpref"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/movimento-usemotionpref.json#/components/movimento-usemotionpref"
+      }
+    },
+    "navegação-navrail": {
+      "id": "navegação-navrail",
+      "name": "NavRail",
+      "description": "Menu lateral agrupado por intenção, com indicador em gradiente (nerd-watch).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-2a26dad078a4398f.json#/components/navegação-navrail"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-2a26dad078a4398f.json#/components/navegação-navrail"
+      }
+    },
+    "navegação-navigationmenu": {
+      "id": "navegação-navigationmenu",
+      "name": "NavigationMenu",
+      "description": "Navegação com painéis: `NavigationMenu.List`, `Item`, `Trigger`, `Content` e `Link`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-44b2365e41d4f4d3.json#/components/navegação-navigationmenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-44b2365e41d4f4d3.json#/components/navegação-navigationmenu"
+      }
+    },
+    "formulários-numberinput": {
+      "id": "formulários-numberinput",
+      "name": "NumberInput",
+      "description": "Campo numérico com − e + (spinbutton ARIA): setas, PageUp/PageDown e Home/End. Entende vírgula decimal.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-9e907328853eb7e3.json#/components/formulários-numberinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-9e907328853eb7e3.json#/components/formulários-numberinput"
+      }
+    },
+    "dados-odometer": {
+      "id": "dados-odometer",
+      "name": "Odometer",
+      "description": "Odômetro do eleicoes-radar: cada dígito é uma coluna 0–9 que rola até o valor novo.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-odometer.json#/components/dados-odometer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-odometer.json#/components/dados-odometer"
+      }
+    },
+    "formulários-omnisearch": {
+      "id": "formulários-omnisearch",
+      "name": "OmniSearch",
+      "description": "Busca principal: filtros viram chips removíveis, Backspace no vazio desfaz o último, \"/\" foca e há sugestões rápidas.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-2c4c7edc9245d521.json#/components/formulários-omnisearch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-2c4c7edc9245d521.json#/components/formulários-omnisearch"
+      }
+    },
+    "superfícies-pageheader": {
+      "id": "superfícies-pageheader",
+      "name": "PageHeader",
+      "description": "Cabeçalho canônico de página (PageHero do mika): ícone, pílulas, título, ações e números.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-34ead036df2cf27b.json#/components/superfícies-pageheader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-34ead036df2cf27b.json#/components/superfícies-pageheader"
+      }
+    },
+    "navegação-pagination": {
+      "id": "navegação-pagination",
+      "name": "Pagination",
+      "description": "Paginação acessível com anterior/próxima e página atual em `aria-current`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-1f5cef03e1a6d47e.json#/components/navegação-pagination"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-1f5cef03e1a6d47e.json#/components/navegação-pagination"
+      }
+    },
+    "formulários-passwordfield": {
+      "id": "formulários-passwordfield",
+      "name": "PasswordField",
+      "description": "Senha com botão de mostrar e, no cadastro, medidor de força com os requisitos marcados ao digitar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-2599d338647aff2f.json#/components/formulários-passwordfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-2599d338647aff2f.json#/components/formulários-passwordfield"
+      }
+    },
+    "formulários-pinpad": {
+      "id": "formulários-pinpad",
+      "name": "PinPad",
+      "description": "Teclado numérico na tela para PIN em caixa, quiosque e ponto. Também aceita o teclado físico.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-c762016d16ce73cc.json#/components/formulários-pinpad"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-c762016d16ce73cc.json#/components/formulários-pinpad"
+      }
+    },
+    "widgets-pixcard": {
+      "id": "widgets-pixcard",
+      "name": "PixCard",
+      "description": "Card de cobrança Pix: valor, recebedor e o \"copia e cola\" (BR Code com CRC) com botão de copiar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/widgets-pixcard.json#/components/widgets-pixcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/widgets-pixcard.json#/components/widgets-pixcard"
+      }
+    },
+    "widgets-playercard": {
+      "id": "widgets-playercard",
+      "name": "PlayerCard",
+      "description": "O que está tocando: capa, equalizador, posição da faixa e controles.",
+      "docgen": {
+        "$ref": "../services/core/docgen/widgets-playercard.json#/components/widgets-playercard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/widgets-playercard.json#/components/widgets-playercard"
+      }
+    },
+    "superfícies-popover": {
+      "id": "superfícies-popover",
+      "name": "Popover",
+      "description": "Camada flutuante ancorada no gatilho: vira quando falta espaço, fecha com Esc\nou clique fora e devolve o foco ao gatilho. Montada em `document.body`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-17a5452983d6dd9e.json#/components/superfícies-popover"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-17a5452983d6dd9e.json#/components/superfícies-popover"
+      }
+    },
+    "superfícies-postercard": {
+      "id": "superfícies-postercard",
+      "name": "PosterCard",
+      "description": "Cartão de mídia: arte com selo, nota, progresso e número de ranking, mais nome, fatos e ações. É o tijolo\nde prateleiras (`MediaShelf`) e grades; aceita `href` (link), `onOpen` (botão) ou `selectable` (marcação).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-246a6dbb0965488e.json#/components/superfícies-postercard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-246a6dbb0965488e.json#/components/superfícies-postercard"
+      }
+    },
+    "assistente-presenceorb": {
+      "id": "assistente-presenceorb",
+      "name": "PresenceOrb",
+      "description": "Orbe de presença do mika: um só indicador para \"o que o assistente está fazendo\".\nO nível vai direto para `--lvl` no elemento (rAF), sem re-render do React.",
+      "docgen": {
+        "$ref": "../services/core/docgen/assistente-presenceorb.json#/components/assistente-presenceorb"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/assistente-presenceorb.json#/components/assistente-presenceorb"
+      }
+    },
+    "navegação-profilemenu": {
+      "id": "navegação-profilemenu",
+      "name": "ProfileMenu",
+      "description": "Cartão da conta para o menu do avatar: pessoa, progresso do perfil e ações.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-9e3b80af193d3e8c.json#/components/navegação-profilemenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-9e3b80af193d3e8c.json#/components/navegação-profilemenu"
+      }
+    },
+    "dados-progressbar": {
+      "id": "dados-progressbar",
+      "name": "ProgressBar",
+      "description": "Barra de progresso linear, determinada ou indeterminada.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-progressbar.json#/components/dados-progressbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-progressbar.json#/components/dados-progressbar"
+      }
+    },
+    "ações-progressbutton": {
+      "id": "ações-progressbutton",
+      "name": "ProgressButton",
+      "description": "Botão que mostra o andamento dentro dele: baixar, exportar, enviar. Mantém o foco durante a ação.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-ca594ff4c2d95b75.json#/components/ações-progressbutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-ca594ff4c2d95b75.json#/components/ações-progressbutton"
+      }
+    },
+    "dados-progressring": {
+      "id": "dados-progressring",
+      "name": "ProgressRing",
+      "description": "Anel de progresso com traço em gradiente (LevelRing do games-gallery).",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-progressring.json#/components/dados-progressring"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-progressring.json#/components/dados-progressring"
+      }
+    },
+    "feedback-progresstracker": {
+      "id": "feedback-progresstracker",
+      "name": "ProgressTracker",
+      "description": "Checklist de primeiros passos: barra de progresso e passos que se marcam, com auto-play para demonstração.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-progresstracker.json#/components/feedback-progresstracker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-progresstracker.json#/components/feedback-progresstracker"
+      }
+    },
+    "superfícies-progressiveblur": {
+      "id": "superfícies-progressiveblur",
+      "name": "ProgressiveBlur",
+      "description": "Desfoque que cresce em direção à borda: some o conteúdo sob uma barra sem um corte duro.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-50b17686695fe591.json#/components/superfícies-progressiveblur"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-50b17686695fe591.json#/components/superfícies-progressiveblur"
+      }
+    },
+    "assistente-promptinput": {
+      "id": "assistente-promptinput",
+      "name": "PromptInput",
+      "description": "Compositor de mensagem para assistente: cresce com o texto, Enter envia, Shift+Enter quebra linha,\naceita anexos e troca o enviar por parar enquanto a resposta chega.",
+      "docgen": {
+        "$ref": "../services/core/docgen/assistente-promptinput.json#/components/assistente-promptinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/assistente-promptinput.json#/components/assistente-promptinput"
+      }
+    },
+    "exibição-qrcode": {
+      "id": "exibição-qrcode",
+      "name": "QrCode",
+      "description": "QR Code em SVG, sem dependência. Fica sempre escuro sobre claro, que é o que as câmeras leem.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-efa869c29080147d.json#/components/exibição-qrcode"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-efa869c29080147d.json#/components/exibição-qrcode"
+      }
+    },
+    "exibição-quote": {
+      "id": "exibição-quote",
+      "name": "Quote",
+      "description": "Citação com autoria, no corpo do texto ou como destaque.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-74870decf232e4d9.json#/components/exibição-quote"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-74870decf232e4d9.json#/components/exibição-quote"
+      }
+    },
+    "dados-radarchart": {
+      "id": "dados-radarchart",
+      "name": "RadarChart",
+      "description": "RadarChart com estados de carregando, erro e vazio (mesmo contrato dos outros gráficos).",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-radarchart.json#/components/dados-radarchart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-radarchart.json#/components/dados-radarchart"
+      }
+    },
+    "dados-radialclock": {
+      "id": "dados-radialclock",
+      "name": "RadialClock",
+      "description": "Relógio de 24 h (franca-segura): fatia por hora com raio pela raiz da área, pico de 3 h em vermelho, setas navegam.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-radialclock.json#/components/dados-radialclock"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-radialclock.json#/components/dados-radialclock"
+      }
+    },
+    "assistente-radialmenu": {
+      "id": "assistente-radialmenu",
+      "name": "RadialMenu",
+      "description": "Menu radial do mika (NeuralWheel): nós de vidro num círculo, ligados ao centro por linhas finas,\nentrada em mola girando. Setas giram o foco, Enter escolhe, Esc fecha.",
+      "docgen": {
+        "$ref": "../services/core/docgen/assistente-radialmenu.json#/components/assistente-radialmenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/assistente-radialmenu.json#/components/assistente-radialmenu"
+      }
+    },
+    "formulários-radiogroup": {
+      "id": "formulários-radiogroup",
+      "name": "RadioGroup",
+      "description": "Grupo de rádio nativo (setas funcionam sozinhas).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-b1c62323176128de.json#/components/formulários-radiogroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-b1c62323176128de.json#/components/formulários-radiogroup"
+      }
+    },
+    "formulários-rating": {
+      "id": "formulários-rating",
+      "name": "Rating",
+      "description": "Avaliação em estrelas (gold = avaliação). Interativa como radiogroup.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-158bbe0c87092d29.json#/components/formulários-rating"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-158bbe0c87092d29.json#/components/formulários-rating"
+      }
+    },
+    "assistente-reactionbar": {
+      "id": "assistente-reactionbar",
+      "name": "ReactionBar",
+      "description": "Curtir, comentar, repostar e compartilhar numa pílula só, com contadores que rolam ao mudar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/assistente-reactionbar.json#/components/assistente-reactionbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/assistente-reactionbar.json#/components/assistente-reactionbar"
+      }
+    },
+    "layout-resizable": {
+      "id": "layout-resizable",
+      "name": "Resizable",
+      "description": "Painéis redimensionáveis: `Resizable.Panel` e `Resizable.Handle` (também `ResizablePanel` e `ResizableHandle`).",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-resizable.json#/components/layout-resizable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-resizable.json#/components/layout-resizable"
+      }
+    },
+    "formulários-resultpanel": {
+      "id": "formulários-resultpanel",
+      "name": "ResultPanel",
+      "description": "Painel de resultado ao vivo: o que a pessoa montou, o selo de \"atualizado agora\" e as ações.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-74be4af6b923f275.json#/components/formulários-resultpanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-74be4af6b923f275.json#/components/formulários-resultpanel"
+      }
+    },
+    "mídia-ringcarousel": {
+      "id": "mídia-ringcarousel",
+      "name": "RingCarousel",
+      "description": "Carrossel em anel 3D: arraste, use as setas ou toque num cartão para trazê-lo à frente.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-af3278b2c15b0e3f.json#/components/mídia-ringcarousel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-af3278b2c15b0e3f.json#/components/mídia-ringcarousel"
+      }
+    },
+    "widgets-routemap": {
+      "id": "widgets-routemap",
+      "name": "RouteMap",
+      "description": "Mapa de trajeto do canto-widget (aba Mapa): rota desenhada ao entrar, brilho, trechos coloridos\npelo trânsito, pino que cresce ao passar o mouse, ponto \"você está aqui\" com pulso e selo ao vivo.\nO fundo é uma grade estilizada; troque por tiles reais via `className`/children se quiser.",
+      "docgen": {
+        "$ref": "../services/core/docgen/widgets-routemap.json#/components/widgets-routemap"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/widgets-routemap.json#/components/widgets-routemap"
+      }
+    },
+    "dados-sankeychart": {
+      "id": "dados-sankeychart",
+      "name": "SankeyChart",
+      "description": "Fluxo de um total entre etapas: a espessura de cada faixa é o valor.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-sankeychart.json#/components/dados-sankeychart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-sankeychart.json#/components/dados-sankeychart"
+      }
+    },
+    "feedback-saveindicator": {
+      "id": "feedback-saveindicator",
+      "name": "SaveIndicator",
+      "description": "Estado do salvamento automático (SettingsSaveIndicator do mika): ponto, giro, check e erro em pílula viva.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-saveindicator.json#/components/feedback-saveindicator"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-saveindicator.json#/components/feedback-saveindicator"
+      }
+    },
+    "feedback-scanprogress": {
+      "id": "feedback-scanprogress",
+      "name": "ScanProgress",
+      "description": "Números ao vivo de uma tarefa longa (faxina): quantos itens, ritmo e tempo, com o item atual.\n\"stopping\" cobre o intervalo entre o clique em cancelar e a parada real.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-scanprogress.json#/components/feedback-scanprogress"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-scanprogress.json#/components/feedback-scanprogress"
+      }
+    },
+    "layout-scrollarea": {
+      "id": "layout-scrollarea",
+      "name": "ScrollArea",
+      "description": "Área com rolagem nativa e barra fina de vidro que aparece no hover, no foco e enquanto rola.",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-scrollarea.json#/components/layout-scrollarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-scrollarea.json#/components/layout-scrollarea"
+      }
+    },
+    "feedback-scrollprogress": {
+      "id": "feedback-scrollprogress",
+      "name": "ScrollProgress",
+      "description": "Barra fina no topo da página que cresce com a rolagem (progresso de leitura).\nOnde há `animation-timeline`, o CSS anima a barra na linha do tempo da rolagem (sem JS por frame);\no JS só mantém `aria-valuenow` e o fallback.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-scrollprogress.json#/components/feedback-scrollprogress"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-scrollprogress.json#/components/feedback-scrollprogress"
+      }
+    },
+    "movimento-scrollstack": {
+      "id": "movimento-scrollstack",
+      "name": "ScrollStack",
+      "description": "Cartões que se empilham conforme a página rola: cada um gruda um pouco abaixo do anterior.\nÉ CSS puro (`position: sticky`); onde há animação por rolagem, os de trás também encolhem.",
+      "docgen": {
+        "$ref": "../services/core/docgen/movimento-scrollstack.json#/components/movimento-scrollstack"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/movimento-scrollstack.json#/components/movimento-scrollstack"
+      }
+    },
+    "formulários-searchfield": {
+      "id": "formulários-searchfield",
+      "name": "SearchField",
+      "description": "Campo de busca: Esc limpa, ↓ entrega o foco à lista, botão de limpar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-054c6627607002fc.json#/components/formulários-searchfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-054c6627607002fc.json#/components/formulários-searchfield"
+      }
+    },
+    "layout-section": {
+      "id": "layout-section",
+      "name": "Section",
+      "description": "Bloco de página com título, descrição, ação e espaço vertical da escala. Empilhe seções\nem vez de somar margens à mão: o ritmo entre blocos fica igual em todas as telas.",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-section.json#/components/layout-section"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-section.json#/components/layout-section"
+      }
+    },
+    "dados-segmentedbar": {
+      "id": "dados-segmentedbar",
+      "name": "SegmentedBar",
+      "description": "Um todo dividido em partes: barra horizontal em blocos, legenda e tabela oculta para leitores de tela.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-segmentedbar.json#/components/dados-segmentedbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-segmentedbar.json#/components/dados-segmentedbar"
+      }
+    },
+    "formulários-segmentedcontrol": {
+      "id": "formulários-segmentedcontrol",
+      "name": "SegmentedControl",
+      "description": "Escolha única entre poucas opções, com um polegar que desliza e pode ser arrastado.\nradiogroup com foco itinerante: setas trocam, Home/End vão às pontas.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-98f6bb34dffb34e1.json#/components/formulários-segmentedcontrol"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-98f6bb34dffb34e1.json#/components/formulários-segmentedcontrol"
+      }
+    },
+    "formulários-select": {
+      "id": "formulários-select",
+      "name": "Select",
+      "description": "`<select>` nativo estilizado: acessível e bom no celular.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-14f83fe1ad16d2f4.json#/components/formulários-select"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-14f83fe1ad16d2f4.json#/components/formulários-select"
+      }
+    },
+    "formulários-selectmenu": {
+      "id": "formulários-selectmenu",
+      "name": "SelectMenu",
+      "description": "Select personalizado (padrão \"select-only combobox\" do WAI-ARIA APG): botão que abre uma lista\ncom o visual do tema. Setas, Home, End, Enter, Espaço, Esc e busca por digitação funcionam como\nno `<select>` nativo. Para formulários simples no celular, o `Select` nativo continua disponível.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-7cfee4b6a860d5cb.json#/components/formulários-selectmenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-7cfee4b6a860d5cb.json#/components/formulários-selectmenu"
+      }
+    },
+    "layout-separator": {
+      "id": "layout-separator",
+      "name": "Separator",
+      "description": "Linha fina que separa conteúdo. Com `decorative={false}` vira `role=\"separator\"`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-separator.json#/components/layout-separator"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-separator.json#/components/layout-separator"
+      }
+    },
+    "formulários-settingrow": {
+      "id": "formulários-settingrow",
+      "name": "SettingRow",
+      "description": "Linha de configuração: título, descrição, resumo da escolha e o controle logo abaixo, tudo num grupo rotulado.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-0eaadc0d2ffeee9c.json#/components/formulários-settingrow"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-0eaadc0d2ffeee9c.json#/components/formulários-settingrow"
+      }
+    },
+    "superfícies-shaderbackground": {
+      "id": "superfícies-shaderbackground",
+      "name": "ShaderBackground",
+      "description": "Fundo animado em WebGL com as cores do tema; use dentro de um pai posicionado.\nPausa fora da tela, vira um quadro parado com movimento reduzido e um degradê onde não há WebGL.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-5995a4ed14cbb170.json#/components/superfícies-shaderbackground"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-5995a4ed14cbb170.json#/components/superfícies-shaderbackground"
+      }
+    },
+    "ações-sheet": {
+      "id": "ações-sheet",
+      "name": "Sheet",
+      "description": "`Sheet` compatível com shadcn: painel lateral deslizante construído sobre `Dialog` (`variant=\"drawer\"`).\nPartes: `Sheet.Trigger`, `Content`, `Header`, `Title`, `Description`, `Footer`, `Close`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-19246a4297bb12f9.json#/components/ações-sheet"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-19246a4297bb12f9.json#/components/ações-sheet"
+      }
+    },
+    "movimento-shimmertext": {
+      "id": "movimento-shimmertext",
+      "name": "ShimmerText",
+      "description": "Texto com um reflexo que passa, para dizer \"ainda trabalhando\" sem girar nada.",
+      "docgen": {
+        "$ref": "../services/core/docgen/movimento-shimmertext.json#/components/movimento-shimmertext"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/movimento-shimmertext.json#/components/movimento-shimmertext"
+      }
+    },
+    "navegação-sidebar": {
+      "id": "navegação-sidebar",
+      "name": "Sidebar",
+      "description": "Barra lateral de app em partes: `Sidebar.Header`, `Sidebar.Content`, `Sidebar.Group`, `Sidebar.Item`,\n`Sidebar.Footer`, `Sidebar.Trigger` e `Sidebar.Inset`. Recolhe para só ícones (Ctrl+B) e vira gaveta no celular.\nUse dentro de `<SidebarProvider>`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-821c90390c1b414a.json#/components/navegação-sidebar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-821c90390c1b414a.json#/components/navegação-sidebar"
+      }
+    },
+    "formulários-signaturepad": {
+      "id": "formulários-signaturepad",
+      "name": "SignaturePad",
+      "description": "Área para assinar com dedo, caneta ou mouse, com desfazer e limpar.\nQuem não pode desenhar digita o nome, que vira a assinatura.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-ae409076588fff17.json#/components/formulários-signaturepad"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-ae409076588fff17.json#/components/formulários-signaturepad"
+      }
+    },
+    "navegação-sitefooter": {
+      "id": "navegação-sitefooter",
+      "name": "SiteFooter",
+      "description": "Rodapé de site com marca, colunas de links e linha legal.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-17d70d17c21e89f2.json#/components/navegação-sitefooter"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-17d70d17c21e89f2.json#/components/navegação-sitefooter"
+      }
+    },
+    "feedback-skeleton": {
+      "id": "feedback-skeleton",
+      "name": "Skeleton",
+      "description": "Placeholder com brilho enquanto o conteúdo carrega.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-skeleton.json#/components/feedback-skeleton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-skeleton.json#/components/feedback-skeleton"
+      }
+    },
+    "layout-skiplink": {
+      "id": "layout-skiplink",
+      "name": "SkipLink",
+      "description": "Link \"Pular para o conteúdo\": invisível até receber foco do teclado, quando aparece\ncomo selo fixo no canto (WCAG 2.4.1 Bypass Blocks). O salto vai para o elemento com\nesse id; dê `tabIndex={-1}` a ele para o foco acompanhar o salto.",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-skiplink.json#/components/layout-skiplink"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-skiplink.json#/components/layout-skiplink"
+      }
+    },
+    "ações-slidebutton": {
+      "id": "ações-slidebutton",
+      "name": "SlideButton",
+      "description": "Confirma deslizando até o fim. É um `input type=\"range\"`: no teclado, a tecla End leva ao fim,\ne o leitor de tela anuncia um controle deslizante.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-6c480f9417b1cf9b.json#/components/ações-slidebutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-6c480f9417b1cf9b.json#/components/ações-slidebutton"
+      }
+    },
+    "formulários-slider": {
+      "id": "formulários-slider",
+      "name": "Slider",
+      "description": "`<input type=\"range\">` com trilho em gradiente e valor ao vivo.\nCom `value` numérico é um controle de um valor; com `value` em array (dois números) vira uma faixa\nde dois polegares, com o trecho entre eles preenchido.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-ddf552a830221169.json#/components/formulários-slider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-ddf552a830221169.json#/components/formulários-slider"
+      }
+    },
+    "assistente-smartrecommendation": {
+      "id": "assistente-smartrecommendation",
+      "name": "SmartRecommendation",
+      "description": "Cartão de sugestão com sinal de confiança, alternativas para trocar e aceitar com desfazer.",
+      "docgen": {
+        "$ref": "../services/core/docgen/assistente-smartrecommendation.json#/components/assistente-smartrecommendation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/assistente-smartrecommendation.json#/components/assistente-smartrecommendation"
+      }
+    },
+    "exibição-sonidoicon": {
+      "id": "exibição-sonidoicon",
+      "name": "SonidoIcon",
+      "description": "Ícone de traço do Sonido (`SonidoIcon`, para não colidir com o `Icon` que o seu app já tenha). Decorativo por padrão; passe `label` quando ele for a única informação do controle.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-b036b35792a06490.json#/components/exibição-sonidoicon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-b036b35792a06490.json#/components/exibição-sonidoicon"
+      }
+    },
+    "temas-sonidoprovider": {
+      "id": "temas-sonidoprovider",
+      "name": "SonidoProvider",
+      "description": "Configura idioma (datas, números, textos internos), direção (`rtl`) e densidade dos componentes.",
+      "docgen": {
+        "$ref": "../services/core/docgen/temas-sonidoprovider.json#/components/temas-sonidoprovider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/temas-sonidoprovider.json#/components/temas-sonidoprovider"
+      }
+    },
+    "ações-sortablelist": {
+      "id": "ações-sortablelist",
+      "name": "SortableList",
+      "description": "Lista com ordem ajustável (fila do ytm-desktop): arraste uma linha ou use os botões de subir e\ndescer, que também funcionam no teclado. O array é controlado pelo app.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-46bb465b7e7b256e.json#/components/ações-sortablelist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-46bb465b7e7b256e.json#/components/ações-sortablelist"
+      }
+    },
+    "superfícies-sourcestack": {
+      "id": "superfícies-sourcestack",
+      "name": "SourceStack",
+      "description": "\"3 fontes · Folha · InfoMoney +1\": a mesma história em outras fontes, a um clique de distância\nem vez de repetida em cartões separados. Some com menos de duas fontes.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-76675d5bce9a8964.json#/components/superfícies-sourcestack"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-76675d5bce9a8964.json#/components/superfícies-sourcestack"
+      }
+    },
+    "dados-sparkline": {
+      "id": "dados-sparkline",
+      "name": "Sparkline",
+      "description": "Minigráfico de linha com área em gradiente e ponto final destacado.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-sparkline.json#/components/dados-sparkline"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-sparkline.json#/components/dados-sparkline"
+      }
+    },
+    "assistente-speechbubble": {
+      "id": "assistente-speechbubble",
+      "name": "SpeechBubble",
+      "description": "Balão de fala do mika: vidro, ponta, filete em gradiente e revelação suave do texto em streaming.",
+      "docgen": {
+        "$ref": "../services/core/docgen/assistente-speechbubble.json#/components/assistente-speechbubble"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/assistente-speechbubble.json#/components/assistente-speechbubble"
+      }
+    },
+    "feedback-spinner": {
+      "id": "feedback-spinner",
+      "name": "Spinner",
+      "description": "Indicador de carregamento circular. Decorativo por padrão.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-spinner.json#/components/feedback-spinner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-spinner.json#/components/feedback-spinner"
+      }
+    },
+    "ações-splitbutton": {
+      "id": "ações-splitbutton",
+      "name": "SplitButton",
+      "description": "Ação principal em um clique, alternativas na seta ao lado.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-f02ec98919036026.json#/components/ações-splitbutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-f02ec98919036026.json#/components/ações-splitbutton"
+      }
+    },
+    "movimento-splitflap": {
+      "id": "movimento-splitflap",
+      "name": "SplitFlap",
+      "description": "Placar de palhetas, como o de aeroporto: cada letra vira quando muda.",
+      "docgen": {
+        "$ref": "../services/core/docgen/movimento-splitflap.json#/components/movimento-splitflap"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/movimento-splitflap.json#/components/movimento-splitflap"
+      }
+    },
+    "superfícies-spotlight": {
+      "id": "superfícies-spotlight",
+      "name": "Spotlight",
+      "description": "Superfície em que um foco de luz acompanha o ponteiro, acendendo o fundo e a borda por perto.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-00011e5016cdbb73.json#/components/superfícies-spotlight"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-00011e5016cdbb73.json#/components/superfícies-spotlight"
+      }
+    },
+    "layout-stack": {
+      "id": "layout-stack",
+      "name": "Stack",
+      "description": "Empilha ou alinha filhos com espaço da escala. Use no lugar de `div` com `display: flex` e `gap` em px:\no espaço fica consistente entre telas e a linha quebra no celular em vez de vazar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-stack.json#/components/layout-stack"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-stack.json#/components/layout-stack"
+      }
+    },
+    "dados-stackedcolumns": {
+      "id": "dados-stackedcolumns",
+      "name": "StackedColumns",
+      "description": "Colunas empilhadas (N séries por categoria) em CSS, com eixo, legenda e tabela oculta para leitores de tela.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-stackedcolumns.json#/components/dados-stackedcolumns"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-stackedcolumns.json#/components/dados-stackedcolumns"
+      }
+    },
+    "feedback-stamp": {
+      "id": "feedback-stamp",
+      "name": "Stamp",
+      "description": "Carimbo de veredito (treta-aovivo) e selo de vencedor (eleicoes-radar).",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-stamp.json#/components/feedback-stamp"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-stamp.json#/components/feedback-stamp"
+      }
+    },
+    "dados-stat": {
+      "id": "dados-stat",
+      "name": "Stat",
+      "description": "Cartão de KPI: número animado, variação colorida e sparkline.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-stat.json#/components/dados-stat"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-stat.json#/components/dados-stat"
+      }
+    },
+    "dados-stattile": {
+      "id": "dados-stattile",
+      "name": "StatTile",
+      "description": "Bloco de número compacto (StatTile do mika): rótulo espaçado, valor que sobe ao mudar, tom e clique opcional.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-stattile.json#/components/dados-stattile"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-stattile.json#/components/dados-stattile"
+      }
+    },
+    "feedback-statusbanner": {
+      "id": "feedback-statusbanner",
+      "name": "StatusBanner",
+      "description": "Faixa de estado do app inteiro (sem conexão, modo leitura, manutenção) acima do conteúdo.\nO que já está na tela fica como está; `danger` usa `role=\"alert\"`, os demais `role=\"status\"` (games-gallery).",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-statusbanner.json#/components/feedback-statusbanner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-statusbanner.json#/components/feedback-statusbanner"
+      }
+    },
+    "navegação-stepper": {
+      "id": "navegação-stepper",
+      "name": "Stepper",
+      "description": "Passos de um fluxo (onboarding, checkout). Concluído, atual e pendente.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-d8de49e4fee67beb.json#/components/navegação-stepper"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-d8de49e4fee67beb.json#/components/navegação-stepper"
+      }
+    },
+    "exibição-streakcard": {
+      "id": "exibição-streakcard",
+      "name": "StreakCard",
+      "description": "Sequência de dias cumpridos, com a semana marcada.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-6fce95b03f0ccc0b.json#/components/exibição-streakcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-6fce95b03f0ccc0b.json#/components/exibição-streakcard"
+      }
+    },
+    "navegação-subtabs": {
+      "id": "navegação-subtabs",
+      "name": "SubTabs",
+      "description": "O controle segmentado pequeno que fica sob o cabeçalho de uma aba (Status, GitHub, Steam).\nPorte fiel do `SubTabs` do canto-widget: uma pílula compacta com ícone, contador e foco itinerante.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-c3ba37a3677ad3b0.json#/components/navegação-subtabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-c3ba37a3677ad3b0.json#/components/navegação-subtabs"
+      }
+    },
+    "dados-sunburst": {
+      "id": "dados-sunburst",
+      "name": "Sunburst",
+      "description": "Anéis hierárquicos (faxina): clique num anel para entrar e no centro para voltar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-sunburst.json#/components/dados-sunburst"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-sunburst.json#/components/dados-sunburst"
+      }
+    },
+    "superfícies-surface": {
+      "id": "superfícies-surface",
+      "name": "Surface",
+      "description": "Material de vidro do Sonido como bloco simples, para montar componentes próprios.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-012aa5df9e5de3b8.json#/components/superfícies-surface"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-012aa5df9e5de3b8.json#/components/superfícies-surface"
+      }
+    },
+    "ações-swiperow": {
+      "id": "ações-swiperow",
+      "name": "SwipeRow",
+      "description": "Linha que revela ações ao ser arrastada para o lado. Arrastar nunca é o único caminho:\no botão ⋯ abre as mesmas ações (WCAG 2.5.7), e elas ficam fora da ordem de Tab até abrir.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-390548bd3c9f6758.json#/components/ações-swiperow"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-390548bd3c9f6758.json#/components/ações-swiperow"
+      }
+    },
+    "formulários-switch": {
+      "id": "formulários-switch",
+      "name": "Switch",
+      "description": "Interruptor liga/desliga sobre `<input type=\"checkbox\" role=\"switch\">`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-1221ddc5b6ab0cb8.json#/components/formulários-switch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-1221ddc5b6ab0cb8.json#/components/formulários-switch"
+      }
+    },
+    "dados-table": {
+      "id": "dados-table",
+      "name": "Table",
+      "description": "Tabela em partes: `Table.Header`, `Table.Body`, `Table.Footer`, `Table.Row`, `Table.Head`, `Table.Cell`, `Table.Caption`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-table.json#/components/dados-table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-table.json#/components/dados-table"
+      }
+    },
+    "navegação-tableofcontents": {
+      "id": "navegação-tableofcontents",
+      "name": "TableOfContents",
+      "description": "Índice da página que marca a seção visível enquanto a pessoa rola.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-a36f878e9c4c19bd.json#/components/navegação-tableofcontents"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-a36f878e9c4c19bd.json#/components/navegação-tableofcontents"
+      }
+    },
+    "navegação-tabs": {
+      "id": "navegação-tabs",
+      "name": "Tabs",
+      "description": "`<Tabs items value onChange label />` (API por itens) ou composável:\n`<Tabs.Root><Tabs.List label><Tabs.Trigger value/></Tabs.List><Tabs.Content value/></Tabs.Root>`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-dbba0e9740ad78c2.json#/components/navegação-tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-dbba0e9740ad78c2.json#/components/navegação-tabs"
+      }
+    },
+    "formulários-taginput": {
+      "id": "formulários-taginput",
+      "name": "TagInput",
+      "description": "Vários valores num campo só, como chips: cola lista inteira, valida cada um e edita com o teclado.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-d798e26de62f9ca8.json#/components/formulários-taginput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-d798e26de62f9ca8.json#/components/formulários-taginput"
+      }
+    },
+    "ia-taskplan": {
+      "id": "ia-taskplan",
+      "name": "TaskPlan",
+      "description": "Plano de um assistente de IA: o que já fez, o que está fazendo e o que falta.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ia-taskplan.json#/components/ia-taskplan"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ia-taskplan.json#/components/ia-taskplan"
+      }
+    },
+    "exibição-terminal": {
+      "id": "exibição-terminal",
+      "name": "Terminal",
+      "description": "Saída de terminal para documentação e logs, com os comandos separados da resposta.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-55f938e0475e69a3.json#/components/exibição-terminal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-55f938e0475e69a3.json#/components/exibição-terminal"
+      }
+    },
+    "widgets-testimonialwall": {
+      "id": "widgets-testimonialwall",
+      "name": "TestimonialWall",
+      "description": "Parede de depoimentos: colunas que rolam em direções alternadas e param ao passar o mouse ou focar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/widgets-testimonialwall.json#/components/widgets-testimonialwall"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/widgets-testimonialwall.json#/components/widgets-testimonialwall"
+      }
+    },
+    "layout-text": {
+      "id": "layout-text",
+      "name": "Text",
+      "description": "Texto do corpo na escala de 3 tamanhos do Sonido. Use no lugar de `style={{ fontSize, color }}`:\nnada abaixo de 13px e a cor segue o tema.",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-text.json#/components/layout-text"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-text.json#/components/layout-text"
+      }
+    },
+    "formulários-textarea": {
+      "id": "formulários-textarea",
+      "name": "TextArea",
+      "description": "Área de texto multilinha: cresce com o texto até `maxRows`, com contador, expandir e atalho de envio.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-8515a83f0df52b16.json#/components/formulários-textarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-8515a83f0df52b16.json#/components/formulários-textarea"
+      }
+    },
+    "formulários-textfield": {
+      "id": "formulários-textfield",
+      "name": "TextField",
+      "description": "Campo de texto com rótulo, dica e erro ligados por `aria-describedby`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-7f5cf68e58f90bd5.json#/components/formulários-textfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-7f5cf68e58f90bd5.json#/components/formulários-textfield"
+      }
+    },
+    "movimento-textreveal": {
+      "id": "movimento-textreveal",
+      "name": "TextReveal",
+      "description": "Texto que se revela quando entra na tela. O leitor de tela recebe a frase inteira de uma vez;\ncom movimento reduzido o texto já aparece pronto.",
+      "docgen": {
+        "$ref": "../services/core/docgen/movimento-textreveal.json#/components/movimento-textreveal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/movimento-textreveal.json#/components/movimento-textreveal"
+      }
+    },
+    "movimento-textrotate": {
+      "id": "movimento-textrotate",
+      "name": "TextRotate",
+      "description": "Alterna palavras no meio de uma frase sem mexer no layout (reserva a largura da maior).\nPausa com o mouse em cima, fica na primeira palavra com movimento reduzido e o leitor de tela ouve a lista toda.",
+      "docgen": {
+        "$ref": "../services/core/docgen/movimento-textrotate.json#/components/movimento-textrotate"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/movimento-textrotate.json#/components/movimento-textrotate"
+      }
+    },
+    "temas-themeeditor": {
+      "id": "temas-themeeditor",
+      "name": "ThemeEditor",
+      "description": "Editor de tema ao vivo: parte de um dos 8 temas, troca as cores, o raio e a fonte de títulos,\nconfere o contraste AA de cada par e gera o CSS com os tokens `--sn-*`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/temas-themeeditor.json#/components/temas-themeeditor"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/temas-themeeditor.json#/components/temas-themeeditor"
+      }
+    },
+    "temas-themegenerator": {
+      "id": "temas-themegenerator",
+      "name": "ThemeGenerator",
+      "description": "Escolha uma cor e veja o tema completo, com o contraste AA de cada par conferido e o CSS pronto.",
+      "docgen": {
+        "$ref": "../services/core/docgen/temas-themegenerator.json#/components/temas-themegenerator"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/temas-themegenerator.json#/components/temas-themegenerator"
+      }
+    },
+    "temas-themeswitcher": {
+      "id": "temas-themeswitcher",
+      "name": "ThemeSwitcher",
+      "description": "Troca de tema com \"lavada\" circular a partir do clique (ai-session-monitor), via View Transitions\nquando o navegador tem (senão, uma camada animada). Aplica `data-theme` e chama `onChange`; a lavada some\ncom reduced-motion.",
+      "docgen": {
+        "$ref": "../services/core/docgen/temas-themeswitcher.json#/components/temas-themeswitcher"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/temas-themeswitcher.json#/components/temas-themeswitcher"
+      }
+    },
+    "assistente-thinkingbubble": {
+      "id": "assistente-thinkingbubble",
+      "name": "ThinkingBubble",
+      "description": "Bolha de \"pensando\" do mika: vidro com mancha em gradiente, pontos que respiram, ferramenta e passos.",
+      "docgen": {
+        "$ref": "../services/core/docgen/assistente-thinkingbubble.json#/components/assistente-thinkingbubble"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/assistente-thinkingbubble.json#/components/assistente-thinkingbubble"
+      }
+    },
+    "assistente-thinkingloader": {
+      "id": "assistente-thinkingloader",
+      "name": "ThinkingLoader",
+      "description": "Pílula de espera do assistente: spinner de oito raios e rótulo que passa pelas fases até virar conclusão.",
+      "docgen": {
+        "$ref": "../services/core/docgen/assistente-thinkingloader.json#/components/assistente-thinkingloader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/assistente-thinkingloader.json#/components/assistente-thinkingloader"
+      }
+    },
+    "superfícies-tiltcard": {
+      "id": "superfícies-tiltcard",
+      "name": "TiltCard",
+      "description": "Cartão que se inclina em 3D na direção do mouse. Fica parado no toque e com movimento reduzido.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-2ea36885c108d280.json#/components/superfícies-tiltcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-2ea36885c108d280.json#/components/superfícies-tiltcard"
+      }
+    },
+    "formulários-timepicker": {
+      "id": "formulários-timepicker",
+      "name": "TimePicker",
+      "description": "Campo de hora do dia: digite ou escolha da lista, no mesmo visual do `TextField`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-ccfa5d62009d99d7.json#/components/formulários-timepicker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-ccfa5d62009d99d7.json#/components/formulários-timepicker"
+      }
+    },
+    "dados-timeline": {
+      "id": "dados-timeline",
+      "name": "Timeline",
+      "description": "Linha do tempo vertical para agenda, histórico e atividades.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-timeline.json#/components/dados-timeline"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-timeline.json#/components/dados-timeline"
+      }
+    },
+    "widgets-timercard": {
+      "id": "widgets-timercard",
+      "name": "TimerCard",
+      "description": "Timer de cozinha, pomodoro, cronômetro ou gravação: tempo grande, pausar e parar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/widgets-timercard.json#/components/widgets-timercard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/widgets-timercard.json#/components/widgets-timercard"
+      }
+    },
+    "feedback-tipspanel": {
+      "id": "feedback-tipspanel",
+      "name": "TipsPanel",
+      "description": "Grade de dicas curtas, uma ação por dica; ao agir, a dica vira concluída.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-tipspanel.json#/components/feedback-tipspanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-tipspanel.json#/components/feedback-tipspanel"
+      }
+    },
+    "layout-titlebar": {
+      "id": "layout-titlebar",
+      "name": "TitleBar",
+      "description": "Barra de título para janela sem moldura nativa (Tauri, Electron): área de arrastar, minimizar,\nmaximizar/restaurar, fechar e bordas de redimensionar. Não depende do shell: tudo chega por callbacks (games-gallery).",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-titlebar.json#/components/layout-titlebar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-titlebar.json#/components/layout-titlebar"
+      }
+    },
+    "feedback-toast": {
+      "id": "feedback-toast",
+      "name": "ToastProvider",
+      "description": "Coloque uma vez no topo do app. Os toasts se empilham (até `visibleToasts` à vista), abrem ao passar o mouse,\npausam o tempo enquanto a pilha está aberta e são anunciados por uma região `aria-live`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-toast.json#/components/feedback-toast"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-toast.json#/components/feedback-toast"
+      }
+    },
+    "ações-toggle": {
+      "id": "ações-toggle",
+      "name": "Toggle",
+      "description": "Botão de duas posições (ligado/desligado) com `aria-pressed`. Para um conjunto, use `ToggleGroup`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-25b1c053d2dd4b16.json#/components/ações-toggle"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-25b1c053d2dd4b16.json#/components/ações-toggle"
+      }
+    },
+    "formulários-togglecard": {
+      "id": "formulários-togglecard",
+      "name": "ToggleCard",
+      "description": "Cartão que liga/desliga um recurso inteiro (FeatureCard do mika): `aria-pressed`, ícone tinge e o check desenha.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-e5c18c1b648ca276.json#/components/formulários-togglecard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-e5c18c1b648ca276.json#/components/formulários-togglecard"
+      }
+    },
+    "ações-togglegroup": {
+      "id": "ações-togglegroup",
+      "name": "ToggleGroup",
+      "description": "Grupo de botões ligado/desligado. Partes: `ToggleGroup.Item` (também exportada como `ToggleGroupItem`).",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-d524e82a241eb4a9.json#/components/ações-togglegroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-d524e82a241eb4a9.json#/components/ações-togglegroup"
+      }
+    },
+    "assistente-toolcallcard": {
+      "id": "assistente-toolcallcard",
+      "name": "ToolCallCard",
+      "description": "Uma chamada de ferramenta do agente em uma linha, com status e duração; abre para argumentos e resultado.",
+      "docgen": {
+        "$ref": "../services/core/docgen/assistente-toolcallcard.json#/components/assistente-toolcallcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/assistente-toolcallcard.json#/components/assistente-toolcallcard"
+      }
+    },
+    "exibição-tooltip": {
+      "id": "exibição-tooltip",
+      "name": "Tooltip",
+      "description": "Dica no hover e no foco, ligada por `aria-describedby`. Só CSS, sem portal; onde há anchor positioning\na bolha é `fixed` ancorada no gatilho: não é cortada por `overflow` e vira de lado se faltar espaço.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-e179e3f3bc8f348e.json#/components/exibição-tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-e179e3f3bc8f348e.json#/components/exibição-tooltip"
+      }
+    },
+    "feedback-tour": {
+      "id": "feedback-tour",
+      "name": "Tour",
+      "description": "Passo a passo guiado que destaca partes da tela, um de cada vez.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-tour.json#/components/feedback-tour"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-tour.json#/components/feedback-tour"
+      }
+    },
+    "ações-tray": {
+      "id": "ações-tray",
+      "name": "Tray",
+      "description": "Bandeja (faxina \"Órbita\"): junta itens marcados em qualquer lugar da tela, mostra o total e\nconfirma tudo com um botão só. É alvo do `flyTo()` e pulsa quando chega item novo.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-6291d183a8e087e2.json#/components/ações-tray"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-6291d183a8e087e2.json#/components/ações-tray"
+      }
+    },
+    "navegação-treeview": {
+      "id": "navegação-treeview",
+      "name": "TreeView",
+      "description": "Árvore (padrão tree ARIA): setas navegam e abrem/fecham, Home/End, digitar pula para o item.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-92c889ce9f5e1df3.json#/components/navegação-treeview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-92c889ce9f5e1df3.json#/components/navegação-treeview"
+      }
+    },
+    "dados-treemap": {
+      "id": "dados-treemap",
+      "name": "Treemap",
+      "description": "Mapa de blocos proporcional ao tamanho (faxina). Clique abre a pasta; setas movem o foco\npara o vizinho na direção, Enter abre e Backspace volta. Passar o mouse acende o caminho.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-treemap.json#/components/dados-treemap"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-treemap.json#/components/dados-treemap"
+      }
+    },
+    "feedback-uptimebar": {
+      "id": "feedback-uptimebar",
+      "name": "UptimeBar",
+      "description": "Histórico de disponibilidade de um serviço, um traço por dia, com o percentual do período.",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-uptimebar.json#/components/feedback-uptimebar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-uptimebar.json#/components/feedback-uptimebar"
+      }
+    },
+    "guias-variações": {
+      "id": "guias-variações",
+      "name": "Tabs",
+      "description": "`<Tabs items value onChange label />` (API por itens) ou composável:\n`<Tabs.Root><Tabs.List label><Tabs.Trigger value/></Tabs.List><Tabs.Content value/></Tabs.Root>`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-d618164e43159c11.json#/components/guias-variações"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-d618164e43159c11.json#/components/guias-variações"
+      }
+    },
+    "mídia-videocontrols": {
+      "id": "mídia-videocontrols",
+      "name": "VideoControls",
+      "description": "Barra de controles sobre o palco de vídeo. Coloque dentro de um pai com `position: relative`:\nela preenche o pai e desenha só a barra. Tudo vem de props e callbacks; o `<video>` fica com o app.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-a9c3ab13dadeaeec.json#/components/mídia-videocontrols"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-a9c3ab13dadeaeec.json#/components/mídia-videocontrols"
+      }
+    },
+    "mídia-videoplayer": {
+      "id": "mídia-videoplayer",
+      "name": "VideoPlayer",
+      "description": "`<video>` já ligado aos controles do Sonido: busca, volume, velocidade, legendas, PiP, tela cheia e atalhos.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-a910a16471c0839b.json#/components/mídia-videoplayer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-a910a16471c0839b.json#/components/mídia-videoplayer"
+      }
+    },
+    "dados-virtuallist": {
+      "id": "dados-virtuallist",
+      "name": "VirtualList",
+      "description": "Lista virtualizada: renderiza só as linhas visíveis. 100 mil itens rolam como 20.\nLeitores de tela recebem `aria-setsize`/`aria-posinset` do total.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-virtuallist.json#/components/dados-virtuallist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-virtuallist.json#/components/dados-virtuallist"
+      }
+    },
+    "layout-visuallyhidden": {
+      "id": "layout-visuallyhidden",
+      "name": "VisuallyHidden",
+      "description": "Texto só para leitor de tela: fica na árvore de acessibilidade e some da tela.\nCom `focusable`, o elemento aparece ao receber foco do teclado (WCAG 2.4.1, 2.4.7). Usa as classes de base.css.",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-visuallyhidden.json#/components/layout-visuallyhidden"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-visuallyhidden.json#/components/layout-visuallyhidden"
+      }
+    },
+    "widgets-weathericon": {
+      "id": "widgets-weathericon",
+      "name": "WeatherIcon",
+      "description": "Condição do tempo como uma pequena cena animada (canto-widget). `night` troca o sol pela lua.",
+      "docgen": {
+        "$ref": "../services/core/docgen/widgets-weathericon.json#/components/widgets-weathericon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/widgets-weathericon.json#/components/widgets-weathericon"
+      }
+    },
+    "widgets-weathersky": {
+      "id": "widgets-weathersky",
+      "name": "WeatherSky",
+      "description": "Cartão com o céu vivo do canto-widget: gradiente por condição e canvas com sol, estrelas,\nnuvens, neblina, chuva com respingos, neve e raios (com clarão). Parado com reduced-motion.",
+      "docgen": {
+        "$ref": "../services/core/docgen/widgets-weathersky.json#/components/widgets-weathersky"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/widgets-weathersky.json#/components/widgets-weathersky"
+      }
+    },
+    "formulários-weekstrip": {
+      "id": "formulários-weekstrip",
+      "name": "WeekStrip",
+      "description": "Faixa de dias para escolher um: dia da semana, número, selo de contagem e marca de hoje, com foco itinerante.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-d11056e596084786.json#/components/formulários-weekstrip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-d11056e596084786.json#/components/formulários-weekstrip"
+      }
+    },
+    "formulários-wheelpicker": {
+      "id": "formulários-wheelpicker",
+      "name": "WheelPicker",
+      "description": "Roda de seleção com scroll-snap nativo (horário, quantidade, data curta). Uma ou mais colunas.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-7e0b6e9a7e977261.json#/components/formulários-wheelpicker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-7e0b6e9a7e977261.json#/components/formulários-wheelpicker"
+      }
+    },
+    "dados-wordwheel": {
+      "id": "dados-wordwheel",
+      "name": "WordWheel",
+      "description": "Roda de palavras: itens em três anéis que giram com inércia. Arraste para girar, setas para passar de\npalavra, clique para trazer uma ao ponteiro e clique de novo (ou Enter) para ativá-la.",
+      "docgen": {
+        "$ref": "../services/core/docgen/dados-wordwheel.json#/components/dados-wordwheel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dados-wordwheel.json#/components/dados-wordwheel"
+      }
+    },
+    "blocos-telas-prontas": {
+      "id": "blocos-telas-prontas",
+      "name": "Telasprontas",
+      "docgen": {
+        "$ref": "../services/core/docgen/blocos-telas-prontas.json#/components/blocos-telas-prontas"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/blocos-telas-prontas.json#/components/blocos-telas-prontas"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

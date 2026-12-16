@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilt-card",
+  "type": "registry:block",
+  "title": "TiltCard",
+  "description": "Cartão que se inclina em 3D na direção do mouse. Fica parado no toque e com movimento reduzido.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/tilt-card-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Stack, Text, TiltCard } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <TiltCard style={{ maxWidth: 320 }}>\n      <Stack gap=\"xs\">\n        <Text weight=\"strong\" size=\"lg\">\n          Plano anual\n        </Text>\n        <Text tone=\"dim\">Dois meses de desconto.</Text>\n      </Stack>\n    </TiltCard>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "components": {
+    "ações-holdbutton": {
+      "id": "ações-holdbutton",
+      "path": "./src/stories/HoldButton.stories.tsx",
+      "name": "HoldButton",
+      "description": "Confirma segurando o botão: soltar antes cancela. Funciona com toque, mouse, Espaço e Enter.\nLeitor de tela e controle por voz, que só \"clicam\", confirmam com dois cliques seguidos.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "HoldButton",
+        "exportName": "HoldButton",
+        "filePath": "src/index.ts",
+        "props": {
+          "onConfirm": {
+            "name": "onConfirm",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Chamado quando o botão fica pressionado pelo tempo todo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HoldButtonProps",
+              "fileName": "src/components/HoldButton/HoldButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HoldButtonProps",
+                "fileName": "src/components/HoldButton/HoldButton.tsx"
+              }
+            ]
+          },
+          "duration": {
+            "name": "duration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Quanto tempo segurar, em ms.",
+            "defaultValue": {
+              "value": "1200"
+            },
+            "parent": {
+              "name": "HoldButtonProps",
+              "fileName": "src/components/HoldButton/HoldButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HoldButtonProps",
+                "fileName": "src/components/HoldButton/HoldButton.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\" | \"link\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"ghost\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"link\""
+                }
+              ]
+            },
+            "description": "Estilo visual. `primary` é o preenchimento sólido da marca; `secondary` é um preenchimento neutro; `ghost` e `link` só têm texto.",
+            "defaultValue": {
+              "value": "\"danger\""
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon\"",
+              "value": [
+                {
+                  "value": "\"xs\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"icon\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "press": {
+            "name": "press",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Sombra tátil que \"afunda\" no clique (pobre-lingo).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "iconStart": {
+            "name": "iconStart",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "iconEnd": {
+            "name": "iconEnd",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "target": {
+            "name": "target",
+            "required": false,
+            "type": {
+              "name": "HTMLAttributeAnchorTarget | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "rel": {
+            "name": "rel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "download": {
+            "name": "download",
+            "required": false,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onConfirm": {
+          "name": "onConfirm",
+          "description": "Chamado quando o botão fica pressionado pelo tempo todo.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "duration": {
+          "name": "duration",
+          "description": "Quanto tempo segurar, em ms.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1200"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Estilo visual. `primary` é o preenchimento sólido da marca; `secondary` é um preenchimento neutro; `ghost` e `link` só têm texto.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\" | \"link\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "ghost",
+              "danger",
+              "link"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\" | \"link\""
+            },
+            "defaultValue": {
+              "summary": "\"danger\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon\"",
+            "name": "enum",
+            "value": [
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "icon"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon\""
+            }
+          }
+        },
+        "press": {
+          "name": "press",
+          "description": "Sombra tátil que \"afunda\" no clique (pobre-lingo).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "iconStart": {
+          "name": "iconStart",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "iconEnd": {
+          "name": "iconEnd",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "HTMLAttributeAnchorTarget | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "HTMLAttributeAnchorTarget | undefined"
+            }
+          }
+        },
+        "rel": {
+          "name": "rel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "download": {
+          "name": "download",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "assistente-speechbubble": {
+      "id": "assistente-speechbubble",
+      "name": "SpeechBubble",
+      "path": "./src/stories/SpeechBubble.stories.tsx",
+      "import": "import { LiveExample, SpeechBubble } from '@juninmd/sonido';",
+      "stories": {
+        "assistente-speechbubble--exemplo": {
+          "id": "assistente-speechbubble--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

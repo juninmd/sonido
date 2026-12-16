@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header",
+  "type": "registry:block",
+  "title": "PageHeader",
+  "description": "Cabeçalho canônico de página (PageHero do mika): ícone, pílulas, título, ações e números.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/page-header-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Badge, Button, PageHeader, Stack, StatTile, Switch } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const [checked, setChecked] = useState(true);\n  return (\n    <Stack gap=\"lg\">\n    <PageHeader\n      icon={<Icon name=\"chart\" />}\n      title=\"Uso de modelos\"\n      titleAs=\"h1\"\n      pills={[\n        <Badge key={1} tone=\"success\" live>\n          Conectado\n        </Badge>,\n        <Badge key={2} tone=\"violet\">\n          3 provedores\n        </Badge>,\n      ]}\n      description=\"Quanto cada assistente consumiu hoje e quando a cota renova.\"\n      actions={[\n        <Switch key={1} checked={checked} onChange={setChecked} label=\"Alertas\" />,\n        <Button key={2} size=\"sm\" variant=\"secondary\">\n          Atualizar\n        </Button>,\n      ]}\n      aside={[\n        <StatTile key={1} label=\"Hoje\" value=\"R$ 4,20\" tone=\"accent\" />,\n        <StatTile key={2} label=\"Pedidos\" value=\"1.284\" />,\n      ]}\n      note=\"Os números vêm da API de cada provedor e atualizam a cada 5 minutos.\"\n    />\n    <PageHeader\n      accent\n      icon={<Icon name=\"heart\" />}\n      title=\"Com a lavada do acento\"\n      description=\"O mesmo cabeçalho com o gradiente radial e o brilho do ícone na cor da página.\"\n    />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

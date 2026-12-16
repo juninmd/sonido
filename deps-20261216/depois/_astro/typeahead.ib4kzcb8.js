@@ -1,0 +1,1 @@
+function e(e,t,n,r,i=Date.now()){if(r.length!==1||r===` `)return-1;i-n.at>700&&(n.text=``),n.at=i,n.text+=r.toLowerCase();let a=n.text,o=a.length>1&&[...a].every(e=>e===a[0]),s=o?a[0]:a,c=a.length===1||o?t+1:Math.max(t,0),l=e.length;for(let t=0;t<l;t++){let n=(c+t)%l;if(e[n].trim().toLowerCase().startsWith(s))return n}return-1}export{e as t};

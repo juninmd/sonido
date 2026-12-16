@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "word-wheel",
+  "type": "registry:block",
+  "title": "WordWheel",
+  "description": "Roda de palavras: itens em três anéis que giram com inércia. Arraste para girar, setas para passar de",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/word-wheel-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Stack, Text, WordWheel, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [picked, setPicked] = useState(\"—\");\n  const items = [\n    [\"Eleições\", 98, \"danger\"], [\"Dólar\", 90, \"warning\"], [\"Copa\", 84, \"success\"], [\"IA\", 80, \"accent\"],\n    [\"Clima\", 70, \"info\"], [\"Bitcoin\", 66, \"gold\"], [\"Greve\", 60, \"neutral\"], [\"Cinema\", 52, \"violet\"],\n    [\"Rock in Rio\", 48, \"aqua\"], [\"Selic\", 44, \"gold\"], [\"Foguete\", 40, \"info\"], [\"Vacina\", 36, \"success\"],\n  ].map(([label, score, tone]) => ({ id: label, label, score, tone }));\n  return (\n    <Stack gap=\"md\" align=\"center\">\n      <WordWheel items={items} label=\"Termos em alta\" onActivate={(w) => setPicked(w.item.label)} />\n      <Text>Ativado: {picked}</Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

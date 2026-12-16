@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-commandpalette": {
+      "id": "navegação-commandpalette",
+      "name": "CommandPalette",
+      "path": "./src/stories/CommandPalette.stories.tsx",
+      "import": "import { CommandPalette, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-commandpalette--exemplo": {
+          "id": "navegação-commandpalette--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

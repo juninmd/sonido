@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-facetlist": {
+      "id": "dados-facetlist",
+      "name": "FacetList",
+      "path": "./src/stories/FacetList.stories.tsx",
+      "import": "import { FacetList, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-facetlist--exemplo": {
+          "id": "dados-facetlist--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

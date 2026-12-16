@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-tipspanel": {
+      "id": "feedback-tipspanel",
+      "name": "TipsPanel",
+      "path": "./src/stories/TipsPanel.stories.tsx",
+      "import": "import { LiveExample, TipsPanel } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-tipspanel--exemplo": {
+          "id": "feedback-tipspanel--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,448 @@
+{
+  "components": {
+    "feedback-datastate": {
+      "id": "feedback-datastate",
+      "path": "./src/stories/DataState.stories.tsx",
+      "name": "DataState",
+      "description": "Os quatro estados de uma região de dados (carregando, erro, vazio e pronto) com o mesmo desenho\nem todo o app. Envolva tabelas, listas e gráficos que dependem de rede.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DataState",
+        "exportName": "DataState",
+        "filePath": "src/index.ts",
+        "props": {
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra o esqueleto no lugar do conteúdo. Tem prioridade sobre `error` e `empty`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataStateProps",
+              "fileName": "src/components/DataState/DataState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataStateProps",
+                "fileName": "src/components/DataState/DataState.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Erro ao carregar. `true` usa o título padrão; um texto vira a descrição do erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataStateProps",
+              "fileName": "src/components/DataState/DataState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataStateProps",
+                "fileName": "src/components/DataState/DataState.tsx"
+              }
+            ]
+          },
+          "empty": {
+            "name": "empty",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Sem dados: mostra o estado vazio no lugar do conteúdo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataStateProps",
+              "fileName": "src/components/DataState/DataState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataStateProps",
+                "fileName": "src/components/DataState/DataState.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra o botão \"Tentar de novo\" no estado de erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataStateProps",
+              "fileName": "src/components/DataState/DataState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataStateProps",
+                "fileName": "src/components/DataState/DataState.tsx"
+              }
+            ]
+          },
+          "emptyTitle": {
+            "name": "emptyTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do estado vazio (padrão: mensagem do `SonidoProvider`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataStateProps",
+              "fileName": "src/components/DataState/DataState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataStateProps",
+                "fileName": "src/components/DataState/DataState.tsx"
+              }
+            ]
+          },
+          "emptyDescription": {
+            "name": "emptyDescription",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Explica o que fazer para sair do vazio.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataStateProps",
+              "fileName": "src/components/DataState/DataState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataStateProps",
+                "fileName": "src/components/DataState/DataState.tsx"
+              }
+            ]
+          },
+          "emptyAction": {
+            "name": "emptyAction",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ação do estado vazio, ex.: `<Button>Adicionar</Button>`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataStateProps",
+              "fileName": "src/components/DataState/DataState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataStateProps",
+                "fileName": "src/components/DataState/DataState.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ação extra: aparece junto de \"Tentar de novo\" no erro e, sem `emptyAction`, no vazio.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataStateProps",
+              "fileName": "src/components/DataState/DataState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataStateProps",
+                "fileName": "src/components/DataState/DataState.tsx"
+              }
+            ]
+          },
+          "emptyIcon": {
+            "name": "emptyIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ícone do estado vazio.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataStateProps",
+              "fileName": "src/components/DataState/DataState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataStateProps",
+                "fileName": "src/components/DataState/DataState.tsx"
+              }
+            ]
+          },
+          "skeletonRows": {
+            "name": "skeletonRows",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Linhas do esqueleto. Padrão 3.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "DataStateProps",
+              "fileName": "src/components/DataState/DataState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataStateProps",
+                "fileName": "src/components/DataState/DataState.tsx"
+              }
+            ]
+          },
+          "minHeight": {
+            "name": "minHeight",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Altura mínima reservada (evita o salto de layout quando os dados chegam), ex.: `\"240px\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataStateProps",
+              "fileName": "src/components/DataState/DataState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataStateProps",
+                "fileName": "src/components/DataState/DataState.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataStateProps",
+              "fileName": "src/components/DataState/DataState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataStateProps",
+                "fileName": "src/components/DataState/DataState.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataStateProps",
+              "fileName": "src/components/DataState/DataState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataStateProps",
+                "fileName": "src/components/DataState/DataState.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "loading": {
+          "name": "loading",
+          "description": "Mostra o esqueleto no lugar do conteúdo. Tem prioridade sobre `error` e `empty`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erro ao carregar. `true` usa o título padrão; um texto vira a descrição do erro.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "empty": {
+          "name": "empty",
+          "description": "Sem dados: mostra o estado vazio no lugar do conteúdo.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "Mostra o botão \"Tentar de novo\" no estado de erro.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "emptyTitle": {
+          "name": "emptyTitle",
+          "description": "Título do estado vazio (padrão: mensagem do `SonidoProvider`).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "emptyDescription": {
+          "name": "emptyDescription",
+          "description": "Explica o que fazer para sair do vazio.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "emptyAction": {
+          "name": "emptyAction",
+          "description": "Ação do estado vazio, ex.: `<Button>Adicionar</Button>`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "Ação extra: aparece junto de \"Tentar de novo\" no erro e, sem `emptyAction`, no vazio.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "emptyIcon": {
+          "name": "emptyIcon",
+          "description": "Ícone do estado vazio.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "skeletonRows": {
+          "name": "skeletonRows",
+          "description": "Linhas do esqueleto. Padrão 3.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "minHeight": {
+          "name": "minHeight",
+          "description": "Altura mínima reservada (evita o salto de layout quando os dados chegam), ex.: `\"240px\"`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "components": {
+    "widgets-hourlyforecast": {
+      "id": "widgets-hourlyforecast",
+      "path": "./src/stories/HourlyForecast.stories.tsx",
+      "name": "HourlyForecast",
+      "description": "Linha de previsão por hora com ícones animados. A primeira coluna fica destacada.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "HourlyForecast",
+        "exportName": "HourlyForecast",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "HourlyItem[]",
+              "element": {
+                "name": "HourlyItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HourlyForecastProps",
+              "fileName": "src/components/HourlyForecast/HourlyForecast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HourlyForecastProps",
+                "fileName": "src/components/HourlyForecast/HourlyForecast.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HourlyForecastProps",
+              "fileName": "src/components/HourlyForecast/HourlyForecast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HourlyForecastProps",
+                "fileName": "src/components/HourlyForecast/HourlyForecast.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HourlyForecastProps",
+              "fileName": "src/components/HourlyForecast/HourlyForecast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HourlyForecastProps",
+                "fileName": "src/components/HourlyForecast/HourlyForecast.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "HourlyItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "HourlyItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "HourlyItem[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "movimento-case3d": {
+      "id": "movimento-case3d",
+      "name": "Case3D",
+      "path": "./src/stories/Case3D.stories.tsx",
+      "import": "import { Case3D, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "movimento-case3d--exemplo": {
+          "id": "movimento-case3d--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

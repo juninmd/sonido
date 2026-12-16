@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ações-swiperow": {
+      "id": "ações-swiperow",
+      "name": "SwipeRow",
+      "path": "./src/stories/SwipeRow.stories.tsx",
+      "import": "import { LiveExample, SwipeRow } from '@juninmd/sonido';",
+      "stories": {
+        "ações-swiperow--exemplo": {
+          "id": "ações-swiperow--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

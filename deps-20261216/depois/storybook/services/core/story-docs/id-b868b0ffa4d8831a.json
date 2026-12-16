@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-datepicker": {
+      "id": "formulários-datepicker",
+      "name": "DatePicker",
+      "path": "./src/stories/DatePicker.stories.tsx",
+      "import": "import { DatePicker, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-datepicker--exemplo": {
+          "id": "formulários-datepicker--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

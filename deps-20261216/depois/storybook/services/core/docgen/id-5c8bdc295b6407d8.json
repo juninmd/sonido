@@ -1,0 +1,150 @@
+{
+  "components": {
+    "navegação-dropdownmenu": {
+      "id": "navegação-dropdownmenu",
+      "path": "./src/stories/DropdownMenu.stories.tsx",
+      "name": "DropdownMenu",
+      "description": "Menu suspenso (WAI-ARIA menu button): setas, Home/End, Esc devolve o foco ao gatilho,\nTab fecha, clique fora fecha. Itens de marcar e de rádio ficam abertos ao escolher.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DropdownMenu",
+        "exportName": "DropdownMenu",
+        "filePath": "src/index.ts",
+        "props": {
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Aberto (controlado).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownMenuProps",
+              "fileName": "src/components/DropdownMenu/DropdownMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownMenuProps",
+                "fileName": "src/components/DropdownMenu/DropdownMenu.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Aberto ao montar (não controlado).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownMenuProps",
+              "fileName": "src/components/DropdownMenu/DropdownMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownMenuProps",
+                "fileName": "src/components/DropdownMenu/DropdownMenu.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownMenuProps",
+              "fileName": "src/components/DropdownMenu/DropdownMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownMenuProps",
+                "fileName": "src/components/DropdownMenu/DropdownMenu.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownMenuProps",
+              "fileName": "src/components/DropdownMenu/DropdownMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownMenuProps",
+                "fileName": "src/components/DropdownMenu/DropdownMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "open": {
+          "name": "open",
+          "description": "Aberto (controlado).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Aberto ao montar (não controlado).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

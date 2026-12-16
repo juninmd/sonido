@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-glass",
+  "type": "registry:block",
+  "title": "LiquidGlass",
+  "description": "Vidro que curva o fundo nas bordas, como uma lente. A refração só existe no Chromium; nos outros",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/liquid-glass-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Button, LiquidGlass, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const rows = Array.from({ length: 9 }, (_, i) => \"Pedido #\" + (1040 + i) + \" · Café especial 250 g · pago via Pix\");\n  return (\n    <div style={{ position: \"relative\", overflow: \"hidden\" }}>\n      <Stack gap=\"sm\">\n        {rows.map((row, i) => (\n          <Stack key={row} direction=\"row\" gap=\"sm\" align=\"center\">\n            <span\n              style={{\n                width: 28,\n                height: 28,\n                borderRadius: 8,\n                background: i % 3 === 0 ? \"var(--sn-color-accent)\" : \"var(--sn-color-accent-2)\",\n              }}\n            />\n            <Text>{row}</Text>\n          </Stack>\n        ))}\n      </Stack>\n      <LiquidGlass style={{ position: \"absolute\", left: 16, right: 16, top: 90, padding: \"var(--sn-space-4)\" }}>\n        <Stack direction=\"row\" gap=\"sm\" justify=\"between\" align=\"center\" wrap>\n          <Text weight=\"strong\">9 pedidos hoje</Text>\n          <Button size=\"sm\">Exportar</Button>\n        </Stack>\n      </LiquidGlass>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

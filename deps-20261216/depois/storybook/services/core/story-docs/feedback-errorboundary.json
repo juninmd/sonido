@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-errorboundary": {
+      "id": "feedback-errorboundary",
+      "name": "ErrorBoundary",
+      "path": "./src/stories/ErrorBoundary.stories.tsx",
+      "import": "import { ErrorBoundary, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-errorboundary--exemplo": {
+          "id": "feedback-errorboundary--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

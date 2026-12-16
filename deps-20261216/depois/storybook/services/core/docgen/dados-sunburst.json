@@ -1,0 +1,392 @@
+{
+  "components": {
+    "dados-sunburst": {
+      "id": "dados-sunburst",
+      "path": "./src/stories/Sunburst.stories.tsx",
+      "name": "Sunburst",
+      "description": "Anéis hierárquicos (faxina): clique num anel para entrar e no centro para voltar.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Sunburst",
+        "exportName": "Sunburst",
+        "filePath": "src/index.ts",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "TreeNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SunburstProps",
+              "fileName": "src/components/Sunburst/Sunburst.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SunburstProps",
+                "fileName": "src/components/Sunburst/Sunburst.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível do gráfico.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SunburstProps",
+              "fileName": "src/components/Sunburst/Sunburst.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SunburstProps",
+                "fileName": "src/components/Sunburst/Sunburst.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Diâmetro máximo em px.",
+            "defaultValue": {
+              "value": "320"
+            },
+            "parent": {
+              "name": "SunburstProps",
+              "fileName": "src/components/Sunburst/Sunburst.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SunburstProps",
+                "fileName": "src/components/Sunburst/Sunburst.tsx"
+              }
+            ]
+          },
+          "depth": {
+            "name": "depth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Quantos anéis desenhar abaixo do nó aberto.",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "SunburstProps",
+              "fileName": "src/components/Sunburst/Sunburst.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SunburstProps",
+                "fileName": "src/components/Sunburst/Sunburst.tsx"
+              }
+            ]
+          },
+          "formatValue": {
+            "name": "formatValue",
+            "required": false,
+            "type": {
+              "name": "(value: number) => string"
+            },
+            "description": "Formata o valor do centro e das dicas (padrão: bytes).",
+            "defaultValue": {
+              "value": "formatBytes"
+            },
+            "parent": {
+              "name": "SunburstProps",
+              "fileName": "src/components/Sunburst/Sunburst.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SunburstProps",
+                "fileName": "src/components/Sunburst/Sunburst.tsx"
+              }
+            ]
+          },
+          "onOpen": {
+            "name": "onOpen",
+            "required": false,
+            "type": {
+              "name": "(node: TreeNode) => void"
+            },
+            "description": "Chamado ao entrar num anel.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SunburstProps",
+              "fileName": "src/components/Sunburst/Sunburst.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SunburstProps",
+                "fileName": "src/components/Sunburst/Sunburst.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Carregando: mostra o esqueleto no lugar do conteúdo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SunburstProps",
+              "fileName": "src/components/Sunburst/Sunburst.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SunburstProps",
+                "fileName": "src/components/Sunburst/Sunburst.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Erro ao carregar: `true` ou o texto do erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SunburstProps",
+              "fileName": "src/components/Sunburst/Sunburst.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SunburstProps",
+                "fileName": "src/components/Sunburst/Sunburst.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra \"Tentar de novo\" no estado de erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SunburstProps",
+              "fileName": "src/components/Sunburst/Sunburst.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SunburstProps",
+                "fileName": "src/components/Sunburst/Sunburst.tsx"
+              }
+            ]
+          },
+          "emptyTitle": {
+            "name": "emptyTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do estado vazio (sem dados).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SunburstProps",
+              "fileName": "src/components/Sunburst/Sunburst.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SunburstProps",
+                "fileName": "src/components/Sunburst/Sunburst.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SunburstProps",
+              "fileName": "src/components/Sunburst/Sunburst.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SunburstProps",
+                "fileName": "src/components/Sunburst/Sunburst.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "TreeNode"
+          },
+          "table": {
+            "type": {
+              "summary": "TreeNode"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível do gráfico.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Diâmetro máximo em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "320"
+            }
+          }
+        },
+        "depth": {
+          "name": "depth",
+          "description": "Quantos anéis desenhar abaixo do nó aberto.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        },
+        "formatValue": {
+          "name": "formatValue",
+          "description": "Formata o valor do centro e das dicas (padrão: bytes).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => string"
+            },
+            "defaultValue": {
+              "summary": "formatBytes"
+            }
+          }
+        },
+        "onOpen": {
+          "name": "onOpen",
+          "description": "Chamado ao entrar num anel.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(node: TreeNode) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(node: TreeNode) => void"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Carregando: mostra o esqueleto no lugar do conteúdo.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erro ao carregar: `true` ou o texto do erro.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "Mostra \"Tentar de novo\" no estado de erro.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "emptyTitle": {
+          "name": "emptyTitle",
+          "description": "Título do estado vazio (sem dados).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,391 @@
+{
+  "components": {
+    "formulários-numberinput": {
+      "id": "formulários-numberinput",
+      "path": "./src/stories/NumberInput.stories.tsx",
+      "name": "NumberInput",
+      "description": "Campo numérico com − e + (spinbutton ARIA): setas, PageUp/PageDown e Home/End. Entende vírgula decimal.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "NumberInput",
+        "exportName": "NumberInput",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/NumberInput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/NumberInput/NumberInput.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number | null"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/NumberInput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/NumberInput/NumberInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: number | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/NumberInput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/NumberInput/NumberInput.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "Number.NEGATIVE_INFINITY"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/NumberInput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/NumberInput/NumberInput.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "Number.POSITIVE_INFINITY"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/NumberInput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/NumberInput/NumberInput.tsx"
+              }
+            ]
+          },
+          "step": {
+            "name": "step",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/NumberInput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/NumberInput/NumberInput.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "NumberFormatOptions"
+            },
+            "description": "Formato de exibição (ex.: `{ style: \"currency\", currency: \"BRL\" }`). Usa o locale do provider.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/NumberInput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/NumberInput/NumberInput.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/NumberInput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/NumberInput/NumberInput.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/NumberInput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/NumberInput/NumberInput.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/NumberInput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/NumberInput/NumberInput.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/NumberInput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/NumberInput/NumberInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "number | null"
+          },
+          "table": {
+            "type": {
+              "summary": "number | null"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: number | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number | null) => void"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "Number.NEGATIVE_INFINITY"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "Number.POSITIVE_INFINITY"
+            }
+          }
+        },
+        "step": {
+          "name": "step",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "Formato de exibição (ex.: `{ style: \"currency\", currency: \"BRL\" }`). Usa o locale do provider.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "NumberFormatOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "NumberFormatOptions"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

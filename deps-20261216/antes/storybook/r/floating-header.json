@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "floating-header",
+  "type": "registry:block",
+  "title": "FloatingHeader",
+  "description": "Cabeçalho em pílula de vidro que flutua sobre o conteúdo. Usa container query:",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/floating-header-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Button, FloatingHeader, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <FloatingHeader\n      brand={<Text weight=\"strong\">Sonido</Text>}\n      brandHref=\"#\"\n      links={[\n        { label: \"Componentes\", href: \"#\", current: true },\n        { label: \"Blocos\", href: \"#\" },\n        { label: \"Temas\", href: \"#\" },\n      ]}\n      actions={<Button size=\"sm\" variant=\"primary\">Instalar</Button>}\n      menuExtra={<Button size=\"sm\" variant=\"primary\">Instalar</Button>}\n    />\n  );\n}\n"
+    }
+  ]
+}

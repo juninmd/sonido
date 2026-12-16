@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-signaturepad": {
+      "id": "formulários-signaturepad",
+      "name": "SignaturePad",
+      "path": "./src/stories/SignaturePad.stories.tsx",
+      "import": "import { LiveExample, SignaturePad } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-signaturepad--exemplo": {
+          "id": "formulários-signaturepad--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

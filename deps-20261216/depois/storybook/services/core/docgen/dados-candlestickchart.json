@@ -1,0 +1,297 @@
+{
+  "components": {
+    "dados-candlestickchart": {
+      "id": "dados-candlestickchart",
+      "path": "./src/stories/CandlestickChart.stories.tsx",
+      "name": "CandlestickChart",
+      "description": "Abertura, máxima, mínima e fechamento por período. Alta é vazada e baixa é cheia,\nentão a direção não depende de distinguir verde de vermelho.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CandlestickChart",
+        "exportName": "CandlestickChart",
+        "filePath": "src/index.ts",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "Candle[]",
+              "element": {
+                "name": "Candle"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CandlestickChartProps",
+              "fileName": "src/components/CandlestickChart/CandlestickChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CandlestickChartProps",
+                "fileName": "src/components/CandlestickChart/CandlestickChart.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título acessível; também é a legenda da tabela oculta.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CandlestickChartProps",
+              "fileName": "src/components/CandlestickChart/CandlestickChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CandlestickChartProps",
+                "fileName": "src/components/CandlestickChart/CandlestickChart.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "(n: number) => string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "String"
+            },
+            "parent": {
+              "name": "CandlestickChartProps",
+              "fileName": "src/components/CandlestickChart/CandlestickChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CandlestickChartProps",
+                "fileName": "src/components/CandlestickChart/CandlestickChart.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Altura da área de plotagem em px.",
+            "defaultValue": {
+              "value": "220"
+            },
+            "parent": {
+              "name": "CandlestickChartProps",
+              "fileName": "src/components/CandlestickChart/CandlestickChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CandlestickChartProps",
+                "fileName": "src/components/CandlestickChart/CandlestickChart.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CandlestickChartProps",
+              "fileName": "src/components/CandlestickChart/CandlestickChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CandlestickChartProps",
+                "fileName": "src/components/CandlestickChart/CandlestickChart.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CandlestickChartProps",
+              "fileName": "src/components/CandlestickChart/CandlestickChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CandlestickChartProps",
+                "fileName": "src/components/CandlestickChart/CandlestickChart.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CandlestickChartProps",
+              "fileName": "src/components/CandlestickChart/CandlestickChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CandlestickChartProps",
+                "fileName": "src/components/CandlestickChart/CandlestickChart.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CandlestickChartProps",
+              "fileName": "src/components/CandlestickChart/CandlestickChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CandlestickChartProps",
+                "fileName": "src/components/CandlestickChart/CandlestickChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "Candle[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Candle"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Candle[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Título acessível; também é a legenda da tabela oculta.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(n: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(n: number) => string"
+            },
+            "defaultValue": {
+              "summary": "String"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Altura da área de plotagem em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "220"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

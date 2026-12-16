@@ -1,0 +1,21 @@
+{
+  "components": {
+    "assistente-decisioninbox": {
+      "id": "assistente-decisioninbox",
+      "name": "DecisionInbox",
+      "path": "./src/stories/DecisionInbox.stories.tsx",
+      "import": "import { DecisionInbox, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "assistente-decisioninbox--exemplo": {
+          "id": "assistente-decisioninbox--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

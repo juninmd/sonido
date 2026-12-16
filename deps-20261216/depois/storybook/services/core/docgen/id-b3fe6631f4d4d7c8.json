@@ -1,0 +1,273 @@
+{
+  "components": {
+    "formulários-markdowneditor": {
+      "id": "formulários-markdowneditor",
+      "path": "./src/stories/MarkdownEditor.stories.tsx",
+      "name": "MarkdownEditor",
+      "description": "Editor de texto com formatação em Markdown: barra de ferramentas, atalhos Ctrl+B e Ctrl+I e prévia.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MarkdownEditor",
+        "exportName": "MarkdownEditor",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do campo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MarkdownEditorProps",
+              "fileName": "src/components/MarkdownEditor/MarkdownEditor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarkdownEditorProps",
+                "fileName": "src/components/MarkdownEditor/MarkdownEditor.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MarkdownEditorProps",
+              "fileName": "src/components/MarkdownEditor/MarkdownEditor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarkdownEditorProps",
+                "fileName": "src/components/MarkdownEditor/MarkdownEditor.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "MarkdownEditorProps",
+              "fileName": "src/components/MarkdownEditor/MarkdownEditor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarkdownEditorProps",
+                "fileName": "src/components/MarkdownEditor/MarkdownEditor.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MarkdownEditorProps",
+              "fileName": "src/components/MarkdownEditor/MarkdownEditor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarkdownEditorProps",
+                "fileName": "src/components/MarkdownEditor/MarkdownEditor.tsx"
+              }
+            ]
+          },
+          "rows": {
+            "name": "rows",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Linhas visíveis.",
+            "defaultValue": {
+              "value": "8"
+            },
+            "parent": {
+              "name": "MarkdownEditorProps",
+              "fileName": "src/components/MarkdownEditor/MarkdownEditor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarkdownEditorProps",
+                "fileName": "src/components/MarkdownEditor/MarkdownEditor.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MarkdownEditorProps",
+              "fileName": "src/components/MarkdownEditor/MarkdownEditor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarkdownEditorProps",
+                "fileName": "src/components/MarkdownEditor/MarkdownEditor.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "Markdown": {
+          "name": "Markdown",
+          "path": "./src/index.ts",
+          "description": "Mostra Markdown como elementos React: nada de HTML cru, então texto de terceiros não injeta script.",
+          "import": "import { Markdown } from '@juninmd/sonido';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "Markdown",
+            "exportName": "Markdown",
+            "filePath": "src/index.ts",
+            "props": {
+              "source": {
+                "name": "source",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Texto em Markdown (títulos, negrito, itálico, código, links, listas e citação).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MarkdownProps",
+                  "fileName": "src/components/MarkdownEditor/Markdown.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "MarkdownProps",
+                    "fileName": "src/components/MarkdownEditor/Markdown.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "source": {
+              "name": "source",
+              "description": "Texto em Markdown (títulos, negrito, itálico, código, links, listas e citação).",
+              "type": {
+                "required": true,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Nome do campo.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "Linhas visíveis.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "8"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "movimento-splitflap": {
+      "id": "movimento-splitflap",
+      "name": "SplitFlap",
+      "path": "./src/stories/SplitFlap.stories.tsx",
+      "import": "import { LiveExample, SplitFlap } from '@juninmd/sonido';",
+      "stories": {
+        "movimento-splitflap--exemplo": {
+          "id": "movimento-splitflap--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

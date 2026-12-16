@@ -1,0 +1,21 @@
+{
+  "components": {
+    "widgets-timercard": {
+      "id": "widgets-timercard",
+      "name": "TimerCard",
+      "path": "./src/stories/TimerCard.stories.tsx",
+      "import": "import { LiveExample, TimerCard } from '@juninmd/sonido';",
+      "stories": {
+        "widgets-timercard--exemplo": {
+          "id": "widgets-timercard--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

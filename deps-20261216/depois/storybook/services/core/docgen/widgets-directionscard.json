@@ -1,0 +1,325 @@
+{
+  "components": {
+    "widgets-directionscard": {
+      "id": "widgets-directionscard",
+      "path": "./src/stories/DirectionsCard.stories.tsx",
+      "name": "DirectionsCard",
+      "description": "Navegação passo a passo: seta da manobra, distância, rua e chegada.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DirectionsCard",
+        "exportName": "DirectionsCard",
+        "filePath": "src/index.ts",
+        "props": {
+          "maneuver": {
+            "name": "maneuver",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"straight\" | \"left\" | \"right\" | \"slight-left\" | \"slight-right\" | \"uturn\"",
+              "value": [
+                {
+                  "value": "\"straight\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"slight-left\""
+                },
+                {
+                  "value": "\"slight-right\""
+                },
+                {
+                  "value": "\"uturn\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DirectionsCardProps",
+              "fileName": "src/components/ActivityCard/DirectionsCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DirectionsCardProps",
+                "fileName": "src/components/ActivityCard/DirectionsCard.tsx"
+              }
+            ]
+          },
+          "distance": {
+            "name": "distance",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Distância até a manobra, ex.: \"312 m\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "DirectionsCardProps",
+              "fileName": "src/components/ActivityCard/DirectionsCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DirectionsCardProps",
+                "fileName": "src/components/ActivityCard/DirectionsCard.tsx"
+              }
+            ]
+          },
+          "street": {
+            "name": "street",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DirectionsCardProps",
+              "fileName": "src/components/ActivityCard/DirectionsCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DirectionsCardProps",
+                "fileName": "src/components/ActivityCard/DirectionsCard.tsx"
+              }
+            ]
+          },
+          "arrival": {
+            "name": "arrival",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Hora de chegada, ex.: \"12:08\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "DirectionsCardProps",
+              "fileName": "src/components/ActivityCard/DirectionsCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DirectionsCardProps",
+                "fileName": "src/components/ActivityCard/DirectionsCard.tsx"
+              }
+            ]
+          },
+          "remaining": {
+            "name": "remaining",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ex.: \"6 min\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "DirectionsCardProps",
+              "fileName": "src/components/ActivityCard/DirectionsCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DirectionsCardProps",
+                "fileName": "src/components/ActivityCard/DirectionsCard.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"violet\""
+                },
+                {
+                  "value": "\"aqua\""
+                },
+                {
+                  "value": "\"gold\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"aqua\""
+            },
+            "parent": {
+              "name": "DirectionsCardProps",
+              "fileName": "src/components/ActivityCard/DirectionsCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DirectionsCardProps",
+                "fileName": "src/components/ActivityCard/DirectionsCard.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DirectionsCardProps",
+              "fileName": "src/components/ActivityCard/DirectionsCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DirectionsCardProps",
+                "fileName": "src/components/ActivityCard/DirectionsCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "maneuver": {
+          "name": "maneuver",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"straight\" | \"left\" | \"right\" | \"slight-left\" | \"slight-right\" | \"uturn\"",
+            "name": "enum",
+            "value": [
+              "straight",
+              "left",
+              "right",
+              "slight-left",
+              "slight-right",
+              "uturn"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"straight\" | \"left\" | \"right\" | \"slight-left\" | \"slight-right\" | \"uturn\""
+            }
+          }
+        },
+        "distance": {
+          "name": "distance",
+          "description": "Distância até a manobra, ex.: \"312 m\".",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "street": {
+          "name": "street",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "arrival": {
+          "name": "arrival",
+          "description": "Hora de chegada, ex.: \"12:08\".",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "remaining": {
+          "name": "remaining",
+          "description": "Ex.: \"6 min\".",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "accent",
+              "violet",
+              "aqua",
+              "gold",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            },
+            "defaultValue": {
+              "summary": "\"aqua\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-tabs": {
+      "id": "navegação-tabs",
+      "name": "Tabs",
+      "path": "./src/stories/Tabs.stories.tsx",
+      "import": "import { LiveExample, Tabs } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-tabs--exemplo": {
+          "id": "navegação-tabs--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "type": "registry:block",
+  "title": "Accordion",
+  "description": "Seções expansíveis com altura animada (grid 0fr → 1fr).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/accordion-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Accordion, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [last, setLast] = useState(\"a aberta\");\n  return (\n    <Stack>\n    <Accordion\n      defaultOpen={[\"a\"]}\n      onToggle={(key, open) => {\n        setLast(key + (open ? \" aberta\" : \" fechada\"));\n      }}\n      items={[\n        {\n          key: \"a\",\n          title: \"Como sincronizo a Steam?\",\n          content: \"Em Ajustes, conecte sua conta e escolha as bibliotecas.\",\n        },\n        {\n          key: \"b\",\n          title: \"Posso usar offline?\",\n          content: \"Sim. A biblioteca fica em cache e sincroniza ao voltar.\",\n        },\n        {\n          key: \"c\",\n          title: \"Quais temas existem?\",\n          content:\n            \"Oito: Grafite, Alvorada, Hueco Mundo, Canto, Orvalho, Drácula, Glass e Aurora.\",\n        },\n      ]}\n    />\n    <span aria-live=\"polite\">Última: {last}</span>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

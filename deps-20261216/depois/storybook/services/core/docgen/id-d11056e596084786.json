@@ -1,0 +1,420 @@
+{
+  "components": {
+    "formulários-weekstrip": {
+      "id": "formulários-weekstrip",
+      "path": "./src/stories/WeekStrip.stories.tsx",
+      "name": "WeekStrip",
+      "description": "Faixa de dias para escolher um: dia da semana, número, selo de contagem e marca de hoje, com foco itinerante.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "WeekStrip",
+        "exportName": "WeekStrip",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string | null"
+            },
+            "description": "Dia escolhido (`AAAA-MM-DD`) ou `null`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WeekStripProps",
+              "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeekStripProps",
+                "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(day: string | null) => void"
+            },
+            "description": "Recebe o dia clicado; clicar no dia já escolhido envia `null` quando `deselectable`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WeekStripProps",
+              "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeekStripProps",
+                "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível do grupo, ex.: \"Próximos 7 dias\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "WeekStripProps",
+              "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeekStripProps",
+                "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+              }
+            ]
+          },
+          "start": {
+            "name": "start",
+            "required": false,
+            "type": {
+              "name": "string | Date | undefined"
+            },
+            "description": "Primeiro dia da faixa; padrão: hoje.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WeekStripProps",
+              "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeekStripProps",
+                "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+              }
+            ]
+          },
+          "days": {
+            "name": "days",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Quantidade de dias.",
+            "defaultValue": {
+              "value": "7"
+            },
+            "parent": {
+              "name": "WeekStripProps",
+              "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeekStripProps",
+                "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+              }
+            ]
+          },
+          "counts": {
+            "name": "counts",
+            "required": false,
+            "type": {
+              "name": "Record<string, number>"
+            },
+            "description": "Contagem por dia (`AAAA-MM-DD` → n); maior que zero vira selo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WeekStripProps",
+              "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeekStripProps",
+                "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+              }
+            ]
+          },
+          "deselectable": {
+            "name": "deselectable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Clicar no dia escolhido desfaz a escolha.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "WeekStripProps",
+              "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeekStripProps",
+                "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+              }
+            ]
+          },
+          "today": {
+            "name": "today",
+            "required": false,
+            "type": {
+              "name": "string | Date | undefined"
+            },
+            "description": "\"Hoje\" de referência (testes, SSR, fuso do servidor).",
+            "defaultValue": null,
+            "parent": {
+              "name": "WeekStripProps",
+              "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeekStripProps",
+                "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+              }
+            ]
+          },
+          "locale": {
+            "name": "locale",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WeekStripProps",
+              "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeekStripProps",
+                "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+              }
+            ]
+          },
+          "todayLabel": {
+            "name": "todayLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto no lugar do dia da semana de hoje.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WeekStripProps",
+              "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeekStripProps",
+                "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+              }
+            ]
+          },
+          "dayLabel": {
+            "name": "dayLabel",
+            "required": false,
+            "type": {
+              "name": "(day: WeekDay) => string"
+            },
+            "description": "Nome acessível de cada dia.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WeekStripProps",
+              "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeekStripProps",
+                "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WeekStripProps",
+              "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeekStripProps",
+                "fileName": "src/components/WeekStrip/WeekStrip.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Dia escolhido (`AAAA-MM-DD`) ou `null`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Recebe o dia clicado; clicar no dia já escolhido envia `null` quando `deselectable`.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(day: string | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(day: string | null) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível do grupo, ex.: \"Próximos 7 dias\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "start": {
+          "name": "start",
+          "description": "Primeiro dia da faixa; padrão: hoje.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | Date | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | Date | undefined"
+            }
+          }
+        },
+        "days": {
+          "name": "days",
+          "description": "Quantidade de dias.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "7"
+            }
+          }
+        },
+        "counts": {
+          "name": "counts",
+          "description": "Contagem por dia (`AAAA-MM-DD` → n); maior que zero vira selo.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Record<string, number>"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, number>"
+            }
+          }
+        },
+        "deselectable": {
+          "name": "deselectable",
+          "description": "Clicar no dia escolhido desfaz a escolha.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "today": {
+          "name": "today",
+          "description": "\"Hoje\" de referência (testes, SSR, fuso do servidor).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | Date | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | Date | undefined"
+            }
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "todayLabel": {
+          "name": "todayLabel",
+          "description": "Texto no lugar do dia da semana de hoje.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "dayLabel": {
+          "name": "dayLabel",
+          "description": "Nome acessível de cada dia.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(day: WeekDay) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(day: WeekDay) => string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

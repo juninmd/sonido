@@ -1,0 +1,21 @@
+{
+  "components": {
+    "widgets-directionscard": {
+      "id": "widgets-directionscard",
+      "name": "DirectionsCard",
+      "path": "./src/stories/DirectionsCard.stories.tsx",
+      "import": "import { DirectionsCard, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "widgets-directionscard--exemplo": {
+          "id": "widgets-directionscard--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

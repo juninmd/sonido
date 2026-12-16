@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-settingrow": {
+      "id": "formulários-settingrow",
+      "name": "SettingRow",
+      "path": "./src/stories/SettingRow.stories.tsx",
+      "import": "import { LiveExample, SettingRow } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-settingrow--exemplo": {
+          "id": "formulários-settingrow--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

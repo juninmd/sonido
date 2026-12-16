@@ -1,0 +1,21 @@
+{
+  "components": {
+    "widgets-logomarquee": {
+      "id": "widgets-logomarquee",
+      "name": "LogoMarquee",
+      "path": "./src/stories/LogoMarquee.stories.tsx",
+      "import": "import { LiveExample, LogoMarquee } from '@juninmd/sonido';",
+      "stories": {
+        "widgets-logomarquee--exemplo": {
+          "id": "widgets-logomarquee--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

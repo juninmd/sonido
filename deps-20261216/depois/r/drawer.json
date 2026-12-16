@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer",
+  "type": "registry:block",
+  "title": "Drawer",
+  "description": "Gaveta que sobe da base da tela, com alça e pontos de parada (`snapPoints`).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/drawer-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, Drawer, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [snap, setSnap] = useState(0);\n  return (\n    <Drawer snapPoints={[0.5, 0.92]} onSnapChange={setSnap}>\n      <Drawer.Trigger asChild>\n        <Button variant=\"secondary\">Opções da faixa</Button>\n      </Drawer.Trigger>\n      <Drawer.Content>\n        <Drawer.Handle />\n        <Drawer.Header>\n          <Drawer.Title>Brasa lenta</Drawer.Title>\n          <Drawer.Description>Coral & Violeta · parada {snap + 1} de 2</Drawer.Description>\n        </Drawer.Header>\n        <Drawer.Body>\n          {[\"Adicionar à playlist\", \"Compartilhar\", \"Curtir\", \"Baixar\", \"Ver artista\", \"Timer de sono\"].map((t) => (\n            <p key={t}>{t}</p>\n          ))}\n        </Drawer.Body>\n        <Drawer.Footer>\n          <Drawer.Close asChild>\n            <Button variant=\"ghost\">Fechar</Button>\n          </Drawer.Close>\n        </Drawer.Footer>\n      </Drawer.Content>\n    </Drawer>\n  );\n}\n"
+    }
+  ]
+}

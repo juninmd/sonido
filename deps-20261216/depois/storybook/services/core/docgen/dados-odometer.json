@@ -1,0 +1,116 @@
+{
+  "components": {
+    "dados-odometer": {
+      "id": "dados-odometer",
+      "path": "./src/stories/Odometer.stories.tsx",
+      "name": "Odometer",
+      "description": "Odômetro do eleicoes-radar: cada dígito é uma coluna 0–9 que rola até o valor novo.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Odometer",
+        "exportName": "Odometer",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OdometerProps",
+              "fileName": "src/components/Odometer/Odometer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OdometerProps",
+                "fileName": "src/components/Odometer/Odometer.tsx"
+              }
+            ]
+          },
+          "locale": {
+            "name": "locale",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Formatação com separador de milhar. Padrão: o locale do `SonidoProvider`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OdometerProps",
+              "fileName": "src/components/Odometer/Odometer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OdometerProps",
+                "fileName": "src/components/Odometer/Odometer.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OdometerProps",
+              "fileName": "src/components/Odometer/Odometer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OdometerProps",
+                "fileName": "src/components/Odometer/Odometer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "Formatação com separador de milhar. Padrão: o locale do `SonidoProvider`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

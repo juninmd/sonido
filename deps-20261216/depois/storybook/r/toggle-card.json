@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-card",
+  "type": "registry:block",
+  "title": "ToggleCard",
+  "description": "Cartão que liga/desliga um recurso inteiro (FeatureCard do mika): `aria-pressed`, ícone tinge e o check desenha.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/toggle-card-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Bento, ToggleCard } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const [checked, setChecked] = useState(true);\n  const [checked2, setChecked2] = useState(false);\n  const [checked3, setChecked3] = useState(false);\n  return (\n    <Bento minItem={240}>\n      <ToggleCard\n        title=\"Voz\"\n        description=\"Responde falando com a voz escolhida.\"\n        icon={<Icon name=\"play\" />}\n        checked={checked}\n        onChange={setChecked}\n        detail=\"tts: pt-BR-Francisca\"\n      />\n      <ToggleCard\n        title=\"Visão\"\n        description=\"Vê a tela quando você pede ajuda.\"\n        icon={<Icon name=\"search\" />}\n        checked={checked2}\n        onChange={setChecked2}\n      />\n      <ToggleCard\n        title=\"Lembretes\"\n        description=\"Avisa da agenda 10 min antes.\"\n        icon={<Icon name=\"star\" />}\n        checked={checked3}\n        onChange={setChecked3}\n      />\n    </Bento>\n  );\n}\n"
+    }
+  ]
+}

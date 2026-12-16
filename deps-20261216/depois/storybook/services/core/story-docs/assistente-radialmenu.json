@@ -1,0 +1,21 @@
+{
+  "components": {
+    "assistente-radialmenu": {
+      "id": "assistente-radialmenu",
+      "name": "RadialMenu",
+      "path": "./src/stories/RadialMenu.stories.tsx",
+      "import": "import { LiveExample, RadialMenu } from '@juninmd/sonido';",
+      "stories": {
+        "assistente-radialmenu--exemplo": {
+          "id": "assistente-radialmenu--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

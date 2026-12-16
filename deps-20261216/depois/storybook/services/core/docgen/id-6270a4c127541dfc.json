@@ -1,0 +1,258 @@
+{
+  "components": {
+    "superfícies-lightbox": {
+      "id": "superfícies-lightbox",
+      "path": "./src/stories/Lightbox.stories.tsx",
+      "name": "Lightbox",
+      "description": "Visualizador em tela cheia: ← → e deslize para navegar, Esc fecha só ele (não o diálogo por baixo).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Lightbox",
+        "exportName": "Lightbox",
+        "filePath": "src/index.ts",
+        "props": {
+          "images": {
+            "name": "images",
+            "required": true,
+            "type": {
+              "name": "LightboxImage[]",
+              "element": {
+                "name": "LightboxImage"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LightboxProps",
+              "fileName": "src/components/Lightbox/Lightbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LightboxProps",
+                "fileName": "src/components/Lightbox/Lightbox.tsx"
+              }
+            ]
+          },
+          "start": {
+            "name": "start",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Índice da imagem aberta primeiro.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "LightboxProps",
+              "fileName": "src/components/Lightbox/Lightbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LightboxProps",
+                "fileName": "src/components/Lightbox/Lightbox.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível do visualizador.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LightboxProps",
+              "fileName": "src/components/Lightbox/Lightbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LightboxProps",
+                "fileName": "src/components/Lightbox/Lightbox.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LightboxProps",
+              "fileName": "src/components/Lightbox/Lightbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LightboxProps",
+                "fileName": "src/components/Lightbox/Lightbox.tsx"
+              }
+            ]
+          },
+          "previousLabel": {
+            "name": "previousLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto dos botões de navegação.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LightboxProps",
+              "fileName": "src/components/Lightbox/Lightbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LightboxProps",
+                "fileName": "src/components/Lightbox/Lightbox.tsx"
+              }
+            ]
+          },
+          "nextLabel": {
+            "name": "nextLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LightboxProps",
+              "fileName": "src/components/Lightbox/Lightbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LightboxProps",
+                "fileName": "src/components/Lightbox/Lightbox.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LightboxProps",
+              "fileName": "src/components/Lightbox/Lightbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LightboxProps",
+                "fileName": "src/components/Lightbox/Lightbox.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "images": {
+          "name": "images",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "LightboxImage[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "LightboxImage"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "LightboxImage[]"
+            }
+          }
+        },
+        "start": {
+          "name": "start",
+          "description": "Índice da imagem aberta primeiro.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível do visualizador.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "previousLabel": {
+          "name": "previousLabel",
+          "description": "Texto dos botões de navegação.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "nextLabel": {
+          "name": "nextLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "components": {
+    "widgets-weathericon": {
+      "id": "widgets-weathericon",
+      "path": "./src/stories/WeatherIcon.stories.tsx",
+      "name": "WeatherIcon",
+      "description": "Condição do tempo como uma pequena cena animada (canto-widget). `night` troca o sol pela lua.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "WeatherIcon",
+        "exportName": "WeatherIcon",
+        "filePath": "src/index.ts",
+        "props": {
+          "condition": {
+            "name": "condition",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"clear\" | \"cloudy\" | \"fog\" | \"drizzle\" | \"rain\" | \"storm\" | \"snow\"",
+              "value": [
+                {
+                  "value": "\"clear\""
+                },
+                {
+                  "value": "\"cloudy\""
+                },
+                {
+                  "value": "\"fog\""
+                },
+                {
+                  "value": "\"drizzle\""
+                },
+                {
+                  "value": "\"rain\""
+                },
+                {
+                  "value": "\"storm\""
+                },
+                {
+                  "value": "\"snow\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WeatherIconProps",
+              "fileName": "src/components/WeatherIcon/WeatherIcon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeatherIconProps",
+                "fileName": "src/components/WeatherIcon/WeatherIcon.tsx"
+              }
+            ]
+          },
+          "night": {
+            "name": "night",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "WeatherIconProps",
+              "fileName": "src/components/WeatherIcon/WeatherIcon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeatherIconProps",
+                "fileName": "src/components/WeatherIcon/WeatherIcon.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "32"
+            },
+            "parent": {
+              "name": "WeatherIconProps",
+              "fileName": "src/components/WeatherIcon/WeatherIcon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeatherIconProps",
+                "fileName": "src/components/WeatherIcon/WeatherIcon.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo para leitores de tela; sem ele o ícone é decorativo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WeatherIconProps",
+              "fileName": "src/components/WeatherIcon/WeatherIcon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeatherIconProps",
+                "fileName": "src/components/WeatherIcon/WeatherIcon.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WeatherIconProps",
+              "fileName": "src/components/WeatherIcon/WeatherIcon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeatherIconProps",
+                "fileName": "src/components/WeatherIcon/WeatherIcon.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "condition": {
+          "name": "condition",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"clear\" | \"cloudy\" | \"fog\" | \"drizzle\" | \"rain\" | \"storm\" | \"snow\"",
+            "name": "enum",
+            "value": [
+              "clear",
+              "cloudy",
+              "fog",
+              "drizzle",
+              "rain",
+              "storm",
+              "snow"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"clear\" | \"cloudy\" | \"fog\" | \"drizzle\" | \"rain\" | \"storm\" | \"snow\""
+            }
+          }
+        },
+        "night": {
+          "name": "night",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "32"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Rótulo para leitores de tela; sem ele o ícone é decorativo.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

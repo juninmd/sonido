@@ -1,0 +1,1 @@
+@layer sonido.components{.sn-magnetic{transition:translate var(--sn-dur-slow) var(--sn-ease);display:inline-block}}

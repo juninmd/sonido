@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-gauge": {
+      "id": "dados-gauge",
+      "name": "Gauge",
+      "path": "./src/stories/Gauge.stories.tsx",
+      "import": "import { Gauge, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-gauge--exemplo": {
+          "id": "dados-gauge--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

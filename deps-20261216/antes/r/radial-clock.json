@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radial-clock",
+  "type": "registry:block",
+  "title": "RadialClock",
+  "description": "Relógio de 24 h (franca-segura): fatia por hora com raio pela raiz da área, pico de 3 h em vermelho, setas navegam.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/radial-clock-demo.tsx",
+      "type": "registry:component",
+      "content": "import { RadialClock } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst hist = [\n  3, 2, 1, 1, 0, 1, 2, 4, 6, 5, 4, 4, 5, 6, 5, 6, 8, 10, 14, 16, 15, 12, 8, 5,\n];\nexport default function Demo() {\n  return (\n    <RadialClock\n      hist={hist}\n      label=\"Ocorrências por hora\"\n      caption=\"Passe o mouse ou use as setas.\"\n    />\n  );\n}\n"
+    }
+  ]
+}

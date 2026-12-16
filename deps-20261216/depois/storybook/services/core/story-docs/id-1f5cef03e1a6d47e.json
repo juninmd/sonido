@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-pagination": {
+      "id": "navegação-pagination",
+      "name": "Pagination",
+      "path": "./src/stories/Pagination.stories.tsx",
+      "import": "import { LiveExample, Pagination } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-pagination--exemplo": {
+          "id": "navegação-pagination--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

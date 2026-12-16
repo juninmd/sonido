@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-saveindicator": {
+      "id": "feedback-saveindicator",
+      "name": "SaveIndicator",
+      "path": "./src/stories/SaveIndicator.stories.tsx",
+      "import": "import { LiveExample, SaveIndicator } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-saveindicator--exemplo": {
+          "id": "feedback-saveindicator--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

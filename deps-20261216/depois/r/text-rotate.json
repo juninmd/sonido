@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-rotate",
+  "type": "registry:block",
+  "title": "TextRotate",
+  "description": "Alterna palavras no meio de uma frase sem mexer no layout (reserva a largura da maior).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/text-rotate-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Stack, Text, TextRotate } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack gap=\"md\">\n      <Text size=\"lg\">\n        Painéis para <TextRotate words={[\"lojas\", \"clínicas\", \"escolas\"]} />\n      </Text>\n      <Text size=\"lg\">\n        Pergunte sobre <TextRotate effect=\"type\" words={[\"estoque\", \"vendas do mês\", \"clientes\"]} />\n      </Text>\n      <Text size=\"lg\">\n        Status: <TextRotate effect=\"scramble\" words={[\"compilando\", \"testando\", \"publicando\"]} />\n      </Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "components": {
+    "mídia-audioclipplayer": {
+      "id": "mídia-audioclipplayer",
+      "path": "./src/stories/AudioClipPlayer.stories.tsx",
+      "name": "AudioClipPlayer",
+      "description": "Player de um trecho curto (SentenceAudioPlayer do pobre-lingo): áudio nativo com controles e\num botão que alterna a velocidade de reprodução.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AudioClipPlayer",
+        "exportName": "AudioClipPlayer",
+        "filePath": "src/index.ts",
+        "props": {
+          "src": {
+            "name": "src",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AudioClipPlayerProps",
+              "fileName": "src/components/AudioClipPlayer/AudioClipPlayer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AudioClipPlayerProps",
+                "fileName": "src/components/AudioClipPlayer/AudioClipPlayer.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível do áudio (ex.: \"Frase em inglês: ...\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "AudioClipPlayerProps",
+              "fileName": "src/components/AudioClipPlayer/AudioClipPlayer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AudioClipPlayerProps",
+                "fileName": "src/components/AudioClipPlayer/AudioClipPlayer.tsx"
+              }
+            ]
+          },
+          "rates": {
+            "name": "rates",
+            "required": false,
+            "type": {
+              "name": "number[]",
+              "element": {
+                "name": "number"
+              }
+            },
+            "description": "Velocidades em ciclo. Padrão `[1, 0.75]`.",
+            "defaultValue": {
+              "value": "[1, 0.75]"
+            },
+            "parent": {
+              "name": "AudioClipPlayerProps",
+              "fileName": "src/components/AudioClipPlayer/AudioClipPlayer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AudioClipPlayerProps",
+                "fileName": "src/components/AudioClipPlayer/AudioClipPlayer.tsx"
+              }
+            ]
+          },
+          "attribution": {
+            "name": "attribution",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Fonte ou licença do trecho, exibida abaixo do player.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AudioClipPlayerProps",
+              "fileName": "src/components/AudioClipPlayer/AudioClipPlayer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AudioClipPlayerProps",
+                "fileName": "src/components/AudioClipPlayer/AudioClipPlayer.tsx"
+              }
+            ]
+          },
+          "onRateChange": {
+            "name": "onRateChange",
+            "required": false,
+            "type": {
+              "name": "(rate: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AudioClipPlayerProps",
+              "fileName": "src/components/AudioClipPlayer/AudioClipPlayer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AudioClipPlayerProps",
+                "fileName": "src/components/AudioClipPlayer/AudioClipPlayer.tsx"
+              }
+            ]
+          },
+          "onPlay": {
+            "name": "onPlay",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AudioClipPlayerProps",
+              "fileName": "src/components/AudioClipPlayer/AudioClipPlayer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AudioClipPlayerProps",
+                "fileName": "src/components/AudioClipPlayer/AudioClipPlayer.tsx"
+              }
+            ]
+          },
+          "onPause": {
+            "name": "onPause",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AudioClipPlayerProps",
+              "fileName": "src/components/AudioClipPlayer/AudioClipPlayer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AudioClipPlayerProps",
+                "fileName": "src/components/AudioClipPlayer/AudioClipPlayer.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AudioClipPlayerProps",
+              "fileName": "src/components/AudioClipPlayer/AudioClipPlayer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AudioClipPlayerProps",
+                "fileName": "src/components/AudioClipPlayer/AudioClipPlayer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "src": {
+          "name": "src",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível do áudio (ex.: \"Frase em inglês: ...\").",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "rates": {
+          "name": "rates",
+          "description": "Velocidades em ciclo. Padrão `[1, 0.75]`.",
+          "type": {
+            "required": false,
+            "raw": "number[]",
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "number[]"
+            },
+            "defaultValue": {
+              "summary": "[1, 0.75]"
+            }
+          }
+        },
+        "attribution": {
+          "name": "attribution",
+          "description": "Fonte ou licença do trecho, exibida abaixo do player.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onRateChange": {
+          "name": "onRateChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(rate: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(rate: number) => void"
+            }
+          }
+        },
+        "onPlay": {
+          "name": "onPlay",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onPause": {
+          "name": "onPause",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

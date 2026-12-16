@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search-field",
+  "type": "registry:block",
+  "title": "SearchField",
+  "description": "Campo de busca: Esc limpa, ↓ entrega o foco à lista, botão de limpar.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/search-field-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { SearchField } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [value, setValue] = useState(\"\");\n  return (\n    <div style={{ maxWidth: 420 }}>\n      <SearchField\n        value={value}\n        onChange={setValue}\n        label=\"Buscar na biblioteca\"\n        placeholder=\"Buscar jogos, filmes, palavras…\"\n        shortcutHint\n      />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

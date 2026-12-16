@@ -1,0 +1,245 @@
+{
+  "components": {
+    "feedback-toast": {
+      "id": "feedback-toast",
+      "path": "./src/stories/Toast.stories.tsx",
+      "name": "ToastProvider",
+      "description": "Coloque uma vez no topo do app. Os toasts se empilham (até `visibleToasts` à vista), abrem ao passar o mouse,\npausam o tempo enquanto a pilha está aberta e são anunciados por uma região `aria-live`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ToastProvider",
+        "exportName": "ToastProvider",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProviderProps",
+              "fileName": "src/components/Toast/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProviderProps",
+                "fileName": "src/components/Toast/Toast.tsx"
+              }
+            ]
+          },
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bottom-right\" | \"bottom-left\" | \"bottom-center\" | \"top-right\" | \"top-left\" | \"top-center\"",
+              "value": [
+                {
+                  "value": "\"bottom-right\""
+                },
+                {
+                  "value": "\"bottom-left\""
+                },
+                {
+                  "value": "\"bottom-center\""
+                },
+                {
+                  "value": "\"top-right\""
+                },
+                {
+                  "value": "\"top-left\""
+                },
+                {
+                  "value": "\"top-center\""
+                }
+              ]
+            },
+            "description": "Canto da tela.",
+            "defaultValue": {
+              "value": "\"bottom-right\""
+            },
+            "parent": {
+              "name": "ToastProviderProps",
+              "fileName": "src/components/Toast/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProviderProps",
+                "fileName": "src/components/Toast/Toast.tsx"
+              }
+            ]
+          },
+          "visibleToasts": {
+            "name": "visibleToasts",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Quantos ficam visíveis na pilha fechada.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "ToastProviderProps",
+              "fileName": "src/components/Toast/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProviderProps",
+                "fileName": "src/components/Toast/Toast.tsx"
+              }
+            ]
+          },
+          "expand": {
+            "name": "expand",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"hover\" | \"always\"",
+              "value": [
+                {
+                  "value": "\"hover\""
+                },
+                {
+                  "value": "\"always\""
+                }
+              ]
+            },
+            "description": "`hover` abre a pilha ao passar o mouse ou focar; `always` mostra todos lado a lado.",
+            "defaultValue": {
+              "value": "\"hover\""
+            },
+            "parent": {
+              "name": "ToastProviderProps",
+              "fileName": "src/components/Toast/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProviderProps",
+                "fileName": "src/components/Toast/Toast.tsx"
+              }
+            ]
+          },
+          "duration": {
+            "name": "duration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Duração padrão em ms.",
+            "defaultValue": {
+              "value": "4500"
+            },
+            "parent": {
+              "name": "ToastProviderProps",
+              "fileName": "src/components/Toast/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProviderProps",
+                "fileName": "src/components/Toast/Toast.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "Canto da tela.",
+          "type": {
+            "required": false,
+            "raw": "\"bottom-right\" | \"bottom-left\" | \"bottom-center\" | \"top-right\" | \"top-left\" | \"top-center\"",
+            "name": "enum",
+            "value": [
+              "bottom-right",
+              "bottom-left",
+              "bottom-center",
+              "top-right",
+              "top-left",
+              "top-center"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bottom-right\" | \"bottom-left\" | \"bottom-center\" | \"top-right\" | \"top-left\" | \"top-center\""
+            },
+            "defaultValue": {
+              "summary": "\"bottom-right\""
+            }
+          }
+        },
+        "visibleToasts": {
+          "name": "visibleToasts",
+          "description": "Quantos ficam visíveis na pilha fechada.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "expand": {
+          "name": "expand",
+          "description": "`hover` abre a pilha ao passar o mouse ou focar; `always` mostra todos lado a lado.",
+          "type": {
+            "required": false,
+            "raw": "\"hover\" | \"always\"",
+            "name": "enum",
+            "value": [
+              "hover",
+              "always"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"hover\" | \"always\""
+            },
+            "defaultValue": {
+              "summary": "\"hover\""
+            }
+          }
+        },
+        "duration": {
+          "name": "duration",
+          "description": "Duração padrão em ms.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "4500"
+            }
+          }
+        }
+      }
+    }
+  }
+}

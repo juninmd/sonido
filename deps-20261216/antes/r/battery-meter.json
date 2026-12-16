@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "battery-meter",
+  "type": "registry:block",
+  "title": "BatteryMeter",
+  "description": "Bateria com cor por nível: verde, âmbar abaixo de 50% e vermelho (piscando) abaixo de `low`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/battery-meter-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { ActivityCard, BatteryMeter, Slider, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [level, setLevel] = useState(0.2);\n  return (\n    <Stack gap=\"lg\" style={{ maxWidth: 380 }}>\n      <Stack direction=\"row\" gap=\"xl\">\n        <BatteryMeter level={level} />\n        <BatteryMeter level={0.64} charging />\n        <BatteryMeter level={0.9} showValue={false} />\n      </Stack>\n      <Slider\n        label=\"Nível\"\n        value={level}\n        onChange={setLevel}\n        min={0}\n        max={1}\n        step={0.01}\n        format={(v) => Math.round(v * 100) + \"%\"}\n      />\n      <ActivityCard\n        tone=\"danger\"\n        title=\"Bateria fraca\"\n        trailing={<BatteryMeter level={level} />}\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "components": {
+    "formulários-fileupload": {
+      "id": "formulários-fileupload",
+      "path": "./src/stories/FileUpload.stories.tsx",
+      "name": "FileUpload",
+      "description": "Área de soltar arquivos sobre um `<input type=\"file\">` nativo: teclado, leitor de tela e celular funcionam.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FileUpload",
+        "exportName": "FileUpload",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/components/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/components/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "files": {
+            "name": "files",
+            "required": true,
+            "type": {
+              "name": "File[]",
+              "element": {
+                "name": "File"
+              }
+            },
+            "description": "Arquivos escolhidos (controlado).",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/components/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/components/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(files: File[]) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/components/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/components/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "accept": {
+            "name": "accept",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Igual ao `accept` do input: \"image/*,.pdf\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/components/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/components/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "multiple": {
+            "name": "multiple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/components/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/components/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "maxSize": {
+            "name": "maxSize",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Tamanho máximo por arquivo, em bytes. Os maiores são recusados com aviso.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/components/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/components/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/components/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/components/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Erro de validação externo: marca `aria-invalid` e entra em `aria-describedby`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/components/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/components/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/components/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/components/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/components/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/components/FileUpload/FileUpload.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "files": {
+          "name": "files",
+          "description": "Arquivos escolhidos (controlado).",
+          "type": {
+            "required": true,
+            "raw": "File[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "File"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "File[]"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(files: File[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(files: File[]) => void"
+            }
+          }
+        },
+        "accept": {
+          "name": "accept",
+          "description": "Igual ao `accept` do input: \"image/*,.pdf\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "maxSize": {
+          "name": "maxSize",
+          "description": "Tamanho máximo por arquivo, em bytes. Os maiores são recusados com aviso.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erro de validação externo: marca `aria-invalid` e entra em `aria-describedby`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

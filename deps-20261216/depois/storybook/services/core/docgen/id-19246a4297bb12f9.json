@@ -1,0 +1,478 @@
+{
+  "components": {
+    "ações-sheet": {
+      "id": "ações-sheet",
+      "path": "./src/stories/Sheet.stories.tsx",
+      "name": "Sheet",
+      "description": "`Sheet` compatível com shadcn: painel lateral deslizante construído sobre `Dialog` (`variant=\"drawer\"`).\nPartes: `Sheet.Trigger`, `Content`, `Header`, `Title`, `Description`, `Footer`, `Close`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Sheet",
+        "exportName": "Sheet",
+        "filePath": "src/index.ts",
+        "props": {
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controlado. Omitido, o diálogo guarda o próprio estado (útil com `trigger`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Estado inicial no modo não controlado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Avisa toda abertura/fechamento, controlado ou não.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "trigger": {
+            "name": "trigger",
+            "required": false,
+            "type": {
+              "name": "(props: DialogTriggerProps) => ReactNode"
+            },
+            "description": "Renderiza o gatilho com o handler e os atributos ARIA prontos.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "portal": {
+            "name": "portal",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Monta o `<dialog>` em `document.body` (evita clipping por `overflow`/`transform`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do diálogo. Sem ele, o Dialog vira raiz das partes (`Dialog.Trigger`, `Dialog.Content`...).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Rodapé, normalmente botões.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"modal\" | \"drawer\"",
+              "value": [
+                {
+                  "value": "\"modal\""
+                },
+                {
+                  "value": "\"drawer\""
+                }
+              ]
+            },
+            "description": "`modal` centralizado ou `drawer` lateral (games-gallery).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "side": {
+            "name": "side",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"right\" | \"left\" | \"top\" | \"bottom\"",
+              "value": [
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                }
+              ]
+            },
+            "description": "Lado de onde o `drawer` entra (padrão `right`). Sem efeito em `modal`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "open": {
+          "name": "open",
+          "description": "Controlado. Omitido, o diálogo guarda o próprio estado (útil com `trigger`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Estado inicial no modo não controlado.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Avisa toda abertura/fechamento, controlado ou não.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "trigger": {
+          "name": "trigger",
+          "description": "Renderiza o gatilho com o handler e os atributos ARIA prontos.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(props: DialogTriggerProps) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(props: DialogTriggerProps) => ReactNode"
+            }
+          }
+        },
+        "portal": {
+          "name": "portal",
+          "description": "Monta o `<dialog>` em `document.body` (evita clipping por `overflow`/`transform`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Título do diálogo. Sem ele, o Dialog vira raiz das partes (`Dialog.Trigger`, `Dialog.Content`...).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "Rodapé, normalmente botões.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`modal` centralizado ou `drawer` lateral (games-gallery).",
+          "type": {
+            "required": false,
+            "raw": "\"modal\" | \"drawer\"",
+            "name": "enum",
+            "value": [
+              "modal",
+              "drawer"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"modal\" | \"drawer\""
+            }
+          }
+        },
+        "side": {
+          "name": "side",
+          "description": "Lado de onde o `drawer` entra (padrão `right`). Sem efeito em `modal`.",
+          "type": {
+            "required": false,
+            "raw": "\"right\" | \"left\" | \"top\" | \"bottom\"",
+            "name": "enum",
+            "value": [
+              "right",
+              "left",
+              "top",
+              "bottom"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"right\" | \"left\" | \"top\" | \"bottom\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

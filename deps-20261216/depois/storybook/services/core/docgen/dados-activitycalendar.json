@@ -1,0 +1,226 @@
+{
+  "components": {
+    "dados-activitycalendar": {
+      "id": "dados-activitycalendar",
+      "path": "./src/stories/ActivityCalendar.stories.tsx",
+      "name": "ActivityCalendar",
+      "description": "Um ano em dias (CalendarHeatmap do franca-segura): 53 semanas em colunas, sete dias em linhas.\nAs setas andam um dia, uma semana, e Home/End vão às pontas; cada célula tem valor e data no rótulo.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ActivityCalendar",
+        "exportName": "ActivityCalendar",
+        "filePath": "src/index.ts",
+        "props": {
+          "start": {
+            "name": "start",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Primeiro dia do período (`YYYY-MM-DD`). A grade começa no domingo daquela semana.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActivityCalendarProps",
+              "fileName": "src/components/ActivityCalendar/ActivityCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivityCalendarProps",
+                "fileName": "src/components/ActivityCalendar/ActivityCalendar.tsx"
+              }
+            ]
+          },
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "ActivityDay[]",
+              "element": {
+                "name": "ActivityDay"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActivityCalendarProps",
+              "fileName": "src/components/ActivityCalendar/ActivityCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivityCalendarProps",
+                "fileName": "src/components/ActivityCalendar/ActivityCalendar.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActivityCalendarProps",
+              "fileName": "src/components/ActivityCalendar/ActivityCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivityCalendarProps",
+                "fileName": "src/components/ActivityCalendar/ActivityCalendar.tsx"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": true,
+            "type": {
+              "name": "(date: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActivityCalendarProps",
+              "fileName": "src/components/ActivityCalendar/ActivityCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivityCalendarProps",
+                "fileName": "src/components/ActivityCalendar/ActivityCalendar.tsx"
+              }
+            ]
+          },
+          "weeks": {
+            "name": "weeks",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Colunas (semanas). Padrão 53, um ano.",
+            "defaultValue": {
+              "value": "53"
+            },
+            "parent": {
+              "name": "ActivityCalendarProps",
+              "fileName": "src/components/ActivityCalendar/ActivityCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivityCalendarProps",
+                "fileName": "src/components/ActivityCalendar/ActivityCalendar.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActivityCalendarProps",
+              "fileName": "src/components/ActivityCalendar/ActivityCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivityCalendarProps",
+                "fileName": "src/components/ActivityCalendar/ActivityCalendar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "start": {
+          "name": "start",
+          "description": "Primeiro dia do período (`YYYY-MM-DD`). A grade começa no domingo daquela semana.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "ActivityDay[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ActivityDay"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ActivityDay[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(date: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: string) => void"
+            }
+          }
+        },
+        "weeks": {
+          "name": "weeks",
+          "description": "Colunas (semanas). Padrão 53, um ano.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "53"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

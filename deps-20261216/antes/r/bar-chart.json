@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bar-chart",
+  "type": "registry:block",
+  "title": "BarChart",
+  "description": "Gráfico de barras só com CSS (nerd-watch): texto nítido, marcas focáveis e tabela para leitores de tela.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/bar-chart-demo.tsx",
+      "type": "registry:component",
+      "content": "import { BarChart, Grid } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst W = [\n  { label: \"Seg\", value: 2.5 },\n  { label: \"Ter\", value: 1.2 },\n  { label: \"Qua\", value: 3.8 },\n  { label: \"Qui\", value: 0.6 },\n  { label: \"Sex\", value: 4.4 },\n  { label: \"Sáb\", value: 6.1 },\n  { label: \"Dom\", value: 5.2 },\n];\nconst G = [\n  { label: \"RPG\", value: 132 },\n  { label: \"Aventura\", value: 87 },\n  { label: \"Plataforma\", value: 54 },\n  { label: \"Puzzle\", value: 21 },\n];\nexport default function Demo() {\n  return (\n    <Grid min=\"260px\" gap=\"xl\" align=\"end\">\n      <BarChart\n        label=\"Horas jogadas por dia\"\n        data={W}\n        height={150}\n        format={(n) => n.toFixed(1) + \"h\"}\n      />\n      <BarChart\n        label=\"Horas por gênero\"\n        orientation=\"bars\"\n        data={G}\n        format={(n) => n + \"h\"}\n      />\n    </Grid>\n  );\n}\n"
+    }
+  ]
+}

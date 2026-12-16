@@ -1,0 +1,343 @@
+{
+  "components": {
+    "superfícies-drawer": {
+      "id": "superfícies-drawer",
+      "path": "./src/stories/Drawer.stories.tsx",
+      "name": "Drawer",
+      "description": "Gaveta que sobe da base da tela, com alça e pontos de parada (`snapPoints`).\nPartes: `Drawer.Trigger`, `Content`, `Handle`, `Header`, `Title`, `Description`, `Body`, `Footer`, `Close`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Drawer",
+        "exportName": "Drawer",
+        "filePath": "src/index.ts",
+        "props": {
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "snapPoints": {
+            "name": "snapPoints",
+            "required": false,
+            "type": {
+              "name": "number[]",
+              "element": {
+                "name": "number"
+              }
+            },
+            "description": "Alturas de parada, em fração da tela (0 a 1), da menor para a maior. Arrastar para cima passa para a\npróxima; para baixo, volta ou fecha. Padrão: `[0.5, 0.92]`.",
+            "defaultValue": {
+              "value": "[0.5, 0.92]"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "defaultSnap": {
+            "name": "defaultSnap",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Índice da parada ao abrir.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "responsive": {
+            "name": "responsive",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Acima de 640px vira um diálogo centralizado (sem arrastar).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "portal": {
+            "name": "portal",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Monta em `document.body`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "onSnapChange": {
+            "name": "onSnapChange",
+            "required": false,
+            "type": {
+              "name": "(index: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "open": {
+          "name": "open",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "snapPoints": {
+          "name": "snapPoints",
+          "description": "Alturas de parada, em fração da tela (0 a 1), da menor para a maior. Arrastar para cima passa para a\npróxima; para baixo, volta ou fecha. Padrão: `[0.5, 0.92]`.",
+          "type": {
+            "required": false,
+            "raw": "number[]",
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "number[]"
+            },
+            "defaultValue": {
+              "summary": "[0.5, 0.92]"
+            }
+          }
+        },
+        "defaultSnap": {
+          "name": "defaultSnap",
+          "description": "Índice da parada ao abrir.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "responsive": {
+          "name": "responsive",
+          "description": "Acima de 640px vira um diálogo centralizado (sem arrastar).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "portal": {
+          "name": "portal",
+          "description": "Monta em `document.body`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onSnapChange": {
+          "name": "onSnapChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(index: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(index: number) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

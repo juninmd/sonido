@@ -1,0 +1,189 @@
+{
+  "components": {
+    "assistente-reactionbar": {
+      "id": "assistente-reactionbar",
+      "path": "./src/stories/ReactionBar.stories.tsx",
+      "name": "ReactionBar",
+      "description": "Curtir, comentar, repostar e compartilhar numa pílula só, com contadores que rolam ao mudar.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ReactionBar",
+        "exportName": "ReactionBar",
+        "filePath": "src/index.ts",
+        "props": {
+          "reactions": {
+            "name": "reactions",
+            "required": false,
+            "type": {
+              "name": "Partial<Record<ReactionKey, ReactionState>>"
+            },
+            "description": "Contagem e estado inicial por ação. Curtir e repostar são alternáveis; comentar e compartilhar só avisam.",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "ReactionBarProps",
+              "fileName": "src/components/ReactionBar/ReactionBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ReactionBarProps",
+                "fileName": "src/components/ReactionBar/ReactionBar.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactionKey[]",
+              "element": {
+                "name": "enum",
+                "raw": "\"comment\" | \"like\" | \"repost\" | \"share\"",
+                "value": [
+                  {
+                    "value": "\"comment\""
+                  },
+                  {
+                    "value": "\"like\""
+                  },
+                  {
+                    "value": "\"repost\""
+                  },
+                  {
+                    "value": "\"share\""
+                  }
+                ]
+              }
+            },
+            "description": "Quais ações mostrar e em que ordem.",
+            "defaultValue": {
+              "value": "[\"like\", \"comment\", \"repost\", \"share\"]"
+            },
+            "parent": {
+              "name": "ReactionBarProps",
+              "fileName": "src/components/ReactionBar/ReactionBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ReactionBarProps",
+                "fileName": "src/components/ReactionBar/ReactionBar.tsx"
+              }
+            ]
+          },
+          "onReact": {
+            "name": "onReact",
+            "required": false,
+            "type": {
+              "name": "(key: ReactionKey, state: ReactionState) => void"
+            },
+            "description": "Chamado ao agir, com a chave e o novo estado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ReactionBarProps",
+              "fileName": "src/components/ReactionBar/ReactionBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ReactionBarProps",
+                "fileName": "src/components/ReactionBar/ReactionBar.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível do grupo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ReactionBarProps",
+              "fileName": "src/components/ReactionBar/ReactionBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ReactionBarProps",
+                "fileName": "src/components/ReactionBar/ReactionBar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "reactions": {
+          "name": "reactions",
+          "description": "Contagem e estado inicial por ação. Curtir e repostar são alternáveis; comentar e compartilhar só avisam.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<Record<ReactionKey, ReactionState>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<Record<ReactionKey, ReactionState>>"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Quais ações mostrar e em que ordem.",
+          "type": {
+            "required": false,
+            "raw": "ReactionKey[]",
+            "name": "array",
+            "value": {
+              "raw": "\"comment\" | \"like\" | \"repost\" | \"share\"",
+              "name": "enum",
+              "value": [
+                "comment",
+                "like",
+                "repost",
+                "share"
+              ]
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ReactionKey[]"
+            },
+            "defaultValue": {
+              "summary": "['like', 'comment', 'repost', 'share']"
+            }
+          }
+        },
+        "onReact": {
+          "name": "onReact",
+          "description": "Chamado ao agir, com a chave e o novo estado.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: ReactionKey, state: ReactionState) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: ReactionKey, state: ReactionState) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível do grupo.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

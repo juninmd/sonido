@@ -1,0 +1,124 @@
+{
+  "components": {
+    "dados-keyvaluelist": {
+      "id": "dados-keyvaluelist",
+      "path": "./src/stories/KeyValueList.stories.tsx",
+      "name": "KeyValueList",
+      "description": "Lista de pares rótulo/valor (InfoRow do mika): duas colunas no desktop e empilhada no celular.\nUsa `dl`, então o leitor de tela anuncia cada par como termo e definição.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "KeyValueList",
+        "exportName": "KeyValueList",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "KeyValueItem[]",
+              "element": {
+                "name": "KeyValueItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyValueListProps",
+              "fileName": "src/components/KeyValueList/KeyValueList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KeyValueListProps",
+                "fileName": "src/components/KeyValueList/KeyValueList.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível da lista; omitido, a lista fica sem rótulo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyValueListProps",
+              "fileName": "src/components/KeyValueList/KeyValueList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KeyValueListProps",
+                "fileName": "src/components/KeyValueList/KeyValueList.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyValueListProps",
+              "fileName": "src/components/KeyValueList/KeyValueList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KeyValueListProps",
+                "fileName": "src/components/KeyValueList/KeyValueList.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "KeyValueItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "KeyValueItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "KeyValueItem[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível da lista; omitido, a lista fica sem rótulo.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

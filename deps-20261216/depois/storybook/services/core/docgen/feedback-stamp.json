@@ -1,0 +1,188 @@
+{
+  "components": {
+    "feedback-stamp": {
+      "id": "feedback-stamp",
+      "path": "./src/stories/Stamp.stories.tsx",
+      "name": "Stamp",
+      "description": "Carimbo de veredito (treta-aovivo) e selo de vencedor (eleicoes-radar).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Stamp",
+        "exportName": "Stamp",
+        "filePath": "src/index.ts",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"true\" | \"false\" | \"misleading\" | \"imprecise\" | \"none\" | \"pending\" | \"winner\"",
+              "value": [
+                {
+                  "value": "\"true\""
+                },
+                {
+                  "value": "\"false\""
+                },
+                {
+                  "value": "\"misleading\""
+                },
+                {
+                  "value": "\"imprecise\""
+                },
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"pending\""
+                },
+                {
+                  "value": "\"winner\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StampProps",
+              "fileName": "src/components/Stamp/Stamp.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StampProps",
+                "fileName": "src/components/Stamp/Stamp.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StampProps",
+              "fileName": "src/components/Stamp/Stamp.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StampProps",
+                "fileName": "src/components/Stamp/Stamp.tsx"
+              }
+            ]
+          },
+          "slam": {
+            "name": "slam",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Bate o carimbo ao aparecer.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "StampProps",
+              "fileName": "src/components/Stamp/Stamp.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StampProps",
+                "fileName": "src/components/Stamp/Stamp.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StampProps",
+              "fileName": "src/components/Stamp/Stamp.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StampProps",
+                "fileName": "src/components/Stamp/Stamp.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"true\" | \"false\" | \"misleading\" | \"imprecise\" | \"none\" | \"pending\" | \"winner\"",
+            "name": "enum",
+            "value": [
+              "true",
+              "false",
+              "misleading",
+              "imprecise",
+              "none",
+              "pending",
+              "winner"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"true\" | \"false\" | \"misleading\" | \"imprecise\" | \"none\" | \"pending\" | \"winner\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "slam": {
+          "name": "slam",
+          "description": "Bate o carimbo ao aparecer.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

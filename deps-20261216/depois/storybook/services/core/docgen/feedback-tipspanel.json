@@ -1,0 +1,157 @@
+{
+  "components": {
+    "feedback-tipspanel": {
+      "id": "feedback-tipspanel",
+      "path": "./src/stories/TipsPanel.stories.tsx",
+      "name": "TipsPanel",
+      "description": "Grade de dicas curtas, uma ação por dica; ao agir, a dica vira concluída.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TipsPanel",
+        "exportName": "TipsPanel",
+        "filePath": "src/index.ts",
+        "props": {
+          "tips": {
+            "name": "tips",
+            "required": true,
+            "type": {
+              "name": "Tip[]",
+              "element": {
+                "name": "Tip"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TipsPanelProps",
+              "fileName": "src/components/TipsPanel/TipsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TipsPanelProps",
+                "fileName": "src/components/TipsPanel/TipsPanel.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do painel. Padrão: texto interno \"Dicas\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "TipsPanelProps",
+              "fileName": "src/components/TipsPanel/TipsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TipsPanelProps",
+                "fileName": "src/components/TipsPanel/TipsPanel.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra o botão Fechar no rodapé.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TipsPanelProps",
+              "fileName": "src/components/TipsPanel/TipsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TipsPanelProps",
+                "fileName": "src/components/TipsPanel/TipsPanel.tsx"
+              }
+            ]
+          },
+          "closeLabel": {
+            "name": "closeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo do botão Fechar. Padrão: texto interno \"Fechar\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "TipsPanelProps",
+              "fileName": "src/components/TipsPanel/TipsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TipsPanelProps",
+                "fileName": "src/components/TipsPanel/TipsPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tips": {
+          "name": "tips",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "Tip[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Tip"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Tip[]"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Título do painel. Padrão: texto interno \"Dicas\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "Mostra o botão Fechar no rodapé.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "Rótulo do botão Fechar. Padrão: texto interno \"Fechar\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

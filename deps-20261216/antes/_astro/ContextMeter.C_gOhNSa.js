@@ -1,0 +1,1 @@
+import{t as e}from"./ContextMeter.mLsu2zlr.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{limit:2e5,parts:[{label:`Instruções`,tokens:12e3},{label:`Conversa`,tokens:64e3},{label:`Arquivos`,tokens:38e3}]})}export{r as default};

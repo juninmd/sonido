@@ -1,0 +1,263 @@
+{
+  "components": {
+    "assistente-thinkingbubble": {
+      "id": "assistente-thinkingbubble",
+      "path": "./src/stories/ThinkingBubble.stories.tsx",
+      "name": "ThinkingBubble",
+      "description": "Bolha de \"pensando\" do mika: vidro com mancha em gradiente, pontos que respiram, ferramenta e passos.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ThinkingBubble",
+        "exportName": "ThinkingBubble",
+        "filePath": "src/index.ts",
+        "props": {
+          "transcript": {
+            "name": "transcript",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "O que foi ouvido/pedido.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThinkingBubbleProps",
+              "fileName": "src/components/Thinking/Thinking.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThinkingBubbleProps",
+                "fileName": "src/components/Thinking/Thinking.tsx"
+              }
+            ]
+          },
+          "tool": {
+            "name": "tool",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Ferramenta em uso agora.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThinkingBubbleProps",
+              "fileName": "src/components/Thinking/Thinking.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThinkingBubbleProps",
+                "fileName": "src/components/Thinking/Thinking.tsx"
+              }
+            ]
+          },
+          "steps": {
+            "name": "steps",
+            "required": false,
+            "type": {
+              "name": "ThinkingStep[]",
+              "element": {
+                "name": "ThinkingStep"
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "ThinkingBubbleProps",
+              "fileName": "src/components/Thinking/Thinking.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThinkingBubbleProps",
+                "fileName": "src/components/Thinking/Thinking.tsx"
+              }
+            ]
+          },
+          "long": {
+            "name": "long",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Depois de alguns segundos, troque para a órbita.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ThinkingBubbleProps",
+              "fileName": "src/components/Thinking/Thinking.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThinkingBubbleProps",
+                "fileName": "src/components/Thinking/Thinking.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThinkingBubbleProps",
+              "fileName": "src/components/Thinking/Thinking.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThinkingBubbleProps",
+                "fileName": "src/components/Thinking/Thinking.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThinkingBubbleProps",
+              "fileName": "src/components/Thinking/Thinking.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThinkingBubbleProps",
+                "fileName": "src/components/Thinking/Thinking.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThinkingBubbleProps",
+              "fileName": "src/components/Thinking/Thinking.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThinkingBubbleProps",
+                "fileName": "src/components/Thinking/Thinking.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "transcript": {
+          "name": "transcript",
+          "description": "O que foi ouvido/pedido.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tool": {
+          "name": "tool",
+          "description": "Ferramenta em uso agora.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "steps": {
+          "name": "steps",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "ThinkingStep[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ThinkingStep"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ThinkingStep[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "long": {
+          "name": "long",
+          "description": "Depois de alguns segundos, troque para a órbita.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

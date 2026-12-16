@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:block",
+  "title": "Button",
+  "description": "Botão base do Sonido. Para ícone sozinho, use `size=\"icon\"` e `aria-label`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/button-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, Stack, burst } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const [loading, setLoading] = useState(false);\n  return (\n    <Stack>\n      <Stack direction=\"row\">\n        <Button>Salvar</Button>\n        <Button variant=\"secondary\">Cancelar</Button>\n        <Button variant=\"ghost\">Ver mais</Button>\n        <Button variant=\"danger\">Excluir</Button>\n        <Button variant=\"link\">Detalhes</Button>\n        <Button\n          variant=\"secondary\"\n          href=\"https://github.com/juninmd/sonido\"\n          target=\"_blank\"\n          rel=\"noreferrer\"\n        >\n          Abrir no GitHub\n        </Button>\n      </Stack>\n      <Stack direction=\"row\">\n        <Button\n          size=\"lg\"\n          iconStart={<Icon name=\"star\" />}\n          onClick={(e) => {\n            burst(e.currentTarget);\n          }}\n        >\n          Concluir lição\n        </Button>\n        <Button size=\"sm\" variant=\"secondary\">\n          Pequeno\n        </Button>\n        <Button\n          loading={loading}\n          onClick={() => {\n            setLoading(true);\n            setTimeout(() => {\n              setLoading(false);\n            }, 1500);\n          }}\n        >\n          Sincronizar\n        </Button>\n        <Button size=\"icon\" variant=\"secondary\" aria-label=\"Favoritar\">\n          <Icon name=\"heart\" />\n        </Button>\n      </Stack>\n      <Stack direction=\"row\">\n        <Button disabled>Desabilitado</Button>\n        <Button variant=\"secondary\" disabled>\n          Desabilitado\n        </Button>\n        <Button variant=\"danger\" disabled>\n          Excluir\n        </Button>\n      </Stack>\n      <Stack direction=\"row\">\n        <Button appearance=\"outline\" size=\"xs\" variant=\"secondary\">\n          Abrir terminal\n        </Button>\n        <Button appearance=\"outline\" size=\"xs\" variant=\"primary\">\n          Copiar saída\n        </Button>\n        <Button appearance=\"outline\" size=\"xs\" variant=\"danger\">\n          Excluir\n        </Button>\n      </Stack>\n      <Stack direction=\"row\" gap=\"md\" align=\"center\" wrap>\n        {/* asChild: o visual e o comportamento vão para o filho (aqui um <a>; no Next, o <Link>). */}\n        <Button asChild variant=\"primary\" iconEnd={<Icon name=\"play\" />}>\n          <a href=\"#docs\">Ler a documentação</a>\n        </Button>\n      </Stack>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

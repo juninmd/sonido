@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ring-carousel",
+  "type": "registry:block",
+  "title": "RingCarousel",
+  "description": "Carrossel em anel 3D: arraste, use as setas ou toque num cartão para trazê-lo à frente.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/ring-carousel-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Card, RingCarousel, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const items = [\"Pedidos\", \"Estoque\", \"Clientes\", \"Caixa\", \"Metas\", \"Relatórios\", \"Equipe\"].map((name) => (\n    <Card key={name}>\n      <Text weight=\"strong\">{name}</Text>\n      <Text tone=\"dim\">Resumo do dia</Text>\n    </Card>\n  ));\n  return <RingCarousel label=\"Áreas da loja\" items={items} />;\n}\n"
+    }
+  ]
+}

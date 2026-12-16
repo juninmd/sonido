@@ -1,0 +1,190 @@
+{
+  "components": {
+    "feedback-loader": {
+      "id": "feedback-loader",
+      "path": "./src/stories/Loader.stories.tsx",
+      "name": "Loader",
+      "description": "Indicador de espera com mais presença que o `Spinner`. Com movimento reduzido, fica parado.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Loader",
+        "exportName": "Loader",
+        "filePath": "src/index.ts",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"dots\" | \"bars\" | \"morph\" | \"orbit\"",
+              "value": [
+                {
+                  "value": "\"dots\""
+                },
+                {
+                  "value": "\"bars\""
+                },
+                {
+                  "value": "\"morph\""
+                },
+                {
+                  "value": "\"orbit\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"dots\""
+            },
+            "parent": {
+              "name": "LoaderProps",
+              "fileName": "src/components/Loader/Loader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoaderProps",
+                "fileName": "src/components/Loader/Loader.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"violet\""
+                },
+                {
+                  "value": "\"aqua\""
+                },
+                {
+                  "value": "\"gold\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"accent\""
+            },
+            "parent": {
+              "name": "LoaderProps",
+              "fileName": "src/components/Loader/Loader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoaderProps",
+                "fileName": "src/components/Loader/Loader.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto para leitor de tela. Padrão: \"Carregando…\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoaderProps",
+              "fileName": "src/components/Loader/Loader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoaderProps",
+                "fileName": "src/components/Loader/Loader.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"dots\" | \"bars\" | \"morph\" | \"orbit\"",
+            "name": "enum",
+            "value": [
+              "dots",
+              "bars",
+              "morph",
+              "orbit"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"dots\" | \"bars\" | \"morph\" | \"orbit\""
+            },
+            "defaultValue": {
+              "summary": "\"dots\""
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "accent",
+              "violet",
+              "aqua",
+              "gold",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            },
+            "defaultValue": {
+              "summary": "\"accent\""
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Texto para leitor de tela. Padrão: \"Carregando…\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

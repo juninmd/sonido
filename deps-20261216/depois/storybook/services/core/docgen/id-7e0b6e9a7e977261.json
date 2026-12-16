@@ -1,0 +1,284 @@
+{
+  "components": {
+    "formulários-wheelpicker": {
+      "id": "formulários-wheelpicker",
+      "path": "./src/stories/WheelPicker.stories.tsx",
+      "name": "WheelPicker",
+      "description": "Roda de seleção com scroll-snap nativo (horário, quantidade, data curta). Uma ou mais colunas.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "WheelPicker",
+        "exportName": "WheelPicker",
+        "filePath": "src/index.ts",
+        "props": {
+          "columns": {
+            "name": "columns",
+            "required": true,
+            "type": {
+              "name": "WheelColumn[]",
+              "element": {
+                "name": "WheelColumn"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WheelPickerProps",
+              "fileName": "src/components/WheelPicker/WheelPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WheelPickerProps",
+                "fileName": "src/components/WheelPicker/WheelPicker.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Um valor por coluna.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WheelPickerProps",
+              "fileName": "src/components/WheelPicker/WheelPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WheelPickerProps",
+                "fileName": "src/components/WheelPicker/WheelPicker.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string[]) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WheelPickerProps",
+              "fileName": "src/components/WheelPicker/WheelPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WheelPickerProps",
+                "fileName": "src/components/WheelPicker/WheelPicker.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo do grupo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WheelPickerProps",
+              "fileName": "src/components/WheelPicker/WheelPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WheelPickerProps",
+                "fileName": "src/components/WheelPicker/WheelPicker.tsx"
+              }
+            ]
+          },
+          "separator": {
+            "name": "separator",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Entre colunas (ex.: \":\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "WheelPickerProps",
+              "fileName": "src/components/WheelPicker/WheelPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WheelPickerProps",
+                "fileName": "src/components/WheelPicker/WheelPicker.tsx"
+              }
+            ]
+          },
+          "rows": {
+            "name": "rows",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "3 | 5 | 7",
+              "value": [
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "7"
+                }
+              ]
+            },
+            "description": "Linhas visíveis (ímpar).",
+            "defaultValue": {
+              "value": "5"
+            },
+            "parent": {
+              "name": "WheelPickerProps",
+              "fileName": "src/components/WheelPicker/WheelPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WheelPickerProps",
+                "fileName": "src/components/WheelPicker/WheelPicker.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WheelPickerProps",
+              "fileName": "src/components/WheelPicker/WheelPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WheelPickerProps",
+                "fileName": "src/components/WheelPicker/WheelPicker.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "columns": {
+          "name": "columns",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "WheelColumn[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "WheelColumn"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "WheelColumn[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Um valor por coluna.",
+          "type": {
+            "required": true,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string[]) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Rótulo do grupo.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "separator": {
+          "name": "separator",
+          "description": "Entre colunas (ex.: \":\").",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "Linhas visíveis (ímpar).",
+          "type": {
+            "required": false,
+            "raw": "3 | 5 | 7",
+            "name": "enum",
+            "value": [
+              3,
+              5,
+              7
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "3 | 5 | 7"
+            },
+            "defaultValue": {
+              "summary": "5"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

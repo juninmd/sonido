@@ -1,0 +1,101 @@
+{
+  "components": {
+    "blocos-telas-prontas": {
+      "id": "blocos-telas-prontas",
+      "name": "Telasprontas",
+      "path": "./src/stories/blocks/Blocos.stories.tsx",
+      "import": "import {\n  CheckoutPix,\n  Customers,\n  Dashboard,\n  Login,\n  NotFound,\n  Overview,\n  Pricing,\n  Settings,\n} from '@juninmd/sonido';",
+      "stories": {
+        "blocos-telas-prontas--painel": {
+          "id": "blocos-telas-prontas--painel",
+          "name": "Painel",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/stories/blocks/Blocos.stories.tsx: (38:22)\n> 38 | export const Painel = story(\"dashboard\", dashboardSrc, () => <Dashboard />);\n     |                       ^"
+          }
+        },
+        "blocos-telas-prontas--painel-erro": {
+          "id": "blocos-telas-prontas--painel-erro",
+          "name": "Painel Erro",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/stories/blocks/Blocos.stories.tsx: (39:26)\n> 39 | export const PainelErro = story(\"dashboard\", dashboardSrc, () => <Dashboard status=\"error\" />);\n     |                           ^"
+          }
+        },
+        "blocos-telas-prontas--painel-carregando": {
+          "id": "blocos-telas-prontas--painel-carregando",
+          "name": "Painel Carregando",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/stories/blocks/Blocos.stories.tsx: (40:32)\n> 40 | export const PainelCarregando = story(\"dashboard\", dashboardSrc, () => <Dashboard status=\"loading\" />);\n     |                                 ^"
+          }
+        },
+        "blocos-telas-prontas--visao-geral": {
+          "id": "blocos-telas-prontas--visao-geral",
+          "name": "Visao Geral",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/stories/blocks/Blocos.stories.tsx: (41:26)\n> 41 | export const VisaoGeral = story(\"overview\", overviewSrc, () => <Overview />);\n     |                           ^"
+          }
+        },
+        "blocos-telas-prontas--entrar": {
+          "id": "blocos-telas-prontas--entrar",
+          "name": "Entrar",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/stories/blocks/Blocos.stories.tsx: (42:22)\n> 42 | export const Entrar = story(\"login\", loginSrc, () => <Login />);\n     |                       ^"
+          }
+        },
+        "blocos-telas-prontas--checkout-com-pix": {
+          "id": "blocos-telas-prontas--checkout-com-pix",
+          "name": "Checkout Com Pix",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/stories/blocks/Blocos.stories.tsx: (43:30)\n> 43 | export const CheckoutComPix = story(\"checkout-pix\", checkoutSrc, () => <CheckoutPix />);\n     |                               ^"
+          }
+        },
+        "blocos-telas-prontas--configuracoes": {
+          "id": "blocos-telas-prontas--configuracoes",
+          "name": "Configuracoes",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/stories/blocks/Blocos.stories.tsx: (44:29)\n> 44 | export const Configuracoes = story(\"settings\", settingsSrc, () => <Settings />);\n     |                              ^"
+          }
+        },
+        "blocos-telas-prontas--clientes": {
+          "id": "blocos-telas-prontas--clientes",
+          "name": "Clientes",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/stories/blocks/Blocos.stories.tsx: (45:24)\n> 45 | export const Clientes = story(\"customers\", customersSrc, () => <Customers />);\n     |                         ^"
+          }
+        },
+        "blocos-telas-prontas--precos": {
+          "id": "blocos-telas-prontas--precos",
+          "name": "Precos",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/stories/blocks/Blocos.stories.tsx: (46:22)\n> 46 | export const Precos = story(\"pricing\", pricingSrc, () => <Pricing />);\n     |                       ^"
+          }
+        },
+        "blocos-telas-prontas--clientes-com-erro": {
+          "id": "blocos-telas-prontas--clientes-com-erro",
+          "name": "Clientes Com Erro",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/stories/blocks/Blocos.stories.tsx: (47:31)\n> 47 | export const ClientesComErro = story(\"customers\", customersSrc, () => <Customers status=\"error\" />);\n     |                                ^"
+          }
+        },
+        "blocos-telas-prontas--pagina-404": {
+          "id": "blocos-telas-prontas--pagina-404",
+          "name": "Pagina 404",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected story to be csf factory, function or an object expression\nsrc/stories/blocks/Blocos.stories.tsx: (48:25)\n> 48 | export const Pagina404 = story(\"not-found\", notFoundSrc, () => <NotFound path=\"/loja/produto-antigo\" />);\n     |                          ^"
+          }
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

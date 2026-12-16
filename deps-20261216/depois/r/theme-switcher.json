@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-switcher",
+  "type": "registry:block",
+  "title": "ThemeSwitcher",
+  "description": "Troca de tema com \"lavada\" circular a partir do clique (ai-session-monitor), via View Transitions",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/theme-switcher-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState, useEffect } from \"react\";\nimport { Grid, SONIDO_THEMES, Stack, Text, ThemeSwitcher } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [value, setValue] = useState(\"dark\");\n  useEffect(() => {\n    setValue(document.documentElement.getAttribute(\"data-theme\") || \"dark\");\n  }, []);\n  return (\n    <Stack gap=\"md\" style={{ minHeight: 330 }}>\n      <Stack direction=\"row\">\n        <ThemeSwitcher value={value} onChange={setValue} />\n        <Text tone=\"dim\" size=\"xs\">\n          Abra e escolha: a nova cor lava a tela a partir do clique.\n        </Text>\n      </Stack>\n      <Grid min=\"150px\" gap=\"sm\">\n        {SONIDO_THEMES.map((x) => (\n          <button\n            type=\"button\"\n            key={x.id}\n            onClick={() => {\n              document.documentElement.setAttribute(\"data-theme\", x.id);\n              setValue(x.id);\n            }}\n            style={{\n              display: \"grid\",\n              gap: \"var(--sn-space-1-5)\",\n              padding: \"var(--sn-space-2-5)\",\n              borderRadius: \"var(--sn-radius)\",\n              border:\n                \"1px solid \" +\n                (value === x.id ? \"var(--sn-color-accent)\" : \"var(--sn-color-border)\"),\n              background: \"var(--sn-color-surface)\",\n              color: \"var(--sn-color-text)\",\n              font: \"600 var(--sn-text-xs) var(--sn-font)\",\n              textAlign: \"left\",\n              cursor: \"pointer\",\n            }}\n          >\n            <span\n              style={{\n                display: \"flex\",\n                height: 26,\n                borderRadius: \"var(--sn-radius-sm)\",\n                overflow: \"hidden\",\n              }}\n            >\n              {x.swatch.map((c) => (\n                <i key={c} style={{ flex: 1, background: c }} />\n              ))}\n            </span>\n            {x.label}\n          </button>\n        ))}\n      </Grid>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

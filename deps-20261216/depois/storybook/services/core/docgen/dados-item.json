@@ -1,0 +1,126 @@
+{
+  "components": {
+    "dados-item": {
+      "id": "dados-item",
+      "path": "./src/stories/Item.stories.tsx",
+      "name": "Item",
+      "description": "Linha de lista: `Item.Media`, `Item.Content`, `Item.Title`, `Item.Description`, `Item.Actions` e `Item.Group`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Item",
+        "exportName": "Item",
+        "filePath": "src/index.ts",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"outline\" | \"muted\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"muted\""
+                }
+              ]
+            },
+            "description": "`default` sem borda; `outline` com borda; `muted` com fundo suave.",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "ItemProps",
+              "fileName": "src/components/Item/Item.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ItemProps",
+                "fileName": "src/components/Item/Item.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "`sm` para listas densas.",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "ItemProps",
+              "fileName": "src/components/Item/Item.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ItemProps",
+                "fileName": "src/components/Item/Item.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "`default` sem borda; `outline` com borda; `muted` com fundo suave.",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"outline\" | \"muted\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "outline",
+              "muted"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"outline\" | \"muted\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`sm` para listas densas.",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

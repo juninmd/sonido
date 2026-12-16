@@ -1,0 +1,21 @@
+{
+  "components": {
+    "layout-collapsible": {
+      "id": "layout-collapsible",
+      "name": "Collapsible",
+      "path": "./src/stories/Collapsible.stories.tsx",
+      "import": "import { Collapsible, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "layout-collapsible--exemplo": {
+          "id": "layout-collapsible--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

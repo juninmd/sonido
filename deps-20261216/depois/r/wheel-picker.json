@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wheel-picker",
+  "type": "registry:block",
+  "title": "WheelPicker",
+  "description": "Roda de seleção com scroll-snap nativo (horário, quantidade, data curta). Uma ou mais colunas.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/wheel-picker-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Stack, Text, WheelPicker } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst horas = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, \"0\"));\nconst minutos = Array.from({ length: 12 }, (_, i) => String(i * 5).padStart(2, \"0\"));\n\nexport default function Demo() {\n  const [valor, setValor] = useState([\"21\", \"30\"]);\n  return (\n    <Stack align=\"center\">\n      <WheelPicker\n        label=\"Horário do lembrete\"\n        columns={[{ label: \"Hora\", options: horas }, { label: \"Minuto\", options: minutos }]}\n        value={valor}\n        onChange={setValor}\n        separator=\":\"\n      />\n      <Text size=\"xs\" tone=\"dim\">Lembrete às {valor.join(\":\")}</Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

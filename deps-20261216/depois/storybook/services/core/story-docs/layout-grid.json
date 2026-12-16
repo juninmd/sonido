@@ -1,0 +1,21 @@
+{
+  "components": {
+    "layout-grid": {
+      "id": "layout-grid",
+      "name": "Grid",
+      "path": "./src/stories/Grid.stories.tsx",
+      "import": "import { Grid, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "layout-grid--exemplo": {
+          "id": "layout-grid--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

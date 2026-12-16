@@ -1,0 +1,124 @@
+{
+  "components": {
+    "exibição-streakcard": {
+      "id": "exibição-streakcard",
+      "path": "./src/stories/StreakCard.stories.tsx",
+      "name": "StreakCard",
+      "description": "Sequência de dias cumpridos, com a semana marcada.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StreakCard",
+        "exportName": "StreakCard",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StreakCardProps",
+              "fileName": "src/components/StreakCard/StreakCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StreakCardProps",
+                "fileName": "src/components/StreakCard/StreakCard.tsx"
+              }
+            ]
+          },
+          "streak": {
+            "name": "streak",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Dias seguidos até hoje.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StreakCardProps",
+              "fileName": "src/components/StreakCard/StreakCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StreakCardProps",
+                "fileName": "src/components/StreakCard/StreakCard.tsx"
+              }
+            ]
+          },
+          "days": {
+            "name": "days",
+            "required": true,
+            "type": {
+              "name": "StreakDay[]",
+              "element": {
+                "name": "StreakDay"
+              }
+            },
+            "description": "A semana mostrada, em ordem.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StreakCardProps",
+              "fileName": "src/components/StreakCard/StreakCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StreakCardProps",
+                "fileName": "src/components/StreakCard/StreakCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "streak": {
+          "name": "streak",
+          "description": "Dias seguidos até hoje.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "days": {
+          "name": "days",
+          "description": "A semana mostrada, em ordem.",
+          "type": {
+            "required": true,
+            "raw": "StreakDay[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "StreakDay"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "StreakDay[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

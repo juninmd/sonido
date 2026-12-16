@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-editor",
+  "type": "registry:block",
+  "title": "ThemeEditor",
+  "description": "Editor de tema ao vivo: parte de um dos 8 temas, troca as cores, o raio e a fonte de títulos,",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/theme-editor-demo.tsx",
+      "type": "registry:component",
+      "content": "import { ThemeEditor } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <ThemeEditor\n      name=\"minha-marca\"\n      onApply={(vars) => {\n        for (const [k, v] of Object.entries(vars)) document.documentElement.style.setProperty(k, v);\n      }}\n    />\n  );\n}\n"
+    }
+  ]
+}

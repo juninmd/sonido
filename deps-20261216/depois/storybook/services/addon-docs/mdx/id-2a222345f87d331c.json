@@ -1,0 +1,18 @@
+{
+  "components": {
+    "começar-introdução--docs": {
+      "id": "começar-introdução--docs",
+      "name": "começar-introdução--docs",
+      "docs": {
+        "começar-introdução--docs": {
+          "id": "começar-introdução--docs",
+          "name": "Docs",
+          "path": "./src/stories/Introducao.mdx",
+          "title": "Começar/Introdução",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { LivePlayground } from \"../../.storybook/live\";\n\n<Meta title=\"Começar/Introdução\" />\n\n# Sonido\n\nO design system dos apps do juninmd. Escuro por padrão, vidro sobre um fundo atmosférico, cor com função e movimento que responde ao toque.\n\n**Mais de 250 componentes React**, **8 temas** e uma camada de movimento que respeita `prefers-reduced-motion`. Cada página tem um editor ao vivo: mude o código, veja o resultado e clique em **Copiar código** para levar o exemplo com os imports.\n\n## Instalar\n\n```bash\nnpm install @juninmd/sonido\n```\n\n## Usar\n\nImporte o CSS uma vez e coloque a classe `sn-body` no `<body>` para herdar fonte, cor e fundo do tema.\n\n```tsx\nimport { Button, Container, Grid, Section, Stat } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport function App() {\n  return (\n    <Container>\n      <Section title=\"Sua semana\" action={<Button>Nova meta</Button>}>\n        <Grid min=\"200px\" max={3}>\n          <Stat label=\"Horas\" value={86} />\n          <Stat label=\"Lições\" value={42} />\n          <Stat label=\"Sequência\" value={12} />\n        </Grid>\n      </Section>\n    </Container>\n  );\n}\n```\n\n## Experimente aqui\n\n<LivePlayground\n  code={`function Demo() {\n  const [n, setN] = useState(3);\n  return (\n    <Card>\n      <CardTitle>Você tem {n} lições hoje</CardTitle>\n      <ProgressBar value={n / 10} label=\"Meta do dia\" />\n      <Stack direction=\"row\" gap=\"sm\" style={{ marginTop: \"var(--sn-space-3)\" }}>\n        <Button press onClick={(e) => { setN(n + 1); burst(e.currentTarget); }}>Concluir lição</Button>\n        <Button variant=\"ghost\" onClick={() => setN(0)}>Zerar</Button>\n      </Stack>\n    </Card>\n  );\n}\n\nrender(<Demo />);\n`}\n/>\n\n## Princípios\n\n- **Cor com função.** Tinta (preto no claro, branco no escuro) é ação; violeta é foco, água é progresso, ouro é destaque.\n- **Vidro com propósito.** Superfícies translúcidas só sobre fundos ricos; o resto é sólido.\n- **Movimento que informa.** Toda animação tem motivo e some com `prefers-reduced-motion`.\n- **Acessível por padrão.** Alvos de 44px no toque, foco visível e contraste AA nos 8 temas, auditados com axe.\n- **Layout que não erra.** `Container`, `Section`, `Stack` e `Grid` com espaço só da escala: sem buracos, sem rolagem lateral no celular. O `sonido lint` e o teste de layout em 390, 768 e 1280px barram o que escapar.\n- **Todo dado tem estado.** Carregando, erro e vazio já vêm desenhados (`DataState`).\n",
+          "summary": "# Sonido O design system dos apps do juninmd. Escuro por padrão, vidro sobre um fundo atmo..."
+        }
+      }
+    }
+  }
+}

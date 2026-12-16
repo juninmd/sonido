@@ -1,0 +1,123 @@
+{
+  "components": {
+    "ia-conversation": {
+      "id": "ia-conversation",
+      "path": "./src/stories/Conversation.stories.tsx",
+      "name": "Conversation",
+      "description": "Área de chat que acompanha a resposta enquanto a pessoa está no fim e para de puxar quando ela sobe.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Conversation",
+        "exportName": "Conversation",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome da conversa.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConversationProps",
+              "fileName": "src/components/Conversation/Conversation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConversationProps",
+                "fileName": "src/components/Conversation/Conversation.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Altura da área rolável.",
+            "defaultValue": {
+              "value": "360"
+            },
+            "parent": {
+              "name": "ConversationProps",
+              "fileName": "src/components/Conversation/Conversation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConversationProps",
+                "fileName": "src/components/Conversation/Conversation.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConversationProps",
+              "fileName": "src/components/Conversation/Conversation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConversationProps",
+                "fileName": "src/components/Conversation/Conversation.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Nome da conversa.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Altura da área rolável.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "360"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

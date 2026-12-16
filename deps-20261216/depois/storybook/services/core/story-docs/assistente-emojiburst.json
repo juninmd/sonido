@@ -1,0 +1,21 @@
+{
+  "components": {
+    "assistente-emojiburst": {
+      "id": "assistente-emojiburst",
+      "name": "EmojiBurst",
+      "path": "./src/stories/EmojiBurst.stories.tsx",
+      "import": "import { EmojiBurst, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "assistente-emojiburst--exemplo": {
+          "id": "assistente-emojiburst--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

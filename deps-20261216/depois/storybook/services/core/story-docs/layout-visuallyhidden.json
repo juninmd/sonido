@@ -1,0 +1,21 @@
+{
+  "components": {
+    "layout-visuallyhidden": {
+      "id": "layout-visuallyhidden",
+      "name": "VisuallyHidden",
+      "path": "./src/stories/VisuallyHidden.stories.tsx",
+      "import": "import { LiveExample, VisuallyHidden } from '@juninmd/sonido';",
+      "stories": {
+        "layout-visuallyhidden--exemplo": {
+          "id": "layout-visuallyhidden--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

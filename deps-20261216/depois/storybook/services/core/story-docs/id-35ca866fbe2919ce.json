@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ações-button": {
+      "id": "ações-button",
+      "name": "Button",
+      "path": "./src/stories/Button.stories.tsx",
+      "import": "import { Button, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "ações-button--exemplo": {
+          "id": "ações-button--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-countup": {
+      "id": "dados-countup",
+      "name": "CountUp",
+      "path": "./src/stories/CountUp.stories.tsx",
+      "import": "import { CountUp, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-countup--exemplo": {
+          "id": "dados-countup--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

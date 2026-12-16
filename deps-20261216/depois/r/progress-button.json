@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-button",
+  "type": "registry:block",
+  "title": "ProgressButton",
+  "description": "Botão que mostra o andamento dentro dele: baixar, exportar, enviar. Mantém o foco durante a ação.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/progress-button-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState, useEffect } from \"react\";\nimport { ProgressButton, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [progress, setProgress] = useState(null);\n  const status = progress === null ? \"idle\" : progress >= 100 ? \"done\" : \"busy\";\n  useEffect(() => {\n    if (progress === null) return;\n    const t = setTimeout(\n      () => setProgress(progress >= 100 ? null : progress + 10),\n      progress >= 100 ? 2000 : 250,\n    );\n    return () => clearTimeout(t);\n  }, [progress]);\n  return (\n    <Stack direction=\"row\">\n      <ProgressButton status={status} progress={progress ?? 0} onClick={() => setProgress(0)}>\n        Baixar relatório\n      </ProgressButton>\n      <ProgressButton status=\"error\" errorLabel=\"Falhou, tentar de novo\" />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

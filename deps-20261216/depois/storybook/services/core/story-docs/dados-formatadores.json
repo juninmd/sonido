@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-formatadores": {
+      "id": "dados-formatadores",
+      "name": "Formatadores",
+      "path": "./src/stories/Formatadores.stories.tsx",
+      "import": "import { LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-formatadores--exemplo": {
+          "id": "dados-formatadores--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "type": "registry:block",
+  "title": "ScrollArea",
+  "description": "Área com rolagem nativa e barra fina de vidro que aparece no hover, no foco e enquanto rola.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/scroll-area-demo.tsx",
+      "type": "registry:component",
+      "content": "import { ScrollArea, Stack, Surface, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst faixas = [\"Brisa de março\", \"Vidro fosco\", \"Ladeira\", \"Ondas de rádio\", \"Céu de Olinda\", \"Coral\", \"Violeta\", \"Maré baixa\", \"Sereno\", \"Aurora\", \"Cais\", \"Fim de tarde\"];\n\nexport default function Demo() {\n  return (\n    <Surface depth=\"recessed\" padding=\"none\" style={{ maxWidth: 420 }}>\n      <ScrollArea label=\"Fila de reprodução\" maxHeight={220}>\n        <Stack as=\"ol\" gap=\"none\" style={{ listStyle: \"none\", margin: 0, padding: \"var(--sn-space-3)\" }}>\n          {faixas.map((f, i) => (\n            <Stack as=\"li\" key={f} direction=\"row\" justify=\"between\" wrap={false} style={{ padding: \"var(--sn-space-2) var(--sn-space-1)\" }}>\n              <Text>{`${i + 1}. ${f}`}</Text>\n              <Text tone=\"faint\">{`${2 + (i % 3)}:${String((7 * i) % 60).padStart(2, \"0\")}`}</Text>\n            </Stack>\n          ))}\n        </Stack>\n      </ScrollArea>\n    </Surface>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "começar-temas-e-tokens--docs": {
+      "id": "começar-temas-e-tokens--docs",
+      "name": "começar-temas-e-tokens--docs",
+      "docs": {
+        "começar-temas-e-tokens--docs": {
+          "id": "começar-temas-e-tokens--docs",
+          "name": "Docs",
+          "path": "./src/stories/Temas.mdx",
+          "title": "Começar/Temas e tokens",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Começar/Temas e tokens\" />\n\n# Temas e tokens\n\nTodos os componentes leem variáveis CSS `--sn-*`. Trocar de tema é trocar o atributo `data-theme` da raiz. Use o seletor **Tema** na barra de cima para ver qualquer página em cada um deles.\n\n| Tema | Como ativar |\n| --- | --- |\n| Grafite (padrão) | nada, é o `:root` |\n| Alvorada | `data-theme=\"light\"` |\n| Hueco Mundo | `data-theme=\"hueco-mundo\"` |\n| Canto | `data-theme=\"canto\"` |\n| Orvalho | `data-theme=\"canto-claro\"` |\n| Drácula | `data-theme=\"dracula\"` |\n| Glass | `data-theme=\"glass\"` |\n| Aurora | `data-theme=\"aurora\"` |\n\n```tsx\ndocument.documentElement.dataset.theme = \"hueco-mundo\";\n```\n\nOu use o componente `ThemeSwitcher`, que troca com uma lavada circular a partir do clique.\n\n## Tokens principais\n\n| Token | Função |\n| --- | --- |\n| `--sn-color-bg`, `--sn-color-surface`, `--sn-color-surface-2` | Fundo e superfícies |\n| `--sn-color-text`, `--sn-color-text-dim`, `--sn-color-text-faint` | Texto |\n| `--sn-color-accent` | Ação principal |\n| `--sn-color-accent-2` | Foco e seleção |\n| `--sn-color-aqua`, `--sn-color-gold` | Progresso e destaque |\n| `--sn-color-success`, `--sn-color-warning`, `--sn-color-danger`, `--sn-color-info` | Estados |\n| `--sn-gradient`, `--sn-ring`, `--sn-glow` | Assinatura visual |\n| `--sn-radius-*`, `--sn-space-*`, `--sn-dur-*`, `--sn-ease-*` | Forma, espaço e movimento |\n\nEm JS, os mesmos tokens estão em `@juninmd/sonido/tokens`:\n\n```ts\nimport { color, space, duration } from \"@juninmd/sonido/tokens\";\n```\n\n## Cor por seção\n\n`accentStyle(hue)` recolore um pedaço da tela sem mudar o tema:\n\n```tsx\n<section style={accentStyle(190)}>...</section>\n```\n",
+          "summary": "# Temas e tokens Todos os componentes leem variáveis CSS `--sn-*`. Trocar de tema é trocar..."
+        }
+      }
+    }
+  }
+}

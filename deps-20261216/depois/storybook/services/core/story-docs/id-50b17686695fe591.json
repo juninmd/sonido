@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-progressiveblur": {
+      "id": "superfícies-progressiveblur",
+      "name": "ProgressiveBlur",
+      "path": "./src/stories/ProgressiveBlur.stories.tsx",
+      "import": "import { LiveExample, ProgressiveBlur } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-progressiveblur--exemplo": {
+          "id": "superfícies-progressiveblur--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

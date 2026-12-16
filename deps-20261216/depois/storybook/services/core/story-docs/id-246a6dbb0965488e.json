@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-postercard": {
+      "id": "superfícies-postercard",
+      "name": "PosterCard",
+      "path": "./src/stories/PosterCard.stories.tsx",
+      "import": "import { LiveExample, PosterCard } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-postercard--exemplo": {
+          "id": "superfícies-postercard--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

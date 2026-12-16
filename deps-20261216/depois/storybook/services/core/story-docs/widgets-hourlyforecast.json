@@ -1,0 +1,21 @@
+{
+  "components": {
+    "widgets-hourlyforecast": {
+      "id": "widgets-hourlyforecast",
+      "name": "HourlyForecast",
+      "path": "./src/stories/HourlyForecast.stories.tsx",
+      "import": "import { HourlyForecast, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "widgets-hourlyforecast--exemplo": {
+          "id": "widgets-hourlyforecast--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

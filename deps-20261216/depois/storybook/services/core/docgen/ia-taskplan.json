@@ -1,0 +1,129 @@
+{
+  "components": {
+    "ia-taskplan": {
+      "id": "ia-taskplan",
+      "path": "./src/stories/TaskPlan.stories.tsx",
+      "name": "TaskPlan",
+      "description": "Plano de um assistente de IA: o que já fez, o que está fazendo e o que falta.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TaskPlan",
+        "exportName": "TaskPlan",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TaskPlanProps",
+              "fileName": "src/components/TaskPlan/TaskPlan.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TaskPlanProps",
+                "fileName": "src/components/TaskPlan/TaskPlan.tsx"
+              }
+            ]
+          },
+          "tasks": {
+            "name": "tasks",
+            "required": true,
+            "type": {
+              "name": "PlanTask[]",
+              "element": {
+                "name": "PlanTask"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TaskPlanProps",
+              "fileName": "src/components/TaskPlan/TaskPlan.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TaskPlanProps",
+                "fileName": "src/components/TaskPlan/TaskPlan.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TaskPlanProps",
+              "fileName": "src/components/TaskPlan/TaskPlan.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TaskPlanProps",
+                "fileName": "src/components/TaskPlan/TaskPlan.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tasks": {
+          "name": "tasks",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "PlanTask[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PlanTask"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "PlanTask[]"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

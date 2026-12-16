@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "json-viewer",
+  "type": "registry:block",
+  "title": "JsonViewer",
+  "description": "Árvore recolhível de um JSON, com `<details>` nativo: teclado e leitor de tela de graça.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/json-viewer-demo.tsx",
+      "type": "registry:component",
+      "content": "import { JsonViewer } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <JsonViewer\n      label=\"Resposta da API\"\n      value={{ id: \"ped_1042\", pago: true, total: 189.9, itens: [{ sku: \"CAF-01\", qtd: 2 }], cupom: null }}\n    />\n  );\n}\n"
+    }
+  ]
+}

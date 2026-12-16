@@ -1,0 +1,314 @@
+{
+  "components": {
+    "navegação-tabs": {
+      "id": "navegação-tabs",
+      "path": "./src/stories/Tabs.stories.tsx",
+      "name": "Tabs",
+      "description": "`<Tabs items value onChange label />` (API por itens) ou composável:\n`<Tabs.Root><Tabs.List label><Tabs.Trigger value/></Tabs.List><Tabs.Content value/></Tabs.Root>`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Tabs",
+        "exportName": "Tabs",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "TabItem<K>[]",
+              "element": {
+                "name": "TabItem<K>"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: K) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo acessível do tablist.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"underline\" | \"pill\"",
+              "value": [
+                {
+                  "value": "\"underline\""
+                },
+                {
+                  "value": "\"pill\""
+                }
+              ]
+            },
+            "description": "`underline` = abas clássicas; `pill` = controle segmentado (games-gallery).",
+            "defaultValue": {
+              "value": "\"underline\""
+            },
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "idPrefix": {
+            "name": "idPrefix",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Prefixo dos ids, para ligar a `aria-controls` dos painéis.",
+            "defaultValue": {
+              "value": "\"sn-tab\""
+            },
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "hasPanels": {
+            "name": "hasPanels",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Há painéis com id `${idPrefix}-panel-${key}`: liga `aria-controls`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/Tabs/Tabs.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "TabItem<K>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TabItem<K>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "TabItem<K>[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: K) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: K) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Rótulo acessível do tablist.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`underline` = abas clássicas; `pill` = controle segmentado (games-gallery).",
+          "type": {
+            "required": false,
+            "raw": "\"underline\" | \"pill\"",
+            "name": "enum",
+            "value": [
+              "underline",
+              "pill"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"underline\" | \"pill\""
+            },
+            "defaultValue": {
+              "summary": "\"underline\""
+            }
+          }
+        },
+        "idPrefix": {
+          "name": "idPrefix",
+          "description": "Prefixo dos ids, para ligar a `aria-controls` dos painéis.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"sn-tab\""
+            }
+          }
+        },
+        "hasPanels": {
+          "name": "hasPanels",
+          "description": "Há painéis com id `${idPrefix}-panel-${key}`: liga `aria-controls`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

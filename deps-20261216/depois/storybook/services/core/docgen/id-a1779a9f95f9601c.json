@@ -1,0 +1,192 @@
+{
+  "components": {
+    "ações-alertdialog": {
+      "id": "ações-alertdialog",
+      "path": "./src/stories/AlertDialog.stories.tsx",
+      "name": "AlertDialog",
+      "description": "Diálogo de confirmação sobre `<dialog>` nativo, para ações destrutivas ou irreversíveis.\nPartes: `AlertDialog.Trigger`, `Content`, `Header`, `Title`, `Description`, `Footer`, `Action`, `Cancel`\n(também exportadas como `AlertDialogTrigger`, `AlertDialogAction`...).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AlertDialog",
+        "exportName": "AlertDialog",
+        "filePath": "src/index.ts",
+        "props": {
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controlado. Omitido, o diálogo guarda o próprio estado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertDialogProps",
+              "fileName": "src/components/AlertDialog/AlertDialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertDialogProps",
+                "fileName": "src/components/AlertDialog/AlertDialog.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Estado inicial no modo não controlado.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AlertDialogProps",
+              "fileName": "src/components/AlertDialog/AlertDialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertDialogProps",
+                "fileName": "src/components/AlertDialog/AlertDialog.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Avisa toda abertura/fechamento.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertDialogProps",
+              "fileName": "src/components/AlertDialog/AlertDialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertDialogProps",
+                "fileName": "src/components/AlertDialog/AlertDialog.tsx"
+              }
+            ]
+          },
+          "portal": {
+            "name": "portal",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Monta o `<dialog>` em `document.body`. Padrão: `true`.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "AlertDialogProps",
+              "fileName": "src/components/AlertDialog/AlertDialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertDialogProps",
+                "fileName": "src/components/AlertDialog/AlertDialog.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertDialogProps",
+              "fileName": "src/components/AlertDialog/AlertDialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertDialogProps",
+                "fileName": "src/components/AlertDialog/AlertDialog.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "open": {
+          "name": "open",
+          "description": "Controlado. Omitido, o diálogo guarda o próprio estado.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Estado inicial no modo não controlado.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Avisa toda abertura/fechamento.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "portal": {
+          "name": "portal",
+          "description": "Monta o `<dialog>` em `document.body`. Padrão: `true`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

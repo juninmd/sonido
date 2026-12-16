@@ -1,0 +1,438 @@
+{
+  "components": {
+    "layout-text": {
+      "id": "layout-text",
+      "path": "./src/stories/Text.stories.tsx",
+      "name": "Text",
+      "description": "Texto do corpo na escala de 3 tamanhos do Sonido. Use no lugar de `style={{ fontSize, color }}`:\nnada abaixo de 13px e a cor segue o tema.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Text",
+        "exportName": "Text",
+        "filePath": "src/index.ts",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"xs\" | \"sm\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"xs\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "Tamanho da escala do corpo: `xs` 13px (legenda, mínimo legível), `sm` 15px (padrão), `lg` 18px.",
+            "defaultValue": {
+              "value": "\"sm\""
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/Text/Text.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"dim\" | \"faint\" | \"inherit\" | \"accent\" | \"success\" | \"warning\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"dim\""
+                },
+                {
+                  "value": "\"faint\""
+                },
+                {
+                  "value": "\"inherit\""
+                },
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "`default` texto principal, `dim` secundário, `faint` dica, `inherit` herda a cor do pai, ou um tom semântico.",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/Text/Text.tsx"
+              }
+            ]
+          },
+          "weight": {
+            "name": "weight",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"regular\" | \"medium\" | \"strong\"",
+              "value": [
+                {
+                  "value": "\"regular\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"strong\""
+                }
+              ]
+            },
+            "description": "Peso: `regular` 400, `medium` 500, `strong` 600. Hierarquia vem do peso e da cor, não de tamanhos novos.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/Text/Text.tsx"
+              }
+            ]
+          },
+          "numeric": {
+            "name": "numeric",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Números com largura fixa (preços, tempos, contagens) sem trocar de fonte.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/Text/Text.tsx"
+              }
+            ]
+          },
+          "truncate": {
+            "name": "truncate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Corta em uma linha com reticências.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/Text/Text.tsx"
+              }
+            ]
+          },
+          "lines": {
+            "name": "lines",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Corta após N linhas com reticências (1 a 6). Não combine com `truncate`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/Text/Text.tsx"
+              }
+            ]
+          },
+          "wrap": {
+            "name": "wrap",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"anywhere\"",
+              "value": [
+                {
+                  "value": "\"anywhere\""
+                }
+              ]
+            },
+            "description": "`anywhere` quebra palavras longas (URL, código, e-mail) em qualquer ponto em vez de vazar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/Text/Text.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "ElementType | undefined"
+            },
+            "description": "Elemento: `span` (padrão), `p`, `div`, `label`, `small`...",
+            "defaultValue": {
+              "value": "\"span\""
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/Text/Text.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/Text/Text.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLElement> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Text/Text.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "Tamanho da escala do corpo: `xs` 13px (legenda, mínimo legível), `sm` 15px (padrão), `lg` 18px.",
+          "type": {
+            "required": false,
+            "raw": "\"xs\" | \"sm\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "xs",
+              "sm",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"xs\" | \"sm\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "\"sm\""
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "`default` texto principal, `dim` secundário, `faint` dica, `inherit` herda a cor do pai, ou um tom semântico.",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"dim\" | \"faint\" | \"inherit\" | \"accent\" | \"success\" | \"warning\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "dim",
+              "faint",
+              "inherit",
+              "accent",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"dim\" | \"faint\" | \"inherit\" | \"accent\" | \"success\" | \"warning\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "weight": {
+          "name": "weight",
+          "description": "Peso: `regular` 400, `medium` 500, `strong` 600. Hierarquia vem do peso e da cor, não de tamanhos novos.",
+          "type": {
+            "required": false,
+            "raw": "\"regular\" | \"medium\" | \"strong\"",
+            "name": "enum",
+            "value": [
+              "regular",
+              "medium",
+              "strong"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"regular\" | \"medium\" | \"strong\""
+            }
+          }
+        },
+        "numeric": {
+          "name": "numeric",
+          "description": "Números com largura fixa (preços, tempos, contagens) sem trocar de fonte.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "truncate": {
+          "name": "truncate",
+          "description": "Corta em uma linha com reticências.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "lines": {
+          "name": "lines",
+          "description": "Corta após N linhas com reticências (1 a 6). Não combine com `truncate`.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "wrap": {
+          "name": "wrap",
+          "description": "`anywhere` quebra palavras longas (URL, código, e-mail) em qualquer ponto em vez de vazar.",
+          "type": {
+            "required": false,
+            "raw": "\"anywhere\"",
+            "name": "enum",
+            "value": [
+              "anywhere"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"anywhere\""
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "Elemento: `span` (padrão), `p`, `div`, `label`, `small`...",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"span\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLElement> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

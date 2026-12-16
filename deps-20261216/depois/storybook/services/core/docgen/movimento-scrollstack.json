@@ -1,0 +1,134 @@
+{
+  "components": {
+    "movimento-scrollstack": {
+      "id": "movimento-scrollstack",
+      "path": "./src/stories/ScrollStack.stories.tsx",
+      "name": "ScrollStack",
+      "description": "Cartões que se empilham conforme a página rola: cada um gruda um pouco abaixo do anterior.\nÉ CSS puro (`position: sticky`); onde há animação por rolagem, os de trás também encolhem.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ScrollStack",
+        "exportName": "ScrollStack",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "ReactNode[]",
+              "element": {
+                "name": "ReactNode"
+              }
+            },
+            "description": "Cartões, na ordem em que sobem.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollStackProps",
+              "fileName": "src/components/ScrollStack/ScrollStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScrollStackProps",
+                "fileName": "src/components/ScrollStack/ScrollStack.tsx"
+              }
+            ]
+          },
+          "top": {
+            "name": "top",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Distância do topo em que o primeiro cartão gruda, em px.",
+            "defaultValue": {
+              "value": "16"
+            },
+            "parent": {
+              "name": "ScrollStackProps",
+              "fileName": "src/components/ScrollStack/ScrollStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScrollStackProps",
+                "fileName": "src/components/ScrollStack/ScrollStack.tsx"
+              }
+            ]
+          },
+          "peek": {
+            "name": "peek",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Quanto de cada cartão anterior continua aparecendo, em px.",
+            "defaultValue": {
+              "value": "14"
+            },
+            "parent": {
+              "name": "ScrollStackProps",
+              "fileName": "src/components/ScrollStack/ScrollStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScrollStackProps",
+                "fileName": "src/components/ScrollStack/ScrollStack.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "Cartões, na ordem em que sobem.",
+          "type": {
+            "required": true,
+            "raw": "ReactNode[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ReactNode"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode[]"
+            }
+          }
+        },
+        "top": {
+          "name": "top",
+          "description": "Distância do topo em que o primeiro cartão gruda, em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "16"
+            }
+          }
+        },
+        "peek": {
+          "name": "peek",
+          "description": "Quanto de cada cartão anterior continua aparecendo, em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "14"
+            }
+          }
+        }
+      }
+    }
+  }
+}

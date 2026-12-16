@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-bar",
+  "type": "registry:block",
+  "title": "SegmentedBar",
+  "description": "Um todo dividido em partes: barra horizontal em blocos, legenda e tabela oculta para leitores de tela.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/segmented-bar-demo.tsx",
+      "type": "registry:component",
+      "content": "import { SegmentedBar } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <SegmentedBar\n      label=\"Composição da biblioteca\"\n      format={(n) => n + \" títulos\"}\n      segments={[\n        { label: \"Filmes\", value: 142, tone: \"accent\" },\n        { label: \"Séries\", value: 88, tone: \"violet\" },\n        { label: \"Animes\", value: 41, tone: \"aqua\" },\n        { label: \"Documentários\", value: 9, tone: \"gold\" },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

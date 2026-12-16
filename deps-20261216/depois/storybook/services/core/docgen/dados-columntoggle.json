@@ -1,0 +1,126 @@
+{
+  "components": {
+    "dados-columntoggle": {
+      "id": "dados-columntoggle",
+      "path": "./src/stories/ColumnToggle.stories.tsx",
+      "name": "ColumnToggle",
+      "description": "Botão \"Colunas\" para escolher o que a tabela mostra. A última coluna visível não pode ser escondida.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ColumnToggle",
+        "exportName": "ColumnToggle",
+        "filePath": "src/index.ts",
+        "props": {
+          "columns": {
+            "name": "columns",
+            "required": true,
+            "type": {
+              "name": "{ key: string; label: string; }[]",
+              "element": {
+                "name": "{ key: string; label: string; }"
+              }
+            },
+            "description": "Colunas que a pessoa pode mostrar ou esconder.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ColumnToggleProps",
+              "fileName": "src/components/ColumnToggle/ColumnToggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColumnToggleProps",
+                "fileName": "src/components/ColumnToggle/ColumnToggle.tsx"
+              }
+            ]
+          },
+          "hiddenColumns": {
+            "name": "hiddenColumns",
+            "required": true,
+            "type": {
+              "name": "ReadonlySet<string>"
+            },
+            "description": "Chaves escondidas. Passe o mesmo conjunto em `DataTable hiddenColumns`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ColumnToggleProps",
+              "fileName": "src/components/ColumnToggle/ColumnToggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColumnToggleProps",
+                "fileName": "src/components/ColumnToggle/ColumnToggle.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(hiddenColumns: Set<string>) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ColumnToggleProps",
+              "fileName": "src/components/ColumnToggle/ColumnToggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColumnToggleProps",
+                "fileName": "src/components/ColumnToggle/ColumnToggle.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "columns": {
+          "name": "columns",
+          "description": "Colunas que a pessoa pode mostrar ou esconder.",
+          "type": {
+            "required": true,
+            "raw": "{ key: string; label: string; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ key: string; label: string; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "{ key: string; label: string; }[]"
+            }
+          }
+        },
+        "hiddenColumns": {
+          "name": "hiddenColumns",
+          "description": "Chaves escondidas. Passe o mesmo conjunto em `DataTable hiddenColumns`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReadonlySet<string>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReadonlySet<string>"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(hiddenColumns: Set<string>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(hiddenColumns: Set<string>) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "layout-container": {
+      "id": "layout-container",
+      "name": "Container",
+      "path": "./src/stories/Container.stories.tsx",
+      "import": "import { Container, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "layout-container--exemplo": {
+          "id": "layout-container--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

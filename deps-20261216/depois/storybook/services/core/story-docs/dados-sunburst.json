@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-sunburst": {
+      "id": "dados-sunburst",
+      "name": "Sunburst",
+      "path": "./src/stories/Sunburst.stories.tsx",
+      "import": "import { LiveExample, Sunburst } from '@juninmd/sonido';",
+      "stories": {
+        "dados-sunburst--exemplo": {
+          "id": "dados-sunburst--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

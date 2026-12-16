@@ -1,0 +1,18 @@
+{
+  "components": {
+    "movimento-shimmertext": {
+      "id": "movimento-shimmertext",
+      "path": "./src/stories/ShimmerText.stories.tsx",
+      "name": "ShimmerText",
+      "description": "Texto com um reflexo que passa, para dizer \"ainda trabalhando\" sem girar nada.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ShimmerText",
+        "exportName": "ShimmerText",
+        "filePath": "src/index.ts",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

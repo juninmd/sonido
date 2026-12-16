@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-emptystate": {
+      "id": "feedback-emptystate",
+      "name": "EmptyState",
+      "path": "./src/stories/EmptyState.stories.tsx",
+      "import": "import { EmptyState, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-emptystate--exemplo": {
+          "id": "feedback-emptystate--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

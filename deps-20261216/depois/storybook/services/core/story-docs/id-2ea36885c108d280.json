@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-tiltcard": {
+      "id": "superfícies-tiltcard",
+      "name": "TiltCard",
+      "path": "./src/stories/TiltCard.stories.tsx",
+      "import": "import { LiveExample, TiltCard } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-tiltcard--exemplo": {
+          "id": "superfícies-tiltcard--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

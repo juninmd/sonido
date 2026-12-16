@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ia-conversation": {
+      "id": "ia-conversation",
+      "name": "Conversation",
+      "path": "./src/stories/Conversation.stories.tsx",
+      "import": "import { Conversation, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "ia-conversation--exemplo": {
+          "id": "ia-conversation--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

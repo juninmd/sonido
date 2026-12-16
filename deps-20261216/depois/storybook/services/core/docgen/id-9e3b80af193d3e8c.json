@@ -1,0 +1,190 @@
+{
+  "components": {
+    "navegação-profilemenu": {
+      "id": "navegação-profilemenu",
+      "path": "./src/stories/ProfileMenu.stories.tsx",
+      "name": "ProfileMenu",
+      "description": "Cartão da conta para o menu do avatar: pessoa, progresso do perfil e ações.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProfileMenu",
+        "exportName": "ProfileMenu",
+        "filePath": "src/index.ts",
+        "props": {
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome de quem entrou.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProfileMenuProps",
+              "fileName": "src/components/ProfileMenu/ProfileMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProfileMenuProps",
+                "fileName": "src/components/ProfileMenu/ProfileMenu.tsx"
+              }
+            ]
+          },
+          "email": {
+            "name": "email",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "E-mail sob o nome; trunca com reticências quando longo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProfileMenuProps",
+              "fileName": "src/components/ProfileMenu/ProfileMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProfileMenuProps",
+                "fileName": "src/components/ProfileMenu/ProfileMenu.tsx"
+              }
+            ]
+          },
+          "avatar": {
+            "name": "avatar",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Substitui o avatar de iniciais (ex.: uma foto).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProfileMenuProps",
+              "fileName": "src/components/ProfileMenu/ProfileMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProfileMenuProps",
+                "fileName": "src/components/ProfileMenu/ProfileMenu.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "ProfileMenuItem[]",
+              "element": {
+                "name": "ProfileMenuItem"
+              }
+            },
+            "description": "Ações da conta.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProfileMenuProps",
+              "fileName": "src/components/ProfileMenu/ProfileMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProfileMenuProps",
+                "fileName": "src/components/ProfileMenu/ProfileMenu.tsx"
+              }
+            ]
+          },
+          "setup": {
+            "name": "setup",
+            "required": false,
+            "type": {
+              "name": "ProfileSetup"
+            },
+            "description": "Progresso de completar o perfil; sem ele, some.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProfileMenuProps",
+              "fileName": "src/components/ProfileMenu/ProfileMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProfileMenuProps",
+                "fileName": "src/components/ProfileMenu/ProfileMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "description": "Nome de quem entrou.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "email": {
+          "name": "email",
+          "description": "E-mail sob o nome; trunca com reticências quando longo.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "avatar": {
+          "name": "avatar",
+          "description": "Substitui o avatar de iniciais (ex.: uma foto).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "Ações da conta.",
+          "type": {
+            "required": true,
+            "raw": "ProfileMenuItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ProfileMenuItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ProfileMenuItem[]"
+            }
+          }
+        },
+        "setup": {
+          "name": "setup",
+          "description": "Progresso de completar o perfil; sem ele, some.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ProfileSetup"
+          },
+          "table": {
+            "type": {
+              "summary": "ProfileSetup"
+            }
+          }
+        }
+      }
+    }
+  }
+}

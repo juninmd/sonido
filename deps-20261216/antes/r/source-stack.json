@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "source-stack",
+  "type": "registry:block",
+  "title": "SourceStack",
+  "description": "\"3 fontes · Folha · InfoMoney +1\": a mesma história em outras fontes, a um clique de distância",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/source-stack-demo.tsx",
+      "type": "registry:component",
+      "content": "import { SourceStack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const links = [\n    { id: \"1\", source: \"Folha\", title: \"Selic fica em 10,5% após reunião do Copom\", url: \"#\", meta: \"há 2 h\" },\n    { id: \"2\", source: \"InfoMoney\", title: \"Copom mantém juros e sinaliza cautela\", url: \"#\", meta: \"há 3 h\" },\n    { id: \"3\", source: \"Valor\", title: \"Decisão do BC divide analistas\", url: \"#\", meta: \"há 5 h\" },\n    { id: \"4\", source: \"Estadão\", title: \"Juros seguem altos\", url: \"#\", meta: \"ontem\" },\n  ];\n  return <SourceStack source=\"G1\" count={5} links={links} />;\n}\n"
+    }
+  ]
+}

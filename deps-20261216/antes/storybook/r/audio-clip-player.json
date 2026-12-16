@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "audio-clip-player",
+  "type": "registry:block",
+  "title": "AudioClipPlayer",
+  "description": "Player de um trecho curto (SentenceAudioPlayer do pobre-lingo): áudio nativo com controles e",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/audio-clip-player-demo.tsx",
+      "type": "registry:component",
+      "content": "import { AudioClipPlayer } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <AudioClipPlayer\n      src=\"https://example.com/frase.mp3\"\n      label=\"Frase em inglês: I have been learning English for two years.\"\n      attribution=\"Tatoeba, CC BY 2.0\"\n      rates={[1, 0.75]}\n    />\n  );\n}\n"
+    }
+  ]
+}

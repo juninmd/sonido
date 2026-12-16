@@ -1,0 +1,153 @@
+{
+  "components": {
+    "feedback-livebadge": {
+      "id": "feedback-livebadge",
+      "path": "./src/stories/LiveBadge.stories.tsx",
+      "name": "LiveBadge",
+      "description": "Selo \"AO VIVO\" com o ponto de tally (treta-aovivo / eleicoes-radar).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LiveBadge",
+        "exportName": "LiveBadge",
+        "filePath": "src/index.ts",
+        "props": {
+          "live": {
+            "name": "live",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Ao vivo: ponto vermelho pulsando.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "LiveBadgeProps",
+              "fileName": "src/components/LiveBadge/LiveBadge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LiveBadgeProps",
+                "fileName": "src/components/LiveBadge/LiveBadge.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LiveBadgeProps",
+              "fileName": "src/components/LiveBadge/LiveBadge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LiveBadgeProps",
+                "fileName": "src/components/LiveBadge/LiveBadge.tsx"
+              }
+            ]
+          },
+          "offLabel": {
+            "name": "offLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LiveBadgeProps",
+              "fileName": "src/components/LiveBadge/LiveBadge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LiveBadgeProps",
+                "fileName": "src/components/LiveBadge/LiveBadge.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LiveBadgeProps",
+              "fileName": "src/components/LiveBadge/LiveBadge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LiveBadgeProps",
+                "fileName": "src/components/LiveBadge/LiveBadge.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "live": {
+          "name": "live",
+          "description": "Ao vivo: ponto vermelho pulsando.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "offLabel": {
+          "name": "offLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

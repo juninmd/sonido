@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-progress",
+  "type": "registry:block",
+  "title": "ScrollProgress",
+  "description": "Barra fina no topo da página que cresce com a rolagem (progresso de leitura).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/scroll-progress-demo.tsx",
+      "type": "registry:component",
+      "content": "import { ScrollProgress, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack gap=\"sm\">\n      <ScrollProgress label=\"Progresso de leitura\" />\n      <Text>Role a página: a barra aparece no topo depois de 5% e cresce até o fim.</Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

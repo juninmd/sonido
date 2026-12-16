@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "annotated-text",
+  "type": "registry:block",
+  "title": "AnnotatedText",
+  "description": "Texto com palavras interativas (InteractiveText do pobre-lingo): cada token com `id` abre um",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/annotated-text-demo.tsx",
+      "type": "registry:component",
+      "content": "import { AnnotatedText, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const dictionary = { casa: \"house\", azul: \"blue\" };\n  return (\n    <AnnotatedText\n      label=\"Texto com palavras interativas\"\n      tokens={[\n        { text: \"A \" },\n        { text: \"casa\", id: \"casa\" },\n        { text: \" é \" },\n        { text: \"azul\", id: \"azul\" },\n        { text: \".\" },\n      ]}\n      onWordClick={() => {}}\n      renderPanel={(id) => <Text size=\"sm\">{dictionary[id]}</Text>}\n    />\n  );\n}\n"
+    }
+  ]
+}

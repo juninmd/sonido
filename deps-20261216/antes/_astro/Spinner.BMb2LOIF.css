@@ -1,0 +1,1 @@
+@layer sonido.components{.sn-spinner{flex:none;animation:.8s linear infinite sn-spin}@keyframes sn-spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.sn-spinner{animation-duration:2.4s}}}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "widgets-routemap": {
+      "id": "widgets-routemap",
+      "name": "RouteMap",
+      "path": "./src/stories/RouteMap.stories.tsx",
+      "import": "import { LiveExample, RouteMap } from '@juninmd/sonido';",
+      "stories": {
+        "widgets-routemap--exemplo": {
+          "id": "widgets-routemap--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

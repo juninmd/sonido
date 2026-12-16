@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ia-citation": {
+      "id": "ia-citation",
+      "name": "Citation",
+      "path": "./src/stories/Citation.stories.tsx",
+      "import": "import { Citation, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "ia-citation--exemplo": {
+          "id": "ia-citation--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

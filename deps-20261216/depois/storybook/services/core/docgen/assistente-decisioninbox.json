@@ -1,0 +1,93 @@
+{
+  "components": {
+    "assistente-decisioninbox": {
+      "id": "assistente-decisioninbox",
+      "path": "./src/stories/DecisionInbox.stories.tsx",
+      "name": "DecisionInbox",
+      "description": "Decisões abertas com duas respostas rápidas cada; ao responder, a linha confirma e dobra.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DecisionInbox",
+        "exportName": "DecisionInbox",
+        "filePath": "src/index.ts",
+        "props": {
+          "decisions": {
+            "name": "decisions",
+            "required": true,
+            "type": {
+              "name": "Decision[]",
+              "element": {
+                "name": "Decision"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DecisionInboxProps",
+              "fileName": "src/components/DecisionInbox/DecisionInbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DecisionInboxProps",
+                "fileName": "src/components/DecisionInbox/DecisionInbox.tsx"
+              }
+            ]
+          },
+          "onDecide": {
+            "name": "onDecide",
+            "required": false,
+            "type": {
+              "name": "(decision: Decision, answer: DecisionAnswer) => void"
+            },
+            "description": "Chamado quando alguém escolhe uma resposta.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DecisionInboxProps",
+              "fileName": "src/components/DecisionInbox/DecisionInbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DecisionInboxProps",
+                "fileName": "src/components/DecisionInbox/DecisionInbox.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "decisions": {
+          "name": "decisions",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "Decision[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Decision"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Decision[]"
+            }
+          }
+        },
+        "onDecide": {
+          "name": "onDecide",
+          "description": "Chamado quando alguém escolhe uma resposta.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(decision: Decision, answer: DecisionAnswer) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(decision: Decision, answer: DecisionAnswer) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

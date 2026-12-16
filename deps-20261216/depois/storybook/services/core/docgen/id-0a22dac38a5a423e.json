@@ -1,0 +1,251 @@
+{
+  "components": {
+    "exibição-badge": {
+      "id": "exibição-badge",
+      "path": "./src/stories/Badge.stories.tsx",
+      "name": "Badge",
+      "description": "Pílula para status, contagem e categoria.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Badge",
+        "exportName": "Badge",
+        "filePath": "src/index.ts",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"neutral\" | \"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"neutral\""
+                },
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"violet\""
+                },
+                {
+                  "value": "\"aqua\""
+                },
+                {
+                  "value": "\"gold\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"neutral\""
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "appearance": {
+            "name": "appearance",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"soft\" | \"solid\" | \"count\"",
+              "value": [
+                {
+                  "value": "\"soft\""
+                },
+                {
+                  "value": "\"solid\""
+                },
+                {
+                  "value": "\"count\""
+                }
+              ]
+            },
+            "description": "`soft` = pílula tingida; `solid` = preenchida.",
+            "defaultValue": {
+              "value": "\"soft\""
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "dot": {
+            "name": "dot",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra um ponto de status antes do texto.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "live": {
+            "name": "live",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Estado ao vivo: o ponto emite um pulso (StatusPill do mika).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ícone antes do texto (ignorado com `dot` ou `live`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/Badge/Badge.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"neutral\" | \"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "neutral",
+              "accent",
+              "violet",
+              "aqua",
+              "gold",
+              "info",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"neutral\" | \"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"info\" | \"success\" | \"warning\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "\"neutral\""
+            }
+          }
+        },
+        "appearance": {
+          "name": "appearance",
+          "description": "`soft` = pílula tingida; `solid` = preenchida.",
+          "type": {
+            "required": false,
+            "raw": "\"soft\" | \"solid\" | \"count\"",
+            "name": "enum",
+            "value": [
+              "soft",
+              "solid",
+              "count"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"soft\" | \"solid\" | \"count\""
+            },
+            "defaultValue": {
+              "summary": "\"soft\""
+            }
+          }
+        },
+        "dot": {
+          "name": "dot",
+          "description": "Mostra um ponto de status antes do texto.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "live": {
+          "name": "live",
+          "description": "Estado ao vivo: o ponto emite um pulso (StatusPill do mika).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Ícone antes do texto (ignorado com `dot` ou `live`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

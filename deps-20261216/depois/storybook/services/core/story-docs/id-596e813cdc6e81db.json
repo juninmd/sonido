@@ -1,0 +1,21 @@
+{
+  "components": {
+    "mídia-mediacontrols": {
+      "id": "mídia-mediacontrols",
+      "name": "MediaControls",
+      "path": "./src/stories/MediaControls.stories.tsx",
+      "import": "import { LiveExample, MediaControls } from '@juninmd/sonido';",
+      "stories": {
+        "mídia-mediacontrols--exemplo": {
+          "id": "mídia-mediacontrols--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

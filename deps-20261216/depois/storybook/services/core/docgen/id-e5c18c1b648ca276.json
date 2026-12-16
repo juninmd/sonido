@@ -1,0 +1,310 @@
+{
+  "components": {
+    "formulários-togglecard": {
+      "id": "formulários-togglecard",
+      "path": "./src/stories/ToggleCard.stories.tsx",
+      "name": "ToggleCard",
+      "description": "Cartão que liga/desliga um recurso inteiro (FeatureCard do mika): `aria-pressed`, ícone tinge e o check desenha.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ToggleCard",
+        "exportName": "ToggleCard",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleCardProps",
+              "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleCardProps",
+                "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleCardProps",
+              "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleCardProps",
+                "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleCardProps",
+              "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleCardProps",
+                "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+              }
+            ]
+          },
+          "checked": {
+            "name": "checked",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleCardProps",
+              "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleCardProps",
+                "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(checked: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleCardProps",
+              "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleCardProps",
+                "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+              }
+            ]
+          },
+          "detail": {
+            "name": "detail",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto pequeno em mono (ex.: modelo, porta).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleCardProps",
+              "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleCardProps",
+                "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+              }
+            ]
+          },
+          "onLabel": {
+            "name": "onLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulos de estado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleCardProps",
+              "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleCardProps",
+                "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+              }
+            ]
+          },
+          "offLabel": {
+            "name": "offLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleCardProps",
+              "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleCardProps",
+                "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleCardProps",
+              "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleCardProps",
+                "fileName": "src/components/ToggleCard/ToggleCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "checked": {
+          "name": "checked",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(checked: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(checked: boolean) => void"
+            }
+          }
+        },
+        "detail": {
+          "name": "detail",
+          "description": "Texto pequeno em mono (ex.: modelo, porta).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onLabel": {
+          "name": "onLabel",
+          "description": "Rótulos de estado.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "offLabel": {
+          "name": "offLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

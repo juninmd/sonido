@@ -1,0 +1,407 @@
+{
+  "components": {
+    "mídia-captions": {
+      "id": "mídia-captions",
+      "path": "./src/stories/Captions.stories.tsx",
+      "name": "Captions",
+      "description": "Faixa de legenda sobre o vídeo (player-captions-view do nerd-watch). Mostra uma fala por vez e,\ncom `onOffsetChange`, deixa adiantar ou atrasar em passos de 100 ms.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Captions",
+        "exportName": "Captions",
+        "filePath": "src/index.ts",
+        "props": {
+          "cues": {
+            "name": "cues",
+            "required": true,
+            "type": {
+              "name": "CaptionCue[]",
+              "element": {
+                "name": "CaptionCue"
+              }
+            },
+            "description": "Falas em ordem de tempo. Só a de `activeIndex` aparece.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaptionsProps",
+              "fileName": "src/components/Captions/Captions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaptionsProps",
+                "fileName": "src/components/Captions/Captions.tsx"
+              }
+            ]
+          },
+          "activeIndex": {
+            "name": "activeIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Índice da fala a mostrar. Padrão: 0.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "CaptionsProps",
+              "fileName": "src/components/Captions/Captions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaptionsProps",
+                "fileName": "src/components/Captions/Captions.tsx"
+              }
+            ]
+          },
+          "offsetMs": {
+            "name": "offsetMs",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Deslocamento aplicado à legenda, em ms. Só informativo sem `onOffsetChange`.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "CaptionsProps",
+              "fileName": "src/components/Captions/Captions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaptionsProps",
+                "fileName": "src/components/Captions/Captions.tsx"
+              }
+            ]
+          },
+          "onOffsetChange": {
+            "name": "onOffsetChange",
+            "required": false,
+            "type": {
+              "name": "(offsetMs: number) => void"
+            },
+            "description": "Com `onOffsetChange`, mostra os botões de ajuste fino (passos de 100 ms e zerar).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaptionsProps",
+              "fileName": "src/components/Captions/Captions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaptionsProps",
+                "fileName": "src/components/Captions/Captions.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "Tamanho do texto. Padrão: \"md\".",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "CaptionsProps",
+              "fileName": "src/components/Captions/Captions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaptionsProps",
+                "fileName": "src/components/Captions/Captions.tsx"
+              }
+            ]
+          },
+          "background": {
+            "name": "background",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Opacidade do fundo da fala, de 0 a 100. Padrão: 60.",
+            "defaultValue": {
+              "value": "60"
+            },
+            "parent": {
+              "name": "CaptionsProps",
+              "fileName": "src/components/Captions/Captions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaptionsProps",
+                "fileName": "src/components/Captions/Captions.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"white\" | \"yellow\"",
+              "value": [
+                {
+                  "value": "\"white\""
+                },
+                {
+                  "value": "\"yellow\""
+                }
+              ]
+            },
+            "description": "Cor do texto. Padrão: \"white\" (texto do tema).",
+            "defaultValue": {
+              "value": "\"white\""
+            },
+            "parent": {
+              "name": "CaptionsProps",
+              "fileName": "src/components/Captions/Captions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaptionsProps",
+                "fileName": "src/components/Captions/Captions.tsx"
+              }
+            ]
+          },
+          "captionsStyle": {
+            "name": "captionsStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Estilo extra aplicado à fala (ex.: fonte ou cor própria do app). Sobrescreve os ajustes acima.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaptionsProps",
+              "fileName": "src/components/Captions/Captions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaptionsProps",
+                "fileName": "src/components/Captions/Captions.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do bloco de legendas. Padrão: mensagem `captions`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaptionsProps",
+              "fileName": "src/components/Captions/Captions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaptionsProps",
+                "fileName": "src/components/Captions/Captions.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CaptionsProps",
+              "fileName": "src/components/Captions/Captions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CaptionsProps",
+                "fileName": "src/components/Captions/Captions.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "cues": {
+          "name": "cues",
+          "description": "Falas em ordem de tempo. Só a de `activeIndex` aparece.",
+          "type": {
+            "required": true,
+            "raw": "CaptionCue[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "CaptionCue"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "CaptionCue[]"
+            }
+          }
+        },
+        "activeIndex": {
+          "name": "activeIndex",
+          "description": "Índice da fala a mostrar. Padrão: 0.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "offsetMs": {
+          "name": "offsetMs",
+          "description": "Deslocamento aplicado à legenda, em ms. Só informativo sem `onOffsetChange`.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "onOffsetChange": {
+          "name": "onOffsetChange",
+          "description": "Com `onOffsetChange`, mostra os botões de ajuste fino (passos de 100 ms e zerar).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(offsetMs: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(offsetMs: number) => void"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Tamanho do texto. Padrão: \"md\".",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "background": {
+          "name": "background",
+          "description": "Opacidade do fundo da fala, de 0 a 100. Padrão: 60.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "60"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "Cor do texto. Padrão: \"white\" (texto do tema).",
+          "type": {
+            "required": false,
+            "raw": "\"white\" | \"yellow\"",
+            "name": "enum",
+            "value": [
+              "white",
+              "yellow"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"white\" | \"yellow\""
+            },
+            "defaultValue": {
+              "summary": "\"white\""
+            }
+          }
+        },
+        "captionsStyle": {
+          "name": "captionsStyle",
+          "description": "Estilo extra aplicado à fala (ex.: fonte ou cor própria do app). Sobrescreve os ajustes acima.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome do bloco de legendas. Padrão: mensagem `captions`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

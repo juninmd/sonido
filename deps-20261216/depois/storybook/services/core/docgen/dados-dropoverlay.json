@@ -1,0 +1,292 @@
+{
+  "components": {
+    "dados-dropoverlay": {
+      "id": "dados-dropoverlay",
+      "path": "./src/stories/DropOverlay.stories.tsx",
+      "name": "DropOverlay",
+      "description": "Camada de \"solte aqui\" na janela inteira, para importar arrastando arquivos de qualquer lugar.\nComplementa o `FileUpload`, que continua sendo o caminho por teclado (games-gallery).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DropOverlay",
+        "exportName": "DropOverlay",
+        "filePath": "src/index.ts",
+        "props": {
+          "onDrop": {
+            "name": "onDrop",
+            "required": false,
+            "type": {
+              "name": "(files: File[]) => void"
+            },
+            "description": "Arquivos soltos na janela, já filtrados por `accept`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropOverlayProps",
+              "fileName": "src/components/DropOverlay/DropOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropOverlayProps",
+                "fileName": "src/components/DropOverlay/DropOverlay.tsx"
+              }
+            ]
+          },
+          "accept": {
+            "name": "accept",
+            "required": false,
+            "type": {
+              "name": "readonly string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Extensões (`.zip`) ou tipos (`image/*`) aceitos. Sem ele, aceita tudo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropOverlayProps",
+              "fileName": "src/components/DropOverlay/DropOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropOverlayProps",
+                "fileName": "src/components/DropOverlay/DropOverlay.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Texto grande do alvo. Padrão: `messages.dropHere`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropOverlayProps",
+              "fileName": "src/components/DropOverlay/DropOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropOverlayProps",
+                "fileName": "src/components/DropOverlay/DropOverlay.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Linha de apoio, ex.: \"ROMs entram na biblioteca; imagens viram capa.\"",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropOverlayProps",
+              "fileName": "src/components/DropOverlay/DropOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropOverlayProps",
+                "fileName": "src/components/DropOverlay/DropOverlay.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ícone decorativo acima do texto.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropOverlayProps",
+              "fileName": "src/components/DropOverlay/DropOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropOverlayProps",
+                "fileName": "src/components/DropOverlay/DropOverlay.tsx"
+              }
+            ]
+          },
+          "active": {
+            "name": "active",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controla a camada por fora, para drops que a página não vê (ex.: evento nativo do Tauri).\nCom ele definido, os eventos de arrastar da página são ignorados.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropOverlayProps",
+              "fileName": "src/components/DropOverlay/DropOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropOverlayProps",
+                "fileName": "src/components/DropOverlay/DropOverlay.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DropOverlayProps",
+              "fileName": "src/components/DropOverlay/DropOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropOverlayProps",
+                "fileName": "src/components/DropOverlay/DropOverlay.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropOverlayProps",
+              "fileName": "src/components/DropOverlay/DropOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropOverlayProps",
+                "fileName": "src/components/DropOverlay/DropOverlay.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onDrop": {
+          "name": "onDrop",
+          "description": "Arquivos soltos na janela, já filtrados por `accept`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(files: File[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(files: File[]) => void"
+            }
+          }
+        },
+        "accept": {
+          "name": "accept",
+          "description": "Extensões (`.zip`) ou tipos (`image/*`) aceitos. Sem ele, aceita tudo.",
+          "type": {
+            "required": false,
+            "raw": "readonly string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Texto grande do alvo. Padrão: `messages.dropHere`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "Linha de apoio, ex.: \"ROMs entram na biblioteca; imagens viram capa.\"",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Ícone decorativo acima do texto.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "active": {
+          "name": "active",
+          "description": "Controla a camada por fora, para drops que a página não vê (ex.: evento nativo do Tauri).\nCom ele definido, os eventos de arrastar da página são ignorados.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

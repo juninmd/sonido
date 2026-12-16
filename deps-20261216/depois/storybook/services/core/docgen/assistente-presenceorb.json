@@ -1,0 +1,299 @@
+{
+  "components": {
+    "assistente-presenceorb": {
+      "id": "assistente-presenceorb",
+      "path": "./src/stories/PresenceOrb.stories.tsx",
+      "name": "PresenceOrb",
+      "description": "Orbe de presença do mika: um só indicador para \"o que o assistente está fazendo\".\nO nível vai direto para `--lvl` no elemento (rAF), sem re-render do React.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PresenceOrb",
+        "exportName": "PresenceOrb",
+        "filePath": "src/index.ts",
+        "props": {
+          "state": {
+            "name": "state",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"idle\" | \"listening\" | \"thinking\" | \"speaking\" | \"confirming\" | \"error\" | \"offline\" | \"muted\"",
+              "value": [
+                {
+                  "value": "\"idle\""
+                },
+                {
+                  "value": "\"listening\""
+                },
+                {
+                  "value": "\"thinking\""
+                },
+                {
+                  "value": "\"speaking\""
+                },
+                {
+                  "value": "\"confirming\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"offline\""
+                },
+                {
+                  "value": "\"muted\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PresenceOrbProps",
+              "fileName": "src/components/PresenceOrb/PresenceOrb.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PresenceOrbProps",
+                "fileName": "src/components/PresenceOrb/PresenceOrb.tsx"
+              }
+            ]
+          },
+          "level": {
+            "name": "level",
+            "required": false,
+            "type": {
+              "name": "number | (() => number) | undefined"
+            },
+            "description": "Nível 0–1 (microfone ou voz). Função = lido a cada quadro, sem re-render.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "PresenceOrbProps",
+              "fileName": "src/components/PresenceOrb/PresenceOrb.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PresenceOrbProps",
+                "fileName": "src/components/PresenceOrb/PresenceOrb.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PresenceOrbProps",
+              "fileName": "src/components/PresenceOrb/PresenceOrb.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PresenceOrbProps",
+                "fileName": "src/components/PresenceOrb/PresenceOrb.tsx"
+              }
+            ]
+          },
+          "showLabel": {
+            "name": "showLabel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra a palavra de estado ao lado.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "PresenceOrbProps",
+              "fileName": "src/components/PresenceOrb/PresenceOrb.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PresenceOrbProps",
+                "fileName": "src/components/PresenceOrb/PresenceOrb.tsx"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PresenceOrbProps",
+              "fileName": "src/components/PresenceOrb/PresenceOrb.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PresenceOrbProps",
+                "fileName": "src/components/PresenceOrb/PresenceOrb.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "40"
+            },
+            "parent": {
+              "name": "PresenceOrbProps",
+              "fileName": "src/components/PresenceOrb/PresenceOrb.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PresenceOrbProps",
+                "fileName": "src/components/PresenceOrb/PresenceOrb.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PresenceOrbProps",
+              "fileName": "src/components/PresenceOrb/PresenceOrb.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PresenceOrbProps",
+                "fileName": "src/components/PresenceOrb/PresenceOrb.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "state": {
+          "name": "state",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"idle\" | \"listening\" | \"thinking\" | \"speaking\" | \"confirming\" | \"error\" | \"offline\" | \"muted\"",
+            "name": "enum",
+            "value": [
+              "idle",
+              "listening",
+              "thinking",
+              "speaking",
+              "confirming",
+              "error",
+              "offline",
+              "muted"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"idle\" | \"listening\" | \"thinking\" | \"speaking\" | \"confirming\" | \"error\" | \"offline\" | \"muted\""
+            }
+          }
+        },
+        "level": {
+          "name": "level",
+          "description": "Nível 0–1 (microfone ou voz). Função = lido a cada quadro, sem re-render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | (() => number) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | (() => number) | undefined"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showLabel": {
+          "name": "showLabel",
+          "description": "Mostra a palavra de estado ao lado.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "40"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

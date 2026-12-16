@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-call-card",
+  "type": "registry:block",
+  "title": "ToolCallCard",
+  "description": "Uma chamada de ferramenta do agente em uma linha, com status e duração; abre para argumentos e resultado.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/tool-call-card-demo.tsx",
+      "type": "registry:component",
+      "content": "import { ToolCallCard, ToolCallGroup } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <ToolCallGroup defaultOpen>\n      <ToolCallCard\n        name=\"search_web\"\n        summary=\"Preço do Sonido no npm\"\n        status=\"success\"\n        duration={842}\n        args={{ query: \"@juninmd/sonido\", limit: 3 }}\n        result={{ name: \"@juninmd/sonido\", version: \"2.47.0\" }}\n        defaultOpen\n      />\n      <ToolCallCard\n        name=\"read_file\"\n        summary=\"package.json\"\n        status=\"success\"\n        duration={120}\n        args={{ path: \"package.json\" }}\n        result=\"linhas 1 a 40 de package.json\"\n      />\n      <ToolCallCard\n        name=\"run_tests\"\n        summary=\"vitest run\"\n        status=\"running\"\n        duration={2400}\n        args={{ command: \"npm run test\" }}\n      />\n      <ToolCallCard\n        name=\"deploy\"\n        summary=\"Publicar no npm\"\n        status=\"error\"\n        duration={3100}\n        args={{ tag: \"latest\" }}\n        error=\"Token sem permissão de publicação.\"\n        onRetry={() => {}}\n        defaultOpen\n      />\n    </ToolCallGroup>\n  );\n}\n"
+    }
+  ]
+}

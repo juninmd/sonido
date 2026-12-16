@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-alert": {
+      "id": "feedback-alert",
+      "name": "Alert",
+      "path": "./src/stories/Alert.stories.tsx",
+      "import": "import { Alert, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-alert--exemplo": {
+          "id": "feedback-alert--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

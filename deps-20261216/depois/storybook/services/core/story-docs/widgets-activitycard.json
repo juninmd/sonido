@@ -1,0 +1,21 @@
+{
+  "components": {
+    "widgets-activitycard": {
+      "id": "widgets-activitycard",
+      "name": "ActivityCard",
+      "path": "./src/stories/ActivityCard.stories.tsx",
+      "import": "import { ActivityCard, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "widgets-activitycard--exemplo": {
+          "id": "widgets-activitycard--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

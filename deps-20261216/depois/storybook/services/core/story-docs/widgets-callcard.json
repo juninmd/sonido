@@ -1,0 +1,21 @@
+{
+  "components": {
+    "widgets-callcard": {
+      "id": "widgets-callcard",
+      "name": "CallCard",
+      "path": "./src/stories/CallCard.stories.tsx",
+      "import": "import { CallCard, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "widgets-callcard--exemplo": {
+          "id": "widgets-callcard--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

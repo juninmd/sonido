@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "profile-menu",
+  "type": "registry:block",
+  "title": "ProfileMenu",
+  "description": "Cartão da conta para o menu do avatar: pessoa, progresso do perfil e ações.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/profile-menu-demo.tsx",
+      "type": "registry:component",
+      "content": "import { ProfileMenu, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  return (\n    <ProfileMenu\n      name=\"Lena Hartmann\"\n      email=\"lena.hartmann@empresa.com.br\"\n      items={[\n        { id: \"conta\", label: \"Minha conta\", icon: <Icon name=\"user\" size={17} /> },\n        { id: \"notificacoes\", label: \"Notificações\", icon: <Icon name=\"star\" size={17} />, badge: 3 },\n        { id: \"config\", label: \"Configurações\", icon: <Icon name=\"gear\" size={17} /> },\n        { id: \"sair\", label: \"Sair\", icon: <Icon name=\"home\" size={17} /> },\n      ]}\n      setup={{ done: 3, total: 5, next: \"Adicionar uma foto de perfil\", onContinue: () => {} }}\n    />\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "components": {
+    "navegação-floatingheader": {
+      "id": "navegação-floatingheader",
+      "path": "./src/stories/FloatingHeader.stories.tsx",
+      "name": "FloatingHeader",
+      "description": "Cabeçalho em pílula de vidro que flutua sobre o conteúdo. Usa container query:\nabaixo de 460px de largura do pai troca os links por um menu compacto.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FloatingHeader",
+        "exportName": "FloatingHeader",
+        "filePath": "src/index.ts",
+        "props": {
+          "brand": {
+            "name": "brand",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Marca à esquerda (logo e nome).",
+            "defaultValue": null,
+            "parent": {
+              "name": "FloatingHeaderProps",
+              "fileName": "src/components/FloatingHeader/FloatingHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatingHeaderProps",
+                "fileName": "src/components/FloatingHeader/FloatingHeader.tsx"
+              }
+            ]
+          },
+          "brandHref": {
+            "name": "brandHref",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Link da marca. Padrão: \"/\".",
+            "defaultValue": {
+              "value": "\"/\""
+            },
+            "parent": {
+              "name": "FloatingHeaderProps",
+              "fileName": "src/components/FloatingHeader/FloatingHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatingHeaderProps",
+                "fileName": "src/components/FloatingHeader/FloatingHeader.tsx"
+              }
+            ]
+          },
+          "links": {
+            "name": "links",
+            "required": false,
+            "type": {
+              "name": "HeaderLink[]",
+              "element": {
+                "name": "HeaderLink"
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "FloatingHeaderProps",
+              "fileName": "src/components/FloatingHeader/FloatingHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatingHeaderProps",
+                "fileName": "src/components/FloatingHeader/FloatingHeader.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ações à direita (ex.: botão \"Instalar\"). Somem no modo compacto; repita no `menuExtra` se precisar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FloatingHeaderProps",
+              "fileName": "src/components/FloatingHeader/FloatingHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatingHeaderProps",
+                "fileName": "src/components/FloatingHeader/FloatingHeader.tsx"
+              }
+            ]
+          },
+          "menuExtra": {
+            "name": "menuExtra",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Conteúdo extra no fim do menu compacto.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FloatingHeaderProps",
+              "fileName": "src/components/FloatingHeader/FloatingHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatingHeaderProps",
+                "fileName": "src/components/FloatingHeader/FloatingHeader.tsx"
+              }
+            ]
+          },
+          "sticky": {
+            "name": "sticky",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Gruda no topo ao rolar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FloatingHeaderProps",
+              "fileName": "src/components/FloatingHeader/FloatingHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatingHeaderProps",
+                "fileName": "src/components/FloatingHeader/FloatingHeader.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo da navegação. Padrão: mensagem `mainNav`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FloatingHeaderProps",
+              "fileName": "src/components/FloatingHeader/FloatingHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatingHeaderProps",
+                "fileName": "src/components/FloatingHeader/FloatingHeader.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FloatingHeaderProps",
+              "fileName": "src/components/FloatingHeader/FloatingHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatingHeaderProps",
+                "fileName": "src/components/FloatingHeader/FloatingHeader.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "brand": {
+          "name": "brand",
+          "description": "Marca à esquerda (logo e nome).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "brandHref": {
+          "name": "brandHref",
+          "description": "Link da marca. Padrão: \"/\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"/\""
+            }
+          }
+        },
+        "links": {
+          "name": "links",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "HeaderLink[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "HeaderLink"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "HeaderLink[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Ações à direita (ex.: botão \"Instalar\"). Somem no modo compacto; repita no `menuExtra` se precisar.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "menuExtra": {
+          "name": "menuExtra",
+          "description": "Conteúdo extra no fim do menu compacto.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sticky": {
+          "name": "sticky",
+          "description": "Gruda no topo ao rolar.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Rótulo da navegação. Padrão: mensagem `mainNav`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,727 @@
+{
+  "components": {
+    "mídia-mediacontrols": {
+      "id": "mídia-mediacontrols",
+      "path": "./src/stories/MediaControls.stories.tsx",
+      "name": "MediaControls",
+      "description": "Controle de reprodução de áudio ou vídeo (PlayerBar do ytm-desktop). O estado vive no app:\no componente só desenha o transporte, o tempo e o volume e devolve as ações.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MediaControls",
+        "exportName": "MediaControls",
+        "filePath": "src/index.ts",
+        "props": {
+          "status": {
+            "name": "status",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"playing\" | \"paused\" | \"buffering\"",
+              "value": [
+                {
+                  "value": "\"playing\""
+                },
+                {
+                  "value": "\"paused\""
+                },
+                {
+                  "value": "\"buffering\""
+                }
+              ]
+            },
+            "description": "`buffering` mostra o spinner no lugar do play.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome da faixa; também é o nome acessível do bloco.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "subtitle": {
+            "name": "subtitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Linha de apoio (artista, série).",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "artwork": {
+            "name": "artwork",
+            "required": false,
+            "type": {
+              "name": "{ src?: string | undefined; }"
+            },
+            "description": "Capa. Sem `src`, o Artwork desenha o gradiente com as iniciais.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "time": {
+            "name": "time",
+            "required": true,
+            "type": {
+              "name": "MediaTime"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "onSeek": {
+            "name": "onSeek",
+            "required": true,
+            "type": {
+              "name": "(seconds: number) => void"
+            },
+            "description": "Pedido de posição, em segundos (arraste da busca).",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "onPlayPause": {
+            "name": "onPlayPause",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "onNext": {
+            "name": "onNext",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Sem esta função, o botão de próxima faixa não aparece.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "onPrevious": {
+            "name": "onPrevious",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Sem esta função, o botão de faixa anterior não aparece.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "volume": {
+            "name": "volume",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "0 a 1. Sem `onVolumeChange`, o volume não aparece.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "onVolumeChange": {
+            "name": "onVolumeChange",
+            "required": false,
+            "type": {
+              "name": "(volume: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "muted": {
+            "name": "muted",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mudo ligado. Mostra o ícone de som cortado.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "onMuteToggle": {
+            "name": "onMuteToggle",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Sem esta função, o botão de mudo não aparece.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "shuffle": {
+            "name": "shuffle",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Aleatório ligado. Sem `onShuffleToggle`, o botão não aparece.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "onShuffleToggle": {
+            "name": "onShuffleToggle",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "repeat": {
+            "name": "repeat",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"off\" | \"all\" | \"one\"",
+              "value": [
+                {
+                  "value": "\"off\""
+                },
+                {
+                  "value": "\"all\""
+                },
+                {
+                  "value": "\"one\""
+                }
+              ]
+            },
+            "description": "Repetição: `off` desligada, `all` a fila toda, `one` a faixa atual.",
+            "defaultValue": {
+              "value": "\"off\""
+            },
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "onRepeatCycle": {
+            "name": "onRepeatCycle",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Avança o modo de repetição (off, all, one). Sem ela, o botão não aparece.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ações extras à direita (curtir, fila, letra).",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "compact": {
+            "name": "compact",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Versão de uma linha, para o mini player.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classe extra no bloco raiz.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaControlsProps",
+              "fileName": "src/components/MediaControls/MediaControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaControlsProps",
+                "fileName": "src/components/MediaControls/MediaControls.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "status": {
+          "name": "status",
+          "description": "`buffering` mostra o spinner no lugar do play.",
+          "type": {
+            "required": true,
+            "raw": "\"playing\" | \"paused\" | \"buffering\"",
+            "name": "enum",
+            "value": [
+              "playing",
+              "paused",
+              "buffering"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"playing\" | \"paused\" | \"buffering\""
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Nome da faixa; também é o nome acessível do bloco.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "subtitle": {
+          "name": "subtitle",
+          "description": "Linha de apoio (artista, série).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "artwork": {
+          "name": "artwork",
+          "description": "Capa. Sem `src`, o Artwork desenha o gradiente com as iniciais.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ src?: string | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ src?: string | undefined; }"
+            }
+          }
+        },
+        "time": {
+          "name": "time",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "MediaTime"
+          },
+          "table": {
+            "type": {
+              "summary": "MediaTime"
+            }
+          }
+        },
+        "onSeek": {
+          "name": "onSeek",
+          "description": "Pedido de posição, em segundos (arraste da busca).",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(seconds: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(seconds: number) => void"
+            }
+          }
+        },
+        "onPlayPause": {
+          "name": "onPlayPause",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onNext": {
+          "name": "onNext",
+          "description": "Sem esta função, o botão de próxima faixa não aparece.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onPrevious": {
+          "name": "onPrevious",
+          "description": "Sem esta função, o botão de faixa anterior não aparece.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "volume": {
+          "name": "volume",
+          "description": "0 a 1. Sem `onVolumeChange`, o volume não aparece.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onVolumeChange": {
+          "name": "onVolumeChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(volume: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(volume: number) => void"
+            }
+          }
+        },
+        "muted": {
+          "name": "muted",
+          "description": "Mudo ligado. Mostra o ícone de som cortado.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onMuteToggle": {
+          "name": "onMuteToggle",
+          "description": "Sem esta função, o botão de mudo não aparece.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "shuffle": {
+          "name": "shuffle",
+          "description": "Aleatório ligado. Sem `onShuffleToggle`, o botão não aparece.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onShuffleToggle": {
+          "name": "onShuffleToggle",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "repeat": {
+          "name": "repeat",
+          "description": "Repetição: `off` desligada, `all` a fila toda, `one` a faixa atual.",
+          "type": {
+            "required": false,
+            "raw": "\"off\" | \"all\" | \"one\"",
+            "name": "enum",
+            "value": [
+              "off",
+              "all",
+              "one"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"off\" | \"all\" | \"one\""
+            },
+            "defaultValue": {
+              "summary": "\"off\""
+            }
+          }
+        },
+        "onRepeatCycle": {
+          "name": "onRepeatCycle",
+          "description": "Avança o modo de repetição (off, all, one). Sem ela, o botão não aparece.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Ações extras à direita (curtir, fila, letra).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "compact": {
+          "name": "compact",
+          "description": "Versão de uma linha, para o mini player.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classe extra no bloco raiz.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

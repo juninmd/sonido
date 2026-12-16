@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radial-menu",
+  "type": "registry:block",
+  "title": "RadialMenu",
+  "description": "Menu radial do mika (NeuralWheel): nós de vidro num círculo, ligados ao centro por linhas finas,",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/radial-menu-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { PresenceOrb, RadialMenu, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const [open, setOpen] = useState(true);\n  const [lValue, setLValue] = useState(\"nada ainda\");\n  const it = (k, lb, i, t, a) => ({\n    key: k,\n    label: lb,\n    icon: <Icon name={i} />,\n    tone: t,\n    active: a,\n    onSelect: () => {\n      setLValue(lb);\n    },\n  });\n  return (\n    <Stack gap=\"lg\" align=\"center\">\n      <Text tone=\"dim\" size=\"xs\">\n        {\"Clique no orbe. Escolhido: \"}\n        <b>{lValue}</b>\n      </Text>\n      <RadialMenu\n        open={open}\n        onClose={() => {\n          setOpen(false);\n        }}\n        radius={110}\n        hub={\n          <PresenceOrb\n            state=\"idle\"\n            showLabel={false}\n            size={52}\n            onClick={() => {\n              setOpen(!open);\n            }}\n          />\n        }\n        items={[\n          it(\"chat\", \"Conversar\", \"mail\", \"info\"),\n          it(\"mic\", \"Microfone\", \"play\", \"success\", true),\n          it(\"fav\", \"Favoritos\", \"heart\", \"danger\"),\n          it(\"search\", \"Buscar\", \"search\", \"aqua\"),\n          it(\"stats\", \"Uso\", \"chart\", \"gold\"),\n          it(\"prefs\", \"Ajustes\", \"gear\", \"violet\"),\n        ]}\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

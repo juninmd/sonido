@@ -1,0 +1,150 @@
+{
+  "components": {
+    "superfícies-shaderbackground": {
+      "id": "superfícies-shaderbackground",
+      "path": "./src/stories/ShaderBackground.stories.tsx",
+      "name": "ShaderBackground",
+      "description": "Fundo animado em WebGL com as cores do tema; use dentro de um pai posicionado.\nPausa fora da tela, vira um quadro parado com movimento reduzido e um degradê onde não há WebGL.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ShaderBackground",
+        "exportName": "ShaderBackground",
+        "filePath": "src/index.ts",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"aurora\" | \"waves\" | \"plasma\"",
+              "value": [
+                {
+                  "value": "\"aurora\""
+                },
+                {
+                  "value": "\"waves\""
+                },
+                {
+                  "value": "\"plasma\""
+                }
+              ]
+            },
+            "description": "`aurora` são cortinas de luz, `waves` faixas que ondulam, `plasma` manchas que se misturam.",
+            "defaultValue": {
+              "value": "\"aurora\""
+            },
+            "parent": {
+              "name": "ShaderBackgroundProps",
+              "fileName": "src/components/ShaderBackground/ShaderBackground.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ShaderBackgroundProps",
+                "fileName": "src/components/ShaderBackground/ShaderBackground.tsx"
+              }
+            ]
+          },
+          "tones": {
+            "name": "tones",
+            "required": false,
+            "type": {
+              "name": "[Tone, Tone]"
+            },
+            "description": "As duas cores, tiradas do tema.",
+            "defaultValue": {
+              "value": "[\"accent\", \"violet\"]"
+            },
+            "parent": {
+              "name": "ShaderBackgroundProps",
+              "fileName": "src/components/ShaderBackground/ShaderBackground.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ShaderBackgroundProps",
+                "fileName": "src/components/ShaderBackground/ShaderBackground.tsx"
+              }
+            ]
+          },
+          "speed": {
+            "name": "speed",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Multiplicador de velocidade.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "ShaderBackgroundProps",
+              "fileName": "src/components/ShaderBackground/ShaderBackground.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ShaderBackgroundProps",
+                "fileName": "src/components/ShaderBackground/ShaderBackground.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "`aurora` são cortinas de luz, `waves` faixas que ondulam, `plasma` manchas que se misturam.",
+          "type": {
+            "required": false,
+            "raw": "\"aurora\" | \"waves\" | \"plasma\"",
+            "name": "enum",
+            "value": [
+              "aurora",
+              "waves",
+              "plasma"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"aurora\" | \"waves\" | \"plasma\""
+            },
+            "defaultValue": {
+              "summary": "\"aurora\""
+            }
+          }
+        },
+        "tones": {
+          "name": "tones",
+          "description": "As duas cores, tiradas do tema.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "[Tone, Tone]"
+          },
+          "table": {
+            "type": {
+              "summary": "[Tone, Tone]"
+            },
+            "defaultValue": {
+              "summary": "['accent', 'violet']"
+            }
+          }
+        },
+        "speed": {
+          "name": "speed",
+          "description": "Multiplicador de velocidade.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        }
+      }
+    }
+  }
+}

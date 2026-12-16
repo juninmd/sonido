@@ -1,0 +1,21 @@
+{
+  "components": {
+    "assistente-presenceorb": {
+      "id": "assistente-presenceorb",
+      "name": "PresenceOrb",
+      "path": "./src/stories/PresenceOrb.stories.tsx",
+      "import": "import { LiveExample, PresenceOrb } from '@juninmd/sonido';",
+      "stories": {
+        "assistente-presenceorb--exemplo": {
+          "id": "assistente-presenceorb--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

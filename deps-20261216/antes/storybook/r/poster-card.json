@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "poster-card",
+  "type": "registry:block",
+  "title": "PosterCard",
+  "description": "Cartão de mídia: arte com selo, nota, progresso e número de ranking, mais nome, fatos e ações. É o tijolo",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/poster-card-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, Grid, PosterCard, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst filmes = [\n  { titulo: \"Horizonte Vermelho\", ano: 2026, nota: 8.4 },\n  { titulo: \"Duas Luas\", ano: 2025, nota: 7.9 },\n  { titulo: \"O Mapa Invertido\", ano: 2024, nota: 9.1 },\n  { titulo: \"Maré Alta\", ano: 2023, nota: 7.2 },\n];\nexport default function Demo() {\n  const [marcados, setMarcados] = useState({});\n  return (\n    <Stack gap=\"lg\">\n      <Grid min=\"156px\" max={4} gap=\"md\">\n        {filmes.map((f, i) => (\n          <PosterCard\n            key={f.titulo}\n            title={f.titulo}\n            meta={`${f.ano} · Filme`}\n            score={f.nota}\n            progress={i === 0 ? 0.42 : undefined}\n            progressLabel={i === 0 ? \"42% assistido\" : undefined}\n            badge={i === 1 ? \"Novo\" : undefined}\n            watched={i === 3}\n            watchedLabel=\"Assistido\"\n            onOpen={() => {}}\n          />\n        ))}\n      </Grid>\n      <Grid min=\"156px\" max={4} gap=\"md\">\n        {filmes.map((f, i) => (\n          <PosterCard\n            key={f.titulo}\n            title={f.titulo}\n            meta={`Top ${i + 1} da semana`}\n            rank={i + 1}\n            href=\"#filme\"\n            actions={\n              <Button size=\"sm\" variant=\"secondary\">\n                Marcar visto\n              </Button>\n            }\n          />\n        ))}\n      </Grid>\n      <Grid min=\"156px\" max={4} gap=\"md\">\n        {filmes.map((f) => (\n          <PosterCard\n            key={f.titulo}\n            title={f.titulo}\n            meta={`${f.ano} · Filme`}\n            selectable\n            selected={!!marcados[f.titulo]}\n            onSelectedChange={(v) => setMarcados({ ...marcados, [f.titulo]: v })}\n          />\n        ))}\n      </Grid>\n      <PosterCard\n        title=\"Horizonte Vermelho\"\n        meta=\"T2 · E4 · faltam 18 min\"\n        ratio=\"wide\"\n        progress={0.6}\n        progressLabel=\"60% assistido\"\n        onOpen={() => {}}\n        actions={\n          <Button size=\"sm\" variant=\"ghost\">\n            Remover\n          </Button>\n        }\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

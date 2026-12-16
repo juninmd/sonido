@@ -1,0 +1,1 @@
+import{n as e,t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r({size:t=`lg`,gutter:r=!0,as:i=`div`,className:a,children:o,ref:s,...c}){return(0,n.jsx)(i,{"data-slot":`container`,ref:s,className:e(`sn-container`,a),"data-size":t,"data-gutter":r||void 0,...c,children:o})}export{r as t};

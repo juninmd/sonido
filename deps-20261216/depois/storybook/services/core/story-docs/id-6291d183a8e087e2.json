@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ações-tray": {
+      "id": "ações-tray",
+      "name": "Tray",
+      "path": "./src/stories/Tray.stories.tsx",
+      "import": "import { LiveExample, Tray } from '@juninmd/sonido';",
+      "stories": {
+        "ações-tray--exemplo": {
+          "id": "ações-tray--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

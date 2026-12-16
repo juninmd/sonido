@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tray",
+  "type": "registry:block",
+  "title": "Tray",
+  "description": "Bandeja (faxina \"Órbita\"): junta itens marcados em qualquer lugar da tela, mostra o total e",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/tray-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, Stack, Tray, flyTo, formatBytes } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst GB = 1024 ** 3;\nconst itens = [\n  { id: \"npm\", label: \"npm-cache\", value: 7.8 * GB, color: \"var(--sn-color-accent)\" },\n  { id: \"rust\", label: \"target (rust)\", value: 8.6 * GB, color: \"var(--sn-color-accent-2)\" },\n  { id: \"tmp\", label: \"Temp do Windows\", value: 5.5 * GB, color: \"var(--sn-color-aqua)\" },\n  { id: \"iso\", label: \"ubuntu-24.04.iso\", value: 6.1 * GB, color: \"var(--sn-color-gold)\" },\n];\n\nexport default function Demo() {\n  const [marcados, setMarcados] = useState([\"rust\"]);\n  const alternar = (id, el, cor) => {\n    if (marcados.includes(id)) setMarcados(marcados.filter((m) => m !== id));\n    else {\n      flyTo(el, \"[data-sn-fly-target]\", { color: cor });\n      setMarcados([...marcados, id]);\n    }\n  };\n  return (\n    <Stack direction=\"row\" gap=\"lg\" align=\"start\">\n      <Stack gap=\"sm\" style={{ flex: \"1 1 260px\" }}>\n        {itens.map((it) => (\n          <Button\n            key={it.id}\n            variant={marcados.includes(it.id) ? \"primary\" : \"secondary\"}\n            size=\"sm\"\n            onClick={(e) => alternar(it.id, e.currentTarget, it.color)}\n          >\n            {marcados.includes(it.id) ? \"Marcado\" : \"Marcar\"} {it.label} · {formatBytes(it.value)}\n          </Button>\n        ))}\n      </Stack>\n      <div style={{ flex: \"1 1 220px\" }}>\n        <Tray\n          title=\"Vai sair do disco\"\n          items={itens.filter((it) => marcados.includes(it.id))}\n          onRemove={(id) => setMarcados(marcados.filter((m) => m !== id))}\n          onConfirm={() => setMarcados([])}\n        />\n      </div>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

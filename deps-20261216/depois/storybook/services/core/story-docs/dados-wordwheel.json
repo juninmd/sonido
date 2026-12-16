@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-wordwheel": {
+      "id": "dados-wordwheel",
+      "name": "WordWheel",
+      "path": "./src/stories/WordWheel.stories.tsx",
+      "import": "import { LiveExample, WordWheel } from '@juninmd/sonido';",
+      "stories": {
+        "dados-wordwheel--exemplo": {
+          "id": "dados-wordwheel--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

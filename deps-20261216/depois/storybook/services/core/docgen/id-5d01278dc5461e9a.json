@@ -1,0 +1,157 @@
+{
+  "components": {
+    "navegação-bottomnav": {
+      "id": "navegação-bottomnav",
+      "path": "./src/stories/BottomNav.stories.tsx",
+      "name": "BottomNav",
+      "description": "Navegação de rodapé para telas pequenas: de três a cinco destinos, ao alcance do polegar.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BottomNav",
+        "exportName": "BottomNav",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome da navegação.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BottomNavProps",
+              "fileName": "src/components/BottomNav/BottomNav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BottomNavProps",
+                "fileName": "src/components/BottomNav/BottomNav.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "BottomNavItem[]",
+              "element": {
+                "name": "BottomNavItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BottomNavProps",
+              "fileName": "src/components/BottomNav/BottomNav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BottomNavProps",
+                "fileName": "src/components/BottomNav/BottomNav.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BottomNavProps",
+              "fileName": "src/components/BottomNav/BottomNav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BottomNavProps",
+                "fileName": "src/components/BottomNav/BottomNav.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BottomNavProps",
+              "fileName": "src/components/BottomNav/BottomNav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BottomNavProps",
+                "fileName": "src/components/BottomNav/BottomNav.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Nome da navegação.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "BottomNavItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "BottomNavItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "BottomNavItem[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

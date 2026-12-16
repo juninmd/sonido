@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swipe-row",
+  "type": "registry:block",
+  "title": "SwipeRow",
+  "description": "Linha que revela ações ao ser arrastada para o lado. Arrastar nunca é o único caminho:",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/swipe-row-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Avatar, Stack, SwipeRow, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst pessoas = [\n  { nome: \"Marina Lopes\", msg: \"Mandou a mixagem final\" },\n  { nome: \"Caio Prado\", msg: \"Comentou em Vidro fosco\" },\n  { nome: \"Rita Sá\", msg: \"Convite para a sessão de sábado\" },\n];\n\nexport default function Demo() {\n  const [aviso, setAviso] = useState(\"\");\n  return (\n    <Stack gap=\"sm\" style={{ maxWidth: 440 }}>\n      {pessoas.map((p) => (\n        <SwipeRow\n          key={p.nome}\n          itemLabel={p.nome}\n          actions={[\n            { label: \"Arquivar\", onSelect: () => setAviso(`Arquivado: ${p.nome}`) },\n            { label: \"Excluir\", tone: \"danger\", onSelect: () => setAviso(`Excluído: ${p.nome}`) },\n          ]}\n        >\n          <Stack direction=\"row\" gap=\"sm\" align=\"center\" wrap={false}>\n            <Avatar name={p.nome} size={36} />\n            <Stack gap=\"none\">\n              <Text weight=\"strong\">{p.nome}</Text>\n              <Text size=\"xs\" tone=\"dim\">{p.msg}</Text>\n            </Stack>\n          </Stack>\n        </SwipeRow>\n      ))}\n      <Text size=\"xs\" tone=\"dim\" aria-live=\"polite\">{aviso}</Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,619 @@
+{
+  "components": {
+    "ações-confirmbutton": {
+      "id": "ações-confirmbutton",
+      "path": "./src/stories/ConfirmButton.stories.tsx",
+      "name": "ConfirmButton",
+      "description": "Ação destrutiva em dois passos, inline (canto-widget).\nEsc cancela, o foco vai para \"Cancelar\" e volta ao gatilho ao fechar.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ConfirmButton",
+        "exportName": "ConfirmButton",
+        "filePath": "src/index.ts",
+        "props": {
+          "ask": {
+            "name": "ask",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Pergunta exibida no segundo passo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmButtonProps",
+              "fileName": "src/components/ConfirmButton/ConfirmButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmButtonProps",
+                "fileName": "src/components/ConfirmButton/ConfirmButton.tsx"
+              }
+            ]
+          },
+          "confirmLabel": {
+            "name": "confirmLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmButtonProps",
+              "fileName": "src/components/ConfirmButton/ConfirmButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmButtonProps",
+                "fileName": "src/components/ConfirmButton/ConfirmButton.tsx"
+              }
+            ]
+          },
+          "cancelLabel": {
+            "name": "cancelLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmButtonProps",
+              "fileName": "src/components/ConfirmButton/ConfirmButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmButtonProps",
+                "fileName": "src/components/ConfirmButton/ConfirmButton.tsx"
+              }
+            ]
+          },
+          "onConfirm": {
+            "name": "onConfirm",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmButtonProps",
+              "fileName": "src/components/ConfirmButton/ConfirmButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmButtonProps",
+                "fileName": "src/components/ConfirmButton/ConfirmButton.tsx"
+              }
+            ]
+          },
+          "appearance": {
+            "name": "appearance",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"solid\" | \"inline\"",
+              "value": [
+                {
+                  "value": "\"solid\""
+                },
+                {
+                  "value": "\"inline\""
+                }
+              ]
+            },
+            "description": "`solid` usa o `Button` do Sonido na cor de perigo. `inline` é o original do canto-widget:\num gatilho sem estilo próprio (o `className` manda) e a pergunta numa caixa compacta de duas linhas.",
+            "defaultValue": {
+              "value": "\"solid\""
+            },
+            "parent": {
+              "name": "ConfirmButtonProps",
+              "fileName": "src/components/ConfirmButton/ConfirmButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmButtonProps",
+                "fileName": "src/components/ConfirmButton/ConfirmButton.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\" | \"link\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"ghost\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"link\""
+                }
+              ]
+            },
+            "description": "Estilo visual. `primary` é o preenchimento sólido da marca; `secondary` é um preenchimento neutro; `ghost` e `link` só têm texto.",
+            "defaultValue": {
+              "value": "\"danger\""
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon\"",
+              "value": [
+                {
+                  "value": "\"xs\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"icon\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "press": {
+            "name": "press",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Sombra tátil que \"afunda\" no clique (pobre-lingo).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra spinner, desabilita e marca `aria-busy`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "iconStart": {
+            "name": "iconStart",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "iconEnd": {
+            "name": "iconEnd",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Vira um link `<a>` com o mesmo visual. Com `disabled` ou `loading`, perde o `href` e ganha `aria-disabled`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "target": {
+            "name": "target",
+            "required": false,
+            "type": {
+              "name": "HTMLAttributeAnchorTarget | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "rel": {
+            "name": "rel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "download": {
+            "name": "download",
+            "required": false,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Passa o visual e o comportamento para o único filho em vez de renderizar o próprio botão.\nEx.: `<Button asChild><Link href=\"/docs\">Docs</Link></Button>` vira um link do Next com cara de botão.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ask": {
+          "name": "ask",
+          "description": "Pergunta exibida no segundo passo.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "confirmLabel": {
+          "name": "confirmLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "cancelLabel": {
+          "name": "cancelLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onConfirm": {
+          "name": "onConfirm",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "appearance": {
+          "name": "appearance",
+          "description": "`solid` usa o `Button` do Sonido na cor de perigo. `inline` é o original do canto-widget:\num gatilho sem estilo próprio (o `className` manda) e a pergunta numa caixa compacta de duas linhas.",
+          "type": {
+            "required": false,
+            "raw": "\"solid\" | \"inline\"",
+            "name": "enum",
+            "value": [
+              "solid",
+              "inline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"solid\" | \"inline\""
+            },
+            "defaultValue": {
+              "summary": "\"solid\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Estilo visual. `primary` é o preenchimento sólido da marca; `secondary` é um preenchimento neutro; `ghost` e `link` só têm texto.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\" | \"link\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "ghost",
+              "danger",
+              "link"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\" | \"link\""
+            },
+            "defaultValue": {
+              "summary": "\"danger\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon\"",
+            "name": "enum",
+            "value": [
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "icon"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "press": {
+          "name": "press",
+          "description": "Sombra tátil que \"afunda\" no clique (pobre-lingo).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Mostra spinner, desabilita e marca `aria-busy`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "iconStart": {
+          "name": "iconStart",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "iconEnd": {
+          "name": "iconEnd",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "Vira um link `<a>` com o mesmo visual. Com `disabled` ou `loading`, perde o `href` e ganha `aria-disabled`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "HTMLAttributeAnchorTarget | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "HTMLAttributeAnchorTarget | undefined"
+            }
+          }
+        },
+        "rel": {
+          "name": "rel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "download": {
+          "name": "download",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Passa o visual e o comportamento para o único filho em vez de renderizar o próprio botão.\nEx.: `<Button asChild><Link href=\"/docs\">Docs</Link></Button>` vira um link do Next com cara de botão.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

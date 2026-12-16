@@ -1,0 +1,355 @@
+{
+  "components": {
+    "navegação-commandpalette": {
+      "id": "navegação-commandpalette",
+      "path": "./src/stories/CommandPalette.stories.tsx",
+      "name": "CommandPalette",
+      "description": "Paleta de comandos (Ctrl+K): busca sem acento ou filtro próprio, itens dinâmicos, limite, grupos, ↑↓ e Enter.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CommandPalette",
+        "exportName": "CommandPalette",
+        "filePath": "src/index.ts",
+        "props": {
+          "open": {
+            "name": "open",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "commands": {
+            "name": "commands",
+            "required": true,
+            "type": {
+              "name": "Command[] | ((query: string) => Command[])"
+            },
+            "description": "Lista fixa (filtrada por `filter`) ou função que recebe a busca e devolve os itens já filtrados,\npara itens dinâmicos como resultados de uma busca no app.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "filter": {
+            "name": "filter",
+            "required": false,
+            "type": {
+              "name": "(command: Command, query: string) => boolean"
+            },
+            "description": "Filtro próprio para a lista fixa. Padrão: `defaultCommandFilter` (sem acento, por rótulo, grupo e palavras).",
+            "defaultValue": {
+              "value": "defaultCommandFilter"
+            },
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "limit": {
+            "name": "limit",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Máximo de resultados mostrados.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo acessível do campo. Padrão: `placeholder`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "emptyText": {
+            "name": "emptyText",
+            "required": false,
+            "type": {
+              "name": "ReactNode | ((query: string) => ReactNode)"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "onOpen": {
+            "name": "onOpen",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Abre com Ctrl/⌘+K chamando `onOpen`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "fuzzy": {
+            "name": "fuzzy",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Busca difusa: as letras só precisam aparecer em ordem (\"tdd\" acha \"Tabela de dados\"), os resultados vêm\nordenados pela qualidade e as letras encontradas ficam destacadas. Desliga com `fuzzy={false}`.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "open": {
+          "name": "open",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "commands": {
+          "name": "commands",
+          "description": "Lista fixa (filtrada por `filter`) ou função que recebe a busca e devolve os itens já filtrados,\npara itens dinâmicos como resultados de uma busca no app.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Command[] | ((query: string) => Command[])"
+          },
+          "table": {
+            "type": {
+              "summary": "Command[] | ((query: string) => Command[])"
+            }
+          }
+        },
+        "filter": {
+          "name": "filter",
+          "description": "Filtro próprio para a lista fixa. Padrão: `defaultCommandFilter` (sem acento, por rótulo, grupo e palavras).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(command: Command, query: string) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(command: Command, query: string) => boolean"
+            },
+            "defaultValue": {
+              "summary": "defaultCommandFilter"
+            }
+          }
+        },
+        "limit": {
+          "name": "limit",
+          "description": "Máximo de resultados mostrados.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Rótulo acessível do campo. Padrão: `placeholder`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "emptyText": {
+          "name": "emptyText",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | ((query: string) => ReactNode)"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | ((query: string) => ReactNode)"
+            }
+          }
+        },
+        "onOpen": {
+          "name": "onOpen",
+          "description": "Abre com Ctrl/⌘+K chamando `onOpen`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "fuzzy": {
+          "name": "fuzzy",
+          "description": "Busca difusa: as letras só precisam aparecer em ordem (\"tdd\" acha \"Tabela de dados\"), os resultados vêm\nordenados pela qualidade e as letras encontradas ficam destacadas. Desliga com `fuzzy={false}`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

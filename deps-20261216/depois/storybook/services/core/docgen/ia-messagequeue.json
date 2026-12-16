@@ -1,0 +1,93 @@
+{
+  "components": {
+    "ia-messagequeue": {
+      "id": "ia-messagequeue",
+      "path": "./src/stories/MessageQueue.stories.tsx",
+      "name": "MessageQueue",
+      "description": "Fila do que a pessoa escreveu enquanto o assistente ainda respondia.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MessageQueue",
+        "exportName": "MessageQueue",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "QueuedMessage[]",
+              "element": {
+                "name": "QueuedMessage"
+              }
+            },
+            "description": "Mensagens esperando o assistente terminar a resposta atual.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MessageQueueProps",
+              "fileName": "src/components/MessageQueue/MessageQueue.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageQueueProps",
+                "fileName": "src/components/MessageQueue/MessageQueue.tsx"
+              }
+            ]
+          },
+          "onRemove": {
+            "name": "onRemove",
+            "required": true,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MessageQueueProps",
+              "fileName": "src/components/MessageQueue/MessageQueue.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageQueueProps",
+                "fileName": "src/components/MessageQueue/MessageQueue.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "Mensagens esperando o assistente terminar a resposta atual.",
+          "type": {
+            "required": true,
+            "raw": "QueuedMessage[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "QueuedMessage"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "QueuedMessage[]"
+            }
+          }
+        },
+        "onRemove": {
+          "name": "onRemove",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

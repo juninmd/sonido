@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "setting-row",
+  "type": "registry:block",
+  "title": "SettingRow",
+  "description": "Linha de configuração: título, descrição, resumo da escolha e o controle logo abaixo, tudo num grupo rotulado.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/setting-row-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { FilterChips, SettingRow, SettingSwitch, Stack, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [q, setQ] = useState([\"4k\", \"1080p\"]);\n  const [fallback, setFallback] = useState(true);\n  return (\n    <Stack gap=\"lg\">\n      <SettingRow\n        title=\"Qualidade de vídeo\"\n        description=\"Selecione as resoluções que deseja encontrar.\"\n        meta={q.length + \" selecionadas\"}\n      >\n        <FilterChips\n          multiple\n          check\n          label=\"Qualidade de vídeo\"\n          chips={[\n            { key: \"4k\", label: \"4K\" },\n            { key: \"1080p\", label: \"1080p\" },\n            { key: \"720p\", label: \"720p\" },\n            { key: \"cam\", label: \"CAM/TS\" },\n          ]}\n          values={q}\n          onChangeValues={setQ}\n        />\n      </SettingRow>\n      <SettingSwitch\n        label=\"Fallback automático\"\n        description=\"Mostra alternativas se a sua preferência não estiver disponível.\"\n        checked={fallback}\n        onChange={setFallback}\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "movimento-scrollstack": {
+      "id": "movimento-scrollstack",
+      "name": "ScrollStack",
+      "path": "./src/stories/ScrollStack.stories.tsx",
+      "import": "import { LiveExample, ScrollStack } from '@juninmd/sonido';",
+      "stories": {
+        "movimento-scrollstack--exemplo": {
+          "id": "movimento-scrollstack--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

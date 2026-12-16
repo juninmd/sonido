@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-progressbar": {
+      "id": "dados-progressbar",
+      "name": "ProgressBar",
+      "path": "./src/stories/ProgressBar.stories.tsx",
+      "import": "import { LiveExample, ProgressBar } from '@juninmd/sonido';",
+      "stories": {
+        "dados-progressbar--exemplo": {
+          "id": "dados-progressbar--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

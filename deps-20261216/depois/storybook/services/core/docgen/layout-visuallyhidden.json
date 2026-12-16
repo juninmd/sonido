@@ -1,0 +1,184 @@
+{
+  "components": {
+    "layout-visuallyhidden": {
+      "id": "layout-visuallyhidden",
+      "path": "./src/stories/VisuallyHidden.stories.tsx",
+      "name": "VisuallyHidden",
+      "description": "Texto só para leitor de tela: fica na árvore de acessibilidade e some da tela.\nCom `focusable`, o elemento aparece ao receber foco do teclado (WCAG 2.4.1, 2.4.7). Usa as classes de base.css.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "VisuallyHidden",
+        "exportName": "VisuallyHidden",
+        "filePath": "src/index.ts",
+        "props": {
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "ElementType | undefined"
+            },
+            "description": "Elemento renderizado. Padrão `span`; use `a` para o link de \"pular para o conteúdo\".",
+            "defaultValue": {
+              "value": "\"span\""
+            },
+            "parent": {
+              "name": "VisuallyHiddenProps",
+              "fileName": "src/components/VisuallyHidden/VisuallyHidden.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VisuallyHiddenProps",
+                "fileName": "src/components/VisuallyHidden/VisuallyHidden.tsx"
+              }
+            ]
+          },
+          "focusable": {
+            "name": "focusable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Some da tela mas aparece quando recebe foco do teclado. Use no próprio elemento focável\n(ex.: `<VisuallyHidden as=\"a\" focusable href=\"#main\">Pular para o conteúdo</VisuallyHidden>`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "VisuallyHiddenProps",
+              "fileName": "src/components/VisuallyHidden/VisuallyHidden.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VisuallyHiddenProps",
+                "fileName": "src/components/VisuallyHidden/VisuallyHidden.tsx"
+              }
+            ]
+          },
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Destino do link quando `as=\"a\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VisuallyHiddenProps",
+              "fileName": "src/components/VisuallyHidden/VisuallyHidden.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VisuallyHiddenProps",
+                "fileName": "src/components/VisuallyHidden/VisuallyHidden.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "VisuallyHiddenProps",
+              "fileName": "src/components/VisuallyHidden/VisuallyHidden.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VisuallyHiddenProps",
+                "fileName": "src/components/VisuallyHidden/VisuallyHidden.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLElement> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/VisuallyHidden/VisuallyHidden.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "as": {
+          "name": "as",
+          "description": "Elemento renderizado. Padrão `span`; use `a` para o link de \"pular para o conteúdo\".",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"span\""
+            }
+          }
+        },
+        "focusable": {
+          "name": "focusable",
+          "description": "Some da tela mas aparece quando recebe foco do teclado. Use no próprio elemento focável\n(ex.: `<VisuallyHidden as=\"a\" focusable href=\"#main\">Pular para o conteúdo</VisuallyHidden>`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "Destino do link quando `as=\"a\"`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLElement> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

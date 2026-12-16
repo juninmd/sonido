@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-navigationmenu": {
+      "id": "navegação-navigationmenu",
+      "name": "NavigationMenu",
+      "path": "./src/stories/NavigationMenu.stories.tsx",
+      "import": "import { LiveExample, NavigationMenu } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-navigationmenu--exemplo": {
+          "id": "navegação-navigationmenu--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

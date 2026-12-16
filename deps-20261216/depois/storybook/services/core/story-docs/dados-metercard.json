@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-metercard": {
+      "id": "dados-metercard",
+      "name": "MeterCard",
+      "path": "./src/stories/MeterCard.stories.tsx",
+      "import": "import { LiveExample, MeterCard } from '@juninmd/sonido';",
+      "stories": {
+        "dados-metercard--exemplo": {
+          "id": "dados-metercard--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

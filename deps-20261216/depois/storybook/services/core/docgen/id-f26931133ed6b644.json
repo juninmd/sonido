@@ -1,0 +1,391 @@
+{
+  "components": {
+    "ações-cardstack": {
+      "id": "ações-cardstack",
+      "path": "./src/stories/CardStack.stories.tsx",
+      "name": "CardStack",
+      "description": "Pilha de cartões: arraste para a direita para salvar, para a esquerda para pular.\nBotões e setas fazem o mesmo, o resultado é anunciado e dá para desfazer.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CardStack",
+        "exportName": "CardStack",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "T[]",
+              "element": {
+                "name": "T"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CardStackProps",
+              "fileName": "src/components/CardStack/CardStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardStackProps",
+                "fileName": "src/components/CardStack/CardStack.tsx"
+              }
+            ]
+          },
+          "renderItem": {
+            "name": "renderItem",
+            "required": true,
+            "type": {
+              "name": "(item: T) => ReactNode"
+            },
+            "description": "Conteúdo do cartão.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CardStackProps",
+              "fileName": "src/components/CardStack/CardStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardStackProps",
+                "fileName": "src/components/CardStack/CardStack.tsx"
+              }
+            ]
+          },
+          "getLabel": {
+            "name": "getLabel",
+            "required": true,
+            "type": {
+              "name": "(item: T) => string"
+            },
+            "description": "Nome do item para leitor de tela e anúncios.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CardStackProps",
+              "fileName": "src/components/CardStack/CardStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardStackProps",
+                "fileName": "src/components/CardStack/CardStack.tsx"
+              }
+            ]
+          },
+          "getKey": {
+            "name": "getKey",
+            "required": false,
+            "type": {
+              "name": "(item: T, index: number) => string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "(_, i) => String(i)"
+            },
+            "parent": {
+              "name": "CardStackProps",
+              "fileName": "src/components/CardStack/CardStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardStackProps",
+                "fileName": "src/components/CardStack/CardStack.tsx"
+              }
+            ]
+          },
+          "getTone": {
+            "name": "getTone",
+            "required": false,
+            "type": {
+              "name": "(item: T) => Tone | undefined"
+            },
+            "description": "Tinta do cartão.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CardStackProps",
+              "fileName": "src/components/CardStack/CardStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardStackProps",
+                "fileName": "src/components/CardStack/CardStack.tsx"
+              }
+            ]
+          },
+          "onDecide": {
+            "name": "onDecide",
+            "required": false,
+            "type": {
+              "name": "(item: T, decision: CardDecision) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CardStackProps",
+              "fileName": "src/components/CardStack/CardStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardStackProps",
+                "fileName": "src/components/CardStack/CardStack.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo do grupo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CardStackProps",
+              "fileName": "src/components/CardStack/CardStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardStackProps",
+                "fileName": "src/components/CardStack/CardStack.tsx"
+              }
+            ]
+          },
+          "empty": {
+            "name": "empty",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Mostrado quando a pilha acaba. Padrão: mensagem `cardsDone`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CardStackProps",
+              "fileName": "src/components/CardStack/CardStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardStackProps",
+                "fileName": "src/components/CardStack/CardStack.tsx"
+              }
+            ]
+          },
+          "saveLabel": {
+            "name": "saveLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CardStackProps",
+              "fileName": "src/components/CardStack/CardStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardStackProps",
+                "fileName": "src/components/CardStack/CardStack.tsx"
+              }
+            ]
+          },
+          "skipLabel": {
+            "name": "skipLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CardStackProps",
+              "fileName": "src/components/CardStack/CardStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardStackProps",
+                "fileName": "src/components/CardStack/CardStack.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CardStackProps",
+              "fileName": "src/components/CardStack/CardStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardStackProps",
+                "fileName": "src/components/CardStack/CardStack.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "T[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "T"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "T[]"
+            }
+          }
+        },
+        "renderItem": {
+          "name": "renderItem",
+          "description": "Conteúdo do cartão.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(item: T) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: T) => ReactNode"
+            }
+          }
+        },
+        "getLabel": {
+          "name": "getLabel",
+          "description": "Nome do item para leitor de tela e anúncios.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(item: T) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: T) => string"
+            }
+          }
+        },
+        "getKey": {
+          "name": "getKey",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: T, index: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: T, index: number) => string"
+            },
+            "defaultValue": {
+              "summary": "(_, i) => String(i)"
+            }
+          }
+        },
+        "getTone": {
+          "name": "getTone",
+          "description": "Tinta do cartão.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: T) => Tone | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: T) => Tone | undefined"
+            }
+          }
+        },
+        "onDecide": {
+          "name": "onDecide",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: T, decision: CardDecision) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: T, decision: CardDecision) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Rótulo do grupo.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "empty": {
+          "name": "empty",
+          "description": "Mostrado quando a pilha acaba. Padrão: mensagem `cardsDone`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "saveLabel": {
+          "name": "saveLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "skipLabel": {
+          "name": "skipLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

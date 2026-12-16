@@ -1,0 +1,259 @@
+{
+  "components": {
+    "widgets-testimonialwall": {
+      "id": "widgets-testimonialwall",
+      "path": "./src/stories/TestimonialWall.stories.tsx",
+      "name": "TestimonialWall",
+      "description": "Parede de depoimentos: colunas que rolam em direções alternadas e param ao passar o mouse ou focar.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TestimonialWall",
+        "exportName": "TestimonialWall",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "TestimonialItem[]",
+              "element": {
+                "name": "TestimonialItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TestimonialWallProps",
+              "fileName": "src/components/TestimonialWall/TestimonialWall.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TestimonialWallProps",
+                "fileName": "src/components/TestimonialWall/TestimonialWall.tsx"
+              }
+            ]
+          },
+          "columns": {
+            "name": "columns",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "1 | 2 | 3",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                }
+              ]
+            },
+            "description": "Máximo de colunas em largura cheia; a parede cai para 2 e 1 conforme a própria largura.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "TestimonialWallProps",
+              "fileName": "src/components/TestimonialWall/TestimonialWall.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TestimonialWallProps",
+                "fileName": "src/components/TestimonialWall/TestimonialWall.tsx"
+              }
+            ]
+          },
+          "speed": {
+            "name": "speed",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Velocidade em px/s da primeira coluna; as outras variam em ritmo e direção.",
+            "defaultValue": {
+              "value": "28"
+            },
+            "parent": {
+              "name": "TestimonialWallProps",
+              "fileName": "src/components/TestimonialWall/TestimonialWall.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TestimonialWallProps",
+                "fileName": "src/components/TestimonialWall/TestimonialWall.tsx"
+              }
+            ]
+          },
+          "pauseOnHover": {
+            "name": "pauseOnHover",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Para a coluna sob o mouse (e sempre para com o teclado).",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TestimonialWallProps",
+              "fileName": "src/components/TestimonialWall/TestimonialWall.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TestimonialWallProps",
+                "fileName": "src/components/TestimonialWall/TestimonialWall.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível da parede.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TestimonialWallProps",
+              "fileName": "src/components/TestimonialWall/TestimonialWall.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TestimonialWallProps",
+                "fileName": "src/components/TestimonialWall/TestimonialWall.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Altura da parede (número em px ou valor CSS).",
+            "defaultValue": {
+              "value": "600"
+            },
+            "parent": {
+              "name": "TestimonialWallProps",
+              "fileName": "src/components/TestimonialWall/TestimonialWall.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TestimonialWallProps",
+                "fileName": "src/components/TestimonialWall/TestimonialWall.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "TestimonialItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TestimonialItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "TestimonialItem[]"
+            }
+          }
+        },
+        "columns": {
+          "name": "columns",
+          "description": "Máximo de colunas em largura cheia; a parede cai para 2 e 1 conforme a própria largura.",
+          "type": {
+            "required": false,
+            "raw": "1 | 2 | 3",
+            "name": "enum",
+            "value": [
+              1,
+              2,
+              3
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "1 | 2 | 3"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "speed": {
+          "name": "speed",
+          "description": "Velocidade em px/s da primeira coluna; as outras variam em ritmo e direção.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "28"
+            }
+          }
+        },
+        "pauseOnHover": {
+          "name": "pauseOnHover",
+          "description": "Para a coluna sob o mouse (e sempre para com o teclado).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível da parede.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Altura da parede (número em px ou valor CSS).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "600"
+            }
+          }
+        }
+      }
+    }
+  }
+}

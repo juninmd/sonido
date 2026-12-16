@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table",
+  "type": "registry:block",
+  "title": "Table",
+  "description": "Tabela em partes: `Table.Header`, `Table.Body`, `Table.Footer`, `Table.Row`, `Table.Head`, `Table.Cell`, `Table.Caption`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/table-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Table } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Table>\n      <Table.Caption>Vendas do mês</Table.Caption>\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>Produto</Table.Head>\n          <Table.Head>Qtd.</Table.Head>\n          <Table.Head>Total</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        <Table.Row data-state=\"selected\">\n          <Table.Cell>Camiseta</Table.Cell>\n          <Table.Cell>3</Table.Cell>\n          <Table.Cell>R$ 150,00</Table.Cell>\n        </Table.Row>\n        <Table.Row>\n          <Table.Cell>Boné</Table.Cell>\n          <Table.Cell>1</Table.Cell>\n          <Table.Cell>R$ 45,00</Table.Cell>\n        </Table.Row>\n      </Table.Body>\n      <Table.Footer>\n        <Table.Row>\n          <Table.Cell>Total</Table.Cell>\n          <Table.Cell>4</Table.Cell>\n          <Table.Cell>R$ 195,00</Table.Cell>\n        </Table.Row>\n      </Table.Footer>\n    </Table>\n  );\n}\n"
+    }
+  ]
+}

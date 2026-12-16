@@ -1,0 +1,121 @@
+{
+  "components": {
+    "feedback-spinner": {
+      "id": "feedback-spinner",
+      "path": "./src/stories/Spinner.stories.tsx",
+      "name": "Spinner",
+      "description": "Indicador de carregamento circular. Decorativo por padrão.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Spinner",
+        "exportName": "Spinner",
+        "filePath": "src/index.ts",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "20"
+            },
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/Spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/Spinner/Spinner.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Quando definido, anuncia o carregamento para leitores de tela.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/Spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/Spinner/Spinner.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/Spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/Spinner/Spinner.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "20"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Quando definido, anuncia o carregamento para leitores de tela.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

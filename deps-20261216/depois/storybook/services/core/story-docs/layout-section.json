@@ -1,0 +1,21 @@
+{
+  "components": {
+    "layout-section": {
+      "id": "layout-section",
+      "name": "Section",
+      "path": "./src/stories/Section.stories.tsx",
+      "import": "import { LiveExample, Section } from '@juninmd/sonido';",
+      "stories": {
+        "layout-section--exemplo": {
+          "id": "layout-section--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

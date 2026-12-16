@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ações-cardstack": {
+      "id": "ações-cardstack",
+      "name": "CardStack",
+      "path": "./src/stories/CardStack.stories.tsx",
+      "import": "import { CardStack, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "ações-cardstack--exemplo": {
+          "id": "ações-cardstack--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

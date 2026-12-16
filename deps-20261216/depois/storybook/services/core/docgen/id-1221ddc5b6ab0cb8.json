@@ -1,0 +1,218 @@
+{
+  "components": {
+    "formulários-switch": {
+      "id": "formulários-switch",
+      "path": "./src/stories/Switch.stories.tsx",
+      "name": "Switch",
+      "description": "Interruptor liga/desliga sobre `<input type=\"checkbox\" role=\"switch\">`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Switch",
+        "exportName": "Switch",
+        "filePath": "src/index.ts",
+        "props": {
+          "checked": {
+            "name": "checked",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controlado: passe `checked` e `onChange`. Sem `checked`, o estado fica interno.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "defaultChecked": {
+            "name": "defaultChecked",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Valor inicial no modo não controlado.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(checked: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Mensagem de erro: marca `aria-invalid` e entra em `aria-describedby`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/Switch/Switch.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "checked": {
+          "name": "checked",
+          "description": "Controlado: passe `checked` e `onChange`. Sem `checked`, o estado fica interno.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultChecked": {
+          "name": "defaultChecked",
+          "description": "Valor inicial no modo não controlado.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(checked: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(checked: boolean) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Mensagem de erro: marca `aria-invalid` e entra em `aria-describedby`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

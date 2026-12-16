@@ -1,0 +1,1 @@
+import{t as e}from"./FlipCard.CoeGsZO8.js";import{t}from"./Text.BPZg_kqk.js";import{t as n}from"./jsx-runtime.JXLYCgal.js";var r=n();function i(){return(0,r.jsx)(`div`,{style:{maxWidth:320},children:(0,r.jsx)(e,{front:(0,r.jsx)(t,{weight:`strong`,children:`Plano Pro`}),back:(0,r.jsx)(t,{tone:`dim`,children:`Usuários ilimitados, suporte em 1 dia útil.`})})})}export{i as default};

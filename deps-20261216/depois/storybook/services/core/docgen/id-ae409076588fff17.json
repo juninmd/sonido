@@ -1,0 +1,159 @@
+{
+  "components": {
+    "formulários-signaturepad": {
+      "id": "formulários-signaturepad",
+      "path": "./src/stories/SignaturePad.stories.tsx",
+      "name": "SignaturePad",
+      "description": "Área para assinar com dedo, caneta ou mouse, com desfazer e limpar.\nQuem não pode desenhar digita o nome, que vira a assinatura.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SignaturePad",
+        "exportName": "SignaturePad",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do campo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SignaturePadProps",
+                "fileName": "src/components/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(png: string | null) => void"
+            },
+            "description": "Recebe a assinatura em PNG (data URL), ou `null` quando está vazia.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SignaturePadProps",
+                "fileName": "src/components/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Altura da área em px.",
+            "defaultValue": {
+              "value": "180"
+            },
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SignaturePadProps",
+                "fileName": "src/components/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "strokeWidth": {
+            "name": "strokeWidth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Espessura do traço em px.",
+            "defaultValue": {
+              "value": "2.5"
+            },
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SignaturePadProps",
+                "fileName": "src/components/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Título do campo.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Recebe a assinatura em PNG (data URL), ou `null` quando está vazia.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(png: string | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(png: string | null) => void"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Altura da área em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "180"
+            }
+          }
+        },
+        "strokeWidth": {
+          "name": "strokeWidth",
+          "description": "Espessura do traço em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2.5"
+            }
+          }
+        }
+      }
+    }
+  }
+}

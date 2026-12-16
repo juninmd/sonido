@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "speech-bubble",
+  "type": "registry:block",
+  "title": "SpeechBubble",
+  "description": "Balão de fala do mika: vidro, ponta, filete em gradiente e revelação suave do texto em streaming.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/speech-bubble-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState, useEffect } from \"react\";\nimport { Button, SpeechBubble, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst FULL =\n  \"Amanhã faz 27° com sol pela manhã e pancadas de chuva depois das 17h. Leve o guarda-chuva!\";\nexport default function Demo() {\n  const [nValue, setNValue] = useState(0);\n  useEffect(() => {\n    const t = setInterval(() => {\n      setNValue((v) => (v >= FULL.length ? v : v + 6));\n    }, 140);\n    return () => {\n      clearInterval(t);\n    };\n  }, []);\n  const done = nValue >= FULL.length;\n  return (\n    <Stack>\n      <SpeechBubble\n        speaker=\"Mika\"\n        text={FULL.slice(0, nValue) || \"…\"}\n        streaming={!done}\n        tail=\"left\"\n        accent=\"var(--sn-color-aqua)\"\n        footer={\n          done ? (\n            <Button\n              size=\"sm\"\n              variant=\"ghost\"\n              onClick={() => {\n                setNValue(0);\n              }}\n            >\n              Repetir\n            </Button>\n          ) : null\n        }\n      />\n      <Stack direction=\"row\">\n        <SpeechBubble text=\"Ponta à direita\" tail=\"right\" />\n        <SpeechBubble\n          text=\"Ponta embaixo\"\n          tail=\"bottom\"\n          accent=\"var(--sn-color-gold)\"\n        />\n      </Stack>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

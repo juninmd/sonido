@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-contextmenu": {
+      "id": "navegação-contextmenu",
+      "name": "ContextMenu",
+      "path": "./src/stories/ContextMenu.stories.tsx",
+      "import": "import { ContextMenu, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-contextmenu--exemplo": {
+          "id": "navegação-contextmenu--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

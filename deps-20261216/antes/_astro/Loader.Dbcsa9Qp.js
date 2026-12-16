@@ -1,0 +1,1 @@
+import{t as e}from"./Loader.DVvj9lAq.js";import{r as t}from"./Stack.lkF18PCC.js";import{t as n}from"./jsx-runtime.JXLYCgal.js";var r=n();function i(){return(0,r.jsxs)(t,{direction:`row`,gap:`xl`,wrap:!0,align:`center`,children:[(0,r.jsx)(e,{variant:`dots`}),(0,r.jsx)(e,{variant:`bars`}),(0,r.jsx)(e,{variant:`morph`}),(0,r.jsx)(e,{variant:`orbit`})]})}export{i as default};

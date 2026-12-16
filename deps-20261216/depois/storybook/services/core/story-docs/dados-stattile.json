@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-stattile": {
+      "id": "dados-stattile",
+      "name": "StatTile",
+      "path": "./src/stories/StatTile.stories.tsx",
+      "import": "import { LiveExample, StatTile } from '@juninmd/sonido';",
+      "stories": {
+        "dados-stattile--exemplo": {
+          "id": "dados-stattile--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,92 @@
+{
+  "components": {
+    "mídia-coverflow": {
+      "id": "mídia-coverflow",
+      "path": "./src/stories/CoverFlow.stories.tsx",
+      "name": "CoverFlow",
+      "description": "Carrossel em perspectiva: o item do meio fica de frente e os vizinhos inclinados. Setas, teclado e arrasto.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CoverFlow",
+        "exportName": "CoverFlow",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "CoverFlowItem[]",
+              "element": {
+                "name": "CoverFlowItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CoverFlowProps",
+              "fileName": "src/components/CoverFlow/CoverFlow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CoverFlowProps",
+                "fileName": "src/components/CoverFlow/CoverFlow.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome da coleção.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CoverFlowProps",
+              "fileName": "src/components/CoverFlow/CoverFlow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CoverFlowProps",
+                "fileName": "src/components/CoverFlow/CoverFlow.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "CoverFlowItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "CoverFlowItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "CoverFlowItem[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome da coleção.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

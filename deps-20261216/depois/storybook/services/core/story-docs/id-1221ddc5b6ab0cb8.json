@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-switch": {
+      "id": "formulários-switch",
+      "name": "Switch",
+      "path": "./src/stories/Switch.stories.tsx",
+      "import": "import { LiveExample, Switch } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-switch--exemplo": {
+          "id": "formulários-switch--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

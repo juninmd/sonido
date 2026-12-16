@@ -1,0 +1,21 @@
+{
+  "components": {
+    "assistente-promptinput": {
+      "id": "assistente-promptinput",
+      "name": "PromptInput",
+      "path": "./src/stories/PromptInput.stories.tsx",
+      "import": "import { LiveExample, PromptInput } from '@juninmd/sonido';",
+      "stories": {
+        "assistente-promptinput--exemplo": {
+          "id": "assistente-promptinput--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

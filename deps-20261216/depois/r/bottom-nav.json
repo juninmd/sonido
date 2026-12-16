@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bottom-nav",
+  "type": "registry:block",
+  "title": "BottomNav",
+  "description": "Navegação de rodapé para telas pequenas: de três a cinco destinos, ao alcance do polegar.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/bottom-nav-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { BottomNav } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [page, setPage] = useState(\"home\");\n  return (\n    <div style={{ maxWidth: 390 }}>\n      <BottomNav\n        label=\"Principal\"\n        value={page}\n        onChange={setPage}\n        items={[\n          { id: \"home\", label: \"Início\", icon: \"⌂\" },\n          { id: \"orders\", label: \"Pedidos\", icon: \"≡\", badge: 3 },\n          { id: \"cash\", label: \"Caixa\", icon: \"$\" },\n          { id: \"more\", label: \"Mais\", icon: \"⋯\" },\n        ]}\n      />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

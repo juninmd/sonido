@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "video-controls",
+  "type": "registry:block",
+  "title": "VideoControls",
+  "description": "Barra de controles sobre o palco de vídeo. Coloque dentro de um pai com `position: relative`:",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/video-controls-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, VideoControls, en } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [status, setStatus] = useState(\"paused\");\n  const [current, setCurrent] = useState(42);\n  const [volume, setVolume] = useState(0.7);\n  const [muted, setMuted] = useState(false);\n  const [rate, setRate] = useState(1);\n  const [caption, setCaption] = useState(null);\n  const [fullscreen, setFullscreen] = useState(false);\n  const [pip, setPip] = useState(false);\n  const [idle, setIdle] = useState(false);\n  return (\n    <div style={{ position: \"relative\", aspectRatio: \"16 / 9\", overflow: \"hidden\", borderRadius: \"var(--sn-radius-lg)\", background: \"var(--sn-color-surface-hover)\" }}>\n      <VideoControls\n        status={status}\n        time={{ current, duration: 1320 }}\n        buffered={current + 240}\n        marks={[\n          { start: 0, end: 85, kind: \"intro\" },\n          { start: 1210, end: 1320, kind: \"credits\" },\n        ]}\n        onSeek={setCurrent}\n        onPlayPause={() => setStatus(status === \"playing\" ? \"paused\" : \"playing\")}\n        volume={volume}\n        onVolumeChange={setVolume}\n        muted={muted}\n        onMuteToggle={() => setMuted(!muted)}\n        rate={rate}\n        onRateChange={setRate}\n        captionTracks={[\n          { key: \"pt\", label: \"Português\" },\n          { key: \"en\", label: \"English\" },\n        ]}\n        captionKey={caption}\n        onCaptionsChange={setCaption}\n        fullscreen={fullscreen}\n        onFullscreenToggle={() => setFullscreen(!fullscreen)}\n        pictureInPicture={pip}\n        onPictureInPictureToggle={() => setPip(!pip)}\n        idle={idle}\n        actions={<Button size=\"sm\" variant=\"ghost\">Transmitir</Button>}\n      />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

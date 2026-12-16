@@ -1,0 +1,173 @@
+{
+  "components": {
+    "temas-themegenerator": {
+      "id": "temas-themegenerator",
+      "path": "./src/stories/ThemeGenerator.stories.tsx",
+      "name": "ThemeGenerator",
+      "description": "Escolha uma cor e veja o tema completo, com o contraste AA de cada par conferido e o CSS pronto.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ThemeGenerator",
+        "exportName": "ThemeGenerator",
+        "filePath": "src/index.ts",
+        "props": {
+          "defaultColor": {
+            "name": "defaultColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Cor inicial.",
+            "defaultValue": {
+              "value": "\"#4766ca\""
+            },
+            "parent": {
+              "name": "ThemeGeneratorProps",
+              "fileName": "src/components/ThemeGenerator/ThemeGenerator.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeGeneratorProps",
+                "fileName": "src/components/ThemeGenerator/ThemeGenerator.tsx"
+              }
+            ]
+          },
+          "defaultMode": {
+            "name": "defaultMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"dark\" | \"light\"",
+              "value": [
+                {
+                  "value": "\"dark\""
+                },
+                {
+                  "value": "\"light\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"dark\""
+            },
+            "parent": {
+              "name": "ThemeGeneratorProps",
+              "fileName": "src/components/ThemeGenerator/ThemeGenerator.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeGeneratorProps",
+                "fileName": "src/components/ThemeGenerator/ThemeGenerator.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(vars: Record<string, string>) => void"
+            },
+            "description": "Avisa a cada mudança com as variáveis geradas.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThemeGeneratorProps",
+              "fileName": "src/components/ThemeGenerator/ThemeGenerator.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeGeneratorProps",
+                "fileName": "src/components/ThemeGenerator/ThemeGenerator.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThemeGeneratorProps",
+              "fileName": "src/components/ThemeGenerator/ThemeGenerator.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeGeneratorProps",
+                "fileName": "src/components/ThemeGenerator/ThemeGenerator.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "defaultColor": {
+          "name": "defaultColor",
+          "description": "Cor inicial.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"#4766ca\""
+            }
+          }
+        },
+        "defaultMode": {
+          "name": "defaultMode",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"dark\" | \"light\"",
+            "name": "enum",
+            "value": [
+              "dark",
+              "light"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"dark\" | \"light\""
+            },
+            "defaultValue": {
+              "summary": "\"dark\""
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Avisa a cada mudança com as variáveis geradas.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(vars: Record<string, string>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(vars: Record<string, string>) => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

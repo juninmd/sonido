@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "type": "registry:block",
+  "title": "EmptyState",
+  "description": "Estado vazio ou de erro recuperável, com ação opcional.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/empty-state-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Button, EmptyState } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <EmptyState\n      id=\"vazio-biblioteca\"\n      icon={\n        <svg viewBox=\"0 0 24 24\" width={26} height={26}>\n          <path\n            d=\"M4 7h16M4 12h10M4 17h6\"\n            stroke=\"currentColor\"\n            strokeWidth={2}\n            strokeLinecap=\"round\"\n          />\n        </svg>\n      }\n      title=\"Nada por aqui ainda\"\n      titleAs=\"h2\"\n      description=\"Adicione uma pasta de jogos ou conecte uma loja para começar.\"\n      action={<Button press>Adicionar pasta</Button>}\n    />\n  );\n}\n"
+    }
+  ]
+}

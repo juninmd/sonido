@@ -1,0 +1,705 @@
+{
+  "components": {
+    "formulários-timepicker": {
+      "id": "formulários-timepicker",
+      "path": "./src/stories/TimePicker.stories.tsx",
+      "name": "TimePicker",
+      "description": "Campo de hora do dia: digite ou escolha da lista, no mesmo visual do `TextField`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TimePicker",
+        "exportName": "TimePicker",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo do campo, ligado ao input e à lista.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "Hora escolhida como \"HH:mm\" (24h, como o input nativo). Presente, torna o campo controlado; `null` mostra o placeholder.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string | null) => void"
+            },
+            "description": "Chamado com \"HH:mm\" ao escolher ou digitar, ou `null` ao limpar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "step": {
+            "name": "step",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Minutos entre os horários da lista, contados desde `min`. Digitar pode sair da grade. Padrão 15.",
+            "defaultValue": {
+              "value": "15"
+            },
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Horário mais cedo, \"HH:mm\" (a lista começa aqui).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Horário mais tarde, \"HH:mm\"; ignorado quando anterior ao mínimo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "hourCycle": {
+            "name": "hourCycle",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "12 | 24",
+              "value": [
+                {
+                  "value": "12"
+                },
+                {
+                  "value": "24"
+                }
+              ]
+            },
+            "description": "12 ou 24 horas na exibição; por padrão, o do locale.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "locale": {
+            "name": "locale",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Locale BCP 47 para escrever a hora; por padrão, o do `SonidoProvider`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Mensagem de erro: marca `aria-invalid` e substitui a dica.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra \"Opcional\" ao lado do rótulo.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "hideLabel": {
+            "name": "hideLabel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Envia \"HH:mm\" com um formulário (input escondido).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marca `aria-required`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "src/components/TimePicker/TimePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "src/components/TimePicker/TimePicker.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Rótulo do campo, ligado ao input e à lista.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Hora escolhida como \"HH:mm\" (24h, como o input nativo). Presente, torna o campo controlado; `null` mostra o placeholder.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Chamado com \"HH:mm\" ao escolher ou digitar, ou `null` ao limpar.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string | null) => void"
+            }
+          }
+        },
+        "step": {
+          "name": "step",
+          "description": "Minutos entre os horários da lista, contados desde `min`. Digitar pode sair da grade. Padrão 15.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "15"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Horário mais cedo, \"HH:mm\" (a lista começa aqui).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Horário mais tarde, \"HH:mm\"; ignorado quando anterior ao mínimo.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hourCycle": {
+          "name": "hourCycle",
+          "description": "12 ou 24 horas na exibição; por padrão, o do locale.",
+          "type": {
+            "required": false,
+            "raw": "12 | 24",
+            "name": "enum",
+            "value": [
+              12,
+              24
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "12 | 24"
+            }
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "Locale BCP 47 para escrever a hora; por padrão, o do `SonidoProvider`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Mensagem de erro: marca `aria-invalid` e substitui a dica.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "optional": {
+          "name": "optional",
+          "description": "Mostra \"Opcional\" ao lado do rótulo.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hideLabel": {
+          "name": "hideLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Envia \"HH:mm\" com um formulário (input escondido).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Marca `aria-required`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

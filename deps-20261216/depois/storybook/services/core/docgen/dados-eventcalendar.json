@@ -1,0 +1,92 @@
+{
+  "components": {
+    "dados-eventcalendar": {
+      "id": "dados-eventcalendar",
+      "path": "./src/stories/EventCalendar.stories.tsx",
+      "name": "EventCalendar",
+      "description": "Mês com os compromissos marcados; o dia escolhido lista os seus logo abaixo.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventCalendar",
+        "exportName": "EventCalendar",
+        "filePath": "src/index.ts",
+        "props": {
+          "events": {
+            "name": "events",
+            "required": true,
+            "type": {
+              "name": "CalendarEvent[]",
+              "element": {
+                "name": "CalendarEvent"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventCalendarProps",
+              "fileName": "src/components/EventCalendar/EventCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventCalendarProps",
+                "fileName": "src/components/EventCalendar/EventCalendar.tsx"
+              }
+            ]
+          },
+          "defaultMonth": {
+            "name": "defaultMonth",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Mês mostrado de início, `AAAA-MM`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventCalendarProps",
+              "fileName": "src/components/EventCalendar/EventCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventCalendarProps",
+                "fileName": "src/components/EventCalendar/EventCalendar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "events": {
+          "name": "events",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "CalendarEvent[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "CalendarEvent"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "CalendarEvent[]"
+            }
+          }
+        },
+        "defaultMonth": {
+          "name": "defaultMonth",
+          "description": "Mês mostrado de início, `AAAA-MM`.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

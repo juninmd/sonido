@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "count-up",
+  "type": "registry:block",
+  "title": "CountUp",
+  "description": "Número que anima até o valor (rAF, easeOutExpo). Instantâneo com reduced-motion.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/count-up-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, CountUp, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [value, setValue] = useState(1248);\n  return (\n    <Stack direction=\"row\" gap=\"xl\">\n      <div\n        style={{ font: \"800 var(--sn-text-display) / 1 var(--sn-font-display)\", letterSpacing: \"-0.03em\" }}\n      >\n        <CountUp value={value} />\n      </div>\n      <Button\n        variant=\"secondary\"\n        size=\"sm\"\n        onClick={() => {\n          setValue(Math.round(Math.random() * 5000));\n        }}\n      >\n        Sortear\n      </Button>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

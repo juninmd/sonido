@@ -1,0 +1,308 @@
+{
+  "components": {
+    "ações-togglegroup": {
+      "id": "ações-togglegroup",
+      "path": "./src/stories/ToggleGroup.stories.tsx",
+      "name": "ToggleGroup",
+      "description": "Grupo de botões ligado/desligado. Partes: `ToggleGroup.Item` (também exportada como `ToggleGroupItem`).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ToggleGroup",
+        "exportName": "ToggleGroup",
+        "filePath": "src/index.ts",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"outline\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"outline\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "ToggleGroupBase",
+              "fileName": "src/components/ToggleGroup/ToggleGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleGroupBase",
+                "fileName": "src/components/ToggleGroup/ToggleGroup.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "ToggleGroupBase",
+              "fileName": "src/components/ToggleGroup/ToggleGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleGroupBase",
+                "fileName": "src/components/ToggleGroup/ToggleGroup.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Desabilita todos os itens.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ToggleGroupBase",
+              "fileName": "src/components/ToggleGroup/ToggleGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleGroupBase",
+                "fileName": "src/components/ToggleGroup/ToggleGroup.tsx"
+              }
+            ]
+          },
+          "type": {
+            "name": "type",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"single\" | \"multiple\"",
+              "value": [
+                {
+                  "value": "\"single\""
+                },
+                {
+                  "value": "\"multiple\""
+                }
+              ]
+            },
+            "description": "Uma opção ligada por vez; clicar na ligada a desliga.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleGroupProps",
+              "fileName": "src/components/ToggleGroup/ToggleGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ToggleGroup/ToggleGroup.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | string[] | undefined"
+            },
+            "description": "Valor do item ligado (controlado).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleGroupProps",
+              "fileName": "src/components/ToggleGroup/ToggleGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ToggleGroup/ToggleGroup.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string | string[] | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleGroupProps",
+              "fileName": "src/components/ToggleGroup/ToggleGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ToggleGroup/ToggleGroup.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "((value: string) => void) | ((value: string[]) => void) | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleGroupProps",
+              "fileName": "src/components/ToggleGroup/ToggleGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ToggleGroup/ToggleGroup.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"outline\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "outline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"outline\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Desabilita todos os itens.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "Uma opção ligada por vez; clicar na ligada a desliga.",
+          "type": {
+            "required": true,
+            "raw": "\"single\" | \"multiple\"",
+            "name": "enum",
+            "value": [
+              "single",
+              "multiple"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"single\" | \"multiple\""
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Valor do item ligado (controlado).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | string[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | string[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | undefined"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "((value: string) => void) | ((value: string[]) => void) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "((value: string) => void) | ((value: string[]) => void) | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

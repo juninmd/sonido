@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ia-messagequeue": {
+      "id": "ia-messagequeue",
+      "name": "MessageQueue",
+      "path": "./src/stories/MessageQueue.stories.tsx",
+      "import": "import { LiveExample, MessageQueue } from '@juninmd/sonido';",
+      "stories": {
+        "ia-messagequeue--exemplo": {
+          "id": "ia-messagequeue--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

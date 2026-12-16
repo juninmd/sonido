@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "surface",
+  "type": "registry:block",
+  "title": "Surface",
+  "description": "Material de vidro do Sonido como bloco simples, para montar componentes próprios.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/surface-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Grid, Stack, Surface, Text, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Grid min=\"160px\" gap=\"sm\">\n      <Surface depth=\"raised\">\n        <Stack gap=\"xs\">\n          <Text weight=\"strong\">raised</Text>\n          <Text size=\"xs\" tone=\"dim\">Cartões e menus sobre o fundo</Text>\n        </Stack>\n      </Surface>\n      <Surface depth=\"flat\">\n        <Stack gap=\"xs\">\n          <Text weight=\"strong\">flat</Text>\n          <Text size=\"xs\" tone=\"dim\">Barras e faixas</Text>\n        </Stack>\n      </Surface>\n      <Surface depth=\"recessed\">\n        <Stack gap=\"xs\">\n          <Text weight=\"strong\">recessed</Text>\n          <Text size=\"xs\" tone=\"dim\">Campos e poços de dados</Text>\n        </Stack>\n      </Surface>\n      <Surface depth=\"raised\" tone=\"aqua\">\n        <Stack gap=\"xs\">\n          <Text weight=\"strong\">tone=\"aqua\"</Text>\n          <Text size=\"xs\" tone=\"dim\">Tinta funcional: progresso</Text>\n        </Stack>\n      </Surface>\n    </Grid>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-profilemenu": {
+      "id": "navegação-profilemenu",
+      "name": "ProfileMenu",
+      "path": "./src/stories/ProfileMenu.stories.tsx",
+      "import": "import { LiveExample, ProfileMenu } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-profilemenu--exemplo": {
+          "id": "navegação-profilemenu--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

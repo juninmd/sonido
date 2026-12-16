@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-keyvaluelist": {
+      "id": "dados-keyvaluelist",
+      "name": "KeyValueList",
+      "path": "./src/stories/KeyValueList.stories.tsx",
+      "import": "import { KeyValueList, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-keyvaluelist--exemplo": {
+          "id": "dados-keyvaluelist--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

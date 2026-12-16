@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ações-holdbutton": {
+      "id": "ações-holdbutton",
+      "name": "HoldButton",
+      "path": "./src/stories/HoldButton.stories.tsx",
+      "import": "import { HoldButton, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "ações-holdbutton--exemplo": {
+          "id": "ações-holdbutton--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

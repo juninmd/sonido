@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text",
+  "type": "registry:block",
+  "title": "Text",
+  "description": "Texto do corpo na escala de 3 tamanhos do Sonido. Use no lugar de `style={{ fontSize, color }}`:",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/text-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack gap=\"lg\">\n      <Stack gap=\"xs\">\n        <Text size=\"lg\" weight=\"strong\">Hollow Knight</Text>\n        <Text tone=\"dim\">Metroidvania com 42 chefes e um mapa que você mesmo desenha.</Text>\n      </Stack>\n      <Stack direction=\"row\" gap=\"xl\">\n        <Stack gap=\"xs\">\n          <Text size=\"xs\" tone=\"dim\">Horas jogadas</Text>\n          <Text weight=\"strong\" numeric>32h 14min</Text>\n        </Stack>\n        <Stack gap=\"xs\">\n          <Text size=\"xs\" tone=\"dim\">Preço</Text>\n          <Text weight=\"strong\" numeric tone=\"success\">R$ 27,99</Text>\n        </Stack>\n      </Stack>\n      <Text as=\"p\" size=\"xs\" tone=\"faint\">\n        Os preços vêm da loja e atualizam a cada hora.\n      </Text>\n      <Text as=\"p\" lines={2} tone=\"dim\">\n        Metroidvania clássico com um mapa enorme, chefes difíceis e um mundo que se revela aos poucos, sem pressa nem tutorial.\n      </Text>\n      <Text wrap=\"anywhere\" size=\"xs\" tone=\"faint\">https://exemplo.com/catalogo/jogos/hollow-knight-edicao-completa-com-todos-os-extras</Text>\n      <span style={{ color: \"var(--sn-color-accent)\" }}>\n        <Text tone=\"inherit\" weight=\"strong\">Herda a cor do pai</Text>\n      </span>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

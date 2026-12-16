@@ -1,0 +1,693 @@
+{
+  "components": {
+    "dados-datatable": {
+      "id": "dados-datatable",
+      "path": "./src/stories/DataTable.stories.tsx",
+      "name": "DataTable",
+      "description": "Tabela com ordenação por coluna (`aria-sort`) e cabeçalho fixo opcional (`stickyHeader`).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DataTable",
+        "exportName": "DataTable",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Legenda acessível da tabela.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "columns": {
+            "name": "columns",
+            "required": true,
+            "type": {
+              "name": "Column<T>[]",
+              "element": {
+                "name": "Column<T>"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "hiddenColumns": {
+            "name": "hiddenColumns",
+            "required": false,
+            "type": {
+              "name": "ReadonlySet<string>"
+            },
+            "description": "Chaves de colunas que não aparecem (use com `ColumnToggle`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "rows": {
+            "name": "rows",
+            "required": true,
+            "type": {
+              "name": "T[]",
+              "element": {
+                "name": "T"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "rowKey": {
+            "name": "rowKey",
+            "required": true,
+            "type": {
+              "name": "(row: T) => string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "onRowClick": {
+            "name": "onRowClick",
+            "required": false,
+            "type": {
+              "name": "(row: T) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "rowProps": {
+            "name": "rowProps",
+            "required": false,
+            "type": {
+              "name": "(row: T) => HTMLAttributes<HTMLTableRowElement>"
+            },
+            "description": "Atributos por linha: classe, `aria-selected`, `aria-pressed`, `data-*`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "empty": {
+            "name": "empty",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Conteúdo quando não há linhas (uma célula ocupando todas as colunas).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Carregando: o cabeçalho fica e o corpo vira linhas de esqueleto.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "loadingRows": {
+            "name": "loadingRows",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Quantas linhas de esqueleto mostrar ao carregar. Padrão 5.",
+            "defaultValue": {
+              "value": "5"
+            },
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Erro ao carregar: `true` ou o texto do erro, dentro da tabela.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra \"Tentar de novo\" no estado de erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "sort": {
+            "name": "sort",
+            "required": false,
+            "type": {
+              "name": "DataTableSort | null | undefined"
+            },
+            "description": "Ordenação controlada (para ordenar fora, por exemplo antes de paginar com `useDataTable`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "onSortChange": {
+            "name": "onSortChange",
+            "required": false,
+            "type": {
+              "name": "(sort: DataTableSort | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "selected": {
+            "name": "selected",
+            "required": false,
+            "type": {
+              "name": "ReadonlySet<string>"
+            },
+            "description": "Liga a coluna de seleção com checkboxes. Passe as chaves selecionadas.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "onSelectedChange": {
+            "name": "onSelectedChange",
+            "required": false,
+            "type": {
+              "name": "(keys: Set<string>) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "rowName": {
+            "name": "rowName",
+            "required": false,
+            "type": {
+              "name": "(row: T) => string"
+            },
+            "description": "Nome da linha para o leitor de tela no checkbox (\"Selecionar Button\"). Padrão: a chave.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "stickyHeader": {
+            "name": "stickyHeader",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Cabeçalho fixo: a região rola por dentro com o cabeçalho preso no topo (o `th` já era sticky; faltava limitar a região).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Altura da região rolável com `stickyHeader` (qualquer comprimento CSS). Padrão: `min(70vh, 560px)`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/components/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/components/DataTable/DataTable.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Legenda acessível da tabela.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "columns": {
+          "name": "columns",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "Column<T>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Column<T>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Column<T>[]"
+            }
+          }
+        },
+        "hiddenColumns": {
+          "name": "hiddenColumns",
+          "description": "Chaves de colunas que não aparecem (use com `ColumnToggle`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReadonlySet<string>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReadonlySet<string>"
+            }
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "T[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "T"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "T[]"
+            }
+          }
+        },
+        "rowKey": {
+          "name": "rowKey",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(row: T) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(row: T) => string"
+            }
+          }
+        },
+        "onRowClick": {
+          "name": "onRowClick",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(row: T) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(row: T) => void"
+            }
+          }
+        },
+        "rowProps": {
+          "name": "rowProps",
+          "description": "Atributos por linha: classe, `aria-selected`, `aria-pressed`, `data-*`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(row: T) => HTMLAttributes<HTMLTableRowElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "(row: T) => HTMLAttributes<HTMLTableRowElement>"
+            }
+          }
+        },
+        "empty": {
+          "name": "empty",
+          "description": "Conteúdo quando não há linhas (uma célula ocupando todas as colunas).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Carregando: o cabeçalho fica e o corpo vira linhas de esqueleto.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "loadingRows": {
+          "name": "loadingRows",
+          "description": "Quantas linhas de esqueleto mostrar ao carregar. Padrão 5.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "5"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erro ao carregar: `true` ou o texto do erro, dentro da tabela.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "Mostra \"Tentar de novo\" no estado de erro.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "sort": {
+          "name": "sort",
+          "description": "Ordenação controlada (para ordenar fora, por exemplo antes de paginar com `useDataTable`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DataTableSort | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DataTableSort | null | undefined"
+            }
+          }
+        },
+        "onSortChange": {
+          "name": "onSortChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(sort: DataTableSort | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(sort: DataTableSort | null) => void"
+            }
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "Liga a coluna de seleção com checkboxes. Passe as chaves selecionadas.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReadonlySet<string>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReadonlySet<string>"
+            }
+          }
+        },
+        "onSelectedChange": {
+          "name": "onSelectedChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(keys: Set<string>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(keys: Set<string>) => void"
+            }
+          }
+        },
+        "rowName": {
+          "name": "rowName",
+          "description": "Nome da linha para o leitor de tela no checkbox (\"Selecionar Button\"). Padrão: a chave.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(row: T) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(row: T) => string"
+            }
+          }
+        },
+        "stickyHeader": {
+          "name": "stickyHeader",
+          "description": "Cabeçalho fixo: a região rola por dentro com o cabeçalho preso no topo (o `th` já era sticky; faltava limitar a região).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "Altura da região rolável com `stickyHeader` (qualquer comprimento CSS). Padrão: `min(70vh, 560px)`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

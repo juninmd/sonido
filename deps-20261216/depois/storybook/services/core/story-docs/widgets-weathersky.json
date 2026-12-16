@@ -1,0 +1,21 @@
+{
+  "components": {
+    "widgets-weathersky": {
+      "id": "widgets-weathersky",
+      "name": "WeatherSky",
+      "path": "./src/stories/WeatherSky.stories.tsx",
+      "import": "import { LiveExample, WeatherSky } from '@juninmd/sonido';",
+      "stories": {
+        "widgets-weathersky--exemplo": {
+          "id": "widgets-weathersky--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

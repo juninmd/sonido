@@ -1,0 +1,259 @@
+{
+  "components": {
+    "navegação-navrail": {
+      "id": "navegação-navrail",
+      "path": "./src/stories/NavRail.stories.tsx",
+      "name": "NavRail",
+      "description": "Menu lateral agrupado por intenção, com indicador em gradiente (nerd-watch).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "NavRail",
+        "exportName": "NavRail",
+        "filePath": "src/index.ts",
+        "props": {
+          "groups": {
+            "name": "groups",
+            "required": true,
+            "type": {
+              "name": "NavGroup<K>[]",
+              "element": {
+                "name": "NavGroup<K>"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavRailProps",
+              "fileName": "src/components/NavRail/NavRail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavRailProps",
+                "fileName": "src/components/NavRail/NavRail.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavRailProps",
+              "fileName": "src/components/NavRail/NavRail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavRailProps",
+                "fileName": "src/components/NavRail/NavRail.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: K) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavRailProps",
+              "fileName": "src/components/NavRail/NavRail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavRailProps",
+                "fileName": "src/components/NavRail/NavRail.tsx"
+              }
+            ]
+          },
+          "brand": {
+            "name": "brand",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Marca no topo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavRailProps",
+              "fileName": "src/components/NavRail/NavRail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavRailProps",
+                "fileName": "src/components/NavRail/NavRail.tsx"
+              }
+            ]
+          },
+          "compact": {
+            "name": "compact",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Só ícones (88px).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "NavRailProps",
+              "fileName": "src/components/NavRail/NavRail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavRailProps",
+                "fileName": "src/components/NavRail/NavRail.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavRailProps",
+              "fileName": "src/components/NavRail/NavRail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavRailProps",
+                "fileName": "src/components/NavRail/NavRail.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavRailProps",
+              "fileName": "src/components/NavRail/NavRail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavRailProps",
+                "fileName": "src/components/NavRail/NavRail.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "groups": {
+          "name": "groups",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "NavGroup<K>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "NavGroup<K>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "NavGroup<K>[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: K) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: K) => void"
+            }
+          }
+        },
+        "brand": {
+          "name": "brand",
+          "description": "Marca no topo.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "compact": {
+          "name": "compact",
+          "description": "Só ícones (88px).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

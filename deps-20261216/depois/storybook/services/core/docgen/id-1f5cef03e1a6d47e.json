@@ -1,0 +1,218 @@
+{
+  "components": {
+    "navegação-pagination": {
+      "id": "navegação-pagination",
+      "path": "./src/stories/Pagination.stories.tsx",
+      "name": "Pagination",
+      "description": "Paginação acessível com anterior/próxima e página atual em `aria-current`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Pagination",
+        "exportName": "Pagination",
+        "filePath": "src/index.ts",
+        "props": {
+          "page": {
+            "name": "page",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "pages": {
+            "name": "pages",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(page: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "siblings": {
+            "name": "siblings",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Páginas vizinhas visíveis de cada lado.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/Pagination/Pagination.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "page": {
+          "name": "page",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "pages": {
+          "name": "pages",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(page: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(page: number) => void"
+            }
+          }
+        },
+        "siblings": {
+          "name": "siblings",
+          "description": "Páginas vizinhas visíveis de cada lado.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

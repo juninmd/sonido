@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "type": "registry:block",
+  "title": "Separator",
+  "description": "Linha fina que separa conteúdo. Com `decorative={false}` vira `role=\"separator\"`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/separator-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Separator, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack gap=\"md\">\n      <Text>Conta</Text>\n      <Separator />\n      <Stack direction=\"row\" gap=\"md\" wrap={false}>\n        <Text tone=\"dim\">Perfil</Text>\n        <Separator orientation=\"vertical\" />\n        <Text tone=\"dim\">Segurança</Text>\n        <Separator orientation=\"vertical\" />\n        <Text tone=\"dim\">Faturamento</Text>\n      </Stack>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

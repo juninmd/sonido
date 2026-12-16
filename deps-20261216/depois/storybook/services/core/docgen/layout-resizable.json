@@ -1,0 +1,71 @@
+{
+  "components": {
+    "layout-resizable": {
+      "id": "layout-resizable",
+      "path": "./src/stories/Resizable.stories.tsx",
+      "name": "Resizable",
+      "description": "Painéis redimensionáveis: `Resizable.Panel` e `Resizable.Handle` (também `ResizablePanel` e `ResizableHandle`).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Resizable",
+        "exportName": "Resizable",
+        "filePath": "src/index.ts",
+        "props": {
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "`horizontal` (padrão) põe os painéis lado a lado; `vertical` empilha.",
+            "defaultValue": {
+              "value": "\"horizontal\""
+            },
+            "parent": {
+              "name": "ResizablePanelGroupProps",
+              "fileName": "src/components/Resizable/Resizable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ResizablePanelGroupProps",
+                "fileName": "src/components/Resizable/Resizable.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "direction": {
+          "name": "direction",
+          "description": "`horizontal` (padrão) põe os painéis lado a lado; `vertical` empilha.",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-legend": {
+      "id": "dados-legend",
+      "name": "Legend",
+      "path": "./src/stories/Legend.stories.tsx",
+      "import": "import { Legend, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-legend--exemplo": {
+          "id": "dados-legend--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

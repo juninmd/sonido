@@ -1,0 +1,516 @@
+{
+  "components": {
+    "formulários-taginput": {
+      "id": "formulários-taginput",
+      "path": "./src/stories/TagInput.stories.tsx",
+      "name": "TagInput",
+      "description": "Vários valores num campo só, como chips: cola lista inteira, valida cada um e edita com o teclado.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TagInput",
+        "exportName": "TagInput",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo do campo, ligado ao input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "hideLabel": {
+            "name": "hideLabel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Esconde o rótulo visualmente.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra \"Opcional\" ao lado do rótulo.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Texto de apoio abaixo do campo; o erro toma o lugar dele.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Erro vindo de fora: marca o campo e mostra a mensagem.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Os chips. Presente torna o campo controlado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Chips iniciais quando não controlado.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(tags: string[]) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "validate": {
+            "name": "validate",
+            "required": false,
+            "type": {
+              "name": "(tag: string) => string | true"
+            },
+            "description": "Confere um valor antes de virar chip: `true` aceita, string mostra erro e mantém o texto no campo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "normalize": {
+            "name": "normalize",
+            "required": false,
+            "type": {
+              "name": "(tag: string) => string"
+            },
+            "description": "Limpa o valor antes de validar, ex.: `t => t.trim().toLowerCase()`. Padrão: só trim.",
+            "defaultValue": {
+              "value": "(t) => t.trim()"
+            },
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "splitOnSpace": {
+            "name": "splitOnSpace",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Também quebra em espaços (e-mails, palavras soltas). Errado para rótulos com espaço.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Máximo de chips; mostra \"3/10\" abaixo do campo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "avatar": {
+            "name": "avatar",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Círculo com a inicial em cada chip, para valores que são pessoas.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Envia os chips com um formulário, um input escondido por chip.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/TagInput/TagInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Rótulo do campo, ligado ao input.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hideLabel": {
+          "name": "hideLabel",
+          "description": "Esconde o rótulo visualmente.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "optional": {
+          "name": "optional",
+          "description": "Mostra \"Opcional\" ao lado do rótulo.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "Texto de apoio abaixo do campo; o erro toma o lugar dele.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erro vindo de fora: marca o campo e mostra a mensagem.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Os chips. Presente torna o campo controlado.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Chips iniciais quando não controlado.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(tags: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(tags: string[]) => void"
+            }
+          }
+        },
+        "validate": {
+          "name": "validate",
+          "description": "Confere um valor antes de virar chip: `true` aceita, string mostra erro e mantém o texto no campo.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(tag: string) => string | true"
+          },
+          "table": {
+            "type": {
+              "summary": "(tag: string) => string | true"
+            }
+          }
+        },
+        "normalize": {
+          "name": "normalize",
+          "description": "Limpa o valor antes de validar, ex.: `t => t.trim().toLowerCase()`. Padrão: só trim.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(tag: string) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(tag: string) => string"
+            },
+            "defaultValue": {
+              "summary": "t => t.trim()"
+            }
+          }
+        },
+        "splitOnSpace": {
+          "name": "splitOnSpace",
+          "description": "Também quebra em espaços (e-mails, palavras soltas). Errado para rótulos com espaço.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Máximo de chips; mostra \"3/10\" abaixo do campo.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "avatar": {
+          "name": "avatar",
+          "description": "Círculo com a inicial em cada chip, para valores que são pessoas.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Envia os chips com um formulário, um input escondido por chip.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

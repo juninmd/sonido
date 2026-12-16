@@ -1,0 +1,190 @@
+{
+  "components": {
+    "dados-batterymeter": {
+      "id": "dados-batterymeter",
+      "path": "./src/stories/BatteryMeter.stories.tsx",
+      "name": "BatteryMeter",
+      "description": "Bateria com cor por nível: verde, âmbar abaixo de 50% e vermelho (piscando) abaixo de `low`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BatteryMeter",
+        "exportName": "BatteryMeter",
+        "filePath": "src/index.ts",
+        "props": {
+          "level": {
+            "name": "level",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "0 a 1.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BatteryMeterProps",
+              "fileName": "src/components/BatteryMeter/BatteryMeter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BatteryMeterProps",
+                "fileName": "src/components/BatteryMeter/BatteryMeter.tsx"
+              }
+            ]
+          },
+          "charging": {
+            "name": "charging",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BatteryMeterProps",
+              "fileName": "src/components/BatteryMeter/BatteryMeter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BatteryMeterProps",
+                "fileName": "src/components/BatteryMeter/BatteryMeter.tsx"
+              }
+            ]
+          },
+          "showValue": {
+            "name": "showValue",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra a porcentagem ao lado.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "BatteryMeterProps",
+              "fileName": "src/components/BatteryMeter/BatteryMeter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BatteryMeterProps",
+                "fileName": "src/components/BatteryMeter/BatteryMeter.tsx"
+              }
+            ]
+          },
+          "low": {
+            "name": "low",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Abaixo disso fica vermelho e pisca (padrão 0,2).",
+            "defaultValue": {
+              "value": "0.2"
+            },
+            "parent": {
+              "name": "BatteryMeterProps",
+              "fileName": "src/components/BatteryMeter/BatteryMeter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BatteryMeterProps",
+                "fileName": "src/components/BatteryMeter/BatteryMeter.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BatteryMeterProps",
+              "fileName": "src/components/BatteryMeter/BatteryMeter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BatteryMeterProps",
+                "fileName": "src/components/BatteryMeter/BatteryMeter.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "level": {
+          "name": "level",
+          "description": "0 a 1.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "charging": {
+          "name": "charging",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "showValue": {
+          "name": "showValue",
+          "description": "Mostra a porcentagem ao lado.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "low": {
+          "name": "low",
+          "description": "Abaixo disso fica vermelho e pisca (padrão 0,2).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0.2"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

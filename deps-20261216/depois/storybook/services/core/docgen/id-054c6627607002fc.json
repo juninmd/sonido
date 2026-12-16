@@ -1,0 +1,219 @@
+{
+  "components": {
+    "formulários-searchfield": {
+      "id": "formulários-searchfield",
+      "path": "./src/stories/SearchField.stories.tsx",
+      "name": "SearchField",
+      "description": "Campo de busca: Esc limpa, ↓ entrega o foco à lista, botão de limpar.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SearchField",
+        "exportName": "SearchField",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchFieldProps",
+              "fileName": "src/components/SearchField/SearchField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchFieldProps",
+                "fileName": "src/components/SearchField/SearchField.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchFieldProps",
+              "fileName": "src/components/SearchField/SearchField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchFieldProps",
+                "fileName": "src/components/SearchField/SearchField.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo acessível (visualmente oculto).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchFieldProps",
+              "fileName": "src/components/SearchField/SearchField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchFieldProps",
+                "fileName": "src/components/SearchField/SearchField.tsx"
+              }
+            ]
+          },
+          "shortcutHint": {
+            "name": "shortcutHint",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra a dica de atalho \"/\".",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SearchFieldProps",
+              "fileName": "src/components/SearchField/SearchField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchFieldProps",
+                "fileName": "src/components/SearchField/SearchField.tsx"
+              }
+            ]
+          },
+          "onArrowDown": {
+            "name": "onArrowDown",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Chamado com ↓ para passar o foco à lista de resultados.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchFieldProps",
+              "fileName": "src/components/SearchField/SearchField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchFieldProps",
+                "fileName": "src/components/SearchField/SearchField.tsx"
+              }
+            ]
+          },
+          "clearLabel": {
+            "name": "clearLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchFieldProps",
+              "fileName": "src/components/SearchField/SearchField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchFieldProps",
+                "fileName": "src/components/SearchField/SearchField.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Rótulo acessível (visualmente oculto).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "shortcutHint": {
+          "name": "shortcutHint",
+          "description": "Mostra a dica de atalho \"/\".",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onArrowDown": {
+          "name": "onArrowDown",
+          "description": "Chamado com ↓ para passar o foco à lista de resultados.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "clearLabel": {
+          "name": "clearLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "components": {
+    "formulários-copyfield": {
+      "id": "formulários-copyfield",
+      "path": "./src/stories/CopyField.stories.tsx",
+      "name": "CopyField",
+      "description": "Campo só de leitura com botão de copiar: o valor quebra em várias linhas (links longos não\ncortam), o botão confirma só quando a escrita termina e o resultado é anunciado em `role=\"status\"`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CopyField",
+        "exportName": "CopyField",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto mostrado e copiado (link, código, chave).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CopyFieldProps",
+              "fileName": "src/components/CopyField/CopyField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CopyFieldProps",
+                "fileName": "src/components/CopyField/CopyField.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo visível acima do campo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CopyFieldProps",
+              "fileName": "src/components/CopyField/CopyField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CopyFieldProps",
+                "fileName": "src/components/CopyField/CopyField.tsx"
+              }
+            ]
+          },
+          "onCopy": {
+            "name": "onCopy",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Chamado só depois que a cópia termina de verdade.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CopyFieldProps",
+              "fileName": "src/components/CopyField/CopyField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CopyFieldProps",
+                "fileName": "src/components/CopyField/CopyField.tsx"
+              }
+            ]
+          },
+          "copyLabel": {
+            "name": "copyLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto do botão de copiar. Padrão: \"Copiar\" no idioma do provider.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CopyFieldProps",
+              "fileName": "src/components/CopyField/CopyField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CopyFieldProps",
+                "fileName": "src/components/CopyField/CopyField.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CopyFieldProps",
+              "fileName": "src/components/CopyField/CopyField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CopyFieldProps",
+                "fileName": "src/components/CopyField/CopyField.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Texto mostrado e copiado (link, código, chave).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Rótulo visível acima do campo.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onCopy": {
+          "name": "onCopy",
+          "description": "Chamado só depois que a cópia termina de verdade.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "copyLabel": {
+          "name": "copyLabel",
+          "description": "Texto do botão de copiar. Padrão: \"Copiar\" no idioma do provider.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

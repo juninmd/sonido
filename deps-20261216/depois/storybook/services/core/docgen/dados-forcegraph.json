@@ -1,0 +1,368 @@
+{
+  "components": {
+    "dados-forcegraph": {
+      "id": "dados-forcegraph",
+      "path": "./src/stories/ForceGraph.stories.tsx",
+      "name": "ForceGraph",
+      "description": "Grafo de força em canvas, sem dependências: nós se repelem, arestas puxam conforme o peso.\nPasse o mouse para ver o rótulo; a lista oculta dá acesso por teclado e leitor de tela.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ForceGraph",
+        "exportName": "ForceGraph",
+        "filePath": "src/index.ts",
+        "props": {
+          "nodes": {
+            "name": "nodes",
+            "required": true,
+            "type": {
+              "name": "GraphNode[]",
+              "element": {
+                "name": "GraphNode"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ForceGraphProps",
+              "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ForceGraphProps",
+                "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+              }
+            ]
+          },
+          "edges": {
+            "name": "edges",
+            "required": true,
+            "type": {
+              "name": "GraphEdge[]",
+              "element": {
+                "name": "GraphEdge"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ForceGraphProps",
+              "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ForceGraphProps",
+                "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+              }
+            ]
+          },
+          "onNodeClick": {
+            "name": "onNodeClick",
+            "required": false,
+            "type": {
+              "name": "(node: GraphNode) => void"
+            },
+            "description": "Clique (ou Enter na lista para teclado) em um nó.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ForceGraphProps",
+              "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ForceGraphProps",
+                "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+              }
+            ]
+          },
+          "groupTones": {
+            "name": "groupTones",
+            "required": false,
+            "type": {
+              "name": "Record<string, Tone>"
+            },
+            "description": "Tom fixo por grupo; grupos sem entrada seguem a ordem padrão da série.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ForceGraphProps",
+              "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ForceGraphProps",
+                "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Altura em px.",
+            "defaultValue": {
+              "value": "400"
+            },
+            "parent": {
+              "name": "ForceGraphProps",
+              "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ForceGraphProps",
+                "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo acessível do grafo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ForceGraphProps",
+              "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ForceGraphProps",
+                "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+              }
+            ]
+          },
+          "emptyLabel": {
+            "name": "emptyLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Mostrado quando não há nós.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ForceGraphProps",
+              "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ForceGraphProps",
+                "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+              }
+            ]
+          },
+          "noEdgesLabel": {
+            "name": "noEdgesLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Mostrado quando há nós mas nenhuma aresta.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ForceGraphProps",
+              "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ForceGraphProps",
+                "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+              }
+            ]
+          },
+          "legend": {
+            "name": "legend",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra a legenda dos grupos.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ForceGraphProps",
+              "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ForceGraphProps",
+                "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ForceGraphProps",
+              "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ForceGraphProps",
+                "fileName": "src/components/ForceGraph/ForceGraph.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "nodes": {
+          "name": "nodes",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "GraphNode[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "GraphNode"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "GraphNode[]"
+            }
+          }
+        },
+        "edges": {
+          "name": "edges",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "GraphEdge[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "GraphEdge"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "GraphEdge[]"
+            }
+          }
+        },
+        "onNodeClick": {
+          "name": "onNodeClick",
+          "description": "Clique (ou Enter na lista para teclado) em um nó.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(node: GraphNode) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(node: GraphNode) => void"
+            }
+          }
+        },
+        "groupTones": {
+          "name": "groupTones",
+          "description": "Tom fixo por grupo; grupos sem entrada seguem a ordem padrão da série.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Record<string, Tone>"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, Tone>"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Altura em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "400"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Rótulo acessível do grafo.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "emptyLabel": {
+          "name": "emptyLabel",
+          "description": "Mostrado quando não há nós.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "noEdgesLabel": {
+          "name": "noEdgesLabel",
+          "description": "Mostrado quando há nós mas nenhuma aresta.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "legend": {
+          "name": "legend",
+          "description": "Mostra a legenda dos grupos.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

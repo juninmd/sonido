@@ -1,0 +1,1 @@
+import{t as e}from"./RadialClock.Dc3qxX3l.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t(),r=[3,2,1,1,0,1,2,4,6,5,4,4,5,6,5,6,8,10,14,16,15,12,8,5];function i(){return(0,n.jsx)(e,{hist:r,label:`Ocorrências por hora`,caption:`Passe o mouse ou use as setas.`})}export{i as default};

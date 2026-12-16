@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ações-splitbutton": {
+      "id": "ações-splitbutton",
+      "name": "SplitButton",
+      "path": "./src/stories/SplitButton.stories.tsx",
+      "import": "import { LiveExample, SplitButton } from '@juninmd/sonido';",
+      "stories": {
+        "ações-splitbutton--exemplo": {
+          "id": "ações-splitbutton--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

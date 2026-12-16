@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-tableofcontents": {
+      "id": "navegação-tableofcontents",
+      "name": "TableOfContents",
+      "path": "./src/stories/TableOfContents.stories.tsx",
+      "import": "import { LiveExample, TableOfContents } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-tableofcontents--exemplo": {
+          "id": "navegação-tableofcontents--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

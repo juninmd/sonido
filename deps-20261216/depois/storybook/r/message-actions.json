@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-actions",
+  "type": "registry:block",
+  "title": "MessageActions",
+  "description": "Barra silenciosa sob a resposta do assistente: copiar, gerar de novo, avaliar, ouvir e trocar de versão.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/message-actions-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { MessageActions, Stack, Text, en, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [list, setList] = useState([\n    \"O Sonido tem 8 temas, i18n em pt, en e es, e roda axe nos oito temas.\",\n    \"Corrigindo: são 8 temas mesmo, e a auditoria roda no check.\",\n  ]);\n  const [version, setVersion] = useState(1);\n  return (\n    <Stack gap=\"xl\">\n      <div data-sn-message>\n        <Text>{list[version]}</Text>\n        <MessageActions\n          text={list[version]}\n          versions={list}\n          version={version}\n          onVersionChange={setVersion}\n          onRegenerate={() => {\n            const next = [...list, \"Nova tentativa: a paleta roda em 140 a 240ms nos oito temas.\"];\n            setList(next);\n            setVersion(next.length - 1);\n          }}\n        />\n      </div>\n      <div data-sn-message>\n        <Text tone=\"dim\">Sem o alternador de versões, só copiar e ouvir:</Text>\n        <MessageActions text=\"Resposta curta para ouvir.\" versions={1} actions={[\"copy\", \"speak\"]} quiet={false} />\n      </div>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

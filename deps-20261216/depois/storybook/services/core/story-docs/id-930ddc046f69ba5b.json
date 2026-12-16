@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-hovercard": {
+      "id": "superfícies-hovercard",
+      "name": "HoverCard",
+      "path": "./src/stories/HoverCard.stories.tsx",
+      "import": "import { HoverCard, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-hovercard--exemplo": {
+          "id": "superfícies-hovercard--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

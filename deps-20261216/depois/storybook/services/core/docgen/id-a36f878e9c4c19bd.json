@@ -1,0 +1,92 @@
+{
+  "components": {
+    "navegação-tableofcontents": {
+      "id": "navegação-tableofcontents",
+      "path": "./src/stories/TableOfContents.stories.tsx",
+      "name": "TableOfContents",
+      "description": "Índice da página que marca a seção visível enquanto a pessoa rola.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TableOfContents",
+        "exportName": "TableOfContents",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "TocItem[]",
+              "element": {
+                "name": "TocItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOfContentsProps",
+              "fileName": "src/components/TableOfContents/TableOfContents.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableOfContentsProps",
+                "fileName": "src/components/TableOfContents/TableOfContents.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do índice. Padrão \"Nesta página\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableOfContentsProps",
+              "fileName": "src/components/TableOfContents/TableOfContents.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableOfContentsProps",
+                "fileName": "src/components/TableOfContents/TableOfContents.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "TocItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TocItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "TocItem[]"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Título do índice. Padrão \"Nesta página\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

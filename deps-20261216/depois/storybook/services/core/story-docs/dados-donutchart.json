@@ -1,0 +1,37 @@
+{
+  "components": {
+    "dados-donutchart": {
+      "id": "dados-donutchart",
+      "name": "DonutChart",
+      "path": "./src/stories/DonutChart.stories.tsx",
+      "import": "import { DonutChart, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-donutchart--exemplo": {
+          "id": "dados-donutchart--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        },
+        "dados-donutchart--erro": {
+          "id": "dados-donutchart--erro",
+          "name": "Erro",
+          "snippet": "const Erro = () => (\n  <DonutChart label=\"Dispositivos\" data={[]} error=\"Não deu para carregar os dispositivos.\" onRetry={() => {}} />\n);",
+          "template": [
+            "const Erro = () => (\n  <DonutChart label=\"Dispositivos\" data={[]} error=\"Não deu para carregar os dispositivos.\" onRetry={() => {}} />\n);"
+          ]
+        },
+        "dados-donutchart--carregando": {
+          "id": "dados-donutchart--carregando",
+          "name": "Carregando",
+          "snippet": "const Carregando = () => <DonutChart label=\"Dispositivos\" data={[]} loading />;",
+          "template": [
+            "const Carregando = () => <DonutChart label=\"Dispositivos\" data={[]} loading />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "decision-inbox",
+  "type": "registry:block",
+  "title": "DecisionInbox",
+  "description": "Decisões abertas com duas respostas rápidas cada; ao responder, a linha confirma e dobra.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/decision-inbox-demo.tsx",
+      "type": "registry:component",
+      "content": "import { DecisionInbox } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const decisions = [\n    {\n      id: \"renovar\",\n      title: \"Renovar a assinatura do Figma?\",\n      detail: \"12 licenças · R$ 9.600 por ano · renova em 5 dias\",\n      primary: \"Renovar\",\n      secondary: \"Trocar licenças\",\n    },\n    {\n      id: \"remoto\",\n      title: \"Aprovar sexta remota da equipe?\",\n      detail: \"8 pessoas pediram · política atual permite 1 dia por semana\",\n      primary: \"Aprovar\",\n      secondary: \"Manter como está\",\n    },\n    {\n      id: \"projeto\",\n      title: \"Arquivar o projeto legado?\",\n      detail: \"Sem acesso há 90 dias · 3 pessoas ainda têm link salvo\",\n      primary: \"Arquivar\",\n      secondary: \"Adiar\",\n      collapsed: true,\n    },\n  ];\n  return <DecisionInbox decisions={decisions} onDecide={() => {}} />;\n}\n"
+    }
+  ]
+}

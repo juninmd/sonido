@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slide-button",
+  "type": "registry:block",
+  "title": "SlideButton",
+  "description": "Confirma deslizando até o fim. É um `input type=\"range\"`: no teclado, a tecla End leva ao fim,",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/slide-button-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { SlideButton, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [paid, setPaid] = useState(false);\n  return (\n    <div style={{ maxWidth: 340 }}>\n      <Stack gap=\"sm\">\n        <SlideButton label=\"Deslize para pagar\" disabled={paid} onConfirm={() => setPaid(true)} />\n        <Text tone=\"dim\" size=\"xs\">{paid ? \"Pagamento enviado.\" : \"Nada foi cobrado.\"}</Text>\n      </Stack>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

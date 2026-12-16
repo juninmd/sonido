@@ -1,0 +1,426 @@
+{
+  "components": {
+    "dados-virtuallist": {
+      "id": "dados-virtuallist",
+      "path": "./src/stories/VirtualList.stories.tsx",
+      "name": "VirtualList",
+      "description": "Lista virtualizada: renderiza só as linhas visíveis. 100 mil itens rolam como 20.\nLeitores de tela recebem `aria-setsize`/`aria-posinset` do total.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "VirtualList",
+        "exportName": "VirtualList",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "T[]",
+              "element": {
+                "name": "T"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "itemHeight": {
+            "name": "itemHeight",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Altura fixa de cada linha, em px.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Altura da janela visível, em px.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "renderItem": {
+            "name": "renderItem",
+            "required": true,
+            "type": {
+              "name": "(item: T, index: number) => ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível da lista (a região rolável recebe foco).",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "overscan": {
+            "name": "overscan",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Linhas extras renderizadas acima e abaixo da janela.",
+            "defaultValue": {
+              "value": "4"
+            },
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "getKey": {
+            "name": "getKey",
+            "required": false,
+            "type": {
+              "name": "(item: T, index: number) => string | number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "(_, i) => i"
+            },
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Carregando: mostra o esqueleto no lugar do conteúdo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Erro ao carregar: `true` ou o texto do erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra \"Tentar de novo\" no estado de erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "emptyTitle": {
+            "name": "emptyTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do estado vazio (sem dados).",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/VirtualList/VirtualList.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "T[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "T"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "T[]"
+            }
+          }
+        },
+        "itemHeight": {
+          "name": "itemHeight",
+          "description": "Altura fixa de cada linha, em px.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Altura da janela visível, em px.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "renderItem": {
+          "name": "renderItem",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(item: T, index: number) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: T, index: number) => ReactNode"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível da lista (a região rolável recebe foco).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "overscan": {
+          "name": "overscan",
+          "description": "Linhas extras renderizadas acima e abaixo da janela.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "4"
+            }
+          }
+        },
+        "getKey": {
+          "name": "getKey",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: T, index: number) => string | number"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: T, index: number) => string | number"
+            },
+            "defaultValue": {
+              "summary": "(_, i) => i"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Carregando: mostra o esqueleto no lugar do conteúdo.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erro ao carregar: `true` ou o texto do erro.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "Mostra \"Tentar de novo\" no estado de erro.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "emptyTitle": {
+          "name": "emptyTitle",
+          "description": "Título do estado vazio (sem dados).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

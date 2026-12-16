@@ -1,0 +1,224 @@
+{
+  "components": {
+    "superfícies-hovercard": {
+      "id": "superfícies-hovercard",
+      "path": "./src/stories/HoverCard.stories.tsx",
+      "name": "HoverCard",
+      "description": "Cartão de pré-visualização: `HoverCard.Trigger` e `HoverCard.Content`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "HoverCard",
+        "exportName": "HoverCard",
+        "filePath": "src/index.ts",
+        "props": {
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Aberto (controlado).",
+            "defaultValue": null,
+            "parent": {
+              "name": "HoverCardProps",
+              "fileName": "src/components/HoverCard/HoverCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HoverCardProps",
+                "fileName": "src/components/HoverCard/HoverCard.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Aberto ao montar (não controlado).",
+            "defaultValue": null,
+            "parent": {
+              "name": "HoverCardProps",
+              "fileName": "src/components/HoverCard/HoverCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HoverCardProps",
+                "fileName": "src/components/HoverCard/HoverCard.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HoverCardProps",
+              "fileName": "src/components/HoverCard/HoverCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HoverCardProps",
+                "fileName": "src/components/HoverCard/HoverCard.tsx"
+              }
+            ]
+          },
+          "openDelay": {
+            "name": "openDelay",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Atraso (ms) até abrir com o ponteiro. O foco abre na hora.",
+            "defaultValue": {
+              "value": "700"
+            },
+            "parent": {
+              "name": "HoverCardProps",
+              "fileName": "src/components/HoverCard/HoverCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HoverCardProps",
+                "fileName": "src/components/HoverCard/HoverCard.tsx"
+              }
+            ]
+          },
+          "closeDelay": {
+            "name": "closeDelay",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Atraso (ms) até fechar quando o ponteiro sai.",
+            "defaultValue": {
+              "value": "300"
+            },
+            "parent": {
+              "name": "HoverCardProps",
+              "fileName": "src/components/HoverCard/HoverCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HoverCardProps",
+                "fileName": "src/components/HoverCard/HoverCard.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HoverCardProps",
+              "fileName": "src/components/HoverCard/HoverCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HoverCardProps",
+                "fileName": "src/components/HoverCard/HoverCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "open": {
+          "name": "open",
+          "description": "Aberto (controlado).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Aberto ao montar (não controlado).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "openDelay": {
+          "name": "openDelay",
+          "description": "Atraso (ms) até abrir com o ponteiro. O foco abre na hora.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "700"
+            }
+          }
+        },
+        "closeDelay": {
+          "name": "closeDelay",
+          "description": "Atraso (ms) até fechar quando o ponteiro sai.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "300"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

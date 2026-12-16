@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-barchart": {
+      "id": "dados-barchart",
+      "name": "BarChart",
+      "path": "./src/stories/BarChart.stories.tsx",
+      "import": "import { BarChart, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-barchart--exemplo": {
+          "id": "dados-barchart--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

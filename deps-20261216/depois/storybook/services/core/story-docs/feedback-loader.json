@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-loader": {
+      "id": "feedback-loader",
+      "name": "Loader",
+      "path": "./src/stories/Loader.stories.tsx",
+      "import": "import { LiveExample, Loader } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-loader--exemplo": {
+          "id": "feedback-loader--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

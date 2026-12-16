@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-tile",
+  "type": "registry:block",
+  "title": "StatTile",
+  "description": "Bloco de número compacto (StatTile do mika): rótulo espaçado, valor que sobe ao mudar, tom e clique opcional.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/stat-tile-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Grid, StatTile } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const [value, setValue] = useState(12);\n  return (\n    <Grid min=\"150px\" gap=\"md\">\n      <StatTile\n        label=\"Mensagens\"\n        value={value}\n        hint=\"clique para somar\"\n        onClick={() => {\n          setValue(value + 1);\n        }}\n        tone=\"accent\"\n        icon={<Icon name=\"mail\" />}\n      />\n      <StatTile label=\"Ativos\" value=\"8/9\" tone=\"success\" />\n      <StatTile label=\"Erros\" value={2} tone=\"danger\" />\n      <StatTile label=\"Latência\" value=\"240 ms\" tone=\"info\" />\n      <StatTile label=\"Versão\" value=\"2.4.1\" />\n    </Grid>\n  );\n}\n"
+    }
+  ]
+}

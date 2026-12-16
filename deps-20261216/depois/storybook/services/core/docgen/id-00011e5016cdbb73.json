@@ -1,0 +1,165 @@
+{
+  "components": {
+    "superfícies-spotlight": {
+      "id": "superfícies-spotlight",
+      "path": "./src/stories/Spotlight.stories.tsx",
+      "name": "Spotlight",
+      "description": "Superfície em que um foco de luz acompanha o ponteiro, acendendo o fundo e a borda por perto.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Spotlight",
+        "exportName": "Spotlight",
+        "filePath": "src/index.ts",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"violet\""
+                },
+                {
+                  "value": "\"aqua\""
+                },
+                {
+                  "value": "\"gold\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "Cor do foco de luz.",
+            "defaultValue": {
+              "value": "\"accent\""
+            },
+            "parent": {
+              "name": "SpotlightProps",
+              "fileName": "src/components/Spotlight/Spotlight.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpotlightProps",
+                "fileName": "src/components/Spotlight/Spotlight.tsx"
+              }
+            ]
+          },
+          "radius": {
+            "name": "radius",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Raio do foco em px.",
+            "defaultValue": {
+              "value": "220"
+            },
+            "parent": {
+              "name": "SpotlightProps",
+              "fileName": "src/components/Spotlight/Spotlight.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpotlightProps",
+                "fileName": "src/components/Spotlight/Spotlight.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Spotlight/Spotlight.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "Cor do foco de luz.",
+          "type": {
+            "required": false,
+            "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "accent",
+              "violet",
+              "aqua",
+              "gold",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            },
+            "defaultValue": {
+              "summary": "\"accent\""
+            }
+          }
+        },
+        "radius": {
+          "name": "radius",
+          "description": "Raio do foco em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "220"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLDivElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLDivElement> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

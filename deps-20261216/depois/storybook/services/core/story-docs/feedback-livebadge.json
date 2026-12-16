@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-livebadge": {
+      "id": "feedback-livebadge",
+      "name": "LiveBadge",
+      "path": "./src/stories/LiveBadge.stories.tsx",
+      "import": "import { LiveBadge, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-livebadge--exemplo": {
+          "id": "feedback-livebadge--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

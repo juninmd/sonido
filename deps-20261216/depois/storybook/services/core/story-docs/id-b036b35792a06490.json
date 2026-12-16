@@ -1,0 +1,21 @@
+{
+  "components": {
+    "exibição-sonidoicon": {
+      "id": "exibição-sonidoicon",
+      "name": "SonidoIcon",
+      "path": "./src/stories/SonidoIcon.stories.tsx",
+      "import": "import { LiveExample, SonidoIcon } from '@juninmd/sonido';",
+      "stories": {
+        "exibição-sonidoicon--galeria": {
+          "id": "exibição-sonidoicon--galeria",
+          "name": "Galeria",
+          "snippet": "const Galeria = () => <LiveExample code={code} />;",
+          "template": [
+            "const Galeria = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

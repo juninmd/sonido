@@ -1,0 +1,21 @@
+{
+  "components": {
+    "mídia-videoplayer": {
+      "id": "mídia-videoplayer",
+      "name": "VideoPlayer",
+      "path": "./src/stories/VideoPlayer.stories.tsx",
+      "import": "import { LiveExample, VideoPlayer } from '@juninmd/sonido';",
+      "stories": {
+        "mídia-videoplayer--exemplo": {
+          "id": "mídia-videoplayer--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

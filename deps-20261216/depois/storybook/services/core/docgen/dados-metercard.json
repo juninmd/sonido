@@ -1,0 +1,296 @@
+{
+  "components": {
+    "dados-metercard": {
+      "id": "dados-metercard",
+      "path": "./src/stories/MeterCard.stories.tsx",
+      "name": "MeterCard",
+      "description": "Cartão de consumo/cota (ai-session-monitor): anel, barras por janela, selo de renovação e alerta pulsante.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MeterCard",
+        "exportName": "MeterCard",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MeterCardProps",
+              "fileName": "src/components/MeterCard/MeterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MeterCardProps",
+                "fileName": "src/components/MeterCard/MeterCard.tsx"
+              }
+            ]
+          },
+          "logo": {
+            "name": "logo",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MeterCardProps",
+              "fileName": "src/components/MeterCard/MeterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MeterCardProps",
+                "fileName": "src/components/MeterCard/MeterCard.tsx"
+              }
+            ]
+          },
+          "pct": {
+            "name": "pct",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Leitura principal (0–100) desenhada no anel.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MeterCardProps",
+              "fileName": "src/components/MeterCard/MeterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MeterCardProps",
+                "fileName": "src/components/MeterCard/MeterCard.tsx"
+              }
+            ]
+          },
+          "rows": {
+            "name": "rows",
+            "required": false,
+            "type": {
+              "name": "MeterRow[]",
+              "element": {
+                "name": "MeterRow"
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "MeterCardProps",
+              "fileName": "src/components/MeterCard/MeterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MeterCardProps",
+                "fileName": "src/components/MeterCard/MeterCard.tsx"
+              }
+            ]
+          },
+          "note": {
+            "name": "note",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nota de status com ponto; `crit` emite um pulso.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MeterCardProps",
+              "fileName": "src/components/MeterCard/MeterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MeterCardProps",
+                "fileName": "src/components/MeterCard/MeterCard.tsx"
+              }
+            ]
+          },
+          "index": {
+            "name": "index",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Posição na grade: entra em cascata.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "MeterCardProps",
+              "fileName": "src/components/MeterCard/MeterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MeterCardProps",
+                "fileName": "src/components/MeterCard/MeterCard.tsx"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MeterCardProps",
+              "fileName": "src/components/MeterCard/MeterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MeterCardProps",
+                "fileName": "src/components/MeterCard/MeterCard.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MeterCardProps",
+              "fileName": "src/components/MeterCard/MeterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MeterCardProps",
+                "fileName": "src/components/MeterCard/MeterCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "logo": {
+          "name": "logo",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "pct": {
+          "name": "pct",
+          "description": "Leitura principal (0–100) desenhada no anel.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "MeterRow[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MeterRow"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "MeterRow[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "note": {
+          "name": "note",
+          "description": "Nota de status com ponto; `crit` emite um pulso.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "index": {
+          "name": "index",
+          "description": "Posição na grade: entra em cascata.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

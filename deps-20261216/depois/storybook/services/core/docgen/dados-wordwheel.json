@@ -1,0 +1,292 @@
+{
+  "components": {
+    "dados-wordwheel": {
+      "id": "dados-wordwheel",
+      "path": "./src/stories/WordWheel.stories.tsx",
+      "name": "WordWheel",
+      "description": "Roda de palavras: itens em três anéis que giram com inércia. Arraste para girar, setas para passar de\npalavra, clique para trazer uma ao ponteiro e clique de novo (ou Enter) para ativá-la.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "WordWheel",
+        "exportName": "WordWheel",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "WheelItem[]",
+              "element": {
+                "name": "WheelItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WordWheelProps",
+              "fileName": "src/components/WordWheel/WordWheel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WordWheelProps",
+                "fileName": "src/components/WordWheel/WordWheel.tsx"
+              }
+            ]
+          },
+          "onFocusChange": {
+            "name": "onFocusChange",
+            "required": false,
+            "type": {
+              "name": "(word: WheelWord, index: number) => void"
+            },
+            "description": "Chamado quando a palavra sob o ponteiro muda.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WordWheelProps",
+              "fileName": "src/components/WordWheel/WordWheel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WordWheelProps",
+                "fileName": "src/components/WordWheel/WordWheel.tsx"
+              }
+            ]
+          },
+          "onActivate": {
+            "name": "onActivate",
+            "required": false,
+            "type": {
+              "name": "(word: WheelWord) => void"
+            },
+            "description": "Enter, Espaço ou clique na palavra que já está sob o ponteiro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WordWheelProps",
+              "fileName": "src/components/WordWheel/WordWheel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WordWheelProps",
+                "fileName": "src/components/WordWheel/WordWheel.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Máximo de palavras na roda.",
+            "defaultValue": {
+              "value": "24"
+            },
+            "parent": {
+              "name": "WordWheelProps",
+              "fileName": "src/components/WordWheel/WordWheel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WordWheelProps",
+                "fileName": "src/components/WordWheel/WordWheel.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo acessível.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WordWheelProps",
+              "fileName": "src/components/WordWheel/WordWheel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WordWheelProps",
+                "fileName": "src/components/WordWheel/WordWheel.tsx"
+              }
+            ]
+          },
+          "emptyLabel": {
+            "name": "emptyLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto do centro quando `items` está vazio.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WordWheelProps",
+              "fileName": "src/components/WordWheel/WordWheel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WordWheelProps",
+                "fileName": "src/components/WordWheel/WordWheel.tsx"
+              }
+            ]
+          },
+          "formatPosition": {
+            "name": "formatPosition",
+            "required": false,
+            "type": {
+              "name": "(position: number, total: number) => string"
+            },
+            "description": "Texto pequeno do centro: recebe a posição (1..n) e o total.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WordWheelProps",
+              "fileName": "src/components/WordWheel/WordWheel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WordWheelProps",
+                "fileName": "src/components/WordWheel/WordWheel.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WordWheelProps",
+              "fileName": "src/components/WordWheel/WordWheel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WordWheelProps",
+                "fileName": "src/components/WordWheel/WordWheel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "WheelItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "WheelItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "WheelItem[]"
+            }
+          }
+        },
+        "onFocusChange": {
+          "name": "onFocusChange",
+          "description": "Chamado quando a palavra sob o ponteiro muda.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(word: WheelWord, index: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(word: WheelWord, index: number) => void"
+            }
+          }
+        },
+        "onActivate": {
+          "name": "onActivate",
+          "description": "Enter, Espaço ou clique na palavra que já está sob o ponteiro.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(word: WheelWord) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(word: WheelWord) => void"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Máximo de palavras na roda.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "24"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Rótulo acessível.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "emptyLabel": {
+          "name": "emptyLabel",
+          "description": "Texto do centro quando `items` está vazio.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "formatPosition": {
+          "name": "formatPosition",
+          "description": "Texto pequeno do centro: recebe a posição (1..n) e o total.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(position: number, total: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(position: number, total: number) => string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

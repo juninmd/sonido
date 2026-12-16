@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-field",
+  "type": "registry:block",
+  "title": "CopyField",
+  "description": "Campo só de leitura com botão de copiar: o valor quebra em várias linhas (links longos não",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/copy-field-demo.tsx",
+      "type": "registry:component",
+      "content": "import { CopyField } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <CopyField\n      label=\"Link personalizado\"\n      value=\"https://app.exemplo.com/addon/qualities=4k,1080p,720p|audio=dublado,legendado|fallback=1/manifest.json\"\n    />\n  );\n}\n"
+    }
+  ]
+}

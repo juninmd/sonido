@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "call-card",
+  "type": "registry:block",
+  "title": "CallCard",
+  "description": "Chamada recebida (recusar e atender) ou aviso de que alguém entrou na call.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/call-card-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { CallCard, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [state, setState] = useState(\"tocando\");\n  return (\n    <Stack style={{ maxWidth: 400 }}>\n      <CallCard\n        name=\"Daniel Brooks\"\n        subtitle=\"Celular\"\n        onAccept={() => setState(\"atendida\")}\n        onDecline={() => setState(\"recusada\")}\n      />\n      <CallCard variant=\"joined\" name=\"Ethan Cole\" onAccept={() => setState(\"vídeo aberto\")} />\n      <Text as=\"p\" tone=\"dim\">Chamada: {state}</Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

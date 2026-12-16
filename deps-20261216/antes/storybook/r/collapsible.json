@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible",
+  "type": "registry:block",
+  "title": "Collapsible",
+  "description": "Partes: `Collapsible.Trigger` e `Collapsible.Content` (também exportadas como `CollapsibleTrigger` e `CollapsibleContent`).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/collapsible-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Collapsible, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Collapsible defaultOpen>\n      <Collapsible.Trigger>\n        <Text>Detalhes do pedido</Text>\n      </Collapsible.Trigger>\n      <Collapsible.Content>\n        <Text tone=\"dim\">Três itens, entrega prevista para sexta.</Text>\n      </Collapsible.Content>\n    </Collapsible>\n  );\n}\n"
+    }
+  ]
+}

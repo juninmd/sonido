@@ -1,0 +1,108 @@
+{
+  "components": {
+    "superfícies-progressiveblur": {
+      "id": "superfícies-progressiveblur",
+      "path": "./src/stories/ProgressiveBlur.stories.tsx",
+      "name": "ProgressiveBlur",
+      "description": "Desfoque que cresce em direção à borda: some o conteúdo sob uma barra sem um corte duro.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProgressiveBlur",
+        "exportName": "ProgressiveBlur",
+        "filePath": "src/index.ts",
+        "props": {
+          "side": {
+            "name": "side",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                }
+              ]
+            },
+            "description": "Borda do pai posicionado onde o desfoque é mais forte.",
+            "defaultValue": {
+              "value": "\"bottom\""
+            },
+            "parent": {
+              "name": "ProgressiveBlurProps",
+              "fileName": "src/components/ProgressiveBlur/ProgressiveBlur.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressiveBlurProps",
+                "fileName": "src/components/ProgressiveBlur/ProgressiveBlur.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Altura da faixa em px.",
+            "defaultValue": {
+              "value": "96"
+            },
+            "parent": {
+              "name": "ProgressiveBlurProps",
+              "fileName": "src/components/ProgressiveBlur/ProgressiveBlur.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressiveBlurProps",
+                "fileName": "src/components/ProgressiveBlur/ProgressiveBlur.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "side": {
+          "name": "side",
+          "description": "Borda do pai posicionado onde o desfoque é mais forte.",
+          "type": {
+            "required": false,
+            "raw": "\"top\" | \"bottom\"",
+            "name": "enum",
+            "value": [
+              "top",
+              "bottom"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"top\" | \"bottom\""
+            },
+            "defaultValue": {
+              "summary": "\"bottom\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Altura da faixa em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "96"
+            }
+          }
+        }
+      }
+    }
+  }
+}

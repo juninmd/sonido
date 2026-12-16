@@ -1,0 +1,259 @@
+{
+  "components": {
+    "assistente-radialmenu": {
+      "id": "assistente-radialmenu",
+      "path": "./src/stories/RadialMenu.stories.tsx",
+      "name": "RadialMenu",
+      "description": "Menu radial do mika (NeuralWheel): nós de vidro num círculo, ligados ao centro por linhas finas,\nentrada em mola girando. Setas giram o foco, Enter escolhe, Esc fecha.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RadialMenu",
+        "exportName": "RadialMenu",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "RadialItem[]",
+              "element": {
+                "name": "RadialItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadialMenuProps",
+              "fileName": "src/components/RadialMenu/RadialMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadialMenuProps",
+                "fileName": "src/components/RadialMenu/RadialMenu.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadialMenuProps",
+              "fileName": "src/components/RadialMenu/RadialMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadialMenuProps",
+                "fileName": "src/components/RadialMenu/RadialMenu.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadialMenuProps",
+              "fileName": "src/components/RadialMenu/RadialMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadialMenuProps",
+                "fileName": "src/components/RadialMenu/RadialMenu.tsx"
+              }
+            ]
+          },
+          "hub": {
+            "name": "hub",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Centro do menu (o botão que abre).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadialMenuProps",
+              "fileName": "src/components/RadialMenu/RadialMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadialMenuProps",
+                "fileName": "src/components/RadialMenu/RadialMenu.tsx"
+              }
+            ]
+          },
+          "radius": {
+            "name": "radius",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "120"
+            },
+            "parent": {
+              "name": "RadialMenuProps",
+              "fileName": "src/components/RadialMenu/RadialMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadialMenuProps",
+                "fileName": "src/components/RadialMenu/RadialMenu.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadialMenuProps",
+              "fileName": "src/components/RadialMenu/RadialMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadialMenuProps",
+                "fileName": "src/components/RadialMenu/RadialMenu.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadialMenuProps",
+              "fileName": "src/components/RadialMenu/RadialMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadialMenuProps",
+                "fileName": "src/components/RadialMenu/RadialMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "RadialItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "RadialItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "RadialItem[]"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "hub": {
+          "name": "hub",
+          "description": "Centro do menu (o botão que abre).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "radius": {
+          "name": "radius",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "120"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

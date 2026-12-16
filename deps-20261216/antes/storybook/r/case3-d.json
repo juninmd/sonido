@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "case3-d",
+  "type": "registry:block",
+  "title": "Case3D",
+  "description": "Caixa 3D em CSS (capa de jogo, disco, livro) com capa, contracapa e lombada.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/case3-d-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Case3D, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst capa = (\n  <div style={{ boxSizing: \"border-box\", display: \"grid\", placeItems: \"end start\", height: \"100%\", padding: \"var(--sn-space-3)\", background: \"linear-gradient(160deg, #3b2f8f, #0e0b26)\", color: \"#fff\", fontWeight: 800 }}>\n    Aurora Drift\n  </div>\n);\nconst verso = (\n  <div style={{ boxSizing: \"border-box\", height: \"100%\", padding: \"var(--sn-space-3)\", background: \"#14112e\", color: \"#cfc9ff\", fontSize: \"var(--sn-text-xs)\" }}>\n    Corrida · 1–4 jogadores\n  </div>\n);\nconst lombada = (\n  <div style={{ height: \"100%\", writingMode: \"vertical-rl\", display: \"grid\", placeItems: \"center\", background: \"#2a2170\", color: \"#fff\", fontSize: \"var(--sn-text-xs)\", fontWeight: 700 }}>\n    Aurora Drift\n  </div>\n);\n\nexport default function Demo() {\n  return (\n    <Stack direction=\"row\" gap=\"xl\" wrap>\n      <Case3D label=\"Caixa de Aurora Drift\" front={capa} back={verso} spine={lombada} tint=\"#2a2170\" interactive />\n      <Case3D label=\"Caixa de Aurora Drift, aberta de lado\" front={capa} spine={lombada} tint=\"#2a2170\" defaultAngle={60} width={120} height={120} depth={14} />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

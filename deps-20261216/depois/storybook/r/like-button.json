@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "like-button",
+  "type": "registry:block",
+  "title": "LikeButton",
+  "description": "Coração que enche e solta faíscas ao curtir, com contador.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/like-button-demo.tsx",
+      "type": "registry:component",
+      "content": "import { LikeButton, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack direction=\"row\">\n      <LikeButton count={128} />\n      <LikeButton defaultLiked count={2400} />\n      <LikeButton label=\"Salvar nos favoritos\" />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

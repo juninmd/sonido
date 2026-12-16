@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag-input",
+  "type": "registry:block",
+  "title": "TagInput",
+  "description": "Vários valores num campo só, como chips: cola lista inteira, valida cada um e edita com o teclado.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/tag-input-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Stack, TagInput } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const EMAIL = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;\n  const [emails, setEmails] = useState([\"ana@empresa.com\"]);\n  const [tags, setTags] = useState([\"RPG\", \"cooperativo\"]);\n  return (\n    <Stack gap=\"xl\">\n      <TagInput\n        label=\"Convites por e-mail\"\n        hint=\"Cole vários endereços de uma vez: vírgulas e quebras viram chips.\"\n        value={emails}\n        onChange={setEmails}\n        placeholder=\"nome@empresa.com\"\n        splitOnSpace\n        avatar\n        max={5}\n        normalize={(t) => t.trim().toLowerCase()}\n        validate={(t) => (EMAIL.test(t) ? true : \"Não parece um e-mail: \" + t)}\n      />\n      <TagInput\n        label=\"Tags da coleção\"\n        hint=\"Enter ou vírgula cria o chip; Backspace apaga o último.\"\n        value={tags}\n        onChange={setTags}\n        placeholder=\"ex.: roguelike\"\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

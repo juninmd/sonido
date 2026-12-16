@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stack",
+  "type": "registry:block",
+  "title": "Stack",
+  "description": "Empilha ou alinha filhos com espaço da escala. Use no lugar de `div` com `display: flex` e `gap` em px:",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/stack-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Button, STACK_GROW_CLASS, Stack, Switch, Text, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack gap=\"xl\">\n      <Stack gap=\"xs\">\n        <strong>Notificações</strong>\n        <span>Escolha o que chega no seu e-mail.</span>\n      </Stack>\n      <Stack gap=\"md\">\n        <Switch label=\"Ofertas da lista de desejos\" defaultChecked />\n        <Switch label=\"Conquistas dos amigos\" />\n      </Stack>\n      <Stack direction=\"row\" gap=\"sm\" align=\"center\">\n        <Text className={STACK_GROW_CLASS} tone=\"dim\">Entrega em 2 dias úteis</Text>\n        <Button variant=\"ghost\">Alterar</Button>\n      </Stack>\n      <Stack direction=\"row\" gap=\"sm\" justify=\"end\">\n        <Button variant=\"ghost\">Cancelar</Button>\n        <Button>Salvar</Button>\n      </Stack>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

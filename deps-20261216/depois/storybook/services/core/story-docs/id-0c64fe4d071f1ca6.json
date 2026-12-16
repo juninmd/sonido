@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-menubar": {
+      "id": "navegação-menubar",
+      "name": "Menubar",
+      "path": "./src/stories/Menubar.stories.tsx",
+      "import": "import { LiveExample, Menubar } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-menubar--exemplo": {
+          "id": "navegação-menubar--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

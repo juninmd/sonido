@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-stat": {
+      "id": "dados-stat",
+      "name": "Stat",
+      "path": "./src/stories/Stat.stories.tsx",
+      "import": "import { LiveExample, Stat } from '@juninmd/sonido';",
+      "stories": {
+        "dados-stat--exemplo": {
+          "id": "dados-stat--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

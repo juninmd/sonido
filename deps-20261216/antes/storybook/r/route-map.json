@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "route-map",
+  "type": "registry:block",
+  "title": "RouteMap",
+  "description": "Mapa de trajeto do canto-widget (aba Mapa): rota desenhada ao entrar, brilho, trechos coloridos",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/route-map-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { RouteMap, Stack, TrafficGauge } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [selected, setSelected] = useState(\"w\");\n  return (\n    <Stack direction=\"row\" gap=\"lg\" align=\"center\">\n      <div style={{ flex: \"1 1 280px\", minWidth: 0 }}>\n      <RouteMap\n        live\n        me={[18, 38.5]}\n        selected={selected}\n        onSelectPin={setSelected}\n        segments={[\n          {\n            points: [\n              [12, 40],\n              [25, 37],\n              [33, 42],\n            ],\n            traffic: \"free\",\n          },\n          {\n            points: [\n              [33, 42],\n              [45, 44],\n              [55, 42],\n            ],\n            traffic: \"slow\",\n          },\n          {\n            points: [\n              [55, 42],\n              [64, 36],\n              [70, 30],\n            ],\n            traffic: \"jam\",\n          },\n          {\n            points: [\n              [70, 30],\n              [80, 24],\n              [88, 22],\n            ],\n            traffic: \"free\",\n          },\n        ]}\n        pins={[\n          { id: \"h\", at: [12, 40], label: \"Casa\", kind: \"home\" },\n          { id: \"x\", at: [60, 39], label: \"Acidente\", kind: \"incident\" },\n          { id: \"w\", at: [88, 22], label: \"Trabalho\", kind: \"work\" },\n        ]}\n        height={260}\n      />\n      </div>\n      <Stack gap=\"md\" align=\"center\">\n        <TrafficGauge delay={9} eta=\"32 min\" />\n        <TrafficGauge delay={1} eta=\"18 min\" label=\"Volta\" />\n      </Stack>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

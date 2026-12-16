@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-otp",
+  "type": "registry:block",
+  "title": "InputOTP",
+  "description": "Código OTP montado em partes: `InputOTP.Group`, `InputOTP.Slot` e `InputOTP.Separator`",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/input-otp-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { InputOTP, Separator, Slot, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [code, setCode] = useState(\"\");\n  return (\n    <Stack gap=\"md\">\n      <InputOTP\n        maxLength={6}\n        value={code}\n        onChange={setCode}\n        onComplete={(c) => console.log(\"código completo\", c)}\n        aria-label=\"Código de verificação\"\n      >\n        <InputOTP.Group>\n          <InputOTP.Slot index={0} />\n          <InputOTP.Slot index={1} />\n          <InputOTP.Slot index={2} />\n        </InputOTP.Group>\n        <InputOTP.Separator />\n        <InputOTP.Group>\n          <InputOTP.Slot index={3} />\n          <InputOTP.Slot index={4} />\n          <InputOTP.Slot index={5} />\n        </InputOTP.Group>\n      </InputOTP>\n      <Text>{code.length === 6 ? \"Código completo: \" + code : \"Digite os 6 dígitos, cole o código ou use as setas.\"}</Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

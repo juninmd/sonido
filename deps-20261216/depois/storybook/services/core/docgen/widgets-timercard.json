@@ -1,0 +1,374 @@
+{
+  "components": {
+    "widgets-timercard": {
+      "id": "widgets-timercard",
+      "path": "./src/stories/TimerCard.stories.tsx",
+      "name": "TimerCard",
+      "description": "Timer de cozinha, pomodoro, cronômetro ou gravação: tempo grande, pausar e parar.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TimerCard",
+        "exportName": "TimerCard",
+        "filePath": "src/index.ts",
+        "props": {
+          "duration": {
+            "name": "duration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Com `duration` (segundos) conta para trás; sem ela, conta o tempo decorrido.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimerCardProps",
+              "fileName": "src/components/ActivityCard/TimerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimerCardProps",
+                "fileName": "src/components/ActivityCard/TimerCard.tsx"
+              }
+            ]
+          },
+          "startAt": {
+            "name": "startAt",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Segundos já decorridos ao montar (só no modo decorrido).",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "TimerCardProps",
+              "fileName": "src/components/ActivityCard/TimerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimerCardProps",
+                "fileName": "src/components/ActivityCard/TimerCard.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "duration != null ? \"Timer\" : \"Gravando\""
+            },
+            "parent": {
+              "name": "TimerCardProps",
+              "fileName": "src/components/ActivityCard/TimerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimerCardProps",
+                "fileName": "src/components/ActivityCard/TimerCard.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"violet\""
+                },
+                {
+                  "value": "\"aqua\""
+                },
+                {
+                  "value": "\"gold\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "duration != null ? \"gold\" : \"danger\""
+            },
+            "parent": {
+              "name": "TimerCardProps",
+              "fileName": "src/components/ActivityCard/TimerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimerCardProps",
+                "fileName": "src/components/ActivityCard/TimerCard.tsx"
+              }
+            ]
+          },
+          "autoStart": {
+            "name": "autoStart",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Começa rodando.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TimerCardProps",
+              "fileName": "src/components/ActivityCard/TimerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimerCardProps",
+                "fileName": "src/components/ActivityCard/TimerCard.tsx"
+              }
+            ]
+          },
+          "wave": {
+            "name": "wave",
+            "required": false,
+            "type": {
+              "name": "boolean | (() => number) | undefined"
+            },
+            "description": "Onda de áudio ao vivo no lugar do rótulo (gravação de voz). `level` lê o nível 0–1 a cada quadro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimerCardProps",
+              "fileName": "src/components/ActivityCard/TimerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimerCardProps",
+                "fileName": "src/components/ActivityCard/TimerCard.tsx"
+              }
+            ]
+          },
+          "onDone": {
+            "name": "onDone",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimerCardProps",
+              "fileName": "src/components/ActivityCard/TimerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimerCardProps",
+                "fileName": "src/components/ActivityCard/TimerCard.tsx"
+              }
+            ]
+          },
+          "onStop": {
+            "name": "onStop",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra o botão de parar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimerCardProps",
+              "fileName": "src/components/ActivityCard/TimerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimerCardProps",
+                "fileName": "src/components/ActivityCard/TimerCard.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimerCardProps",
+              "fileName": "src/components/ActivityCard/TimerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimerCardProps",
+                "fileName": "src/components/ActivityCard/TimerCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "duration": {
+          "name": "duration",
+          "description": "Com `duration` (segundos) conta para trás; sem ela, conta o tempo decorrido.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "startAt": {
+          "name": "startAt",
+          "description": "Segundos já decorridos ao montar (só no modo decorrido).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "duration != null ? \"Timer\" : \"Gravando\""
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "accent",
+              "violet",
+              "aqua",
+              "gold",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            },
+            "defaultValue": {
+              "summary": "duration != null ? \"gold\" : \"danger\""
+            }
+          }
+        },
+        "autoStart": {
+          "name": "autoStart",
+          "description": "Começa rodando.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "wave": {
+          "name": "wave",
+          "description": "Onda de áudio ao vivo no lugar do rótulo (gravação de voz). `level` lê o nível 0–1 a cada quadro.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | (() => number) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | (() => number) | undefined"
+            }
+          }
+        },
+        "onDone": {
+          "name": "onDone",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onStop": {
+          "name": "onStop",
+          "description": "Mostra o botão de parar.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

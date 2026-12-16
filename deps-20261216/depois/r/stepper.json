@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepper",
+  "type": "registry:block",
+  "title": "Stepper",
+  "description": "Passos de um fluxo (onboarding, checkout). Concluído, atual e pendente.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/stepper-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, Stack, Stepper } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [current, setCurrent] = useState(1);\n  return (\n    <Stack>\n      <Stepper\n        current={current}\n        steps={[\n          { label: \"Conta\", description: \"E-mail e senha\" },\n          { label: \"Perfil\", description: \"Nome e avatar\" },\n          { label: \"Biblioteca\", description: \"Importar da Steam\" },\n          { label: \"Pronto\" },\n        ]}\n      />\n      <Stepper\n        collapseLabels={false}\n        current={current}\n        steps={[{ label: \"Conta\" }, { label: \"Perfil\" }, { label: \"Biblioteca\" }, { label: \"Pronto\" }]}\n      />\n      <Stack direction=\"row\">\n        <Button\n          size=\"sm\"\n          variant=\"secondary\"\n          onClick={() => {\n            setCurrent(Math.max(0, current - 1));\n          }}\n        >\n          Voltar\n        </Button>\n        <Button\n          size=\"sm\"\n          onClick={() => {\n            setCurrent(Math.min(3, current + 1));\n          }}\n        >\n          Avançar\n        </Button>\n      </Stack>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

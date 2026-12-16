@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-stackedcolumns": {
+      "id": "dados-stackedcolumns",
+      "name": "StackedColumns",
+      "path": "./src/stories/StackedColumns.stories.tsx",
+      "import": "import { LiveExample, StackedColumns } from '@juninmd/sonido';",
+      "stories": {
+        "dados-stackedcolumns--exemplo": {
+          "id": "dados-stackedcolumns--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

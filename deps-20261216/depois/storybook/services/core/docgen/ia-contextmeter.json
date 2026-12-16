@@ -1,0 +1,92 @@
+{
+  "components": {
+    "ia-contextmeter": {
+      "id": "ia-contextmeter",
+      "path": "./src/stories/ContextMeter.stories.tsx",
+      "name": "ContextMeter",
+      "description": "Quanto da janela de contexto do modelo está ocupado, e por quê.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ContextMeter",
+        "exportName": "ContextMeter",
+        "filePath": "src/index.ts",
+        "props": {
+          "parts": {
+            "name": "parts",
+            "required": true,
+            "type": {
+              "name": "ContextPart[]",
+              "element": {
+                "name": "ContextPart"
+              }
+            },
+            "description": "O que está ocupando a janela de contexto.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextMeterProps",
+              "fileName": "src/components/ContextMeter/ContextMeter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContextMeterProps",
+                "fileName": "src/components/ContextMeter/ContextMeter.tsx"
+              }
+            ]
+          },
+          "limit": {
+            "name": "limit",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Tamanho da janela, em tokens.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextMeterProps",
+              "fileName": "src/components/ContextMeter/ContextMeter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContextMeterProps",
+                "fileName": "src/components/ContextMeter/ContextMeter.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "parts": {
+          "name": "parts",
+          "description": "O que está ocupando a janela de contexto.",
+          "type": {
+            "required": true,
+            "raw": "ContextPart[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ContextPart"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ContextPart[]"
+            }
+          }
+        },
+        "limit": {
+          "name": "limit",
+          "description": "Tamanho da janela, em tokens.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

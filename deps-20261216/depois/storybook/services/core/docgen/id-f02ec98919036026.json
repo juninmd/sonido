@@ -1,0 +1,217 @@
+{
+  "components": {
+    "ações-splitbutton": {
+      "id": "ações-splitbutton",
+      "path": "./src/stories/SplitButton.stories.tsx",
+      "name": "SplitButton",
+      "description": "Ação principal em um clique, alternativas na seta ao lado.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SplitButton",
+        "exportName": "SplitButton",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Texto da ação principal.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SplitButtonProps",
+              "fileName": "src/components/SplitButton/SplitButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SplitButtonProps",
+                "fileName": "src/components/SplitButton/SplitButton.tsx"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SplitButtonProps",
+              "fileName": "src/components/SplitButton/SplitButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SplitButtonProps",
+                "fileName": "src/components/SplitButton/SplitButton.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": true,
+            "type": {
+              "name": "SplitAction[]",
+              "element": {
+                "name": "SplitAction"
+              }
+            },
+            "description": "Alternativas à ação principal.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SplitButtonProps",
+              "fileName": "src/components/SplitButton/SplitButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SplitButtonProps",
+                "fileName": "src/components/SplitButton/SplitButton.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"danger\" | \"ghost\" | \"primary\" | \"secondary\"",
+              "value": [
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"ghost\""
+                },
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"primary\""
+            },
+            "parent": {
+              "name": "SplitButtonProps",
+              "fileName": "src/components/SplitButton/SplitButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SplitButtonProps",
+                "fileName": "src/components/SplitButton/SplitButton.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SplitButtonProps",
+              "fileName": "src/components/SplitButton/SplitButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SplitButtonProps",
+                "fileName": "src/components/SplitButton/SplitButton.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Texto da ação principal.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Alternativas à ação principal.",
+          "type": {
+            "required": true,
+            "raw": "SplitAction[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SplitAction"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SplitAction[]"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"danger\" | \"ghost\" | \"primary\" | \"secondary\"",
+            "name": "enum",
+            "value": [
+              "danger",
+              "ghost",
+              "primary",
+              "secondary"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"danger\" | \"ghost\" | \"primary\" | \"secondary\""
+            },
+            "defaultValue": {
+              "summary": "\"primary\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

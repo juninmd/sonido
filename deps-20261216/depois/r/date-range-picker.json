@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-range-picker",
+  "type": "registry:block",
+  "title": "DateRangePicker",
+  "description": "Campo de período: abre um `Calendar` em modo intervalo num `Popover`, com atalhos. Fecha ao completar o intervalo.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/date-range-picker-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { DateRangePicker } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [periodo, setPeriodo] = useState({ start: null, end: null });\n  return (\n    <div style={{ maxWidth: 320, minHeight: 520 }}>\n      <DateRangePicker label=\"Período\" value={periodo} onChange={setPeriodo} hint=\"Atalhos terminam hoje.\" />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

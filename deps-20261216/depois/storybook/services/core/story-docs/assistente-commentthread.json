@@ -1,0 +1,21 @@
+{
+  "components": {
+    "assistente-commentthread": {
+      "id": "assistente-commentthread",
+      "name": "CommentThread",
+      "path": "./src/stories/CommentThread.stories.tsx",
+      "import": "import { CommentThread, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "assistente-commentthread--exemplo": {
+          "id": "assistente-commentthread--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

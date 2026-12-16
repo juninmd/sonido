@@ -1,0 +1,436 @@
+{
+  "components": {
+    "assistente-emaildraft": {
+      "id": "assistente-emaildraft",
+      "path": "./src/stories/EmailDraft.stories.tsx",
+      "name": "EmailDraft",
+      "description": "Rascunho de e-mail escrito pelo agente, para revisar: destinatário, tom, edição inline, anexo e enviar ou descartar com desfazer.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EmailDraft",
+        "exportName": "EmailDraft",
+        "filePath": "src/index.ts",
+        "props": {
+          "reference": {
+            "name": "reference",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Referência do registro (ex.: \"ASSIN-1182\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmailDraftProps",
+              "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmailDraftProps",
+                "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+              }
+            ]
+          },
+          "account": {
+            "name": "account",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Conta ou empresa sob a referência.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmailDraftProps",
+              "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmailDraftProps",
+                "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+              }
+            ]
+          },
+          "amount": {
+            "name": "amount",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Valor à direita, ex.: \"R$ 8.900\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmailDraftProps",
+              "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmailDraftProps",
+                "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Chip de estado ao lado da referência.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmailDraftProps",
+              "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmailDraftProps",
+                "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+              }
+            ]
+          },
+          "agent": {
+            "name": "agent",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Quem escreveu o rascunho, no rodapé.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmailDraftProps",
+              "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmailDraftProps",
+                "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+              }
+            ]
+          },
+          "contacts": {
+            "name": "contacts",
+            "required": true,
+            "type": {
+              "name": "DraftContact[]",
+              "element": {
+                "name": "DraftContact"
+              }
+            },
+            "description": "Para quem o e-mail pode ir; o primeiro vem selecionado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmailDraftProps",
+              "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmailDraftProps",
+                "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+              }
+            ]
+          },
+          "tones": {
+            "name": "tones",
+            "required": false,
+            "type": {
+              "name": "DraftTone[]",
+              "element": {
+                "name": "DraftTone"
+              }
+            },
+            "description": "Variantes de tom do texto; a primeira vem selecionada.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "EmailDraftProps",
+              "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmailDraftProps",
+                "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+              }
+            ]
+          },
+          "initialBody": {
+            "name": "initialBody",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto inicial quando não há tons.",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "EmailDraftProps",
+              "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmailDraftProps",
+                "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+              }
+            ]
+          },
+          "attachment": {
+            "name": "attachment",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "Nome do anexo; dá para remover e anexar de novo.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "EmailDraftProps",
+              "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmailDraftProps",
+                "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+              }
+            ]
+          },
+          "link": {
+            "name": "link",
+            "required": false,
+            "type": {
+              "name": "{ label: string; href: string; }"
+            },
+            "description": "Link acrescentado ao fim do texto.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmailDraftProps",
+              "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmailDraftProps",
+                "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+              }
+            ]
+          },
+          "onSend": {
+            "name": "onSend",
+            "required": false,
+            "type": {
+              "name": "(email: SentEmail) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmailDraftProps",
+              "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmailDraftProps",
+                "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+              }
+            ]
+          },
+          "onDiscard": {
+            "name": "onDiscard",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmailDraftProps",
+              "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmailDraftProps",
+                "fileName": "src/components/EmailDraft/EmailDraft.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "reference": {
+          "name": "reference",
+          "description": "Referência do registro (ex.: \"ASSIN-1182\").",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "account": {
+          "name": "account",
+          "description": "Conta ou empresa sob a referência.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "amount": {
+          "name": "amount",
+          "description": "Valor à direita, ex.: \"R$ 8.900\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "Chip de estado ao lado da referência.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "agent": {
+          "name": "agent",
+          "description": "Quem escreveu o rascunho, no rodapé.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "contacts": {
+          "name": "contacts",
+          "description": "Para quem o e-mail pode ir; o primeiro vem selecionado.",
+          "type": {
+            "required": true,
+            "raw": "DraftContact[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DraftContact"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "DraftContact[]"
+            }
+          }
+        },
+        "tones": {
+          "name": "tones",
+          "description": "Variantes de tom do texto; a primeira vem selecionada.",
+          "type": {
+            "required": false,
+            "raw": "DraftTone[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DraftTone"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "DraftTone[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "initialBody": {
+          "name": "initialBody",
+          "description": "Texto inicial quando não há tons.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "attachment": {
+          "name": "attachment",
+          "description": "Nome do anexo; dá para remover e anexar de novo.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "link": {
+          "name": "link",
+          "description": "Link acrescentado ao fim do texto.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ label: string; href: string; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ label: string; href: string; }"
+            }
+          }
+        },
+        "onSend": {
+          "name": "onSend",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(email: SentEmail) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(email: SentEmail) => void"
+            }
+          }
+        },
+        "onDiscard": {
+          "name": "onDiscard",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+function e(e){if(e<=0)return 1;let t=10**Math.floor(Math.log10(e)),n=e/t;return(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*t}function t(e){if(!e.length)return``;let t=`M${e[0][0]} ${e[0][1]}`;for(let n=1;n<e.length;n++){let[r,i]=e[n-1],[a,o]=e[n],s=(r+a)/2;t+=`C${s} ${i} ${s} ${o} ${a} ${o}`}return t}export{t as n,e as t};

@@ -1,0 +1,84 @@
+{
+  "components": {
+    "movimento-splitflap": {
+      "id": "movimento-splitflap",
+      "path": "./src/stories/SplitFlap.stories.tsx",
+      "name": "SplitFlap",
+      "description": "Placar de palhetas, como o de aeroporto: cada letra vira quando muda.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SplitFlap",
+        "exportName": "SplitFlap",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SplitFlapProps",
+              "fileName": "src/components/SplitFlap/SplitFlap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SplitFlapProps",
+                "fileName": "src/components/SplitFlap/SplitFlap.tsx"
+              }
+            ]
+          },
+          "length": {
+            "name": "length",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Largura fixa em casas; completa com espaços.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SplitFlapProps",
+              "fileName": "src/components/SplitFlap/SplitFlap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SplitFlapProps",
+                "fileName": "src/components/SplitFlap/SplitFlap.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "length": {
+          "name": "length",
+          "description": "Largura fixa em casas; completa com espaços.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

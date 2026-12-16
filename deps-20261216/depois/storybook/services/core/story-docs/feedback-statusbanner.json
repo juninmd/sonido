@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-statusbanner": {
+      "id": "feedback-statusbanner",
+      "name": "StatusBanner",
+      "path": "./src/stories/StatusBanner.stories.tsx",
+      "import": "import { LiveExample, StatusBanner } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-statusbanner--exemplo": {
+          "id": "feedback-statusbanner--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

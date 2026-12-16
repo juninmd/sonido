@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-bento": {
+      "id": "superfícies-bento",
+      "name": "Bento",
+      "path": "./src/stories/Bento.stories.tsx",
+      "import": "import { Bento, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-bento--exemplo": {
+          "id": "superfícies-bento--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

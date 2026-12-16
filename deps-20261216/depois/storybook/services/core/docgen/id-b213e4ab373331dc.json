@@ -1,0 +1,251 @@
+{
+  "components": {
+    "formulários-dateinput": {
+      "id": "formulários-dateinput",
+      "path": "./src/stories/DateInput.stories.tsx",
+      "name": "DateInput",
+      "description": "Data digitada em três campos, na ordem do idioma. Melhor que calendário para datas conhecidas, como nascimento.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DateInput",
+        "exportName": "DateInput",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Legenda do grupo, ex.: \"Data de nascimento\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "src/components/DateInput/DateInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "src/components/DateInput/DateInput.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Data em `AAAA-MM-DD`, ou `\"\"` (controlado).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "src/components/DateInput/DateInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "src/components/DateInput/DateInput.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "src/components/DateInput/DateInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "src/components/DateInput/DateInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Recebe `AAAA-MM-DD` quando a data está completa e existe; senão `\"\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "src/components/DateInput/DateInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "src/components/DateInput/DateInput.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "src/components/DateInput/DateInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "src/components/DateInput/DateInput.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "src/components/DateInput/DateInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "src/components/DateInput/DateInput.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Com `name`, o valor entra no formulário por um campo oculto.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "src/components/DateInput/DateInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "src/components/DateInput/DateInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Legenda do grupo, ex.: \"Data de nascimento\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Data em `AAAA-MM-DD`, ou `\"\"` (controlado).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Recebe `AAAA-MM-DD` quando a data está completa e existe; senão `\"\"`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Com `name`, o valor entra no formulário por um campo oculto.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

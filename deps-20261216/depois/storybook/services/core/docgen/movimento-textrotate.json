@@ -1,0 +1,188 @@
+{
+  "components": {
+    "movimento-textrotate": {
+      "id": "movimento-textrotate",
+      "path": "./src/stories/TextRotate.stories.tsx",
+      "name": "TextRotate",
+      "description": "Alterna palavras no meio de uma frase sem mexer no layout (reserva a largura da maior).\nPausa com o mouse em cima, fica na primeira palavra com movimento reduzido e o leitor de tela ouve a lista toda.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TextRotate",
+        "exportName": "TextRotate",
+        "filePath": "src/index.ts",
+        "props": {
+          "words": {
+            "name": "words",
+            "required": true,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Palavras ou frases curtas que se alternam.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextRotateProps",
+              "fileName": "src/components/TextRotate/TextRotate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextRotateProps",
+                "fileName": "src/components/TextRotate/TextRotate.tsx"
+              }
+            ]
+          },
+          "effect": {
+            "name": "effect",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"slide\" | \"type\" | \"scramble\"",
+              "value": [
+                {
+                  "value": "\"slide\""
+                },
+                {
+                  "value": "\"type\""
+                },
+                {
+                  "value": "\"scramble\""
+                }
+              ]
+            },
+            "description": "`slide` troca deslizando, `type` datilografa, `scramble` embaralha até formar a palavra.",
+            "defaultValue": {
+              "value": "\"slide\""
+            },
+            "parent": {
+              "name": "TextRotateProps",
+              "fileName": "src/components/TextRotate/TextRotate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextRotateProps",
+                "fileName": "src/components/TextRotate/TextRotate.tsx"
+              }
+            ]
+          },
+          "interval": {
+            "name": "interval",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Tempo que cada palavra fica parada, em ms.",
+            "defaultValue": {
+              "value": "2200"
+            },
+            "parent": {
+              "name": "TextRotateProps",
+              "fileName": "src/components/TextRotate/TextRotate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextRotateProps",
+                "fileName": "src/components/TextRotate/TextRotate.tsx"
+              }
+            ]
+          },
+          "paused": {
+            "name": "paused",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Para a rotação (para além da pausa com o mouse em cima).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextRotateProps",
+              "fileName": "src/components/TextRotate/TextRotate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextRotateProps",
+                "fileName": "src/components/TextRotate/TextRotate.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "words": {
+          "name": "words",
+          "description": "Palavras ou frases curtas que se alternam.",
+          "type": {
+            "required": true,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "effect": {
+          "name": "effect",
+          "description": "`slide` troca deslizando, `type` datilografa, `scramble` embaralha até formar a palavra.",
+          "type": {
+            "required": false,
+            "raw": "\"slide\" | \"type\" | \"scramble\"",
+            "name": "enum",
+            "value": [
+              "slide",
+              "type",
+              "scramble"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"slide\" | \"type\" | \"scramble\""
+            },
+            "defaultValue": {
+              "summary": "\"slide\""
+            }
+          }
+        },
+        "interval": {
+          "name": "interval",
+          "description": "Tempo que cada palavra fica parada, em ms.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2200"
+            }
+          }
+        },
+        "paused": {
+          "name": "paused",
+          "description": "Para a rotação (para além da pausa com o mouse em cima).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

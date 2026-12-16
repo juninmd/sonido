@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group",
+  "type": "registry:block",
+  "title": "InputGroup",
+  "description": "Campo com elementos colados, montado em partes: `InputGroup.Addon`, `InputGroup.Input`,",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/input-group-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, Input, InputGroup, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [link, setLink] = useState(\"minha-colecao\");\n  return (\n    <Stack gap=\"md\" style={{ maxWidth: 420 }}>\n      <InputGroup>\n        <InputGroup.Text>sonido.dev/</InputGroup.Text>\n        <InputGroup.Input\n          aria-label=\"Endereço da coleção\"\n          value={link}\n          onChange={(e) => setLink(e.target.value)}\n        />\n        <InputGroup.Button onClick={() => navigator.clipboard?.writeText(link)}>Copiar</InputGroup.Button>\n      </InputGroup>\n      <InputGroup>\n        <InputGroup.Addon>R$</InputGroup.Addon>\n        <InputGroup.Input aria-label=\"Valor\" inputMode=\"decimal\" placeholder=\"0,00\" />\n        <InputGroup.Addon align=\"inline-end\">BRL</InputGroup.Addon>\n      </InputGroup>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "type": "registry:block",
+  "title": "Select",
+  "description": "`<select>` nativo estilizado: acessível e bom no celular.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/select-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Select, Stack, en, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [value, setValue] = useState(\"pt\");\n  const [status, setStatus] = useState(\"playing\");\n  return (\n    <Stack gap=\"lg\" style={{ maxWidth: 320 }}>\n      <Select\n        label=\"Idioma\"\n        value={value}\n        onChange={setValue}\n        hint=\"Usado nas legendas.\"\n        options={[\n          { value: \"pt\", label: \"Português\" },\n          { value: \"en\", label: \"Inglês\" },\n          { value: \"es\", label: \"Espanhol\" },\n          { value: \"ja\", label: \"Japonês (em breve)\", disabled: true },\n        ]}\n      />\n      <Select\n        compact\n        hideLabel\n        label=\"Status de Hollow Knight\"\n        value={status}\n        onChange={setStatus}\n        options={[\n          { value: \"backlog\", label: \"Na fila\" },\n          { value: \"playing\", label: \"Jogando\" },\n          { value: \"done\", label: \"Zerado\" },\n        ]}\n      />\n      <Select\n        label=\"Região de cobrança\"\n        value=\"\"\n        onChange={() => {}}\n        options={[\n          { value: \"\", label: \"Selecione\" },\n          { value: \"br\", label: \"Brasil\" },\n          { value: \"pt\", label: \"Portugal\" },\n        ]}\n        error=\"Escolha a região para calcular o imposto.\"\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

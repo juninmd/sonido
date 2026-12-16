@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-timeline": {
+      "id": "dados-timeline",
+      "name": "Timeline",
+      "path": "./src/stories/Timeline.stories.tsx",
+      "import": "import { LiveExample, Timeline } from '@juninmd/sonido';",
+      "stories": {
+        "dados-timeline--exemplo": {
+          "id": "dados-timeline--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

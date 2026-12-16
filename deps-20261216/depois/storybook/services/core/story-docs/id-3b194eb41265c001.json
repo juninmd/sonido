@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-inputotp": {
+      "id": "formulários-inputotp",
+      "name": "InputOTP",
+      "path": "./src/stories/InputOTP.stories.tsx",
+      "import": "import { InputOTP, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-inputotp--exemplo": {
+          "id": "formulários-inputotp--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

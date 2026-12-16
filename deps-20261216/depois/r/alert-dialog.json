@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog",
+  "type": "registry:block",
+  "title": "AlertDialog",
+  "description": "Diálogo de confirmação sobre `<dialog>` nativo, para ações destrutivas ou irreversíveis.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/alert-dialog-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { AlertDialog, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [deleted, setDeleted] = useState(false);\n  return (\n    <Stack>\n      <AlertDialog>\n        <AlertDialog.Trigger>Excluir conta</AlertDialog.Trigger>\n        <AlertDialog.Content>\n          <AlertDialog.Header>\n            <AlertDialog.Title>Excluir a conta?</AlertDialog.Title>\n            <AlertDialog.Description>Esta ação não pode ser desfeita. Seu progresso será apagado.</AlertDialog.Description>\n          </AlertDialog.Header>\n          <AlertDialog.Footer>\n            <AlertDialog.Cancel>Cancelar</AlertDialog.Cancel>\n            <AlertDialog.Action variant=\"danger\" onClick={() => setDeleted(true)}>Excluir</AlertDialog.Action>\n          </AlertDialog.Footer>\n        </AlertDialog.Content>\n      </AlertDialog>\n      <Text>{deleted ? \"Conta excluída.\" : \"Conta ativa.\"}</Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

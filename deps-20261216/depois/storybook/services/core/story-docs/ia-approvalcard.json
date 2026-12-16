@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ia-approvalcard": {
+      "id": "ia-approvalcard",
+      "name": "ApprovalCard",
+      "path": "./src/stories/ApprovalCard.stories.tsx",
+      "import": "import { ApprovalCard, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "ia-approvalcard--exemplo": {
+          "id": "ia-approvalcard--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "exibição-quote": {
+      "id": "exibição-quote",
+      "name": "Quote",
+      "path": "./src/stories/Quote.stories.tsx",
+      "import": "import { LiveExample, Quote } from '@juninmd/sonido';",
+      "stories": {
+        "exibição-quote--exemplo": {
+          "id": "exibição-quote--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,124 @@
+{
+  "components": {
+    "dados-legend": {
+      "id": "dados-legend",
+      "path": "./src/stories/Legend.stories.tsx",
+      "name": "Legend",
+      "description": "Legenda de gráfico: amostra de cor + rótulo, na ordem das séries.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Legend",
+        "exportName": "Legend",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "LegendItem[]",
+              "element": {
+                "name": "LegendItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LegendProps",
+              "fileName": "src/components/Legend/Legend.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegendProps",
+                "fileName": "src/components/Legend/Legend.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível da lista.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LegendProps",
+              "fileName": "src/components/Legend/Legend.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegendProps",
+                "fileName": "src/components/Legend/Legend.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LegendProps",
+              "fileName": "src/components/Legend/Legend.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegendProps",
+                "fileName": "src/components/Legend/Legend.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "LegendItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "LegendItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "LegendItem[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível da lista.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

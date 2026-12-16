@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ações-togglegroup": {
+      "id": "ações-togglegroup",
+      "name": "ToggleGroup",
+      "path": "./src/stories/ToggleGroup.stories.tsx",
+      "import": "import { LiveExample, ToggleGroup } from '@juninmd/sonido';",
+      "stories": {
+        "ações-togglegroup--exemplo": {
+          "id": "ações-togglegroup--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

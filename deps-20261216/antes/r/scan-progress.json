@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scan-progress",
+  "type": "registry:block",
+  "title": "ScanProgress",
+  "description": "Números ao vivo de uma tarefa longa (faxina): quantos itens, ritmo e tempo, com o item atual.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/scan-progress-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState, useEffect } from \"react\";\nimport { ScanProgress } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst pastas = [\"C:\\\\Users\\\\ana\\\\AppData\\\\npm-cache\", \"C:\\\\Program Files\\\\Steam\\\\shadercache\", \"C:\\\\Windows\\\\WinSxS\"];\n\nexport default function Demo() {\n  const [state, setState] = useState(\"running\");\n  const [count, setCount] = useState(0);\n  const [elapsed, setElapsed] = useState(0);\n  useEffect(() => {\n    if (state === \"done\" || state === \"cancelled\") return;\n    const id = setInterval(() => {\n      setCount((c) => c + 180 + Math.random() * 260);\n      setElapsed((e) => e + 0.1);\n    }, 100);\n    const stop = state === \"stopping\" ? setTimeout(() => setState(\"cancelled\"), 900) : null;\n    return () => {\n      clearInterval(id);\n      if (stop) clearTimeout(stop);\n    };\n  }, [state]);\n  return (\n    <div style={{ maxWidth: 480 }}>\n      <ScanProgress\n        count={count}\n        elapsed={elapsed}\n        current={pastas[Math.floor(elapsed) % 3] + \"\\\\arquivo-\" + Math.floor(count)}\n        state={state}\n        onCancel={() => setState(\"stopping\")}\n        onRestart={() => {\n          setCount(0);\n          setElapsed(0);\n          setState(\"running\");\n        }}\n      />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

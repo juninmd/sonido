@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-uptimebar": {
+      "id": "feedback-uptimebar",
+      "name": "UptimeBar",
+      "path": "./src/stories/UptimeBar.stories.tsx",
+      "import": "import { LiveExample, UptimeBar } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-uptimebar--exemplo": {
+          "id": "feedback-uptimebar--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

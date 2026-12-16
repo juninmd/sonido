@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-breadcrumb": {
+      "id": "navegação-breadcrumb",
+      "name": "Breadcrumb",
+      "path": "./src/stories/Breadcrumb.stories.tsx",
+      "import": "import { Breadcrumb, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-breadcrumb--exemplo": {
+          "id": "navegação-breadcrumb--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-menu",
+  "type": "registry:block",
+  "title": "ActionMenu",
+  "description": "Botão redondo de criar que abre as ações possíveis. Teclado e foco vêm do menu do Sonido.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/action-menu-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { ActionMenu, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [last, setLast] = useState(\"\");\n  return (\n    <Stack gap=\"sm\" align=\"end\" style={{ minHeight: 240 }} justify=\"end\">\n      <Text tone=\"dim\" size=\"xs\">{last}</Text>\n      <ActionMenu\n        label=\"Criar\"\n        items={[\n          { id: \"order\", label: \"Pedido\", hint: \"Venda no balcão ou entrega\", onSelect: () => setLast(\"Novo pedido\") },\n          { id: \"product\", label: \"Produto\", hint: \"Entra no catálogo\", onSelect: () => setLast(\"Novo produto\") },\n          { id: \"client\", label: \"Cliente\", onSelect: () => setLast(\"Novo cliente\") },\n        ]}\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

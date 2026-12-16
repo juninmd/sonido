@@ -1,0 +1,154 @@
+{
+  "components": {
+    "navegação-navigationmenu": {
+      "id": "navegação-navigationmenu",
+      "path": "./src/stories/NavigationMenu.stories.tsx",
+      "name": "NavigationMenu",
+      "description": "Navegação com painéis: `NavigationMenu.List`, `Item`, `Trigger`, `Content` e `Link`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "NavigationMenu",
+        "exportName": "NavigationMenu",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "Item aberto (valor de `NavigationMenu.Item`), controlado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavigationMenuProps",
+              "fileName": "src/components/NavigationMenu/NavigationMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavigationMenuProps",
+                "fileName": "src/components/NavigationMenu/NavigationMenu.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "Item aberto ao montar, não controlado.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "NavigationMenuProps",
+              "fileName": "src/components/NavigationMenu/NavigationMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavigationMenuProps",
+                "fileName": "src/components/NavigationMenu/NavigationMenu.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavigationMenuProps",
+              "fileName": "src/components/NavigationMenu/NavigationMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavigationMenuProps",
+                "fileName": "src/components/NavigationMenu/NavigationMenu.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavigationMenuProps",
+              "fileName": "src/components/NavigationMenu/NavigationMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavigationMenuProps",
+                "fileName": "src/components/NavigationMenu/NavigationMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Item aberto (valor de `NavigationMenu.Item`), controlado.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Item aberto ao montar, não controlado.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string | null) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

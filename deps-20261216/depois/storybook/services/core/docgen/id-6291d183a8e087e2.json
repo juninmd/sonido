@@ -1,0 +1,345 @@
+{
+  "components": {
+    "ações-tray": {
+      "id": "ações-tray",
+      "path": "./src/stories/Tray.stories.tsx",
+      "name": "Tray",
+      "description": "Bandeja (faxina \"Órbita\"): junta itens marcados em qualquer lugar da tela, mostra o total e\nconfirma tudo com um botão só. É alvo do `flyTo()` e pulsa quando chega item novo.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Tray",
+        "exportName": "Tray",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "TrayItem[]",
+              "element": {
+                "name": "TrayItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TrayProps",
+              "fileName": "src/components/Tray/Tray.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TrayProps",
+                "fileName": "src/components/Tray/Tray.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título acima do total.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TrayProps",
+              "fileName": "src/components/Tray/Tray.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TrayProps",
+                "fileName": "src/components/Tray/Tray.tsx"
+              }
+            ]
+          },
+          "formatValue": {
+            "name": "formatValue",
+            "required": false,
+            "type": {
+              "name": "(value: number) => string"
+            },
+            "description": "Formata valores e total (padrão: bytes).",
+            "defaultValue": {
+              "value": "formatBytes"
+            },
+            "parent": {
+              "name": "TrayProps",
+              "fileName": "src/components/Tray/Tray.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TrayProps",
+                "fileName": "src/components/Tray/Tray.tsx"
+              }
+            ]
+          },
+          "onRemove": {
+            "name": "onRemove",
+            "required": false,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "Tira um item da bandeja.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TrayProps",
+              "fileName": "src/components/Tray/Tray.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TrayProps",
+                "fileName": "src/components/Tray/Tray.tsx"
+              }
+            ]
+          },
+          "onConfirm": {
+            "name": "onConfirm",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Ação única para tudo o que está na bandeja.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TrayProps",
+              "fileName": "src/components/Tray/Tray.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TrayProps",
+                "fileName": "src/components/Tray/Tray.tsx"
+              }
+            ]
+          },
+          "confirmLabel": {
+            "name": "confirmLabel",
+            "required": false,
+            "type": {
+              "name": "(count: number) => string"
+            },
+            "description": "Texto do botão; recebe a quantidade.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TrayProps",
+              "fileName": "src/components/Tray/Tray.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TrayProps",
+                "fileName": "src/components/Tray/Tray.tsx"
+              }
+            ]
+          },
+          "empty": {
+            "name": "empty",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Texto quando a bandeja está vazia.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TrayProps",
+              "fileName": "src/components/Tray/Tray.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TrayProps",
+                "fileName": "src/components/Tray/Tray.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"danger\" | \"accent\"",
+              "value": [
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"accent\""
+                }
+              ]
+            },
+            "description": "Tom do botão de confirmar.",
+            "defaultValue": {
+              "value": "\"danger\""
+            },
+            "parent": {
+              "name": "TrayProps",
+              "fileName": "src/components/Tray/Tray.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TrayProps",
+                "fileName": "src/components/Tray/Tray.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TrayProps",
+              "fileName": "src/components/Tray/Tray.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TrayProps",
+                "fileName": "src/components/Tray/Tray.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "TrayItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TrayItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "TrayItem[]"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Título acima do total.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "formatValue": {
+          "name": "formatValue",
+          "description": "Formata valores e total (padrão: bytes).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => string"
+            },
+            "defaultValue": {
+              "summary": "formatBytes"
+            }
+          }
+        },
+        "onRemove": {
+          "name": "onRemove",
+          "description": "Tira um item da bandeja.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "onConfirm": {
+          "name": "onConfirm",
+          "description": "Ação única para tudo o que está na bandeja.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "confirmLabel": {
+          "name": "confirmLabel",
+          "description": "Texto do botão; recebe a quantidade.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(count: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(count: number) => string"
+            }
+          }
+        },
+        "empty": {
+          "name": "empty",
+          "description": "Texto quando a bandeja está vazia.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "Tom do botão de confirmar.",
+          "type": {
+            "required": false,
+            "raw": "\"danger\" | \"accent\"",
+            "name": "enum",
+            "value": [
+              "danger",
+              "accent"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"danger\" | \"accent\""
+            },
+            "defaultValue": {
+              "summary": "\"danger\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

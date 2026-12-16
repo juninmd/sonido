@@ -1,0 +1,412 @@
+{
+  "components": {
+    "dados-barchart": {
+      "id": "dados-barchart",
+      "path": "./src/stories/BarChart.stories.tsx",
+      "name": "BarChart",
+      "description": "Gráfico de barras só com CSS (nerd-watch): texto nítido, marcas focáveis e tabela para leitores de tela.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BarChart",
+        "exportName": "BarChart",
+        "filePath": "src/index.ts",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "BarDatum[]",
+              "element": {
+                "name": "BarDatum"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BarChartProps",
+              "fileName": "src/components/BarChart/BarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BarChartProps",
+                "fileName": "src/components/BarChart/BarChart.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título acessível; também vira a legenda da tabela oculta.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BarChartProps",
+              "fileName": "src/components/BarChart/BarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BarChartProps",
+                "fileName": "src/components/BarChart/BarChart.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "(n: number) => string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "String"
+            },
+            "parent": {
+              "name": "BarChartProps",
+              "fileName": "src/components/BarChart/BarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BarChartProps",
+                "fileName": "src/components/BarChart/BarChart.tsx"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"columns\" | \"bars\"",
+              "value": [
+                {
+                  "value": "\"columns\""
+                },
+                {
+                  "value": "\"bars\""
+                }
+              ]
+            },
+            "description": "`columns` (vertical) ou `bars` (horizontal).",
+            "defaultValue": {
+              "value": "\"columns\""
+            },
+            "parent": {
+              "name": "BarChartProps",
+              "fileName": "src/components/BarChart/BarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BarChartProps",
+                "fileName": "src/components/BarChart/BarChart.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "160"
+            },
+            "parent": {
+              "name": "BarChartProps",
+              "fileName": "src/components/BarChart/BarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BarChartProps",
+                "fileName": "src/components/BarChart/BarChart.tsx"
+              }
+            ]
+          },
+          "highlight": {
+            "name": "highlight",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo da barra em destaque: as outras ficam neutras, para o olho ir direto nela.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BarChartProps",
+              "fileName": "src/components/BarChart/BarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BarChartProps",
+                "fileName": "src/components/BarChart/BarChart.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Carregando: mostra o esqueleto no lugar do conteúdo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BarChartProps",
+              "fileName": "src/components/BarChart/BarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BarChartProps",
+                "fileName": "src/components/BarChart/BarChart.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Erro ao carregar: `true` ou o texto do erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BarChartProps",
+              "fileName": "src/components/BarChart/BarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BarChartProps",
+                "fileName": "src/components/BarChart/BarChart.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra \"Tentar de novo\" no estado de erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BarChartProps",
+              "fileName": "src/components/BarChart/BarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BarChartProps",
+                "fileName": "src/components/BarChart/BarChart.tsx"
+              }
+            ]
+          },
+          "emptyTitle": {
+            "name": "emptyTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do estado vazio (sem dados).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BarChartProps",
+              "fileName": "src/components/BarChart/BarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BarChartProps",
+                "fileName": "src/components/BarChart/BarChart.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BarChartProps",
+              "fileName": "src/components/BarChart/BarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BarChartProps",
+                "fileName": "src/components/BarChart/BarChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "BarDatum[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "BarDatum"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "BarDatum[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Título acessível; também vira a legenda da tabela oculta.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(n: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(n: number) => string"
+            },
+            "defaultValue": {
+              "summary": "String"
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "`columns` (vertical) ou `bars` (horizontal).",
+          "type": {
+            "required": false,
+            "raw": "\"columns\" | \"bars\"",
+            "name": "enum",
+            "value": [
+              "columns",
+              "bars"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"columns\" | \"bars\""
+            },
+            "defaultValue": {
+              "summary": "\"columns\""
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "160"
+            }
+          }
+        },
+        "highlight": {
+          "name": "highlight",
+          "description": "Rótulo da barra em destaque: as outras ficam neutras, para o olho ir direto nela.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Carregando: mostra o esqueleto no lugar do conteúdo.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erro ao carregar: `true` ou o texto do erro.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "Mostra \"Tentar de novo\" no estado de erro.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "emptyTitle": {
+          "name": "emptyTitle",
+          "description": "Título do estado vazio (sem dados).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

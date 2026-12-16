@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hourly-forecast",
+  "type": "registry:block",
+  "title": "HourlyForecast",
+  "description": "Linha de previsão por hora com ícones animados. A primeira coluna fica destacada.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/hourly-forecast-demo.tsx",
+      "type": "registry:component",
+      "content": "import { HourlyForecast } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <HourlyForecast\n      items={[\n        { time: \"Agora\", condition: \"clear\", temp: 24 },\n        { time: \"19h\", condition: \"cloudy\", temp: 22 },\n        { time: \"20h\", condition: \"rain\", temp: 20, rain: 0.6, night: true },\n        { time: \"21h\", condition: \"storm\", temp: 19, rain: 0.8, night: true },\n        { time: \"22h\", condition: \"drizzle\", temp: 18, rain: 0.3, night: true },\n        { time: \"23h\", condition: \"fog\", temp: 17, night: true },\n        { time: \"0h\", condition: \"clear\", temp: 16, night: true },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

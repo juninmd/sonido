@@ -1,0 +1,14 @@
+{
+  "components": {
+    "blocos-telas-prontas": {
+      "id": "blocos-telas-prontas",
+      "path": "./src/stories/blocks/Blocos.stories.tsx",
+      "name": "Telasprontas",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/blocks/Blocos.stories.tsx: (12:0)\n> 12 | const meta: Meta = {\n     | ^\n\n./src/stories/blocks/Blocos.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { CheckoutPix, Customers, Dashboard, Login, NotFound, Overview, Pricing, Settings } from \"../../../blocks\";\nimport checkoutSrc from \"../../../blocks/CheckoutPix.tsx?raw\";\nimport customersSrc from \"../../../blocks/Customers.tsx?raw\";\nimport dashboardSrc from \"../../../blocks/Dashboard.tsx?raw\";\nimport loginSrc from \"../../../blocks/Login.tsx?raw\";\nimport notFoundSrc from \"../../../blocks/NotFound.tsx?raw\";\nimport overviewSrc from \"../../../blocks/Overview.tsx?raw\";\nimport pricingSrc from \"../../../blocks/Pricing.tsx?raw\";\nimport settingsSrc from \"../../../blocks/Settings.tsx?raw\";\n\nconst meta: Meta = {\n  title: \"Blocos/Telas prontas\",\n  parameters: {\n    layout: \"fullscreen\",\n    docs: {\n      description: {\n        component:\n          \"Telas inteiras feitas só com componentes do Sonido. Copie para o seu projeto com `npx @juninmd/sonido add <bloco>`: o código vira seu, para editar à vontade, e segue os 8 temas, o idioma e o RTL do `SonidoProvider`.\",\n      },\n    },\n  },\n};\nexport default meta;\n\ntype Story = StoryObj;\n\nconst story = (name: string, src: string, render: () => React.ReactElement): Story => ({\n  render,\n  parameters: {\n    docs: {\n      description: { story: `\\`npx @juninmd/sonido add ${name}\\`` },\n      source: { code: src, language: \"tsx\" },\n    },\n  },\n});\n\nexport const Painel = story(\"dashboard\", dashboardSrc, () => <Dashboard />);\nexport const PainelErro = story(\"dashboard\", dashboardSrc, () => <Dashboard status=\"error\" />);\nexport const PainelCarregando = story(\"dashboard\", dashboardSrc, () => <Dashboard status=\"loading\" />);\nexport const VisaoGeral = story(\"overview\", overviewSrc, () => <Overview />);\nexport const Entrar = story(\"login\", loginSrc, () => <Login />);\nexport const CheckoutComPix = story(\"checkout-pix\", checkoutSrc, () => <CheckoutPix />);\nexport const Configuracoes = story(\"settings\", settingsSrc, () => <Settings />);\nexport const Clientes = story(\"customers\", customersSrc, () => <Customers />);\nexport const Precos = story(\"pricing\", pricingSrc, () => <Pricing />);\nexport const ClientesComErro = story(\"customers\", customersSrc, () => <Customers status=\"error\" />);\nexport const Pagina404 = story(\"not-found\", notFoundSrc, () => <NotFound path=\"/loja/produto-antigo\" />);\n"
+      }
+    }
+  }
+}

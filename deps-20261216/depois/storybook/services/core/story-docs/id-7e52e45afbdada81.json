@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ações-actionbar": {
+      "id": "ações-actionbar",
+      "name": "ActionBar",
+      "path": "./src/stories/ActionBar.stories.tsx",
+      "import": "import { ActionBar, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "ações-actionbar--exemplo": {
+          "id": "ações-actionbar--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

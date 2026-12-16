@@ -1,0 +1,194 @@
+{
+  "components": {
+    "mídia-ringcarousel": {
+      "id": "mídia-ringcarousel",
+      "path": "./src/stories/RingCarousel.stories.tsx",
+      "name": "RingCarousel",
+      "description": "Carrossel em anel 3D: arraste, use as setas ou toque num cartão para trazê-lo à frente.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RingCarousel",
+        "exportName": "RingCarousel",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do carrossel.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RingCarouselProps",
+              "fileName": "src/components/RingCarousel/RingCarousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RingCarouselProps",
+                "fileName": "src/components/RingCarousel/RingCarousel.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "ReactNode[]",
+              "element": {
+                "name": "ReactNode"
+              }
+            },
+            "description": "Cartões dispostos no anel. De 5 a 10 ficam melhor.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RingCarouselProps",
+              "fileName": "src/components/RingCarousel/RingCarousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RingCarouselProps",
+                "fileName": "src/components/RingCarousel/RingCarousel.tsx"
+              }
+            ]
+          },
+          "index": {
+            "name": "index",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Cartão da frente (controlado).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RingCarouselProps",
+              "fileName": "src/components/RingCarousel/RingCarousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RingCarouselProps",
+                "fileName": "src/components/RingCarousel/RingCarousel.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(index: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RingCarouselProps",
+              "fileName": "src/components/RingCarousel/RingCarousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RingCarouselProps",
+                "fileName": "src/components/RingCarousel/RingCarousel.tsx"
+              }
+            ]
+          },
+          "itemWidth": {
+            "name": "itemWidth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Largura de cada cartão em px.",
+            "defaultValue": {
+              "value": "200"
+            },
+            "parent": {
+              "name": "RingCarouselProps",
+              "fileName": "src/components/RingCarousel/RingCarousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RingCarouselProps",
+                "fileName": "src/components/RingCarousel/RingCarousel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Nome do carrossel.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "Cartões dispostos no anel. De 5 a 10 ficam melhor.",
+          "type": {
+            "required": true,
+            "raw": "ReactNode[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ReactNode"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode[]"
+            }
+          }
+        },
+        "index": {
+          "name": "index",
+          "description": "Cartão da frente (controlado).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(index: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(index: number) => void"
+            }
+          }
+        },
+        "itemWidth": {
+          "name": "itemWidth",
+          "description": "Largura de cada cartão em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "200"
+            }
+          }
+        }
+      }
+    }
+  }
+}

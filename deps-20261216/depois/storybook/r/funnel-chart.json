@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "funnel-chart",
+  "type": "registry:block",
+  "title": "FunnelChart",
+  "description": "Funil de conversão: cada barra é proporcional à primeira etapa e mostra quanto sobrou da anterior.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/funnel-chart-demo.tsx",
+      "type": "registry:component",
+      "content": "import { FunnelChart } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <FunnelChart\n      label=\"Funil de compra\"\n      steps={[\n        { label: \"Visitas\", value: 12000 },\n        { label: \"Produto\", value: 6400 },\n        { label: \"Carrinho\", value: 2100 },\n        { label: \"Compra\", value: 940 },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

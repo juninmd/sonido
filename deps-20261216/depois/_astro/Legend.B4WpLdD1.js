@@ -1,0 +1,1 @@
+import{t as e}from"./Legend.OnhbWdCK.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{label:`Séries do gráfico`,items:[{label:`Concluídos`,tone:`info`},{label:`Revisões`,tone:`warning`},{label:`Abandonados`,tone:`danger`}]})}export{r as default};

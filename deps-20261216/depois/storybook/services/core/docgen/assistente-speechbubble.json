@@ -1,0 +1,319 @@
+{
+  "components": {
+    "assistente-speechbubble": {
+      "id": "assistente-speechbubble",
+      "path": "./src/stories/SpeechBubble.stories.tsx",
+      "name": "SpeechBubble",
+      "description": "Balão de fala do mika: vidro, ponta, filete em gradiente e revelação suave do texto em streaming.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SpeechBubble",
+        "exportName": "SpeechBubble",
+        "filePath": "src/index.ts",
+        "props": {
+          "text": {
+            "name": "text",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto (pode crescer enquanto chega).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpeechBubbleProps",
+              "fileName": "src/components/SpeechBubble/SpeechBubble.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpeechBubbleProps",
+                "fileName": "src/components/SpeechBubble/SpeechBubble.tsx"
+              }
+            ]
+          },
+          "streaming": {
+            "name": "streaming",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Chegando aos pedaços: só o trecho novo aparece em fade.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SpeechBubbleProps",
+              "fileName": "src/components/SpeechBubble/SpeechBubble.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpeechBubbleProps",
+                "fileName": "src/components/SpeechBubble/SpeechBubble.tsx"
+              }
+            ]
+          },
+          "tail": {
+            "name": "tail",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"left\" | \"right\" | \"bottom\" | \"top\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "Para onde aponta a ponta.",
+            "defaultValue": {
+              "value": "\"left\""
+            },
+            "parent": {
+              "name": "SpeechBubbleProps",
+              "fileName": "src/components/SpeechBubble/SpeechBubble.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpeechBubbleProps",
+                "fileName": "src/components/SpeechBubble/SpeechBubble.tsx"
+              }
+            ]
+          },
+          "accent": {
+            "name": "accent",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Cor do filete superior (ex.: emoção).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpeechBubbleProps",
+              "fileName": "src/components/SpeechBubble/SpeechBubble.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpeechBubbleProps",
+                "fileName": "src/components/SpeechBubble/SpeechBubble.tsx"
+              }
+            ]
+          },
+          "speaker": {
+            "name": "speaker",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpeechBubbleProps",
+              "fileName": "src/components/SpeechBubble/SpeechBubble.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpeechBubbleProps",
+                "fileName": "src/components/SpeechBubble/SpeechBubble.tsx"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpeechBubbleProps",
+              "fileName": "src/components/SpeechBubble/SpeechBubble.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpeechBubbleProps",
+                "fileName": "src/components/SpeechBubble/SpeechBubble.tsx"
+              }
+            ]
+          },
+          "maxWidth": {
+            "name": "maxWidth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "340"
+            },
+            "parent": {
+              "name": "SpeechBubbleProps",
+              "fileName": "src/components/SpeechBubble/SpeechBubble.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpeechBubbleProps",
+                "fileName": "src/components/SpeechBubble/SpeechBubble.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpeechBubbleProps",
+              "fileName": "src/components/SpeechBubble/SpeechBubble.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpeechBubbleProps",
+                "fileName": "src/components/SpeechBubble/SpeechBubble.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "text": {
+          "name": "text",
+          "description": "Texto (pode crescer enquanto chega).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "streaming": {
+          "name": "streaming",
+          "description": "Chegando aos pedaços: só o trecho novo aparece em fade.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "tail": {
+          "name": "tail",
+          "description": "Para onde aponta a ponta.",
+          "type": {
+            "required": false,
+            "raw": "\"left\" | \"right\" | \"bottom\" | \"top\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "left",
+              "right",
+              "bottom",
+              "top",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"left\" | \"right\" | \"bottom\" | \"top\" | \"none\""
+            },
+            "defaultValue": {
+              "summary": "\"left\""
+            }
+          }
+        },
+        "accent": {
+          "name": "accent",
+          "description": "Cor do filete superior (ex.: emoção).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "speaker": {
+          "name": "speaker",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "maxWidth": {
+          "name": "maxWidth",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "340"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "components": {
+    "ações-actionbar": {
+      "id": "ações-actionbar",
+      "path": "./src/stories/ActionBar.stories.tsx",
+      "name": "ActionBar",
+      "description": "Barra flutuante de ações em lote, presa ao pé da área enquanto há seleção.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ActionBar",
+        "exportName": "ActionBar",
+        "filePath": "src/index.ts",
+        "props": {
+          "count": {
+            "name": "count",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Quantos itens estão selecionados. Com `0`, a barra não aparece.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionBarProps",
+              "fileName": "src/components/ActionBar/ActionBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActionBarProps",
+                "fileName": "src/components/ActionBar/ActionBar.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Botões das ações em lote.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionBarProps",
+              "fileName": "src/components/ActionBar/ActionBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActionBarProps",
+                "fileName": "src/components/ActionBar/ActionBar.tsx"
+              }
+            ]
+          },
+          "onClear": {
+            "name": "onClear",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionBarProps",
+              "fileName": "src/components/ActionBar/ActionBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActionBarProps",
+                "fileName": "src/components/ActionBar/ActionBar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "count": {
+          "name": "count",
+          "description": "Quantos itens estão selecionados. Com `0`, a barra não aparece.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Botões das ações em lote.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onClear": {
+          "name": "onClear",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "guias-variações": {
+      "id": "guias-variações",
+      "name": "Tabs",
+      "path": "./src/stories/Variacoes.stories.tsx",
+      "import": "import { LiveExample, Tabs } from '@juninmd/sonido';",
+      "stories": {
+        "guias-variações--exemplo": {
+          "id": "guias-variações--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

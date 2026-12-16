@@ -1,0 +1,277 @@
+{
+  "components": {
+    "navegação-dock": {
+      "id": "navegação-dock",
+      "path": "./src/stories/Dock.stories.tsx",
+      "name": "Dock",
+      "description": "Dock flutuante que amplia sob o ponteiro, estilo macOS (games-gallery).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Dock",
+        "exportName": "Dock",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "DockItem<K>[]",
+              "element": {
+                "name": "DockItem<K>"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DockProps",
+              "fileName": "src/components/Dock/Dock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DockProps",
+                "fileName": "src/components/Dock/Dock.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Chave do item atual (`aria-current`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DockProps",
+              "fileName": "src/components/Dock/Dock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DockProps",
+                "fileName": "src/components/Dock/Dock.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: K) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DockProps",
+              "fileName": "src/components/Dock/Dock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DockProps",
+                "fileName": "src/components/Dock/Dock.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome da navegação. Padrão: mensagem `mainNavigation`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DockProps",
+              "fileName": "src/components/Dock/Dock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DockProps",
+                "fileName": "src/components/Dock/Dock.tsx"
+              }
+            ]
+          },
+          "shortcuts": {
+            "name": "shortcuts",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Teclas 1–9 trocam de item (fora de campos de texto).",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DockProps",
+              "fileName": "src/components/Dock/Dock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DockProps",
+                "fileName": "src/components/Dock/Dock.tsx"
+              }
+            ]
+          },
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"fixed\" | \"inline\"",
+              "value": [
+                {
+                  "value": "\"fixed\""
+                },
+                {
+                  "value": "\"inline\""
+                }
+              ]
+            },
+            "description": "`fixed` flutua no rodapé da viewport, centralizado no espaço à direita de `--sn-sidebar-w` (opcional); `inline` fica no fluxo.",
+            "defaultValue": {
+              "value": "\"fixed\""
+            },
+            "parent": {
+              "name": "DockProps",
+              "fileName": "src/components/Dock/Dock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DockProps",
+                "fileName": "src/components/Dock/Dock.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DockProps",
+              "fileName": "src/components/Dock/Dock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DockProps",
+                "fileName": "src/components/Dock/Dock.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "DockItem<K>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DockItem<K>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "DockItem<K>[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Chave do item atual (`aria-current`).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: K) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: K) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome da navegação. Padrão: mensagem `mainNavigation`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "shortcuts": {
+          "name": "shortcuts",
+          "description": "Teclas 1–9 trocam de item (fora de campos de texto).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "`fixed` flutua no rodapé da viewport, centralizado no espaço à direita de `--sn-sidebar-w` (opcional); `inline` fica no fluxo.",
+          "type": {
+            "required": false,
+            "raw": "\"fixed\" | \"inline\"",
+            "name": "enum",
+            "value": [
+              "fixed",
+              "inline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"fixed\" | \"inline\""
+            },
+            "defaultValue": {
+              "summary": "\"fixed\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

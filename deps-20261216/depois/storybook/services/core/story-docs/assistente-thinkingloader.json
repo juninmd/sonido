@@ -1,0 +1,21 @@
+{
+  "components": {
+    "assistente-thinkingloader": {
+      "id": "assistente-thinkingloader",
+      "name": "ThinkingLoader",
+      "path": "./src/stories/ThinkingLoader.stories.tsx",
+      "import": "import { LiveExample, ThinkingLoader } from '@juninmd/sonido';",
+      "stories": {
+        "assistente-thinkingloader--exemplo": {
+          "id": "assistente-thinkingloader--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "temas-sonidoprovider": {
+      "id": "temas-sonidoprovider",
+      "name": "SonidoProvider",
+      "path": "./src/stories/SonidoProvider.stories.tsx",
+      "import": "import { LiveExample, SonidoProvider } from '@juninmd/sonido';",
+      "stories": {
+        "temas-sonidoprovider--exemplo": {
+          "id": "temas-sonidoprovider--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

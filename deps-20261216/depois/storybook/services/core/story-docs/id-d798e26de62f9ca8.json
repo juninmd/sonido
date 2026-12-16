@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-taginput": {
+      "id": "formulários-taginput",
+      "name": "TagInput",
+      "path": "./src/stories/TagInput.stories.tsx",
+      "import": "import { LiveExample, TagInput } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-taginput--exemplo": {
+          "id": "formulários-taginput--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

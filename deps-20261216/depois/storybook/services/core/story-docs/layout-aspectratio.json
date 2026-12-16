@@ -1,0 +1,21 @@
+{
+  "components": {
+    "layout-aspectratio": {
+      "id": "layout-aspectratio",
+      "name": "AspectRatio",
+      "path": "./src/stories/AspectRatio.stories.tsx",
+      "import": "import { AspectRatio, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "layout-aspectratio--exemplo": {
+          "id": "layout-aspectratio--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

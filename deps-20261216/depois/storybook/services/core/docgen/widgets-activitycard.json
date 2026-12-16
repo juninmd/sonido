@@ -1,0 +1,347 @@
+{
+  "components": {
+    "widgets-activitycard": {
+      "id": "widgets-activitycard",
+      "path": "./src/stories/ActivityCard.stories.tsx",
+      "name": "ActivityCard",
+      "description": "Atividade em andamento (chamada, timer, música, rota, entrega) num card do Sonido.\nSegue o tema: superfície, borda e raio do `Card`, com a cor do `tone` no ícone e nos valores.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ActivityCard",
+        "exportName": "ActivityCard",
+        "filePath": "src/index.ts",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"compact\" | \"expanded\"",
+              "value": [
+                {
+                  "value": "\"compact\""
+                },
+                {
+                  "value": "\"expanded\""
+                }
+              ]
+            },
+            "description": "`compact` = uma linha; `expanded` = com corpo abaixo do cabeçalho.",
+            "defaultValue": {
+              "value": "\"compact\""
+            },
+            "parent": {
+              "name": "ActivityCardProps",
+              "fileName": "src/components/ActivityCard/ActivityCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivityCardProps",
+                "fileName": "src/components/ActivityCard/ActivityCard.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"violet\""
+                },
+                {
+                  "value": "\"aqua\""
+                },
+                {
+                  "value": "\"gold\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "Cor da atividade: ícone, valores e destaques.",
+            "defaultValue": {
+              "value": "\"accent\""
+            },
+            "parent": {
+              "name": "ActivityCardProps",
+              "fileName": "src/components/ActivityCard/ActivityCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivityCardProps",
+                "fileName": "src/components/ActivityCard/ActivityCard.tsx"
+              }
+            ]
+          },
+          "leading": {
+            "name": "leading",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ícone, avatar ou capa à esquerda.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActivityCardProps",
+              "fileName": "src/components/ActivityCard/ActivityCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivityCardProps",
+                "fileName": "src/components/ActivityCard/ActivityCard.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActivityCardProps",
+              "fileName": "src/components/ActivityCard/ActivityCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivityCardProps",
+                "fileName": "src/components/ActivityCard/ActivityCard.tsx"
+              }
+            ]
+          },
+          "subtitle": {
+            "name": "subtitle",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Linha abaixo do título (artista, rua, origem da chamada).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActivityCardProps",
+              "fileName": "src/components/ActivityCard/ActivityCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivityCardProps",
+                "fileName": "src/components/ActivityCard/ActivityCard.tsx"
+              }
+            ]
+          },
+          "trailing": {
+            "name": "trailing",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Valor, ações ou indicador à direita.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActivityCardProps",
+              "fileName": "src/components/ActivityCard/ActivityCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivityCardProps",
+                "fileName": "src/components/ActivityCard/ActivityCard.tsx"
+              }
+            ]
+          },
+          "live": {
+            "name": "live",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Atualizações são anunciadas por leitor de tela (`role=\"status\"`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActivityCardProps",
+              "fileName": "src/components/ActivityCard/ActivityCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivityCardProps",
+                "fileName": "src/components/ActivityCard/ActivityCard.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Corpo do card expandido.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActivityCardProps",
+              "fileName": "src/components/ActivityCard/ActivityCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivityCardProps",
+                "fileName": "src/components/ActivityCard/ActivityCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "`compact` = uma linha; `expanded` = com corpo abaixo do cabeçalho.",
+          "type": {
+            "required": false,
+            "raw": "\"compact\" | \"expanded\"",
+            "name": "enum",
+            "value": [
+              "compact",
+              "expanded"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"compact\" | \"expanded\""
+            },
+            "defaultValue": {
+              "summary": "\"compact\""
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "Cor da atividade: ícone, valores e destaques.",
+          "type": {
+            "required": false,
+            "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "accent",
+              "violet",
+              "aqua",
+              "gold",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            },
+            "defaultValue": {
+              "summary": "\"accent\""
+            }
+          }
+        },
+        "leading": {
+          "name": "leading",
+          "description": "Ícone, avatar ou capa à esquerda.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "subtitle": {
+          "name": "subtitle",
+          "description": "Linha abaixo do título (artista, rua, origem da chamada).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "trailing": {
+          "name": "trailing",
+          "description": "Valor, ações ou indicador à direita.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "live": {
+          "name": "live",
+          "description": "Atualizações são anunciadas por leitor de tela (`role=\"status\"`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Corpo do card expandido.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

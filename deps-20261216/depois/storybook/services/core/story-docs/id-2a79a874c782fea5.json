@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-dialog": {
+      "id": "superfícies-dialog",
+      "name": "Dialog",
+      "path": "./src/stories/Dialog.stories.tsx",
+      "import": "import { Dialog, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-dialog--exemplo": {
+          "id": "superfícies-dialog--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

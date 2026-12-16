@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "grid-background",
+  "type": "registry:block",
+  "title": "GridBackground",
+  "description": "Fundo de grade fina para seções e heróis; use dentro de um pai posicionado.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/grid-background-demo.tsx",
+      "type": "registry:component",
+      "content": "import { GridBackground, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <div\n      style={{\n        position: \"relative\",\n        height: 260,\n        border: \"1px solid var(--sn-color-border-soft)\",\n        borderRadius: 16,\n        display: \"grid\",\n        placeItems: \"center\",\n        overflow: \"hidden\",\n        background: \"var(--sn-color-bg)\",\n      }}\n    >\n      <GridBackground />\n      <Text weight=\"strong\">Grade fina atrás do conteúdo</Text>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

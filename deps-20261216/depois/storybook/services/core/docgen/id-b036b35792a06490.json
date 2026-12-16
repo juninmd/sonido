@@ -1,0 +1,308 @@
+{
+  "components": {
+    "exibição-sonidoicon": {
+      "id": "exibição-sonidoicon",
+      "path": "./src/stories/SonidoIcon.stories.tsx",
+      "name": "SonidoIcon",
+      "description": "Ícone de traço do Sonido (`SonidoIcon`, para não colidir com o `Icon` que o seu app já tenha). Decorativo por padrão; passe `label` quando ele for a única informação do controle.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SonidoIcon",
+        "exportName": "SonidoIcon",
+        "filePath": "src/index.ts",
+        "props": {
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"alert\" | \"arrow-left\" | \"arrow-right\" | \"bag\" | \"bell\" | \"bolt\" | \"calendar\" | \"cart\" | \"check\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"clock\" | \"close\" | \"coin\" | \"copy\" | \"download\" | \"edit\" | \"external\" | \"eye\" | \"filter\" | \"gear\" | \"heart\" | \"home\" | \"info\" | \"link\" | \"lock\" | \"mail\" | \"menu\" | \"minus\" | \"moon\" | \"more\" | \"pix\" | \"plus\" | \"refresh\" | \"search\" | \"spark\" | \"star\" | \"sun\" | \"trash\" | \"trend\" | \"upload\" | \"user\" | \"users\"",
+              "value": [
+                {
+                  "value": "\"alert\""
+                },
+                {
+                  "value": "\"arrow-left\""
+                },
+                {
+                  "value": "\"arrow-right\""
+                },
+                {
+                  "value": "\"bag\""
+                },
+                {
+                  "value": "\"bell\""
+                },
+                {
+                  "value": "\"bolt\""
+                },
+                {
+                  "value": "\"calendar\""
+                },
+                {
+                  "value": "\"cart\""
+                },
+                {
+                  "value": "\"check\""
+                },
+                {
+                  "value": "\"chevron-down\""
+                },
+                {
+                  "value": "\"chevron-left\""
+                },
+                {
+                  "value": "\"chevron-right\""
+                },
+                {
+                  "value": "\"chevron-up\""
+                },
+                {
+                  "value": "\"clock\""
+                },
+                {
+                  "value": "\"close\""
+                },
+                {
+                  "value": "\"coin\""
+                },
+                {
+                  "value": "\"copy\""
+                },
+                {
+                  "value": "\"download\""
+                },
+                {
+                  "value": "\"edit\""
+                },
+                {
+                  "value": "\"external\""
+                },
+                {
+                  "value": "\"eye\""
+                },
+                {
+                  "value": "\"filter\""
+                },
+                {
+                  "value": "\"gear\""
+                },
+                {
+                  "value": "\"heart\""
+                },
+                {
+                  "value": "\"home\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"link\""
+                },
+                {
+                  "value": "\"lock\""
+                },
+                {
+                  "value": "\"mail\""
+                },
+                {
+                  "value": "\"menu\""
+                },
+                {
+                  "value": "\"minus\""
+                },
+                {
+                  "value": "\"moon\""
+                },
+                {
+                  "value": "\"more\""
+                },
+                {
+                  "value": "\"pix\""
+                },
+                {
+                  "value": "\"plus\""
+                },
+                {
+                  "value": "\"refresh\""
+                },
+                {
+                  "value": "\"search\""
+                },
+                {
+                  "value": "\"spark\""
+                },
+                {
+                  "value": "\"star\""
+                },
+                {
+                  "value": "\"sun\""
+                },
+                {
+                  "value": "\"trash\""
+                },
+                {
+                  "value": "\"trend\""
+                },
+                {
+                  "value": "\"upload\""
+                },
+                {
+                  "value": "\"user\""
+                },
+                {
+                  "value": "\"users\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SonidoIconProps",
+              "fileName": "src/components/SonidoIcon/SonidoIcon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SonidoIconProps",
+                "fileName": "src/components/SonidoIcon/SonidoIcon.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Lado em px (número) ou CSS (`\"1em\"` acompanha o texto). Padrão: 20.",
+            "defaultValue": {
+              "value": "20"
+            },
+            "parent": {
+              "name": "SonidoIconProps",
+              "fileName": "src/components/SonidoIcon/SonidoIcon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SonidoIconProps",
+                "fileName": "src/components/SonidoIcon/SonidoIcon.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto para leitor de tela. Sem ele o ícone é decorativo (`aria-hidden`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SonidoIconProps",
+              "fileName": "src/components/SonidoIcon/SonidoIcon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SonidoIconProps",
+                "fileName": "src/components/SonidoIcon/SonidoIcon.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"alert\" | \"arrow-left\" | \"arrow-right\" | \"bag\" | \"bell\" | \"bolt\" | \"calendar\" | \"cart\" | \"check\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"clock\" | \"close\" | \"coin\" | \"copy\" | \"download\" | \"edit\" | \"external\" | \"eye\" | \"filter\" | \"gear\" | \"heart\" | \"home\" | \"info\" | \"link\" | \"lock\" | \"mail\" | \"menu\" | \"minus\" | \"moon\" | \"more\" | \"pix\" | \"plus\" | \"refresh\" | \"search\" | \"spark\" | \"star\" | \"sun\" | \"trash\" | \"trend\" | \"upload\" | \"user\" | \"users\"",
+            "name": "enum",
+            "value": [
+              "alert",
+              "arrow-left",
+              "arrow-right",
+              "bag",
+              "bell",
+              "bolt",
+              "calendar",
+              "cart",
+              "check",
+              "chevron-down",
+              "chevron-left",
+              "chevron-right",
+              "chevron-up",
+              "clock",
+              "close",
+              "coin",
+              "copy",
+              "download",
+              "edit",
+              "external",
+              "eye",
+              "filter",
+              "gear",
+              "heart",
+              "home",
+              "info",
+              "link",
+              "lock",
+              "mail",
+              "menu",
+              "minus",
+              "moon",
+              "more",
+              "pix",
+              "plus",
+              "refresh",
+              "search",
+              "spark",
+              "star",
+              "sun",
+              "trash",
+              "trend",
+              "upload",
+              "user",
+              "users"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"alert\" | \"arrow-left\" | \"arrow-right\" | \"bag\" | \"bell\" | \"bolt\" | \"calendar\" | \"cart\" | \"check\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"clock\" | \"close\" | \"coin\" | \"copy\" | \"download\" | \"edit\" | \"external\" | \"eye\" | \"filter\" | \"gear\" | \"heart\" | \"home\" | \"info\" | \"link\" | \"lock\" | \"mail\" | \"menu\" | \"minus\" | \"moon\" | \"more\" | \"pix\" | \"plus\" | \"refresh\" | \"search\" | \"spark\" | \"star\" | \"sun\" | \"trash\" | \"trend\" | \"upload\" | \"user\" | \"users\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Lado em px (número) ou CSS (`\"1em\"` acompanha o texto). Padrão: 20.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "20"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Texto para leitor de tela. Sem ele o ícone é decorativo (`aria-hidden`).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "mídia-expandgallery": {
+      "id": "mídia-expandgallery",
+      "name": "ExpandGallery",
+      "path": "./src/stories/ExpandGallery.stories.tsx",
+      "import": "import { ExpandGallery, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "mídia-expandgallery--exemplo": {
+          "id": "mídia-expandgallery--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

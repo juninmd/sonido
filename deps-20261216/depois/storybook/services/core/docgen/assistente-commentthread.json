@@ -1,0 +1,256 @@
+{
+  "components": {
+    "assistente-commentthread": {
+      "id": "assistente-commentthread",
+      "path": "./src/stories/CommentThread.stories.tsx",
+      "name": "CommentThread",
+      "description": "Um comentário com respostas: autor, hora, menções destacadas, status dobrável do assistente e respostas novas.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CommentThread",
+        "exportName": "CommentThread",
+        "filePath": "src/index.ts",
+        "props": {
+          "messages": {
+            "name": "messages",
+            "required": true,
+            "type": {
+              "name": "ThreadMessage[]",
+              "element": {
+                "name": "ThreadMessage"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentThreadProps",
+              "fileName": "src/components/CommentThread/CommentThread.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommentThreadProps",
+                "fileName": "src/components/CommentThread/CommentThread.tsx"
+              }
+            ]
+          },
+          "currentUser": {
+            "name": "currentUser",
+            "required": true,
+            "type": {
+              "name": "ThreadAuthor"
+            },
+            "description": "Quem escreve as respostas novas.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentThreadProps",
+              "fileName": "src/components/CommentThread/CommentThread.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommentThreadProps",
+                "fileName": "src/components/CommentThread/CommentThread.tsx"
+              }
+            ]
+          },
+          "assistant": {
+            "name": "assistant",
+            "required": false,
+            "type": {
+              "name": "ThreadAuthor"
+            },
+            "description": "Assistente, mostrado pensando enquanto a resposta vem.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentThreadProps",
+              "fileName": "src/components/CommentThread/CommentThread.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommentThreadProps",
+                "fileName": "src/components/CommentThread/CommentThread.tsx"
+              }
+            ]
+          },
+          "onReply": {
+            "name": "onReply",
+            "required": false,
+            "type": {
+              "name": "(text: string) => ThreadMessage | Promise<ThreadMessage | undefined> | undefined"
+            },
+            "description": "Enviar uma resposta: devolva a mensagem do assistente (ou uma promessa dela), ou nada para só postar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentThreadProps",
+              "fileName": "src/components/CommentThread/CommentThread.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommentThreadProps",
+                "fileName": "src/components/CommentThread/CommentThread.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra o botão de fechar no cabeçalho.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentThreadProps",
+              "fileName": "src/components/CommentThread/CommentThread.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommentThreadProps",
+                "fileName": "src/components/CommentThread/CommentThread.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do painel. Padrão: texto interno \"Comentário\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentThreadProps",
+              "fileName": "src/components/CommentThread/CommentThread.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommentThreadProps",
+                "fileName": "src/components/CommentThread/CommentThread.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentThreadProps",
+              "fileName": "src/components/CommentThread/CommentThread.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommentThreadProps",
+                "fileName": "src/components/CommentThread/CommentThread.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "messages": {
+          "name": "messages",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "ThreadMessage[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ThreadMessage"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ThreadMessage[]"
+            }
+          }
+        },
+        "currentUser": {
+          "name": "currentUser",
+          "description": "Quem escreve as respostas novas.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ThreadAuthor"
+          },
+          "table": {
+            "type": {
+              "summary": "ThreadAuthor"
+            }
+          }
+        },
+        "assistant": {
+          "name": "assistant",
+          "description": "Assistente, mostrado pensando enquanto a resposta vem.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThreadAuthor"
+          },
+          "table": {
+            "type": {
+              "summary": "ThreadAuthor"
+            }
+          }
+        },
+        "onReply": {
+          "name": "onReply",
+          "description": "Enviar uma resposta: devolva a mensagem do assistente (ou uma promessa dela), ou nada para só postar.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(text: string) => ThreadMessage | Promise<ThreadMessage | undefined> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "(text: string) => ThreadMessage | Promise<ThreadMessage | undefined> | undefined"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "Mostra o botão de fechar no cabeçalho.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Título do painel. Padrão: texto interno \"Comentário\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

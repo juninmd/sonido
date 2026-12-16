@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cover-flow",
+  "type": "registry:block",
+  "title": "CoverFlow",
+  "description": "Carrossel em perspectiva: o item do meio fica de frente e os vizinhos inclinados. Setas, teclado e arrasto.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/cover-flow-demo.tsx",
+      "type": "registry:component",
+      "content": "import { CoverFlow, Stack, Text, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const items = [\"Verão\", \"Outono\", \"Inverno\", \"Primavera\", \"Festas\"].map((title) => ({\n    id: title,\n    title,\n    content: (\n      <Stack align=\"center\" justify=\"center\" style={{ height: \"100%\" }}>\n        <Text weight=\"strong\">{title}</Text>\n      </Stack>\n    ),\n  }));\n  return <CoverFlow label=\"Coleções\" items={items} />;\n}\n"
+    }
+  ]
+}

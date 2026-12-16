@@ -1,0 +1,310 @@
+{
+  "components": {
+    "formulários-slider": {
+      "id": "formulários-slider",
+      "path": "./src/stories/Slider.stories.tsx",
+      "name": "Slider",
+      "description": "`<input type=\"range\">` com trilho em gradiente e valor ao vivo.\nCom `value` numérico é um controle de um valor; com `value` em array (dois números) vira uma faixa\nde dois polegares, com o trecho entre eles preenchido.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Slider",
+        "exportName": "Slider",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/Slider.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/Slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/Slider/Slider.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderBase",
+              "fileName": "src/components/Slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderBase",
+                "fileName": "src/components/Slider/Slider.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderBase",
+              "fileName": "src/components/Slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderBase",
+                "fileName": "src/components/Slider/Slider.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderBase",
+              "fileName": "src/components/Slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderBase",
+                "fileName": "src/components/Slider/Slider.tsx"
+              }
+            ]
+          },
+          "step": {
+            "name": "step",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderBase",
+              "fileName": "src/components/Slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderBase",
+                "fileName": "src/components/Slider/Slider.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "(n: number) => string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderBase",
+              "fileName": "src/components/Slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderBase",
+                "fileName": "src/components/Slider/Slider.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderBase",
+              "fileName": "src/components/Slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderBase",
+                "fileName": "src/components/Slider/Slider.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderBase",
+              "fileName": "src/components/Slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderBase",
+                "fileName": "src/components/Slider/Slider.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "step": {
+          "name": "step",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(n: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(n: number) => string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

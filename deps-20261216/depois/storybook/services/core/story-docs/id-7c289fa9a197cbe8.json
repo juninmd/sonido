@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-asciifield": {
+      "id": "superfícies-asciifield",
+      "name": "AsciiField",
+      "path": "./src/stories/AsciiField.stories.tsx",
+      "import": "import { AsciiField, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-asciifield--exemplo": {
+          "id": "superfícies-asciifield--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

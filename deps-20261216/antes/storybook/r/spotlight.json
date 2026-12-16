@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spotlight",
+  "type": "registry:block",
+  "title": "Spotlight",
+  "description": "Superfície em que um foco de luz acompanha o ponteiro, acendendo o fundo e a borda por perto.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/spotlight-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Grid, Spotlight, Stack, Text, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Grid min=\"220px\">\n      <Spotlight>\n        <Stack gap=\"xs\">\n          <Text weight=\"strong\">Relatórios</Text>\n          <Text tone=\"dim\">Passe o mouse para acender.</Text>\n        </Stack>\n      </Spotlight>\n      <Spotlight tone=\"aqua\">\n        <Stack gap=\"xs\">\n          <Text weight=\"strong\">Automações</Text>\n          <Text tone=\"dim\">O tom muda a cor do foco.</Text>\n        </Stack>\n      </Spotlight>\n    </Grid>\n  );\n}\n"
+    }
+  ]
+}

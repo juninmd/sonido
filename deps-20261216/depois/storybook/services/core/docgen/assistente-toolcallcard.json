@@ -1,0 +1,576 @@
+{
+  "components": {
+    "assistente-toolcallcard": {
+      "id": "assistente-toolcallcard",
+      "path": "./src/stories/ToolCallCard.stories.tsx",
+      "name": "ToolCallCard",
+      "description": "Uma chamada de ferramenta do agente em uma linha, com status e duração; abre para argumentos e resultado.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ToolCallCard",
+        "exportName": "ToolCallCard",
+        "filePath": "src/index.ts",
+        "props": {
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome da ferramenta como o agente chamou, em mono. Ex.: `search_web`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToolCallCardProps",
+              "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolCallCardProps",
+                "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+              }
+            ]
+          },
+          "summary": {
+            "name": "summary",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Resumo curto ao lado do nome; trunca com reticências.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToolCallCardProps",
+              "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolCallCardProps",
+                "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"running\" | \"success\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"running\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "Estado da chamada.",
+            "defaultValue": {
+              "value": "\"success\""
+            },
+            "parent": {
+              "name": "ToolCallCardProps",
+              "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolCallCardProps",
+                "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ícone no tile à esquerda. Padrão: chave de ferramenta.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToolCallCardProps",
+              "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolCallCardProps",
+                "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+              }
+            ]
+          },
+          "args": {
+            "name": "args",
+            "required": false,
+            "type": {
+              "name": "unknown"
+            },
+            "description": "Argumentos: objetos são impressos como JSON; strings JSON são interpretadas; o resto fica como texto.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToolCallCardProps",
+              "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolCallCardProps",
+                "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+              }
+            ]
+          },
+          "result": {
+            "name": "result",
+            "required": false,
+            "type": {
+              "name": "unknown"
+            },
+            "description": "O que a ferramenta devolveu, no mesmo formato de `args`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToolCallCardProps",
+              "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolCallCardProps",
+                "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Mensagem de erro, mostrada no corpo quando `status=\"error\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToolCallCardProps",
+              "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolCallCardProps",
+                "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+              }
+            ]
+          },
+          "startedAt": {
+            "name": "startedAt",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Início em ms desde a época: o cronômetro ao vivo conta daqui.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToolCallCardProps",
+              "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolCallCardProps",
+                "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+              }
+            ]
+          },
+          "duration": {
+            "name": "duration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Duração final em ms. Sem ela, vale o tempo medido enquanto rodava.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToolCallCardProps",
+              "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolCallCardProps",
+                "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Começa expandido (não controlado).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ToolCallCardProps",
+              "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolCallCardProps",
+                "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Expandido controlado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToolCallCardProps",
+              "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolCallCardProps",
+                "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToolCallCardProps",
+              "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolCallCardProps",
+                "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+              }
+            ]
+          },
+          "openOnError": {
+            "name": "openOnError",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Abre sozinho quando a chamada falha (e fecha na próxima execução), salvo toque manual. Padrão `true`.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ToolCallCardProps",
+              "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolCallCardProps",
+                "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Botão de tentar de novo ao lado do erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToolCallCardProps",
+              "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolCallCardProps",
+                "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+              }
+            ]
+          },
+          "maxCodeHeight": {
+            "name": "maxCodeHeight",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Altura em px até onde argumentos e resultado crescem antes de ganhar \"Mostrar tudo\". Padrão 220.",
+            "defaultValue": {
+              "value": "220"
+            },
+            "parent": {
+              "name": "ToolCallCardProps",
+              "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolCallCardProps",
+                "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToolCallCardProps",
+              "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolCallCardProps",
+                "fileName": "src/components/ToolCallCard/ToolCallCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "description": "Nome da ferramenta como o agente chamou, em mono. Ex.: `search_web`.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "summary": {
+          "name": "summary",
+          "description": "Resumo curto ao lado do nome; trunca com reticências.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "Estado da chamada.",
+          "type": {
+            "required": false,
+            "raw": "\"running\" | \"success\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "running",
+              "success",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"running\" | \"success\" | \"error\""
+            },
+            "defaultValue": {
+              "summary": "\"success\""
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Ícone no tile à esquerda. Padrão: chave de ferramenta.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "args": {
+          "name": "args",
+          "description": "Argumentos: objetos são impressos como JSON; strings JSON são interpretadas; o resto fica como texto.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "unknown"
+            }
+          }
+        },
+        "result": {
+          "name": "result",
+          "description": "O que a ferramenta devolveu, no mesmo formato de `args`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "unknown"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Mensagem de erro, mostrada no corpo quando `status=\"error\"`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "startedAt": {
+          "name": "startedAt",
+          "description": "Início em ms desde a época: o cronômetro ao vivo conta daqui.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "duration": {
+          "name": "duration",
+          "description": "Duração final em ms. Sem ela, vale o tempo medido enquanto rodava.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Começa expandido (não controlado).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Expandido controlado.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "openOnError": {
+          "name": "openOnError",
+          "description": "Abre sozinho quando a chamada falha (e fecha na próxima execução), salvo toque manual. Padrão `true`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "Botão de tentar de novo ao lado do erro.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "maxCodeHeight": {
+          "name": "maxCodeHeight",
+          "description": "Altura em px até onde argumentos e resultado crescem antes de ganhar \"Mostrar tudo\". Padrão 220.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "220"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

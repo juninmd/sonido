@@ -1,0 +1,21 @@
+{
+  "components": {
+    "mídia-compare": {
+      "id": "mídia-compare",
+      "name": "Compare",
+      "path": "./src/stories/Compare.stories.tsx",
+      "import": "import { Compare, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "mídia-compare--exemplo": {
+          "id": "mídia-compare--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

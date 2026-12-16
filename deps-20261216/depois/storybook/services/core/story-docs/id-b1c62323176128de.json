@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-radiogroup": {
+      "id": "formulários-radiogroup",
+      "name": "RadioGroup",
+      "path": "./src/stories/RadioGroup.stories.tsx",
+      "import": "import { LiveExample, RadioGroup } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-radiogroup--exemplo": {
+          "id": "formulários-radiogroup--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

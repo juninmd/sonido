@@ -1,0 +1,151 @@
+{
+  "components": {
+    "dados-duel": {
+      "id": "dados-duel",
+      "path": "./src/stories/Duel.stories.tsx",
+      "name": "Duel",
+      "description": "Placar de duelo (treta-aovivo / eleicoes-radar): VS, coroa que cai e balança no líder, anel dourado que brilha.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Duel",
+        "exportName": "Duel",
+        "filePath": "src/index.ts",
+        "props": {
+          "a": {
+            "name": "a",
+            "required": true,
+            "type": {
+              "name": "Duelist"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DuelProps",
+              "fileName": "src/components/Duel/Duel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DuelProps",
+                "fileName": "src/components/Duel/Duel.tsx"
+              }
+            ]
+          },
+          "b": {
+            "name": "b",
+            "required": true,
+            "type": {
+              "name": "Duelist"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DuelProps",
+              "fileName": "src/components/Duel/Duel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DuelProps",
+                "fileName": "src/components/Duel/Duel.tsx"
+              }
+            ]
+          },
+          "leadLabel": {
+            "name": "leadLabel",
+            "required": false,
+            "type": {
+              "name": "(margin: number) => string"
+            },
+            "description": "Texto do placar quando há líder.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DuelProps",
+              "fileName": "src/components/Duel/Duel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DuelProps",
+                "fileName": "src/components/Duel/Duel.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DuelProps",
+              "fileName": "src/components/Duel/Duel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DuelProps",
+                "fileName": "src/components/Duel/Duel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "a": {
+          "name": "a",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Duelist"
+          },
+          "table": {
+            "type": {
+              "summary": "Duelist"
+            }
+          }
+        },
+        "b": {
+          "name": "b",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Duelist"
+          },
+          "table": {
+            "type": {
+              "summary": "Duelist"
+            }
+          }
+        },
+        "leadLabel": {
+          "name": "leadLabel",
+          "description": "Texto do placar quando há líder.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(margin: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(margin: number) => string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

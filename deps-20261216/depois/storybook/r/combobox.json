@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox",
+  "type": "registry:block",
+  "title": "Combobox",
+  "description": "Campo com sugestões (padrão combobox ARIA 1.2): digite para filtrar, setas para navegar, Enter escolhe.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/combobox-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Combobox } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [uf, setUf] = useState(\"sp\");\n  const estados = [\n    { value: \"ba\", label: \"Bahia\", description: \"Salvador\" },\n    { value: \"mg\", label: \"Minas Gerais\", description: \"Belo Horizonte\" },\n    { value: \"pa\", label: \"Pará\", description: \"Belém\" },\n    { value: \"pr\", label: \"Paraná\", description: \"Curitiba\" },\n    { value: \"rj\", label: \"Rio de Janeiro\", description: \"Rio de Janeiro\" },\n    { value: \"sp\", label: \"São Paulo\", description: \"São Paulo\" },\n    { value: \"df\", label: \"Distrito Federal\", description: \"Brasília\", disabled: true },\n  ];\n  return (\n    <div style={{ maxWidth: 320, minHeight: 340 }}>\n      <Combobox label=\"Estado\" options={estados} value={uf} onChange={setUf} clearable hint=\"Digite para: aparecem Pará e Paraná.\" />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

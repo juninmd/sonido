@@ -1,0 +1,21 @@
+{
+  "components": {
+    "widgets-agendarail": {
+      "id": "widgets-agendarail",
+      "name": "AgendaRail",
+      "path": "./src/stories/AgendaRail.stories.tsx",
+      "import": "import { AgendaRail, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "widgets-agendarail--exemplo": {
+          "id": "widgets-agendarail--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

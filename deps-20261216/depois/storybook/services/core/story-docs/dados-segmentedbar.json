@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-segmentedbar": {
+      "id": "dados-segmentedbar",
+      "name": "SegmentedBar",
+      "path": "./src/stories/SegmentedBar.stories.tsx",
+      "import": "import { LiveExample, SegmentedBar } from '@juninmd/sonido';",
+      "stories": {
+        "dados-segmentedbar--exemplo": {
+          "id": "dados-segmentedbar--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

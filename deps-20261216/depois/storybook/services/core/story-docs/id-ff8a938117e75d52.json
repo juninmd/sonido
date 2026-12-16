@@ -1,0 +1,21 @@
+{
+  "components": {
+    "mídia-coverflow": {
+      "id": "mídia-coverflow",
+      "name": "CoverFlow",
+      "path": "./src/stories/CoverFlow.stories.tsx",
+      "import": "import { CoverFlow, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "mídia-coverflow--exemplo": {
+          "id": "mídia-coverflow--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

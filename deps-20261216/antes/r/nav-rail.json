@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nav-rail",
+  "type": "registry:block",
+  "title": "NavRail",
+  "description": "Menu lateral agrupado por intenção, com indicador em gradiente (nerd-watch).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/nav-rail-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { NavRail, Stack, Switch } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const [value, setValue] = useState(\"lib\");\n  const [compact, setCompact] = useState(false);\n  const G = [\n    {\n      title: \"Assistir\",\n      items: [\n        { key: \"home\", label: \"Início\", icon: <Icon name=\"home\" />, href: \"#inicio\" },\n        {\n          key: \"lib\",\n          label: \"Biblioteca\",\n          icon: <Icon name=\"grid\" />,\n          badge: 248,\n          href: \"#biblioteca\",\n        },\n        { key: \"fav\", label: \"Favoritos\", icon: <Icon name=\"heart\" />, href: \"#favoritos\" },\n      ],\n    },\n    {\n      title: \"Descobrir\",\n      collapsible: true,\n      items: [\n        { key: \"deals\", label: \"Ofertas\", icon: <Icon name=\"tag\" />, badge: 3 },\n        { key: \"stats\", label: \"Estatísticas\", icon: <Icon name=\"chart\" /> },\n      ],\n    },\n    {\n      title: \"Conta\",\n      items: [{ key: \"me\", label: \"Perfil\", icon: <Icon name=\"user\" /> }],\n    },\n  ];\n  return (\n    <Stack direction=\"row\" gap=\"lg\" align=\"start\">\n      <NavRail\n        groups={G}\n        value={value}\n        onChange={setValue}\n        compact={compact}\n        brand={compact ? \"S\" : \"Sonido\"}\n      />\n      <Switch checked={compact} onChange={setCompact} label=\"Compacto\" />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

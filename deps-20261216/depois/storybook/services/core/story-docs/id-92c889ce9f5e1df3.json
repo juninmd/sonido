@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-treeview": {
+      "id": "navegação-treeview",
+      "name": "TreeView",
+      "path": "./src/stories/TreeView.stories.tsx",
+      "import": "import { LiveExample, TreeView } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-treeview--exemplo": {
+          "id": "navegação-treeview--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

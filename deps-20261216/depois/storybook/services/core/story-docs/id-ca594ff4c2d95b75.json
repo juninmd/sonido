@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ações-progressbutton": {
+      "id": "ações-progressbutton",
+      "name": "ProgressButton",
+      "path": "./src/stories/ProgressButton.stories.tsx",
+      "import": "import { LiveExample, ProgressButton } from '@juninmd/sonido';",
+      "stories": {
+        "ações-progressbutton--exemplo": {
+          "id": "ações-progressbutton--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

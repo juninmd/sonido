@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-tour": {
+      "id": "feedback-tour",
+      "name": "Tour",
+      "path": "./src/stories/Tour.stories.tsx",
+      "import": "import { LiveExample, Tour } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-tour--exemplo": {
+          "id": "feedback-tour--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

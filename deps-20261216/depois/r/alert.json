@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:block",
+  "title": "Alert",
+  "description": "Mensagem em linha. `danger` usa `role=\"alert\"`; os demais, `role=\"status\"`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/alert-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Alert, Button, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [open, setOpen] = useState(true);\n  return (\n    <Stack>\n      {open && (\n        <Alert title=\"Atualização pronta\" tone=\"success\" onDismiss={() => setOpen(false)}>\n          Reinicie o app para aplicar.\n        </Alert>\n      )}\n      <Alert title=\"Nova versão disponível\" tone=\"info\">\n        Reinicie o app para atualizar para a 2.4.\n      </Alert>\n      <Alert tone=\"success\" title=\"Biblioteca sincronizada\" icon={<span aria-hidden>✓</span>} />\n      <Alert id=\"sincronia\" aria-label=\"Estado da sincronização\" tone=\"info\" title=\"Sincronizando\" />\n      <Alert tone=\"warning\" title=\"Pouco espaço em disco\">\n        Restam 2 GB na unidade D:.\n      </Alert>\n      <Alert\n        tone=\"danger\"\n        title=\"Não foi possível conectar à Steam\"\n        action={\n          <Button size=\"sm\" variant=\"secondary\">\n            Tentar de novo\n          </Button>\n        }\n      >\n        Verifique sua conexão.\n      </Alert>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

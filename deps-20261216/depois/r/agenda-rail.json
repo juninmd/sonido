@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agenda-rail",
+  "type": "registry:block",
+  "title": "AgendaRail",
+  "description": "Linha do dia do canto-widget: reuniões, tarefas com horário e janelas livres num trilho,",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/agenda-rail-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { AgendaRail, Slider, Stack, hhmm } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [now, setNow] = useState(615);\n  return (\n    <Stack>\n      <AgendaRail\n        now={now}\n        events={[\n          { id: \"1\", start: 540, end: 570, title: \"Daily\", where: \"Meet\" },\n          { id: \"2\", start: 600, end: 645, title: \"Review do Sonido\", where: \"Sala 2\" },\n          { id: \"g\", start: 645, end: 720, title: \"\", kind: \"free\" },\n          { id: \"3\", start: 720, end: 750, title: \"Escrever previews\", kind: \"task\" },\n          { id: \"4\", start: 840, end: 900, title: \"1:1 com o time\", clash: true },\n          { id: \"5\", start: 840, end: 870, title: \"Dentista\", clash: true },\n        ]}\n      />\n      <Slider\n        label=\"Hora (simulada)\"\n        value={now}\n        onChange={setNow}\n        min={480}\n        max={960}\n        step={5}\n        format={hhmm}\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

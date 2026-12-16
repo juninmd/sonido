@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "uptime-bar",
+  "type": "registry:block",
+  "title": "UptimeBar",
+  "description": "Histórico de disponibilidade de um serviço, um traço por dia, com o percentual do período.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/uptime-bar-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Stack, UptimeBar } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const days = Array.from({ length: 45 }, (_, i) => ({\n    label: \"Dia \" + (i + 1),\n    status: i === 12 ? \"down\" : i === 30 || i === 31 ? \"degraded\" : i < 3 ? \"nodata\" : \"ok\",\n  }));\n  return (\n    <Stack gap=\"lg\">\n      <UptimeBar label=\"Checkout\" days={days} />\n      <UptimeBar label=\"Pix\" days={days.map((d) => ({ ...d, status: \"ok\" }))} />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

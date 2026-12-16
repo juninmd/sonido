@@ -1,0 +1,263 @@
+{
+  "components": {
+    "temas-themeeditor": {
+      "id": "temas-themeeditor",
+      "path": "./src/stories/ThemeEditor.stories.tsx",
+      "name": "ThemeEditor",
+      "description": "Editor de tema ao vivo: parte de um dos 8 temas, troca as cores, o raio e a fonte de títulos,\nconfere o contraste AA de cada par e gera o CSS com os tokens `--sn-*`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ThemeEditor",
+        "exportName": "ThemeEditor",
+        "filePath": "src/index.ts",
+        "props": {
+          "defaultBase": {
+            "name": "defaultBase",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"dark\" | \"light\" | \"hueco-mundo\" | \"canto\" | \"canto-claro\" | \"dracula\" | \"glass\" | \"aurora\"",
+              "value": [
+                {
+                  "value": "\"dark\""
+                },
+                {
+                  "value": "\"light\""
+                },
+                {
+                  "value": "\"hueco-mundo\""
+                },
+                {
+                  "value": "\"canto\""
+                },
+                {
+                  "value": "\"canto-claro\""
+                },
+                {
+                  "value": "\"dracula\""
+                },
+                {
+                  "value": "\"glass\""
+                },
+                {
+                  "value": "\"aurora\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"dark\""
+            },
+            "parent": {
+              "name": "ThemeEditorProps",
+              "fileName": "src/components/ThemeEditor/ThemeEditor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeEditorProps",
+                "fileName": "src/components/ThemeEditor/ThemeEditor.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do tema no CSS gerado.",
+            "defaultValue": {
+              "value": "\"meu-tema\""
+            },
+            "parent": {
+              "name": "ThemeEditorProps",
+              "fileName": "src/components/ThemeEditor/ThemeEditor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeEditorProps",
+                "fileName": "src/components/ThemeEditor/ThemeEditor.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(state: ThemeEditorState, vars: Record<string, string>) => void"
+            },
+            "description": "Avisa a cada mudança com o estado e as variáveis.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThemeEditorProps",
+              "fileName": "src/components/ThemeEditor/ThemeEditor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeEditorProps",
+                "fileName": "src/components/ThemeEditor/ThemeEditor.tsx"
+              }
+            ]
+          },
+          "onApply": {
+            "name": "onApply",
+            "required": false,
+            "type": {
+              "name": "(vars: Record<string, string>, state: ThemeEditorState) => void"
+            },
+            "description": "Mostra o botão \"Aplicar na página\" e recebe as variáveis ao clicar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThemeEditorProps",
+              "fileName": "src/components/ThemeEditor/ThemeEditor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeEditorProps",
+                "fileName": "src/components/ThemeEditor/ThemeEditor.tsx"
+              }
+            ]
+          },
+          "renderPreview": {
+            "name": "renderPreview",
+            "required": false,
+            "type": {
+              "name": "(state: ThemeEditorState) => ReactNode"
+            },
+            "description": "Prévia própria (recebe o estado). Padrão: botões, card, campo e selos do Sonido.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThemeEditorProps",
+              "fileName": "src/components/ThemeEditor/ThemeEditor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeEditorProps",
+                "fileName": "src/components/ThemeEditor/ThemeEditor.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThemeEditorProps",
+              "fileName": "src/components/ThemeEditor/ThemeEditor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeEditorProps",
+                "fileName": "src/components/ThemeEditor/ThemeEditor.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "defaultBase": {
+          "name": "defaultBase",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"dark\" | \"light\" | \"hueco-mundo\" | \"canto\" | \"canto-claro\" | \"dracula\" | \"glass\" | \"aurora\"",
+            "name": "enum",
+            "value": [
+              "dark",
+              "light",
+              "hueco-mundo",
+              "canto",
+              "canto-claro",
+              "dracula",
+              "glass",
+              "aurora"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"dark\" | \"light\" | \"hueco-mundo\" | \"canto\" | \"canto-claro\" | \"dracula\" | \"glass\" | \"aurora\""
+            },
+            "defaultValue": {
+              "summary": "\"dark\""
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Nome do tema no CSS gerado.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"meu-tema\""
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Avisa a cada mudança com o estado e as variáveis.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(state: ThemeEditorState, vars: Record<string, string>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: ThemeEditorState, vars: Record<string, string>) => void"
+            }
+          }
+        },
+        "onApply": {
+          "name": "onApply",
+          "description": "Mostra o botão \"Aplicar na página\" e recebe as variáveis ao clicar.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(vars: Record<string, string>, state: ThemeEditorState) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(vars: Record<string, string>, state: ThemeEditorState) => void"
+            }
+          }
+        },
+        "renderPreview": {
+          "name": "renderPreview",
+          "description": "Prévia própria (recebe o estado). Padrão: botões, card, campo e selos do Sonido.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(state: ThemeEditorState) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: ThemeEditorState) => ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

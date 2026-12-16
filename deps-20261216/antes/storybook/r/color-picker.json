@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-picker",
+  "type": "registry:block",
+  "title": "ColorPicker",
+  "description": "Botão com amostra que abre o cartão de cor (`ColorPickerPanel`) num `Popover`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/color-picker-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { ColorPicker, ColorPickerPanel, Grid, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [color, setColor] = useState(\"#7c5cff\");\n  const presets = [\n    { value: \"#5b8cff\", label: \"Azul\" },\n    { value: \"#13b3a0\", label: \"Verde-água\" },\n    { value: \"#e8b000\", label: \"Âmbar\" },\n    { value: \"#a651f0\", label: \"Roxo\" },\n    { value: \"#e5484d\", label: \"Vermelho\" },\n  ];\n  return (\n    <Grid min=\"260px\">\n      <Stack gap=\"md\">\n        <ColorPicker\n          label=\"Cor do agente\"\n          value={color}\n          onValueChange={setColor}\n          alpha\n          presets={presets}\n        />\n        <Stack direction=\"row\" gap=\"md\" wrap={false}>\n          <span\n            aria-hidden\n            style={{\n              width: 40,\n              height: 40,\n              borderRadius: 12,\n              border: \"1px solid var(--sn-color-border)\",\n              backgroundColor: color,\n            }}\n          />\n          <Text numeric>{color.toUpperCase()}</Text>\n        </Stack>\n        <Text tone=\"dim\">Clique no botão para abrir o cartão com opacidade.</Text>\n      </Stack>\n      <ColorPickerPanel value={color} onValueChange={setColor} presets={presets} />\n    </Grid>\n  );\n}\n"
+    }
+  ]
+}

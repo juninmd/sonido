@@ -1,0 +1,157 @@
+{
+  "components": {
+    "dados-changesummary": {
+      "id": "dados-changesummary",
+      "path": "./src/stories/ChangeSummary.stories.tsx",
+      "name": "ChangeSummary",
+      "description": "Resumo do que mudou desde a última vez: uma métrica por linha, com a tendência em palavra e cor.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ChangeSummary",
+        "exportName": "ChangeSummary",
+        "filePath": "src/index.ts",
+        "props": {
+          "changes": {
+            "name": "changes",
+            "required": true,
+            "type": {
+              "name": "MetricChange[]",
+              "element": {
+                "name": "MetricChange"
+              }
+            },
+            "description": "Uma métrica por linha; até umas seis leem bem.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChangeSummaryProps",
+              "fileName": "src/components/ChangeSummary/ChangeSummary.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChangeSummaryProps",
+                "fileName": "src/components/ChangeSummary/ChangeSummary.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do cartão. Padrão: texto interno \"O que mudou\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChangeSummaryProps",
+              "fileName": "src/components/ChangeSummary/ChangeSummary.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChangeSummaryProps",
+                "fileName": "src/components/ChangeSummary/ChangeSummary.tsx"
+              }
+            ]
+          },
+          "period": {
+            "name": "period",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto pequeno à direita do título (ex.: o período).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChangeSummaryProps",
+              "fileName": "src/components/ChangeSummary/ChangeSummary.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChangeSummaryProps",
+                "fileName": "src/components/ChangeSummary/ChangeSummary.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ícone à esquerda do título.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChangeSummaryProps",
+              "fileName": "src/components/ChangeSummary/ChangeSummary.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChangeSummaryProps",
+                "fileName": "src/components/ChangeSummary/ChangeSummary.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "changes": {
+          "name": "changes",
+          "description": "Uma métrica por linha; até umas seis leem bem.",
+          "type": {
+            "required": true,
+            "raw": "MetricChange[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MetricChange"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "MetricChange[]"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Título do cartão. Padrão: texto interno \"O que mudou\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "period": {
+          "name": "period",
+          "description": "Texto pequeno à direita do título (ex.: o período).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Ícone à esquerda do título.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

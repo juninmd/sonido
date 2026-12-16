@@ -1,0 +1,21 @@
+{
+  "components": {
+    "layout-skiplink": {
+      "id": "layout-skiplink",
+      "name": "SkipLink",
+      "path": "./src/stories/SkipLink.stories.tsx",
+      "import": "import { LiveExample, SkipLink } from '@juninmd/sonido';",
+      "stories": {
+        "layout-skiplink--exemplo": {
+          "id": "layout-skiplink--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

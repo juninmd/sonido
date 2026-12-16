@@ -1,0 +1,21 @@
+{
+  "components": {
+    "widgets-testimonialwall": {
+      "id": "widgets-testimonialwall",
+      "name": "TestimonialWall",
+      "path": "./src/stories/TestimonialWall.stories.tsx",
+      "import": "import { LiveExample, TestimonialWall } from '@juninmd/sonido';",
+      "stories": {
+        "widgets-testimonialwall--exemplo": {
+          "id": "widgets-testimonialwall--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

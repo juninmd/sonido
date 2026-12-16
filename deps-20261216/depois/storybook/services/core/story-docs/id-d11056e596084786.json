@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-weekstrip": {
+      "id": "formulários-weekstrip",
+      "name": "WeekStrip",
+      "path": "./src/stories/WeekStrip.stories.tsx",
+      "import": "import { LiveExample, WeekStrip } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-weekstrip--exemplo": {
+          "id": "formulários-weekstrip--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

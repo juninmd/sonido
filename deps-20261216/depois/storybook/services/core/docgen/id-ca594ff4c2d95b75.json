@@ -1,0 +1,535 @@
+{
+  "components": {
+    "ações-progressbutton": {
+      "id": "ações-progressbutton",
+      "path": "./src/stories/ProgressButton.stories.tsx",
+      "name": "ProgressButton",
+      "description": "Botão que mostra o andamento dentro dele: baixar, exportar, enviar. Mantém o foco durante a ação.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProgressButton",
+        "exportName": "ProgressButton",
+        "filePath": "src/index.ts",
+        "props": {
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"idle\" | \"busy\" | \"done\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"idle\""
+                },
+                {
+                  "value": "\"busy\""
+                },
+                {
+                  "value": "\"done\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "Em que pé está a ação.",
+            "defaultValue": {
+              "value": "\"idle\""
+            },
+            "parent": {
+              "name": "ProgressButtonProps",
+              "fileName": "src/components/ProgressButton/ProgressButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressButtonProps",
+                "fileName": "src/components/ProgressButton/ProgressButton.tsx"
+              }
+            ]
+          },
+          "progress": {
+            "name": "progress",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Andamento de 0 a 100 enquanto `status=\"busy\"`.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "ProgressButtonProps",
+              "fileName": "src/components/ProgressButton/ProgressButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressButtonProps",
+                "fileName": "src/components/ProgressButton/ProgressButton.tsx"
+              }
+            ]
+          },
+          "busyLabel": {
+            "name": "busyLabel",
+            "required": false,
+            "type": {
+              "name": "(progress: number) => string"
+            },
+            "description": "Rótulo durante a ação; recebe o andamento arredondado.",
+            "defaultValue": {
+              "value": "(p) => `${p}%`"
+            },
+            "parent": {
+              "name": "ProgressButtonProps",
+              "fileName": "src/components/ProgressButton/ProgressButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressButtonProps",
+                "fileName": "src/components/ProgressButton/ProgressButton.tsx"
+              }
+            ]
+          },
+          "doneLabel": {
+            "name": "doneLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo ao terminar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressButtonProps",
+              "fileName": "src/components/ProgressButton/ProgressButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressButtonProps",
+                "fileName": "src/components/ProgressButton/ProgressButton.tsx"
+              }
+            ]
+          },
+          "errorLabel": {
+            "name": "errorLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo quando falha; o clique tenta de novo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressButtonProps",
+              "fileName": "src/components/ProgressButton/ProgressButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressButtonProps",
+                "fileName": "src/components/ProgressButton/ProgressButton.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\" | \"link\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"ghost\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"link\""
+                }
+              ]
+            },
+            "description": "Estilo visual. `primary` é o preenchimento sólido da marca; `secondary` é um preenchimento neutro; `ghost` e `link` só têm texto.",
+            "defaultValue": {
+              "value": "\"primary\""
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon\"",
+              "value": [
+                {
+                  "value": "\"xs\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"icon\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "press": {
+            "name": "press",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Sombra tátil que \"afunda\" no clique (pobre-lingo).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "iconStart": {
+            "name": "iconStart",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "iconEnd": {
+            "name": "iconEnd",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "target": {
+            "name": "target",
+            "required": false,
+            "type": {
+              "name": "HTMLAttributeAnchorTarget | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "rel": {
+            "name": "rel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "download": {
+            "name": "download",
+            "required": false,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "status": {
+          "name": "status",
+          "description": "Em que pé está a ação.",
+          "type": {
+            "required": false,
+            "raw": "\"idle\" | \"busy\" | \"done\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "idle",
+              "busy",
+              "done",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"idle\" | \"busy\" | \"done\" | \"error\""
+            },
+            "defaultValue": {
+              "summary": "\"idle\""
+            }
+          }
+        },
+        "progress": {
+          "name": "progress",
+          "description": "Andamento de 0 a 100 enquanto `status=\"busy\"`.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "busyLabel": {
+          "name": "busyLabel",
+          "description": "Rótulo durante a ação; recebe o andamento arredondado.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(progress: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(progress: number) => string"
+            },
+            "defaultValue": {
+              "summary": "p => `${ p }%`"
+            }
+          }
+        },
+        "doneLabel": {
+          "name": "doneLabel",
+          "description": "Rótulo ao terminar.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "errorLabel": {
+          "name": "errorLabel",
+          "description": "Rótulo quando falha; o clique tenta de novo.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Estilo visual. `primary` é o preenchimento sólido da marca; `secondary` é um preenchimento neutro; `ghost` e `link` só têm texto.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\" | \"link\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "ghost",
+              "danger",
+              "link"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\" | \"link\""
+            },
+            "defaultValue": {
+              "summary": "\"primary\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon\"",
+            "name": "enum",
+            "value": [
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "icon"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon\""
+            }
+          }
+        },
+        "press": {
+          "name": "press",
+          "description": "Sombra tátil que \"afunda\" no clique (pobre-lingo).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "iconStart": {
+          "name": "iconStart",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "iconEnd": {
+          "name": "iconEnd",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "HTMLAttributeAnchorTarget | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "HTMLAttributeAnchorTarget | undefined"
+            }
+          }
+        },
+        "rel": {
+          "name": "rel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "download": {
+          "name": "download",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

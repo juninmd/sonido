@@ -1,0 +1,169 @@
+{
+  "components": {
+    "layout-scrollarea": {
+      "id": "layout-scrollarea",
+      "path": "./src/stories/ScrollArea.stories.tsx",
+      "name": "ScrollArea",
+      "description": "Área com rolagem nativa e barra fina de vidro que aparece no hover, no foco e enquanto rola.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ScrollArea",
+        "exportName": "ScrollArea",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome da região para leitor de tela. Obrigatório: a área recebe foco de teclado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/ScrollArea/ScrollArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScrollAreaProps",
+                "fileName": "src/components/ScrollArea/ScrollArea.tsx"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Altura máxima (número em px ou qualquer valor CSS).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/ScrollArea/ScrollArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScrollAreaProps",
+                "fileName": "src/components/ScrollArea/ScrollArea.tsx"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\" | \"both\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"both\""
+                }
+              ]
+            },
+            "description": "Direção da rolagem.",
+            "defaultValue": {
+              "value": "\"vertical\""
+            },
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/ScrollArea/ScrollArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScrollAreaProps",
+                "fileName": "src/components/ScrollArea/ScrollArea.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ScrollArea/ScrollArea.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Nome da região para leitor de tela. Obrigatório: a área recebe foco de teclado.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "Altura máxima (número em px ou qualquer valor CSS).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "Direção da rolagem.",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\" | \"both\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal",
+              "both"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\" | \"both\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLDivElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLDivElement> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

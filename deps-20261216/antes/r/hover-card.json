@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hover-card",
+  "type": "registry:block",
+  "title": "HoverCard",
+  "description": "Cartão de pré-visualização: `HoverCard.Trigger` e `HoverCard.Content`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/hover-card-demo.tsx",
+      "type": "registry:component",
+      "content": "import { HoverCard, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack gap=\"md\">\n      <Text size=\"sm\">\n        Veja o perfil de{\" \"}\n        <HoverCard openDelay={400} closeDelay={200}>\n          <HoverCard.Trigger>\n            <a href=\"#perfil\">@ana.souza</a>\n          </HoverCard.Trigger>\n          <HoverCard.Content align=\"start\">\n            <Stack gap=\"xs\">\n              <Text weight=\"strong\">Ana Souza</Text>\n              <Text tone=\"dim\" size=\"xs\">\n                Designer de produto. Entrou em 2021.\n              </Text>\n            </Stack>\n          </HoverCard.Content>\n        </HoverCard>{\" \"}\n        na equipe.\n      </Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

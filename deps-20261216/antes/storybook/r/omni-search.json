@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "omni-search",
+  "type": "registry:block",
+  "title": "OmniSearch",
+  "description": "Busca principal: filtros viram chips removíveis, Backspace no vazio desfaz o último, \"/\" foca e há sugestões rápidas.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/omni-search-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { OmniSearch } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const words = { ps2: \"plataforma\", switch: \"plataforma\", zerado: \"status\", steam: \"loja\" };\n  const [text, setText] = useState(\"\");\n  const [chips, setChips] = useState([{ key: \"ps2\", label: \"PS2\", kind: \"plataforma\", color: \"var(--sn-color-info)\" }]);\n  const absorb = (value) => {\n    const parts = value.split(\" \");\n    const done = parts.slice(0, -1).filter((w) => words[w.toLowerCase()]);\n    if (done.length) {\n      setChips((c) => [...c, ...done.map((w) => ({ key: w.toLowerCase(), label: w, kind: words[w.toLowerCase()] }))]);\n    }\n    setText(parts.filter((w, i) => i === parts.length - 1 || !words[w.toLowerCase()]).join(\" \"));\n  };\n  return (\n    <div style={{ maxWidth: 560 }}>\n      <OmniSearch\n        label=\"Buscar e filtrar jogos\"\n        placeholder={chips.length ? \"Refinar…\" : \"Busque ou filtre: “ps2 zerado”…\"}\n        hint=\"Plataforma, status ou loja viram filtros ao apertar espaço. Backspace no campo vazio desfaz o último.\"\n        value={text}\n        onChange={absorb}\n        chips={chips}\n        onRemoveChip={(chip, { retype }) => {\n          setChips((c) => c.filter((x) => x.key !== chip.key));\n          if (retype) setText(chip.label);\n        }}\n        onClear={() => {\n          setChips([]);\n          setText(\"\");\n        }}\n        suggestionsTitle=\"Filtros rápidos · digite e aperte espaço\"\n        suggestions={Object.keys(words).filter((w) => !chips.some((c) => c.key === w))}\n        onPickSuggestion={(w) => absorb(`${text} ${w} `.trimStart())}\n      />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

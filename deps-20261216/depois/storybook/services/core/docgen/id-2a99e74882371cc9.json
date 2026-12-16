@@ -1,0 +1,259 @@
+{
+  "components": {
+    "navegação-menu": {
+      "id": "navegação-menu",
+      "path": "./src/stories/Menu.stories.tsx",
+      "name": "Menu",
+      "description": "Menu suspenso (padrão WAI-ARIA menu button): setas, Home/End, Esc e clique fora fecham.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Menu",
+        "exportName": "Menu",
+        "filePath": "src/index.ts",
+        "props": {
+          "trigger": {
+            "name": "trigger",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Conteúdo do botão gatilho.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "triggerLabel": {
+            "name": "triggerLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo acessível do gatilho, se ele for só ícone.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "MenuItem[]",
+              "element": {
+                "name": "MenuItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"start\""
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"outline\" | \"ghost\"",
+              "value": [
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"ghost\""
+                }
+              ]
+            },
+            "description": "`ghost`: gatilho sem moldura nem fundo, para barras de ferramentas ao lado de botões ghost. Padrão: `outline`.",
+            "defaultValue": {
+              "value": "\"outline\""
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "trigger": {
+          "name": "trigger",
+          "description": "Conteúdo do botão gatilho.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "triggerLabel": {
+          "name": "triggerLabel",
+          "description": "Rótulo acessível do gatilho, se ele for só ícone.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "MenuItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MenuItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "MenuItem[]"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "\"start\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`ghost`: gatilho sem moldura nem fundo, para barras de ferramentas ao lado de botões ghost. Padrão: `outline`.",
+          "type": {
+            "required": false,
+            "raw": "\"outline\" | \"ghost\"",
+            "name": "enum",
+            "value": [
+              "outline",
+              "ghost"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"outline\" | \"ghost\""
+            },
+            "defaultValue": {
+              "summary": "\"outline\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

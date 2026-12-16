@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-stack",
+  "type": "registry:block",
+  "title": "CardStack",
+  "description": "Pilha de cartões: arraste para a direita para salvar, para a esquerda para pular.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/card-stack-demo.tsx",
+      "type": "registry:component",
+      "content": "import { CardStack, Text, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst albuns = [\n  { tipo: \"Álbum · 2026\", nome: \"Vidro e Maré\", info: \"Indie, 11 faixas · 42 min\", tone: \"violet\" },\n  { tipo: \"EP · 2025\", nome: \"Coral Elétrico\", info: \"Synthpop, 5 faixas · 19 min\", tone: \"accent\" },\n  { tipo: \"Ao vivo · 2024\", nome: \"Sereno no Cais\", info: \"MPB, 14 faixas · 61 min\", tone: \"aqua\" },\n  { tipo: \"Álbum · 2023\", nome: \"Ouro Velho\", info: \"Jazz, 9 faixas · 48 min\", tone: \"gold\" },\n];\n\nexport default function Demo() {\n  return (\n    <CardStack\n      label=\"Sugestões de álbuns\"\n      items={albuns}\n      getKey={(a) => a.nome}\n      getLabel={(a) => a.nome}\n      getTone={(a) => a.tone}\n      renderItem={(a) => (\n        <>\n          <Text size=\"xs\" tone=\"dim\">{a.tipo}</Text>\n          <Text as=\"h3\" size=\"lg\" weight=\"strong\">{a.nome}</Text>\n          <Text size=\"xs\" tone=\"dim\">{a.info}</Text>\n        </>\n      )}\n    />\n  );\n}\n"
+    }
+  ]
+}

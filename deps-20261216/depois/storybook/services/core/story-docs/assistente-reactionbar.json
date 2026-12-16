@@ -1,0 +1,21 @@
+{
+  "components": {
+    "assistente-reactionbar": {
+      "id": "assistente-reactionbar",
+      "name": "ReactionBar",
+      "path": "./src/stories/ReactionBar.stories.tsx",
+      "import": "import { LiveExample, ReactionBar } from '@juninmd/sonido';",
+      "stories": {
+        "assistente-reactionbar--exemplo": {
+          "id": "assistente-reactionbar--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

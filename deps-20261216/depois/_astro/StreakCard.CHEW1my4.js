@@ -1,0 +1,1 @@
+import{t as e}from"./StreakCard.CAaJ7Pfe.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(`div`,{style:{maxWidth:360},children:(0,n.jsx)(e,{title:`Caixa fechado no prazo`,streak:12,days:[`seg`,`ter`,`qua`,`qui`,`sex`,`sáb`,`dom`].map((e,t)=>({label:e,done:t<5}))})})}export{r as default};

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-filterchips": {
+      "id": "formulários-filterchips",
+      "name": "FilterChips",
+      "path": "./src/stories/FilterChips.stories.tsx",
+      "import": "import { FilterChips, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-filterchips--exemplo": {
+          "id": "formulários-filterchips--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

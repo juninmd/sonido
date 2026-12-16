@@ -1,0 +1,21 @@
+{
+  "components": {
+    "exibição-kbd": {
+      "id": "exibição-kbd",
+      "name": "Kbd",
+      "path": "./src/stories/Kbd.stories.tsx",
+      "import": "import { Kbd, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "exibição-kbd--exemplo": {
+          "id": "exibição-kbd--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

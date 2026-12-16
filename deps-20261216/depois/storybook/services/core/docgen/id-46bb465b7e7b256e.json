@@ -1,0 +1,190 @@
+{
+  "components": {
+    "ações-sortablelist": {
+      "id": "ações-sortablelist",
+      "path": "./src/stories/SortableList.stories.tsx",
+      "name": "SortableList",
+      "description": "Lista com ordem ajustável (fila do ytm-desktop): arraste uma linha ou use os botões de subir e\ndescer, que também funcionam no teclado. O array é controlado pelo app.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SortableList",
+        "exportName": "SortableList",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SortableListProps",
+              "fileName": "src/components/SortableList/SortableList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SortableListProps",
+                "fileName": "src/components/SortableList/SortableList.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "SortableItem[]",
+              "element": {
+                "name": "SortableItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SortableListProps",
+              "fileName": "src/components/SortableList/SortableList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SortableListProps",
+                "fileName": "src/components/SortableList/SortableList.tsx"
+              }
+            ]
+          },
+          "onReorder": {
+            "name": "onReorder",
+            "required": true,
+            "type": {
+              "name": "(from: number, to: number) => void"
+            },
+            "description": "Recebe as posições de origem e destino.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SortableListProps",
+              "fileName": "src/components/SortableList/SortableList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SortableListProps",
+                "fileName": "src/components/SortableList/SortableList.tsx"
+              }
+            ]
+          },
+          "onRemove": {
+            "name": "onRemove",
+            "required": false,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SortableListProps",
+              "fileName": "src/components/SortableList/SortableList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SortableListProps",
+                "fileName": "src/components/SortableList/SortableList.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SortableListProps",
+              "fileName": "src/components/SortableList/SortableList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SortableListProps",
+                "fileName": "src/components/SortableList/SortableList.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "SortableItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SortableItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SortableItem[]"
+            }
+          }
+        },
+        "onReorder": {
+          "name": "onReorder",
+          "description": "Recebe as posições de origem e destino.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(from: number, to: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(from: number, to: number) => void"
+            }
+          }
+        },
+        "onRemove": {
+          "name": "onRemove",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

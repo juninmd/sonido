@@ -1,0 +1,186 @@
+{
+  "components": {
+    "formulários-pinpad": {
+      "id": "formulários-pinpad",
+      "path": "./src/stories/PinPad.stories.tsx",
+      "name": "PinPad",
+      "description": "Teclado numérico na tela para PIN em caixa, quiosque e ponto. Também aceita o teclado físico.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PinPad",
+        "exportName": "PinPad",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do código, ex.: \"PIN do caixa\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "PinPadProps",
+              "fileName": "src/components/PinPad/PinPad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PinPadProps",
+                "fileName": "src/components/PinPad/PinPad.tsx"
+              }
+            ]
+          },
+          "length": {
+            "name": "length",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Quantos dígitos.",
+            "defaultValue": {
+              "value": "4"
+            },
+            "parent": {
+              "name": "PinPadProps",
+              "fileName": "src/components/PinPad/PinPad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PinPadProps",
+                "fileName": "src/components/PinPad/PinPad.tsx"
+              }
+            ]
+          },
+          "onComplete": {
+            "name": "onComplete",
+            "required": true,
+            "type": {
+              "name": "(pin: string) => void"
+            },
+            "description": "Chamado ao completar. O campo é limpo em seguida.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PinPadProps",
+              "fileName": "src/components/PinPad/PinPad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PinPadProps",
+                "fileName": "src/components/PinPad/PinPad.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Mensagem de erro, ex.: \"PIN incorreto\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "PinPadProps",
+              "fileName": "src/components/PinPad/PinPad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PinPadProps",
+                "fileName": "src/components/PinPad/PinPad.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PinPadProps",
+              "fileName": "src/components/PinPad/PinPad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PinPadProps",
+                "fileName": "src/components/PinPad/PinPad.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Nome do código, ex.: \"PIN do caixa\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "length": {
+          "name": "length",
+          "description": "Quantos dígitos.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "4"
+            }
+          }
+        },
+        "onComplete": {
+          "name": "onComplete",
+          "description": "Chamado ao completar. O campo é limpo em seguida.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(pin: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(pin: string) => void"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Mensagem de erro, ex.: \"PIN incorreto\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lens",
+  "type": "registry:block",
+  "title": "Lens",
+  "description": "Lupa arrastável com aro de vidro, para gráficos densos e mapas. Setas movem, Shift acelera, + e − mudam o zoom.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/lens-demo.tsx",
+      "type": "registry:component",
+      "content": "import { BarChart, Lens, Stack, Surface, Text, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst horas = [30, 42, 38, 55, 61, 48, 72, 88, 100, 80, 58, 40];\n\nexport default function Demo() {\n  return (\n    <Surface padding=\"none\" style={{ maxWidth: 520 }}>\n      <Lens zoom={2} initial={{ x: 330, y: 100 }}>\n        <Stack gap=\"sm\" style={{ padding: \"var(--sn-space-4)\" }}>\n          <Text weight=\"strong\">Ouvintes por hora</Text>\n          <Text size=\"xs\" tone=\"dim\">Pico às 21h, com 4,8 mil sessões simultâneas.</Text>\n          <BarChart label=\"Ouvintes por hora\" data={horas.map((v, i) => ({ label: `${12 + i}h`, value: v }))} height={120} />\n        </Stack>\n      </Lens>\n    </Surface>\n  );\n}\n"
+    }
+  ]
+}

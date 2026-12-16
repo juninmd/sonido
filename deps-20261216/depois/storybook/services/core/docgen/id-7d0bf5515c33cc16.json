@@ -1,0 +1,150 @@
+{
+  "components": {
+    "navegação-contextmenu": {
+      "id": "navegação-contextmenu",
+      "path": "./src/stories/ContextMenu.stories.tsx",
+      "name": "ContextMenu",
+      "description": "Menu de contexto acessível: mesmas peças do DropdownMenu, Esc e Tab fecham e devolvem o foco ao elemento anterior.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ContextMenu",
+        "exportName": "ContextMenu",
+        "filePath": "src/index.ts",
+        "props": {
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Aberto (controlado).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/ContextMenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContextMenuProps",
+                "fileName": "src/components/ContextMenu/ContextMenu.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Aberto ao montar (não controlado).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/ContextMenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContextMenuProps",
+                "fileName": "src/components/ContextMenu/ContextMenu.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/ContextMenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContextMenuProps",
+                "fileName": "src/components/ContextMenu/ContextMenu.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/ContextMenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContextMenuProps",
+                "fileName": "src/components/ContextMenu/ContextMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "open": {
+          "name": "open",
+          "description": "Aberto (controlado).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Aberto ao montar (não controlado).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

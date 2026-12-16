@@ -1,0 +1,342 @@
+{
+  "components": {
+    "widgets-pixcard": {
+      "id": "widgets-pixcard",
+      "path": "./src/stories/PixCard.stories.tsx",
+      "name": "PixCard",
+      "description": "Card de cobrança Pix: valor, recebedor e o \"copia e cola\" (BR Code com CRC) com botão de copiar.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PixCard",
+        "exportName": "PixCard",
+        "filePath": "src/index.ts",
+        "props": {
+          "pixKey": {
+            "name": "pixKey",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Chave Pix (e-mail, telefone, CPF/CNPJ ou aleatória). `key` é reservado pelo React.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PixCardProps",
+              "fileName": "src/components/PixCard/PixCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PixCardProps",
+                "fileName": "src/components/PixCard/PixCard.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do card. Padrão: \"Pague com Pix\" no idioma do provider.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PixCardProps",
+              "fileName": "src/components/PixCard/PixCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PixCardProps",
+                "fileName": "src/components/PixCard/PixCard.tsx"
+              }
+            ]
+          },
+          "qr": {
+            "name": "qr",
+            "required": false,
+            "type": {
+              "name": "(payload: string) => ReactNode"
+            },
+            "description": "Slot para o QR code: passe uma imagem ou SVG gerado a partir de `payload`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PixCardProps",
+              "fileName": "src/components/PixCard/PixCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PixCardProps",
+                "fileName": "src/components/PixCard/PixCard.tsx"
+              }
+            ]
+          },
+          "onCopy": {
+            "name": "onCopy",
+            "required": false,
+            "type": {
+              "name": "(payload: string) => void"
+            },
+            "description": "Chamado depois de copiar o código.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PixCardProps",
+              "fileName": "src/components/PixCard/PixCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PixCardProps",
+                "fileName": "src/components/PixCard/PixCard.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PixCardProps",
+              "fileName": "src/components/PixCard/PixCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PixCardProps",
+                "fileName": "src/components/PixCard/PixCard.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do recebedor (até 25 caracteres, sem acento).",
+            "defaultValue": null,
+            "parent": {
+              "name": "PixPayloadOptions",
+              "fileName": "src/utils/pix.ts"
+            },
+            "declarations": [
+              {
+                "name": "PixPayloadOptions",
+                "fileName": "src/utils/pix.ts"
+              }
+            ]
+          },
+          "city": {
+            "name": "city",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Cidade do recebedor (até 15 caracteres, sem acento).",
+            "defaultValue": null,
+            "parent": {
+              "name": "PixPayloadOptions",
+              "fileName": "src/utils/pix.ts"
+            },
+            "declarations": [
+              {
+                "name": "PixPayloadOptions",
+                "fileName": "src/utils/pix.ts"
+              }
+            ]
+          },
+          "amount": {
+            "name": "amount",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Valor em reais. Omitido, quem paga digita.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PixPayloadOptions",
+              "fileName": "src/utils/pix.ts"
+            },
+            "declarations": [
+              {
+                "name": "PixPayloadOptions",
+                "fileName": "src/utils/pix.ts"
+              }
+            ]
+          },
+          "txid": {
+            "name": "txid",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identificador da transação (até 25, só letras e números). Padrão \"***\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "PixPayloadOptions",
+              "fileName": "src/utils/pix.ts"
+            },
+            "declarations": [
+              {
+                "name": "PixPayloadOptions",
+                "fileName": "src/utils/pix.ts"
+              }
+            ]
+          },
+          "message": {
+            "name": "message",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Mensagem para quem recebe.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PixPayloadOptions",
+              "fileName": "src/utils/pix.ts"
+            },
+            "declarations": [
+              {
+                "name": "PixPayloadOptions",
+                "fileName": "src/utils/pix.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "pixKey": {
+          "name": "pixKey",
+          "description": "Chave Pix (e-mail, telefone, CPF/CNPJ ou aleatória). `key` é reservado pelo React.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Título do card. Padrão: \"Pague com Pix\" no idioma do provider.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "qr": {
+          "name": "qr",
+          "description": "Slot para o QR code: passe uma imagem ou SVG gerado a partir de `payload`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(payload: string) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(payload: string) => ReactNode"
+            }
+          }
+        },
+        "onCopy": {
+          "name": "onCopy",
+          "description": "Chamado depois de copiar o código.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(payload: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(payload: string) => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Nome do recebedor (até 25 caracteres, sem acento).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "city": {
+          "name": "city",
+          "description": "Cidade do recebedor (até 15 caracteres, sem acento).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "amount": {
+          "name": "amount",
+          "description": "Valor em reais. Omitido, quem paga digita.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "txid": {
+          "name": "txid",
+          "description": "Identificador da transação (até 25, só letras e números). Padrão \"***\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "Mensagem para quem recebe.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

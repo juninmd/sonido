@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ações-confirmbutton": {
+      "id": "ações-confirmbutton",
+      "name": "ConfirmButton",
+      "path": "./src/stories/ConfirmButton.stories.tsx",
+      "import": "import { ConfirmButton, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "ações-confirmbutton--exemplo": {
+          "id": "ações-confirmbutton--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

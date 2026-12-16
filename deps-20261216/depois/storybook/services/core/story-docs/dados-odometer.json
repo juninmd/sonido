@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-odometer": {
+      "id": "dados-odometer",
+      "name": "Odometer",
+      "path": "./src/stories/Odometer.stories.tsx",
+      "import": "import { LiveExample, Odometer } from '@juninmd/sonido';",
+      "stories": {
+        "dados-odometer--exemplo": {
+          "id": "dados-odometer--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-sitefooter": {
+      "id": "navegação-sitefooter",
+      "name": "SiteFooter",
+      "path": "./src/stories/SiteFooter.stories.tsx",
+      "import": "import { LiveExample, SiteFooter } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-sitefooter--exemplo": {
+          "id": "navegação-sitefooter--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

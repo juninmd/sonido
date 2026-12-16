@@ -1,0 +1,154 @@
+{
+  "components": {
+    "movimento-cursortrail": {
+      "id": "movimento-cursortrail",
+      "path": "./src/stories/CursorTrail.stories.tsx",
+      "name": "CursorTrail",
+      "description": "Efeito decorativo que acompanha o mouse dentro do pai posicionado. Não esconde o cursor do sistema,\nnão aparece no toque nem com movimento reduzido.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CursorTrail",
+        "exportName": "CursorTrail",
+        "filePath": "src/index.ts",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"comet\" | \"sparks\" | \"ring\"",
+              "value": [
+                {
+                  "value": "\"comet\""
+                },
+                {
+                  "value": "\"sparks\""
+                },
+                {
+                  "value": "\"ring\""
+                }
+              ]
+            },
+            "description": "`comet` é um rastro contínuo, `sparks` solta faíscas, `ring` é um anel que persegue o ponteiro.",
+            "defaultValue": {
+              "value": "\"comet\""
+            },
+            "parent": {
+              "name": "CursorTrailProps",
+              "fileName": "src/components/CursorTrail/CursorTrail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CursorTrailProps",
+                "fileName": "src/components/CursorTrail/CursorTrail.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"violet\""
+                },
+                {
+                  "value": "\"aqua\""
+                },
+                {
+                  "value": "\"gold\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"accent\""
+            },
+            "parent": {
+              "name": "CursorTrailProps",
+              "fileName": "src/components/CursorTrail/CursorTrail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CursorTrailProps",
+                "fileName": "src/components/CursorTrail/CursorTrail.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "`comet` é um rastro contínuo, `sparks` solta faíscas, `ring` é um anel que persegue o ponteiro.",
+          "type": {
+            "required": false,
+            "raw": "\"comet\" | \"sparks\" | \"ring\"",
+            "name": "enum",
+            "value": [
+              "comet",
+              "sparks",
+              "ring"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"comet\" | \"sparks\" | \"ring\""
+            },
+            "defaultValue": {
+              "summary": "\"comet\""
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "accent",
+              "violet",
+              "aqua",
+              "gold",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            },
+            "defaultValue": {
+              "summary": "\"accent\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

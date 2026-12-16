@@ -1,0 +1,1 @@
+import{n as e,t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r({className:t,...r}){return(0,n.jsx)(`kbd`,{"data-slot":`kbd`,className:e(`sn-kbd`,t),...r})}export{r as t};

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "temas-themegenerator": {
+      "id": "temas-themegenerator",
+      "name": "ThemeGenerator",
+      "path": "./src/stories/ThemeGenerator.stories.tsx",
+      "import": "import { LiveExample, ThemeGenerator } from '@juninmd/sonido';",
+      "stories": {
+        "temas-themegenerator--exemplo": {
+          "id": "temas-themegenerator--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-artwork": {
+      "id": "superfícies-artwork",
+      "name": "Artwork",
+      "path": "./src/stories/Artwork.stories.tsx",
+      "import": "import { Artwork, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-artwork--exemplo": {
+          "id": "superfícies-artwork--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

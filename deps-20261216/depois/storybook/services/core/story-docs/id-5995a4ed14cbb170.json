@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-shaderbackground": {
+      "id": "superfícies-shaderbackground",
+      "name": "ShaderBackground",
+      "path": "./src/stories/ShaderBackground.stories.tsx",
+      "import": "import { LiveExample, ShaderBackground } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-shaderbackground--exemplo": {
+          "id": "superfícies-shaderbackground--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-reveal",
+  "type": "registry:block",
+  "title": "BrandReveal",
+  "description": "Abertura de marca: uma bolha de vidro incha, vira ladrilho e revela a marca.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/brand-reveal-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { BrandReveal, Button, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [vez, setVez] = useState(0);\n  return (\n    <Stack align=\"center\">\n      <BrandReveal label=\"Sonido\" mark=\"S\" playKey={vez} />\n      <Button size=\"sm\" onClick={() => setVez((v) => v + 1)}>Tocar de novo</Button>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

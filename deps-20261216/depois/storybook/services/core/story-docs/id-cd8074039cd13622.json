@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-calendar": {
+      "id": "formulários-calendar",
+      "name": "Calendar",
+      "path": "./src/stories/Calendar.stories.tsx",
+      "import": "import { Calendar, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-calendar--exemplo": {
+          "id": "formulários-calendar--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

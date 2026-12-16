@@ -1,0 +1,282 @@
+{
+  "components": {
+    "dados-stattile": {
+      "id": "dados-stattile",
+      "path": "./src/stories/StatTile.stories.tsx",
+      "name": "StatTile",
+      "description": "Bloco de número compacto (StatTile do mika): rótulo espaçado, valor que sobe ao mudar, tom e clique opcional.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StatTile",
+        "exportName": "StatTile",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatTileProps",
+              "fileName": "src/components/StatTile/StatTile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatTileProps",
+                "fileName": "src/components/StatTile/StatTile.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatTileProps",
+              "fileName": "src/components/StatTile/StatTile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatTileProps",
+                "fileName": "src/components/StatTile/StatTile.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatTileProps",
+              "fileName": "src/components/StatTile/StatTile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatTileProps",
+                "fileName": "src/components/StatTile/StatTile.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatTileProps",
+              "fileName": "src/components/StatTile/StatTile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatTileProps",
+                "fileName": "src/components/StatTile/StatTile.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"neutral\" | \"accent\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+              "value": [
+                {
+                  "value": "\"neutral\""
+                },
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"neutral\""
+            },
+            "parent": {
+              "name": "StatTileProps",
+              "fileName": "src/components/StatTile/StatTile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatTileProps",
+                "fileName": "src/components/StatTile/StatTile.tsx"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatTileProps",
+              "fileName": "src/components/StatTile/StatTile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatTileProps",
+                "fileName": "src/components/StatTile/StatTile.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatTileProps",
+              "fileName": "src/components/StatTile/StatTile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatTileProps",
+                "fileName": "src/components/StatTile/StatTile.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"neutral\" | \"accent\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+            "name": "enum",
+            "value": [
+              "neutral",
+              "accent",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"neutral\" | \"accent\" | \"success\" | \"warning\" | \"danger\" | \"info\""
+            },
+            "defaultValue": {
+              "summary": "\"neutral\""
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+import{n as e,t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r({cols:t=`auto`,minItem:r=260,children:i,className:a,...o}){return(0,n.jsx)(`div`,{"data-slot":`bento`,...o,className:e(`sn-bento`,a),"data-cols":t,style:{"--sn-bento-min":`${r}px`},children:i})}export{r as t};

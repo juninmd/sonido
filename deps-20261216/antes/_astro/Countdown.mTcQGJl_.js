@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime.BLXQ4ufn.js";import{t}from"./react.CV8pkG9t.js";import{t as n}from"./Countdown.Bbmaw4mb.js";import{t as r}from"./jsx-runtime.JXLYCgal.js";var i=e(t(),1),a=r();function o(){let[e]=(0,i.useState)(()=>Date.now()+1728e5+108e5);return(0,a.jsx)(n,{label:`Oferta termina em`,to:e})}export{o as default};

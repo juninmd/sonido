@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meter-card",
+  "type": "registry:block",
+  "title": "MeterCard",
+  "description": "Cartão de consumo/cota (ai-session-monitor): anel, barras por janela, selo de renovação e alerta pulsante.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/meter-card-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Grid, MeterCard, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const logo = (t) => <Text size=\"xs\" weight=\"strong\">{t}</Text>;\n  return (\n    <Grid min=\"240px\" gap=\"md\">\n      <MeterCard\n        index={0}\n        title=\"Claude\"\n        logo={logo(\"C\")}\n        pct={42}\n        rows={[\n          { key: \"5h\", label: \"Sessão (5h)\", pct: 42, renew: \"renova em 3h\" },\n          { key: \"w\", label: \"Semana\", pct: 28, renew: \"seg\" },\n        ]}\n        note=\"Tudo tranquilo\"\n      />\n      <MeterCard\n        index={1}\n        title=\"Codex\"\n        logo={logo(\"X\")}\n        pct={81}\n        rows={[\n          {\n            key: \"5h\",\n            label: \"Sessão (5h)\",\n            pct: 81,\n            renew: \"renova em 40 min\",\n            soon: true,\n          },\n          { key: \"w\", label: \"Semana\", pct: 55 },\n        ]}\n        note=\"Perto do limite\"\n      />\n      <MeterCard\n        index={2}\n        title=\"Gemini\"\n        logo={logo(\"G\")}\n        pct={96}\n        rows={[\n          {\n            key: \"d\",\n            label: \"Diário\",\n            pct: 96,\n            renew: \"renova em 12 min\",\n            soon: true,\n            detail: \"48 de 50 pedidos\",\n          },\n        ]}\n        note=\"Limite quase esgotado\"\n      />\n    </Grid>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "components": {
+    "formulários-filterchips": {
+      "id": "formulários-filterchips",
+      "path": "./src/stories/FilterChips.stories.tsx",
+      "name": "FilterChips",
+      "description": "Grupo de filtros com `aria-pressed`. No modo simples, clicar no ativo desliga o filtro;\nno modo `multiple`, cada chip liga/desliga sozinho e \"todos\" limpa a seleção.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FilterChips",
+        "exportName": "FilterChips",
+        "filePath": "src/index.ts",
+        "props": {
+          "chips": {
+            "name": "chips",
+            "required": true,
+            "type": {
+              "name": "Chip<K>[]",
+              "element": {
+                "name": "Chip<K>"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "src/components/FilterChips/FilterChips.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "src/components/FilterChips/FilterChips.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo acessível do grupo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "src/components/FilterChips/FilterChips.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "src/components/FilterChips/FilterChips.tsx"
+              }
+            ]
+          },
+          "allLabel": {
+            "name": "allLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto do chip \"todos\". Omitido = sem chip \"todos\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "src/components/FilterChips/FilterChips.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "src/components/FilterChips/FilterChips.tsx"
+              }
+            ]
+          },
+          "allCount": {
+            "name": "allCount",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "src/components/FilterChips/FilterChips.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "src/components/FilterChips/FilterChips.tsx"
+              }
+            ]
+          },
+          "check": {
+            "name": "check",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra um check nos chips ligados: o estado não depende só da cor.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "src/components/FilterChips/FilterChips.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "src/components/FilterChips/FilterChips.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "src/components/FilterChips/FilterChips.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "src/components/FilterChips/FilterChips.tsx"
+              }
+            ]
+          },
+          "multiple": {
+            "name": "multiple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilterChipsProps",
+              "fileName": "src/components/FilterChips/FilterChips.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/FilterChips/FilterChips.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "Chave ativa; `null` = todos.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilterChipsProps",
+              "fileName": "src/components/FilterChips/FilterChips.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/FilterChips/FilterChips.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "((value: K | null) => void) | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilterChipsProps",
+              "fileName": "src/components/FilterChips/FilterChips.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/FilterChips/FilterChips.tsx"
+              }
+            ]
+          },
+          "values": {
+            "name": "values",
+            "required": false,
+            "type": {
+              "name": "readonly K[] | undefined",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Chaves ativas; vazio = todos.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilterChipsProps",
+              "fileName": "src/components/FilterChips/FilterChips.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/FilterChips/FilterChips.tsx"
+              }
+            ]
+          },
+          "onChangeValues": {
+            "name": "onChangeValues",
+            "required": false,
+            "type": {
+              "name": "((values: K[]) => void) | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilterChipsProps",
+              "fileName": "src/components/FilterChips/FilterChips.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/FilterChips/FilterChips.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "chips": {
+          "name": "chips",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "Chip<K>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Chip<K>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Chip<K>[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Rótulo acessível do grupo.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "allLabel": {
+          "name": "allLabel",
+          "description": "Texto do chip \"todos\". Omitido = sem chip \"todos\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "allCount": {
+          "name": "allCount",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "check": {
+          "name": "check",
+          "description": "Mostra um check nos chips ligados: o estado não depende só da cor.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Chave ativa; `null` = todos.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "((value: K | null) => void) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "((value: K | null) => void) | undefined"
+            }
+          }
+        },
+        "values": {
+          "name": "values",
+          "description": "Chaves ativas; vazio = todos.",
+          "type": {
+            "required": false,
+            "raw": "readonly K[] | undefined",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly K[] | undefined"
+            }
+          }
+        },
+        "onChangeValues": {
+          "name": "onChangeValues",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "((values: K[]) => void) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "((values: K[]) => void) | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

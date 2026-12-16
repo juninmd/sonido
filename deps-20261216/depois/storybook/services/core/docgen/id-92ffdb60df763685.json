@@ -1,0 +1,182 @@
+{
+  "components": {
+    "superfícies-gridbackground": {
+      "id": "superfícies-gridbackground",
+      "path": "./src/stories/GridBackground.stories.tsx",
+      "name": "GridBackground",
+      "description": "Fundo de grade fina para seções e heróis; use dentro de um pai posicionado.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "GridBackground",
+        "exportName": "GridBackground",
+        "filePath": "src/index.ts",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lines\" | \"dots\"",
+              "value": [
+                {
+                  "value": "\"lines\""
+                },
+                {
+                  "value": "\"dots\""
+                }
+              ]
+            },
+            "description": "`lines` desenha a grade; `dots`, um ponto em cada cruzamento.",
+            "defaultValue": {
+              "value": "\"lines\""
+            },
+            "parent": {
+              "name": "GridBackgroundProps",
+              "fileName": "src/components/GridBackground/GridBackground.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GridBackgroundProps",
+                "fileName": "src/components/GridBackground/GridBackground.tsx"
+              }
+            ]
+          },
+          "cellSize": {
+            "name": "cellSize",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Tamanho da célula em px.",
+            "defaultValue": {
+              "value": "44"
+            },
+            "parent": {
+              "name": "GridBackgroundProps",
+              "fileName": "src/components/GridBackground/GridBackground.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GridBackgroundProps",
+                "fileName": "src/components/GridBackground/GridBackground.tsx"
+              }
+            ]
+          },
+          "animated": {
+            "name": "animated",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Deriva lenta das linhas (para com movimento reduzido).",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "GridBackgroundProps",
+              "fileName": "src/components/GridBackground/GridBackground.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GridBackgroundProps",
+                "fileName": "src/components/GridBackground/GridBackground.tsx"
+              }
+            ]
+          },
+          "fade": {
+            "name": "fade",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Desvanece as bordas.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "GridBackgroundProps",
+              "fileName": "src/components/GridBackground/GridBackground.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GridBackgroundProps",
+                "fileName": "src/components/GridBackground/GridBackground.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "`lines` desenha a grade; `dots`, um ponto em cada cruzamento.",
+          "type": {
+            "required": false,
+            "raw": "\"lines\" | \"dots\"",
+            "name": "enum",
+            "value": [
+              "lines",
+              "dots"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lines\" | \"dots\""
+            },
+            "defaultValue": {
+              "summary": "\"lines\""
+            }
+          }
+        },
+        "cellSize": {
+          "name": "cellSize",
+          "description": "Tamanho da célula em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "44"
+            }
+          }
+        },
+        "animated": {
+          "name": "animated",
+          "description": "Deriva lenta das linhas (para com movimento reduzido).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "fade": {
+          "name": "fade",
+          "description": "Desvanece as bordas.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form",
+  "type": "registry:block",
+  "title": "Form",
+  "description": "Formulário ligado ao `useForm`: `Form.Field`, `Form.Message` e `Form.Submit`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/form-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Alert, Checkbox, Field, Form, MaskedField, Select, TextField, isValidCpf, useForm } from \"@juninmd/sonido\";\nimport { z } from \"zod\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst cadastro = z.object({\n  nome: z.string().min(3, \"O nome precisa de pelo menos 3 letras\"),\n  email: z.string().email(\"Digite um e-mail válido, como voce@exemplo.com\"),\n  cpf: z.string().refine(isValidCpf, \"CPF inválido. Confira os 11 dígitos\"),\n  plano: z.enum([\"livre\", \"pro\", \"time\"]),\n  termos: z.literal(true, { error: \"Aceite os termos para continuar\" }),\n});\n\nexport default function Demo() {\n  const [enviado, setEnviado] = useState(null);\n  const form = useForm({\n    schema: cadastro,\n    defaultValues: { nome: \"\", email: \"\", cpf: \"\", plano: \"livre\", termos: false },\n  });\n  return (\n    <Form\n      form={form}\n      onSubmit={async (dados) => {\n        await new Promise((r) => setTimeout(r, 600));\n        setEnviado(dados);\n      }}\n      style={{ maxWidth: 420 }}\n    >\n      <Form.Field name=\"nome\">\n        <TextField label=\"Nome\" autoComplete=\"name\" />\n      </Form.Field>\n      <Form.Field name=\"email\">\n        <TextField label=\"E-mail\" type=\"email\" autoComplete=\"email\" />\n      </Form.Field>\n      <Form.Field name=\"cpf\">\n        <MaskedField label=\"CPF\" mask=\"cpf\" validate={false} />\n      </Form.Field>\n      <Form.Field name=\"plano\">\n        <Select\n          label=\"Plano\"\n          options={[\n            { value: \"livre\", label: \"Livre · R$ 0\" },\n            { value: \"pro\", label: \"Pro · R$ 39/mês\" },\n            { value: \"time\", label: \"Time · R$ 129/mês\" },\n          ]}\n        />\n      </Form.Field>\n      <Form.Field name=\"termos\">\n        <Checkbox label=\"Li e aceito os termos de uso\" />\n      </Form.Field>\n      <Form.Message name=\"termos\" />\n      <Form.Submit>Criar conta</Form.Submit>\n      {enviado && <Alert tone=\"success\" title=\"Conta criada\">{JSON.stringify(enviado)}</Alert>}\n    </Form>\n  );\n}\n"
+    }
+  ]
+}

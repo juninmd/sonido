@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "player-card",
+  "type": "registry:block",
+  "title": "PlayerCard",
+  "description": "O que está tocando: capa, equalizador, posição da faixa e controles.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/player-card-demo.tsx",
+      "type": "registry:component",
+      "content": "import { PlayerCard } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <div style={{ maxWidth: 400 }}>\n      <PlayerCard\n        title=\"Midnight Drive\"\n        artist=\"Lumen Avenue\"\n        duration={215}\n        defaultPosition={89}\n        onCast={() => {}}\n      />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ações-likebutton": {
+      "id": "ações-likebutton",
+      "name": "LikeButton",
+      "path": "./src/stories/LikeButton.stories.tsx",
+      "import": "import { LikeButton, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "ações-likebutton--exemplo": {
+          "id": "ações-likebutton--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-checkbox": {
+      "id": "formulários-checkbox",
+      "name": "Checkbox",
+      "path": "./src/stories/Checkbox.stories.tsx",
+      "import": "import { Checkbox, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-checkbox--exemplo": {
+          "id": "formulários-checkbox--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

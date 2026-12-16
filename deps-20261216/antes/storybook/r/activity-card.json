@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "activity-card",
+  "type": "registry:block",
+  "title": "ActivityCard",
+  "description": "Atividade em andamento (chamada, timer, música, rota, entrega) num card do Sonido.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/activity-card-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { ActivityCard, ActivityIcon, BatteryMeter, ProgressRing, Stack, Switch } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const [dnd, setDnd] = useState(true);\n  return (\n    <Stack style={{ maxWidth: 420 }}>\n      <ActivityCard\n        tone=\"success\"\n        leading={<ActivityIcon><Icon name=\"user\" /></ActivityIcon>}\n        title=\"Onix prata, BRA2E19\"\n        subtitle=\"Motorista chegando\"\n        trailing={<span className=\"sn-activity__value\">3 min</span>}\n      />\n      <ActivityCard\n        tone=\"violet\"\n        leading={<ActivityIcon><Icon name=\"moon\" /></ActivityIcon>}\n        title=\"Não perturbe\"\n        trailing={<Switch checked={dnd} onChange={setDnd} label={dnd ? \"Ligado\" : \"Desligado\"} />}\n      />\n      <ActivityCard\n        tone=\"aqua\"\n        leading={<ActivityIcon><Icon name=\"chart\" /></ActivityIcon>}\n        title=\"Progresso da sprint\"\n        subtitle=\"Review de design\"\n        trailing={<ProgressRing value={0.75} size={48} thickness={5} label=\"Sprint 75%\" />}\n      />\n      <ActivityCard\n        tone=\"danger\"\n        leading={<ActivityIcon><Icon name=\"heart\" /></ActivityIcon>}\n        title=\"Bateria fraca\"\n        trailing={<BatteryMeter level={0.2} />}\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

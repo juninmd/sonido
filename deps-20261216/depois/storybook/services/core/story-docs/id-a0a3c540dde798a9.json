@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-floatingheader": {
+      "id": "navegação-floatingheader",
+      "name": "FloatingHeader",
+      "path": "./src/stories/FloatingHeader.stories.tsx",
+      "import": "import { FloatingHeader, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-floatingheader--exemplo": {
+          "id": "navegação-floatingheader--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

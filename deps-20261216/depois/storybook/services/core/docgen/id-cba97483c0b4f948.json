@@ -1,0 +1,130 @@
+{
+  "components": {
+    "formulários-emojipicker": {
+      "id": "formulários-emojipicker",
+      "path": "./src/stories/EmojiPicker.stories.tsx",
+      "name": "EmojiPicker",
+      "description": "Grade de emojis com busca por nome, sem acento nem biblioteca.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EmojiPicker",
+        "exportName": "EmojiPicker",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do seletor, ex.: \"Reagir\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmojiPickerProps",
+              "fileName": "src/components/EmojiPicker/EmojiPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmojiPickerProps",
+                "fileName": "src/components/EmojiPicker/EmojiPicker.tsx"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": true,
+            "type": {
+              "name": "(char: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmojiPickerProps",
+              "fileName": "src/components/EmojiPicker/EmojiPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmojiPickerProps",
+                "fileName": "src/components/EmojiPicker/EmojiPicker.tsx"
+              }
+            ]
+          },
+          "emojis": {
+            "name": "emojis",
+            "required": false,
+            "type": {
+              "name": "Emoji[]",
+              "element": {
+                "name": "Emoji"
+              }
+            },
+            "description": "Lista própria; o padrão é um conjunto curto com nomes em pt-BR.",
+            "defaultValue": {
+              "value": "[\n  [\"😀\", \"sorriso\"],\n  [\"😂\", \"rindo\"],\n  [\"😊\", \"feliz\"],\n  [\"😍\", \"apaixonado\"],\n  [\"🤔\", \"pensando\"],\n  [\"😢\", \"triste\"],\n  [\"😮\", \"surpreso\"],\n  [\"😎\", \"óculos escuros\"],\n  [\"👍\", \"joinha\"],\n  [\"👎\", \"negativo\"],\n  [\"👏\", \"palmas\"],\n  [\"🙏\", \"obrigado\"],\n  [\"💪\", \"força\"],\n  [\"❤️\", \"coração\"],\n  [\"🔥\", \"fogo\"],\n  [\"🎉\", \"festa\"],\n  [\"✅\", \"feito\"],\n  [\"❌\", \"erro\"],\n  [\"⚠️\", \"atenção\"],\n  [\"⭐\", \"estrela\"],\n  [\"🚀\", \"foguete\"],\n  [\"💡\", \"ideia\"],\n  [\"📌\", \"fixado\"],\n  [\"⏰\", \"relógio\"],\n  [\"💰\", \"dinheiro\"],\n  [\"📦\", \"pacote\"],\n  [\"🛒\", \"carrinho\"],\n  [\"☕\", \"café\"],\n  [\"🍕\", \"pizza\"],\n  [\"🎂\", \"bolo\"],\n].map(([char, name]) => ({ char: char as string, name: name as string }))"
+            },
+            "parent": {
+              "name": "EmojiPickerProps",
+              "fileName": "src/components/EmojiPicker/EmojiPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmojiPickerProps",
+                "fileName": "src/components/EmojiPicker/EmojiPicker.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Nome do seletor, ex.: \"Reagir\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(char: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(char: string) => void"
+            }
+          }
+        },
+        "emojis": {
+          "name": "emojis",
+          "description": "Lista própria; o padrão é um conjunto curto com nomes em pt-BR.",
+          "type": {
+            "required": false,
+            "raw": "Emoji[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Emoji"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Emoji[]"
+            },
+            "defaultValue": {
+              "summary": "[\n  [\"😀\", \"sorriso\"],\n  [\"😂\", \"rindo\"],\n  [\"😊\", \"feliz\"],\n  [\"😍\", \"apaixonado\"],\n  [\"🤔\", \"pensando\"],\n  [\"😢\", \"triste\"],\n  [\"😮\", \"surpreso\"],\n  [\"😎\", \"óculos escuros\"],\n  [\"👍\", \"joinha\"],\n  [\"👎\", \"negativo\"],\n  [\"👏\", \"palmas\"],\n  [\"🙏\", \"obrigado\"],\n  [\"💪\", \"força\"],\n  [\"❤️\", \"coração\"],\n  [\"🔥\", \"fogo\"],\n  [\"🎉\", \"festa\"],\n  [\"✅\", \"feito\"],\n  [\"❌\", \"erro\"],\n  [\"⚠️\", \"atenção\"],\n  [\"⭐\", \"estrela\"],\n  [\"🚀\", \"foguete\"],\n  [\"💡\", \"ideia\"],\n  [\"📌\", \"fixado\"],\n  [\"⏰\", \"relógio\"],\n  [\"💰\", \"dinheiro\"],\n  [\"📦\", \"pacote\"],\n  [\"🛒\", \"carrinho\"],\n  [\"☕\", \"café\"],\n  [\"🍕\", \"pizza\"],\n  [\"🎂\", \"bolo\"],\n].map(([char, name]) => ({ char: char as string, name: name as string }))"
+            }
+          }
+        }
+      }
+    }
+  }
+}

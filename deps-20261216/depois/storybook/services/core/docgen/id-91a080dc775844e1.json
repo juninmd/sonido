@@ -1,0 +1,272 @@
+{
+  "components": {
+    "formulários-filtermenu": {
+      "id": "formulários-filtermenu",
+      "path": "./src/stories/FilterMenu.stories.tsx",
+      "name": "FilterMenu",
+      "description": "Painel de filtros por grupo: grupos recolhíveis, chips removíveis das escolhas e navegação por setas em um foco só.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FilterMenu",
+        "exportName": "FilterMenu",
+        "filePath": "src/index.ts",
+        "props": {
+          "groups": {
+            "name": "groups",
+            "required": true,
+            "type": {
+              "name": "FilterGroup[]",
+              "element": {
+                "name": "FilterGroup"
+              }
+            },
+            "description": "Grupos de filtros com opções pré-definidas.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilterMenuProps",
+              "fileName": "src/components/FilterMenu/FilterMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FilterMenuProps",
+                "fileName": "src/components/FilterMenu/FilterMenu.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "FilterValue"
+            },
+            "description": "Opções escolhidas por grupo; presente, torna o painel controlado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilterMenuProps",
+              "fileName": "src/components/FilterMenu/FilterMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FilterMenuProps",
+                "fileName": "src/components/FilterMenu/FilterMenu.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "FilterValue"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "FilterMenuProps",
+              "fileName": "src/components/FilterMenu/FilterMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FilterMenuProps",
+                "fileName": "src/components/FilterMenu/FilterMenu.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: FilterValue) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilterMenuProps",
+              "fileName": "src/components/FilterMenu/FilterMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FilterMenuProps",
+                "fileName": "src/components/FilterMenu/FilterMenu.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Grupos que começam abertos. Padrão: o primeiro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilterMenuProps",
+              "fileName": "src/components/FilterMenu/FilterMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FilterMenuProps",
+                "fileName": "src/components/FilterMenu/FilterMenu.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título no topo. Padrão: texto interno \"Filtros\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilterMenuProps",
+              "fileName": "src/components/FilterMenu/FilterMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FilterMenuProps",
+                "fileName": "src/components/FilterMenu/FilterMenu.tsx"
+              }
+            ]
+          },
+          "hints": {
+            "name": "hints",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra as dicas de teclado no rodapé. Padrão `true`.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "FilterMenuProps",
+              "fileName": "src/components/FilterMenu/FilterMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FilterMenuProps",
+                "fileName": "src/components/FilterMenu/FilterMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "groups": {
+          "name": "groups",
+          "description": "Grupos de filtros com opções pré-definidas.",
+          "type": {
+            "required": true,
+            "raw": "FilterGroup[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "FilterGroup"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "FilterGroup[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Opções escolhidas por grupo; presente, torna o painel controlado.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FilterValue"
+          },
+          "table": {
+            "type": {
+              "summary": "FilterValue"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FilterValue"
+          },
+          "table": {
+            "type": {
+              "summary": "FilterValue"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: FilterValue) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: FilterValue) => void"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Grupos que começam abertos. Padrão: o primeiro.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Título no topo. Padrão: texto interno \"Filtros\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hints": {
+          "name": "hints",
+          "description": "Mostra as dicas de teclado no rodapé. Padrão `true`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

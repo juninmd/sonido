@@ -1,0 +1,21 @@
+{
+  "components": {
+    "movimento-textrotate": {
+      "id": "movimento-textrotate",
+      "name": "TextRotate",
+      "path": "./src/stories/TextRotate.stories.tsx",
+      "import": "import { LiveExample, TextRotate } from '@juninmd/sonido';",
+      "stories": {
+        "movimento-textrotate--exemplo": {
+          "id": "movimento-textrotate--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

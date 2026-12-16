@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-reveal",
+  "type": "registry:block",
+  "title": "TextReveal",
+  "description": "Texto que se revela quando entra na tela. O leitor de tela recebe a frase inteira de uma vez;",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/text-reveal-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, Stack, TextReveal } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [run, setRun] = useState(0);\n  return (\n    <Stack gap=\"md\" key={run}>\n      <TextReveal as=\"h2\" text=\"Suas vendas, claras desde o primeiro dia\" />\n      <TextReveal effect=\"rise\" text=\"Cada palavra sobe na sua vez.\" />\n      <TextReveal by=\"char\" effect=\"fade\" text=\"Ou letra por letra.\" />\n      <Stack direction=\"row\">\n        <Button variant=\"secondary\" size=\"sm\" onClick={() => setRun(run + 1)}>\n          Repetir\n        </Button>\n      </Stack>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

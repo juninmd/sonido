@@ -1,0 +1,21 @@
+{
+  "components": {
+    "widgets-weathericon": {
+      "id": "widgets-weathericon",
+      "name": "WeatherIcon",
+      "path": "./src/stories/WeatherIcon.stories.tsx",
+      "import": "import { LiveExample, WeatherIcon } from '@juninmd/sonido';",
+      "stories": {
+        "widgets-weathericon--exemplo": {
+          "id": "widgets-weathericon--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

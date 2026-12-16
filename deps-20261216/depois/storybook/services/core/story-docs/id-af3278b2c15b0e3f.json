@@ -1,0 +1,21 @@
+{
+  "components": {
+    "mídia-ringcarousel": {
+      "id": "mídia-ringcarousel",
+      "name": "RingCarousel",
+      "path": "./src/stories/RingCarousel.stories.tsx",
+      "import": "import { LiveExample, RingCarousel } from '@juninmd/sonido';",
+      "stories": {
+        "mídia-ringcarousel--exemplo": {
+          "id": "mídia-ringcarousel--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

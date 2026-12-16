@@ -1,0 +1,21 @@
+{
+  "components": {
+    "exibição-streakcard": {
+      "id": "exibição-streakcard",
+      "name": "StreakCard",
+      "path": "./src/stories/StreakCard.stories.tsx",
+      "import": "import { LiveExample, StreakCard } from '@juninmd/sonido';",
+      "stories": {
+        "exibição-streakcard--exemplo": {
+          "id": "exibição-streakcard--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,311 @@
+{
+  "components": {
+    "superfícies-popover": {
+      "id": "superfícies-popover",
+      "path": "./src/stories/Popover.stories.tsx",
+      "name": "Popover",
+      "description": "Camada flutuante ancorada no gatilho: vira quando falta espaço, fecha com Esc\nou clique fora e devolve o foco ao gatilho. Montada em `document.body`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Popover",
+        "exportName": "Popover",
+        "filePath": "src/index.ts",
+        "props": {
+          "trigger": {
+            "name": "trigger",
+            "required": true,
+            "type": {
+              "name": "(props: PopoverTriggerProps) => ReactNode"
+            },
+            "description": "Renderiza o gatilho com ref, handler e ARIA prontos.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "src/components/Popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "src/components/Popover/Popover.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode | ((close: () => void) => ReactNode)"
+            },
+            "description": "Conteúdo; recebe `close` para fechar de dentro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "src/components/Popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "src/components/Popover/Popover.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível da camada.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "src/components/Popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "src/components/Popover/Popover.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "src/components/Popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "src/components/Popover/Popover.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "src/components/Popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "src/components/Popover/Popover.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "src/components/Popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "src/components/Popover/Popover.tsx"
+              }
+            ]
+          },
+          "placement": {
+            "name": "placement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bottom-start\" | \"bottom-end\" | \"top-start\" | \"top-end\"",
+              "value": [
+                {
+                  "value": "\"bottom-start\""
+                },
+                {
+                  "value": "\"bottom-end\""
+                },
+                {
+                  "value": "\"top-start\""
+                },
+                {
+                  "value": "\"top-end\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"bottom-start\""
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "src/components/Popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "src/components/Popover/Popover.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "src/components/Popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "src/components/Popover/Popover.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "trigger": {
+          "name": "trigger",
+          "description": "Renderiza o gatilho com ref, handler e ARIA prontos.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(props: PopoverTriggerProps) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(props: PopoverTriggerProps) => ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Conteúdo; recebe `close` para fechar de dentro.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode | ((close: () => void) => ReactNode)"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | ((close: () => void) => ReactNode)"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível da camada.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"bottom-start\" | \"bottom-end\" | \"top-start\" | \"top-end\"",
+            "name": "enum",
+            "value": [
+              "bottom-start",
+              "bottom-end",
+              "top-start",
+              "top-end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bottom-start\" | \"bottom-end\" | \"top-start\" | \"top-end\""
+            },
+            "defaultValue": {
+              "summary": "\"bottom-start\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

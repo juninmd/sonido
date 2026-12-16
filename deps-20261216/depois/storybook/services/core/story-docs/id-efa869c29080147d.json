@@ -1,0 +1,21 @@
+{
+  "components": {
+    "exibição-qrcode": {
+      "id": "exibição-qrcode",
+      "name": "QrCode",
+      "path": "./src/stories/QrCode.stories.tsx",
+      "import": "import { LiveExample, QrCode } from '@juninmd/sonido';",
+      "stories": {
+        "exibição-qrcode--exemplo": {
+          "id": "exibição-qrcode--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

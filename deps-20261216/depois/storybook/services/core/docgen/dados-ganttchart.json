@@ -1,0 +1,254 @@
+{
+  "components": {
+    "dados-ganttchart": {
+      "id": "dados-ganttchart",
+      "path": "./src/stories/GanttChart.stories.tsx",
+      "name": "GanttChart",
+      "description": "Cronograma: uma linha por tarefa, datas escritas e barra do início ao fim. É uma tabela, então o leitor de tela lê as datas.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "GanttChart",
+        "exportName": "GanttChart",
+        "filePath": "src/index.ts",
+        "props": {
+          "tasks": {
+            "name": "tasks",
+            "required": true,
+            "type": {
+              "name": "GanttTask[]",
+              "element": {
+                "name": "GanttTask"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GanttChartProps",
+              "fileName": "src/components/GanttChart/GanttChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GanttChartProps",
+                "fileName": "src/components/GanttChart/GanttChart.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título da tabela.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GanttChartProps",
+              "fileName": "src/components/GanttChart/GanttChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GanttChartProps",
+                "fileName": "src/components/GanttChart/GanttChart.tsx"
+              }
+            ]
+          },
+          "today": {
+            "name": "today",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Dia marcado como \"hoje\", `AAAA-MM-DD`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GanttChartProps",
+              "fileName": "src/components/GanttChart/GanttChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GanttChartProps",
+                "fileName": "src/components/GanttChart/GanttChart.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GanttChartProps",
+              "fileName": "src/components/GanttChart/GanttChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GanttChartProps",
+                "fileName": "src/components/GanttChart/GanttChart.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GanttChartProps",
+              "fileName": "src/components/GanttChart/GanttChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GanttChartProps",
+                "fileName": "src/components/GanttChart/GanttChart.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GanttChartProps",
+              "fileName": "src/components/GanttChart/GanttChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GanttChartProps",
+                "fileName": "src/components/GanttChart/GanttChart.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GanttChartProps",
+              "fileName": "src/components/GanttChart/GanttChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GanttChartProps",
+                "fileName": "src/components/GanttChart/GanttChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tasks": {
+          "name": "tasks",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "GanttTask[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "GanttTask"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "GanttTask[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Título da tabela.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "today": {
+          "name": "today",
+          "description": "Dia marcado como \"hoje\", `AAAA-MM-DD`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

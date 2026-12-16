@@ -1,0 +1,118 @@
+{
+  "components": {
+    "exibição-countdown": {
+      "id": "exibição-countdown",
+      "path": "./src/stories/Countdown.stories.tsx",
+      "name": "Countdown",
+      "description": "Contagem regressiva em dias, horas, minutos e segundos para lançamentos e prazos de oferta.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Countdown",
+        "exportName": "Countdown",
+        "filePath": "src/index.ts",
+        "props": {
+          "to": {
+            "name": "to",
+            "required": true,
+            "type": {
+              "name": "string | number | Date"
+            },
+            "description": "Momento em que a contagem zera.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountdownProps",
+              "fileName": "src/components/Countdown/Countdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountdownProps",
+                "fileName": "src/components/Countdown/Countdown.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "O que está para acontecer; entra no nome acessível.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountdownProps",
+              "fileName": "src/components/Countdown/Countdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountdownProps",
+                "fileName": "src/components/Countdown/Countdown.tsx"
+              }
+            ]
+          },
+          "onComplete": {
+            "name": "onComplete",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Chamado uma vez ao zerar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountdownProps",
+              "fileName": "src/components/Countdown/Countdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountdownProps",
+                "fileName": "src/components/Countdown/Countdown.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "to": {
+          "name": "to",
+          "description": "Momento em que a contagem zera.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | number | Date"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | Date"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "O que está para acontecer; entra no nome acessível.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onComplete": {
+          "name": "onComplete",
+          "description": "Chamado uma vez ao zerar.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

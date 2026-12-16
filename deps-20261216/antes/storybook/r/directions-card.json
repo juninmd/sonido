@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "directions-card",
+  "type": "registry:block",
+  "title": "DirectionsCard",
+  "description": "Navegação passo a passo: seta da manobra, distância, rua e chegada.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/directions-card-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, DirectionsCard, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst steps = [\n  { maneuver: \"right\", distance: \"312 m\", street: \"Rua Monsenhor Rosa\" },\n  { maneuver: \"slight-left\", distance: \"1,2 km\", street: \"Av. Champagnat\" },\n  { maneuver: \"straight\", distance: \"4 km\", street: \"Rod. Cândido Portinari\" },\n  { maneuver: \"uturn\", distance: \"80 m\", street: \"Retorno\" },\n];\n\nexport default function Demo() {\n  const [i, setI] = useState(0);\n  return (\n    <Stack style={{ maxWidth: 420 }}>\n      <DirectionsCard {...steps[i]} arrival=\"12:08\" remaining=\"6 min\" />\n      <div>\n        <Button size=\"sm\" variant=\"secondary\" onClick={() => setI((i + 1) % steps.length)}>\n          Próxima manobra\n        </Button>\n      </div>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

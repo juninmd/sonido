@@ -1,0 +1,413 @@
+{
+  "components": {
+    "dados-heatmap": {
+      "id": "dados-heatmap",
+      "path": "./src/stories/Heatmap.stories.tsx",
+      "name": "Heatmap",
+      "description": "Mapa de calor em cinco faixas de uma matiz, com entrada escalonada (franca-segura + canto-heat).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Heatmap",
+        "exportName": "Heatmap",
+        "filePath": "src/index.ts",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "number[][]",
+              "element": {
+                "name": "number[]",
+                "element": {
+                  "name": "number"
+                }
+              }
+            },
+            "description": "Linhas × colunas (ex.: 7 dias × 24 horas).",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeatmapProps",
+                "fileName": "src/components/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "rowLabels": {
+            "name": "rowLabels",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeatmapProps",
+                "fileName": "src/components/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "colLabels": {
+            "name": "colLabels",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeatmapProps",
+                "fileName": "src/components/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "colEvery": {
+            "name": "colEvery",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Mostra rótulo a cada N colunas.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeatmapProps",
+                "fileName": "src/components/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeatmapProps",
+                "fileName": "src/components/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "(v: number, row: number, col: number) => string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "(v) => String(v)"
+            },
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeatmapProps",
+                "fileName": "src/components/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Carregando: mostra o esqueleto no lugar do conteúdo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeatmapProps",
+                "fileName": "src/components/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Erro ao carregar: `true` ou o texto do erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeatmapProps",
+                "fileName": "src/components/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra \"Tentar de novo\" no estado de erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeatmapProps",
+                "fileName": "src/components/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "emptyTitle": {
+            "name": "emptyTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do estado vazio (sem dados).",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeatmapProps",
+                "fileName": "src/components/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeatmapProps",
+                "fileName": "src/components/Heatmap/Heatmap.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "Linhas × colunas (ex.: 7 dias × 24 horas).",
+          "type": {
+            "required": true,
+            "raw": "number[][]",
+            "name": "array",
+            "value": {
+              "raw": "number[]",
+              "name": "array",
+              "value": {
+                "name": "number"
+              }
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "number[][]"
+            }
+          }
+        },
+        "rowLabels": {
+          "name": "rowLabels",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "colLabels": {
+          "name": "colLabels",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "colEvery": {
+          "name": "colEvery",
+          "description": "Mostra rótulo a cada N colunas.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(v: number, row: number, col: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(v: number, row: number, col: number) => string"
+            },
+            "defaultValue": {
+              "summary": "v => String(v)"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Carregando: mostra o esqueleto no lugar do conteúdo.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erro ao carregar: `true` ou o texto do erro.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "Mostra \"Tentar de novo\" no estado de erro.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "emptyTitle": {
+          "name": "emptyTitle",
+          "description": "Título do estado vazio (sem dados).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

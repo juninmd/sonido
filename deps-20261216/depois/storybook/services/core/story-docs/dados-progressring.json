@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-progressring": {
+      "id": "dados-progressring",
+      "name": "ProgressRing",
+      "path": "./src/stories/ProgressRing.stories.tsx",
+      "import": "import { LiveExample, ProgressRing } from '@juninmd/sonido';",
+      "stories": {
+        "dados-progressring--exemplo": {
+          "id": "dados-progressring--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

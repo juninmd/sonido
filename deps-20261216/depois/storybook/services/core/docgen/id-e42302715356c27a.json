@@ -1,0 +1,148 @@
+{
+  "components": {
+    "formulários-label": {
+      "id": "formulários-label",
+      "path": "./src/stories/Label.stories.tsx",
+      "name": "Label",
+      "description": "Rótulo de campo. Ligue ao controle com `htmlFor` (ou envolva o controle).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Label",
+        "exportName": "Label",
+        "filePath": "src/index.ts",
+        "props": {
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Campo obrigatório: mostra o asterisco e anuncia \"obrigatório\" ao leitor de tela.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LabelProps",
+              "fileName": "src/components/Label/Label.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LabelProps",
+                "fileName": "src/components/Label/Label.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Campo opcional: mostra \"opcional\" em tom discreto. Ignorado quando `required`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LabelProps",
+              "fileName": "src/components/Label/Label.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LabelProps",
+                "fileName": "src/components/Label/Label.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controle desabilitado: o rótulo acompanha com opacidade reduzida.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LabelProps",
+              "fileName": "src/components/Label/Label.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LabelProps",
+                "fileName": "src/components/Label/Label.tsx"
+              }
+            ]
+          },
+          "invalid": {
+            "name": "invalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controle com erro: o rótulo ganha a cor de perigo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LabelProps",
+              "fileName": "src/components/Label/Label.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LabelProps",
+                "fileName": "src/components/Label/Label.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "required": {
+          "name": "required",
+          "description": "Campo obrigatório: mostra o asterisco e anuncia \"obrigatório\" ao leitor de tela.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "optional": {
+          "name": "optional",
+          "description": "Campo opcional: mostra \"opcional\" em tom discreto. Ignorado quando `required`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Controle desabilitado: o rótulo acompanha com opacidade reduzida.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "invalid": {
+          "name": "invalid",
+          "description": "Controle com erro: o rótulo ganha a cor de perigo.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "components": {
+    "dados-radialclock": {
+      "id": "dados-radialclock",
+      "path": "./src/stories/RadialClock.stories.tsx",
+      "name": "RadialClock",
+      "description": "Relógio de 24 h (franca-segura): fatia por hora com raio pela raiz da área, pico de 3 h em vermelho, setas navegam.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RadialClock",
+        "exportName": "RadialClock",
+        "filePath": "src/index.ts",
+        "props": {
+          "hist": {
+            "name": "hist",
+            "required": true,
+            "type": {
+              "name": "number[]",
+              "element": {
+                "name": "number"
+              }
+            },
+            "description": "24 valores, um por hora.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadialClockProps",
+              "fileName": "src/components/RadialClock/RadialClock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadialClockProps",
+                "fileName": "src/components/RadialClock/RadialClock.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadialClockProps",
+              "fileName": "src/components/RadialClock/RadialClock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadialClockProps",
+                "fileName": "src/components/RadialClock/RadialClock.tsx"
+              }
+            ]
+          },
+          "night": {
+            "name": "night",
+            "required": false,
+            "type": {
+              "name": "(h: number) => boolean"
+            },
+            "description": "Horas da noite pintadas no tom de destaque.",
+            "defaultValue": {
+              "value": "(h) => h >= 18 || h < 6"
+            },
+            "parent": {
+              "name": "RadialClockProps",
+              "fileName": "src/components/RadialClock/RadialClock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadialClockProps",
+                "fileName": "src/components/RadialClock/RadialClock.tsx"
+              }
+            ]
+          },
+          "caption": {
+            "name": "caption",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadialClockProps",
+              "fileName": "src/components/RadialClock/RadialClock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadialClockProps",
+                "fileName": "src/components/RadialClock/RadialClock.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadialClockProps",
+              "fileName": "src/components/RadialClock/RadialClock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadialClockProps",
+                "fileName": "src/components/RadialClock/RadialClock.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "hist": {
+          "name": "hist",
+          "description": "24 valores, um por hora.",
+          "type": {
+            "required": true,
+            "raw": "number[]",
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "number[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "night": {
+          "name": "night",
+          "description": "Horas da noite pintadas no tom de destaque.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(h: number) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(h: number) => boolean"
+            },
+            "defaultValue": {
+              "summary": "h => h >= 18 || h < 6"
+            }
+          }
+        },
+        "caption": {
+          "name": "caption",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

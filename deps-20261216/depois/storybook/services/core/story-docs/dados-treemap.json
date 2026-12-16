@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-treemap": {
+      "id": "dados-treemap",
+      "name": "Treemap",
+      "path": "./src/stories/Treemap.stories.tsx",
+      "import": "import { LiveExample, Treemap } from '@juninmd/sonido';",
+      "stories": {
+        "dados-treemap--exemplo": {
+          "id": "dados-treemap--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

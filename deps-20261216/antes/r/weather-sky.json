@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "weather-sky",
+  "type": "registry:block",
+  "title": "WeatherSky",
+  "description": "Cartão com o céu vivo do canto-widget: gradiente por condição e canvas com sol, estrelas,",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/weather-sky-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { FilterChips, Stack, Switch, WeatherIcon, WeatherSky } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst C = [\"clear\", \"cloudy\", \"fog\", \"drizzle\", \"rain\", \"storm\", \"snow\"];\nconst L = {\n  clear: \"Céu limpo\",\n  cloudy: \"Nublado\",\n  fog: \"Neblina\",\n  drizzle: \"Garoa\",\n  rain: \"Chuva\",\n  storm: \"Tempestade\",\n  snow: \"Neve\",\n};\nexport default function Demo() {\n  const [condition, setCondition] = useState(\"storm\");\n  const [night, setNight] = useState(false);\n  return (\n    <Stack>\n      <WeatherSky condition={condition} night={night} className=\"demo\">\n        <Stack direction=\"row\" wrap={false} gap=\"lg\" style={{ minHeight: 220 }}>\n          <WeatherIcon condition={condition} night={night} size={84} />\n          <div>\n            <div style={{ font: \"800 64px/1 var(--sn-font-display)\" }}>\n              {condition === \"snow\" ? \"-2°\" : condition === \"clear\" ? \"29°\" : \"21°\"}\n            </div>\n            <div style={{ font: \"600 var(--sn-text-lg) / 1.3 var(--sn-font)\" }}>\n              {L[condition] + \" · Franca, SP\"}\n            </div>\n            <div style={{ fontSize: \"var(--sn-text-xs)\", opacity: 0.85 }}>\n              Máx 27° · Mín 18° · Vento 14 km/h\n            </div>\n          </div>\n        </Stack>\n      </WeatherSky>\n      <Stack direction=\"row\">\n        <FilterChips\n          label=\"Condição\"\n          chips={C.map((x) => ({ key: x, label: L[x] }))}\n          value={condition}\n          onChange={(v) => {\n            if (v) setCondition(v);\n          }}\n        />\n        <Switch checked={night} onChange={setNight} label=\"Noite\" />\n      </Stack>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

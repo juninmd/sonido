@@ -1,0 +1,354 @@
+{
+  "components": {
+    "movimento-motion": {
+      "id": "movimento-motion",
+      "path": "./src/stories/Motion.stories.tsx",
+      "name": "Motion",
+      "description": "Atalho para as classes `sn-m-*` de motion.css. Troque a `key` para tocar de novo.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Motion",
+        "exportName": "Motion",
+        "filePath": "src/index.ts",
+        "props": {
+          "effect": {
+            "name": "effect",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"rise\" | \"pop\" | \"stack\" | \"drop\" | \"slide\" | \"unfold\" | \"roll\" | \"grow-x\" | \"grow-y\" | \"draw\" | \"fade\" | \"ping\" | \"blink\" | \"glow\" | \"halo\" | \"float\" | \"wiggle\" | \"spin\" | \"shake\" | \"pass\" | \"star\" | \"bump\" | \"flash\" | \"tick-up\" | \"tick-down\" | \"exit-swipe\" | \"exit-archive\" | \"exit-trash\" | \"raise\" | \"lift\" | \"tilt\" | \"shimmer\"",
+              "value": [
+                {
+                  "value": "\"rise\""
+                },
+                {
+                  "value": "\"pop\""
+                },
+                {
+                  "value": "\"stack\""
+                },
+                {
+                  "value": "\"drop\""
+                },
+                {
+                  "value": "\"slide\""
+                },
+                {
+                  "value": "\"unfold\""
+                },
+                {
+                  "value": "\"roll\""
+                },
+                {
+                  "value": "\"grow-x\""
+                },
+                {
+                  "value": "\"grow-y\""
+                },
+                {
+                  "value": "\"draw\""
+                },
+                {
+                  "value": "\"fade\""
+                },
+                {
+                  "value": "\"ping\""
+                },
+                {
+                  "value": "\"blink\""
+                },
+                {
+                  "value": "\"glow\""
+                },
+                {
+                  "value": "\"halo\""
+                },
+                {
+                  "value": "\"float\""
+                },
+                {
+                  "value": "\"wiggle\""
+                },
+                {
+                  "value": "\"spin\""
+                },
+                {
+                  "value": "\"shake\""
+                },
+                {
+                  "value": "\"pass\""
+                },
+                {
+                  "value": "\"star\""
+                },
+                {
+                  "value": "\"bump\""
+                },
+                {
+                  "value": "\"flash\""
+                },
+                {
+                  "value": "\"tick-up\""
+                },
+                {
+                  "value": "\"tick-down\""
+                },
+                {
+                  "value": "\"exit-swipe\""
+                },
+                {
+                  "value": "\"exit-archive\""
+                },
+                {
+                  "value": "\"exit-trash\""
+                },
+                {
+                  "value": "\"raise\""
+                },
+                {
+                  "value": "\"lift\""
+                },
+                {
+                  "value": "\"tilt\""
+                },
+                {
+                  "value": "\"shimmer\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MotionProps",
+              "fileName": "src/components/Motion/Motion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MotionProps",
+                "fileName": "src/components/Motion/Motion.tsx"
+              }
+            ]
+          },
+          "index": {
+            "name": "index",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Posição na sequência: atrasa a entrada (`--i`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "MotionProps",
+              "fileName": "src/components/Motion/Motion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MotionProps",
+                "fileName": "src/components/Motion/Motion.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "ElementType | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"span\""
+            },
+            "parent": {
+              "name": "MotionProps",
+              "fileName": "src/components/Motion/Motion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MotionProps",
+                "fileName": "src/components/Motion/Motion.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MotionProps",
+              "fileName": "src/components/Motion/Motion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MotionProps",
+                "fileName": "src/components/Motion/Motion.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MotionProps",
+              "fileName": "src/components/Motion/Motion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MotionProps",
+                "fileName": "src/components/Motion/Motion.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MotionProps",
+              "fileName": "src/components/Motion/Motion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MotionProps",
+                "fileName": "src/components/Motion/Motion.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "effect": {
+          "name": "effect",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"rise\" | \"pop\" | \"stack\" | \"drop\" | \"slide\" | \"unfold\" | \"roll\" | \"grow-x\" | \"grow-y\" | \"draw\" | \"fade\" | \"ping\" | \"blink\" | \"glow\" | \"halo\" | \"float\" | \"wiggle\" | \"spin\" | \"shake\" | \"pass\" | \"star\" | \"bump\" | \"flash\" | \"tick-up\" | \"tick-down\" | \"exit-swipe\" | \"exit-archive\" | \"exit-trash\" | \"raise\" | \"lift\" | \"tilt\" | \"shimmer\"",
+            "name": "enum",
+            "value": [
+              "rise",
+              "pop",
+              "stack",
+              "drop",
+              "slide",
+              "unfold",
+              "roll",
+              "grow-x",
+              "grow-y",
+              "draw",
+              "fade",
+              "ping",
+              "blink",
+              "glow",
+              "halo",
+              "float",
+              "wiggle",
+              "spin",
+              "shake",
+              "pass",
+              "star",
+              "bump",
+              "flash",
+              "tick-up",
+              "tick-down",
+              "exit-swipe",
+              "exit-archive",
+              "exit-trash",
+              "raise",
+              "lift",
+              "tilt",
+              "shimmer"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"rise\" | \"pop\" | \"stack\" | \"drop\" | \"slide\" | \"unfold\" | \"roll\" | \"grow-x\" | \"grow-y\" | \"draw\" | \"fade\" | \"ping\" | \"blink\" | \"glow\" | \"halo\" | \"float\" | \"wiggle\" | \"spin\" | \"shake\" | \"pass\" | \"star\" | \"bump\" | \"flash\" | \"tick-up\" | \"tick-down\" | \"exit-swipe\" | \"exit-archive\" | \"exit-trash\" | \"raise\" | \"lift\" | \"tilt\" | \"shimmer\""
+            }
+          }
+        },
+        "index": {
+          "name": "index",
+          "description": "Posição na sequência: atrasa a entrada (`--i`).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"span\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}

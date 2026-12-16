@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ações-alertdialog": {
+      "id": "ações-alertdialog",
+      "name": "AlertDialog",
+      "path": "./src/stories/AlertDialog.stories.tsx",
+      "import": "import { AlertDialog, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "ações-alertdialog--exemplo": {
+          "id": "ações-alertdialog--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "assistente-smartrecommendation": {
+      "id": "assistente-smartrecommendation",
+      "name": "SmartRecommendation",
+      "path": "./src/stories/SmartRecommendation.stories.tsx",
+      "import": "import { LiveExample, SmartRecommendation } from '@juninmd/sonido';",
+      "stories": {
+        "assistente-smartrecommendation--exemplo": {
+          "id": "assistente-smartrecommendation--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

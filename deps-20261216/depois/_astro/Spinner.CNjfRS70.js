@@ -1,0 +1,1 @@
+import{t as e}from"./Spinner.CRw1tr49.js";import{r as t}from"./Stack.lkF18PCC.js";import{t as n}from"./jsx-runtime.JXLYCgal.js";var r=n();function i(){return(0,r.jsxs)(t,{direction:`row`,style:{color:`var(--sn-color-accent-2)`},children:[(0,r.jsx)(e,{size:16}),(0,r.jsx)(e,{size:24}),(0,r.jsx)(e,{size:32,label:`Carregando`})]})}export{i as default};

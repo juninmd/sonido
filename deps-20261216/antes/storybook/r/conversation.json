@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "conversation",
+  "type": "registry:block",
+  "title": "Conversation",
+  "description": "Área de chat que acompanha a resposta enquanto a pessoa está no fim e para de puxar quando ela sobe.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/conversation-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, Conversation, SpeechBubble, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [items, setItems] = useState(() => Array.from({ length: 8 }, (_, i) => \"Mensagem \" + (i + 1)));\n  return (\n    <Stack gap=\"sm\">\n      <Conversation label=\"Conversa com o assistente\" height={220}>\n        {items.map((item) => (\n          <SpeechBubble key={item} text={item} />\n        ))}\n      </Conversation>\n      <Button variant=\"secondary\" onClick={() => setItems([...items, \"Mensagem \" + (items.length + 1)])}>\n        Nova mensagem\n      </Button>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

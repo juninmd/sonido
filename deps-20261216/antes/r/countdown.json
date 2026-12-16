@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "countdown",
+  "type": "registry:block",
+  "title": "Countdown",
+  "description": "Contagem regressiva em dias, horas, minutos e segundos para lançamentos e prazos de oferta.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/countdown-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Countdown } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [end] = useState(() => Date.now() + 2 * 86400000 + 3 * 3600000);\n  return <Countdown label=\"Oferta termina em\" to={end} />;\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-globe": {
+      "id": "dados-globe",
+      "name": "Globe",
+      "path": "./src/stories/Globe.stories.tsx",
+      "import": "import { Globe, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-globe--exemplo": {
+          "id": "dados-globe--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

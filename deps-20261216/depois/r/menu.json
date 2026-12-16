@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu",
+  "type": "registry:block",
+  "title": "Menu",
+  "description": "Menu suspenso (padrão WAI-ARIA menu button): setas, Home/End, Esc e clique fora fecham.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/menu-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Menu, Stack, Text, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const [lValue, setLValue] = useState(\"nada ainda\");\n  const it = (k, lb, i, sc, d) => ({\n    key: k,\n    label: lb,\n    icon: i ? <Icon name={i} /> : null,\n    shortcut: sc,\n    danger: d,\n    onSelect: () => {\n      setLValue(lb);\n    },\n  });\n  return (\n    <Stack direction=\"row\" align=\"start\">\n      <Menu\n        variant=\"ghost\"\n        trigger=\"Ações\"\n        items={[\n          it(\"fav\", \"Favoritar\", \"heart\", \"F\"),\n          it(\"tag\", \"Adicionar tag\", \"tag\", \"T\"),\n          it(\"share\", \"Compartilhar\", \"mail\"),\n          { key: \"s\", separator: true, label: \"\", onSelect: () => {} },\n          it(\"del\", \"Remover da biblioteca\", null, \"Del\", true),\n        ]}\n      />\n      <Text tone=\"dim\" size=\"xs\">\n        {\"Escolhido: \"}\n        <b>{lValue}</b>\n      </Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

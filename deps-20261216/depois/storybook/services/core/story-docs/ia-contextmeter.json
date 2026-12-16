@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ia-contextmeter": {
+      "id": "ia-contextmeter",
+      "name": "ContextMeter",
+      "path": "./src/stories/ContextMeter.stories.tsx",
+      "import": "import { ContextMeter, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "ia-contextmeter--exemplo": {
+          "id": "ia-contextmeter--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

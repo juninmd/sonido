@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-sankeychart": {
+      "id": "dados-sankeychart",
+      "name": "SankeyChart",
+      "path": "./src/stories/SankeyChart.stories.tsx",
+      "import": "import { LiveExample, SankeyChart } from '@juninmd/sonido';",
+      "stories": {
+        "dados-sankeychart--exemplo": {
+          "id": "dados-sankeychart--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

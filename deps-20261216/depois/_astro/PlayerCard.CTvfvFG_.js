@@ -1,0 +1,1 @@
+import{t as e}from"./PlayerCard.CcQ-ns3j.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(`div`,{style:{maxWidth:400},children:(0,n.jsx)(e,{title:`Midnight Drive`,artist:`Lumen Avenue`,duration:215,defaultPosition:89,onCast:()=>{}})})}export{r as default};

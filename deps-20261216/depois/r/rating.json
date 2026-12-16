@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating",
+  "type": "registry:block",
+  "title": "Rating",
+  "description": "Avaliação em estrelas (gold = avaliação). Interativa como radiogroup.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/rating-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Rating, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [value, setValue] = useState(4);\n  return (\n    <Stack direction=\"row\" gap=\"xl\">\n      <Rating value={value} onChange={setValue} label=\"Sua nota\" size={26} />\n      <Rating value={3.6} label=\"Média da comunidade\" />\n      <Text tone=\"dim\" size=\"xs\">\n        {\"Sua nota: \" + value}\n      </Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

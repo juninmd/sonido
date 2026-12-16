@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-of-contents",
+  "type": "registry:block",
+  "title": "TableOfContents",
+  "description": "Índice da página que marca a seção visível enquanto a pessoa rola.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/table-of-contents-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Grid, Stack, TableOfContents, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const sections = [\n    { id: \"toc-entrega\", label: \"Entrega\" },\n    { id: \"toc-prazos\", label: \"Prazos\", level: 2 },\n    { id: \"toc-troca\", label: \"Troca e devolução\" },\n  ];\n  return (\n    <Grid min=\"220px\">\n      <TableOfContents items={sections} />\n      <Stack gap=\"xl\">\n        {sections.map((s) => (\n          <Stack key={s.id} gap=\"xs\" id={s.id} style={{ minHeight: 200 }}>\n            <Text weight=\"strong\">{s.label}</Text>\n            <Text tone=\"dim\">Detalhes sobre esta seção.</Text>\n          </Stack>\n        ))}\n      </Stack>\n    </Grid>\n  );\n}\n"
+    }
+  ]
+}

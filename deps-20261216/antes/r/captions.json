@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "captions",
+  "type": "registry:block",
+  "title": "Captions",
+  "description": "Faixa de legenda sobre o vídeo (player-captions-view do nerd-watch). Mostra uma fala por vez e,",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/captions-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Captions } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [offset, setOffset] = useState(0);\n  const cues = [\n    { start: 0, end: 3.2, text: \"Agora a gente entra na casa.\" },\n    { start: 3.2, end: 6.8, text: \"A luz da sala estava apagada.\" },\n    { start: 6.8, end: 9.4, text: \"Ninguém respondeu.\" },\n  ];\n  return (\n    <Captions\n      cues={cues}\n      activeIndex={1}\n      offsetMs={offset}\n      onOffsetChange={setOffset}\n      size=\"md\"\n      background={60}\n      captionsStyle={{ letterSpacing: \"0.01em\" }}\n    />\n  );\n}\n"
+    }
+  ]
+}

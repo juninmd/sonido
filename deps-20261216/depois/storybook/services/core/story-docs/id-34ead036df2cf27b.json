@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-pageheader": {
+      "id": "superfícies-pageheader",
+      "name": "PageHeader",
+      "path": "./src/stories/PageHeader.stories.tsx",
+      "import": "import { LiveExample, PageHeader } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-pageheader--exemplo": {
+          "id": "superfícies-pageheader--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

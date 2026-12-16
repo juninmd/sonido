@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-lightbox": {
+      "id": "superfícies-lightbox",
+      "name": "Lightbox",
+      "path": "./src/stories/Lightbox.stories.tsx",
+      "import": "import { Lightbox, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-lightbox--exemplo": {
+          "id": "superfícies-lightbox--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

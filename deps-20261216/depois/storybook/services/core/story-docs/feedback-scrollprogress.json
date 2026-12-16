@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-scrollprogress": {
+      "id": "feedback-scrollprogress",
+      "name": "ScrollProgress",
+      "path": "./src/stories/ScrollProgress.stories.tsx",
+      "import": "import { LiveExample, ScrollProgress } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-scrollprogress--exemplo": {
+          "id": "feedback-scrollprogress--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

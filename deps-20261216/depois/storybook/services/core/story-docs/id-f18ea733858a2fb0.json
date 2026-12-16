@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-field": {
+      "id": "formulários-field",
+      "name": "Field",
+      "path": "./src/stories/Field.stories.tsx",
+      "import": "import { Field, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-field--exemplo": {
+          "id": "formulários-field--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

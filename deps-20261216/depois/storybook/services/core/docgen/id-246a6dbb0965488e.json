@@ -1,0 +1,743 @@
+{
+  "components": {
+    "superfícies-postercard": {
+      "id": "superfícies-postercard",
+      "path": "./src/stories/PosterCard.stories.tsx",
+      "name": "PosterCard",
+      "description": "Cartão de mídia: arte com selo, nota, progresso e número de ranking, mais nome, fatos e ações. É o tijolo\nde prateleiras (`MediaShelf`) e grades; aceita `href` (link), `onOpen` (botão) ou `selectable` (marcação).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PosterCard",
+        "exportName": "PosterCard",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do título; vira o rótulo acessível do cartão.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "src": {
+            "name": "src",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Arte principal. Sem ela, fica o gradiente com as iniciais do título.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "fallbackSrc": {
+            "name": "fallbackSrc",
+            "required": false,
+            "type": {
+              "name": "string | string[] | undefined"
+            },
+            "description": "Artes de reserva, tentadas em ordem quando a anterior falha.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "meta": {
+            "name": "meta",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Linha de fatos abaixo do nome (ano, temporada, duração).",
+            "defaultValue": null,
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "badge": {
+            "name": "badge",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Selo sobre a arte (ex.: \"novo\", \"dublado\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "score": {
+            "name": "score",
+            "required": false,
+            "type": {
+              "name": "number | null | undefined"
+            },
+            "description": "Nota 0–10, exibida como pílula no pé da arte.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "rank": {
+            "name": "rank",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Posição no Top 10 (1 a 10): numeral grande sobreposto ao canto da arte.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "progress": {
+            "name": "progress",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Progresso 0–1 de \"continuar assistindo\"; desenha a barra no pé da arte.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "watched": {
+            "name": "watched",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Já assistido: esmaece a arte.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "watchedLabel": {
+            "name": "watchedLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo que explica o estado esmaecido a quem usa leitor de tela.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Destino do cartão. Sem `href`, o cartão é um botão que chama `onOpen`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "onOpen": {
+            "name": "onOpen",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Ação de abertura quando não há `href`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "selectable": {
+            "name": "selectable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Modo seleção: a caixa de marcação nativa fica no canto da arte e o cartão inteiro alterna a marca.\nNão abre o item; `href` e `onOpen` são ignorados enquanto ele está ativo.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "selected": {
+            "name": "selected",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Estado marcado do modo seleção (controlado).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "onSelectedChange": {
+            "name": "onSelectedChange",
+            "required": false,
+            "type": {
+              "name": "(selected: boolean) => void"
+            },
+            "description": "Chamado com o novo estado quando a pessoa marca ou desmarca o cartão.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Botões de ação abaixo da capa (ex.: marcar como visto, remover). Ficam sempre visíveis, sem hover,\ne nunca aninham dentro do link ou botão do cartão.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "progressLabel": {
+            "name": "progressLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo da barra de progresso; padrão é o título.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "ratio": {
+            "name": "ratio",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"poster\" | \"wide\"",
+              "value": [
+                {
+                  "value": "\"poster\""
+                },
+                {
+                  "value": "\"wide\""
+                }
+              ]
+            },
+            "description": "Proporção da arte. `wide` serve para \"continuar assistindo\".",
+            "defaultValue": {
+              "value": "\"poster\""
+            },
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "referrerPolicy": {
+            "name": "referrerPolicy",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\"",
+              "value": [
+                {
+                  "value": "\"\""
+                },
+                {
+                  "value": "\"no-referrer\""
+                },
+                {
+                  "value": "\"no-referrer-when-downgrade\""
+                },
+                {
+                  "value": "\"origin\""
+                },
+                {
+                  "value": "\"origin-when-cross-origin\""
+                },
+                {
+                  "value": "\"same-origin\""
+                },
+                {
+                  "value": "\"strict-origin\""
+                },
+                {
+                  "value": "\"strict-origin-when-cross-origin\""
+                },
+                {
+                  "value": "\"unsafe-url\""
+                }
+              ]
+            },
+            "description": "Repassado ao `<img>`, ex.: `\"no-referrer\"` para CDNs que bloqueiam hotlink.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PosterCardProps",
+              "fileName": "src/components/PosterCard/PosterCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PosterCardProps",
+                "fileName": "src/components/PosterCard/PosterCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "Nome do título; vira o rótulo acessível do cartão.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "src": {
+          "name": "src",
+          "description": "Arte principal. Sem ela, fica o gradiente com as iniciais do título.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "fallbackSrc": {
+          "name": "fallbackSrc",
+          "description": "Artes de reserva, tentadas em ordem quando a anterior falha.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | string[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | undefined"
+            }
+          }
+        },
+        "meta": {
+          "name": "meta",
+          "description": "Linha de fatos abaixo do nome (ano, temporada, duração).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "badge": {
+          "name": "badge",
+          "description": "Selo sobre a arte (ex.: \"novo\", \"dublado\").",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "score": {
+          "name": "score",
+          "description": "Nota 0–10, exibida como pílula no pé da arte.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | null | undefined"
+            }
+          }
+        },
+        "rank": {
+          "name": "rank",
+          "description": "Posição no Top 10 (1 a 10): numeral grande sobreposto ao canto da arte.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "progress": {
+          "name": "progress",
+          "description": "Progresso 0–1 de \"continuar assistindo\"; desenha a barra no pé da arte.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "watched": {
+          "name": "watched",
+          "description": "Já assistido: esmaece a arte.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "watchedLabel": {
+          "name": "watchedLabel",
+          "description": "Rótulo que explica o estado esmaecido a quem usa leitor de tela.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "Destino do cartão. Sem `href`, o cartão é um botão que chama `onOpen`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onOpen": {
+          "name": "onOpen",
+          "description": "Ação de abertura quando não há `href`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "selectable": {
+          "name": "selectable",
+          "description": "Modo seleção: a caixa de marcação nativa fica no canto da arte e o cartão inteiro alterna a marca.\nNão abre o item; `href` e `onOpen` são ignorados enquanto ele está ativo.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "Estado marcado do modo seleção (controlado).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onSelectedChange": {
+          "name": "onSelectedChange",
+          "description": "Chamado com o novo estado quando a pessoa marca ou desmarca o cartão.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(selected: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(selected: boolean) => void"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Botões de ação abaixo da capa (ex.: marcar como visto, remover). Ficam sempre visíveis, sem hover,\ne nunca aninham dentro do link ou botão do cartão.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "progressLabel": {
+          "name": "progressLabel",
+          "description": "Rótulo da barra de progresso; padrão é o título.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ratio": {
+          "name": "ratio",
+          "description": "Proporção da arte. `wide` serve para \"continuar assistindo\".",
+          "type": {
+            "required": false,
+            "raw": "\"poster\" | \"wide\"",
+            "name": "enum",
+            "value": [
+              "poster",
+              "wide"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"poster\" | \"wide\""
+            },
+            "defaultValue": {
+              "summary": "\"poster\""
+            }
+          }
+        },
+        "referrerPolicy": {
+          "name": "referrerPolicy",
+          "description": "Repassado ao `<img>`, ex.: `\"no-referrer\"` para CDNs que bloqueiam hotlink.",
+          "type": {
+            "required": false,
+            "raw": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\"",
+            "name": "enum",
+            "value": [
+              "",
+              "no-referrer",
+              "no-referrer-when-downgrade",
+              "origin",
+              "origin-when-cross-origin",
+              "same-origin",
+              "strict-origin",
+              "strict-origin-when-cross-origin",
+              "unsafe-url"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

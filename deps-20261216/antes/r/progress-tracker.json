@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-tracker",
+  "type": "registry:block",
+  "title": "ProgressTracker",
+  "description": "Checklist de primeiros passos: barra de progresso e passos que se marcam, com auto-play para demonstração.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/progress-tracker-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { ProgressTracker } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [steps, setSteps] = useState([\n    { id: \"importar\", label: \"Conectar as ferramentas que você já usa\" },\n    { id: \"projeto\", label: \"Criar o primeiro projeto\", done: true },\n    { id: \"convite\", label: \"Convidar alguém do time\" },\n    { id: \"tema\", label: \"Escolher um tema\" },\n  ]);\n  return <ProgressTracker steps={steps} onChange={setSteps} />;\n}\n"
+    }
+  ]
+}

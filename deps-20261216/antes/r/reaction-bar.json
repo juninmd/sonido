@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reaction-bar",
+  "type": "registry:block",
+  "title": "ReactionBar",
+  "description": "Curtir, comentar, repostar e compartilhar numa pílula só, com contadores que rolam ao mudar.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/reaction-bar-demo.tsx",
+      "type": "registry:component",
+      "content": "import { ReactionBar, Stack, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack gap=\"md\">\n      <ReactionBar\n        label=\"Reações ao post\"\n        reactions={{\n          like: { count: 42, active: true },\n          comment: { count: 7 },\n          repost: { count: 3 },\n          share: { count: 1280 },\n        }}\n        onReact={() => {}}\n      />\n      <ReactionBar\n        label=\"Avalie a resposta\"\n        actions={[\"like\", \"share\"]}\n        reactions={{ like: { count: 0 }, share: { count: 1 } }}\n        onReact={() => {}}\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

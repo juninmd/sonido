@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-dock": {
+      "id": "navegação-dock",
+      "name": "Dock",
+      "path": "./src/stories/Dock.stories.tsx",
+      "import": "import { Dock, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-dock--exemplo": {
+          "id": "navegação-dock--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

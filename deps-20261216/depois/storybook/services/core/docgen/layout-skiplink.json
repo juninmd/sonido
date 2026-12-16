@@ -1,0 +1,86 @@
+{
+  "components": {
+    "layout-skiplink": {
+      "id": "layout-skiplink",
+      "path": "./src/stories/SkipLink.stories.tsx",
+      "name": "SkipLink",
+      "description": "Link \"Pular para o conteúdo\": invisível até receber foco do teclado, quando aparece\ncomo selo fixo no canto (WCAG 2.4.1 Bypass Blocks). O salto vai para o elemento com\nesse id; dê `tabIndex={-1}` a ele para o foco acompanhar o salto.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SkipLink",
+        "exportName": "SkipLink",
+        "filePath": "src/index.ts",
+        "props": {
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Destino do salto. Padrão `#conteudo` (o id do `<main>` nos blocos e no template).",
+            "defaultValue": {
+              "value": "\"#conteudo\""
+            },
+            "parent": {
+              "name": "SkipLinkProps",
+              "fileName": "src/components/SkipLink/SkipLink.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkipLinkProps",
+                "fileName": "src/components/SkipLink/SkipLink.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLAnchorElement> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/SkipLink/SkipLink.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "href": {
+          "name": "href",
+          "description": "Destino do salto. Padrão `#conteudo` (o id do `<main>` nos blocos e no template).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"#conteudo\""
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLAnchorElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLAnchorElement> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

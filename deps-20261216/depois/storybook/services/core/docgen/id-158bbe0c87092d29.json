@@ -1,0 +1,223 @@
+{
+  "components": {
+    "formulários-rating": {
+      "id": "formulários-rating",
+      "path": "./src/stories/Rating.stories.tsx",
+      "name": "Rating",
+      "description": "Avaliação em estrelas (gold = avaliação). Interativa como radiogroup.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Rating",
+        "exportName": "Rating",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RatingProps",
+              "fileName": "src/components/Rating/Rating.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RatingProps",
+                "fileName": "src/components/Rating/Rating.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "5"
+            },
+            "parent": {
+              "name": "RatingProps",
+              "fileName": "src/components/Rating/Rating.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RatingProps",
+                "fileName": "src/components/Rating/Rating.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: number) => void"
+            },
+            "description": "Sem `onChange` = somente leitura.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RatingProps",
+              "fileName": "src/components/Rating/Rating.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RatingProps",
+                "fileName": "src/components/Rating/Rating.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RatingProps",
+              "fileName": "src/components/Rating/Rating.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RatingProps",
+                "fileName": "src/components/Rating/Rating.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "20"
+            },
+            "parent": {
+              "name": "RatingProps",
+              "fileName": "src/components/Rating/Rating.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RatingProps",
+                "fileName": "src/components/Rating/Rating.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RatingProps",
+              "fileName": "src/components/Rating/Rating.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RatingProps",
+                "fileName": "src/components/Rating/Rating.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "5"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Sem `onChange` = somente leitura.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "20"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

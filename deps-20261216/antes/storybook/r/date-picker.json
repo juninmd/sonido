@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker",
+  "type": "registry:block",
+  "title": "DatePicker",
+  "description": "Campo de data: abre um `Calendar` num `Popover`. Fecha ao escolher, com Esc ou clique fora.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/date-picker-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { DatePicker } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [data, setData] = useState(null);\n  return (\n    <div style={{ maxWidth: 280, minHeight: 420 }}>\n      <DatePicker label=\"Data da entrega\" value={data} onChange={setData} min={new Date()} hint=\"Só datas a partir de hoje.\" />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

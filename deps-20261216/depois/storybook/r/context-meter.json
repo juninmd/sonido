@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-meter",
+  "type": "registry:block",
+  "title": "ContextMeter",
+  "description": "Quanto da janela de contexto do modelo está ocupado, e por quê.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/context-meter-demo.tsx",
+      "type": "registry:component",
+      "content": "import { ContextMeter, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <ContextMeter\n      limit={200000}\n      parts={[\n        { label: \"Instruções\", tokens: 12000 },\n        { label: \"Conversa\", tokens: 64000 },\n        { label: \"Arquivos\", tokens: 38000 },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

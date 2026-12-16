@@ -1,0 +1,121 @@
+{
+  "components": {
+    "feedback-scrollprogress": {
+      "id": "feedback-scrollprogress",
+      "path": "./src/stories/ScrollProgress.stories.tsx",
+      "name": "ScrollProgress",
+      "description": "Barra fina no topo da página que cresce com a rolagem (progresso de leitura).\nOnde há `animation-timeline`, o CSS anima a barra na linha do tempo da rolagem (sem JS por frame);\no JS só mantém `aria-valuenow` e o fallback.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ScrollProgress",
+        "exportName": "ScrollProgress",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo acessível da barra.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollProgressProps",
+              "fileName": "src/components/ScrollProgress/ScrollProgress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScrollProgressProps",
+                "fileName": "src/components/ScrollProgress/ScrollProgress.tsx"
+              }
+            ]
+          },
+          "showAfter": {
+            "name": "showAfter",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Percentual de rolagem (0–100) a partir do qual a barra aparece.",
+            "defaultValue": {
+              "value": "5"
+            },
+            "parent": {
+              "name": "ScrollProgressProps",
+              "fileName": "src/components/ScrollProgress/ScrollProgress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScrollProgressProps",
+                "fileName": "src/components/ScrollProgress/ScrollProgress.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollProgressProps",
+              "fileName": "src/components/ScrollProgress/ScrollProgress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScrollProgressProps",
+                "fileName": "src/components/ScrollProgress/ScrollProgress.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Rótulo acessível da barra.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showAfter": {
+          "name": "showAfter",
+          "description": "Percentual de rolagem (0–100) a partir do qual a barra aparece.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "5"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

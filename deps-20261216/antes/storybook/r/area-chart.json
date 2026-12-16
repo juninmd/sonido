@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "area-chart",
+  "type": "registry:block",
+  "title": "AreaChart",
+  "description": "AreaChart com estados de carregando, erro e vazio (mesmo contrato do BarChart).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/area-chart-demo.tsx",
+      "type": "registry:component",
+      "content": "import { AreaChart } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const dias = Array.from({ length: 30 }, (_, i) => i + 1 + \" nov\");\n  const ouvintes = dias.map((_, i) => Math.round(4200 + i * 95 + Math.sin(i / 2.2) * 600));\n  const novos = dias.map((_, i) => Math.round(900 + i * 30 + Math.cos(i / 3) * 220));\n  return (\n    <AreaChart\n      label=\"Ouvintes por dia em novembro\"\n      labels={dias}\n      series={[\n        { name: \"Ouvintes\", values: ouvintes, tone: \"accent\" },\n        { name: \"Novos\", values: novos, tone: \"aqua\" },\n      ]}\n      format={(n) => n.toLocaleString(\"pt-BR\")}\n    />\n  );\n}\n"
+    }
+  ]
+}

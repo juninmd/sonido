@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "type": "registry:block",
+  "title": "Pagination",
+  "description": "Paginação acessível com anterior/próxima e página atual em `aria-current`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/pagination-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Pagination } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [page, setPage] = useState(6);\n  return <Pagination page={page} pages={24} onChange={setPage} />;\n}\n"
+    }
+  ]
+}

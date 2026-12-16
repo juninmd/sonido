@@ -1,0 +1,92 @@
+{
+  "components": {
+    "ações-actionmenu": {
+      "id": "ações-actionmenu",
+      "path": "./src/stories/ActionMenu.stories.tsx",
+      "name": "ActionMenu",
+      "description": "Botão redondo de criar que abre as ações possíveis. Teclado e foco vêm do menu do Sonido.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ActionMenu",
+        "exportName": "ActionMenu",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do botão, ex.: \"Criar\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionMenuProps",
+              "fileName": "src/components/ActionMenu/ActionMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActionMenuProps",
+                "fileName": "src/components/ActionMenu/ActionMenu.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "ActionMenuItem[]",
+              "element": {
+                "name": "ActionMenuItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionMenuProps",
+              "fileName": "src/components/ActionMenu/ActionMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActionMenuProps",
+                "fileName": "src/components/ActionMenu/ActionMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Nome do botão, ex.: \"Criar\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "ActionMenuItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ActionMenuItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ActionMenuItem[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

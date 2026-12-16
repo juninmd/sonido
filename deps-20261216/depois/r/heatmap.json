@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "heatmap",
+  "type": "registry:block",
+  "title": "Heatmap",
+  "description": "Mapa de calor em cinco faixas de uma matiz, com entrada escalonada (franca-segura + canto-heat).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/heatmap-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Heatmap } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst D = [\"Seg\", \"Ter\", \"Qua\", \"Qui\", \"Sex\", \"Sáb\", \"Dom\"];\nconst H = [];\nfor (let i = 0; i < 24; i++) H.push(String(i).padStart(2, \"0\"));\nconst data = D.map((_, d) =>\n  H.map((_, h) => {\n    const base = (h >= 18 && h <= 23 ? 6 : h >= 7 && h <= 9 ? 4 : 1) + (d >= 4 ? 3 : 0);\n    return Math.max(0, Math.round(base + Math.sin(d * 3 + h) * 2));\n  }),\n);\nexport default function Demo() {\n  return (\n    <Heatmap\n      data={data}\n      rowLabels={D}\n      colLabels={H}\n      label=\"Ocorrências por dia e hora\"\n      format={(v) => v + \" ocorrências\"}\n    />\n  );\n}\n"
+    }
+  ]
+}

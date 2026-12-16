@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-datastate": {
+      "id": "feedback-datastate",
+      "name": "DataState",
+      "path": "./src/stories/DataState.stories.tsx",
+      "import": "import { DataState, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-datastate--exemplo": {
+          "id": "feedback-datastate--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

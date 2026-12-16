@@ -1,0 +1,1 @@
+import{t as e}from"./Globe.5gRafvtI.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{label:`Centros de distribuição`,markers:[{label:`São Paulo`,lat:-23.5,lng:-46.6},{label:`Recife`,lat:-8,lng:-34.9},{label:`Lisboa`,lat:38.7,lng:-9.1},{label:`Nova York`,lat:40.7,lng:-74}],arcs:[[0,1],[0,2],[0,3]]})}export{r as default};

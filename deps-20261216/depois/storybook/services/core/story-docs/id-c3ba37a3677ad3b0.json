@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-subtabs": {
+      "id": "navegação-subtabs",
+      "name": "SubTabs",
+      "path": "./src/stories/SubTabs.stories.tsx",
+      "import": "import { LiveExample, SubTabs } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-subtabs--exemplo": {
+          "id": "navegação-subtabs--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

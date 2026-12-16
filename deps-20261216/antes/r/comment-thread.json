@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "comment-thread",
+  "type": "registry:block",
+  "title": "CommentThread",
+  "description": "Um comentário com respostas: autor, hora, menções destacadas, status dobrável do assistente e respostas novas.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/comment-thread-demo.tsx",
+      "type": "registry:component",
+      "content": "import { CommentThread } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const me = { name: \"Lena Hartmann\" };\n  const atlas = { name: \"Atlas\", assistant: true };\n  const initial = [\n    {\n      id: \"1\",\n      author: me,\n      text: \"@Atlas confere o ciclo de vida do token nos testes?\",\n      createdAt: \"agora\",\n    },\n    {\n      id: \"2\",\n      author: atlas,\n      text: \"Confirmei: o token expira em 15 minutos e o refresh roda no interceptor.\",\n      createdAt: \"há 1 min\",\n      status: {\n        label: \"Buscou em 4 arquivos\",\n        details: \"src/auth/token.ts, src/auth/interceptor.ts, test/auth.spec.ts\",\n      },\n    },\n  ];\n  return (\n    <CommentThread\n      messages={initial}\n      currentUser={me}\n      assistant={atlas}\n      onClose={() => {}}\n      onReply={async (text) => {\n        await new Promise((r) => setTimeout(r, 700));\n        return {\n          id: \"r\" + Date.now(),\n          author: atlas,\n          text: \"Recebido. Vou verificar \" + text + \" e já respondo aqui.\",\n          createdAt: \"agora\",\n        };\n      }}\n    />\n  );\n}\n"
+    }
+  ]
+}

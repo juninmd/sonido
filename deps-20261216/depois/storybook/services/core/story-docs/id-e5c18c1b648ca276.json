@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-togglecard": {
+      "id": "formulários-togglecard",
+      "name": "ToggleCard",
+      "path": "./src/stories/ToggleCard.stories.tsx",
+      "import": "import { LiveExample, ToggleCard } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-togglecard--exemplo": {
+          "id": "formulários-togglecard--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

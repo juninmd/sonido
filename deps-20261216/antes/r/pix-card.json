@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pix-card",
+  "type": "registry:block",
+  "title": "PixCard",
+  "description": "Card de cobrança Pix: valor, recebedor e o \"copia e cola\" (BR Code com CRC) com botão de copiar.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/pix-card-demo.tsx",
+      "type": "registry:component",
+      "content": "import { PixCard } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return <PixCard pixKey=\"contato@sonido.dev\" name=\"Sonido Pagamentos\" city=\"Sao Paulo\" amount={49.9} txid=\"PEDIDO42\" />;\n}\n"
+    }
+  ]
+}

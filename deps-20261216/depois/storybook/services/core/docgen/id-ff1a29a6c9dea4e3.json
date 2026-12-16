@@ -1,0 +1,85 @@
+{
+  "components": {
+    "formulários-inputgroup": {
+      "id": "formulários-inputgroup",
+      "path": "./src/stories/InputGroup.stories.tsx",
+      "name": "InputGroup",
+      "description": "Campo com elementos colados, montado em partes: `InputGroup.Addon`, `InputGroup.Input`,\n`InputGroup.Button` e `InputGroup.Text` (também exportadas como `InputGroupAddon`, `InputGroupInput`...).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "InputGroup",
+        "exportName": "InputGroup",
+        "filePath": "src/index.ts",
+        "props": {
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Desabilitado: esmaece o grupo inteiro. Desabilite também o `InputGroup.Input`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputGroupProps",
+              "fileName": "src/components/InputGroup/InputGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputGroupProps",
+                "fileName": "src/components/InputGroup/InputGroup.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputGroupProps",
+              "fileName": "src/components/InputGroup/InputGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputGroupProps",
+                "fileName": "src/components/InputGroup/InputGroup.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "disabled": {
+          "name": "disabled",
+          "description": "Desabilitado: esmaece o grupo inteiro. Desabilite também o `InputGroup.Input`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

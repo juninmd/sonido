@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-lens": {
+      "id": "dados-lens",
+      "name": "Lens",
+      "path": "./src/stories/Lens.stories.tsx",
+      "import": "import { Lens, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-lens--exemplo": {
+          "id": "dados-lens--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

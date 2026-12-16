@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-table",
+  "type": "registry:block",
+  "title": "DataTable",
+  "description": "Tabela com ordenação por coluna (`aria-sort`) e cabeçalho fixo opcional (`stickyHeader`).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/data-table-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Badge, DataTable, Pagination, SearchField, Stack, Text, useDataTable } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst rows = [\n  { id: \"1\", t: \"Hades\", h: 62, r: 4.9, s: \"Zerado\" },\n  { id: \"2\", t: \"Celeste\", h: 18, r: 4.7, s: \"Jogando\" },\n  { id: \"3\", t: \"Outer Wilds\", h: 24, r: 4.8, s: \"Zerado\" },\n  { id: \"4\", t: \"Disco Elysium\", h: 41, r: 4.6, s: \"Pausado\" },\n];\nconst tone = { Zerado: \"success\", Jogando: \"aqua\", Pausado: \"warning\" };\nconst cols = [\n  { key: \"t\", label: \"Título\", render: (r) => r.t, sort: (r) => r.t },\n  {\n    key: \"s\",\n    label: \"Status\",\n    render: (r) => (\n      <Badge tone={tone[r.s]} dot>\n        {r.s}\n      </Badge>\n    ),\n  },\n  {\n    key: \"h\",\n    label: \"Horas\",\n    align: \"end\",\n    render: (r) => r.h + \"h\",\n    sort: (r) => r.h,\n  },\n];\nfunction Receita() {\n  const many = Array.from({ length: 23 }, (_, i) => ({ ...rows[i % 4], id: String(i + 1), t: rows[i % 4].t + \" \" + (i + 1) }));\n  const t = useDataTable({ rows: many, columns: cols, rowKey: (r) => r.id, pageSize: 5 });\n  return (\n    <Stack gap=\"md\">\n      <SearchField label=\"Filtrar jogos\" value={t.query} onChange={t.setQuery} />\n      <DataTable label=\"Jogos (receita)\" {...t.tableProps} rowName={(r) => r.t} />\n      <Stack direction=\"row\" gap=\"md\" align=\"center\" justify=\"between\" wrap>\n        <Text size=\"xs\" tone=\"dim\" numeric>\n          {t.from}–{t.to} de {t.total} · {t.selected.size} selecionado(s)\n        </Text>\n        <Pagination page={t.page} pages={t.pages} onChange={t.setPage} />\n      </Stack>\n    </Stack>\n  );\n}\nexport default function Demo() {\n  return (\n    <Stack gap=\"lg\">\n      <Receita />\n      <DataTable\n        label=\"Jogos\"\n        rows={rows}\n        rowKey={(r) => r.id}\n        rowProps={(r) => ({ \"aria-selected\": r.s === \"Jogando\", className: r.s === \"Jogando\" ? \"is-active\" : \"\" })}\n        columns={cols}\n      />\n      <DataTable label=\"Sem jogos\" rows={[]} rowKey={(r) => r.id} empty=\"Nenhum jogo no filtro.\" columns={cols} />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

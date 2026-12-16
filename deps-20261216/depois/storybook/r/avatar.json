@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:block",
+  "title": "Avatar",
+  "description": "Foto ou iniciais com cor estável derivada do nome.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/avatar-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Avatar, AvatarGroup, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const n = [\n    \"Ana Lima\",\n    \"Bruno Reis\",\n    \"Carla Souza\",\n    \"Diego Alves\",\n    \"Eva Martins\",\n    \"Fábio Nunes\",\n  ];\n  return (\n    <Stack direction=\"row\" gap=\"xl\">\n      <Avatar name=\"Antonio Junior\" size={56} status=\"online\" ring />\n      <Avatar name=\"Ana Lima\" status=\"away\" />\n      <Avatar\n        name=\"—\"\n        icon={\n          <svg viewBox=\"0 0 24 24\" width={20} height={20} aria-hidden>\n            <path d=\"M8 4v6m8-6v6M6 10h12v3a6 6 0 0 1-12 0z\" fill=\"none\" stroke=\"currentColor\" strokeWidth={2} strokeLinecap=\"round\" />\n          </svg>\n        }\n      />\n      <Avatar name=\"Bruno Reis\" status=\"busy\" />\n      <AvatarGroup max={4}>\n        {n.map((x) => (\n          <Avatar key={x} name={x} />\n        ))}\n      </AvatarGroup>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

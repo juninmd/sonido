@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-forcegraph": {
+      "id": "dados-forcegraph",
+      "name": "ForceGraph",
+      "path": "./src/stories/ForceGraph.stories.tsx",
+      "import": "import { ForceGraph, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-forcegraph--exemplo": {
+          "id": "dados-forcegraph--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

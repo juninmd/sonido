@@ -1,0 +1,212 @@
+{
+  "components": {
+    "feedback-saveindicator": {
+      "id": "feedback-saveindicator",
+      "path": "./src/stories/SaveIndicator.stories.tsx",
+      "name": "SaveIndicator",
+      "description": "Estado do salvamento automático (SettingsSaveIndicator do mika): ponto, giro, check e erro em pílula viva.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SaveIndicator",
+        "exportName": "SaveIndicator",
+        "filePath": "src/index.ts",
+        "props": {
+          "state": {
+            "name": "state",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"idle\" | \"dirty\" | \"saving\" | \"saved\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"idle\""
+                },
+                {
+                  "value": "\"dirty\""
+                },
+                {
+                  "value": "\"saving\""
+                },
+                {
+                  "value": "\"saved\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SaveIndicatorProps",
+              "fileName": "src/components/SaveIndicator/SaveIndicator.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SaveIndicatorProps",
+                "fileName": "src/components/SaveIndicator/SaveIndicator.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SaveIndicatorProps",
+              "fileName": "src/components/SaveIndicator/SaveIndicator.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SaveIndicatorProps",
+                "fileName": "src/components/SaveIndicator/SaveIndicator.tsx"
+              }
+            ]
+          },
+          "hideAfter": {
+            "name": "hideAfter",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Some sozinho depois de \"salvo\" (ms).",
+            "defaultValue": {
+              "value": "3000"
+            },
+            "parent": {
+              "name": "SaveIndicatorProps",
+              "fileName": "src/components/SaveIndicator/SaveIndicator.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SaveIndicatorProps",
+                "fileName": "src/components/SaveIndicator/SaveIndicator.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "Partial<Record<\"error\" | \"dirty\" | \"saving\" | \"saved\", string>>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SaveIndicatorProps",
+              "fileName": "src/components/SaveIndicator/SaveIndicator.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SaveIndicatorProps",
+                "fileName": "src/components/SaveIndicator/SaveIndicator.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SaveIndicatorProps",
+              "fileName": "src/components/SaveIndicator/SaveIndicator.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SaveIndicatorProps",
+                "fileName": "src/components/SaveIndicator/SaveIndicator.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "state": {
+          "name": "state",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"idle\" | \"dirty\" | \"saving\" | \"saved\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "idle",
+              "dirty",
+              "saving",
+              "saved",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"idle\" | \"dirty\" | \"saving\" | \"saved\" | \"error\""
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hideAfter": {
+          "name": "hideAfter",
+          "description": "Some sozinho depois de \"salvo\" (ms).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3000"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<Record<\"error\" | \"dirty\" | \"saving\" | \"saved\", string>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<Record<\"error\" | \"dirty\" | \"saving\" | \"saved\", string>>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

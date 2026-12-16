@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loader",
+  "type": "registry:block",
+  "title": "Loader",
+  "description": "Indicador de espera com mais presença que o `Spinner`. Com movimento reduzido, fica parado.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/loader-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Loader, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack direction=\"row\" gap=\"xl\" wrap align=\"center\">\n      <Loader variant=\"dots\" />\n      <Loader variant=\"bars\" />\n      <Loader variant=\"morph\" />\n      <Loader variant=\"orbit\" />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "donut-chart",
+  "type": "registry:block",
+  "title": "DonutChart",
+  "description": "DonutChart com estados de carregando, erro e vazio (mesmo contrato do BarChart).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/donut-chart-demo.tsx",
+      "type": "registry:component",
+      "content": "import { DonutChart } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <DonutChart\n      label=\"Ouvintes por dispositivo\"\n      centerValue=\"58%\"\n      centerLabel=\"no celular\"\n      data={[\n        { label: \"Celular\", value: 58 },\n        { label: \"Desktop\", value: 27 },\n        { label: \"TV\", value: 9 },\n        { label: \"Carro\", value: 6 },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "components": {
+    "assistente-promptinput": {
+      "id": "assistente-promptinput",
+      "path": "./src/stories/PromptInput.stories.tsx",
+      "name": "PromptInput",
+      "description": "Compositor de mensagem para assistente: cresce com o texto, Enter envia, Shift+Enter quebra linha,\naceita anexos e troca o enviar por parar enquanto a resposta chega.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PromptInput",
+        "exportName": "PromptInput",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível do campo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto controlado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "onSubmit": {
+            "name": "onSubmit",
+            "required": true,
+            "type": {
+              "name": "(text: string, files: File[]) => void"
+            },
+            "description": "Envio por Enter ou pelo botão. O campo e os anexos são limpos em seguida.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "busy": {
+            "name": "busy",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Resposta em andamento: o botão de enviar vira parar.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "onStop": {
+            "name": "onStop",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Chamado pelo botão de parar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "accept": {
+            "name": "accept",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Tipos aceitos no anexo. Sem isto o botão de anexar não aparece.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "tools": {
+            "name": "tools",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Controles extras na barra de baixo (modelo, modo, voz).",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/PromptInput/PromptInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Nome acessível do campo.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Texto controlado.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "onSubmit": {
+          "name": "onSubmit",
+          "description": "Envio por Enter ou pelo botão. O campo e os anexos são limpos em seguida.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(text: string, files: File[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(text: string, files: File[]) => void"
+            }
+          }
+        },
+        "busy": {
+          "name": "busy",
+          "description": "Resposta em andamento: o botão de enviar vira parar.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onStop": {
+          "name": "onStop",
+          "description": "Chamado pelo botão de parar.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "accept": {
+          "name": "accept",
+          "description": "Tipos aceitos no anexo. Sem isto o botão de anexar não aparece.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tools": {
+          "name": "tools",
+          "description": "Controles extras na barra de baixo (modelo, modo, voz).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

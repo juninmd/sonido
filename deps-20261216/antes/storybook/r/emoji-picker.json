@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "emoji-picker",
+  "type": "registry:block",
+  "title": "EmojiPicker",
+  "description": "Grade de emojis com busca por nome, sem acento nem biblioteca.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/emoji-picker-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { EmojiPicker, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [picked, setPicked] = useState(\"\");\n  return (\n    <Stack gap=\"sm\">\n      <EmojiPicker label=\"Reagir\" onSelect={setPicked} />\n      <Text tone=\"dim\" size=\"xs\">{picked ? \"Escolhido: \" + picked : \"Nada escolhido.\"}</Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

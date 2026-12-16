@@ -1,0 +1,14 @@
+{
+  "components": {
+    "movimento-usemotionpref": {
+      "id": "movimento-usemotionpref",
+      "path": "./src/stories/MotionPref.stories.tsx",
+      "name": "useMotionPref",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/MotionPref.stories.tsx: (39:0)\n> 39 | const meta: Meta = {\n     | ^\n\n./src/stories/MotionPref.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { LiveExample } from \"../../.storybook/live\";\nimport \"../index\";\n\nconst code = `function Demo() {\n  const { pref, setPref, animate } = useMotionPref();\n  const [n, setN] = useState(0);\n  const contar = () => {\n    const t0 = performance.now();\n    const passo = (agora) => {\n      const v = countValue(0, 48213, agora - t0, animate ? 1400 : 0);\n      setN(v);\n      if (v < 48213) requestAnimationFrame(passo);\n    };\n    requestAnimationFrame(passo);\n  };\n  return (\n    <Stack gap=\"lg\" style={{ maxWidth: 420 }}>\n      <RadioGroup\n        label=\"Movimento\"\n        value={pref}\n        onChange={setPref}\n        options={Object.entries(MOTION_PREF_LABELS).map(([value, label]) => ({ value, label }))}\n      />\n      <div style={{ font: \"800 var(--sn-text-display) / 1 var(--sn-font-display)\", fontVariantNumeric: \"tabular-nums\" }}>\n        {Math.round(n).toLocaleString(\"pt-BR\")}\n      </div>\n      <Stack direction=\"row\" wrap={false}>\n        <Button size=\"sm\" onClick={contar}>Contar com easeOutCubic</Button>\n        <Text tone=\"dim\" size=\"xs\">{animate ? \"Animando\" : \"Sem animação\"}</Text>\n      </Stack>\n    </Stack>\n  );\n}\n\nrender(<Demo />);\n`;\n\nconst meta: Meta = {\n  title: \"Movimento/useMotionPref\",\n  parameters: {\n    sonido: { code },\n    docs: {\n      description: {\n        component: `Preferência de movimento salva no navegador e compartilhada entre componentes: Sistema segue o reduced-motion, Sempre força animação, Nunca desliga. BlackHole e flyTo já obedecem. Inclui easeOutCubic e countValue para contagens.`,\n      },\n    },\n  },\n};\nexport default meta;\n\nexport const Exemplo: StoryObj = { render: () => <LiveExample code={code} /> };\n"
+      }
+    }
+  }
+}

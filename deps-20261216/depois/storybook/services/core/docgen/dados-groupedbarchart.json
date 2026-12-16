@@ -1,0 +1,422 @@
+{
+  "components": {
+    "dados-groupedbarchart": {
+      "id": "dados-groupedbarchart",
+      "path": "./src/stories/GroupedBarChart.stories.tsx",
+      "name": "GroupedBarChart",
+      "description": "GroupedBarChart com estados de carregando, erro e vazio (mesmo contrato do BarChart).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "GroupedBarChart",
+        "exportName": "GroupedBarChart",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título acessível.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupedBarChartProps",
+              "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupedBarChartProps",
+                "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": true,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Uma categoria por grupo de colunas (ex.: dias da semana).",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupedBarChartProps",
+              "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupedBarChartProps",
+                "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+              }
+            ]
+          },
+          "series": {
+            "name": "series",
+            "required": true,
+            "type": {
+              "name": "ChartSeries[]",
+              "element": {
+                "name": "ChartSeries"
+              }
+            },
+            "description": "Cada série vira uma coluna dentro do grupo (ex.: esta semana e a passada).",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupedBarChartProps",
+              "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupedBarChartProps",
+                "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "(n: number) => string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupedBarChartProps",
+              "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupedBarChartProps",
+                "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupedBarChartProps",
+              "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupedBarChartProps",
+                "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+              }
+            ]
+          },
+          "ticks": {
+            "name": "ticks",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupedBarChartProps",
+              "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupedBarChartProps",
+                "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+              }
+            ]
+          },
+          "legend": {
+            "name": "legend",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupedBarChartProps",
+              "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupedBarChartProps",
+                "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Carregando: mostra o esqueleto no lugar do gráfico.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupedBarChartProps",
+              "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupedBarChartProps",
+                "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Erro ao carregar: `true` ou o texto do erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupedBarChartProps",
+              "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupedBarChartProps",
+                "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra \"Tentar de novo\" no estado de erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupedBarChartProps",
+              "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupedBarChartProps",
+                "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+              }
+            ]
+          },
+          "emptyTitle": {
+            "name": "emptyTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do estado vazio (sem dados).",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupedBarChartProps",
+              "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupedBarChartProps",
+                "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupedBarChartProps",
+              "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupedBarChartProps",
+                "fileName": "src/components/GroupedBarChart/GroupedBarChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Título acessível.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Uma categoria por grupo de colunas (ex.: dias da semana).",
+          "type": {
+            "required": true,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "series": {
+          "name": "series",
+          "description": "Cada série vira uma coluna dentro do grupo (ex.: esta semana e a passada).",
+          "type": {
+            "required": true,
+            "raw": "ChartSeries[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ChartSeries"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ChartSeries[]"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(n: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(n: number) => string"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "ticks": {
+          "name": "ticks",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "legend": {
+          "name": "legend",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Carregando: mostra o esqueleto no lugar do gráfico.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erro ao carregar: `true` ou o texto do erro.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "Mostra \"Tentar de novo\" no estado de erro.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "emptyTitle": {
+          "name": "emptyTitle",
+          "description": "Título do estado vazio (sem dados).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

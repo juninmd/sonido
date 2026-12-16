@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "signature-pad",
+  "type": "registry:block",
+  "title": "SignaturePad",
+  "description": "Área para assinar com dedo, caneta ou mouse, com desfazer e limpar.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/signature-pad-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { SignaturePad, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [png, setPng] = useState(null);\n  return (\n    <Stack gap=\"sm\">\n      <SignaturePad label=\"Assine aqui\" onChange={setPng} />\n      <Text tone=\"dim\" size=\"xs\">\n        {png ? \"Assinatura pronta para enviar.\" : \"Ainda sem assinatura.\"}\n      </Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

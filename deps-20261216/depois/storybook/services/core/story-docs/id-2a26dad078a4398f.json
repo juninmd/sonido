@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-navrail": {
+      "id": "navegação-navrail",
+      "name": "NavRail",
+      "path": "./src/stories/NavRail.stories.tsx",
+      "import": "import { LiveExample, NavRail } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-navrail--exemplo": {
+          "id": "navegação-navrail--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

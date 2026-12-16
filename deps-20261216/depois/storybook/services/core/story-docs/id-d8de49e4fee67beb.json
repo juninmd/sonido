@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-stepper": {
+      "id": "navegação-stepper",
+      "name": "Stepper",
+      "path": "./src/stories/Stepper.stories.tsx",
+      "import": "import { LiveExample, Stepper } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-stepper--exemplo": {
+          "id": "navegação-stepper--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

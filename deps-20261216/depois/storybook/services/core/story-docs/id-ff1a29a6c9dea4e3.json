@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-inputgroup": {
+      "id": "formulários-inputgroup",
+      "name": "InputGroup",
+      "path": "./src/stories/InputGroup.stories.tsx",
+      "import": "import { InputGroup, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-inputgroup--exemplo": {
+          "id": "formulários-inputgroup--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

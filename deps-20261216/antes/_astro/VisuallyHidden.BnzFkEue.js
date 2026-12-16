@@ -1,0 +1,1 @@
+import{n as e,t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r({as:t=`span`,focusable:r,className:i,children:a,ref:o,...s}){return(0,n.jsx)(t,{"data-slot":`visually-hidden`,ref:o,className:e(r?`sn-visually-hidden-focusable`:`sn-visually-hidden`,i),...s,children:a})}export{r as t};

@@ -1,0 +1,57 @@
+{
+  "components": {
+    "movimento-magnetic": {
+      "id": "movimento-magnetic",
+      "path": "./src/stories/Magnetic.stories.tsx",
+      "name": "Magnetic",
+      "description": "Puxa o conteúdo de leve na direção do mouse. Envolva um único botão de destaque.\nNão age no toque nem com movimento reduzido.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Magnetic",
+        "exportName": "Magnetic",
+        "filePath": "src/index.ts",
+        "props": {
+          "strength": {
+            "name": "strength",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Deslocamento máximo em px na direção do ponteiro.",
+            "defaultValue": {
+              "value": "8"
+            },
+            "parent": {
+              "name": "MagneticProps",
+              "fileName": "src/components/Magnetic/Magnetic.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MagneticProps",
+                "fileName": "src/components/Magnetic/Magnetic.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "strength": {
+          "name": "strength",
+          "description": "Deslocamento máximo em px na direção do ponteiro.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "8"
+            }
+          }
+        }
+      }
+    }
+  }
+}

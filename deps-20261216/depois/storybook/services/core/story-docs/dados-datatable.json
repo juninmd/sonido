@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-datatable": {
+      "id": "dados-datatable",
+      "name": "DataTable",
+      "path": "./src/stories/DataTable.stories.tsx",
+      "import": "import { DataTable, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-datatable--exemplo": {
+          "id": "dados-datatable--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

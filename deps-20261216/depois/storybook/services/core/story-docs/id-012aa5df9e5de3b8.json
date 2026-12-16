@@ -1,0 +1,29 @@
+{
+  "components": {
+    "superfícies-surface": {
+      "id": "superfícies-surface",
+      "name": "Surface",
+      "path": "./src/stories/Surface.stories.tsx",
+      "import": "import { LiveExample, Surface } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-surface--exemplo": {
+          "id": "superfícies-surface--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        },
+        "superfícies-surface--reflexo": {
+          "id": "superfícies-surface--reflexo",
+          "name": "Reflexo",
+          "snippet": "const Reflexo = () => <LiveExample code={specularCode} />;",
+          "template": [
+            "const Reflexo = () => <LiveExample code={specularCode} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

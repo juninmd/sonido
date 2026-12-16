@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "video-player",
+  "type": "registry:block",
+  "title": "VideoPlayer",
+  "description": "`<video>` já ligado aos controles do Sonido: busca, volume, velocidade, legendas, PiP, tela cheia e atalhos.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/video-player-demo.tsx",
+      "type": "registry:component",
+      "content": "import { VideoPlayer } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <VideoPlayer\n      label=\"Apresentação do produto\"\n      src=\"data:video/mp4;base64,\"\n      tracks={[{ src: \"data:text/vtt,WEBVTT\", lang: \"pt-BR\", label: \"Português\" }]}\n    />\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sub-tabs",
+  "type": "registry:block",
+  "title": "SubTabs",
+  "description": "O controle segmentado pequeno que fica sob o cabeçalho de uma aba (Status, GitHub, Steam).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/sub-tabs-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Stack, SubTabs, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [value, setValue] = useState(\"desejos\");\n  return (\n    <Stack>\n      <SubTabs\n        label=\"Seções da Steam\"\n        value={value}\n        onChange={setValue}\n        items={[\n          { key: \"loja\", label: \"Loja\" },\n          { key: \"desejos\", label: \"Desejos\", badge: 12 },\n          { key: \"jogos\", label: \"Jogos\" },\n          { key: \"atualizacoes\", label: \"Atualizações\", badge: 1, tone: \"hot\" },\n        ]}\n      />\n      <SubTabs\n        label=\"Densidade\"\n        dense\n        value={value}\n        onChange={setValue}\n        items={[\n          { key: \"loja\", label: \"Loja\" },\n          { key: \"desejos\", label: \"Desejos\", badge: 12 },\n          { key: \"jogos\", label: \"Jogos\" },\n        ]}\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

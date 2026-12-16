@@ -1,0 +1,14 @@
+{
+  "components": {
+    "dados-formatadores": {
+      "id": "dados-formatadores",
+      "path": "./src/stories/Formatadores.stories.tsx",
+      "name": "Formatadores",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/Formatadores.stories.tsx: (44:0)\n> 44 | const meta: Meta = {\n     | ^\n\n./src/stories/Formatadores.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { LiveExample } from \"../../.storybook/live\";\nimport \"../index\";\n\nconst code = `function Demo() {\n  const [ref, size] = useSize();\n  const linhas = [\n    [\"formatBytes(1536)\", formatBytes(1536)],\n    [\"formatBytes(1023.99 * 1024)\", formatBytes(1023.99 * 1024)],\n    [\"splitBytes(13.3e9)\", splitBytes(13.3e9).join(\" | \")],\n    [\"formatCount(1240)\", formatCount(1240)],\n    [\"formatCount(2_500_000)\", formatCount(2_500_000)],\n    [\"formatAge(Date.now() - 3 dias)\", formatAge(Date.now() - 3 * 86400000)],\n    [\"formatElapsed(3725)\", formatElapsed(3725)],\n    [\"baseName(caminho)\", baseName(\"C:\\\\\\\\Users\\\\\\\\ana\\\\\\\\a.iso\")],\n  ];\n  return (\n    <Stack gap=\"lg\" align=\"start\">\n      <table style={{ borderCollapse: \"collapse\", fontSize: \"var(--sn-text-sm)\" }}>\n        <tbody>\n          {linhas.map(([f, r]) => (\n            <tr key={f}>\n              <td style={{ padding: \"var(--sn-space-1-5) var(--sn-space-4) var(--sn-space-1-5) 0\", fontFamily: \"var(--sn-font-mono)\", color: \"var(--sn-color-text-dim)\" }}>{f}</td>\n              <td style={{ fontFamily: \"var(--sn-font-mono)\", color: \"var(--sn-color-gold)\" }}>{r}</td>\n            </tr>\n          ))}\n        </tbody>\n      </table>\n      <div\n        ref={ref}\n        style={{ resize: \"both\", overflow: \"hidden\", width: 240, height: 100, maxWidth: \"100%\", display: \"grid\", placeContent: \"center\", borderRadius: \"var(--sn-radius)\", border: \"1px solid var(--sn-color-border)\", background: \"var(--sn-gradient-soft)\" }}\n      >\n        <strong style={{ font: \"700 var(--sn-text-lg) var(--sn-font-display)\" }}>\n          useSize: {size.width} × {size.height}\n        </strong>\n      </div>\n    </Stack>\n  );\n}\n\nrender(<Demo />);\n`;\n\nconst meta: Meta = {\n  title: \"Dados/Formatadores\",\n  parameters: {\n    sonido: { code },\n    docs: {\n      description: {\n        component: `Utilitários pt-BR do faxina: formatBytes (base 1024, sem \"1.024 KB\"), splitBytes, formatCount, formatAge, formatElapsed e baseName. Mais o hook useSize, que mede um elemento com ResizeObserver.`,\n      },\n    },\n  },\n};\nexport default meta;\n\nexport const Exemplo: StoryObj = { render: () => <LiveExample code={code} /> };\n"
+      }
+    }
+  }
+}

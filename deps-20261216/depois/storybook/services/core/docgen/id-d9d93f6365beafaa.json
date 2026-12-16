@@ -1,0 +1,86 @@
+{
+  "components": {
+    "formulários-form": {
+      "id": "formulários-form",
+      "path": "./src/stories/Form.stories.tsx",
+      "name": "Form",
+      "description": "Formulário ligado ao `useForm`: `Form.Field`, `Form.Message` e `Form.Submit`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Form",
+        "exportName": "Form",
+        "filePath": "src/index.ts",
+        "props": {
+          "form": {
+            "name": "form",
+            "required": true,
+            "type": {
+              "name": "FormApi<V, T>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormProps",
+              "fileName": "src/components/Form/Form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormProps",
+                "fileName": "src/components/Form/Form.tsx"
+              }
+            ]
+          },
+          "onSubmit": {
+            "name": "onSubmit",
+            "required": true,
+            "type": {
+              "name": "(data: T) => unknown"
+            },
+            "description": "Recebe os dados já validados e tipados pelo schema.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormProps",
+              "fileName": "src/components/Form/Form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormProps",
+                "fileName": "src/components/Form/Form.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "form": {
+          "name": "form",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "FormApi<V, T>"
+          },
+          "table": {
+            "type": {
+              "summary": "FormApi<V, T>"
+            }
+          }
+        },
+        "onSubmit": {
+          "name": "onSubmit",
+          "description": "Recebe os dados já validados e tipados pelo schema.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(data: T) => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "(data: T) => unknown"
+            }
+          }
+        }
+      }
+    }
+  }
+}

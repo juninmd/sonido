@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "type": "registry:block",
+  "title": "Card",
+  "description": "Contêiner de conteúdo, montado em partes: `Card.Media`, `Card.Header`, `Card.Title`, `Card.Description`,",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/card-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Badge, Button, Card, CardBody, CardFooter, CardHeader, CardTitle, Grid, ProgressBar, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  return (\n    <Grid min=\"240px\">\n      <Card tilt>\n        <CardHeader>\n          <CardTitle>Hollow Knight</CardTitle>\n          <Badge tone=\"aqua\" dot>\n            Jogando\n          </Badge>\n        </CardHeader>\n        <CardBody>32h jogadas · 87% das conquistas</CardBody>\n        <ProgressBar value={0.87} label=\"Conquistas\" size=\"sm\" />\n        <CardFooter>\n          <Button size=\"sm\" iconStart={<Icon name=\"play\" />}>\n            Continuar\n          </Button>\n        </CardFooter>\n      </Card>\n      <Card surface=\"solid\" interactive>\n        <CardHeader>\n          <CardTitle>Lição 12</CardTitle>\n          <Badge tone=\"gold\">+20 XP</Badge>\n        </CardHeader>\n        <CardBody>Passado simples · 15 exercícios</CardBody>\n        <CardFooter>\n          <Button size=\"sm\" variant=\"secondary\">\n            Revisar\n          </Button>\n        </CardFooter>\n      </Card>\n      <Card surface=\"solid\">\n        <Card.Media />\n        <Card.Header>\n          <Card.Title>Plano Pro</Card.Title>\n          <Card.Description>Para quem lança toda semana.</Card.Description>\n        </Card.Header>\n        <Card.Body>R$ 39/mês</Card.Body>\n        <Card.Footer>\n          <Button size=\"sm\" variant=\"ghost\">\n            Detalhes\n          </Button>\n          <Button size=\"sm\">Assinar</Button>\n        </Card.Footer>\n      </Card>\n      <Card as=\"section\" aria-label=\"Resumo da semana\">\n        <CardTitle>Seção semântica</CardTitle>\n        <CardBody>Com a prop as, a superfície vira section, article, form, li ou fieldset sem perder o estilo.</CardBody>\n      </Card>\n      <Card href=\"#licao-3\" padding=\"sm\" surface=\"solid\" actions={<Button size=\"sm\" variant=\"ghost\">Remover</Button>}>\n        <CardTitle>Lição 3</CardTitle>\n        <CardBody>Com href o cartão inteiro vira link; as ações ficam fora dele, sem botão aninhado.</CardBody>\n      </Card>\n      <Card as=\"fieldset\" padding=\"sm\" surface=\"solid\">\n        <legend>Lembretes</legend>\n        <label>\n          <input type=\"checkbox\" defaultChecked /> Revisão diária\n        </label>\n      </Card>\n    </Grid>\n  );\n}\n"
+    }
+  ]
+}

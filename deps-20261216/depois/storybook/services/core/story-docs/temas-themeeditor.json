@@ -1,0 +1,21 @@
+{
+  "components": {
+    "temas-themeeditor": {
+      "id": "temas-themeeditor",
+      "name": "ThemeEditor",
+      "path": "./src/stories/ThemeEditor.stories.tsx",
+      "import": "import { LiveExample, ThemeEditor } from '@juninmd/sonido';",
+      "stories": {
+        "temas-themeeditor--exemplo": {
+          "id": "temas-themeeditor--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

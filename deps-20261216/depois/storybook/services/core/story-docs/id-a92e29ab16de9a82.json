@@ -1,0 +1,21 @@
+{
+  "components": {
+    "exibição-annotatedtext": {
+      "id": "exibição-annotatedtext",
+      "name": "AnnotatedText",
+      "path": "./src/stories/AnnotatedText.stories.tsx",
+      "import": "import { AnnotatedText, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "exibição-annotatedtext--exemplo": {
+          "id": "exibição-annotatedtext--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

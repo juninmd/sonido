@@ -1,0 +1,1 @@
+@layer sonido.components{.sn-trail{z-index:1;pointer-events:none;border-radius:inherit;position:absolute;inset:0;overflow:hidden}.sn-trail__canvas{width:100%;height:100%;display:block}@media (prefers-reduced-motion:reduce){.sn-trail{display:none}}@media (forced-colors:active){.sn-trail{display:none}}}

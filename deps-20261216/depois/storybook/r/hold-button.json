@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hold-button",
+  "type": "registry:block",
+  "title": "HoldButton",
+  "description": "Confirma segurando o botão: soltar antes cancela. Funciona com toque, mouse, Espaço e Enter.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/hold-button-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { HoldButton, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [count, setCount] = useState(0);\n  return (\n    <Stack direction=\"row\">\n      <HoldButton onConfirm={() => setCount(count + 1)}>Segure para apagar</HoldButton>\n      <Text tone=\"dim\" size=\"xs\">\n        {\"Apagados: \" + count}\n      </Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

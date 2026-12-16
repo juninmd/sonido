@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime.BLXQ4ufn.js";import{t}from"./react.CV8pkG9t.js";import{t as n}from"./Pagination.BzgDM3MZ.js";import{t as r}from"./jsx-runtime.JXLYCgal.js";var i=e(t(),1),a=r();function o(){let[e,t]=(0,i.useState)(6);return(0,a.jsx)(n,{page:e,pages:24,onChange:t})}export{o as default};

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "masked-field",
+  "type": "registry:block",
+  "title": "MaskedField",
+  "description": "Campo com máscara brasileira (CPF, CNPJ, CEP, telefone) e validação ao sair do campo.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/masked-field-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { MaskedField, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [cpf, setCpf] = useState(\"12345678909\");\n  const [cnpj, setCnpj] = useState(\"11222333000100\");\n  const [cep, setCep] = useState(\"01310100\");\n  const [tel, setTel] = useState(\"11987654321\");\n  return (\n    <Stack gap=\"lg\" style={{ maxWidth: 300 }}>\n      <MaskedField label=\"CPF\" mask=\"cpf\" value={cpf} onChange={setCpf} />\n      <MaskedField label=\"CNPJ\" mask=\"cnpj\" value={cnpj} onChange={setCnpj} hint=\"Saia do campo: este CNPJ é inválido.\" />\n      <MaskedField label=\"CEP\" mask=\"cep\" value={cep} onChange={setCep} />\n      <MaskedField label=\"Celular\" mask=\"phone\" value={tel} onChange={setTel} />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

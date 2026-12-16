@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "carousel",
+  "type": "registry:block",
+  "title": "Carousel",
+  "description": "Faixa horizontal com scroll-snap e setas que rolam uma página (nerd-watch).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/carousel-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Artwork, Button, Card, CardBody, CardTitle, Carousel, Stack, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nconst T = [\n  \"Hades\",\n  \"Celeste\",\n  \"Inside\",\n  \"Limbo\",\n  \"Tunic\",\n  \"Hollow Knight\",\n  \"Cuphead\",\n  \"Ori\",\n  \"Fez\",\n  \"Braid\",\n  \"Journey\",\n  \"Gris\",\n];\nconst notas = [\n  { t: \"Lição 1\", d: \"Saudações.\" },\n  { t: \"Lição 2\", d: \"Passado simples, com revisão de verbos irregulares e dez exercícios de tradução.\" },\n  { t: \"Lição 3\", d: \"Pedidos.\" },\n];\nexport default function Demo() {\n  return (\n    <Stack gap=\"lg\">\n      <Carousel\n        title=\"Jogados recentemente\"\n        icon={<Icon name=\"play\" />}\n        itemWidth={130}\n        action={\n          <Button variant=\"link\" size=\"sm\">\n            Ver tudo\n          </Button>\n        }\n      >\n        {T.map((x) => (\n          <Artwork key={x} title={x} />\n        ))}\n      </Carousel>\n      <Carousel title=\"Alturas diferentes\" rail=\"auto\" itemWidth={200}>\n        {notas.map((n) => (\n          <Card key={n.t} padding=\"sm\" surface=\"solid\">\n            <CardTitle>{n.t}</CardTitle>\n            <CardBody>{n.d}</CardBody>\n          </Card>\n        ))}\n      </Carousel>\n      <Carousel title=\"Sem itens\" emptyLabel=\"Nada na lista ainda.\" />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

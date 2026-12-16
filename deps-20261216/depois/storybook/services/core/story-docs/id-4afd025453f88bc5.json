@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-hero": {
+      "id": "superfícies-hero",
+      "name": "Hero",
+      "path": "./src/stories/Hero.stories.tsx",
+      "import": "import { Hero, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-hero--exemplo": {
+          "id": "superfícies-hero--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

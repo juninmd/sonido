@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "time-picker",
+  "type": "registry:block",
+  "title": "TimePicker",
+  "description": "Campo de hora do dia: digite ou escolha da lista, no mesmo visual do `TextField`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/time-picker-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Grid, TimePicker } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [runAt, setRunAt] = useState(\"09:30\");\n  const [digest, setDigest] = useState(\"21:00\");\n  return (\n    <Grid min=\"180px\">\n      <TimePicker\n        label=\"Executa às\"\n        value={runAt}\n        onChange={setRunAt}\n        step={15}\n        hint=\"Todo dia útil, no seu fuso horário.\"\n      />\n      <TimePicker\n        label=\"Resumo do dia às\"\n        value={digest}\n        onChange={setDigest}\n        step={30}\n        min=\"06:00\"\n        hint=\"Entre 6h e 23h. Digite 930 ou 9:30 pm.\"\n      />\n    </Grid>\n  );\n}\n"
+    }
+  ]
+}

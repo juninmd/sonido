@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ações-actionmenu": {
+      "id": "ações-actionmenu",
+      "name": "ActionMenu",
+      "path": "./src/stories/ActionMenu.stories.tsx",
+      "import": "import { ActionMenu, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "ações-actionmenu--exemplo": {
+          "id": "ações-actionmenu--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

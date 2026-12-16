@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-scanprogress": {
+      "id": "feedback-scanprogress",
+      "name": "ScanProgress",
+      "path": "./src/stories/ScanProgress.stories.tsx",
+      "import": "import { LiveExample, ScanProgress } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-scanprogress--exemplo": {
+          "id": "feedback-scanprogress--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-skeleton": {
+      "id": "feedback-skeleton",
+      "name": "Skeleton",
+      "path": "./src/stories/Skeleton.stories.tsx",
+      "import": "import { LiveExample, Skeleton } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-skeleton--exemplo": {
+          "id": "feedback-skeleton--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

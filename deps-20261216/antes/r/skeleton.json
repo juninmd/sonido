@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:block",
+  "title": "Skeleton",
+  "description": "Placeholder com brilho enquanto o conteúdo carrega.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/skeleton-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Skeleton } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <div style={{ maxWidth: 420 }}>\n      <Skeleton media rows={3} />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

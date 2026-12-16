@@ -1,0 +1,173 @@
+{
+  "components": {
+    "superfícies-ambientbackdrop": {
+      "id": "superfícies-ambientbackdrop",
+      "path": "./src/stories/AmbientBackdrop.stories.tsx",
+      "name": "AmbientBackdrop",
+      "description": "Fundo atmosférico com duas manchas de cor desfocadas e vinheta (games-gallery + nerd-watch).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AmbientBackdrop",
+        "exportName": "AmbientBackdrop",
+        "filePath": "src/index.ts",
+        "props": {
+          "colors": {
+            "name": "colors",
+            "required": false,
+            "type": {
+              "name": "[string, string]"
+            },
+            "description": "Duas cores do ambiente (ex.: tiradas da capa em foco). Padrão: as do tema.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AmbientBackdropProps",
+              "fileName": "src/components/AmbientBackdrop/AmbientBackdrop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AmbientBackdropProps",
+                "fileName": "src/components/AmbientBackdrop/AmbientBackdrop.tsx"
+              }
+            ]
+          },
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"fixed\" | \"absolute\"",
+              "value": [
+                {
+                  "value": "\"fixed\""
+                },
+                {
+                  "value": "\"absolute\""
+                }
+              ]
+            },
+            "description": "`fixed` cobre a viewport; `absolute` cobre o pai posicionado.",
+            "defaultValue": {
+              "value": "\"fixed\""
+            },
+            "parent": {
+              "name": "AmbientBackdropProps",
+              "fileName": "src/components/AmbientBackdrop/AmbientBackdrop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AmbientBackdropProps",
+                "fileName": "src/components/AmbientBackdrop/AmbientBackdrop.tsx"
+              }
+            ]
+          },
+          "animated": {
+            "name": "animated",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Deriva lenta das manchas (desliga com reduced-motion).",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "AmbientBackdropProps",
+              "fileName": "src/components/AmbientBackdrop/AmbientBackdrop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AmbientBackdropProps",
+                "fileName": "src/components/AmbientBackdrop/AmbientBackdrop.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AmbientBackdropProps",
+              "fileName": "src/components/AmbientBackdrop/AmbientBackdrop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AmbientBackdropProps",
+                "fileName": "src/components/AmbientBackdrop/AmbientBackdrop.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "colors": {
+          "name": "colors",
+          "description": "Duas cores do ambiente (ex.: tiradas da capa em foco). Padrão: as do tema.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "[string, string]"
+          },
+          "table": {
+            "type": {
+              "summary": "[string, string]"
+            }
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "`fixed` cobre a viewport; `absolute` cobre o pai posicionado.",
+          "type": {
+            "required": false,
+            "raw": "\"fixed\" | \"absolute\"",
+            "name": "enum",
+            "value": [
+              "fixed",
+              "absolute"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"fixed\" | \"absolute\""
+            },
+            "defaultValue": {
+              "summary": "\"fixed\""
+            }
+          }
+        },
+        "animated": {
+          "name": "animated",
+          "description": "Deriva lenta das manchas (desliga com reduced-motion).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

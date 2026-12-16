@@ -1,0 +1,285 @@
+{
+  "components": {
+    "dados-stat": {
+      "id": "dados-stat",
+      "path": "./src/stories/Stat.stories.tsx",
+      "name": "Stat",
+      "description": "Cartão de KPI: número animado, variação colorida e sparkline.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Stat",
+        "exportName": "Stat",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatProps",
+              "fileName": "src/components/Stat/Stat.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatProps",
+                "fileName": "src/components/Stat/Stat.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatProps",
+              "fileName": "src/components/Stat/Stat.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatProps",
+                "fileName": "src/components/Stat/Stat.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "(n: number) => string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatProps",
+              "fileName": "src/components/Stat/Stat.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatProps",
+                "fileName": "src/components/Stat/Stat.tsx"
+              }
+            ]
+          },
+          "delta": {
+            "name": "delta",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Variação em %, ex.: 12.5 ou -3.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatProps",
+              "fileName": "src/components/Stat/Stat.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatProps",
+                "fileName": "src/components/Stat/Stat.tsx"
+              }
+            ]
+          },
+          "deltaLabel": {
+            "name": "deltaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto ao lado da variação, ex.: \"vs. semana passada\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatProps",
+              "fileName": "src/components/Stat/Stat.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatProps",
+                "fileName": "src/components/Stat/Stat.tsx"
+              }
+            ]
+          },
+          "trend": {
+            "name": "trend",
+            "required": false,
+            "type": {
+              "name": "number[]",
+              "element": {
+                "name": "number"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatProps",
+              "fileName": "src/components/Stat/Stat.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatProps",
+                "fileName": "src/components/Stat/Stat.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatProps",
+              "fileName": "src/components/Stat/Stat.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatProps",
+                "fileName": "src/components/Stat/Stat.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatProps",
+              "fileName": "src/components/Stat/Stat.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatProps",
+                "fileName": "src/components/Stat/Stat.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(n: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(n: number) => string"
+            }
+          }
+        },
+        "delta": {
+          "name": "delta",
+          "description": "Variação em %, ex.: 12.5 ou -3.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "deltaLabel": {
+          "name": "deltaLabel",
+          "description": "Texto ao lado da variação, ex.: \"vs. semana passada\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "trend": {
+          "name": "trend",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "number[]",
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "number[]"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

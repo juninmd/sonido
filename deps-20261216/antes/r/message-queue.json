@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-queue",
+  "type": "registry:block",
+  "title": "MessageQueue",
+  "description": "Fila do que a pessoa escreveu enquanto o assistente ainda respondia.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/message-queue-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { MessageQueue } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [items, setItems] = useState([\n    { id: \"1\", text: \"Agora mostre por região\" },\n    { id: \"2\", text: \"E exporte em CSV\" },\n  ]);\n  return <MessageQueue items={items} onRemove={(id) => setItems(items.filter((i) => i.id !== id))} />;\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "assistente-messageactions": {
+      "id": "assistente-messageactions",
+      "name": "MessageActions",
+      "path": "./src/stories/MessageActions.stories.tsx",
+      "import": "import { LiveExample, MessageActions } from '@juninmd/sonido';",
+      "stories": {
+        "assistente-messageactions--exemplo": {
+          "id": "assistente-messageactions--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

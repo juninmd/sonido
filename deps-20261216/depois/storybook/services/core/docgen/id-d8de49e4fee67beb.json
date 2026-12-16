@@ -1,0 +1,212 @@
+{
+  "components": {
+    "navegação-stepper": {
+      "id": "navegação-stepper",
+      "path": "./src/stories/Stepper.stories.tsx",
+      "name": "Stepper",
+      "description": "Passos de um fluxo (onboarding, checkout). Concluído, atual e pendente.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Stepper",
+        "exportName": "Stepper",
+        "filePath": "src/index.ts",
+        "props": {
+          "steps": {
+            "name": "steps",
+            "required": true,
+            "type": {
+              "name": "Step[]",
+              "element": {
+                "name": "Step"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/Stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/Stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "current": {
+            "name": "current",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Índice do passo atual (0…n). `n` = todos concluídos.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/Stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/Stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"horizontal\""
+            },
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/Stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/Stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "collapseLabels": {
+            "name": "collapseLabels",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Em largura estreita (container ≤ 520px) mostra só o rótulo do passo atual; os outros\nficam para leitores de tela. `false` mantém todos os rótulos visíveis.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/Stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/Stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/Stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/Stepper/Stepper.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "steps": {
+          "name": "steps",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "Step[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Step"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Step[]"
+            }
+          }
+        },
+        "current": {
+          "name": "current",
+          "description": "Índice do passo atual (0…n). `n` = todos concluídos.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            }
+          }
+        },
+        "collapseLabels": {
+          "name": "collapseLabels",
+          "description": "Em largura estreita (container ≤ 520px) mostra só o rótulo do passo atual; os outros\nficam para leitores de tela. `false` mantém todos os rótulos visíveis.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

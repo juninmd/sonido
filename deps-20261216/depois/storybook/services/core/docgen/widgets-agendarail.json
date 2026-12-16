@@ -1,0 +1,156 @@
+{
+  "components": {
+    "widgets-agendarail": {
+      "id": "widgets-agendarail",
+      "path": "./src/stories/AgendaRail.stories.tsx",
+      "name": "AgendaRail",
+      "description": "Linha do dia do canto-widget: reuniões, tarefas com horário e janelas livres num trilho,\ncom a linha do \"agora\" e um ponto que bate. Eventos em andamento ganham o anel de contagem.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AgendaRail",
+        "exportName": "AgendaRail",
+        "filePath": "src/index.ts",
+        "props": {
+          "events": {
+            "name": "events",
+            "required": true,
+            "type": {
+              "name": "AgendaEvent[]",
+              "element": {
+                "name": "AgendaEvent"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AgendaRailProps",
+              "fileName": "src/components/AgendaRail/AgendaRail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AgendaRailProps",
+                "fileName": "src/components/AgendaRail/AgendaRail.tsx"
+              }
+            ]
+          },
+          "now": {
+            "name": "now",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Minuto atual; a linha do agora fica antes do próximo evento.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AgendaRailProps",
+              "fileName": "src/components/AgendaRail/AgendaRail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AgendaRailProps",
+                "fileName": "src/components/AgendaRail/AgendaRail.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AgendaRailProps",
+              "fileName": "src/components/AgendaRail/AgendaRail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AgendaRailProps",
+                "fileName": "src/components/AgendaRail/AgendaRail.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AgendaRailProps",
+              "fileName": "src/components/AgendaRail/AgendaRail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AgendaRailProps",
+                "fileName": "src/components/AgendaRail/AgendaRail.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "events": {
+          "name": "events",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "AgendaEvent[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "AgendaEvent"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "AgendaEvent[]"
+            }
+          }
+        },
+        "now": {
+          "name": "now",
+          "description": "Minuto atual; a linha do agora fica antes do próximo evento.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "movimento-motion": {
+      "id": "movimento-motion",
+      "name": "Motion",
+      "path": "./src/stories/Motion.stories.tsx",
+      "import": "import { LiveExample, Motion } from '@juninmd/sonido';",
+      "stories": {
+        "movimento-motion--exemplo": {
+          "id": "movimento-motion--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

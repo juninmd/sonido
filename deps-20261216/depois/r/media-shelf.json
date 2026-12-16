@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "media-shelf",
+  "type": "registry:block",
+  "title": "MediaShelf",
+  "description": "Prateleira de mídia: o `Carousel` com os quatro estados de uma região de dados (carregando,",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/media-shelf-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Button, MediaShelf, PosterCard, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst filmes = [\n  \"Horizonte Vermelho\",\n  \"Duas Luas\",\n  \"O Mapa Invertido\",\n  \"Maré Alta\",\n  \"Arquivo Morto\",\n  \"Cidade Nula\",\n  \"Sol de Inverno\",\n  \"Rota 9\",\n];\nexport default function Demo() {\n  return (\n    <Stack gap=\"lg\">\n      <MediaShelf\n        title=\"Continuar assistindo\"\n        action={<Button variant=\"link\" size=\"sm\">Ver tudo</Button>}\n        itemWidth={148}\n      >\n        {filmes.map((f) => (\n          <PosterCard key={f} title={f} onOpen={() => {}} meta=\"T2 · Ep 5\" progress={0.35} />\n        ))}\n      </MediaShelf>\n      <MediaShelf title=\"Carregando\" loading skeletonCount={5} itemWidth={148} />\n      <MediaShelf\n        title=\"Sem itens\"\n        empty\n        emptyTitle=\"Nada por aqui\"\n        emptyDescription=\"Marque um título como assistindo para ele aparecer.\"\n        itemWidth={148}\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

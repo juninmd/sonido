@@ -1,0 +1,360 @@
+{
+  "components": {
+    "superfícies-surface": {
+      "id": "superfícies-surface",
+      "path": "./src/stories/Surface.stories.tsx",
+      "name": "Surface",
+      "description": "Material de vidro do Sonido como bloco simples, para montar componentes próprios.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Surface",
+        "exportName": "Surface",
+        "filePath": "src/index.ts",
+        "props": {
+          "depth": {
+            "name": "depth",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"raised\" | \"flat\" | \"recessed\"",
+              "value": [
+                {
+                  "value": "\"raised\""
+                },
+                {
+                  "value": "\"flat\""
+                },
+                {
+                  "value": "\"recessed\""
+                }
+              ]
+            },
+            "description": "`raised` flutua sobre o fundo; `flat` é vidro sem sombra; `recessed` afunda (campos, poços de dados).",
+            "defaultValue": {
+              "value": "\"raised\""
+            },
+            "parent": {
+              "name": "SurfaceProps",
+              "fileName": "src/components/Surface/Surface.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SurfaceProps",
+                "fileName": "src/components/Surface/Surface.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"violet\""
+                },
+                {
+                  "value": "\"aqua\""
+                },
+                {
+                  "value": "\"gold\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "Tinta funcional no vidro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SurfaceProps",
+              "fileName": "src/components/Surface/Surface.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SurfaceProps",
+                "fileName": "src/components/Surface/Surface.tsx"
+              }
+            ]
+          },
+          "padding": {
+            "name": "padding",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "SurfaceProps",
+              "fileName": "src/components/Surface/Surface.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SurfaceProps",
+                "fileName": "src/components/Surface/Surface.tsx"
+              }
+            ]
+          },
+          "radius": {
+            "name": "radius",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"control\" | \"md\" | \"lg\" | \"pill\"",
+              "value": [
+                {
+                  "value": "\"control\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"pill\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "SurfaceProps",
+              "fileName": "src/components/Surface/Surface.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SurfaceProps",
+                "fileName": "src/components/Surface/Surface.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Passa classes e props para o único filho (ex.: um `<a>` ou `<section>`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SurfaceProps",
+              "fileName": "src/components/Surface/Surface.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SurfaceProps",
+                "fileName": "src/components/Surface/Surface.tsx"
+              }
+            ]
+          },
+          "specular": {
+            "name": "specular",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Um reflexo na borda acompanha o ponteiro. Decorativo; some no toque e com movimento reduzido.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SurfaceProps",
+              "fileName": "src/components/Surface/Surface.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SurfaceProps",
+                "fileName": "src/components/Surface/Surface.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Surface/Surface.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "depth": {
+          "name": "depth",
+          "description": "`raised` flutua sobre o fundo; `flat` é vidro sem sombra; `recessed` afunda (campos, poços de dados).",
+          "type": {
+            "required": false,
+            "raw": "\"raised\" | \"flat\" | \"recessed\"",
+            "name": "enum",
+            "value": [
+              "raised",
+              "flat",
+              "recessed"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"raised\" | \"flat\" | \"recessed\""
+            },
+            "defaultValue": {
+              "summary": "\"raised\""
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "Tinta funcional no vidro.",
+          "type": {
+            "required": false,
+            "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "accent",
+              "violet",
+              "aqua",
+              "gold",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            }
+          }
+        },
+        "padding": {
+          "name": "padding",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "radius": {
+          "name": "radius",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"control\" | \"md\" | \"lg\" | \"pill\"",
+            "name": "enum",
+            "value": [
+              "control",
+              "md",
+              "lg",
+              "pill"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"control\" | \"md\" | \"lg\" | \"pill\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Passa classes e props para o único filho (ex.: um `<a>` ou `<section>`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "specular": {
+          "name": "specular",
+          "description": "Um reflexo na borda acompanha o ponteiro. Decorativo; some no toque e com movimento reduzido.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLDivElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLDivElement> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

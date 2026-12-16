@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "type": "registry:block",
+  "title": "Kbd",
+  "description": "Tecla de atalho. Ex.: `<Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/kbd-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Kbd, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack direction=\"row\" gap=\"xl\">\n      <Stack direction=\"row\" gap=\"xs\" wrap={false}>\n        <Kbd>Ctrl</Kbd>\n        <Kbd>K</Kbd>\n        <Text tone=\"dim\">abre a paleta</Text>\n      </Stack>\n      <Stack direction=\"row\" gap=\"xs\" wrap={false}>\n        <Kbd>/</Kbd>\n        <Text tone=\"dim\">busca</Text>\n      </Stack>\n      <Stack direction=\"row\" gap=\"xs\" wrap={false}>\n        <Kbd>1</Kbd>\n        <Text tone=\"dim\">a</Text>\n        <Kbd>9</Kbd>\n        <Text tone=\"dim\">abrem o dock</Text>\n      </Stack>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

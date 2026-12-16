@@ -1,0 +1,29 @@
+{
+  "components": {
+    "ações-sheet": {
+      "id": "ações-sheet",
+      "name": "Sheet",
+      "path": "./src/stories/Sheet.stories.tsx",
+      "import": "import { LiveExample, Sheet } from '@juninmd/sonido';",
+      "stories": {
+        "ações-sheet--exemplo": {
+          "id": "ações-sheet--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        },
+        "ações-sheet--lados": {
+          "id": "ações-sheet--lados",
+          "name": "Lados",
+          "snippet": "const Lados = () => <LiveExample code={sidesCode} />;",
+          "template": [
+            "const Lados = () => <LiveExample code={sidesCode} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

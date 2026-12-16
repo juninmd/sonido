@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-bar",
+  "type": "registry:block",
+  "title": "ProgressBar",
+  "description": "Barra de progresso linear, determinada ou indeterminada.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/progress-bar-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Artwork, ProgressBar, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack style={{ maxWidth: 460 }}>\n      <ProgressBar value={0.62} label=\"Conquistas\" showValue />\n      <ProgressBar value={0.35} label=\"Meta da semana\" showValue tone=\"accent\" />\n      <ProgressBar value={0.9} label=\"Download\" tone=\"aqua\" size=\"sm\" />\n      <ProgressBar label=\"Sincronizando\" size=\"sm\" />\n      <div style={{ position: \"relative\", maxWidth: 160 }}>\n        <Artwork title=\"Horizonte Vermelho\" decorative />\n        <ProgressBar value={0.42} label=\"42% assistido\" size=\"sm\" overlay />\n      </div>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

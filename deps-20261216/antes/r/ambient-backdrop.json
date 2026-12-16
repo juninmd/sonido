@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ambient-backdrop",
+  "type": "registry:block",
+  "title": "AmbientBackdrop",
+  "description": "Fundo atmosférico com duas manchas de cor desfocadas e vinheta (games-gallery + nerd-watch).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/ambient-backdrop-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { AmbientBackdrop, Button, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [cValue, setCValue] = useState(0);\n  const P = [null, [\"#3fe3d3\", \"#7c5cff\"], [\"#ff8a4c\", \"#f5b73d\"]];\n  return (\n    <div\n      style={{\n        position: \"relative\",\n        height: 180,\n        borderRadius: 20,\n        overflow: \"hidden\",\n        border: \"1px solid var(--sn-color-border)\",\n      }}\n    >\n      <AmbientBackdrop position=\"absolute\" colors={P[cValue] || undefined} />\n      <Stack gap=\"md\" style={{ position: \"relative\", padding: \"var(--sn-space-5)\" }}>\n        <div\n          style={{\n            font: \"800 var(--sn-text-xl) / 1 var(--sn-font-display)\",\n            letterSpacing: \"-0.02em\",\n          }}\n        >\n          {cValue === 0 ? \"Cores do tema\" : \"Cores da capa\"}\n        </div>\n        <div>\n          <Button\n            variant=\"secondary\"\n            size=\"sm\"\n            onClick={() => {\n              setCValue((cValue + 1) % 3);\n            }}\n          >\n            Trocar cores\n          </Button>\n        </div>\n      </Stack>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

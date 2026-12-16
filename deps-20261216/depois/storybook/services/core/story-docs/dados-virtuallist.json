@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-virtuallist": {
+      "id": "dados-virtuallist",
+      "name": "VirtualList",
+      "path": "./src/stories/VirtualList.stories.tsx",
+      "import": "import { LiveExample, VirtualList } from '@juninmd/sonido';",
+      "stories": {
+        "dados-virtuallist--exemplo": {
+          "id": "dados-virtuallist--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

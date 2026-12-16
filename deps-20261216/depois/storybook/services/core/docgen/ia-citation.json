@@ -1,0 +1,148 @@
+{
+  "components": {
+    "ia-citation": {
+      "id": "ia-citation",
+      "path": "./src/stories/Citation.stories.tsx",
+      "name": "Citation",
+      "description": "Marca de fonte dentro de uma resposta: abre o trecho e o link no próprio lugar.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Citation",
+        "exportName": "Citation",
+        "filePath": "src/index.ts",
+        "props": {
+          "index": {
+            "name": "index",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Número da fonte no texto.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CitationProps",
+              "fileName": "src/components/Citation/Citation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CitationProps",
+                "fileName": "src/components/Citation/Citation.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CitationProps",
+              "fileName": "src/components/Citation/Citation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CitationProps",
+                "fileName": "src/components/Citation/Citation.tsx"
+              }
+            ]
+          },
+          "url": {
+            "name": "url",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CitationProps",
+              "fileName": "src/components/Citation/Citation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CitationProps",
+                "fileName": "src/components/Citation/Citation.tsx"
+              }
+            ]
+          },
+          "excerpt": {
+            "name": "excerpt",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Trecho da fonte que sustenta a frase.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CitationProps",
+              "fileName": "src/components/Citation/Citation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CitationProps",
+                "fileName": "src/components/Citation/Citation.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "index": {
+          "name": "index",
+          "description": "Número da fonte no texto.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "url": {
+          "name": "url",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "excerpt": {
+          "name": "excerpt",
+          "description": "Trecho da fonte que sustenta a frase.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "components": {
+    "mídia-deviceframe": {
+      "id": "mídia-deviceframe",
+      "path": "./src/stories/DeviceFrame.stories.tsx",
+      "name": "DeviceFrame",
+      "description": "Moldura de notebook ou celular em CSS puro, para documentação, landing e blocos. Segue o tema.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DeviceFrame",
+        "exportName": "DeviceFrame",
+        "filePath": "src/index.ts",
+        "props": {
+          "device": {
+            "name": "device",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"laptop\" | \"phone\"",
+              "value": [
+                {
+                  "value": "\"laptop\""
+                },
+                {
+                  "value": "\"phone\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"laptop\""
+            },
+            "parent": {
+              "name": "DeviceFrameProps",
+              "fileName": "src/components/DeviceFrame/DeviceFrame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeviceFrameProps",
+                "fileName": "src/components/DeviceFrame/DeviceFrame.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Conteúdo da tela: JSX vivo ou `<img>`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DeviceFrameProps",
+              "fileName": "src/components/DeviceFrame/DeviceFrame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeviceFrameProps",
+                "fileName": "src/components/DeviceFrame/DeviceFrame.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Descreve a tela quando ela é só ilustração (print ou miniatura): vira `role=\"img\"` e o conteúdo some\npara o leitor de tela. Sem `label`, o conteúdo continua navegável.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DeviceFrameProps",
+              "fileName": "src/components/DeviceFrame/DeviceFrame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeviceFrameProps",
+                "fileName": "src/components/DeviceFrame/DeviceFrame.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "device": {
+          "name": "device",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"laptop\" | \"phone\"",
+            "name": "enum",
+            "value": [
+              "laptop",
+              "phone"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"laptop\" | \"phone\""
+            },
+            "defaultValue": {
+              "summary": "\"laptop\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Conteúdo da tela: JSX vivo ou `<img>`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Descreve a tela quando ela é só ilustração (print ou miniatura): vira `role=\"img\"` e o conteúdo some\npara o leitor de tela. Sem `label`, o conteúdo continua navegável.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

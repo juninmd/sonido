@@ -1,0 +1,97 @@
+{
+  "components": {
+    "mídia-expandgallery": {
+      "id": "mídia-expandgallery",
+      "path": "./src/stories/ExpandGallery.stories.tsx",
+      "name": "ExpandGallery",
+      "description": "Painéis lado a lado em que o escolhido se abre. No celular empilha na vertical.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ExpandGallery",
+        "exportName": "ExpandGallery",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "ExpandGalleryItem[]",
+              "element": {
+                "name": "ExpandGalleryItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ExpandGalleryProps",
+              "fileName": "src/components/ExpandGallery/ExpandGallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ExpandGalleryProps",
+                "fileName": "src/components/ExpandGallery/ExpandGallery.tsx"
+              }
+            ]
+          },
+          "defaultIndex": {
+            "name": "defaultIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Painel aberto no começo.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "ExpandGalleryProps",
+              "fileName": "src/components/ExpandGallery/ExpandGallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ExpandGalleryProps",
+                "fileName": "src/components/ExpandGallery/ExpandGallery.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "ExpandGalleryItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ExpandGalleryItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ExpandGalleryItem[]"
+            }
+          }
+        },
+        "defaultIndex": {
+          "name": "defaultIndex",
+          "description": "Painel aberto no começo.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        }
+      }
+    }
+  }
+}

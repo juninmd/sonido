@@ -1,0 +1,468 @@
+{
+  "components": {
+    "dados-areachart": {
+      "id": "dados-areachart",
+      "path": "./src/stories/AreaChart.stories.tsx",
+      "name": "AreaChart",
+      "description": "AreaChart com estados de carregando, erro e vazio (mesmo contrato do BarChart).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AreaChart",
+        "exportName": "AreaChart",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título acessível; também vira a legenda da tabela oculta.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AreaChartProps",
+                "fileName": "src/components/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": true,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Rótulos do eixo X, um por ponto.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AreaChartProps",
+                "fileName": "src/components/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "series": {
+            "name": "series",
+            "required": true,
+            "type": {
+              "name": "ChartSeries[]",
+              "element": {
+                "name": "ChartSeries"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AreaChartProps",
+                "fileName": "src/components/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "(n: number) => string"
+            },
+            "description": "Formata os valores do eixo e do tooltip.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AreaChartProps",
+                "fileName": "src/components/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AreaChartProps",
+                "fileName": "src/components/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"area\" | \"line\"",
+              "value": [
+                {
+                  "value": "\"area\""
+                },
+                {
+                  "value": "\"line\""
+                }
+              ]
+            },
+            "description": "`area` (preenchida) ou `line`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AreaChartProps",
+                "fileName": "src/components/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "ticks": {
+            "name": "ticks",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Quantas linhas de grade no eixo Y.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AreaChartProps",
+                "fileName": "src/components/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "legend": {
+            "name": "legend",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra a legenda acima do gráfico.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AreaChartProps",
+                "fileName": "src/components/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Carregando: mostra o esqueleto no lugar do gráfico.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AreaChartProps",
+                "fileName": "src/components/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Erro ao carregar: `true` ou o texto do erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AreaChartProps",
+                "fileName": "src/components/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra \"Tentar de novo\" no estado de erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AreaChartProps",
+                "fileName": "src/components/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "emptyTitle": {
+            "name": "emptyTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do estado vazio (sem dados).",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AreaChartProps",
+                "fileName": "src/components/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AreaChartProps",
+                "fileName": "src/components/AreaChart/AreaChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Título acessível; também vira a legenda da tabela oculta.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Rótulos do eixo X, um por ponto.",
+          "type": {
+            "required": true,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "series": {
+          "name": "series",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "ChartSeries[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ChartSeries"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ChartSeries[]"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "Formata os valores do eixo e do tooltip.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(n: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(n: number) => string"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`area` (preenchida) ou `line`.",
+          "type": {
+            "required": false,
+            "raw": "\"area\" | \"line\"",
+            "name": "enum",
+            "value": [
+              "area",
+              "line"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"area\" | \"line\""
+            }
+          }
+        },
+        "ticks": {
+          "name": "ticks",
+          "description": "Quantas linhas de grade no eixo Y.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "legend": {
+          "name": "legend",
+          "description": "Mostra a legenda acima do gráfico.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Carregando: mostra o esqueleto no lugar do gráfico.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erro ao carregar: `true` ou o texto do erro.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "Mostra \"Tentar de novo\" no estado de erro.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "emptyTitle": {
+          "name": "emptyTitle",
+          "description": "Título do estado vazio (sem dados).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "approval-card",
+  "type": "registry:block",
+  "title": "ApprovalCard",
+  "description": "Pedido de permissão de um assistente de IA antes de executar uma ação.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/approval-card-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { ApprovalCard } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [decision, setDecision] = useState(undefined);\n  return (\n    <ApprovalCard\n      title=\"Posso executar este comando?\"\n      detail=\"npm run build && npm test\"\n      allowAlways\n      decision={decision}\n      onDecide={setDecision}\n    />\n  );\n}\n"
+    }
+  ]
+}

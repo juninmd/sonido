@@ -1,0 +1,338 @@
+{
+  "components": {
+    "feedback-scanprogress": {
+      "id": "feedback-scanprogress",
+      "path": "./src/stories/ScanProgress.stories.tsx",
+      "name": "ScanProgress",
+      "description": "Números ao vivo de uma tarefa longa (faxina): quantos itens, ritmo e tempo, com o item atual.\n\"stopping\" cobre o intervalo entre o clique em cancelar e a parada real.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ScanProgress",
+        "exportName": "ScanProgress",
+        "filePath": "src/index.ts",
+        "props": {
+          "count": {
+            "name": "count",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Itens vistos até agora.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScanProgressProps",
+              "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScanProgressProps",
+                "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+              }
+            ]
+          },
+          "elapsed": {
+            "name": "elapsed",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Segundos desde o início.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScanProgressProps",
+              "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScanProgressProps",
+                "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+              }
+            ]
+          },
+          "rate": {
+            "name": "rate",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Itens por segundo; sem ele usa count / elapsed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScanProgressProps",
+              "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScanProgressProps",
+                "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+              }
+            ]
+          },
+          "current": {
+            "name": "current",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Item atual (caminho, URL...).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScanProgressProps",
+              "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScanProgressProps",
+                "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+              }
+            ]
+          },
+          "state": {
+            "name": "state",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"running\" | \"stopping\" | \"done\" | \"cancelled\"",
+              "value": [
+                {
+                  "value": "\"running\""
+                },
+                {
+                  "value": "\"stopping\""
+                },
+                {
+                  "value": "\"done\""
+                },
+                {
+                  "value": "\"cancelled\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"running\""
+            },
+            "parent": {
+              "name": "ScanProgressProps",
+              "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScanProgressProps",
+                "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+              }
+            ]
+          },
+          "onCancel": {
+            "name": "onCancel",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra o botão de cancelar enquanto roda.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScanProgressProps",
+              "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScanProgressProps",
+                "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+              }
+            ]
+          },
+          "onRestart": {
+            "name": "onRestart",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra o botão de recomeçar quando termina ou é cancelado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScanProgressProps",
+              "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScanProgressProps",
+                "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "{ count?: string | undefined; rate?: string | undefined; elapsed?: string | undefined; }"
+            },
+            "description": "Nomes das três medidas.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScanProgressProps",
+              "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScanProgressProps",
+                "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScanProgressProps",
+              "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScanProgressProps",
+                "fileName": "src/components/ScanProgress/ScanProgress.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "count": {
+          "name": "count",
+          "description": "Itens vistos até agora.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "elapsed": {
+          "name": "elapsed",
+          "description": "Segundos desde o início.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "rate": {
+          "name": "rate",
+          "description": "Itens por segundo; sem ele usa count / elapsed.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "current": {
+          "name": "current",
+          "description": "Item atual (caminho, URL...).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "state": {
+          "name": "state",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"running\" | \"stopping\" | \"done\" | \"cancelled\"",
+            "name": "enum",
+            "value": [
+              "running",
+              "stopping",
+              "done",
+              "cancelled"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"running\" | \"stopping\" | \"done\" | \"cancelled\""
+            },
+            "defaultValue": {
+              "summary": "\"running\""
+            }
+          }
+        },
+        "onCancel": {
+          "name": "onCancel",
+          "description": "Mostra o botão de cancelar enquanto roda.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onRestart": {
+          "name": "onRestart",
+          "description": "Mostra o botão de recomeçar quando termina ou é cancelado.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Nomes das três medidas.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ count?: string | undefined; rate?: string | undefined; elapsed?: string | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ count?: string | undefined; rate?: string | undefined; elapsed?: string | undefined; }"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

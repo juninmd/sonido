@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progressive-blur",
+  "type": "registry:block",
+  "title": "ProgressiveBlur",
+  "description": "Desfoque que cresce em direção à borda: some o conteúdo sob uma barra sem um corte duro.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/progressive-blur-demo.tsx",
+      "type": "registry:component",
+      "content": "import { ProgressiveBlur, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <div style={{ position: \"relative\", height: 240, overflow: \"hidden\" }}>\n      <Stack gap=\"sm\">\n        {Array.from({ length: 10 }, (_, i) => (\n          <Text key={i}>Linha {i + 1}: o conteúdo continua por baixo da barra.</Text>\n        ))}\n      </Stack>\n      <ProgressiveBlur size={110} />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

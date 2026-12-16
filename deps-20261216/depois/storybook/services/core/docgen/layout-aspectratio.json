@@ -1,0 +1,57 @@
+{
+  "components": {
+    "layout-aspectratio": {
+      "id": "layout-aspectratio",
+      "path": "./src/stories/AspectRatio.stories.tsx",
+      "name": "AspectRatio",
+      "description": "Caixa com proporção fixa. Os filhos diretos ocupam a caixa inteira (ex.: `<img>`, `<video>`).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AspectRatio",
+        "exportName": "AspectRatio",
+        "filePath": "src/index.ts",
+        "props": {
+          "ratio": {
+            "name": "ratio",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Proporção largura / altura: `16 / 9` (padrão), `4 / 3`, `1` (quadrado).",
+            "defaultValue": {
+              "value": "16 / 9"
+            },
+            "parent": {
+              "name": "AspectRatioProps",
+              "fileName": "src/components/AspectRatio/AspectRatio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AspectRatioProps",
+                "fileName": "src/components/AspectRatio/AspectRatio.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ratio": {
+          "name": "ratio",
+          "description": "Proporção largura / altura: `16 / 9` (padrão), `4 / 3`, `1` (quadrado).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "16 / 9"
+            }
+          }
+        }
+      }
+    }
+  }
+}

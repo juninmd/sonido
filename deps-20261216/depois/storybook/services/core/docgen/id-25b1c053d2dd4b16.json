@@ -1,0 +1,228 @@
+{
+  "components": {
+    "ações-toggle": {
+      "id": "ações-toggle",
+      "path": "./src/stories/Toggle.stories.tsx",
+      "name": "Toggle",
+      "description": "Botão de duas posições (ligado/desligado) com `aria-pressed`. Para um conjunto, use `ToggleGroup`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Toggle",
+        "exportName": "Toggle",
+        "filePath": "src/index.ts",
+        "props": {
+          "pressed": {
+            "name": "pressed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controlado: estado ligado (`true`) ou desligado. Sem ele, o estado fica interno.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleProps",
+              "fileName": "src/components/Toggle/Toggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleProps",
+                "fileName": "src/components/Toggle/Toggle.tsx"
+              }
+            ]
+          },
+          "defaultPressed": {
+            "name": "defaultPressed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Estado inicial no modo não controlado.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ToggleProps",
+              "fileName": "src/components/Toggle/Toggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleProps",
+                "fileName": "src/components/Toggle/Toggle.tsx"
+              }
+            ]
+          },
+          "onPressedChange": {
+            "name": "onPressedChange",
+            "required": false,
+            "type": {
+              "name": "(pressed: boolean) => void"
+            },
+            "description": "Avisa cada troca de estado, controlado ou não.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleProps",
+              "fileName": "src/components/Toggle/Toggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleProps",
+                "fileName": "src/components/Toggle/Toggle.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"outline\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"outline\""
+                }
+              ]
+            },
+            "description": "`outline` põe borda permanente.",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "ToggleProps",
+              "fileName": "src/components/Toggle/Toggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleProps",
+                "fileName": "src/components/Toggle/Toggle.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "ToggleProps",
+              "fileName": "src/components/Toggle/Toggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleProps",
+                "fileName": "src/components/Toggle/Toggle.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "pressed": {
+          "name": "pressed",
+          "description": "Controlado: estado ligado (`true`) ou desligado. Sem ele, o estado fica interno.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultPressed": {
+          "name": "defaultPressed",
+          "description": "Estado inicial no modo não controlado.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onPressedChange": {
+          "name": "onPressedChange",
+          "description": "Avisa cada troca de estado, controlado ou não.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(pressed: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(pressed: boolean) => void"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`outline` põe borda permanente.",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"outline\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "outline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"outline\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

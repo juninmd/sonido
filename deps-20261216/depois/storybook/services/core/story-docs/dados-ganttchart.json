@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-ganttchart": {
+      "id": "dados-ganttchart",
+      "name": "GanttChart",
+      "path": "./src/stories/GanttChart.stories.tsx",
+      "import": "import { GanttChart, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-ganttchart--exemplo": {
+          "id": "dados-ganttchart--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

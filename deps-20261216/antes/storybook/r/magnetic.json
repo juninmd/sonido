@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magnetic",
+  "type": "registry:block",
+  "title": "Magnetic",
+  "description": "Puxa o conteúdo de leve na direção do mouse. Envolva um único botão de destaque.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/magnetic-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Button, Magnetic } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Magnetic strength={10}>\n      <Button size=\"lg\">Começar agora</Button>\n    </Magnetic>\n  );\n}\n"
+    }
+  ]
+}

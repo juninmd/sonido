@@ -1,0 +1,224 @@
+{
+  "components": {
+    "dados-lens": {
+      "id": "dados-lens",
+      "path": "./src/stories/Lens.stories.tsx",
+      "name": "Lens",
+      "description": "Lupa arrastável com aro de vidro, para gráficos densos e mapas. Setas movem, Shift acelera, + e − mudam o zoom.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Lens",
+        "exportName": "Lens",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Conteúdo inspecionado. A lupa mostra uma cópia do DOM já desenhado (inclusive barras animadas),\noculta para leitor de tela e sem foco. `<canvas>` aparece vazio na cópia.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LensProps",
+              "fileName": "src/components/Lens/Lens.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LensProps",
+                "fileName": "src/components/Lens/Lens.tsx"
+              }
+            ]
+          },
+          "zoom": {
+            "name": "zoom",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Aumento inicial (1,5 a 4).",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "LensProps",
+              "fileName": "src/components/Lens/Lens.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LensProps",
+                "fileName": "src/components/Lens/Lens.tsx"
+              }
+            ]
+          },
+          "radius": {
+            "name": "radius",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Raio da lupa em px.",
+            "defaultValue": {
+              "value": "64"
+            },
+            "parent": {
+              "name": "LensProps",
+              "fileName": "src/components/Lens/Lens.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LensProps",
+                "fileName": "src/components/Lens/Lens.tsx"
+              }
+            ]
+          },
+          "initial": {
+            "name": "initial",
+            "required": false,
+            "type": {
+              "name": "{ x: number; y: number; }"
+            },
+            "description": "Posição inicial do centro, em px a partir do canto superior esquerdo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LensProps",
+              "fileName": "src/components/Lens/Lens.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LensProps",
+                "fileName": "src/components/Lens/Lens.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo da lupa. Padrão: mensagem `lensLabel`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LensProps",
+              "fileName": "src/components/Lens/Lens.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LensProps",
+                "fileName": "src/components/Lens/Lens.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LensProps",
+              "fileName": "src/components/Lens/Lens.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LensProps",
+                "fileName": "src/components/Lens/Lens.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Conteúdo inspecionado. A lupa mostra uma cópia do DOM já desenhado (inclusive barras animadas),\noculta para leitor de tela e sem foco. `<canvas>` aparece vazio na cópia.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "zoom": {
+          "name": "zoom",
+          "description": "Aumento inicial (1,5 a 4).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        },
+        "radius": {
+          "name": "radius",
+          "description": "Raio da lupa em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "64"
+            }
+          }
+        },
+        "initial": {
+          "name": "initial",
+          "description": "Posição inicial do centro, em px a partir do canto superior esquerdo.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ x: number; y: number; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ x: number; y: number; }"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Rótulo da lupa. Padrão: mensagem `lensLabel`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

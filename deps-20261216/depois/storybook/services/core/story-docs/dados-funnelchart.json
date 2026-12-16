@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-funnelchart": {
+      "id": "dados-funnelchart",
+      "name": "FunnelChart",
+      "path": "./src/stories/FunnelChart.stories.tsx",
+      "import": "import { FunnelChart, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-funnelchart--exemplo": {
+          "id": "dados-funnelchart--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

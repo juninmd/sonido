@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shader-background",
+  "type": "registry:block",
+  "title": "ShaderBackground",
+  "description": "Fundo animado em WebGL com as cores do tema; use dentro de um pai posicionado.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/shader-background-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { SegmentedControl, ShaderBackground, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [variant, setVariant] = useState(\"aurora\");\n  return (\n    <Stack gap=\"md\">\n    <div\n      style={{\n        position: \"relative\",\n        height: 260,\n        display: \"grid\",\n        placeItems: \"center\",\n        overflow: \"hidden\",\n        borderRadius: 16,\n        border: \"1px solid var(--sn-color-border-soft)\",\n        background: \"var(--sn-color-bg)\",\n      }}\n    >\n        <ShaderBackground variant={variant} />\n        <Text weight=\"strong\" style={{ position: \"relative\" }}>\n          Conteúdo sobre o fundo\n        </Text>\n      </div>\n      <SegmentedControl\n        label=\"Efeito\"\n        options={[\n          { value: \"aurora\", label: \"Aurora\" },\n          { value: \"waves\", label: \"Ondas\" },\n          { value: \"plasma\", label: \"Plasma\" },\n        ]}\n        value={variant}\n        onChange={setVariant}\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

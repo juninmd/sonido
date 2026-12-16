@@ -1,0 +1,21 @@
+{
+  "components": {
+    "movimento-blackhole": {
+      "id": "movimento-blackhole",
+      "name": "BlackHole",
+      "path": "./src/stories/BlackHole.stories.tsx",
+      "import": "import { BlackHole, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "movimento-blackhole--exemplo": {
+          "id": "movimento-blackhole--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

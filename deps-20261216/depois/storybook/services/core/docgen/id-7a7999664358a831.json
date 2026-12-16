@@ -1,0 +1,549 @@
+{
+  "components": {
+    "formulários-colorpicker": {
+      "id": "formulários-colorpicker",
+      "path": "./src/stories/ColorPicker.stories.tsx",
+      "name": "ColorPicker",
+      "description": "Botão com amostra que abre o cartão de cor (`ColorPickerPanel`) num `Popover`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ColorPicker",
+        "exportName": "ColorPicker",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Cor como hexadecimal. Controlado quando presente.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ColorPickerProps",
+              "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorPickerProps",
+                "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"#5b8cff\""
+            },
+            "parent": {
+              "name": "ColorPickerProps",
+              "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorPickerProps",
+                "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ColorPickerProps",
+              "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorPickerProps",
+                "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+              }
+            ]
+          },
+          "alpha": {
+            "name": "alpha",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra o controle de opacidade no cartão.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ColorPickerProps",
+              "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorPickerProps",
+                "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+              }
+            ]
+          },
+          "presets": {
+            "name": "presets",
+            "required": false,
+            "type": {
+              "name": "PresetInput[]",
+              "element": {
+                "name": "PresetInput"
+              }
+            },
+            "description": "Amostras rápidas no cartão.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ColorPickerProps",
+              "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorPickerProps",
+                "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Para que serve a cor; nomeia o botão e o cartão. Padrão: texto interno \"Cor\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "ColorPickerProps",
+              "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorPickerProps",
+                "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+              }
+            ]
+          },
+          "showValue": {
+            "name": "showValue",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra o hexadecimal ao lado da amostra. Padrão `true`.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ColorPickerProps",
+              "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorPickerProps",
+                "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                }
+              ]
+            },
+            "description": "Tamanho do botão.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "ColorPickerProps",
+              "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorPickerProps",
+                "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Envia a cor com um formulário (input escondido).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ColorPickerProps",
+              "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorPickerProps",
+                "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ColorPickerProps",
+              "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorPickerProps",
+                "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ColorPickerProps",
+              "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorPickerProps",
+                "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ColorPickerProps",
+              "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorPickerProps",
+                "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ColorPickerProps",
+              "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorPickerProps",
+                "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ColorPickerProps",
+              "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorPickerProps",
+                "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ColorPickerProps",
+              "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorPickerProps",
+                "fileName": "src/components/ColorPicker/ColorPicker.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Cor como hexadecimal. Controlado quando presente.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"#5b8cff\""
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "alpha": {
+          "name": "alpha",
+          "description": "Mostra o controle de opacidade no cartão.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "presets": {
+          "name": "presets",
+          "description": "Amostras rápidas no cartão.",
+          "type": {
+            "required": false,
+            "raw": "PresetInput[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PresetInput"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "PresetInput[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Para que serve a cor; nomeia o botão e o cartão. Padrão: texto interno \"Cor\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showValue": {
+          "name": "showValue",
+          "description": "Mostra o hexadecimal ao lado da amostra. Padrão `true`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Tamanho do botão.",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Envia a cor com um formulário (input escondido).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

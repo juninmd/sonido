@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smart-recommendation",
+  "type": "registry:block",
+  "title": "SmartRecommendation",
+  "description": "Cartão de sugestão com sinal de confiança, alternativas para trocar e aceitar com desfazer.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/smart-recommendation-demo.tsx",
+      "type": "registry:component",
+      "content": "import { SmartRecommendation } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const options = [\n    { id: \"incremental\", label: \"Sincronizar só o novo\", reason: \"Só 4% das linhas mudaram desde ontem.\", signal: 3 },\n    { id: \"completa\", label: \"Atualizar tudo\", reason: \"Reconstrói cada tabela do zero.\", signal: 1 },\n    { id: \"manual\", label: \"Perguntar antes\", reason: \"Nada roda sem a sua confirmação.\", signal: 0 },\n  ];\n  return <SmartRecommendation options={options} onAccept={() => {}} onUndo={() => {}} />;\n}\n"
+    }
+  ]
+}

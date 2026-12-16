@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ações-buttongroup": {
+      "id": "ações-buttongroup",
+      "name": "ButtonGroup",
+      "path": "./src/stories/ButtonGroup.stories.tsx",
+      "import": "import { ButtonGroup, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "ações-buttongroup--exemplo": {
+          "id": "ações-buttongroup--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

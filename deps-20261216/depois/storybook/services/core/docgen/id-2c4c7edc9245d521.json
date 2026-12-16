@@ -1,0 +1,600 @@
+{
+  "components": {
+    "formulários-omnisearch": {
+      "id": "formulários-omnisearch",
+      "path": "./src/stories/OmniSearch.stories.tsx",
+      "name": "OmniSearch",
+      "description": "Busca principal: filtros viram chips removíveis, Backspace no vazio desfaz o último, \"/\" foca e há sugestões rápidas.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "OmniSearch",
+        "exportName": "OmniSearch",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto livre do campo (sem os filtros já transformados em chips).",
+            "defaultValue": null,
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo acessível do campo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          },
+          "chips": {
+            "name": "chips",
+            "required": false,
+            "type": {
+              "name": "OmniChip[]",
+              "element": {
+                "name": "OmniChip"
+              }
+            },
+            "description": "Filtros ativos, mostrados como chips removíveis antes do campo.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          },
+          "onRemoveChip": {
+            "name": "onRemoveChip",
+            "required": false,
+            "type": {
+              "name": "(chip: OmniChip, opts: { retype: boolean; }) => void"
+            },
+            "description": "Remove um chip. `retype` = veio do Backspace no campo vazio: o app pode devolver a palavra ao campo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          },
+          "chipsLabel": {
+            "name": "chipsLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          },
+          "onSubmit": {
+            "name": "onSubmit",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Enter no campo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          },
+          "onClear": {
+            "name": "onClear",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra o botão de limpar tudo quando há texto ou chips.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          },
+          "clearLabel": {
+            "name": "clearLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          },
+          "suggestions": {
+            "name": "suggestions",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Sugestões mostradas com o campo em foco.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          },
+          "onPickSuggestion": {
+            "name": "onPickSuggestion",
+            "required": false,
+            "type": {
+              "name": "(word: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          },
+          "suggestionsLabel": {
+            "name": "suggestionsLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          },
+          "suggestionsTitle": {
+            "name": "suggestionsTitle",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Texto acima das sugestões.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Instruções lidas pelo leitor de tela (`aria-describedby`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          },
+          "shortcut": {
+            "name": "shortcut",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Foca o campo com \"/\" fora de outros campos.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OmniSearchProps",
+              "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OmniSearchProps",
+                "fileName": "src/components/OmniSearch/OmniSearch.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Texto livre do campo (sem os filtros já transformados em chips).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Rótulo acessível do campo.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "chips": {
+          "name": "chips",
+          "description": "Filtros ativos, mostrados como chips removíveis antes do campo.",
+          "type": {
+            "required": false,
+            "raw": "OmniChip[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "OmniChip"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "OmniChip[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "onRemoveChip": {
+          "name": "onRemoveChip",
+          "description": "Remove um chip. `retype` = veio do Backspace no campo vazio: o app pode devolver a palavra ao campo.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(chip: OmniChip, opts: { retype: boolean; }) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(chip: OmniChip, opts: { retype: boolean; }) => void"
+            }
+          }
+        },
+        "chipsLabel": {
+          "name": "chipsLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onSubmit": {
+          "name": "onSubmit",
+          "description": "Enter no campo.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "onClear": {
+          "name": "onClear",
+          "description": "Mostra o botão de limpar tudo quando há texto ou chips.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "clearLabel": {
+          "name": "clearLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "suggestions": {
+          "name": "suggestions",
+          "description": "Sugestões mostradas com o campo em foco.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "onPickSuggestion": {
+          "name": "onPickSuggestion",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(word: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(word: string) => void"
+            }
+          }
+        },
+        "suggestionsLabel": {
+          "name": "suggestionsLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "suggestionsTitle": {
+          "name": "suggestionsTitle",
+          "description": "Texto acima das sugestões.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "Instruções lidas pelo leitor de tela (`aria-describedby`).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "shortcut": {
+          "name": "shortcut",
+          "description": "Foca o campo com \"/\" fora de outros campos.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

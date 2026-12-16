@@ -1,0 +1,190 @@
+{
+  "components": {
+    "exibição-annotatedtext": {
+      "id": "exibição-annotatedtext",
+      "path": "./src/stories/AnnotatedText.stories.tsx",
+      "name": "AnnotatedText",
+      "description": "Texto com palavras interativas (InteractiveText do pobre-lingo): cada token com `id` abre um\núnico popover ancorado, em vez de um por palavra. Sem `renderPanel`, só dispara `onWordClick`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AnnotatedText",
+        "exportName": "AnnotatedText",
+        "filePath": "src/index.ts",
+        "props": {
+          "tokens": {
+            "name": "tokens",
+            "required": true,
+            "type": {
+              "name": "AnnotatedToken[]",
+              "element": {
+                "name": "AnnotatedToken"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnnotatedTextProps",
+              "fileName": "src/components/AnnotatedText/AnnotatedText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnnotatedTextProps",
+                "fileName": "src/components/AnnotatedText/AnnotatedText.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnnotatedTextProps",
+              "fileName": "src/components/AnnotatedText/AnnotatedText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnnotatedTextProps",
+                "fileName": "src/components/AnnotatedText/AnnotatedText.tsx"
+              }
+            ]
+          },
+          "onWordClick": {
+            "name": "onWordClick",
+            "required": false,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnnotatedTextProps",
+              "fileName": "src/components/AnnotatedText/AnnotatedText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnnotatedTextProps",
+                "fileName": "src/components/AnnotatedText/AnnotatedText.tsx"
+              }
+            ]
+          },
+          "renderPanel": {
+            "name": "renderPanel",
+            "required": false,
+            "type": {
+              "name": "(id: string) => ReactNode"
+            },
+            "description": "Conteúdo do painel ancorado na palavra ativa.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnnotatedTextProps",
+              "fileName": "src/components/AnnotatedText/AnnotatedText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnnotatedTextProps",
+                "fileName": "src/components/AnnotatedText/AnnotatedText.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnnotatedTextProps",
+              "fileName": "src/components/AnnotatedText/AnnotatedText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnnotatedTextProps",
+                "fileName": "src/components/AnnotatedText/AnnotatedText.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tokens": {
+          "name": "tokens",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "AnnotatedToken[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "AnnotatedToken"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "AnnotatedToken[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onWordClick": {
+          "name": "onWordClick",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "renderPanel": {
+          "name": "renderPanel",
+          "description": "Conteúdo do painel ancorado na palavra ativa.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

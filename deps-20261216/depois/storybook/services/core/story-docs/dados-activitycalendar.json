@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-activitycalendar": {
+      "id": "dados-activitycalendar",
+      "name": "ActivityCalendar",
+      "path": "./src/stories/ActivityCalendar.stories.tsx",
+      "import": "import { ActivityCalendar, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-activitycalendar--exemplo": {
+          "id": "dados-activitycalendar--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

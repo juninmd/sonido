@@ -1,0 +1,369 @@
+{
+  "components": {
+    "exibição-codeblock": {
+      "id": "exibição-codeblock",
+      "path": "./src/stories/CodeBlock.stories.tsx",
+      "name": "CodeBlock",
+      "description": "Bloco de código para ler e copiar: cabeçalho com nome, números, linhas marcadas e cor própria por linguagem.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CodeBlock",
+        "exportName": "CodeBlock",
+        "filePath": "src/index.ts",
+        "props": {
+          "code": {
+            "name": "code",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "O código, copiado exatamente como veio. Uma quebra final não vira linha vazia.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "language": {
+            "name": "language",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Linguagem do colorizador: ts, tsx, js, jsx, json, bash, sh e python ganham cor; o resto fica puro.",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "filename": {
+            "name": "filename",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do arquivo no cabeçalho. Sem ele, o cabeçalho mostra a linguagem.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "showLineNumbers": {
+            "name": "showLineNumbers",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Números de linha fixos enquanto o código rola para o lado. Linha destacada abaixo de 13px também é erro.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "highlightLines": {
+            "name": "highlightLines",
+            "required": false,
+            "type": {
+              "name": "number[]",
+              "element": {
+                "name": "number"
+              }
+            },
+            "description": "Linhas marcadas, contadas desde 1.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "wrap": {
+            "name": "wrap",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Quebra linhas longas em vez de rolar para o lado.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Altura máxima da área do código; depois disso ela rola por dentro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "copyable": {
+            "name": "copyable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Botão de copiar no cabeçalho. Padrão `true`.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "copyLabel": {
+            "name": "copyLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível do botão de copiar. Padrão: texto interno de copiar código.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "onCopy": {
+            "name": "onCopy",
+            "required": false,
+            "type": {
+              "name": "(code: string) => void"
+            },
+            "description": "Chamado depois que o código foi copiado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "code": {
+          "name": "code",
+          "description": "O código, copiado exatamente como veio. Uma quebra final não vira linha vazia.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "language": {
+          "name": "language",
+          "description": "Linguagem do colorizador: ts, tsx, js, jsx, json, bash, sh e python ganham cor; o resto fica puro.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "filename": {
+          "name": "filename",
+          "description": "Nome do arquivo no cabeçalho. Sem ele, o cabeçalho mostra a linguagem.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showLineNumbers": {
+          "name": "showLineNumbers",
+          "description": "Números de linha fixos enquanto o código rola para o lado. Linha destacada abaixo de 13px também é erro.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "highlightLines": {
+          "name": "highlightLines",
+          "description": "Linhas marcadas, contadas desde 1.",
+          "type": {
+            "required": false,
+            "raw": "number[]",
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "number[]"
+            }
+          }
+        },
+        "wrap": {
+          "name": "wrap",
+          "description": "Quebra linhas longas em vez de rolar para o lado.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "Altura máxima da área do código; depois disso ela rola por dentro.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "copyable": {
+          "name": "copyable",
+          "description": "Botão de copiar no cabeçalho. Padrão `true`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "copyLabel": {
+          "name": "copyLabel",
+          "description": "Nome acessível do botão de copiar. Padrão: texto interno de copiar código.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onCopy": {
+          "name": "onCopy",
+          "description": "Chamado depois que o código foi copiado.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(code: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(code: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

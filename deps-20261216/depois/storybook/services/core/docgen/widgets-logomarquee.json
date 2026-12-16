@@ -1,0 +1,397 @@
+{
+  "components": {
+    "widgets-logomarquee": {
+      "id": "widgets-logomarquee",
+      "path": "./src/stories/LogoMarquee.stories.tsx",
+      "name": "LogoMarquee",
+      "description": "Faixa infinita de logos: loop sem emenda, pausa no hover e no foco, linha estática com movimento reduzido.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LogoMarquee",
+        "exportName": "LogoMarquee",
+        "filePath": "src/index.ts",
+        "props": {
+          "logos": {
+            "name": "logos",
+            "required": true,
+            "type": {
+              "name": "MarqueeLogo[]",
+              "element": {
+                "name": "MarqueeLogo"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LogoMarqueeProps",
+              "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LogoMarqueeProps",
+                "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+              }
+            ]
+          },
+          "speed": {
+            "name": "speed",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Velocidade em px/s, igual em qualquer largura.",
+            "defaultValue": {
+              "value": "40"
+            },
+            "parent": {
+              "name": "LogoMarqueeProps",
+              "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LogoMarqueeProps",
+                "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+              }
+            ]
+          },
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"left\""
+            },
+            "parent": {
+              "name": "LogoMarqueeProps",
+              "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LogoMarqueeProps",
+                "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+              }
+            ]
+          },
+          "rows": {
+            "name": "rows",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "1 | 2",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "LogoMarqueeProps",
+              "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LogoMarqueeProps",
+                "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Espaço entre logos em px.",
+            "defaultValue": {
+              "value": "56"
+            },
+            "parent": {
+              "name": "LogoMarqueeProps",
+              "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LogoMarqueeProps",
+                "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+              }
+            ]
+          },
+          "pauseOnHover": {
+            "name": "pauseOnHover",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Para ao passar o mouse (e sempre para com o teclado).",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "LogoMarqueeProps",
+              "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LogoMarqueeProps",
+                "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+              }
+            ]
+          },
+          "grayscale": {
+            "name": "grayscale",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Apaga as cores até passar o mouse sobre uma marca.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "LogoMarqueeProps",
+              "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LogoMarqueeProps",
+                "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"below\" | \"beside\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"below\""
+                },
+                {
+                  "value": "\"beside\""
+                }
+              ]
+            },
+            "description": "Nome da marca ao lado ou abaixo da figura.",
+            "defaultValue": {
+              "value": "\"none\""
+            },
+            "parent": {
+              "name": "LogoMarqueeProps",
+              "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LogoMarqueeProps",
+                "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível da faixa.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LogoMarqueeProps",
+              "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LogoMarqueeProps",
+                "fileName": "src/components/LogoMarquee/LogoMarquee.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "logos": {
+          "name": "logos",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "MarqueeLogo[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MarqueeLogo"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "MarqueeLogo[]"
+            }
+          }
+        },
+        "speed": {
+          "name": "speed",
+          "description": "Velocidade em px/s, igual em qualquer largura.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "40"
+            }
+          }
+        },
+        "direction": {
+          "name": "direction",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"left\" | \"right\"",
+            "name": "enum",
+            "value": [
+              "left",
+              "right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"left\" | \"right\""
+            },
+            "defaultValue": {
+              "summary": "\"left\""
+            }
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "1 | 2",
+            "name": "enum",
+            "value": [
+              1,
+              2
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "1 | 2"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "Espaço entre logos em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "56"
+            }
+          }
+        },
+        "pauseOnHover": {
+          "name": "pauseOnHover",
+          "description": "Para ao passar o mouse (e sempre para com o teclado).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "grayscale": {
+          "name": "grayscale",
+          "description": "Apaga as cores até passar o mouse sobre uma marca.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Nome da marca ao lado ou abaixo da figura.",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"below\" | \"beside\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "below",
+              "beside"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"below\" | \"beside\""
+            },
+            "defaultValue": {
+              "summary": "\"none\""
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível da faixa.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

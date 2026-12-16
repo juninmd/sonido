@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-markdowneditor": {
+      "id": "formulários-markdowneditor",
+      "name": "MarkdownEditor",
+      "path": "./src/stories/MarkdownEditor.stories.tsx",
+      "import": "import { LiveExample, Markdown, MarkdownEditor } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-markdowneditor--exemplo": {
+          "id": "formulários-markdowneditor--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-bottomnav": {
+      "id": "navegação-bottomnav",
+      "name": "BottomNav",
+      "path": "./src/stories/BottomNav.stories.tsx",
+      "import": "import { BottomNav, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-bottomnav--exemplo": {
+          "id": "navegação-bottomnav--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

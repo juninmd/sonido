@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stacked-columns",
+  "type": "registry:block",
+  "title": "StackedColumns",
+  "description": "Colunas empilhadas (N séries por categoria) em CSS, com eixo, legenda e tabela oculta para leitores de tela.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/stacked-columns-demo.tsx",
+      "type": "registry:component",
+      "content": "import { StackedColumns, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst MESES = [\n  { label: \"Jun\", values: [4, 1] },\n  { label: \"Jul\", values: [6, 2] },\n  { label: \"Ago\", values: [3, 0] },\n  { label: \"Set\", values: [8, 3] },\n  { label: \"Out\", values: [5, 1] },\n  { label: \"Nov\", values: [2, 2] },\n];\nexport default function Demo() {\n  return (\n    <StackedColumns\n      label=\"Títulos por mês\"\n      data={MESES}\n      series={[\n        { label: \"Concluídos\", tone: \"info\" },\n        { label: \"Revisões\", tone: \"warning\" },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "mídia-lyrics": {
+      "id": "mídia-lyrics",
+      "name": "Lyrics",
+      "path": "./src/stories/Lyrics.stories.tsx",
+      "import": "import { LiveExample, Lyrics } from '@juninmd/sonido';",
+      "stories": {
+        "mídia-lyrics--exemplo": {
+          "id": "mídia-lyrics--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

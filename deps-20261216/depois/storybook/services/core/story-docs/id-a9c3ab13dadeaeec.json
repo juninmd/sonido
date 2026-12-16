@@ -1,0 +1,21 @@
+{
+  "components": {
+    "mídia-videocontrols": {
+      "id": "mídia-videocontrols",
+      "name": "VideoControls",
+      "path": "./src/stories/VideoControls.stories.tsx",
+      "import": "import { LiveExample, VideoControls } from '@juninmd/sonido';",
+      "stories": {
+        "mídia-videocontrols--exemplo": {
+          "id": "mídia-videocontrols--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

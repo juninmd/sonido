@@ -1,0 +1,186 @@
+{
+  "components": {
+    "dados-countup": {
+      "id": "dados-countup",
+      "path": "./src/stories/CountUp.stories.tsx",
+      "name": "CountUp",
+      "description": "Número que anima até o valor (rAF, easeOutExpo). Instantâneo com reduced-motion.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CountUp",
+        "exportName": "CountUp",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountUpProps",
+              "fileName": "src/components/CountUp/CountUp.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountUpProps",
+                "fileName": "src/components/CountUp/CountUp.tsx"
+              }
+            ]
+          },
+          "duration": {
+            "name": "duration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Duração em ms.",
+            "defaultValue": {
+              "value": "900"
+            },
+            "parent": {
+              "name": "CountUpProps",
+              "fileName": "src/components/CountUp/CountUp.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountUpProps",
+                "fileName": "src/components/CountUp/CountUp.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "(n: number) => string"
+            },
+            "description": "Formatação final (padrão: `Intl` no locale do provider).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountUpProps",
+              "fileName": "src/components/CountUp/CountUp.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountUpProps",
+                "fileName": "src/components/CountUp/CountUp.tsx"
+              }
+            ]
+          },
+          "locale": {
+            "name": "locale",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Locale de formatação. Padrão: o do `SonidoProvider`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountUpProps",
+              "fileName": "src/components/CountUp/CountUp.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountUpProps",
+                "fileName": "src/components/CountUp/CountUp.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountUpProps",
+              "fileName": "src/components/CountUp/CountUp.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountUpProps",
+                "fileName": "src/components/CountUp/CountUp.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "duration": {
+          "name": "duration",
+          "description": "Duração em ms.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "900"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "Formatação final (padrão: `Intl` no locale do provider).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(n: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(n: number) => string"
+            }
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "Locale de formatação. Padrão: o do `SonidoProvider`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

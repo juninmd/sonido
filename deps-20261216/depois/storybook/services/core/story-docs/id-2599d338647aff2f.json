@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-passwordfield": {
+      "id": "formulários-passwordfield",
+      "name": "PasswordField",
+      "path": "./src/stories/PasswordField.stories.tsx",
+      "import": "import { LiveExample, PasswordField } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-passwordfield--exemplo": {
+          "id": "formulários-passwordfield--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

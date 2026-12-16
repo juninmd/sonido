@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "item",
+  "type": "registry:block",
+  "title": "Item",
+  "description": "Linha de lista: `Item.Media`, `Item.Content`, `Item.Title`, `Item.Description`, `Item.Actions` e `Item.Group`.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/item-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Button, Item } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  return (\n    <Item.Group>\n      <Item variant=\"outline\">\n        <Item.Media variant=\"icon\">\n          <Icon name=\"play\" />\n        </Item.Media>\n        <Item.Content>\n          <Item.Title>Aula 12: passado simples</Item.Title>\n          <Item.Description>15 exercícios · 20 min</Item.Description>\n        </Item.Content>\n        <Item.Actions>\n          <Button size=\"sm\" variant=\"secondary\">Abrir</Button>\n        </Item.Actions>\n      </Item>\n      <Item variant=\"muted\" size=\"sm\">\n        <Item.Content>\n          <Item.Title>Lição concluída</Item.Title>\n        </Item.Content>\n      </Item>\n    </Item.Group>\n  );\n}\n"
+    }
+  ]
+}

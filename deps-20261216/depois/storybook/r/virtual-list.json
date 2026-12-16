@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "virtual-list",
+  "type": "registry:block",
+  "title": "VirtualList",
+  "description": "Lista virtualizada: renderiza só as linhas visíveis. 100 mil itens rolam como 20.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/virtual-list-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Badge, VirtualList } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const itens = Array.from({ length: 100000 }, (_, i) => ({ id: i, nome: \"Pedido #\" + (i + 1) }));\n  return (\n    <VirtualList\n      label=\"Pedidos\"\n      items={itens}\n      itemHeight={44}\n      height={280}\n      getKey={(p) => p.id}\n      renderItem={(p, i) => (\n        <span style={{ display: \"flex\", justifyContent: \"space-between\", width: \"100%\" }}>\n          <span>{p.nome}</span>\n          <Badge tone={i % 3 === 0 ? \"success\" : \"neutral\"}>{i % 3 === 0 ? \"pago\" : \"aberto\"}</Badge>\n        </span>\n      )}\n    />\n  );\n}\n"
+    }
+  ]
+}

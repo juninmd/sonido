@@ -1,0 +1,21 @@
+{
+  "components": {
+    "temas-themeswitcher": {
+      "id": "temas-themeswitcher",
+      "name": "ThemeSwitcher",
+      "path": "./src/stories/ThemeSwitcher.stories.tsx",
+      "import": "import { LiveExample, ThemeSwitcher } from '@juninmd/sonido';",
+      "stories": {
+        "temas-themeswitcher--exemplo": {
+          "id": "temas-themeswitcher--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

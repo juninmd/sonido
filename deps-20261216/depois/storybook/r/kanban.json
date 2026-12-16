@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kanban",
+  "type": "registry:block",
+  "title": "Kanban",
+  "description": "Quadro de tarefas em colunas. Arraste o cartão ou use \"Mover para\", que funciona no teclado e no toque.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/kanban-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Kanban, es } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [cards, setCards] = useState([\n    { id: \"1\", column: \"todo\", title: \"Conferir estoque\" },\n    { id: \"2\", column: \"todo\", title: \"Responder avaliações\" },\n    { id: \"3\", column: \"doing\", title: \"Montar pedido #1042\" },\n  ]);\n  return (\n    <Kanban\n      label=\"Tarefas da loja\"\n      columns={[\n        { id: \"todo\", title: \"A fazer\" },\n        { id: \"doing\", title: \"Fazendo\" },\n        { id: \"done\", title: \"Feito\" },\n      ]}\n      cards={cards}\n      onMove={(id, column) => setCards(cards.map((c) => (c.id === id ? { ...c, column } : c)))}\n    />\n  );\n}\n"
+    }
+  ]
+}

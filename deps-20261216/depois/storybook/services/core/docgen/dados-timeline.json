@@ -1,0 +1,84 @@
+{
+  "components": {
+    "dados-timeline": {
+      "id": "dados-timeline",
+      "path": "./src/stories/Timeline.stories.tsx",
+      "name": "Timeline",
+      "description": "Linha do tempo vertical para agenda, histórico e atividades.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Timeline",
+        "exportName": "Timeline",
+        "filePath": "src/index.ts",
+        "props": {
+          "events": {
+            "name": "events",
+            "required": true,
+            "type": {
+              "name": "TimelineEvent[]",
+              "element": {
+                "name": "TimelineEvent"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Timeline/Timeline.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Timeline/Timeline.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "events": {
+          "name": "events",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "TimelineEvent[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TimelineEvent"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "TimelineEvent[]"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

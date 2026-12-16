@@ -1,0 +1,533 @@
+{
+  "components": {
+    "superfícies-mediashelf": {
+      "id": "superfícies-mediashelf",
+      "path": "./src/stories/MediaShelf.stories.tsx",
+      "name": "MediaShelf",
+      "description": "Prateleira de mídia: o `Carousel` com os quatro estados de uma região de dados (carregando,\nerro, vazio, pronto) e esqueletos no formato do pôster. Use em qualquer faixa que vem da rede.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MediaShelf",
+        "exportName": "MediaShelf",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título da prateleira; também rotula a região.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaShelfProps",
+              "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaShelfProps",
+                "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ícone decorativo antes do título.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaShelfProps",
+              "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaShelfProps",
+                "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ação no cabeçalho, ex.: link \"Ver tudo\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaShelfProps",
+              "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaShelfProps",
+                "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Cartões da prateleira (`PosterCard`, `Artwork`…). Ignorado nos estados de carga/erro/vazio.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaShelfProps",
+              "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaShelfProps",
+                "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra esqueletos de pôster no lugar dos cartões.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MediaShelfProps",
+              "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaShelfProps",
+                "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Falha ao buscar a prateleira. `true` usa o texto padrão; um texto vira a descrição.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MediaShelfProps",
+              "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaShelfProps",
+                "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra o botão \"Tentar de novo\" no estado de erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaShelfProps",
+              "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaShelfProps",
+                "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+              }
+            ]
+          },
+          "empty": {
+            "name": "empty",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Sem itens para mostrar.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MediaShelfProps",
+              "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaShelfProps",
+                "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+              }
+            ]
+          },
+          "emptyTitle": {
+            "name": "emptyTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do estado vazio.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaShelfProps",
+              "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaShelfProps",
+                "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+              }
+            ]
+          },
+          "emptyDescription": {
+            "name": "emptyDescription",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "O que fazer para sair do vazio.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaShelfProps",
+              "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaShelfProps",
+                "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+              }
+            ]
+          },
+          "emptyAction": {
+            "name": "emptyAction",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ação do estado vazio.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaShelfProps",
+              "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaShelfProps",
+                "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+              }
+            ]
+          },
+          "emptyIcon": {
+            "name": "emptyIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ícone do estado vazio.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaShelfProps",
+              "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaShelfProps",
+                "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+              }
+            ]
+          },
+          "skeletonCount": {
+            "name": "skeletonCount",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Quantos esqueletos reservar enquanto carrega. Padrão 6.",
+            "defaultValue": {
+              "value": "6"
+            },
+            "parent": {
+              "name": "MediaShelfProps",
+              "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaShelfProps",
+                "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+              }
+            ]
+          },
+          "itemWidth": {
+            "name": "itemWidth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Largura de cada cartão, em pixels. Padrão 156.",
+            "defaultValue": {
+              "value": "156"
+            },
+            "parent": {
+              "name": "MediaShelfProps",
+              "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaShelfProps",
+                "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaShelfProps",
+              "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MediaShelfProps",
+                "fileName": "src/components/MediaShelf/MediaShelf.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "Título da prateleira; também rotula a região.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Ícone decorativo antes do título.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "Ação no cabeçalho, ex.: link \"Ver tudo\".",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Cartões da prateleira (`PosterCard`, `Artwork`…). Ignorado nos estados de carga/erro/vazio.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Mostra esqueletos de pôster no lugar dos cartões.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Falha ao buscar a prateleira. `true` usa o texto padrão; um texto vira a descrição.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "Mostra o botão \"Tentar de novo\" no estado de erro.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "empty": {
+          "name": "empty",
+          "description": "Sem itens para mostrar.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "emptyTitle": {
+          "name": "emptyTitle",
+          "description": "Título do estado vazio.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "emptyDescription": {
+          "name": "emptyDescription",
+          "description": "O que fazer para sair do vazio.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "emptyAction": {
+          "name": "emptyAction",
+          "description": "Ação do estado vazio.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "emptyIcon": {
+          "name": "emptyIcon",
+          "description": "Ícone do estado vazio.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "skeletonCount": {
+          "name": "skeletonCount",
+          "description": "Quantos esqueletos reservar enquanto carrega. Padrão 6.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "6"
+            }
+          }
+        },
+        "itemWidth": {
+          "name": "itemWidth",
+          "description": "Largura de cada cartão, em pixels. Padrão 156.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "156"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

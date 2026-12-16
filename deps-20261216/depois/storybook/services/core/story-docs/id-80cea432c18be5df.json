@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-combobox": {
+      "id": "formulários-combobox",
+      "name": "Combobox",
+      "path": "./src/stories/Combobox.stories.tsx",
+      "import": "import { Combobox, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-combobox--exemplo": {
+          "id": "formulários-combobox--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

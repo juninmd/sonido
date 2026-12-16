@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "grid",
+  "type": "registry:block",
+  "title": "Grid",
+  "description": "Grade responsiva sem media query: colunas com largura mínima que se reorganizam de 320px a telas largas.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/grid-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Grid, Item, Stat, formatBrl } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Grid min=\"200px\" max={4} gap=\"lg\">\n      <Grid.Item span={2}>\n        <Stat label=\"Horas no mês\" value={86} />\n      </Grid.Item>\n      <Stat label=\"Gasto\" value={342.9} format={(n) => formatBrl(n)} />\n      <Stat label=\"Conquistas\" value={1284} />\n      <Stat label=\"Amigos online\" value={12} />\n    </Grid>\n  );\n}\n"
+    }
+  ]
+}

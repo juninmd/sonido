@@ -1,0 +1,124 @@
+{
+  "components": {
+    "exibição-terminal": {
+      "id": "exibição-terminal",
+      "path": "./src/stories/Terminal.stories.tsx",
+      "name": "Terminal",
+      "description": "Saída de terminal para documentação e logs, com os comandos separados da resposta.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Terminal",
+        "exportName": "Terminal",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível, ex.: \"Instalação\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "lines": {
+            "name": "lines",
+            "required": true,
+            "type": {
+              "name": "TerminalLine[]",
+              "element": {
+                "name": "TerminalLine"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "copyable": {
+            "name": "copyable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra o campo para copiar os comandos de uma vez.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/Terminal/Terminal.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Nome acessível, ex.: \"Instalação\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "lines": {
+          "name": "lines",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "TerminalLine[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TerminalLine"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "TerminalLine[]"
+            }
+          }
+        },
+        "copyable": {
+          "name": "copyable",
+          "description": "Mostra o campo para copiar os comandos de uma vez.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

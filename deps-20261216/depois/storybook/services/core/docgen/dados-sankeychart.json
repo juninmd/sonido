@@ -1,0 +1,297 @@
+{
+  "components": {
+    "dados-sankeychart": {
+      "id": "dados-sankeychart",
+      "path": "./src/stories/SankeyChart.stories.tsx",
+      "name": "SankeyChart",
+      "description": "Fluxo de um total entre etapas: a espessura de cada faixa é o valor.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SankeyChart",
+        "exportName": "SankeyChart",
+        "filePath": "src/index.ts",
+        "props": {
+          "links": {
+            "name": "links",
+            "required": true,
+            "type": {
+              "name": "SankeyLink[]",
+              "element": {
+                "name": "SankeyLink"
+              }
+            },
+            "description": "Cada fluxo: de onde, para onde e quanto.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SankeyChartProps",
+              "fileName": "src/components/SankeyChart/SankeyChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SankeyChartProps",
+                "fileName": "src/components/SankeyChart/SankeyChart.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título acessível; também é a legenda da tabela oculta.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SankeyChartProps",
+              "fileName": "src/components/SankeyChart/SankeyChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SankeyChartProps",
+                "fileName": "src/components/SankeyChart/SankeyChart.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "(n: number) => string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "String"
+            },
+            "parent": {
+              "name": "SankeyChartProps",
+              "fileName": "src/components/SankeyChart/SankeyChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SankeyChartProps",
+                "fileName": "src/components/SankeyChart/SankeyChart.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "240"
+            },
+            "parent": {
+              "name": "SankeyChartProps",
+              "fileName": "src/components/SankeyChart/SankeyChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SankeyChartProps",
+                "fileName": "src/components/SankeyChart/SankeyChart.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SankeyChartProps",
+              "fileName": "src/components/SankeyChart/SankeyChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SankeyChartProps",
+                "fileName": "src/components/SankeyChart/SankeyChart.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SankeyChartProps",
+              "fileName": "src/components/SankeyChart/SankeyChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SankeyChartProps",
+                "fileName": "src/components/SankeyChart/SankeyChart.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SankeyChartProps",
+              "fileName": "src/components/SankeyChart/SankeyChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SankeyChartProps",
+                "fileName": "src/components/SankeyChart/SankeyChart.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SankeyChartProps",
+              "fileName": "src/components/SankeyChart/SankeyChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SankeyChartProps",
+                "fileName": "src/components/SankeyChart/SankeyChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "links": {
+          "name": "links",
+          "description": "Cada fluxo: de onde, para onde e quanto.",
+          "type": {
+            "required": true,
+            "raw": "SankeyLink[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SankeyLink"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SankeyLink[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Título acessível; também é a legenda da tabela oculta.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(n: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(n: number) => string"
+            },
+            "defaultValue": {
+              "summary": "String"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "240"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

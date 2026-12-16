@@ -1,0 +1,21 @@
+{
+  "components": {
+    "exibição-flipcard": {
+      "id": "exibição-flipcard",
+      "name": "FlipCard",
+      "path": "./src/stories/FlipCard.stories.tsx",
+      "import": "import { FlipCard, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "exibição-flipcard--exemplo": {
+          "id": "exibição-flipcard--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

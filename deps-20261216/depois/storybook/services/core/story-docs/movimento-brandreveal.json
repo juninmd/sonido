@@ -1,0 +1,21 @@
+{
+  "components": {
+    "movimento-brandreveal": {
+      "id": "movimento-brandreveal",
+      "name": "BrandReveal",
+      "path": "./src/stories/BrandReveal.stories.tsx",
+      "import": "import { BrandReveal, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "movimento-brandreveal--exemplo": {
+          "id": "movimento-brandreveal--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

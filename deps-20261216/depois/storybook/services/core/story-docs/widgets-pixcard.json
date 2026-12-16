@@ -1,0 +1,21 @@
+{
+  "components": {
+    "widgets-pixcard": {
+      "id": "widgets-pixcard",
+      "name": "PixCard",
+      "path": "./src/stories/PixCard.stories.tsx",
+      "import": "import { LiveExample, PixCard } from '@juninmd/sonido';",
+      "stories": {
+        "widgets-pixcard--exemplo": {
+          "id": "widgets-pixcard--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

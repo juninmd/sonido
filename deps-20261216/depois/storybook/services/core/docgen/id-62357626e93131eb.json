@@ -1,0 +1,278 @@
+{
+  "components": {
+    "mídia-lyrics": {
+      "id": "mídia-lyrics",
+      "path": "./src/stories/Lyrics.stories.tsx",
+      "name": "Lyrics",
+      "description": "Letra sincronizada (LyricsPanel do ytm-desktop): a linha ativa fica centralizada e clicável.\nSem `time`, mostra o texto como veio, sem fingir sincronia.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Lyrics",
+        "exportName": "Lyrics",
+        "filePath": "src/index.ts",
+        "props": {
+          "lines": {
+            "name": "lines",
+            "required": true,
+            "type": {
+              "name": "LyricLine[]",
+              "element": {
+                "name": "LyricLine"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LyricsProps",
+              "fileName": "src/components/Lyrics/Lyrics.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LyricsProps",
+                "fileName": "src/components/Lyrics/Lyrics.tsx"
+              }
+            ]
+          },
+          "activeIndex": {
+            "name": "activeIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Índice da linha ativa. `-1` = nenhuma.",
+            "defaultValue": {
+              "value": "-1"
+            },
+            "parent": {
+              "name": "LyricsProps",
+              "fileName": "src/components/Lyrics/Lyrics.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LyricsProps",
+                "fileName": "src/components/Lyrics/Lyrics.tsx"
+              }
+            ]
+          },
+          "onSeek": {
+            "name": "onSeek",
+            "required": false,
+            "type": {
+              "name": "(seconds: number) => void"
+            },
+            "description": "Com `onSeek` e `time`, cada linha vira botão que busca aquele segundo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LyricsProps",
+              "fileName": "src/components/Lyrics/Lyrics.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LyricsProps",
+                "fileName": "src/components/Lyrics/Lyrics.tsx"
+              }
+            ]
+          },
+          "source": {
+            "name": "source",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Fonte da letra (ex.: \"LRCLIB\", \"texto oficial\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "LyricsProps",
+              "fileName": "src/components/Lyrics/Lyrics.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LyricsProps",
+                "fileName": "src/components/Lyrics/Lyrics.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"panel\" | \"cinema\"",
+              "value": [
+                {
+                  "value": "\"panel\""
+                },
+                {
+                  "value": "\"cinema\""
+                }
+              ]
+            },
+            "description": "`panel` para a lateral; `cinema` para a tela cheia.",
+            "defaultValue": {
+              "value": "\"panel\""
+            },
+            "parent": {
+              "name": "LyricsProps",
+              "fileName": "src/components/Lyrics/Lyrics.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LyricsProps",
+                "fileName": "src/components/Lyrics/Lyrics.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LyricsProps",
+              "fileName": "src/components/Lyrics/Lyrics.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LyricsProps",
+                "fileName": "src/components/Lyrics/Lyrics.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LyricsProps",
+              "fileName": "src/components/Lyrics/Lyrics.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LyricsProps",
+                "fileName": "src/components/Lyrics/Lyrics.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "lines": {
+          "name": "lines",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "LyricLine[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "LyricLine"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "LyricLine[]"
+            }
+          }
+        },
+        "activeIndex": {
+          "name": "activeIndex",
+          "description": "Índice da linha ativa. `-1` = nenhuma.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "-1"
+            }
+          }
+        },
+        "onSeek": {
+          "name": "onSeek",
+          "description": "Com `onSeek` e `time`, cada linha vira botão que busca aquele segundo.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(seconds: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(seconds: number) => void"
+            }
+          }
+        },
+        "source": {
+          "name": "source",
+          "description": "Fonte da letra (ex.: \"LRCLIB\", \"texto oficial\").",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`panel` para a lateral; `cinema` para a tela cheia.",
+          "type": {
+            "required": false,
+            "raw": "\"panel\" | \"cinema\"",
+            "name": "enum",
+            "value": [
+              "panel",
+              "cinema"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"panel\" | \"cinema\""
+            },
+            "defaultValue": {
+              "summary": "\"panel\""
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

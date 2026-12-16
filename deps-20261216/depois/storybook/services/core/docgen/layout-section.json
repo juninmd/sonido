@@ -1,0 +1,329 @@
+{
+  "components": {
+    "layout-section": {
+      "id": "layout-section",
+      "path": "./src/stories/Section.stories.tsx",
+      "name": "Section",
+      "description": "Bloco de página com título, descrição, ação e espaço vertical da escala. Empilhe seções\nem vez de somar margens à mão: o ritmo entre blocos fica igual em todas as telas.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Section",
+        "exportName": "Section",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Título da seção. Começa direto no título: sem sobrelinha, selo ou numeração decorativa acima.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionProps",
+              "fileName": "src/components/Section/Section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionProps",
+                "fileName": "src/components/Section/Section.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Uma ou duas linhas de apoio, abaixo do título.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionProps",
+              "fileName": "src/components/Section/Section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionProps",
+                "fileName": "src/components/Section/Section.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ação da seção (uma só), alinhada ao título. Ex.: `<Button variant=\"ghost\">Ver tudo</Button>`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionProps",
+              "fileName": "src/components/Section/Section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionProps",
+                "fileName": "src/components/Section/Section.tsx"
+              }
+            ]
+          },
+          "level": {
+            "name": "level",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "2 | 3",
+              "value": [
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                }
+              ]
+            },
+            "description": "Nível do título. Padrão `2`.",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "SectionProps",
+              "fileName": "src/components/Section/Section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionProps",
+                "fileName": "src/components/Section/Section.tsx"
+              }
+            ]
+          },
+          "spacing": {
+            "name": "spacing",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "Ritmo vertical: `sm` 24px, `md` 40px (padrão), `lg` 64px entre seções.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "SectionProps",
+              "fileName": "src/components/Section/Section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionProps",
+                "fileName": "src/components/Section/Section.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "ElementType | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"section\""
+            },
+            "parent": {
+              "name": "SectionProps",
+              "fileName": "src/components/Section/Section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionProps",
+                "fileName": "src/components/Section/Section.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionProps",
+              "fileName": "src/components/Section/Section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionProps",
+                "fileName": "src/components/Section/Section.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLElement> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Section/Section.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "Título da seção. Começa direto no título: sem sobrelinha, selo ou numeração decorativa acima.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Uma ou duas linhas de apoio, abaixo do título.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "Ação da seção (uma só), alinhada ao título. Ex.: `<Button variant=\"ghost\">Ver tudo</Button>`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "level": {
+          "name": "level",
+          "description": "Nível do título. Padrão `2`.",
+          "type": {
+            "required": false,
+            "raw": "2 | 3",
+            "name": "enum",
+            "value": [
+              2,
+              3
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "2 | 3"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        },
+        "spacing": {
+          "name": "spacing",
+          "description": "Ritmo vertical: `sm` 24px, `md` 40px (padrão), `lg` 64px entre seções.",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"section\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLElement> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

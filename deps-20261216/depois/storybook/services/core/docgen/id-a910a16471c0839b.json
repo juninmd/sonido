@@ -1,0 +1,193 @@
+{
+  "components": {
+    "mídia-videoplayer": {
+      "id": "mídia-videoplayer",
+      "path": "./src/stories/VideoPlayer.stories.tsx",
+      "name": "VideoPlayer",
+      "description": "`<video>` já ligado aos controles do Sonido: busca, volume, velocidade, legendas, PiP, tela cheia e atalhos.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "VideoPlayer",
+        "exportName": "VideoPlayer",
+        "filePath": "src/index.ts",
+        "props": {
+          "src": {
+            "name": "src",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoPlayerProps",
+              "fileName": "src/components/VideoPlayer/VideoPlayer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoPlayerProps",
+                "fileName": "src/components/VideoPlayer/VideoPlayer.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do vídeo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoPlayerProps",
+              "fileName": "src/components/VideoPlayer/VideoPlayer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoPlayerProps",
+                "fileName": "src/components/VideoPlayer/VideoPlayer.tsx"
+              }
+            ]
+          },
+          "poster": {
+            "name": "poster",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoPlayerProps",
+              "fileName": "src/components/VideoPlayer/VideoPlayer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoPlayerProps",
+                "fileName": "src/components/VideoPlayer/VideoPlayer.tsx"
+              }
+            ]
+          },
+          "tracks": {
+            "name": "tracks",
+            "required": false,
+            "type": {
+              "name": "VideoPlayerTrack[]",
+              "element": {
+                "name": "VideoPlayerTrack"
+              }
+            },
+            "description": "Legendas WebVTT.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "VideoPlayerProps",
+              "fileName": "src/components/VideoPlayer/VideoPlayer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoPlayerProps",
+                "fileName": "src/components/VideoPlayer/VideoPlayer.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoPlayerProps",
+              "fileName": "src/components/VideoPlayer/VideoPlayer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoPlayerProps",
+                "fileName": "src/components/VideoPlayer/VideoPlayer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "src": {
+          "name": "src",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome do vídeo.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "poster": {
+          "name": "poster",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tracks": {
+          "name": "tracks",
+          "description": "Legendas WebVTT.",
+          "type": {
+            "required": false,
+            "raw": "VideoPlayerTrack[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "VideoPlayerTrack"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "VideoPlayerTrack[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

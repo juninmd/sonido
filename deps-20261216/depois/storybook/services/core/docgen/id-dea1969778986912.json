@@ -1,0 +1,159 @@
+{
+  "components": {
+    "formulários-imagecropper": {
+      "id": "formulários-imagecropper",
+      "path": "./src/stories/ImageCropper.stories.tsx",
+      "name": "ImageCropper",
+      "description": "Recorte quadrado para foto de perfil: arraste ou use as setas para mover e o controle para aproximar.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ImageCropper",
+        "exportName": "ImageCropper",
+        "filePath": "src/index.ts",
+        "props": {
+          "src": {
+            "name": "src",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Imagem a recortar (URL do mesmo domínio, data URL ou blob).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          },
+          "onCrop": {
+            "name": "onCrop",
+            "required": true,
+            "type": {
+              "name": "(png: string) => void"
+            },
+            "description": "Recebe o recorte quadrado em PNG.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Lado do arquivo gerado, em px.",
+            "defaultValue": {
+              "value": "256"
+            },
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          },
+          "round": {
+            "name": "round",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra a área como círculo (foto de perfil).",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "src": {
+          "name": "src",
+          "description": "Imagem a recortar (URL do mesmo domínio, data URL ou blob).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onCrop": {
+          "name": "onCrop",
+          "description": "Recebe o recorte quadrado em PNG.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(png: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(png: string) => void"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Lado do arquivo gerado, em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "256"
+            }
+          }
+        },
+        "round": {
+          "name": "round",
+          "description": "Mostra a área como círculo (foto de perfil).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

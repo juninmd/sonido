@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet",
+  "type": "registry:block",
+  "title": "Sheet",
+  "description": "`Sheet` compatível com shadcn: painel lateral deslizante construído sobre `Dialog` (`variant=\"drawer\"`).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/sheet-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Button, Sheet } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Sheet>\n      <Sheet.Trigger asChild>\n        <Button>Abrir painel</Button>\n      </Sheet.Trigger>\n      <Sheet.Content>\n        <Sheet.Header>\n          <Sheet.Title>Filtros</Sheet.Title>\n          <Sheet.Description>Ajuste a lista de clientes.</Sheet.Description>\n        </Sheet.Header>\n        <Sheet.Footer>\n          <Sheet.Close asChild>\n            <Button variant=\"secondary\">Fechar</Button>\n          </Sheet.Close>\n        </Sheet.Footer>\n      </Sheet.Content>\n    </Sheet>\n  );\n}\n"
+    }
+  ]
+}

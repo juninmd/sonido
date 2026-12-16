@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section",
+  "type": "registry:block",
+  "title": "Section",
+  "description": "Bloco de página com título, descrição, ação e espaço vertical da escala. Empilhe seções",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/section-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Button, Card, Grid, ProgressBar, Section } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <>\n      <Section\n        spacing=\"sm\"\n        title=\"Jogando agora\"\n        description=\"Os três jogos com mais horas nesta semana.\"\n        action={<Button variant=\"ghost\">Ver biblioteca</Button>}\n      >\n        <Grid min=\"180px\" max={3}>\n          <Card>Hollow Knight</Card>\n          <Card>Outer Wilds</Card>\n          <Card>Celeste</Card>\n        </Grid>\n      </Section>\n      <Section spacing=\"sm\" title=\"Conquistas\" level={3}>\n        <ProgressBar label=\"Hollow Knight\" value={62} />\n      </Section>\n    </>\n  );\n}\n"
+    }
+  ]
+}

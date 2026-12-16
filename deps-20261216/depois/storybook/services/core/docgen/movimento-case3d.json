@@ -1,0 +1,465 @@
+{
+  "components": {
+    "movimento-case3d": {
+      "id": "movimento-case3d",
+      "path": "./src/stories/Case3D.stories.tsx",
+      "name": "Case3D",
+      "description": "Caixa 3D em CSS (capa de jogo, disco, livro) com capa, contracapa e lombada.\nCom `interactive`, gira arrastando ou com as setas (é um `slider` de 0 a 359°) (games-gallery).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Case3D",
+        "exportName": "Case3D",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do objeto para leitor de tela.",
+            "defaultValue": null,
+            "parent": {
+              "name": "Case3DProps",
+              "fileName": "src/components/Case3D/Case3D.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Case3DProps",
+                "fileName": "src/components/Case3D/Case3D.tsx"
+              }
+            ]
+          },
+          "front": {
+            "name": "front",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Capa.",
+            "defaultValue": null,
+            "parent": {
+              "name": "Case3DProps",
+              "fileName": "src/components/Case3D/Case3D.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Case3DProps",
+                "fileName": "src/components/Case3D/Case3D.tsx"
+              }
+            ]
+          },
+          "back": {
+            "name": "back",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Contracapa. Sem ela, repete a cor de fundo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "Case3DProps",
+              "fileName": "src/components/Case3D/Case3D.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Case3DProps",
+                "fileName": "src/components/Case3D/Case3D.tsx"
+              }
+            ]
+          },
+          "spine": {
+            "name": "spine",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Lombada (lado esquerdo).",
+            "defaultValue": null,
+            "parent": {
+              "name": "Case3DProps",
+              "fileName": "src/components/Case3D/Case3D.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Case3DProps",
+                "fileName": "src/components/Case3D/Case3D.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Largura, altura e profundidade da caixa em px.",
+            "defaultValue": {
+              "value": "150"
+            },
+            "parent": {
+              "name": "Case3DProps",
+              "fileName": "src/components/Case3D/Case3D.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Case3DProps",
+                "fileName": "src/components/Case3D/Case3D.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "210"
+            },
+            "parent": {
+              "name": "Case3DProps",
+              "fileName": "src/components/Case3D/Case3D.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Case3DProps",
+                "fileName": "src/components/Case3D/Case3D.tsx"
+              }
+            ]
+          },
+          "depth": {
+            "name": "depth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "22"
+            },
+            "parent": {
+              "name": "Case3DProps",
+              "fileName": "src/components/Case3D/Case3D.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Case3DProps",
+                "fileName": "src/components/Case3D/Case3D.tsx"
+              }
+            ]
+          },
+          "tint": {
+            "name": "tint",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Cor das faces sem conteúdo (lados, topo, base).",
+            "defaultValue": null,
+            "parent": {
+              "name": "Case3DProps",
+              "fileName": "src/components/Case3D/Case3D.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Case3DProps",
+                "fileName": "src/components/Case3D/Case3D.tsx"
+              }
+            ]
+          },
+          "defaultAngle": {
+            "name": "defaultAngle",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Ângulo inicial em graus (0 = capa de frente).",
+            "defaultValue": {
+              "value": "-24"
+            },
+            "parent": {
+              "name": "Case3DProps",
+              "fileName": "src/components/Case3D/Case3D.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Case3DProps",
+                "fileName": "src/components/Case3D/Case3D.tsx"
+              }
+            ]
+          },
+          "angle": {
+            "name": "angle",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Ângulo controlado por fora.",
+            "defaultValue": null,
+            "parent": {
+              "name": "Case3DProps",
+              "fileName": "src/components/Case3D/Case3D.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Case3DProps",
+                "fileName": "src/components/Case3D/Case3D.tsx"
+              }
+            ]
+          },
+          "onAngleChange": {
+            "name": "onAngleChange",
+            "required": false,
+            "type": {
+              "name": "(angle: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Case3DProps",
+              "fileName": "src/components/Case3D/Case3D.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Case3DProps",
+                "fileName": "src/components/Case3D/Case3D.tsx"
+              }
+            ]
+          },
+          "interactive": {
+            "name": "interactive",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Arrastar e setas giram a caixa. Sem ele, ela fica parada no ângulo dado.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "Case3DProps",
+              "fileName": "src/components/Case3D/Case3D.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Case3DProps",
+                "fileName": "src/components/Case3D/Case3D.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Case3DProps",
+              "fileName": "src/components/Case3D/Case3D.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Case3DProps",
+                "fileName": "src/components/Case3D/Case3D.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Nome do objeto para leitor de tela.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "front": {
+          "name": "front",
+          "description": "Capa.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "back": {
+          "name": "back",
+          "description": "Contracapa. Sem ela, repete a cor de fundo.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "spine": {
+          "name": "spine",
+          "description": "Lombada (lado esquerdo).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Largura, altura e profundidade da caixa em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "150"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "210"
+            }
+          }
+        },
+        "depth": {
+          "name": "depth",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "22"
+            }
+          }
+        },
+        "tint": {
+          "name": "tint",
+          "description": "Cor das faces sem conteúdo (lados, topo, base).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultAngle": {
+          "name": "defaultAngle",
+          "description": "Ângulo inicial em graus (0 = capa de frente).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "-24"
+            }
+          }
+        },
+        "angle": {
+          "name": "angle",
+          "description": "Ângulo controlado por fora.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onAngleChange": {
+          "name": "onAngleChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(angle: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(angle: number) => void"
+            }
+          }
+        },
+        "interactive": {
+          "name": "interactive",
+          "description": "Arrastar e setas giram a caixa. Sem ele, ela fica parada no ângulo dado.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

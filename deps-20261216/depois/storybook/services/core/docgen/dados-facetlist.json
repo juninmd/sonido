@@ -1,0 +1,264 @@
+{
+  "components": {
+    "dados-facetlist": {
+      "id": "dados-facetlist",
+      "path": "./src/stories/FacetList.stories.tsx",
+      "name": "FacetList",
+      "description": "Filtro de escolha única com miniatura e contagem por linha; ganha busca (sem acento) quando a lista é longa (games-gallery).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FacetList",
+        "exportName": "FacetList",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do grupo; rotula a lista e a busca.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FacetListProps",
+              "fileName": "src/components/FacetList/FacetList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FacetListProps",
+                "fileName": "src/components/FacetList/FacetList.tsx"
+              }
+            ]
+          },
+          "facets": {
+            "name": "facets",
+            "required": true,
+            "type": {
+              "name": "readonly Facet[]",
+              "element": {
+                "name": "Facet"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FacetListProps",
+              "fileName": "src/components/FacetList/FacetList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FacetListProps",
+                "fileName": "src/components/FacetList/FacetList.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string | null"
+            },
+            "description": "Id selecionado, ou `null` para nenhum.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FacetListProps",
+              "fileName": "src/components/FacetList/FacetList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FacetListProps",
+                "fileName": "src/components/FacetList/FacetList.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(id: string | null) => void"
+            },
+            "description": "Clicar na faceta selecionada limpa a seleção (`null`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "FacetListProps",
+              "fileName": "src/components/FacetList/FacetList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FacetListProps",
+                "fileName": "src/components/FacetList/FacetList.tsx"
+              }
+            ]
+          },
+          "searchMin": {
+            "name": "searchMin",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "A partir de quantas facetas aparece a busca.",
+            "defaultValue": {
+              "value": "8"
+            },
+            "parent": {
+              "name": "FacetListProps",
+              "fileName": "src/components/FacetList/FacetList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FacetListProps",
+                "fileName": "src/components/FacetList/FacetList.tsx"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Altura máxima da lista antes de rolar, em px.",
+            "defaultValue": {
+              "value": "240"
+            },
+            "parent": {
+              "name": "FacetListProps",
+              "fileName": "src/components/FacetList/FacetList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FacetListProps",
+                "fileName": "src/components/FacetList/FacetList.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FacetListProps",
+              "fileName": "src/components/FacetList/FacetList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FacetListProps",
+                "fileName": "src/components/FacetList/FacetList.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "Nome do grupo; rotula a lista e a busca.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "facets": {
+          "name": "facets",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly Facet[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Facet"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Facet[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Id selecionado, ou `null` para nenhum.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Clicar na faceta selecionada limpa a seleção (`null`).",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(id: string | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string | null) => void"
+            }
+          }
+        },
+        "searchMin": {
+          "name": "searchMin",
+          "description": "A partir de quantas facetas aparece a busca.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "8"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "Altura máxima da lista antes de rolar, em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "240"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

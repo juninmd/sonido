@@ -1,0 +1,52 @@
+{
+  "components": {
+    "navegação-sidebar": {
+      "id": "navegação-sidebar",
+      "path": "./src/stories/Sidebar.stories.tsx",
+      "name": "Sidebar",
+      "description": "Barra lateral de app em partes: `Sidebar.Header`, `Sidebar.Content`, `Sidebar.Group`, `Sidebar.Item`,\n`Sidebar.Footer`, `Sidebar.Trigger` e `Sidebar.Inset`. Recolhe para só ícones (Ctrl+B) e vira gaveta no celular.\nUse dentro de `<SidebarProvider>`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Sidebar",
+        "exportName": "Sidebar",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo acessível. Padrão: o texto \"Barra lateral\" do idioma.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SidebarProps",
+              "fileName": "src/components/Sidebar/Sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SidebarProps",
+                "fileName": "src/components/Sidebar/Sidebar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Rótulo acessível. Padrão: o texto \"Barra lateral\" do idioma.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

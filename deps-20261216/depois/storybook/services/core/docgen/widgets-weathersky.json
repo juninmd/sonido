@@ -1,0 +1,188 @@
+{
+  "components": {
+    "widgets-weathersky": {
+      "id": "widgets-weathersky",
+      "path": "./src/stories/WeatherSky.stories.tsx",
+      "name": "WeatherSky",
+      "description": "Cartão com o céu vivo do canto-widget: gradiente por condição e canvas com sol, estrelas,\nnuvens, neblina, chuva com respingos, neve e raios (com clarão). Parado com reduced-motion.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "WeatherSky",
+        "exportName": "WeatherSky",
+        "filePath": "src/index.ts",
+        "props": {
+          "condition": {
+            "name": "condition",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"clear\" | \"cloudy\" | \"fog\" | \"drizzle\" | \"rain\" | \"storm\" | \"snow\"",
+              "value": [
+                {
+                  "value": "\"clear\""
+                },
+                {
+                  "value": "\"cloudy\""
+                },
+                {
+                  "value": "\"fog\""
+                },
+                {
+                  "value": "\"drizzle\""
+                },
+                {
+                  "value": "\"rain\""
+                },
+                {
+                  "value": "\"storm\""
+                },
+                {
+                  "value": "\"snow\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WeatherSkyProps",
+              "fileName": "src/components/WeatherSky/WeatherSky.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeatherSkyProps",
+                "fileName": "src/components/WeatherSky/WeatherSky.tsx"
+              }
+            ]
+          },
+          "night": {
+            "name": "night",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "WeatherSkyProps",
+              "fileName": "src/components/WeatherSky/WeatherSky.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeatherSkyProps",
+                "fileName": "src/components/WeatherSky/WeatherSky.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WeatherSkyProps",
+              "fileName": "src/components/WeatherSky/WeatherSky.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeatherSkyProps",
+                "fileName": "src/components/WeatherSky/WeatherSky.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WeatherSkyProps",
+              "fileName": "src/components/WeatherSky/WeatherSky.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WeatherSkyProps",
+                "fileName": "src/components/WeatherSky/WeatherSky.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "condition": {
+          "name": "condition",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"clear\" | \"cloudy\" | \"fog\" | \"drizzle\" | \"rain\" | \"storm\" | \"snow\"",
+            "name": "enum",
+            "value": [
+              "clear",
+              "cloudy",
+              "fog",
+              "drizzle",
+              "rain",
+              "storm",
+              "snow"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"clear\" | \"cloudy\" | \"fog\" | \"drizzle\" | \"rain\" | \"storm\" | \"snow\""
+            }
+          }
+        },
+        "night": {
+          "name": "night",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

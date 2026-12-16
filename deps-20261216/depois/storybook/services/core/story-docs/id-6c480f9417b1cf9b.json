@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ações-slidebutton": {
+      "id": "ações-slidebutton",
+      "name": "SlideButton",
+      "path": "./src/stories/SlideButton.stories.tsx",
+      "import": "import { LiveExample, SlideButton } from '@juninmd/sonido';",
+      "stories": {
+        "ações-slidebutton--exemplo": {
+          "id": "ações-slidebutton--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

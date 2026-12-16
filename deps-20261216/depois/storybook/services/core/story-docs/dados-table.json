@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-table": {
+      "id": "dados-table",
+      "name": "Table",
+      "path": "./src/stories/Table.stories.tsx",
+      "import": "import { LiveExample, Table } from '@juninmd/sonido';",
+      "stories": {
+        "dados-table--exemplo": {
+          "id": "dados-table--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

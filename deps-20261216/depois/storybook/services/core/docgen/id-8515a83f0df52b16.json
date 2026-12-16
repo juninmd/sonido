@@ -1,0 +1,496 @@
+{
+  "components": {
+    "formulários-textarea": {
+      "id": "formulários-textarea",
+      "path": "./src/stories/TextArea.stories.tsx",
+      "name": "TextArea",
+      "description": "Área de texto multilinha: cresce com o texto até `maxRows`, com contador, expandir e atalho de envio.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TextArea",
+        "exportName": "TextArea",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo do campo, ligado ao textarea.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/components/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "src/components/TextArea/TextArea.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Texto de apoio abaixo do campo; o erro toma o lugar dele.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/components/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "src/components/TextArea/TextArea.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Mensagem de erro: marca `aria-invalid` e substitui a dica.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/components/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "src/components/TextArea/TextArea.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra \"Opcional\" ao lado do rótulo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/components/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "src/components/TextArea/TextArea.tsx"
+              }
+            ]
+          },
+          "hideLabel": {
+            "name": "hideLabel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Esconde o rótulo visualmente; ele continua lido por leitores de tela.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/components/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "src/components/TextArea/TextArea.tsx"
+              }
+            ]
+          },
+          "counter": {
+            "name": "counter",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra \"120/2.000\" abaixo do campo, em vermelho quando o texto passa do `maxLength`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/components/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "src/components/TextArea/TextArea.tsx"
+              }
+            ]
+          },
+          "minRows": {
+            "name": "minRows",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Linhas quando vazio ou curto. Padrão 3.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/components/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "src/components/TextArea/TextArea.tsx"
+              }
+            ]
+          },
+          "maxRows": {
+            "name": "maxRows",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Linhas até onde o campo cresce antes de rolar por dentro. Padrão 10.",
+            "defaultValue": {
+              "value": "10"
+            },
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/components/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "src/components/TextArea/TextArea.tsx"
+              }
+            ]
+          },
+          "expandable": {
+            "name": "expandable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Botão no canto que dá mais espaço ao campo (e de volta).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/components/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "src/components/TextArea/TextArea.tsx"
+              }
+            ]
+          },
+          "expandedRows": {
+            "name": "expandedRows",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Linhas enquanto expandido. Padrão 16.",
+            "defaultValue": {
+              "value": "16"
+            },
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/components/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "src/components/TextArea/TextArea.tsx"
+              }
+            ]
+          },
+          "expanded": {
+            "name": "expanded",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Estado expandido controlado; combine com `onExpandedChange`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/components/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "src/components/TextArea/TextArea.tsx"
+              }
+            ]
+          },
+          "onExpandedChange": {
+            "name": "onExpandedChange",
+            "required": false,
+            "type": {
+              "name": "(expanded: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/components/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "src/components/TextArea/TextArea.tsx"
+              }
+            ]
+          },
+          "onSubmitShortcut": {
+            "name": "onSubmitShortcut",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Ctrl+Enter (Cmd+Enter no Mac) chama isto com o texto atual. Enter sozinho quebra linha.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/components/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "src/components/TextArea/TextArea.tsx"
+              }
+            ]
+          },
+          "controlClassName": {
+            "name": "controlClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classe extra no textarea.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/components/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "src/components/TextArea/TextArea.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Rótulo do campo, ligado ao textarea.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "Texto de apoio abaixo do campo; o erro toma o lugar dele.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Mensagem de erro: marca `aria-invalid` e substitui a dica.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "optional": {
+          "name": "optional",
+          "description": "Mostra \"Opcional\" ao lado do rótulo.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "hideLabel": {
+          "name": "hideLabel",
+          "description": "Esconde o rótulo visualmente; ele continua lido por leitores de tela.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "counter": {
+          "name": "counter",
+          "description": "Mostra \"120/2.000\" abaixo do campo, em vermelho quando o texto passa do `maxLength`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "minRows": {
+          "name": "minRows",
+          "description": "Linhas quando vazio ou curto. Padrão 3.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "maxRows": {
+          "name": "maxRows",
+          "description": "Linhas até onde o campo cresce antes de rolar por dentro. Padrão 10.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "10"
+            }
+          }
+        },
+        "expandable": {
+          "name": "expandable",
+          "description": "Botão no canto que dá mais espaço ao campo (e de volta).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "expandedRows": {
+          "name": "expandedRows",
+          "description": "Linhas enquanto expandido. Padrão 16.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "16"
+            }
+          }
+        },
+        "expanded": {
+          "name": "expanded",
+          "description": "Estado expandido controlado; combine com `onExpandedChange`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onExpandedChange": {
+          "name": "onExpandedChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(expanded: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(expanded: boolean) => void"
+            }
+          }
+        },
+        "onSubmitShortcut": {
+          "name": "onSubmitShortcut",
+          "description": "Ctrl+Enter (Cmd+Enter no Mac) chama isto com o texto atual. Enter sozinho quebra linha.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "controlClassName": {
+          "name": "controlClassName",
+          "description": "Classe extra no textarea.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

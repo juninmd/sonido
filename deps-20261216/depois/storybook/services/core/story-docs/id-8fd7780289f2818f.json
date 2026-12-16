@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-fileupload": {
+      "id": "formulários-fileupload",
+      "name": "FileUpload",
+      "path": "./src/stories/FileUpload.stories.tsx",
+      "import": "import { FileUpload, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-fileupload--exemplo": {
+          "id": "formulários-fileupload--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

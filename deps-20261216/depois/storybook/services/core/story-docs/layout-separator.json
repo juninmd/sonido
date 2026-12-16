@@ -1,0 +1,21 @@
+{
+  "components": {
+    "layout-separator": {
+      "id": "layout-separator",
+      "name": "Separator",
+      "path": "./src/stories/Separator.stories.tsx",
+      "import": "import { LiveExample, Separator } from '@juninmd/sonido';",
+      "stories": {
+        "layout-separator--exemplo": {
+          "id": "layout-separator--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

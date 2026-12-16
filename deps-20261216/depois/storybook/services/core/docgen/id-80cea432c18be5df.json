@@ -1,0 +1,389 @@
+{
+  "components": {
+    "formulários-combobox": {
+      "id": "formulários-combobox",
+      "path": "./src/stories/Combobox.stories.tsx",
+      "name": "Combobox",
+      "description": "Campo com sugestões (padrão combobox ARIA 1.2): digite para filtrar, setas para navegar, Enter escolhe.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Combobox",
+        "exportName": "Combobox",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComboboxProps",
+                "fileName": "src/components/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "ComboboxOption[]",
+              "element": {
+                "name": "ComboboxOption"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComboboxProps",
+                "fileName": "src/components/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string | null"
+            },
+            "description": "Valor escolhido (`null` = nenhum).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComboboxProps",
+                "fileName": "src/components/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComboboxProps",
+                "fileName": "src/components/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComboboxProps",
+                "fileName": "src/components/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComboboxProps",
+                "fileName": "src/components/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComboboxProps",
+                "fileName": "src/components/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "filter": {
+            "name": "filter",
+            "required": false,
+            "type": {
+              "name": "(option: ComboboxOption, query: string) => boolean"
+            },
+            "description": "Filtro próprio. Padrão: contém o texto, sem diferenciar acento nem caixa.",
+            "defaultValue": {
+              "value": "(o: ComboboxOption, q: string) => fold(o.label).includes(fold(q))"
+            },
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComboboxProps",
+                "fileName": "src/components/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "clearable": {
+            "name": "clearable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra botão para limpar a escolha.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComboboxProps",
+                "fileName": "src/components/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "hideLabel": {
+            "name": "hideLabel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComboboxProps",
+                "fileName": "src/components/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComboboxProps",
+                "fileName": "src/components/Combobox/Combobox.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "options": {
+          "name": "options",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "ComboboxOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ComboboxOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ComboboxOption[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Valor escolhido (`null` = nenhum).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string | null) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "filter": {
+          "name": "filter",
+          "description": "Filtro próprio. Padrão: contém o texto, sem diferenciar acento nem caixa.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(option: ComboboxOption, query: string) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(option: ComboboxOption, query: string) => boolean"
+            },
+            "defaultValue": {
+              "summary": "(o: ComboboxOption, q: string) => fold(o.label).includes(fold(q))"
+            }
+          }
+        },
+        "clearable": {
+          "name": "clearable",
+          "description": "Mostra botão para limpar a escolha.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "hideLabel": {
+          "name": "hideLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

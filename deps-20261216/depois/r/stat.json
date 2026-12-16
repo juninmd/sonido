@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat",
+  "type": "registry:block",
+  "title": "Stat",
+  "description": "Cartão de KPI: número animado, variação colorida e sparkline.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/stat-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Grid, Stat } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  return (\n    <Grid min=\"200px\" gap=\"md\">\n      <Stat\n        label=\"Horas no mês\"\n        value={86}\n        delta={0.12}\n        deltaLabel=\"vs. mês passado\"\n        trend={[3, 5, 4, 6, 8, 7, 9, 12]}\n      />\n      <Stat\n        label=\"Gasto\"\n        value={342.9}\n        format={(n) => \"R$ \" + n.toFixed(2).replace(\".\", \",\")}\n        delta={-0.08}\n        trend={[9, 8, 8, 6, 7, 5, 4, 4]}\n      />\n      <Stat label=\"Conquistas\" value={1284} delta={0.03} icon={<Icon name=\"star\" />} />\n    </Grid>\n  );\n}\n"
+    }
+  ]
+}

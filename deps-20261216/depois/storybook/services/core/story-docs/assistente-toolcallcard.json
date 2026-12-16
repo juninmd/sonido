@@ -1,0 +1,21 @@
+{
+  "components": {
+    "assistente-toolcallcard": {
+      "id": "assistente-toolcallcard",
+      "name": "ToolCallCard",
+      "path": "./src/stories/ToolCallCard.stories.tsx",
+      "import": "import { LiveExample, ToolCallCard } from '@juninmd/sonido';",
+      "stories": {
+        "assistente-toolcallcard--exemplo": {
+          "id": "assistente-toolcallcard--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

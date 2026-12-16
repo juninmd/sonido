@@ -1,0 +1,21 @@
+{
+  "components": {
+    "exibição-tooltip": {
+      "id": "exibição-tooltip",
+      "name": "Tooltip",
+      "path": "./src/stories/Tooltip.stories.tsx",
+      "import": "import { LiveExample, Tooltip } from '@juninmd/sonido';",
+      "stories": {
+        "exibição-tooltip--exemplo": {
+          "id": "exibição-tooltip--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

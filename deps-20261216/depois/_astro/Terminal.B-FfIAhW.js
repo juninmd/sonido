@@ -1,0 +1,1 @@
+import{t as e}from"./Terminal.DC2cY4jX.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{label:`Instalação`,copyable:!0,lines:[{kind:`command`,text:`npm install @juninmd/sonido`},{text:`added 1 package in 2s`},{kind:`command`,text:`npx sonido lint src`},{kind:`error`,text:`src/App.tsx: botão sem type`}]})}export{r as default};

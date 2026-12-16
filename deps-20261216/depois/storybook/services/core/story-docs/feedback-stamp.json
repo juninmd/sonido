@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-stamp": {
+      "id": "feedback-stamp",
+      "name": "Stamp",
+      "path": "./src/stories/Stamp.stories.tsx",
+      "import": "import { LiveExample, Stamp } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-stamp--exemplo": {
+          "id": "feedback-stamp--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

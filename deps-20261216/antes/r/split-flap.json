@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-flap",
+  "type": "registry:block",
+  "title": "SplitFlap",
+  "description": "Placar de palhetas, como o de aeroporto: cada letra vira quando muda.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/split-flap-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, SplitFlap, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const gates = [\"PORTAO 4\", \"EMBARQUE\", \"ATRASADO\"];\n  const [i, setI] = useState(0);\n  return (\n    <Stack gap=\"md\" align=\"start\">\n      <SplitFlap value={gates[i]} length={8} />\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => setI((i + 1) % gates.length)}>\n        Próximo aviso\n      </Button>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

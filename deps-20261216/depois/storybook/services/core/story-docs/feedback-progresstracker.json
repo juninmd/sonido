@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-progresstracker": {
+      "id": "feedback-progresstracker",
+      "name": "ProgressTracker",
+      "path": "./src/stories/ProgressTracker.stories.tsx",
+      "import": "import { LiveExample, ProgressTracker } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-progresstracker--exemplo": {
+          "id": "feedback-progresstracker--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

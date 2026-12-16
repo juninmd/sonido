@@ -1,0 +1,229 @@
+{
+  "components": {
+    "temas-sonidoprovider": {
+      "id": "temas-sonidoprovider",
+      "path": "./src/stories/SonidoProvider.stories.tsx",
+      "name": "SonidoProvider",
+      "description": "Configura idioma (datas, números, textos internos), direção (`rtl`) e densidade dos componentes.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SonidoProvider",
+        "exportName": "SonidoProvider",
+        "filePath": "src/index.ts",
+        "props": {
+          "locale": {
+            "name": "locale",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"pt-BR\""
+            },
+            "parent": {
+              "name": "SonidoProviderProps",
+              "fileName": "src/components/SonidoProvider/SonidoProvider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SonidoProviderProps",
+                "fileName": "src/components/SonidoProvider/SonidoProvider.tsx"
+              }
+            ]
+          },
+          "dir": {
+            "name": "dir",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"ltr\" | \"rtl\"",
+              "value": [
+                {
+                  "value": "\"ltr\""
+                },
+                {
+                  "value": "\"rtl\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"ltr\""
+            },
+            "parent": {
+              "name": "SonidoProviderProps",
+              "fileName": "src/components/SonidoProvider/SonidoProvider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SonidoProviderProps",
+                "fileName": "src/components/SonidoProvider/SonidoProvider.tsx"
+              }
+            ]
+          },
+          "density": {
+            "name": "density",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"compact\" | \"comfortable\" | \"spacious\"",
+              "value": [
+                {
+                  "value": "\"compact\""
+                },
+                {
+                  "value": "\"comfortable\""
+                },
+                {
+                  "value": "\"spacious\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"comfortable\""
+            },
+            "parent": {
+              "name": "SonidoProviderProps",
+              "fileName": "src/components/SonidoProvider/SonidoProvider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SonidoProviderProps",
+                "fileName": "src/components/SonidoProvider/SonidoProvider.tsx"
+              }
+            ]
+          },
+          "messages": {
+            "name": "messages",
+            "required": false,
+            "type": {
+              "name": "Partial<SonidoMessages>"
+            },
+            "description": "Sobrescreve textos. Sem isso, usa o pacote embutido do idioma (pt, en, es).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SonidoProviderProps",
+              "fileName": "src/components/SonidoProvider/SonidoProvider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SonidoProviderProps",
+                "fileName": "src/components/SonidoProvider/SonidoProvider.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SonidoProviderProps",
+              "fileName": "src/components/SonidoProvider/SonidoProvider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SonidoProviderProps",
+                "fileName": "src/components/SonidoProvider/SonidoProvider.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "locale": {
+          "name": "locale",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"pt-BR\""
+            }
+          }
+        },
+        "dir": {
+          "name": "dir",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"ltr\" | \"rtl\"",
+            "name": "enum",
+            "value": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"ltr\" | \"rtl\""
+            },
+            "defaultValue": {
+              "summary": "\"ltr\""
+            }
+          }
+        },
+        "density": {
+          "name": "density",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"compact\" | \"comfortable\" | \"spacious\"",
+            "name": "enum",
+            "value": [
+              "compact",
+              "comfortable",
+              "spacious"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"compact\" | \"comfortable\" | \"spacious\""
+            },
+            "defaultValue": {
+              "summary": "\"comfortable\""
+            }
+          }
+        },
+        "messages": {
+          "name": "messages",
+          "description": "Sobrescreve textos. Sem isso, usa o pacote embutido do idioma (pt, en, es).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<SonidoMessages>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<SonidoMessages>"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

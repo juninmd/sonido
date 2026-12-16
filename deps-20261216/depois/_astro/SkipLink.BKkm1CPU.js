@@ -1,0 +1,1 @@
+import{n as e,t}from"./jsx-runtime.JXLYCgal.js";import{n}from"./SonidoProvider.D2E3-2uf.js";var r=t();function i({href:t=`#conteudo`,children:i,className:a,ref:o,...s}){let{messages:c}=n();return(0,r.jsx)(`a`,{"data-slot":`skip-link`,ref:o,className:e(`sn-skip-link`,a),href:t,...s,children:i??c.skipToContent})}export{i as t};

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label",
+  "type": "registry:block",
+  "title": "Label",
+  "description": "Rótulo de campo. Ligue ao controle com `htmlFor` (ou envolva o controle).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/label-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Label, Stack } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Stack gap=\"lg\" style={{ maxWidth: 360 }}>\n      <Stack gap=\"sm\">\n        <Label htmlFor=\"nome\" required>Nome completo</Label>\n        <input id=\"nome\" type=\"text\" placeholder=\"Como aparece no cartão\" />\n      </Stack>\n      <Stack gap=\"sm\">\n        <Label htmlFor=\"apelido\" optional>Apelido</Label>\n        <input id=\"apelido\" type=\"text\" />\n      </Stack>\n      <Stack gap=\"sm\">\n        <Label htmlFor=\"email\" invalid required>E-mail</Label>\n        <input id=\"email\" type=\"email\" defaultValue=\"ana@\" aria-invalid=\"true\" />\n      </Stack>\n      <Stack gap=\"sm\">\n        <Label htmlFor=\"codigo\" disabled>Código</Label>\n        <input id=\"codigo\" type=\"text\" defaultValue=\"A1B2\" disabled />\n      </Stack>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

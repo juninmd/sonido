@@ -1,0 +1,284 @@
+{
+  "components": {
+    "mídia-compare": {
+      "id": "mídia-compare",
+      "path": "./src/stories/Compare.stories.tsx",
+      "name": "Compare",
+      "description": "Antes e depois com divisor arrastável. Por baixo é um `input range`, então teclado e toque já funcionam.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Compare",
+        "exportName": "Compare",
+        "filePath": "src/index.ts",
+        "props": {
+          "before": {
+            "name": "before",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Conteúdo do lado inicial (esquerda).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CompareProps",
+              "fileName": "src/components/Compare/Compare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompareProps",
+                "fileName": "src/components/Compare/Compare.tsx"
+              }
+            ]
+          },
+          "after": {
+            "name": "after",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Conteúdo do lado final (direita).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CompareProps",
+              "fileName": "src/components/Compare/Compare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompareProps",
+                "fileName": "src/components/Compare/Compare.tsx"
+              }
+            ]
+          },
+          "beforeLabel": {
+            "name": "beforeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo visível sobre o lado inicial.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CompareProps",
+              "fileName": "src/components/Compare/Compare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompareProps",
+                "fileName": "src/components/Compare/Compare.tsx"
+              }
+            ]
+          },
+          "afterLabel": {
+            "name": "afterLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo visível sobre o lado final.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CompareProps",
+              "fileName": "src/components/Compare/Compare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompareProps",
+                "fileName": "src/components/Compare/Compare.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Posição do divisor de 0 a 100 (controlado).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CompareProps",
+              "fileName": "src/components/Compare/Compare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompareProps",
+                "fileName": "src/components/Compare/Compare.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "50"
+            },
+            "parent": {
+              "name": "CompareProps",
+              "fileName": "src/components/Compare/Compare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompareProps",
+                "fileName": "src/components/Compare/Compare.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CompareProps",
+              "fileName": "src/components/Compare/Compare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompareProps",
+                "fileName": "src/components/Compare/Compare.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível do controle.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CompareProps",
+              "fileName": "src/components/Compare/Compare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompareProps",
+                "fileName": "src/components/Compare/Compare.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "before": {
+          "name": "before",
+          "description": "Conteúdo do lado inicial (esquerda).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "after": {
+          "name": "after",
+          "description": "Conteúdo do lado final (direita).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "beforeLabel": {
+          "name": "beforeLabel",
+          "description": "Rótulo visível sobre o lado inicial.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "afterLabel": {
+          "name": "afterLabel",
+          "description": "Rótulo visível sobre o lado final.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Posição do divisor de 0 a 100 (controlado).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "50"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível do controle.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

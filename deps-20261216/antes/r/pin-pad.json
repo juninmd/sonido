@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pin-pad",
+  "type": "registry:block",
+  "title": "PinPad",
+  "description": "Teclado numérico na tela para PIN em caixa, quiosque e ponto. Também aceita o teclado físico.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/pin-pad-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { PinPad, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [error, setError] = useState(\"\");\n  const [ok, setOk] = useState(false);\n  return (\n    <Stack gap=\"sm\">\n      <PinPad\n        label=\"PIN do caixa (teste 1234)\"\n        error={error}\n        onComplete={(pin) => {\n          setOk(pin === \"1234\");\n          setError(pin === \"1234\" ? \"\" : \"PIN incorreto\");\n        }}\n      />\n      <Text tone=\"dim\" size=\"xs\">\n        {ok ? \"Caixa liberado.\" : \"Caixa bloqueado.\"}\n      </Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

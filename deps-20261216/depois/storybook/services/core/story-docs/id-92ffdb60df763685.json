@@ -1,0 +1,29 @@
+{
+  "components": {
+    "superfícies-gridbackground": {
+      "id": "superfícies-gridbackground",
+      "name": "GridBackground",
+      "path": "./src/stories/GridBackground.stories.tsx",
+      "import": "import { GridBackground, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-gridbackground--exemplo": {
+          "id": "superfícies-gridbackground--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        },
+        "superfícies-gridbackground--pontos": {
+          "id": "superfícies-gridbackground--pontos",
+          "name": "Pontos",
+          "snippet": "const Pontos = () => <LiveExample code={dotsCode} />;",
+          "template": [
+            "const Pontos = () => <LiveExample code={dotsCode} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

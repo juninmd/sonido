@@ -1,0 +1,1 @@
+import{t as e}from"./Button.BAnwSQnG.js";import{t}from"./Magnetic.D9RMCnyc.js";import{t as n}from"./jsx-runtime.JXLYCgal.js";var r=n();function i(){return(0,r.jsx)(t,{strength:10,children:(0,r.jsx)(e,{size:`lg`,children:`Começar agora`})})}export{i as default};

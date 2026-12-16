@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sankey-chart",
+  "type": "registry:block",
+  "title": "SankeyChart",
+  "description": "Fluxo de um total entre etapas: a espessura de cada faixa é o valor.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/sankey-chart-demo.tsx",
+      "type": "registry:component",
+      "content": "import { SankeyChart } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <SankeyChart\n      label=\"Caminho das visitas\"\n      links={[\n        { from: \"Busca\", to: \"Produto\", value: 540 },\n        { from: \"Anúncios\", to: \"Produto\", value: 310 },\n        { from: \"Indicação\", to: \"Produto\", value: 150 },\n        { from: \"Produto\", to: \"Carrinho\", value: 420 },\n        { from: \"Produto\", to: \"Saiu\", value: 580 },\n        { from: \"Carrinho\", to: \"Compra\", value: 260 },\n        { from: \"Carrinho\", to: \"Desistiu\", value: 160 },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

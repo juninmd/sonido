@@ -1,0 +1,200 @@
+{
+  "components": {
+    "ia-approvalcard": {
+      "id": "ia-approvalcard",
+      "path": "./src/stories/ApprovalCard.stories.tsx",
+      "name": "ApprovalCard",
+      "description": "Pedido de permissão de um assistente de IA antes de executar uma ação.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ApprovalCard",
+        "exportName": "ApprovalCard",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "O que o assistente quer fazer.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ApprovalCardProps",
+              "fileName": "src/components/ApprovalCard/ApprovalCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ApprovalCardProps",
+                "fileName": "src/components/ApprovalCard/ApprovalCard.tsx"
+              }
+            ]
+          },
+          "detail": {
+            "name": "detail",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Comando, destino ou diferença, para a pessoa conferir antes de decidir.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ApprovalCardProps",
+              "fileName": "src/components/ApprovalCard/ApprovalCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ApprovalCardProps",
+                "fileName": "src/components/ApprovalCard/ApprovalCard.tsx"
+              }
+            ]
+          },
+          "decision": {
+            "name": "decision",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"allow\" | \"always\" | \"deny\"",
+              "value": [
+                {
+                  "value": "\"allow\""
+                },
+                {
+                  "value": "\"always\""
+                },
+                {
+                  "value": "\"deny\""
+                }
+              ]
+            },
+            "description": "Resposta já dada: troca os botões pelo resultado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ApprovalCardProps",
+              "fileName": "src/components/ApprovalCard/ApprovalCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ApprovalCardProps",
+                "fileName": "src/components/ApprovalCard/ApprovalCard.tsx"
+              }
+            ]
+          },
+          "onDecide": {
+            "name": "onDecide",
+            "required": true,
+            "type": {
+              "name": "(decision: ApprovalDecision) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ApprovalCardProps",
+              "fileName": "src/components/ApprovalCard/ApprovalCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ApprovalCardProps",
+                "fileName": "src/components/ApprovalCard/ApprovalCard.tsx"
+              }
+            ]
+          },
+          "allowAlways": {
+            "name": "allowAlways",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra \"Sempre permitir\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "ApprovalCardProps",
+              "fileName": "src/components/ApprovalCard/ApprovalCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ApprovalCardProps",
+                "fileName": "src/components/ApprovalCard/ApprovalCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "O que o assistente quer fazer.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "detail": {
+          "name": "detail",
+          "description": "Comando, destino ou diferença, para a pessoa conferir antes de decidir.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "decision": {
+          "name": "decision",
+          "description": "Resposta já dada: troca os botões pelo resultado.",
+          "type": {
+            "required": false,
+            "raw": "\"allow\" | \"always\" | \"deny\"",
+            "name": "enum",
+            "value": [
+              "allow",
+              "always",
+              "deny"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"allow\" | \"always\" | \"deny\""
+            }
+          }
+        },
+        "onDecide": {
+          "name": "onDecide",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(decision: ApprovalDecision) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(decision: ApprovalDecision) => void"
+            }
+          }
+        },
+        "allowAlways": {
+          "name": "allowAlways",
+          "description": "Mostra \"Sempre permitir\".",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

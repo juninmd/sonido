@@ -1,0 +1,167 @@
+{
+  "components": {
+    "assistente-emojiburst": {
+      "id": "assistente-emojiburst",
+      "path": "./src/stories/EmojiBurst.stories.tsx",
+      "name": "EmojiBurst",
+      "description": "Área que solta emojis e um anel de onda no ponto do toque (EmojiReaction do mika). Máx. 12 rajadas vivas.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EmojiBurst",
+        "exportName": "EmojiBurst",
+        "filePath": "src/index.ts",
+        "props": {
+          "emojis": {
+            "name": "emojis",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Emojis sorteados a cada toque.",
+            "defaultValue": {
+              "value": "[\"💖\", \"✨\", \"😊\", \"🎉\", \"⭐\", \"👏\"]"
+            },
+            "parent": {
+              "name": "EmojiBurstProps",
+              "fileName": "src/components/EmojiBurst/EmojiBurst.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmojiBurstProps",
+                "fileName": "src/components/EmojiBurst/EmojiBurst.tsx"
+              }
+            ]
+          },
+          "count": {
+            "name": "count",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "6"
+            },
+            "parent": {
+              "name": "EmojiBurstProps",
+              "fileName": "src/components/EmojiBurst/EmojiBurst.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmojiBurstProps",
+                "fileName": "src/components/EmojiBurst/EmojiBurst.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmojiBurstProps",
+              "fileName": "src/components/EmojiBurst/EmojiBurst.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmojiBurstProps",
+                "fileName": "src/components/EmojiBurst/EmojiBurst.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmojiBurstProps",
+              "fileName": "src/components/EmojiBurst/EmojiBurst.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmojiBurstProps",
+                "fileName": "src/components/EmojiBurst/EmojiBurst.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "emojis": {
+          "name": "emojis",
+          "description": "Emojis sorteados a cada toque.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "array",
+              "detail": "[\n  '\\uD83D\\uDC96',\n  '\\u2728',\n  '\\uD83D\\uDE0A',\n  '\\uD83C\\uDF89',\n  '\\u2B50',\n  '\\uD83D\\uDC4F'\n]"
+            }
+          }
+        },
+        "count": {
+          "name": "count",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "6"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

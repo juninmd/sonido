@@ -1,0 +1,21 @@
+{
+  "components": {
+    "movimento-magnetic": {
+      "id": "movimento-magnetic",
+      "name": "Magnetic",
+      "path": "./src/stories/Magnetic.stories.tsx",
+      "import": "import { LiveExample, Magnetic } from '@juninmd/sonido';",
+      "stories": {
+        "movimento-magnetic--exemplo": {
+          "id": "movimento-magnetic--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

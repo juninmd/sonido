@@ -1,0 +1,21 @@
+{
+  "components": {
+    "layout-scrollarea": {
+      "id": "layout-scrollarea",
+      "name": "ScrollArea",
+      "path": "./src/stories/ScrollArea.stories.tsx",
+      "import": "import { LiveExample, ScrollArea } from '@juninmd/sonido';",
+      "stories": {
+        "layout-scrollarea--exemplo": {
+          "id": "layout-scrollarea--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

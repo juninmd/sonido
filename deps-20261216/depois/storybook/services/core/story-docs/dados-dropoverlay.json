@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-dropoverlay": {
+      "id": "dados-dropoverlay",
+      "name": "DropOverlay",
+      "path": "./src/stories/DropOverlay.stories.tsx",
+      "import": "import { DropOverlay, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-dropoverlay--exemplo": {
+          "id": "dados-dropoverlay--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

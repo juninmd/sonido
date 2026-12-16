@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "save-indicator",
+  "type": "registry:block",
+  "title": "SaveIndicator",
+  "description": "Estado do salvamento automático (SettingsSaveIndicator do mika): ponto, giro, check e erro em pílula viva.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/save-indicator-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { SaveIndicator, Stack, Tabs } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst ST = [\n  [\"dirty\", \"Alterado\"],\n  [\"saving\", \"Salvando\"],\n  [\"saved\", \"Salvo\"],\n  [\"error\", \"Erro\"],\n];\nexport default function Demo() {\n  const [value, setValue] = useState(\"saving\");\n  return (\n    <Stack direction=\"row\" gap=\"lg\">\n      <Tabs\n        variant=\"pill\"\n        label=\"Estado\"\n        items={ST.map(([key, label]) => ({ key, label }))}\n        value={value}\n        onChange={setValue}\n      />\n      <SaveIndicator state={value} error=\"Sem conexão\" hideAfter={60000} />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

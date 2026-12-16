@@ -1,0 +1,21 @@
+{
+  "components": {
+    "widgets-playercard": {
+      "id": "widgets-playercard",
+      "name": "PlayerCard",
+      "path": "./src/stories/PlayerCard.stories.tsx",
+      "import": "import { LiveExample, PlayerCard } from '@juninmd/sonido';",
+      "stories": {
+        "widgets-playercard--exemplo": {
+          "id": "widgets-playercard--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

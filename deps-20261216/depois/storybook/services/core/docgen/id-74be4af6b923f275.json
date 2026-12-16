@@ -1,0 +1,313 @@
+{
+  "components": {
+    "formulários-resultpanel": {
+      "id": "formulários-resultpanel",
+      "path": "./src/stories/ResultPanel.stories.tsx",
+      "name": "ResultPanel",
+      "description": "Painel de resultado ao vivo: o que a pessoa montou, o selo de \"atualizado agora\" e as ações.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ResultPanel",
+        "exportName": "ResultPanel",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultPanelProps",
+              "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ResultPanelProps",
+                "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultPanelProps",
+              "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ResultPanelProps",
+                "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+              }
+            ]
+          },
+          "summary": {
+            "name": "summary",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Resumo em selos (ex.: `<Badge>4 qualidades</Badge>`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultPanelProps",
+              "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ResultPanelProps",
+                "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "O resultado que muda com as escolhas: um `CopyField`, uma prévia...",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultPanelProps",
+              "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ResultPanelProps",
+                "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ação principal e secundárias, abaixo do resultado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultPanelProps",
+              "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ResultPanelProps",
+                "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+              }
+            ]
+          },
+          "footnote": {
+            "name": "footnote",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Nota pequena no rodapé.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultPanelProps",
+              "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ResultPanelProps",
+                "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto do selo de atualização. Padrão: \"Atualizado agora\" no idioma do provider.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultPanelProps",
+              "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ResultPanelProps",
+                "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+              }
+            ]
+          },
+          "updateKey": {
+            "name": "updateKey",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Valor que muda a cada atualização do resultado (ex.: o próprio texto). Quando muda, o ponto do selo\npulsa uma vez (só sem `prefers-reduced-motion`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultPanelProps",
+              "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ResultPanelProps",
+                "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultPanelProps",
+              "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ResultPanelProps",
+                "fileName": "src/components/ResultPanel/ResultPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "summary": {
+          "name": "summary",
+          "description": "Resumo em selos (ex.: `<Badge>4 qualidades</Badge>`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "O resultado que muda com as escolhas: um `CopyField`, uma prévia...",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Ação principal e secundárias, abaixo do resultado.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "footnote": {
+          "name": "footnote",
+          "description": "Nota pequena no rodapé.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "Texto do selo de atualização. Padrão: \"Atualizado agora\" no idioma do provider.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "updateKey": {
+          "name": "updateKey",
+          "description": "Valor que muda a cada atualização do resultado (ex.: o próprio texto). Quando muda, o ponto do selo\npulsa uma vez (só sem `prefers-reduced-motion`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

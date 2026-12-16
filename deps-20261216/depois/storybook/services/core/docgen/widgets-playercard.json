@@ -1,0 +1,465 @@
+{
+  "components": {
+    "widgets-playercard": {
+      "id": "widgets-playercard",
+      "path": "./src/stories/PlayerCard.stories.tsx",
+      "name": "PlayerCard",
+      "description": "O que está tocando: capa, equalizador, posição da faixa e controles.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PlayerCard",
+        "exportName": "PlayerCard",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlayerCardProps",
+              "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlayerCardProps",
+                "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+              }
+            ]
+          },
+          "artist": {
+            "name": "artist",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlayerCardProps",
+              "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlayerCardProps",
+                "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+              }
+            ]
+          },
+          "cover": {
+            "name": "cover",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Capa; sem ela, um gradiente derivado do título.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlayerCardProps",
+              "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlayerCardProps",
+                "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+              }
+            ]
+          },
+          "duration": {
+            "name": "duration",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Duração em segundos.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlayerCardProps",
+              "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlayerCardProps",
+                "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+              }
+            ]
+          },
+          "defaultPosition": {
+            "name": "defaultPosition",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Posição inicial em segundos.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "PlayerCardProps",
+              "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlayerCardProps",
+                "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+              }
+            ]
+          },
+          "defaultPlaying": {
+            "name": "defaultPlaying",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "PlayerCardProps",
+              "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlayerCardProps",
+                "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+              }
+            ]
+          },
+          "onPrev": {
+            "name": "onPrev",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlayerCardProps",
+              "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlayerCardProps",
+                "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+              }
+            ]
+          },
+          "onNext": {
+            "name": "onNext",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlayerCardProps",
+              "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlayerCardProps",
+                "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+              }
+            ]
+          },
+          "onPlayingChange": {
+            "name": "onPlayingChange",
+            "required": false,
+            "type": {
+              "name": "(playing: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlayerCardProps",
+              "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlayerCardProps",
+                "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+              }
+            ]
+          },
+          "onCast": {
+            "name": "onCast",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra o botão de transmitir.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlayerCardProps",
+              "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlayerCardProps",
+                "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"violet\""
+                },
+                {
+                  "value": "\"aqua\""
+                },
+                {
+                  "value": "\"gold\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"accent\""
+            },
+            "parent": {
+              "name": "PlayerCardProps",
+              "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlayerCardProps",
+                "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlayerCardProps",
+              "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlayerCardProps",
+                "fileName": "src/components/ActivityCard/PlayerCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "artist": {
+          "name": "artist",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "cover": {
+          "name": "cover",
+          "description": "Capa; sem ela, um gradiente derivado do título.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "duration": {
+          "name": "duration",
+          "description": "Duração em segundos.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "defaultPosition": {
+          "name": "defaultPosition",
+          "description": "Posição inicial em segundos.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "defaultPlaying": {
+          "name": "defaultPlaying",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "onPrev": {
+          "name": "onPrev",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onNext": {
+          "name": "onNext",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onPlayingChange": {
+          "name": "onPlayingChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(playing: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(playing: boolean) => void"
+            }
+          }
+        },
+        "onCast": {
+          "name": "onCast",
+          "description": "Mostra o botão de transmitir.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "accent",
+              "violet",
+              "aqua",
+              "gold",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            },
+            "defaultValue": {
+              "summary": "\"accent\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

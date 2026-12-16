@@ -1,0 +1,1 @@
+@layer sonido.components{.sn-alert-dialog{container-type:inline-size}.sn-alert-dialog__footer{flex-wrap:wrap}@container (width<=480px){.sn-alert-dialog__footer>*{flex:100%}}}

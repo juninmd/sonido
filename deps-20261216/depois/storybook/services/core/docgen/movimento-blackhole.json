@@ -1,0 +1,229 @@
+{
+  "components": {
+    "movimento-blackhole": {
+      "id": "movimento-blackhole",
+      "path": "./src/stories/BlackHole.stories.tsx",
+      "name": "BlackHole",
+      "description": "Buraco negro em canvas (faxina): partículas caem em espiral enquanto algo é apagado e o total\nconta até o valor final. Sem animação mostra um quadro parado e o número direto.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BlackHole",
+        "exportName": "BlackHole",
+        "filePath": "src/index.ts",
+        "props": {
+          "freed": {
+            "name": "freed",
+            "required": true,
+            "type": {
+              "name": "number | null"
+            },
+            "description": "Quanto saiu. null enquanto a remoção roda: o buraco gira rápido.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BlackHoleProps",
+              "fileName": "src/components/BlackHole/BlackHole.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BlackHoleProps",
+                "fileName": "src/components/BlackHole/BlackHole.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo acima do número.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BlackHoleProps",
+              "fileName": "src/components/BlackHole/BlackHole.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BlackHoleProps",
+                "fileName": "src/components/BlackHole/BlackHole.tsx"
+              }
+            ]
+          },
+          "formatValue": {
+            "name": "formatValue",
+            "required": false,
+            "type": {
+              "name": "(value: number) => string"
+            },
+            "description": "Formata o total (padrão: bytes).",
+            "defaultValue": {
+              "value": "formatBytes"
+            },
+            "parent": {
+              "name": "BlackHoleProps",
+              "fileName": "src/components/BlackHole/BlackHole.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BlackHoleProps",
+                "fileName": "src/components/BlackHole/BlackHole.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Altura em px.",
+            "defaultValue": {
+              "value": "260"
+            },
+            "parent": {
+              "name": "BlackHoleProps",
+              "fileName": "src/components/BlackHole/BlackHole.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BlackHoleProps",
+                "fileName": "src/components/BlackHole/BlackHole.tsx"
+              }
+            ]
+          },
+          "duration": {
+            "name": "duration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Duração da contagem final em ms.",
+            "defaultValue": {
+              "value": "1600"
+            },
+            "parent": {
+              "name": "BlackHoleProps",
+              "fileName": "src/components/BlackHole/BlackHole.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BlackHoleProps",
+                "fileName": "src/components/BlackHole/BlackHole.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BlackHoleProps",
+              "fileName": "src/components/BlackHole/BlackHole.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BlackHoleProps",
+                "fileName": "src/components/BlackHole/BlackHole.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "freed": {
+          "name": "freed",
+          "description": "Quanto saiu. null enquanto a remoção roda: o buraco gira rápido.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "number | null"
+          },
+          "table": {
+            "type": {
+              "summary": "number | null"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Rótulo acima do número.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "formatValue": {
+          "name": "formatValue",
+          "description": "Formata o total (padrão: bytes).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => string"
+            },
+            "defaultValue": {
+              "summary": "formatBytes"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Altura em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "260"
+            }
+          }
+        },
+        "duration": {
+          "name": "duration",
+          "description": "Duração da contagem final em ms.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1600"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

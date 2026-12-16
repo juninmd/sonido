@@ -1,0 +1,21 @@
+{
+  "components": {
+    "exibição-jsonviewer": {
+      "id": "exibição-jsonviewer",
+      "name": "JsonViewer",
+      "path": "./src/stories/JsonViewer.stories.tsx",
+      "import": "import { JsonViewer, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "exibição-jsonviewer--exemplo": {
+          "id": "exibição-jsonviewer--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "event-calendar",
+  "type": "registry:block",
+  "title": "EventCalendar",
+  "description": "Mês com os compromissos marcados; o dia escolhido lista os seus logo abaixo.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/event-calendar-demo.tsx",
+      "type": "registry:component",
+      "content": "import { EventCalendar } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <EventCalendar\n      defaultMonth=\"2026-03\"\n      events={[\n        { id: \"1\", date: \"2026-03-05\", time: \"09:00\", title: \"Entrega do fornecedor\" },\n        { id: \"2\", date: \"2026-03-05\", time: \"14:00\", title: \"Treinamento\" },\n        { id: \"3\", date: \"2026-03-18\", title: \"Inventário\" },\n        { id: \"4\", date: \"2026-03-27\", time: \"10:00\", title: \"Inauguração\" },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

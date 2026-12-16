@@ -1,0 +1,21 @@
+{
+  "components": {
+    "layout-stack": {
+      "id": "layout-stack",
+      "name": "Stack",
+      "path": "./src/stories/Stack.stories.tsx",
+      "import": "import { LiveExample, Stack } from '@juninmd/sonido';",
+      "stories": {
+        "layout-stack--exemplo": {
+          "id": "layout-stack--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

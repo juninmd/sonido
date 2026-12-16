@@ -1,0 +1,21 @@
+{
+  "components": {
+    "movimento-shimmertext": {
+      "id": "movimento-shimmertext",
+      "name": "ShimmerText",
+      "path": "./src/stories/ShimmerText.stories.tsx",
+      "import": "import { LiveExample, ShimmerText } from '@juninmd/sonido';",
+      "stories": {
+        "movimento-shimmertext--exemplo": {
+          "id": "movimento-shimmertext--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

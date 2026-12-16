@@ -1,0 +1,21 @@
+{
+  "components": {
+    "mídia-audioclipplayer": {
+      "id": "mídia-audioclipplayer",
+      "name": "AudioClipPlayer",
+      "path": "./src/stories/AudioClipPlayer.stories.tsx",
+      "import": "import { AudioClipPlayer, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "mídia-audioclipplayer--exemplo": {
+          "id": "mídia-audioclipplayer--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

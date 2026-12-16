@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-slider": {
+      "id": "formulários-slider",
+      "name": "Slider",
+      "path": "./src/stories/Slider.stories.tsx",
+      "import": "import { LiveExample, Slider } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-slider--exemplo": {
+          "id": "formulários-slider--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

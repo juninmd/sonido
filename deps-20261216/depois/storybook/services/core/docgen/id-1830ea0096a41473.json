@@ -1,0 +1,181 @@
+{
+  "components": {
+    "superfícies-bento": {
+      "id": "superfícies-bento",
+      "path": "./src/stories/Bento.stories.tsx",
+      "name": "Bento",
+      "description": "Grade bento (BentoGrid do mika). Itens podem ocupar 2 colunas com `.sn-bento__wide`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Bento",
+        "exportName": "Bento",
+        "filePath": "src/index.ts",
+        "props": {
+          "cols": {
+            "name": "cols",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "1 | 2 | 3 | \"auto\"",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "\"auto\""
+                }
+              ]
+            },
+            "description": "`auto` = flex que quebra, cada item com base 260px (sem trilhas vazias).",
+            "defaultValue": {
+              "value": "\"auto\""
+            },
+            "parent": {
+              "name": "BentoProps",
+              "fileName": "src/components/Bento/Bento.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BentoProps",
+                "fileName": "src/components/Bento/Bento.tsx"
+              }
+            ]
+          },
+          "minItem": {
+            "name": "minItem",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "260"
+            },
+            "parent": {
+              "name": "BentoProps",
+              "fileName": "src/components/Bento/Bento.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BentoProps",
+                "fileName": "src/components/Bento/Bento.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BentoProps",
+              "fileName": "src/components/Bento/Bento.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BentoProps",
+                "fileName": "src/components/Bento/Bento.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BentoProps",
+              "fileName": "src/components/Bento/Bento.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BentoProps",
+                "fileName": "src/components/Bento/Bento.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "cols": {
+          "name": "cols",
+          "description": "`auto` = flex que quebra, cada item com base 260px (sem trilhas vazias).",
+          "type": {
+            "required": false,
+            "raw": "1 | 2 | 3 | \"auto\"",
+            "name": "enum",
+            "value": [
+              1,
+              2,
+              3,
+              "auto"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "1 | 2 | 3 | \"auto\""
+            },
+            "defaultValue": {
+              "summary": "\"auto\""
+            }
+          }
+        },
+        "minItem": {
+          "name": "minItem",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "260"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

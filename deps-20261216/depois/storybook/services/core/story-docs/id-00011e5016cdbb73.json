@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-spotlight": {
+      "id": "superfícies-spotlight",
+      "name": "Spotlight",
+      "path": "./src/stories/Spotlight.stories.tsx",
+      "import": "import { LiveExample, Spotlight } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-spotlight--exemplo": {
+          "id": "superfícies-spotlight--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

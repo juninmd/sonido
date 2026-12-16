@@ -1,0 +1,21 @@
+{
+  "components": {
+    "layout-titlebar": {
+      "id": "layout-titlebar",
+      "name": "TitleBar",
+      "path": "./src/stories/TitleBar.stories.tsx",
+      "import": "import { LiveExample, TitleBar } from '@juninmd/sonido';",
+      "stories": {
+        "layout-titlebar--exemplo": {
+          "id": "layout-titlebar--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

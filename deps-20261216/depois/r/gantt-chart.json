@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gantt-chart",
+  "type": "registry:block",
+  "title": "GanttChart",
+  "description": "Cronograma: uma linha por tarefa, datas escritas e barra do início ao fim. É uma tabela, então o leitor de tela lê as datas.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/gantt-chart-demo.tsx",
+      "type": "registry:component",
+      "content": "import { GanttChart } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <GanttChart\n      label=\"Abertura da loja nova\"\n      today=\"2026-03-14\"\n      tasks={[\n        { id: \"1\", title: \"Reforma\", start: \"2026-03-02\", end: \"2026-03-13\", progress: 100 },\n        { id: \"2\", title: \"Estoque\", start: \"2026-03-09\", end: \"2026-03-20\", progress: 60 },\n        { id: \"3\", title: \"Treinamento\", start: \"2026-03-16\", end: \"2026-03-24\", progress: 0 },\n        { id: \"4\", title: \"Inauguração\", start: \"2026-03-27\", end: \"2026-03-28\" },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

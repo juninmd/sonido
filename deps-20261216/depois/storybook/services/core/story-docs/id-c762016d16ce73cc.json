@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-pinpad": {
+      "id": "formulários-pinpad",
+      "name": "PinPad",
+      "path": "./src/stories/PinPad.stories.tsx",
+      "import": "import { LiveExample, PinPad } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-pinpad--exemplo": {
+          "id": "formulários-pinpad--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

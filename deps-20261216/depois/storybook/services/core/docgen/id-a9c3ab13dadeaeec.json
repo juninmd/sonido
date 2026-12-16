@@ -1,0 +1,1018 @@
+{
+  "components": {
+    "mídia-videocontrols": {
+      "id": "mídia-videocontrols",
+      "path": "./src/stories/VideoControls.stories.tsx",
+      "name": "VideoControls",
+      "description": "Barra de controles sobre o palco de vídeo. Coloque dentro de um pai com `position: relative`:\nela preenche o pai e desenha só a barra. Tudo vem de props e callbacks; o `<video>` fica com o app.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "VideoControls",
+        "exportName": "VideoControls",
+        "filePath": "src/index.ts",
+        "props": {
+          "status": {
+            "name": "status",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"playing\" | \"paused\" | \"buffering\"",
+              "value": [
+                {
+                  "value": "\"playing\""
+                },
+                {
+                  "value": "\"paused\""
+                },
+                {
+                  "value": "\"buffering\""
+                }
+              ]
+            },
+            "description": "`buffering` mostra o spinner no lugar do play.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "time": {
+            "name": "time",
+            "required": true,
+            "type": {
+              "name": "MediaTime"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "buffered": {
+            "name": "buffered",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Ponto até onde o vídeo já foi baixado, em segundos. Sem ele, a faixa de carregado não aparece.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "marks": {
+            "name": "marks",
+            "required": false,
+            "type": {
+              "name": "VideoMark[]",
+              "element": {
+                "name": "VideoMark"
+              }
+            },
+            "description": "Trechos destacados na busca (pular abertura, créditos). Visuais: o botão de pular fica no app.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "onSeek": {
+            "name": "onSeek",
+            "required": true,
+            "type": {
+              "name": "(seconds: number) => void"
+            },
+            "description": "Pedido de posição, em segundos. O componente não toca no `<video>`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "onPlayPause": {
+            "name": "onPlayPause",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "skipSeconds": {
+            "name": "skipSeconds",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Segundos de cada salto dos botões de voltar e avançar. `0` esconde os botões. Padrão: 10.",
+            "defaultValue": {
+              "value": "10"
+            },
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "volume": {
+            "name": "volume",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "0 a 1. Sem `onVolumeChange`, o controle de volume não aparece.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "onVolumeChange": {
+            "name": "onVolumeChange",
+            "required": false,
+            "type": {
+              "name": "(volume: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "muted": {
+            "name": "muted",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "onMuteToggle": {
+            "name": "onMuteToggle",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "rate": {
+            "name": "rate",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Velocidade atual (ex.: 1.25).",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "rates": {
+            "name": "rates",
+            "required": false,
+            "type": {
+              "name": "number[]",
+              "element": {
+                "name": "number"
+              }
+            },
+            "description": "Velocidades do menu. Padrão: 0.5 a 2.",
+            "defaultValue": {
+              "value": "[0.5, 0.75, 1, 1.25, 1.5, 2]"
+            },
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "onRateChange": {
+            "name": "onRateChange",
+            "required": false,
+            "type": {
+              "name": "(rate: number) => void"
+            },
+            "description": "Sem esta função, o menu de velocidade não aparece.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "captionTracks": {
+            "name": "captionTracks",
+            "required": false,
+            "type": {
+              "name": "VideoCaptionTrack[]",
+              "element": {
+                "name": "VideoCaptionTrack"
+              }
+            },
+            "description": "Faixas de legenda. Sem nenhuma, o menu CC não aparece.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "captionKey": {
+            "name": "captionKey",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "Chave da legenda ativa. `null` ou ausente: legendas desligadas.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "onCaptionsChange": {
+            "name": "onCaptionsChange",
+            "required": false,
+            "type": {
+              "name": "(key: string | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "fullscreen": {
+            "name": "fullscreen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Tela cheia atual, para escolher o rótulo e o ícone.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "onFullscreenToggle": {
+            "name": "onFullscreenToggle",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Sem esta função, o botão de tela cheia não aparece. Quem chama decide o elemento da tela cheia.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "pictureInPicture": {
+            "name": "pictureInPicture",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "onPictureInPictureToggle": {
+            "name": "onPictureInPictureToggle",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Sem esta função, o botão de picture-in-picture não aparece.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "idle": {
+            "name": "idle",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Esconde a barra (o app marca quando o mouse fica parado). Foco de teclado sempre a traz de volta.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "shortcuts": {
+            "name": "shortcuts",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Atalhos, enquanto nenhum campo, botão ou menu tem foco: Espaço ou K reproduz/pausa; ← e → andam 5 s;\n↑ e ↓ mudam o volume em 10%; M muda o mudo; F tela cheia; P picture-in-picture.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "Partial<VideoControlsLabels>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "start": {
+            "name": "start",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Slot à esquerda da fileira (ex.: título, próximo vídeo).",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Slot antes do PiP e da tela cheia (ex.: transmitir, qualidade).",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "end": {
+            "name": "end",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Slot no fim da fileira.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoControlsProps",
+              "fileName": "src/components/VideoControls/VideoControls.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VideoControlsProps",
+                "fileName": "src/components/VideoControls/VideoControls.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "status": {
+          "name": "status",
+          "description": "`buffering` mostra o spinner no lugar do play.",
+          "type": {
+            "required": true,
+            "raw": "\"playing\" | \"paused\" | \"buffering\"",
+            "name": "enum",
+            "value": [
+              "playing",
+              "paused",
+              "buffering"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"playing\" | \"paused\" | \"buffering\""
+            }
+          }
+        },
+        "time": {
+          "name": "time",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "MediaTime"
+          },
+          "table": {
+            "type": {
+              "summary": "MediaTime"
+            }
+          }
+        },
+        "buffered": {
+          "name": "buffered",
+          "description": "Ponto até onde o vídeo já foi baixado, em segundos. Sem ele, a faixa de carregado não aparece.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "marks": {
+          "name": "marks",
+          "description": "Trechos destacados na busca (pular abertura, créditos). Visuais: o botão de pular fica no app.",
+          "type": {
+            "required": false,
+            "raw": "VideoMark[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "VideoMark"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "VideoMark[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "onSeek": {
+          "name": "onSeek",
+          "description": "Pedido de posição, em segundos. O componente não toca no `<video>`.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(seconds: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(seconds: number) => void"
+            }
+          }
+        },
+        "onPlayPause": {
+          "name": "onPlayPause",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "skipSeconds": {
+          "name": "skipSeconds",
+          "description": "Segundos de cada salto dos botões de voltar e avançar. `0` esconde os botões. Padrão: 10.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "10"
+            }
+          }
+        },
+        "volume": {
+          "name": "volume",
+          "description": "0 a 1. Sem `onVolumeChange`, o controle de volume não aparece.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onVolumeChange": {
+          "name": "onVolumeChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(volume: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(volume: number) => void"
+            }
+          }
+        },
+        "muted": {
+          "name": "muted",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onMuteToggle": {
+          "name": "onMuteToggle",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "rate": {
+          "name": "rate",
+          "description": "Velocidade atual (ex.: 1.25).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "rates": {
+          "name": "rates",
+          "description": "Velocidades do menu. Padrão: 0.5 a 2.",
+          "type": {
+            "required": false,
+            "raw": "number[]",
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "number[]"
+            },
+            "defaultValue": {
+              "summary": "[0.5, 0.75, 1, 1.25, 1.5, 2]"
+            }
+          }
+        },
+        "onRateChange": {
+          "name": "onRateChange",
+          "description": "Sem esta função, o menu de velocidade não aparece.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(rate: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(rate: number) => void"
+            }
+          }
+        },
+        "captionTracks": {
+          "name": "captionTracks",
+          "description": "Faixas de legenda. Sem nenhuma, o menu CC não aparece.",
+          "type": {
+            "required": false,
+            "raw": "VideoCaptionTrack[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "VideoCaptionTrack"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "VideoCaptionTrack[]"
+            }
+          }
+        },
+        "captionKey": {
+          "name": "captionKey",
+          "description": "Chave da legenda ativa. `null` ou ausente: legendas desligadas.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "onCaptionsChange": {
+          "name": "onCaptionsChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: string | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: string | null) => void"
+            }
+          }
+        },
+        "fullscreen": {
+          "name": "fullscreen",
+          "description": "Tela cheia atual, para escolher o rótulo e o ícone.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onFullscreenToggle": {
+          "name": "onFullscreenToggle",
+          "description": "Sem esta função, o botão de tela cheia não aparece. Quem chama decide o elemento da tela cheia.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "pictureInPicture": {
+          "name": "pictureInPicture",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onPictureInPictureToggle": {
+          "name": "onPictureInPictureToggle",
+          "description": "Sem esta função, o botão de picture-in-picture não aparece.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "idle": {
+          "name": "idle",
+          "description": "Esconde a barra (o app marca quando o mouse fica parado). Foco de teclado sempre a traz de volta.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "shortcuts": {
+          "name": "shortcuts",
+          "description": "Atalhos, enquanto nenhum campo, botão ou menu tem foco: Espaço ou K reproduz/pausa; ← e → andam 5 s;\n↑ e ↓ mudam o volume em 10%; M muda o mudo; F tela cheia; P picture-in-picture.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<VideoControlsLabels>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<VideoControlsLabels>"
+            }
+          }
+        },
+        "start": {
+          "name": "start",
+          "description": "Slot à esquerda da fileira (ex.: título, próximo vídeo).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Slot antes do PiP e da tela cheia (ex.: transmitir, qualidade).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "end": {
+          "name": "end",
+          "description": "Slot no fim da fileira.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

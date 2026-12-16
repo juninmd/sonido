@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-candlestickchart": {
+      "id": "dados-candlestickchart",
+      "name": "CandlestickChart",
+      "path": "./src/stories/CandlestickChart.stories.tsx",
+      "import": "import { CandlestickChart, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-candlestickchart--exemplo": {
+          "id": "dados-candlestickchart--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

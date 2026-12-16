@@ -1,0 +1,450 @@
+{
+  "components": {
+    "formulários-inputotp": {
+      "id": "formulários-inputotp",
+      "path": "./src/stories/InputOTP.stories.tsx",
+      "name": "InputOTP",
+      "description": "Código OTP montado em partes: `InputOTP.Group`, `InputOTP.Slot` e `InputOTP.Separator`\n(também exportadas como `InputOTPGroup`, `InputOTPSlot` e `InputOTPSeparator`).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "InputOTP",
+        "exportName": "InputOTP",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Código digitado até aqui. Controlado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputOTPProps",
+              "fileName": "src/components/InputOTP/InputOTP.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputOTPProps",
+                "fileName": "src/components/InputOTP/InputOTP.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputOTPProps",
+              "fileName": "src/components/InputOTP/InputOTP.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputOTPProps",
+                "fileName": "src/components/InputOTP/InputOTP.tsx"
+              }
+            ]
+          },
+          "maxLength": {
+            "name": "maxLength",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Quantidade de dígitos. Padrão 6.",
+            "defaultValue": {
+              "value": "6"
+            },
+            "parent": {
+              "name": "InputOTPProps",
+              "fileName": "src/components/InputOTP/InputOTP.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputOTPProps",
+                "fileName": "src/components/InputOTP/InputOTP.tsx"
+              }
+            ]
+          },
+          "pattern": {
+            "name": "pattern",
+            "required": false,
+            "type": {
+              "name": "RegExp"
+            },
+            "description": "Caracteres aceitos, um a um. Padrão: dígitos de 0 a 9. Colar texto filtra o que não casa.",
+            "defaultValue": {
+              "value": "/[0-9]/"
+            },
+            "parent": {
+              "name": "InputOTPProps",
+              "fileName": "src/components/InputOTP/InputOTP.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputOTPProps",
+                "fileName": "src/components/InputOTP/InputOTP.tsx"
+              }
+            ]
+          },
+          "onComplete": {
+            "name": "onComplete",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Chamado quando o código chega ao tamanho máximo.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputOTPProps",
+              "fileName": "src/components/InputOTP/InputOTP.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputOTPProps",
+                "fileName": "src/components/InputOTP/InputOTP.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputOTPProps",
+              "fileName": "src/components/InputOTP/InputOTP.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputOTPProps",
+                "fileName": "src/components/InputOTP/InputOTP.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id do campo de entrada escondido, para `<Label htmlFor>`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputOTPProps",
+              "fileName": "src/components/InputOTP/InputOTP.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputOTPProps",
+                "fileName": "src/components/InputOTP/InputOTP.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputOTPProps",
+              "fileName": "src/components/InputOTP/InputOTP.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputOTPProps",
+                "fileName": "src/components/InputOTP/InputOTP.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputOTPProps",
+              "fileName": "src/components/InputOTP/InputOTP.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputOTPProps",
+                "fileName": "src/components/InputOTP/InputOTP.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputOTPProps",
+              "fileName": "src/components/InputOTP/InputOTP.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputOTPProps",
+                "fileName": "src/components/InputOTP/InputOTP.tsx"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that describes the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputOTPProps",
+              "fileName": "src/components/InputOTP/InputOTP.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputOTPProps",
+                "fileName": "src/components/InputOTP/InputOTP.tsx"
+              }
+            ]
+          },
+          "aria-invalid": {
+            "name": "aria-invalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Indicates the entered value does not conform to the format expected by the application.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputOTPProps",
+              "fileName": "src/components/InputOTP/InputOTP.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputOTPProps",
+                "fileName": "src/components/InputOTP/InputOTP.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputOTPProps",
+              "fileName": "src/components/InputOTP/InputOTP.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputOTPProps",
+                "fileName": "src/components/InputOTP/InputOTP.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Código digitado até aqui. Controlado.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "maxLength": {
+          "name": "maxLength",
+          "description": "Quantidade de dígitos. Padrão 6.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "6"
+            }
+          }
+        },
+        "pattern": {
+          "name": "pattern",
+          "description": "Caracteres aceitos, um a um. Padrão: dígitos de 0 a 9. Colar texto filtra o que não casa.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RegExp"
+          },
+          "table": {
+            "type": {
+              "summary": "RegExp"
+            },
+            "defaultValue": {
+              "summary": "/[0-9]/"
+            }
+          }
+        },
+        "onComplete": {
+          "name": "onComplete",
+          "description": "Chamado quando o código chega ao tamanho máximo.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Id do campo de entrada escondido, para `<Label htmlFor>`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-invalid": {
+          "name": "aria-invalid",
+          "description": "Indicates the entered value does not conform to the format expected by the application.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

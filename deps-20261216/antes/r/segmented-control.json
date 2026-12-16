@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control",
+  "type": "registry:block",
+  "title": "SegmentedControl",
+  "description": "Escolha única entre poucas opções, com um polegar que desliza e pode ser arrastado.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/segmented-control-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { SegmentedControl, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [periodo, setPeriodo] = useState(\"semana\");\n  return (\n    <Stack align=\"start\">\n      <SegmentedControl\n        label=\"Período do relatório\"\n        value={periodo}\n        onChange={setPeriodo}\n        options={[\n          { value: \"dia\", label: \"Dia\" },\n          { value: \"semana\", label: \"Semana\" },\n          { value: \"mes\", label: \"Mês\" },\n          { value: \"ano\", label: \"Ano\" },\n        ]}\n      />\n      <Text size=\"xs\" tone=\"dim\">Mostrando: {periodo}</Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

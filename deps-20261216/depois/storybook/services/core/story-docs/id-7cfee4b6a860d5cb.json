@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-selectmenu": {
+      "id": "formulários-selectmenu",
+      "name": "SelectMenu",
+      "path": "./src/stories/SelectMenu.stories.tsx",
+      "import": "import { LiveExample, SelectMenu } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-selectmenu--exemplo": {
+          "id": "formulários-selectmenu--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

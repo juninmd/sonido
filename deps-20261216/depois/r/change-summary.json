@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "change-summary",
+  "type": "registry:block",
+  "title": "ChangeSummary",
+  "description": "Resumo do que mudou desde a última vez: uma métrica por linha, com a tendência em palavra e cor.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/change-summary-demo.tsx",
+      "type": "registry:component",
+      "content": "import { ChangeSummary } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <ChangeSummary\n      period=\"Esta semana\"\n      changes={[\n        { label: \"Usuários ativos\", change: \"Subiu 6,1% para 18,2 mil\", tone: \"good\", direction: \"up\" },\n        { label: \"Cancelamentos\", change: \"Desceu para 2,1% de 2,6%\", tone: \"good\", direction: \"down\" },\n        { label: \"Chamados de suporte\", change: \"Subiu 14% para 312\", tone: \"bad\", direction: \"up\" },\n        { label: \"Receita recorrente\", change: \"Estável em R$ 92 mil\", tone: \"neutral\" },\n      ]}\n    />\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import{t as e}from"./RadarChart.DllLkrSd.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{label:`Notas da aula de conversa`,showValues:!0,max:100,data:[{label:`Fluência`,value:82},{label:`Vocabulário`,value:68},{label:`Precisão`,value:54},{label:`Interação`,value:76}]})}export{r as default};

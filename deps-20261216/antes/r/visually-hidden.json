@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "visually-hidden",
+  "type": "registry:block",
+  "title": "VisuallyHidden",
+  "description": "Texto só para leitor de tela: fica na árvore de acessibilidade e some da tela.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/visually-hidden-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Button, Stack, Text, VisuallyHidden } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  return (\n    <Stack gap=\"md\">\n      <VisuallyHidden as=\"a\" focusable href=\"#conteudo\">\n        Pular para o conteúdo\n      </VisuallyHidden>\n      <Button variant=\"ghost\">\n        <Icon name=\"plus\" />\n        <VisuallyHidden>Adicionar à lista</VisuallyHidden>\n      </Button>\n      <Text id=\"conteudo\" tabIndex={-1} tone=\"dim\">\n        Conteúdo principal. Use Tab a partir do topo para ver o link de pular.\n      </Text>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "components": {
+    "navegação-treeview": {
+      "id": "navegação-treeview",
+      "path": "./src/stories/TreeView.stories.tsx",
+      "name": "TreeView",
+      "description": "Árvore (padrão tree ARIA): setas navegam e abrem/fecham, Home/End, digitar pula para o item.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TreeView",
+        "exportName": "TreeView",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreeViewProps",
+                "fileName": "src/components/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "TreeViewItem[]",
+              "element": {
+                "name": "TreeViewItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreeViewProps",
+                "fileName": "src/components/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "selected": {
+            "name": "selected",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreeViewProps",
+                "fileName": "src/components/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": false,
+            "type": {
+              "name": "(id: string, item: TreeViewItem) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreeViewProps",
+                "fileName": "src/components/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "defaultExpanded": {
+            "name": "defaultExpanded",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Ids abertos no início (não controlado).",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreeViewProps",
+                "fileName": "src/components/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreeViewProps",
+                "fileName": "src/components/TreeView/TreeView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "TreeViewItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TreeViewItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "TreeViewItem[]"
+            }
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string, item: TreeViewItem) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string, item: TreeViewItem) => void"
+            }
+          }
+        },
+        "defaultExpanded": {
+          "name": "defaultExpanded",
+          "description": "Ids abertos no início (não controlado).",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

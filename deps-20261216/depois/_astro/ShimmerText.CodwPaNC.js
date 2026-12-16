@@ -1,0 +1,1 @@
+import{t as e}from"./ShimmerText.p7En_sCB.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{children:`Conferindo as vendas do dia…`})}export{r as default};

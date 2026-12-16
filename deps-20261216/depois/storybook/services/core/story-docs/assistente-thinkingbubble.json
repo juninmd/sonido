@@ -1,0 +1,21 @@
+{
+  "components": {
+    "assistente-thinkingbubble": {
+      "id": "assistente-thinkingbubble",
+      "name": "ThinkingBubble",
+      "path": "./src/stories/ThinkingBubble.stories.tsx",
+      "import": "import { LiveExample, ThinkingBubble } from '@juninmd/sonido';",
+      "stories": {
+        "assistente-thinkingbubble--exemplo": {
+          "id": "assistente-thinkingbubble--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

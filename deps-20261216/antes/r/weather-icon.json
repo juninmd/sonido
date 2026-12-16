@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "weather-icon",
+  "type": "registry:block",
+  "title": "WeatherIcon",
+  "description": "Condição do tempo como uma pequena cena animada (canto-widget). `night` troca o sol pela lua.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/weather-icon-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Grid, Stack, Text, WeatherIcon } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nconst C = [\n  [\"clear\", \"Céu limpo\"],\n  [\"cloudy\", \"Nublado\"],\n  [\"fog\", \"Neblina\"],\n  [\"drizzle\", \"Garoa\"],\n  [\"rain\", \"Chuva\"],\n  [\"storm\", \"Tempestade\"],\n  [\"snow\", \"Neve\"],\n];\nexport default function Demo() {\n  return (\n    <Stack gap=\"xl\">\n      {[false, true].map((night) => (\n        <Grid key={String(night)} min=\"88px\" gap=\"md\">\n          {C.map(([c, nome]) => (\n            <Stack key={c} gap=\"xs\" align=\"center\">\n              <WeatherIcon condition={c} night={night} size={44} label={nome} />\n              <Text size=\"xs\" tone=\"dim\">{nome}</Text>\n            </Stack>\n          ))}\n        </Grid>\n      ))}\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

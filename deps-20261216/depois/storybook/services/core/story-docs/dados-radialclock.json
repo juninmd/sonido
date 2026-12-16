@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-radialclock": {
+      "id": "dados-radialclock",
+      "name": "RadialClock",
+      "path": "./src/stories/RadialClock.stories.tsx",
+      "import": "import { LiveExample, RadialClock } from '@juninmd/sonido';",
+      "stories": {
+        "dados-radialclock--exemplo": {
+          "id": "dados-radialclock--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

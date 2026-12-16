@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-liquidglass": {
+      "id": "superfícies-liquidglass",
+      "name": "LiquidGlass",
+      "path": "./src/stories/LiquidGlass.stories.tsx",
+      "import": "import { LiquidGlass, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-liquidglass--exemplo": {
+          "id": "superfícies-liquidglass--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

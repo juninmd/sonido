@@ -1,0 +1,21 @@
+{
+  "components": {
+    "movimento-cursortrail": {
+      "id": "movimento-cursortrail",
+      "name": "CursorTrail",
+      "path": "./src/stories/CursorTrail.stories.tsx",
+      "import": "import { CursorTrail, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "movimento-cursortrail--exemplo": {
+          "id": "movimento-cursortrail--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

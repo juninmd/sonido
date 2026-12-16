@@ -1,0 +1,21 @@
+{
+  "components": {
+    "layout-resizable": {
+      "id": "layout-resizable",
+      "name": "Resizable",
+      "path": "./src/stories/Resizable.stories.tsx",
+      "import": "import { LiveExample, Resizable } from '@juninmd/sonido';",
+      "stories": {
+        "layout-resizable--exemplo": {
+          "id": "layout-resizable--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

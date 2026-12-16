@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-ambientbackdrop": {
+      "id": "superfícies-ambientbackdrop",
+      "name": "AmbientBackdrop",
+      "path": "./src/stories/AmbientBackdrop.stories.tsx",
+      "import": "import { AmbientBackdrop, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-ambientbackdrop--exemplo": {
+          "id": "superfícies-ambientbackdrop--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

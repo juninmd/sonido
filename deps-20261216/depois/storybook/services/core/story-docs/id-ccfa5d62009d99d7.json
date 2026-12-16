@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-timepicker": {
+      "id": "formulários-timepicker",
+      "name": "TimePicker",
+      "path": "./src/stories/TimePicker.stories.tsx",
+      "import": "import { LiveExample, TimePicker } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-timepicker--exemplo": {
+          "id": "formulários-timepicker--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

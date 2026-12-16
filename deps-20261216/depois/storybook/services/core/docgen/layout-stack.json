@@ -1,0 +1,455 @@
+{
+  "components": {
+    "layout-stack": {
+      "id": "layout-stack",
+      "path": "./src/stories/Stack.stories.tsx",
+      "name": "Stack",
+      "description": "Empilha ou alinha filhos com espaço da escala. Use no lugar de `div` com `display: flex` e `gap` em px:\no espaço fica consistente entre telas e a linha quebra no celular em vez de vazar.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Stack",
+        "exportName": "Stack",
+        "filePath": "src/index.ts",
+        "props": {
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"column\" | \"row\"",
+              "value": [
+                {
+                  "value": "\"column\""
+                },
+                {
+                  "value": "\"row\""
+                }
+              ]
+            },
+            "description": "`column` empilha (padrão); `row` alinha na horizontal.",
+            "defaultValue": {
+              "value": "\"column\""
+            },
+            "parent": {
+              "name": "StackProps",
+              "fileName": "src/components/Stack/Stack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StackProps",
+                "fileName": "src/components/Stack/Stack.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"xs\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"xl\""
+                },
+                {
+                  "value": "\"2xl\""
+                },
+                {
+                  "value": "\"3xl\""
+                }
+              ]
+            },
+            "description": "Espaço entre os filhos, da escala de tokens. Padrão `md` (12px).",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "StackProps",
+              "fileName": "src/components/Stack/Stack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StackProps",
+                "fileName": "src/components/Stack/Stack.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"stretch\""
+                },
+                {
+                  "value": "\"baseline\""
+                }
+              ]
+            },
+            "description": "Alinhamento no eixo cruzado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StackProps",
+              "fileName": "src/components/Stack/Stack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StackProps",
+                "fileName": "src/components/Stack/Stack.tsx"
+              }
+            ]
+          },
+          "justify": {
+            "name": "justify",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\" | \"between\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"between\""
+                }
+              ]
+            },
+            "description": "Distribuição no eixo principal. `between` empurra o último item para a ponta.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StackProps",
+              "fileName": "src/components/Stack/Stack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StackProps",
+                "fileName": "src/components/Stack/Stack.tsx"
+              }
+            ]
+          },
+          "wrap": {
+            "name": "wrap",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Quebra linha quando falta espaço (padrão `true` em `row`). Nunca cria rolagem lateral.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StackProps",
+              "fileName": "src/components/Stack/Stack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StackProps",
+                "fileName": "src/components/Stack/Stack.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "ElementType | undefined"
+            },
+            "description": "Elemento renderizado: `div`, `ul`, `form`, `nav`...",
+            "defaultValue": {
+              "value": "\"div\""
+            },
+            "parent": {
+              "name": "StackProps",
+              "fileName": "src/components/Stack/Stack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StackProps",
+                "fileName": "src/components/Stack/Stack.tsx"
+              }
+            ]
+          },
+          "noValidate": {
+            "name": "noValidate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Só com `as=\"form\"`: desliga a validação nativa do navegador.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StackProps",
+              "fileName": "src/components/Stack/Stack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StackProps",
+                "fileName": "src/components/Stack/Stack.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StackProps",
+              "fileName": "src/components/Stack/Stack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StackProps",
+                "fileName": "src/components/Stack/Stack.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StackProps",
+              "fileName": "src/components/Stack/Stack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StackProps",
+                "fileName": "src/components/Stack/Stack.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLElement> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Stack/Stack.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "direction": {
+          "name": "direction",
+          "description": "`column` empilha (padrão); `row` alinha na horizontal.",
+          "type": {
+            "required": false,
+            "raw": "\"column\" | \"row\"",
+            "name": "enum",
+            "value": [
+              "column",
+              "row"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"column\" | \"row\""
+            },
+            "defaultValue": {
+              "summary": "\"column\""
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "Espaço entre os filhos, da escala de tokens. Padrão `md` (12px).",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "3xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Alinhamento no eixo cruzado.",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end",
+              "stretch",
+              "baseline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\""
+            }
+          }
+        },
+        "justify": {
+          "name": "justify",
+          "description": "Distribuição no eixo principal. `between` empurra o último item para a ponta.",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\" | \"between\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end",
+              "between"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\" | \"between\""
+            }
+          }
+        },
+        "wrap": {
+          "name": "wrap",
+          "description": "Quebra linha quando falta espaço (padrão `true` em `row`). Nunca cria rolagem lateral.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "Elemento renderizado: `div`, `ul`, `form`, `nav`...",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"div\""
+            }
+          }
+        },
+        "noValidate": {
+          "name": "noValidate",
+          "description": "Só com `as=\"form\"`: desliga a validação nativa do navegador.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLElement> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

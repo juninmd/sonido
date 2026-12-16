@@ -1,0 +1,401 @@
+{
+  "components": {
+    "navegação-appheader": {
+      "id": "navegação-appheader",
+      "path": "./src/stories/AppHeader.stories.tsx",
+      "name": "AppHeader",
+      "description": "Barra superior responsiva de uma linha: marca, links, busca e ações. Usa container query, então\nela se adapta à largura do próprio contêiner e nunca quebra em duas linhas no celular.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AppHeader",
+        "exportName": "AppHeader",
+        "filePath": "src/index.ts",
+        "props": {
+          "brand": {
+            "name": "brand",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Marca (logo e nome). Sem `brandIcon`, o nome fica sempre à vista e trunca com reticências.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppHeaderProps",
+              "fileName": "src/components/AppHeader/AppHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppHeaderProps",
+                "fileName": "src/components/AppHeader/AppHeader.tsx"
+              }
+            ]
+          },
+          "brandIcon": {
+            "name": "brandIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ícone da marca para o celular (abaixo de 560px de largura). O nome vira só leitura de tela.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppHeaderProps",
+              "fileName": "src/components/AppHeader/AppHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppHeaderProps",
+                "fileName": "src/components/AppHeader/AppHeader.tsx"
+              }
+            ]
+          },
+          "brandHref": {
+            "name": "brandHref",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Link da marca. Padrão: \"/\".",
+            "defaultValue": {
+              "value": "\"/\""
+            },
+            "parent": {
+              "name": "AppHeaderProps",
+              "fileName": "src/components/AppHeader/AppHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppHeaderProps",
+                "fileName": "src/components/AppHeader/AppHeader.tsx"
+              }
+            ]
+          },
+          "links": {
+            "name": "links",
+            "required": false,
+            "type": {
+              "name": "HeaderLink[]",
+              "element": {
+                "name": "HeaderLink"
+              }
+            },
+            "description": "Links principais. Abaixo de 560px somem: o acesso passa a ser o botão de menu (`onMenu`).",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "AppHeaderProps",
+              "fileName": "src/components/AppHeader/AppHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppHeaderProps",
+                "fileName": "src/components/AppHeader/AppHeader.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo da navegação principal. Padrão: mensagem `mainNav`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppHeaderProps",
+              "fileName": "src/components/AppHeader/AppHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppHeaderProps",
+                "fileName": "src/components/AppHeader/AppHeader.tsx"
+              }
+            ]
+          },
+          "search": {
+            "name": "search",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Busca ou paleta de comandos (ex.: `Button` com lupa e texto curto). Encolhe com o espaço.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppHeaderProps",
+              "fileName": "src/components/AppHeader/AppHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppHeaderProps",
+                "fileName": "src/components/AppHeader/AppHeader.tsx"
+              }
+            ]
+          },
+          "searchCompact": {
+            "name": "searchCompact",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Versão do celular da busca (ex.: botão só com ícone). Com ela, `search` some abaixo de 560px.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppHeaderProps",
+              "fileName": "src/components/AppHeader/AppHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppHeaderProps",
+                "fileName": "src/components/AppHeader/AppHeader.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ações à direita (ex.: \"Link\", \"Instalar\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppHeaderProps",
+              "fileName": "src/components/AppHeader/AppHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppHeaderProps",
+                "fileName": "src/components/AppHeader/AppHeader.tsx"
+              }
+            ]
+          },
+          "onMenu": {
+            "name": "onMenu",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra o botão de menu e o chama. Passe só se o app tem um menu para abrir.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppHeaderProps",
+              "fileName": "src/components/AppHeader/AppHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppHeaderProps",
+                "fileName": "src/components/AppHeader/AppHeader.tsx"
+              }
+            ]
+          },
+          "menuOpen": {
+            "name": "menuOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Estado do menu, para `aria-expanded` do botão.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AppHeaderProps",
+              "fileName": "src/components/AppHeader/AppHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppHeaderProps",
+                "fileName": "src/components/AppHeader/AppHeader.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppHeaderProps",
+              "fileName": "src/components/AppHeader/AppHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppHeaderProps",
+                "fileName": "src/components/AppHeader/AppHeader.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "brand": {
+          "name": "brand",
+          "description": "Marca (logo e nome). Sem `brandIcon`, o nome fica sempre à vista e trunca com reticências.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "brandIcon": {
+          "name": "brandIcon",
+          "description": "Ícone da marca para o celular (abaixo de 560px de largura). O nome vira só leitura de tela.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "brandHref": {
+          "name": "brandHref",
+          "description": "Link da marca. Padrão: \"/\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"/\""
+            }
+          }
+        },
+        "links": {
+          "name": "links",
+          "description": "Links principais. Abaixo de 560px somem: o acesso passa a ser o botão de menu (`onMenu`).",
+          "type": {
+            "required": false,
+            "raw": "HeaderLink[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "HeaderLink"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "HeaderLink[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Rótulo da navegação principal. Padrão: mensagem `mainNav`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "search": {
+          "name": "search",
+          "description": "Busca ou paleta de comandos (ex.: `Button` com lupa e texto curto). Encolhe com o espaço.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "searchCompact": {
+          "name": "searchCompact",
+          "description": "Versão do celular da busca (ex.: botão só com ícone). Com ela, `search` some abaixo de 560px.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Ações à direita (ex.: \"Link\", \"Instalar\").",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onMenu": {
+          "name": "onMenu",
+          "description": "Mostra o botão de menu e o chama. Passe só se o app tem um menu para abrir.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "menuOpen": {
+          "name": "menuOpen",
+          "description": "Estado do menu, para `aria-expanded` do botão.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

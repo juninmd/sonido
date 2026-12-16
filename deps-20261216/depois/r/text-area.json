@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-area",
+  "type": "registry:block",
+  "title": "TextArea",
+  "description": "Área de texto multilinha: cresce com o texto até `maxRows`, com contador, expandir e atalho de envio.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/text-area-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Grid, Stack, Text, TextArea } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [text, setText] = useState(\"Resumo curto da coleção em duas linhas.\");\n  const [saved, setSaved] = useState(\"\");\n  return (\n    <Stack gap=\"xl\">\n      <Grid min=\"260px\">\n        <TextArea\n          label=\"Resumo da coleção\"\n          hint=\"Aparece no topo da biblioteca. Ctrl+Enter salva.\"\n          placeholder=\"Escreva em até duas linhas...\"\n          value={text}\n          onChange={(e) => setText(e.target.value)}\n          maxLength={200}\n          counter\n          expandable\n          onSubmitShortcut={(value) => setSaved(value)}\n        />\n        <TextArea\n          label=\"Notas internas\"\n          optional\n          placeholder=\"Só a equipe vê isto.\"\n          minRows={2}\n          maxRows={4}\n        />\n      </Grid>\n      {saved && <Text tone=\"dim\">Salvo: {saved}</Text>}\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-toast": {
+      "id": "feedback-toast",
+      "name": "ToastProvider",
+      "path": "./src/stories/Toast.stories.tsx",
+      "import": "import { LiveExample, ToastProvider } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-toast--exemplo": {
+          "id": "feedback-toast--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

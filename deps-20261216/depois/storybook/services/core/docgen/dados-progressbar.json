@@ -1,0 +1,295 @@
+{
+  "components": {
+    "dados-progressbar": {
+      "id": "dados-progressbar",
+      "path": "./src/stories/ProgressBar.stories.tsx",
+      "name": "ProgressBar",
+      "description": "Barra de progresso linear, determinada ou indeterminada.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProgressBar",
+        "exportName": "ProgressBar",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "0 a 1. Omitido = indeterminado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressBarProps",
+              "fileName": "src/components/ProgressBar/ProgressBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarProps",
+                "fileName": "src/components/ProgressBar/ProgressBar.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressBarProps",
+              "fileName": "src/components/ProgressBar/ProgressBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarProps",
+                "fileName": "src/components/ProgressBar/ProgressBar.tsx"
+              }
+            ]
+          },
+          "showValue": {
+            "name": "showValue",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra rótulo e porcentagem acima da barra.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressBarProps",
+              "fileName": "src/components/ProgressBar/ProgressBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarProps",
+                "fileName": "src/components/ProgressBar/ProgressBar.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"signature\" | \"accent\" | \"aqua\" | \"brand\"",
+              "value": [
+                {
+                  "value": "\"signature\""
+                },
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"aqua\""
+                },
+                {
+                  "value": "\"brand\""
+                }
+              ]
+            },
+            "description": "`accent` usa o gradiente de ação; `brand` é o nome antigo (obsoleto).",
+            "defaultValue": {
+              "value": "\"signature\""
+            },
+            "parent": {
+              "name": "ProgressBarProps",
+              "fileName": "src/components/ProgressBar/ProgressBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarProps",
+                "fileName": "src/components/ProgressBar/ProgressBar.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "ProgressBarProps",
+              "fileName": "src/components/ProgressBar/ProgressBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarProps",
+                "fileName": "src/components/ProgressBar/ProgressBar.tsx"
+              }
+            ]
+          },
+          "overlay": {
+            "name": "overlay",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Sobrepõe a barra ao pé do elemento posicionado mais próximo (ex.: a capa de um cartão), no tamanho `sm`.\nO rótulo e a porcentagem continuam para leitor de tela, mas saem da vista.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ProgressBarProps",
+              "fileName": "src/components/ProgressBar/ProgressBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarProps",
+                "fileName": "src/components/ProgressBar/ProgressBar.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressBarProps",
+              "fileName": "src/components/ProgressBar/ProgressBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarProps",
+                "fileName": "src/components/ProgressBar/ProgressBar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "0 a 1. Omitido = indeterminado.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showValue": {
+          "name": "showValue",
+          "description": "Mostra rótulo e porcentagem acima da barra.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "`accent` usa o gradiente de ação; `brand` é o nome antigo (obsoleto).",
+          "type": {
+            "required": false,
+            "raw": "\"signature\" | \"accent\" | \"aqua\" | \"brand\"",
+            "name": "enum",
+            "value": [
+              "signature",
+              "accent",
+              "aqua",
+              "brand"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"signature\" | \"accent\" | \"aqua\" | \"brand\""
+            },
+            "defaultValue": {
+              "summary": "\"signature\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "overlay": {
+          "name": "overlay",
+          "description": "Sobrepõe a barra ao pé do elemento posicionado mais próximo (ex.: a capa de um cartão), no tamanho `sm`.\nO rótulo e a porcentagem continuam para leitor de tela, mas saem da vista.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

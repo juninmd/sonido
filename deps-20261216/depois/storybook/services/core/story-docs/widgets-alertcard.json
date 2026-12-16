@@ -1,0 +1,21 @@
+{
+  "components": {
+    "widgets-alertcard": {
+      "id": "widgets-alertcard",
+      "name": "AlertCard",
+      "path": "./src/stories/AlertCard.stories.tsx",
+      "import": "import { AlertCard, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "widgets-alertcard--exemplo": {
+          "id": "widgets-alertcard--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

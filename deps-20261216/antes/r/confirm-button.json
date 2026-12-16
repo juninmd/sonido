@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confirm-button",
+  "type": "registry:block",
+  "title": "ConfirmButton",
+  "description": "Ação destrutiva em dois passos, inline (canto-widget).",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/confirm-button-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { ConfirmButton, Stack, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const [solid, setSolid] = useState(0);\n  const [inline, setInline] = useState(0);\n  return (\n    <Stack gap=\"lg\">\n      <Stack direction=\"row\">\n        <ConfirmButton\n          ask=\"Remover da biblioteca?\"\n          confirmLabel=\"Remover\"\n          onConfirm={() => setSolid(solid + 1)}\n        >\n          Remover jogo\n        </ConfirmButton>\n        <Text tone=\"dim\" size=\"xs\">\n          {\"Removidos: \" + solid}\n        </Text>\n      </Stack>\n      <Stack direction=\"row\" gap=\"sm\">\n        <ConfirmButton\n          appearance=\"inline\"\n          ask=\"parar a sincronização?\"\n          confirmLabel=\"sim, parar\"\n          onConfirm={() => setInline(inline + 1)}\n          style={{\n            background: \"var(--sn-color-surface-hover)\",\n            color: \"var(--sn-color-text)\",\n            padding: \"0 var(--sn-space-3)\",\n            border: 0,\n            borderRadius: \"var(--sn-radius-sm)\",\n            minHeight: 32,\n            font: \"600 var(--sn-text-xs) / 1 var(--sn-font)\",\n          }}\n        >\n          parar\n        </ConfirmButton>\n        <Text tone=\"dim\" size=\"xs\">\n          {\"Paradas: \" + inline}\n        </Text>\n      </Stack>\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

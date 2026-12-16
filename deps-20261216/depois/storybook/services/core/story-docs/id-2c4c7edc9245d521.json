@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-omnisearch": {
+      "id": "formulários-omnisearch",
+      "name": "OmniSearch",
+      "path": "./src/stories/OmniSearch.stories.tsx",
+      "import": "import { LiveExample, OmniSearch } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-omnisearch--exemplo": {
+          "id": "formulários-omnisearch--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "docs": {
+    "começar-introdução--docs": {
+      "id": "começar-introdução--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/id-2a222345f87d331c.json#/components/começar-introdução--docs/docs/começar-introdução--docs"
+      },
+      "title": "Começar/Introdução",
+      "summary": "# Sonido O design system dos apps do juninmd. Escuro por padrão, vidro sobre um fundo atmo..."
+    },
+    "começar-temas-e-tokens--docs": {
+      "id": "começar-temas-e-tokens--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/id-c52b3258954417fd.json#/components/começar-temas-e-tokens--docs/docs/começar-temas-e-tokens--docs"
+      },
+      "title": "Começar/Temas e tokens",
+      "summary": "# Temas e tokens Todos os componentes leem variáveis CSS `--sn-*`. Trocar de tema é trocar..."
+    }
+  }
+}

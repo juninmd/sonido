@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "candlestick-chart",
+  "type": "registry:block",
+  "title": "CandlestickChart",
+  "description": "Abertura, máxima, mínima e fechamento por período. Alta é vazada e baixa é cheia,",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/candlestick-chart-demo.tsx",
+      "type": "registry:component",
+      "content": "import { CandlestickChart, formatBrl } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  const closes = [102, 108, 104, 111, 118, 115, 121, 117, 126, 131, 128, 135];\n  const data = closes.map((close, i) => {\n    const open = i === 0 ? 100 : closes[i - 1];\n    return {\n      label: \"Dia \" + (i + 1),\n      open,\n      close,\n      high: Math.max(open, close) + 3,\n      low: Math.min(open, close) - 4,\n    };\n  });\n  return <CandlestickChart label=\"Cotação diária\" data={data} format={formatBrl} />;\n}\n"
+    }
+  ]
+}

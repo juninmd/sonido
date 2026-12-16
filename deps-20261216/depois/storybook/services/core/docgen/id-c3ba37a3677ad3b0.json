@@ -1,0 +1,263 @@
+{
+  "components": {
+    "navegação-subtabs": {
+      "id": "navegação-subtabs",
+      "path": "./src/stories/SubTabs.stories.tsx",
+      "name": "SubTabs",
+      "description": "O controle segmentado pequeno que fica sob o cabeçalho de uma aba (Status, GitHub, Steam).\nPorte fiel do `SubTabs` do canto-widget: uma pílula compacta com ícone, contador e foco itinerante.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SubTabs",
+        "exportName": "SubTabs",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Rótulo acessível do tablist.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SubTabsProps",
+              "fileName": "src/components/SubTabs/SubTabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SubTabsProps",
+                "fileName": "src/components/SubTabs/SubTabs.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "SubTabItem<K>[]",
+              "element": {
+                "name": "SubTabItem<K>"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SubTabsProps",
+              "fileName": "src/components/SubTabs/SubTabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SubTabsProps",
+                "fileName": "src/components/SubTabs/SubTabs.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SubTabsProps",
+              "fileName": "src/components/SubTabs/SubTabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SubTabsProps",
+                "fileName": "src/components/SubTabs/SubTabs.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(key: K) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SubTabsProps",
+              "fileName": "src/components/SubTabs/SubTabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SubTabsProps",
+                "fileName": "src/components/SubTabs/SubTabs.tsx"
+              }
+            ]
+          },
+          "dense": {
+            "name": "dense",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Abas dividem a largura disponível, para um controle colado nas bordas.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SubTabsProps",
+              "fileName": "src/components/SubTabs/SubTabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SubTabsProps",
+                "fileName": "src/components/SubTabs/SubTabs.tsx"
+              }
+            ]
+          },
+          "iconsOnly": {
+            "name": "iconsOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Só o ícone fica visível até a seleção; o rótulo continua sendo o nome da aba.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SubTabsProps",
+              "fileName": "src/components/SubTabs/SubTabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SubTabsProps",
+                "fileName": "src/components/SubTabs/SubTabs.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SubTabsProps",
+              "fileName": "src/components/SubTabs/SubTabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SubTabsProps",
+                "fileName": "src/components/SubTabs/SubTabs.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Rótulo acessível do tablist.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "SubTabItem<K>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SubTabItem<K>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SubTabItem<K>[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(key: K) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: K) => void"
+            }
+          }
+        },
+        "dense": {
+          "name": "dense",
+          "description": "Abas dividem a largura disponível, para um controle colado nas bordas.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "iconsOnly": {
+          "name": "iconsOnly",
+          "description": "Só o ícone fica visível até a seleção; o rótulo continua sendo o nome da aba.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

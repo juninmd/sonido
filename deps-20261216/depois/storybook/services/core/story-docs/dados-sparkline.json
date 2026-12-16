@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dados-sparkline": {
+      "id": "dados-sparkline",
+      "name": "Sparkline",
+      "path": "./src/stories/Sparkline.stories.tsx",
+      "import": "import { LiveExample, Sparkline } from '@juninmd/sonido';",
+      "stories": {
+        "dados-sparkline--exemplo": {
+          "id": "dados-sparkline--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

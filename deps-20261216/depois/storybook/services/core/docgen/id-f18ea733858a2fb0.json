@@ -1,0 +1,135 @@
+{
+  "components": {
+    "formulários-field": {
+      "id": "formulários-field",
+      "path": "./src/stories/Field.stories.tsx",
+      "name": "Field",
+      "description": "Campo de formulário montado em partes: `Field.Label`, `Field.Group`, `Field.Description` e `Field.Error`\n(também exportadas como `FieldLabel`, `FieldGroup`...).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Field",
+        "exportName": "Field",
+        "filePath": "src/index.ts",
+        "props": {
+          "invalid": {
+            "name": "invalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marca o bloco como inválido: colore o erro e o rótulo. Marque também `aria-invalid` no controle.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/Field/Field.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Desabilitado: esmaece o bloco. Desabilite também o controle.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/Field/Field.tsx"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "`vertical` (padrão) empilha rótulo e controle; `horizontal` põe o rótulo ao lado do controle.",
+            "defaultValue": {
+              "value": "\"vertical\""
+            },
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/Field/Field.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "invalid": {
+          "name": "invalid",
+          "description": "Marca o bloco como inválido: colore o erro e o rótulo. Marque também `aria-invalid` no controle.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Desabilitado: esmaece o bloco. Desabilite também o controle.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "`vertical` (padrão) empilha rótulo e controle; `horizontal` põe o rótulo ao lado do controle.",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

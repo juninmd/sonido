@@ -1,0 +1,21 @@
+{
+  "components": {
+    "feedback-spinner": {
+      "id": "feedback-spinner",
+      "name": "Spinner",
+      "path": "./src/stories/Spinner.stories.tsx",
+      "import": "import { LiveExample, Spinner } from '@juninmd/sonido';",
+      "stories": {
+        "feedback-spinner--exemplo": {
+          "id": "feedback-spinner--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

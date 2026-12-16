@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "site-footer",
+  "type": "registry:block",
+  "title": "SiteFooter",
+  "description": "Rodapé de site com marca, colunas de links e linha legal.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/site-footer-demo.tsx",
+      "type": "registry:component",
+      "content": "import { SiteFooter } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <SiteFooter\n      brand=\"Loja Sonido\"\n      description=\"Vendas, estoque e clientes em um só lugar.\"\n      columns={[\n        { title: \"Produto\", links: [{ label: \"Preços\", href: \"#precos\" }, { label: \"Novidades\", href: \"#novidades\" }] },\n        { title: \"Ajuda\", links: [{ label: \"Central\", href: \"#ajuda\" }, { label: \"Contato\", href: \"#contato\" }] },\n      ]}\n      note=\"© 2026 Loja Sonido\"\n      wordmark=\"SONIDO\"\n    />\n  );\n}\n"
+    }
+  ]
+}

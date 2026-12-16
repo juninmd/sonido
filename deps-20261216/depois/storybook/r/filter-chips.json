@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "filter-chips",
+  "type": "registry:block",
+  "title": "FilterChips",
+  "description": "Grupo de filtros com `aria-pressed`. No modo simples, clicar no ativo desliga o filtro;",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/filter-chips-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { FilterChips, Stack, Switch } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const [value, setValue] = useState(\"pc\");\n  const [multi, setMulti] = useState([\"rpg\"]);\n  return (\n    <Stack>\n    <FilterChips\n      label=\"Plataforma\"\n      value={value}\n      onChange={setValue}\n      allLabel=\"Todos\"\n      allCount={248}\n      chips={[\n        { key: \"pc\", label: \"PC\", count: 131, icon: <Icon name=\"grid\" /> },\n        { key: \"ps\", label: \"PlayStation\", count: 64 },\n        { key: \"sw\", label: \"Switch\", count: 38 },\n        { key: \"retro\", label: \"Retrô\", count: 15 },\n      ]}\n    />\n    <FilterChips\n      multiple\n      label=\"Gêneros\"\n      values={multi}\n      onChangeValues={setMulti}\n      allLabel=\"Todos\"\n      chips={[\n        { key: \"rpg\", label: \"RPG\", count: 42 },\n        { key: \"acao\", label: \"Ação\", count: 31 },\n        { key: \"puzzle\", label: \"Puzzle\", count: 18 },\n        { key: \"indie\", label: \"Indie\", count: 27 },\n      ]}\n    />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

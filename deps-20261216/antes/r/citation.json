@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "citation",
+  "type": "registry:block",
+  "title": "Citation",
+  "description": "Marca de fonte dentro de uma resposta: abre o trecho e o link no próprio lugar.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/citation-demo.tsx",
+      "type": "registry:component",
+      "content": "import { Citation, Text } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\nexport default function Demo() {\n  return (\n    <Text>\n      O prazo de devolução é de 7 dias corridos.\n      <Citation\n        index={1}\n        title=\"Código de Defesa do Consumidor, art. 49\"\n        url=\"https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm\"\n        excerpt=\"O consumidor pode desistir do contrato no prazo de 7 dias.\"\n      />\n    </Text>\n  );\n}\n"
+    }
+  ]
+}

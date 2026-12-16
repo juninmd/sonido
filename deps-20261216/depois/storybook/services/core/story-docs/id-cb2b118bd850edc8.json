@@ -1,0 +1,21 @@
+{
+  "components": {
+    "navegação-appheader": {
+      "id": "navegação-appheader",
+      "name": "AppHeader",
+      "path": "./src/stories/AppHeader.stories.tsx",
+      "import": "import { AppHeader, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "navegação-appheader--exemplo": {
+          "id": "navegação-appheader--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

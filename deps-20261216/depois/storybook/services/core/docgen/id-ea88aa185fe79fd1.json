@@ -1,0 +1,186 @@
+{
+  "components": {
+    "ações-likebutton": {
+      "id": "ações-likebutton",
+      "path": "./src/stories/LikeButton.stories.tsx",
+      "name": "LikeButton",
+      "description": "Coração que enche e solta faíscas ao curtir, com contador.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LikeButton",
+        "exportName": "LikeButton",
+        "filePath": "src/index.ts",
+        "props": {
+          "liked": {
+            "name": "liked",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Estado controlado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LikeButtonProps",
+              "fileName": "src/components/LikeButton/LikeButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LikeButtonProps",
+                "fileName": "src/components/LikeButton/LikeButton.tsx"
+              }
+            ]
+          },
+          "defaultLiked": {
+            "name": "defaultLiked",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Estado inicial quando não controlado.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "LikeButtonProps",
+              "fileName": "src/components/LikeButton/LikeButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LikeButtonProps",
+                "fileName": "src/components/LikeButton/LikeButton.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(liked: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LikeButtonProps",
+              "fileName": "src/components/LikeButton/LikeButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LikeButtonProps",
+                "fileName": "src/components/LikeButton/LikeButton.tsx"
+              }
+            ]
+          },
+          "count": {
+            "name": "count",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Total de curtidas sem contar a sua; a sua soma 1 quando marcada.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LikeButtonProps",
+              "fileName": "src/components/LikeButton/LikeButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LikeButtonProps",
+                "fileName": "src/components/LikeButton/LikeButton.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível. Padrão \"Curtir\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "LikeButtonProps",
+              "fileName": "src/components/LikeButton/LikeButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LikeButtonProps",
+                "fileName": "src/components/LikeButton/LikeButton.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "liked": {
+          "name": "liked",
+          "description": "Estado controlado.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultLiked": {
+          "name": "defaultLiked",
+          "description": "Estado inicial quando não controlado.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(liked: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(liked: boolean) => void"
+            }
+          }
+        },
+        "count": {
+          "name": "count",
+          "description": "Total de curtidas sem contar a sua; a sua soma 1 quando marcada.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível. Padrão \"Curtir\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

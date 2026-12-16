@@ -1,0 +1,261 @@
+{
+  "components": {
+    "superfícies-accordion": {
+      "id": "superfícies-accordion",
+      "path": "./src/stories/Accordion.stories.tsx",
+      "name": "Accordion",
+      "description": "Seções expansíveis com altura animada (grid 0fr → 1fr).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Accordion",
+        "exportName": "Accordion",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "AccordionItem[]",
+              "element": {
+                "name": "AccordionItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "multiple": {
+            "name": "multiple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Permite várias abertas ao mesmo tempo.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "onToggle": {
+            "name": "onToggle",
+            "required": false,
+            "type": {
+              "name": "(key: string, open: boolean) => void"
+            },
+            "description": "Avisa quando uma seção abre ou fecha (seções fechadas por `multiple={false}` não disparam).",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "headingAs": {
+            "name": "headingAs",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"h2\" | \"h3\" | \"h4\"",
+              "value": [
+                {
+                  "value": "\"h2\""
+                },
+                {
+                  "value": "\"h3\""
+                },
+                {
+                  "value": "\"h4\""
+                }
+              ]
+            },
+            "description": "Nível do título de cada seção, para seguir a hierarquia da página (padrão `h3`).",
+            "defaultValue": {
+              "value": "\"h3\""
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/Accordion/Accordion.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "AccordionItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "AccordionItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "AccordionItem[]"
+            }
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "Permite várias abertas ao mesmo tempo.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "onToggle": {
+          "name": "onToggle",
+          "description": "Avisa quando uma seção abre ou fecha (seções fechadas por `multiple={false}` não disparam).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: string, open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: string, open: boolean) => void"
+            }
+          }
+        },
+        "headingAs": {
+          "name": "headingAs",
+          "description": "Nível do título de cada seção, para seguir a hierarquia da página (padrão `h3`).",
+          "type": {
+            "required": false,
+            "raw": "\"h2\" | \"h3\" | \"h4\"",
+            "name": "enum",
+            "value": [
+              "h2",
+              "h3",
+              "h4"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"h2\" | \"h3\" | \"h4\""
+            },
+            "defaultValue": {
+              "summary": "\"h3\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

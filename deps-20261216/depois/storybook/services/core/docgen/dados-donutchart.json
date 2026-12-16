@@ -1,0 +1,449 @@
+{
+  "components": {
+    "dados-donutchart": {
+      "id": "dados-donutchart",
+      "path": "./src/stories/DonutChart.stories.tsx",
+      "name": "DonutChart",
+      "description": "DonutChart com estados de carregando, erro e vazio (mesmo contrato do BarChart).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DonutChart",
+        "exportName": "DonutChart",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título acessível.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/components/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/components/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "DonutDatum[]",
+              "element": {
+                "name": "DonutDatum"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/components/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/components/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Diâmetro em px.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/components/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/components/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "thickness": {
+            "name": "thickness",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Espessura do anel, de 0 a 1 do raio.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/components/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/components/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "centerValue": {
+            "name": "centerValue",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Valor grande no centro (ex.: \"58%\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/components/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/components/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "centerLabel": {
+            "name": "centerLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Texto pequeno abaixo do valor central.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/components/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/components/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "legend": {
+            "name": "legend",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra a legenda com percentuais.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/components/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/components/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "(value: number, share: number) => string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/components/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/components/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Carregando: mostra o esqueleto no lugar do gráfico.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/components/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/components/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Erro ao carregar: `true` ou o texto do erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/components/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/components/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra \"Tentar de novo\" no estado de erro.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/components/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/components/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "emptyTitle": {
+            "name": "emptyTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do estado vazio (sem dados).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/components/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/components/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/components/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/components/DonutChart/DonutChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Título acessível.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "DonutDatum[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DonutDatum"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "DonutDatum[]"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Diâmetro em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "thickness": {
+          "name": "thickness",
+          "description": "Espessura do anel, de 0 a 1 do raio.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "centerValue": {
+          "name": "centerValue",
+          "description": "Valor grande no centro (ex.: \"58%\").",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "centerLabel": {
+          "name": "centerLabel",
+          "description": "Texto pequeno abaixo do valor central.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "legend": {
+          "name": "legend",
+          "description": "Mostra a legenda com percentuais.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number, share: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number, share: number) => string"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Carregando: mostra o esqueleto no lugar do gráfico.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erro ao carregar: `true` ou o texto do erro.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "Mostra \"Tentar de novo\" no estado de erro.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "emptyTitle": {
+          "name": "emptyTitle",
+          "description": "Título do estado vazio (sem dados).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

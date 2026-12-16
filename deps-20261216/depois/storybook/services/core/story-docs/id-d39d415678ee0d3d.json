@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-accordion": {
+      "id": "superfícies-accordion",
+      "name": "Accordion",
+      "path": "./src/stories/Accordion.stories.tsx",
+      "import": "import { Accordion, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-accordion--exemplo": {
+          "id": "superfícies-accordion--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

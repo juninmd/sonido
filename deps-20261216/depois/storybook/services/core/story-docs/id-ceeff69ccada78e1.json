@@ -1,0 +1,21 @@
+{
+  "components": {
+    "superfícies-mediashelf": {
+      "id": "superfícies-mediashelf",
+      "name": "MediaShelf",
+      "path": "./src/stories/MediaShelf.stories.tsx",
+      "import": "import { LiveExample, MediaShelf } from '@juninmd/sonido';",
+      "stories": {
+        "superfícies-mediashelf--exemplo": {
+          "id": "superfícies-mediashelf--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

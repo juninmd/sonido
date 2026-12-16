@@ -1,0 +1,473 @@
+{
+  "components": {
+    "formulários-daterangepicker": {
+      "id": "formulários-daterangepicker",
+      "path": "./src/stories/DateRangePicker.stories.tsx",
+      "name": "DateRangePicker",
+      "description": "Campo de período: abre um `Calendar` em modo intervalo num `Popover`, com atalhos. Fecha ao completar o intervalo.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DateRangePicker",
+        "exportName": "DateRangePicker",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateRangePickerProps",
+                "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "DateRange"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateRangePickerProps",
+                "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(range: DateRange) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateRangePickerProps",
+                "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateRangePickerProps",
+                "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateRangePickerProps",
+                "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateRangePickerProps",
+                "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "presets": {
+            "name": "presets",
+            "required": false,
+            "type": {
+              "name": "number[]",
+              "element": {
+                "name": "number"
+              }
+            },
+            "description": "Atalhos \"Últimos N dias\" que terminam hoje. Passe `[]` para esconder. Padrão: 7, 14 e 30.",
+            "defaultValue": {
+              "value": "[7, 14, 30]"
+            },
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateRangePickerProps",
+                "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "DateTimeFormatOptions"
+            },
+            "description": "Formato de cada data no campo. Padrão: `dateStyle: \"medium\"` no locale do provider.",
+            "defaultValue": {
+              "value": "{ dateStyle: \"medium\" }"
+            },
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateRangePickerProps",
+                "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateRangePickerProps",
+                "fileName": "src/components/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "src/components/Calendar/Calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarProps",
+                "fileName": "src/components/Calendar/Calendar.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "src/components/Calendar/Calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarProps",
+                "fileName": "src/components/Calendar/Calendar.tsx"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "(date: Date) => boolean"
+            },
+            "description": "Desabilita dias específicos (feriados, fins de semana...).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "src/components/Calendar/Calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarProps",
+                "fileName": "src/components/Calendar/Calendar.tsx"
+              }
+            ]
+          },
+          "weekStartsOn": {
+            "name": "weekStartsOn",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 1",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Primeiro dia da semana: 0 = domingo (padrão no Brasil), 1 = segunda.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "src/components/Calendar/Calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarProps",
+                "fileName": "src/components/Calendar/Calendar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "DateRange"
+          },
+          "table": {
+            "type": {
+              "summary": "DateRange"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(range: DateRange) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(range: DateRange) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "presets": {
+          "name": "presets",
+          "description": "Atalhos \"Últimos N dias\" que terminam hoje. Passe `[]` para esconder. Padrão: 7, 14 e 30.",
+          "type": {
+            "required": false,
+            "raw": "number[]",
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "number[]"
+            },
+            "defaultValue": {
+              "summary": "[7, 14, 30]"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "Formato de cada data no campo. Padrão: `dateStyle: \"medium\"` no locale do provider.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DateTimeFormatOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "DateTimeFormatOptions"
+            },
+            "defaultValue": {
+              "summary": "{ dateStyle: 'medium' }"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Desabilita dias específicos (feriados, fins de semana...).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(date: Date) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: Date) => boolean"
+            }
+          }
+        },
+        "weekStartsOn": {
+          "name": "weekStartsOn",
+          "description": "Primeiro dia da semana: 0 = domingo (padrão no Brasil), 1 = segunda.",
+          "type": {
+            "required": false,
+            "raw": "0 | 1",
+            "name": "enum",
+            "value": [
+              0,
+              1
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 1"
+            }
+          }
+        }
+      }
+    }
+  }
+}

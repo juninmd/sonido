@@ -1,0 +1,37 @@
+{
+  "components": {
+    "dados-groupedbarchart": {
+      "id": "dados-groupedbarchart",
+      "name": "GroupedBarChart",
+      "path": "./src/stories/GroupedBarChart.stories.tsx",
+      "import": "import { GroupedBarChart, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "dados-groupedbarchart--exemplo": {
+          "id": "dados-groupedbarchart--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        },
+        "dados-groupedbarchart--erro": {
+          "id": "dados-groupedbarchart--erro",
+          "name": "Erro",
+          "snippet": "const Erro = () => (\n  <GroupedBarChart\n    label=\"Vendas\"\n    labels={[]}\n    series={[]}\n    error=\"Não deu para carregar as vendas.\"\n    onRetry={() => {}}\n  />\n);",
+          "template": [
+            "const Erro = () => (\n  <GroupedBarChart\n    label=\"Vendas\"\n    labels={[]}\n    series={[]}\n    error=\"Não deu para carregar as vendas.\"\n    onRetry={() => {}}\n  />\n);"
+          ]
+        },
+        "dados-groupedbarchart--carregando": {
+          "id": "dados-groupedbarchart--carregando",
+          "name": "Carregando",
+          "snippet": "const Carregando = () => <GroupedBarChart label=\"Vendas\" labels={[]} series={[]} loading />;",
+          "template": [
+            "const Carregando = () => <GroupedBarChart label=\"Vendas\" labels={[]} series={[]} loading />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

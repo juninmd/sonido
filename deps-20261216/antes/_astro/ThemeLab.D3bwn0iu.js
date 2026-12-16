@@ -1,0 +1,1 @@
+import{t as e}from"./ThemeGenerator.BxjuJre0.js";import{t}from"./jsx-runtime.JXLYCgal.js";var n=t();function r(){return(0,n.jsx)(e,{defaultColor:`#0ea5e9`,defaultMode:`dark`})}export{r as default};

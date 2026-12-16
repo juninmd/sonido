@@ -1,0 +1,214 @@
+{
+  "components": {
+    "formulários-settingrow": {
+      "id": "formulários-settingrow",
+      "path": "./src/stories/SettingRow.stories.tsx",
+      "name": "SettingRow",
+      "description": "Linha de configuração: título, descrição, resumo da escolha e o controle logo abaixo, tudo num grupo rotulado.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SettingRow",
+        "exportName": "SettingRow",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome da opção.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SettingRowProps",
+              "fileName": "src/components/SettingRow/SettingRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SettingRowProps",
+                "fileName": "src/components/SettingRow/SettingRow.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Uma linha de apoio abaixo do título.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SettingRowProps",
+              "fileName": "src/components/SettingRow/SettingRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SettingRowProps",
+                "fileName": "src/components/SettingRow/SettingRow.tsx"
+              }
+            ]
+          },
+          "meta": {
+            "name": "meta",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Resumo à direita do título, ex.: \"4 selecionadas\". Anunciado como `role=\"status\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SettingRowProps",
+              "fileName": "src/components/SettingRow/SettingRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SettingRowProps",
+                "fileName": "src/components/SettingRow/SettingRow.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Ícone decorativo antes do título.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SettingRowProps",
+              "fileName": "src/components/SettingRow/SettingRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SettingRowProps",
+                "fileName": "src/components/SettingRow/SettingRow.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "O controle: chips, select, slider...",
+            "defaultValue": null,
+            "parent": {
+              "name": "SettingRowProps",
+              "fileName": "src/components/SettingRow/SettingRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SettingRowProps",
+                "fileName": "src/components/SettingRow/SettingRow.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SettingRowProps",
+              "fileName": "src/components/SettingRow/SettingRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SettingRowProps",
+                "fileName": "src/components/SettingRow/SettingRow.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "Nome da opção.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Uma linha de apoio abaixo do título.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "meta": {
+          "name": "meta",
+          "description": "Resumo à direita do título, ex.: \"4 selecionadas\". Anunciado como `role=\"status\"`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Ícone decorativo antes do título.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "O controle: chips, select, slider...",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

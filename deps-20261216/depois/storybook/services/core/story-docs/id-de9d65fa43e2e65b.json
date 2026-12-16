@@ -1,0 +1,21 @@
+{
+  "components": {
+    "exibição-codeblock": {
+      "id": "exibição-codeblock",
+      "name": "CodeBlock",
+      "path": "./src/stories/CodeBlock.stories.tsx",
+      "import": "import { CodeBlock, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "exibição-codeblock--exemplo": {
+          "id": "exibição-codeblock--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

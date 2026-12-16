@@ -1,0 +1,157 @@
+{
+  "components": {
+    "ações-swiperow": {
+      "id": "ações-swiperow",
+      "path": "./src/stories/SwipeRow.stories.tsx",
+      "name": "SwipeRow",
+      "description": "Linha que revela ações ao ser arrastada para o lado. Arrastar nunca é o único caminho:\no botão ⋯ abre as mesmas ações (WCAG 2.5.7), e elas ficam fora da ordem de Tab até abrir.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SwipeRow",
+        "exportName": "SwipeRow",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Conteúdo da linha.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwipeRowProps",
+              "fileName": "src/components/SwipeRow/SwipeRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwipeRowProps",
+                "fileName": "src/components/SwipeRow/SwipeRow.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": true,
+            "type": {
+              "name": "SwipeAction[]",
+              "element": {
+                "name": "SwipeAction"
+              }
+            },
+            "description": "Ações reveladas ao arrastar para a esquerda (até 3).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwipeRowProps",
+              "fileName": "src/components/SwipeRow/SwipeRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwipeRowProps",
+                "fileName": "src/components/SwipeRow/SwipeRow.tsx"
+              }
+            ]
+          },
+          "itemLabel": {
+            "name": "itemLabel",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome do item, usado no botão \"Mais ações para …\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwipeRowProps",
+              "fileName": "src/components/SwipeRow/SwipeRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwipeRowProps",
+                "fileName": "src/components/SwipeRow/SwipeRow.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwipeRowProps",
+              "fileName": "src/components/SwipeRow/SwipeRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwipeRowProps",
+                "fileName": "src/components/SwipeRow/SwipeRow.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Conteúdo da linha.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Ações reveladas ao arrastar para a esquerda (até 3).",
+          "type": {
+            "required": true,
+            "raw": "SwipeAction[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SwipeAction"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SwipeAction[]"
+            }
+          }
+        },
+        "itemLabel": {
+          "name": "itemLabel",
+          "description": "Nome do item, usado no botão \"Mais ações para …\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

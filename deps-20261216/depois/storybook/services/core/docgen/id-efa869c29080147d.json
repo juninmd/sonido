@@ -1,0 +1,153 @@
+{
+  "components": {
+    "exibição-qrcode": {
+      "id": "exibição-qrcode",
+      "path": "./src/stories/QrCode.stories.tsx",
+      "name": "QrCode",
+      "description": "QR Code em SVG, sem dependência. Fica sempre escuro sobre claro, que é o que as câmeras leem.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "QrCode",
+        "exportName": "QrCode",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto codificado: link ou Pix copia e cola (até 412 bytes).",
+            "defaultValue": null,
+            "parent": {
+              "name": "QrCodeProps",
+              "fileName": "src/components/QrCode/QrCode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QrCodeProps",
+                "fileName": "src/components/QrCode/QrCode.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível: diga o que a pessoa ganha ao ler.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QrCodeProps",
+              "fileName": "src/components/QrCode/QrCode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QrCodeProps",
+                "fileName": "src/components/QrCode/QrCode.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Lado em px.",
+            "defaultValue": {
+              "value": "200"
+            },
+            "parent": {
+              "name": "QrCodeProps",
+              "fileName": "src/components/QrCode/QrCode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QrCodeProps",
+                "fileName": "src/components/QrCode/QrCode.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "QrCodeProps",
+              "fileName": "src/components/QrCode/QrCode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QrCodeProps",
+                "fileName": "src/components/QrCode/QrCode.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Texto codificado: link ou Pix copia e cola (até 412 bytes).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível: diga o que a pessoa ganha ao ler.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Lado em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "200"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

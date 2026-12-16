@@ -1,0 +1,21 @@
+{
+  "components": {
+    "assistente-emaildraft": {
+      "id": "assistente-emaildraft",
+      "name": "EmailDraft",
+      "path": "./src/stories/EmailDraft.stories.tsx",
+      "import": "import { EmailDraft, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "assistente-emaildraft--exemplo": {
+          "id": "assistente-emaildraft--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

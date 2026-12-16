@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-palette",
+  "type": "registry:block",
+  "title": "CommandPalette",
+  "description": "Paleta de comandos (Ctrl+K): busca sem acento ou filtro próprio, itens dinâmicos, limite, grupos, ↑↓ e Enter.",
+  "dependencies": [
+    "@juninmd/sonido"
+  ],
+  "files": [
+    {
+      "path": "components/sonido/command-palette-demo.tsx",
+      "type": "registry:component",
+      "content": "import { useState } from \"react\";\nimport { Button, CommandPalette, Kbd, Stack, Text, es, foldText, fuzzyMatch } from \"@juninmd/sonido\";\nimport \"@juninmd/sonido/styles.css\";\n\n// Ícone de exemplo: troque pelo seu set (lucide-react, phosphor...).\nconst Icon = ({ name }) => <span aria-hidden>★</span>;\n\nexport default function Demo() {\n  const [open, setOpen] = useState(false);\n  const [last, setLast] = useState(\"nada ainda\");\n  const cmd = (id, label, group, i, hint) => ({\n    id: id,\n    label: label,\n    group: group,\n    icon: <Icon name={i} />,\n    hint: hint,\n    run: () => {\n      setLast(label);\n    },\n  });\n  const C = [\n    cmd(\"home\", \"Ir para Início\", \"Navegar\", \"home\", \"1\"),\n    cmd(\"lib\", \"Abrir Biblioteca\", \"Navegar\", \"grid\", \"2\"),\n    cmd(\"stats\", \"Ver Estatísticas\", \"Navegar\", \"chart\", \"3\"),\n    cmd(\"add\", \"Adicionar jogo\", \"Ações\", \"plus\"),\n    { ...cmd(\"theme\", \"Alternar tema\", \"Ações\", \"moon\"), shortcut: [\"Ctrl\", \"T\"] },\n    cmd(\"prefs\", \"Preferências\", \"Conta\", \"gear\"),\n  ];\n  const games = [\"Hollow Knight\", \"Hades\", \"Celeste\", \"Outer Wilds\", \"Elden Ring\", \"Hi-Fi Rush\"];\n  // Itens dinâmicos: a função recebe a busca e devolve a lista já filtrada (aqui, até 3 jogos).\n  const commands = (q) => {\n    const fixed = C.filter((c) => !q.trim() || fuzzyMatch(q, c.label + \" \" + c.group));\n    if (!q.trim()) return fixed;\n    const found = games\n      .filter((g) => foldText(g).includes(foldText(q.trim())))\n      .slice(0, 3)\n      .map((g) => cmd(`game:${g}`, g, \"Jogos\", \"game\"));\n    return [...fixed, ...found];\n  };\n  return (\n    <Stack direction=\"row\">\n      <Button\n        onClick={() => {\n          setOpen(true);\n        }}\n        iconStart={<Icon name=\"search\" />}\n      >\n        Abrir paleta\n      </Button>\n      <Text tone=\"dim\" size=\"xs\">\n        {\"ou \"}\n        <Kbd>Ctrl</Kbd> <Kbd>K</Kbd>\n        {\" · último: \"}\n        <b style={{ color: \"var(--sn-color-text)\" }}>{last}</b>\n      </Text>\n      <CommandPalette\n        open={open}\n        onClose={() => {\n          setOpen(false);\n        }}\n        onOpen={() => {\n          setOpen(true);\n        }}\n        commands={commands}\n        limit={8}\n        emptyText={(q) => `Nada encontrado para “${q}”.`}\n      />\n    </Stack>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-numberinput": {
+      "id": "formulários-numberinput",
+      "name": "NumberInput",
+      "path": "./src/stories/NumberInput.stories.tsx",
+      "import": "import { LiveExample, NumberInput } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-numberinput--exemplo": {
+          "id": "formulários-numberinput--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

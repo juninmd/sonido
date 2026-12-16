@@ -1,0 +1,21 @@
+{
+  "components": {
+    "exibição-avatar": {
+      "id": "exibição-avatar",
+      "name": "Avatar",
+      "path": "./src/stories/Avatar.stories.tsx",
+      "import": "import { Avatar, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "exibição-avatar--exemplo": {
+          "id": "exibição-avatar--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,223 @@
+{
+  "components": {
+    "dados-progressring": {
+      "id": "dados-progressring",
+      "path": "./src/stories/ProgressRing.stories.tsx",
+      "name": "ProgressRing",
+      "description": "Anel de progresso com traço em gradiente (LevelRing do games-gallery).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProgressRing",
+        "exportName": "ProgressRing",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "0 a 1.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressRingProps",
+              "fileName": "src/components/ProgressRing/ProgressRing.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressRingProps",
+                "fileName": "src/components/ProgressRing/ProgressRing.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "72"
+            },
+            "parent": {
+              "name": "ProgressRingProps",
+              "fileName": "src/components/ProgressRing/ProgressRing.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressRingProps",
+                "fileName": "src/components/ProgressRing/ProgressRing.tsx"
+              }
+            ]
+          },
+          "thickness": {
+            "name": "thickness",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "6"
+            },
+            "parent": {
+              "name": "ProgressRingProps",
+              "fileName": "src/components/ProgressRing/ProgressRing.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressRingProps",
+                "fileName": "src/components/ProgressRing/ProgressRing.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Conteúdo central (ex.: nível, porcentagem).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressRingProps",
+              "fileName": "src/components/ProgressRing/ProgressRing.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressRingProps",
+                "fileName": "src/components/ProgressRing/ProgressRing.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressRingProps",
+              "fileName": "src/components/ProgressRing/ProgressRing.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressRingProps",
+                "fileName": "src/components/ProgressRing/ProgressRing.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressRingProps",
+              "fileName": "src/components/ProgressRing/ProgressRing.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressRingProps",
+                "fileName": "src/components/ProgressRing/ProgressRing.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "0 a 1.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "72"
+            }
+          }
+        },
+        "thickness": {
+          "name": "thickness",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "6"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Conteúdo central (ex.: nível, porcentagem).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

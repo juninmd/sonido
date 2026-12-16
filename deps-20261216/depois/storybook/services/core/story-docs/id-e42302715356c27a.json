@@ -1,0 +1,21 @@
+{
+  "components": {
+    "formulários-label": {
+      "id": "formulários-label",
+      "name": "Label",
+      "path": "./src/stories/Label.stories.tsx",
+      "import": "import { Label, LiveExample } from '@juninmd/sonido';",
+      "stories": {
+        "formulários-label--exemplo": {
+          "id": "formulários-label--exemplo",
+          "name": "Exemplo",
+          "snippet": "const Exemplo = () => <LiveExample code={code} />;",
+          "template": [
+            "const Exemplo = () => <LiveExample code={code} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

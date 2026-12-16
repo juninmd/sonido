@@ -1,0 +1,233 @@
+{
+  "components": {
+    "movimento-textreveal": {
+      "id": "movimento-textreveal",
+      "path": "./src/stories/TextReveal.stories.tsx",
+      "name": "TextReveal",
+      "description": "Texto que se revela quando entra na tela. O leitor de tela recebe a frase inteira de uma vez;\ncom movimento reduzido o texto já aparece pronto.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TextReveal",
+        "exportName": "TextReveal",
+        "filePath": "src/index.ts",
+        "props": {
+          "text": {
+            "name": "text",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto a revelar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextRevealProps",
+              "fileName": "src/components/TextReveal/TextReveal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextRevealProps",
+                "fileName": "src/components/TextReveal/TextReveal.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "ElementType | undefined"
+            },
+            "description": "Elemento da raiz. Padrão `p`.",
+            "defaultValue": {
+              "value": "\"p\""
+            },
+            "parent": {
+              "name": "TextRevealProps",
+              "fileName": "src/components/TextReveal/TextReveal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextRevealProps",
+                "fileName": "src/components/TextReveal/TextReveal.tsx"
+              }
+            ]
+          },
+          "by": {
+            "name": "by",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"word\" | \"char\"",
+              "value": [
+                {
+                  "value": "\"word\""
+                },
+                {
+                  "value": "\"char\""
+                }
+              ]
+            },
+            "description": "Revela palavra por palavra ou letra por letra.",
+            "defaultValue": {
+              "value": "\"word\""
+            },
+            "parent": {
+              "name": "TextRevealProps",
+              "fileName": "src/components/TextReveal/TextReveal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextRevealProps",
+                "fileName": "src/components/TextReveal/TextReveal.tsx"
+              }
+            ]
+          },
+          "effect": {
+            "name": "effect",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"blur\" | \"rise\" | \"fade\"",
+              "value": [
+                {
+                  "value": "\"blur\""
+                },
+                {
+                  "value": "\"rise\""
+                },
+                {
+                  "value": "\"fade\""
+                }
+              ]
+            },
+            "description": "`blur` desembaça, `rise` sobe, `fade` só aparece.",
+            "defaultValue": {
+              "value": "\"blur\""
+            },
+            "parent": {
+              "name": "TextRevealProps",
+              "fileName": "src/components/TextReveal/TextReveal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextRevealProps",
+                "fileName": "src/components/TextReveal/TextReveal.tsx"
+              }
+            ]
+          },
+          "stagger": {
+            "name": "stagger",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Atraso entre uma parte e a próxima, em ms.",
+            "defaultValue": {
+              "value": "by === \"char\" ? 24 : 70"
+            },
+            "parent": {
+              "name": "TextRevealProps",
+              "fileName": "src/components/TextReveal/TextReveal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextRevealProps",
+                "fileName": "src/components/TextReveal/TextReveal.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "text": {
+          "name": "text",
+          "description": "Texto a revelar.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "Elemento da raiz. Padrão `p`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"p\""
+            }
+          }
+        },
+        "by": {
+          "name": "by",
+          "description": "Revela palavra por palavra ou letra por letra.",
+          "type": {
+            "required": false,
+            "raw": "\"word\" | \"char\"",
+            "name": "enum",
+            "value": [
+              "word",
+              "char"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"word\" | \"char\""
+            },
+            "defaultValue": {
+              "summary": "\"word\""
+            }
+          }
+        },
+        "effect": {
+          "name": "effect",
+          "description": "`blur` desembaça, `rise` sobe, `fade` só aparece.",
+          "type": {
+            "required": false,
+            "raw": "\"blur\" | \"rise\" | \"fade\"",
+            "name": "enum",
+            "value": [
+              "blur",
+              "rise",
+              "fade"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"blur\" | \"rise\" | \"fade\""
+            },
+            "defaultValue": {
+              "summary": "\"blur\""
+            }
+          }
+        },
+        "stagger": {
+          "name": "stagger",
+          "description": "Atraso entre uma parte e a próxima, em ms.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "by === \"char\" ? 24 : 70"
+            }
+          }
+        }
+      }
+    }
+  }
+}

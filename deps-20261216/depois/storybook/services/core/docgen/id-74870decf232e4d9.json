@@ -1,0 +1,281 @@
+{
+  "components": {
+    "exibição-quote": {
+      "id": "exibição-quote",
+      "path": "./src/stories/Quote.stories.tsx",
+      "name": "Quote",
+      "description": "Citação com autoria, no corpo do texto ou como destaque.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Quote",
+        "exportName": "Quote",
+        "filePath": "src/index.ts",
+        "props": {
+          "author": {
+            "name": "author",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Quem disse.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuoteProps",
+              "fileName": "src/components/Quote/Quote.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QuoteProps",
+                "fileName": "src/components/Quote/Quote.tsx"
+              }
+            ]
+          },
+          "source": {
+            "name": "source",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Cargo, obra ou data, depois do nome.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuoteProps",
+              "fileName": "src/components/Quote/Quote.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QuoteProps",
+                "fileName": "src/components/Quote/Quote.tsx"
+              }
+            ]
+          },
+          "cite": {
+            "name": "cite",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "URL de origem da citação (atributo `cite`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuoteProps",
+              "fileName": "src/components/Quote/Quote.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QuoteProps",
+                "fileName": "src/components/Quote/Quote.tsx"
+              }
+            ]
+          },
+          "avatar": {
+            "name": "avatar",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Foto ou `Avatar` de quem disse.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuoteProps",
+              "fileName": "src/components/Quote/Quote.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QuoteProps",
+                "fileName": "src/components/Quote/Quote.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"violet\""
+                },
+                {
+                  "value": "\"aqua\""
+                },
+                {
+                  "value": "\"gold\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "Cor do traço lateral.",
+            "defaultValue": {
+              "value": "\"accent\""
+            },
+            "parent": {
+              "name": "QuoteProps",
+              "fileName": "src/components/Quote/Quote.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QuoteProps",
+                "fileName": "src/components/Quote/Quote.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"block\" | \"pull\"",
+              "value": [
+                {
+                  "value": "\"block\""
+                },
+                {
+                  "value": "\"pull\""
+                }
+              ]
+            },
+            "description": "`pull` é a frase em destaque no meio de um texto, maior.",
+            "defaultValue": {
+              "value": "\"block\""
+            },
+            "parent": {
+              "name": "QuoteProps",
+              "fileName": "src/components/Quote/Quote.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QuoteProps",
+                "fileName": "src/components/Quote/Quote.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "author": {
+          "name": "author",
+          "description": "Quem disse.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "source": {
+          "name": "source",
+          "description": "Cargo, obra ou data, depois do nome.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "cite": {
+          "name": "cite",
+          "description": "URL de origem da citação (atributo `cite`).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "avatar": {
+          "name": "avatar",
+          "description": "Foto ou `Avatar` de quem disse.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "Cor do traço lateral.",
+          "type": {
+            "required": false,
+            "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "accent",
+              "violet",
+              "aqua",
+              "gold",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            },
+            "defaultValue": {
+              "summary": "\"accent\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`pull` é a frase em destaque no meio de um texto, maior.",
+          "type": {
+            "required": false,
+            "raw": "\"block\" | \"pull\"",
+            "name": "enum",
+            "value": [
+              "block",
+              "pull"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"block\" | \"pull\""
+            },
+            "defaultValue": {
+              "summary": "\"block\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

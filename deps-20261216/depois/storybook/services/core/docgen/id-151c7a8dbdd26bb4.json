@@ -1,0 +1,210 @@
+{
+  "components": {
+    "superfícies-borderbeam": {
+      "id": "superfícies-borderbeam",
+      "path": "./src/stories/BorderBeam.stories.tsx",
+      "name": "BorderBeam",
+      "description": "Um feixe de luz percorre a borda: marca o item que está em andamento ou merece atenção.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BorderBeam",
+        "exportName": "BorderBeam",
+        "filePath": "src/index.ts",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"violet\""
+                },
+                {
+                  "value": "\"aqua\""
+                },
+                {
+                  "value": "\"gold\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "Cor do feixe.",
+            "defaultValue": {
+              "value": "\"violet\""
+            },
+            "parent": {
+              "name": "BorderBeamProps",
+              "fileName": "src/components/BorderBeam/BorderBeam.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BorderBeamProps",
+                "fileName": "src/components/BorderBeam/BorderBeam.tsx"
+              }
+            ]
+          },
+          "seconds": {
+            "name": "seconds",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Segundos para uma volta completa.",
+            "defaultValue": {
+              "value": "5"
+            },
+            "parent": {
+              "name": "BorderBeamProps",
+              "fileName": "src/components/BorderBeam/BorderBeam.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BorderBeamProps",
+                "fileName": "src/components/BorderBeam/BorderBeam.tsx"
+              }
+            ]
+          },
+          "thickness": {
+            "name": "thickness",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Espessura da borda em px.",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "BorderBeamProps",
+              "fileName": "src/components/BorderBeam/BorderBeam.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BorderBeamProps",
+                "fileName": "src/components/BorderBeam/BorderBeam.tsx"
+              }
+            ]
+          },
+          "active": {
+            "name": "active",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Desliga o feixe e deixa só a borda comum, ex.: quando o processo terminou.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "BorderBeamProps",
+              "fileName": "src/components/BorderBeam/BorderBeam.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BorderBeamProps",
+                "fileName": "src/components/BorderBeam/BorderBeam.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "Cor do feixe.",
+          "type": {
+            "required": false,
+            "raw": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "accent",
+              "violet",
+              "aqua",
+              "gold",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"accent\" | \"violet\" | \"aqua\" | \"gold\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            },
+            "defaultValue": {
+              "summary": "\"violet\""
+            }
+          }
+        },
+        "seconds": {
+          "name": "seconds",
+          "description": "Segundos para uma volta completa.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "5"
+            }
+          }
+        },
+        "thickness": {
+          "name": "thickness",
+          "description": "Espessura da borda em px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        },
+        "active": {
+          "name": "active",
+          "description": "Desliga o feixe e deixa só a borda comum, ex.: quando o processo terminou.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

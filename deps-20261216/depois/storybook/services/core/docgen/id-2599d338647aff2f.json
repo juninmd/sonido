@@ -1,0 +1,194 @@
+{
+  "components": {
+    "formulários-passwordfield": {
+      "id": "formulários-passwordfield",
+      "path": "./src/stories/PasswordField.stories.tsx",
+      "name": "PasswordField",
+      "description": "Senha com botão de mostrar e, no cadastro, medidor de força com os requisitos marcados ao digitar.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PasswordField",
+        "exportName": "PasswordField",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PasswordFieldProps",
+              "fileName": "src/components/PasswordField/PasswordField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PasswordFieldProps",
+                "fileName": "src/components/PasswordField/PasswordField.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PasswordFieldProps",
+              "fileName": "src/components/PasswordField/PasswordField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PasswordFieldProps",
+                "fileName": "src/components/PasswordField/PasswordField.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Mensagem de erro: marca `aria-invalid` e substitui a dica.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PasswordFieldProps",
+              "fileName": "src/components/PasswordField/PasswordField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PasswordFieldProps",
+                "fileName": "src/components/PasswordField/PasswordField.tsx"
+              }
+            ]
+          },
+          "strength": {
+            "name": "strength",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mostra o medidor de força e a lista do que falta. Use em cadastro e troca de senha, não no login.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PasswordFieldProps",
+              "fileName": "src/components/PasswordField/PasswordField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PasswordFieldProps",
+                "fileName": "src/components/PasswordField/PasswordField.tsx"
+              }
+            ]
+          },
+          "rules": {
+            "name": "rules",
+            "required": false,
+            "type": {
+              "name": "PasswordRule[]",
+              "element": {
+                "name": "PasswordRule"
+              }
+            },
+            "description": "Regras próprias no lugar das quatro padrão.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PasswordFieldProps",
+              "fileName": "src/components/PasswordField/PasswordField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PasswordFieldProps",
+                "fileName": "src/components/PasswordField/PasswordField.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Mensagem de erro: marca `aria-invalid` e substitui a dica.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "strength": {
+          "name": "strength",
+          "description": "Mostra o medidor de força e a lista do que falta. Use em cadastro e troca de senha, não no login.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "rules": {
+          "name": "rules",
+          "description": "Regras próprias no lugar das quatro padrão.",
+          "type": {
+            "required": false,
+            "raw": "PasswordRule[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PasswordRule"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "PasswordRule[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}
