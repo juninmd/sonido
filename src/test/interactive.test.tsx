@@ -99,7 +99,8 @@ describe("LikeButton", () => {
 describe("Marquee", () => {
   it("com movimento reduzido a faixa recebe foco para rolar com o teclado", () => {
     const original = window.matchMedia;
-    window.matchMedia = (q) => ({ ...original(q), matches: true });
+    // jsdom 31.3 já tem matchMedia nativo: espalhar o objeto perde os métodos do protótipo.
+    window.matchMedia = (q) => Object.defineProperty(original(q), "matches", { value: true });
     const { container } = render(<Marquee>item</Marquee>);
     window.matchMedia = original;
     expect(container.querySelector(".sn-marquee__viewport")).toHaveAttribute("tabindex", "0");
