@@ -35,6 +35,7 @@
 }
 .sn-dialog__close {
   display: grid;
+  flex: none;
   place-items: center;
   width: 36px;
   height: 36px;
@@ -55,6 +56,72 @@
   gap: var(--sn-space-2);
   margin-top: var(--sn-space-2);
 }
+@media (pointer: coarse) {
+  .sn-dialog__close {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Larguras do modal. O padrão (md) é a largura da regra base. */
+.sn-dialog--sm {
+  max-width: min(400px, calc(100vw - 32px));
+}
+.sn-dialog--lg {
+  max-width: min(760px, calc(100vw - 32px));
+}
+.sn-dialog--xl {
+  max-width: min(1120px, calc(100vw - 32px));
+}
+.sn-dialog--full {
+  max-width: calc(100vw - 32px);
+  height: calc(100dvh - 32px);
+  max-height: calc(100dvh - 32px);
+}
+.sn-dialog--full .sn-dialog__panel {
+  height: 100%;
+  align-content: start;
+  overflow-y: auto;
+}
+@media (max-width: 640px) {
+  .sn-dialog--xl,
+  .sn-dialog--full {
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+  .sn-dialog--xl .sn-dialog__panel,
+  .sn-dialog--full .sn-dialog__panel {
+    min-height: 100%;
+    align-content: start;
+    border-radius: 0;
+  }
+}
+
+/* Sem título visível: o fechar flutua sobre o conteúdo, num fundo de vidro para ler sobre imagem. */
+.sn-dialog--bare .sn-dialog__panel {
+  position: relative;
+}
+.sn-dialog--bare .sn-dialog__header {
+  position: absolute;
+  inset-block-start: var(--sn-space-3);
+  inset-inline-end: var(--sn-space-3);
+  z-index: 1;
+}
+.sn-dialog--bare .sn-dialog__close {
+  background: var(--sn-glass-strong);
+  border: 1px solid var(--sn-glass-edge);
+  backdrop-filter: blur(var(--sn-blur));
+}
+.sn-dialog--flush .sn-dialog__panel {
+  padding: 0;
+  gap: 0;
+}
+/* Recorta mídia nos cantos arredondados; no `full` o painel rola, então não recorta. */
+.sn-dialog--flush:not(.sn-dialog--full) .sn-dialog__panel {
+  overflow: clip;
+}
+
 .sn-dialog--drawer {
   margin-block: 0;
   margin-inline: auto 0;
