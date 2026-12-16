@@ -7,6 +7,10 @@
   border-radius: var(--sn-radius-pill);
   font: 600 var(--sn-text-xs) / 1.6 var(--sn-font);
   white-space: nowrap;
+  /* Nunca mais largo que o pai: no celular, rótulo longo é cortado em vez de abrir rolagem lateral. */
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
 .sn-badge--soft {
   /* Puxa o tom para o texto: passa 4.5:1 em qualquer tema sem perder a cor. */
