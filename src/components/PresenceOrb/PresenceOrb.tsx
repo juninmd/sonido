@@ -4,14 +4,7 @@ import { useSonido } from "../SonidoProvider";
 import "./PresenceOrb.css";
 
 export type PresenceState =
-  | "idle"
-  | "listening"
-  | "thinking"
-  | "speaking"
-  | "confirming"
-  | "error"
-  | "offline"
-  | "muted";
+  "idle" | "listening" | "thinking" | "speaking" | "confirming" | "error" | "offline" | "muted";
 
 export interface PresenceOrbProps extends Omit<HTMLAttributes<HTMLElement>, "onClick" | "className"> {
   state: PresenceState;

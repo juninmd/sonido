@@ -14,7 +14,7 @@ jobs:
   update:
     if: contains(github.event.head_commit.message, '[visual:update]')
     runs-on: ubuntu-latest
-    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
     steps:
       # Sem credenciais persistidas: npm ci e os testes não enxergam o token de escrita (#203).
       - uses: actions/checkout@v4
