@@ -2,6 +2,12 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [3.22.0](https://github.com/juninmd/sonido/compare/v3.21.1...v3.22.0) (2026-12-17)
+
+### Features
+
+* tamanhos no Dialog, abas de largura cheia, slot no StatTile e menus mais leves no scroll ([#214](https://github.com/juninmd/sonido/issues/214)) ([0ee0814](https://github.com/juninmd/sonido/commit/0ee08144abd139156652ce0d00a718e4fad417a9))
+
 ## [3.21.1](https://github.com/juninmd/sonido/compare/v3.21.0...v3.21.1) (2026-12-16)
 
 
