@@ -45,6 +45,12 @@ export interface DialogProps {
   variant?: "modal" | "drawer";
   /** Lado de onde o `drawer` entra (padrão `right`). Sem efeito em `modal`. */
   side?: "right" | "left" | "top" | "bottom";
+  /** Largura do `modal`: `sm` 400px, `md` 520px (padrão), `lg` 760px, `xl` 1120px, `full` a tela toda. No celular, `xl` e `full` ocupam a tela. */
+  size?: "sm" | "md" | "lg" | "xl" | "full";
+  /** Esconde o título visualmente (continua lido por leitores de tela) e deixa o botão de fechar flutuando no canto. Útil para mídia e telas cheias. */
+  hideTitle?: boolean;
+  /** Painel sem respiro interno: o conteúdo (capa, vídeo, galeria) encosta nas bordas. */
+  flush?: boolean;
   className?: string;
 }
 
@@ -61,6 +67,9 @@ function DialogClassic({
   footer,
   variant = "modal",
   side = "right",
+  size = "md",
+  hideTitle = false,
+  flush = false,
   className,
 }: DialogProps & { title: string }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -91,7 +100,15 @@ function DialogClassic({
     <dialog
       data-slot="dialog"
       ref={ref}
-      className={cx("sn-dialog", `sn-dialog--${variant}`, variant === "drawer" && `sn-dialog--${side}`, className)}
+      className={cx(
+        "sn-dialog",
+        `sn-dialog--${variant}`,
+        variant === "drawer" && `sn-dialog--${side}`,
+        variant === "modal" && size !== "md" && `sn-dialog--${size}`,
+        hideTitle && "sn-dialog--bare",
+        flush && "sn-dialog--flush",
+        className,
+      )}
       aria-labelledby={titleId}
       aria-describedby={description ? descId : undefined}
       closedby="any"
@@ -106,7 +123,7 @@ function DialogClassic({
     >
       <div className="sn-dialog__panel">
         <header className="sn-dialog__header">
-          <h2 id={titleId} className="sn-dialog__title">
+          <h2 id={titleId} className={hideTitle ? "sn-visually-hidden" : "sn-dialog__title"}>
             {title}
           </h2>
           <button type="button" className="sn-dialog__close" aria-label={messages.close} onClick={() => setOpen(false)}>

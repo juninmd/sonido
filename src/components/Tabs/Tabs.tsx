@@ -22,6 +22,8 @@ export interface TabsProps<K extends string> extends Omit<HTMLAttributes<HTMLEle
   idPrefix?: string;
   /** Há painéis com id `${idPrefix}-panel-${key}`: liga `aria-controls`. */
   hasPanels?: boolean;
+  /** Ocupa a linha toda e divide o espaço igual entre as abas (controle segmentado de largura cheia). */
+  fullWidth?: boolean;
   className?: string;
 }
 
@@ -41,6 +43,7 @@ function TabsItems<K extends string>({
   variant = "underline",
   idPrefix = "sn-tab",
   hasPanels = false,
+  fullWidth = false,
   className,
   ...rest
 }: TabsProps<K>) {
@@ -65,7 +68,7 @@ function TabsItems<K extends string>({
       {...rest}
       role="tablist"
       aria-label={label}
-      className={cx("sn-tabs", `sn-tabs--${variant}`, className)}
+      className={cx("sn-tabs", `sn-tabs--${variant}`, fullWidth && "sn-tabs--full", className)}
       onKeyDown={key}
     >
       {items.map((t, i) => {

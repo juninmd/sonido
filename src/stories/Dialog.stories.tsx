@@ -101,6 +101,57 @@ const code = `function Demo() {
 render(<Demo />);
 `;
 
+const sizes = `function Demo() {
+  const [open, setOpen] = useState(null);
+  const close = () => {
+    setOpen(null);
+  };
+  return (
+    <Stack direction="row">
+      <Button
+        variant="secondary"
+        onClick={() => {
+          setOpen("lg");
+        }}
+      >
+        Modal largo
+      </Button>
+      <Button
+        variant="secondary"
+        onClick={() => {
+          setOpen("xl");
+        }}
+      >
+        Tela cheia sem título
+      </Button>
+      <Dialog
+        open={open === "lg"}
+        onClose={close}
+        size="lg"
+        title="Comparar planos"
+        description="O tamanho lg dá 760px para tabelas e formulários em duas colunas."
+      >
+        <Grid min="160px">
+          <Stat label="Mensal" value={29} format={(n) => "R$ " + n} />
+          <Stat label="Anual" value={290} format={(n) => "R$ " + n} />
+        </Grid>
+      </Dialog>
+      <Dialog open={open === "xl"} onClose={close} size="xl" hideTitle flush title="Galeria do jogo">
+        <Stack gap="md" style={{ padding: "var(--sn-space-6)" }}>
+          <Text as="h2" size="lg" weight="strong">Galeria do jogo</Text>
+          <Text as="p">
+            Com hideTitle o título continua lido por leitores de tela e o fechar flutua no canto. Com flush a mídia
+            encosta nas bordas; no celular o xl ocupa a tela toda.
+          </Text>
+        </Stack>
+      </Dialog>
+    </Stack>
+  );
+}
+
+render(<Demo />);
+`;
+
 const meta: Meta<typeof Dialog> = {
   title: "Superfícies/Dialog",
   component: Dialog,
@@ -116,3 +167,5 @@ const meta: Meta<typeof Dialog> = {
 export default meta;
 
 export const Exemplo: StoryObj<typeof Dialog> = { render: () => <LiveExample code={code} /> };
+
+export const Tamanhos: StoryObj<typeof Dialog> = { render: () => <LiveExample code={sizes} /> };

@@ -1,10 +1,12 @@
 import { type RefObject, useLayoutEffect, useState } from "react";
+import { onViewportChange } from "./viewport-listener";
 
 export type Placement = "bottom-start" | "bottom-end" | "top-start" | "top-end";
 
 /**
  * Posição fixa de uma camada em relação ao gatilho. Vira para cima/baixo
- * quando falta espaço e não sai da tela. Recalcula em scroll e resize.
+ * quando falta espaço e não sai da tela. Recalcula em scroll e resize, no máximo
+ * uma vez por quadro, e só renderiza de novo quando a posição muda.
  */
 export function usePopoverPosition(
   open: boolean,
@@ -34,15 +36,10 @@ export function usePopoverPosition(
       const end = placement.endsWith("end") !== rtl;
       let left = end ? a.right - l.width : a.left;
       left = Math.max(8, Math.min(left, vw - l.width - 8));
-      setPos({ top, left, side });
+      setPos((prev) => (prev.top === top && prev.left === left && prev.side === side ? prev : { top, left, side }));
     };
     update();
-    window.addEventListener("resize", update);
-    window.addEventListener("scroll", update, true);
-    return () => {
-      window.removeEventListener("resize", update);
-      window.removeEventListener("scroll", update, true);
-    };
+    return onViewportChange(update);
   }, [open, anchor, layer, placement, offset]);
   return pos;
 }

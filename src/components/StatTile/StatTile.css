@@ -89,3 +89,10 @@ button.sn-stattile:focus-visible {
     transform: translateY(4px);
   }
 }
+
+/* Slot abaixo do valor (barra, sparkline): ocupa a largura do tile. */
+.sn-stattile__extra {
+  display: block;
+  margin-top: var(--sn-space-2);
+  min-width: 0;
+}

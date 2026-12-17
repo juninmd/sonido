@@ -1,5 +1,6 @@
 /** Estado, foco e posicionamento do núcleo de menus (não exportado pelo index). */
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { onViewportChange } from "../../utils/viewport-listener";
 
 export type FocusOnOpen = "first" | "last" | "none";
 export type Mode = "below-start" | "below-end" | "below-center" | "side" | "point";
@@ -178,27 +179,31 @@ function place(a: Anchor, w: number, h: number, mode: Mode) {
   };
 }
 
-/** Posiciona a camada fixa em relação à âncora; recalcula em scroll e resize. */
+/**
+ * Posiciona a camada fixa em relação à âncora; recalcula em scroll e resize.
+ * Assina a janela uma vez por abertura e junta rajadas de scroll em uma medição por quadro,
+ * para não forçar layout a cada evento nem refazer as assinaturas a cada render.
+ */
 export function useFloating(ref: Box<HTMLElement | null>, source: () => Anchor | null, mode: Mode, enabled = true) {
   const [pos, setPos] = useState({ top: 0, left: 0 });
+  const latest = useRef({ source, mode });
+  latest.current = { source, mode };
+  const update = useCallback(() => {
+    const el = ref.current;
+    const a = latest.current.source();
+    if (!el || !a) return;
+    const r = el.getBoundingClientRect();
+    const p = place(a, r.width, r.height, latest.current.mode);
+    setPos((prev) => (prev.top === p.top && prev.left === p.left ? prev : p));
+  }, [ref]);
+  // Conteúdo ou âncora mudaram com o render: reposiciona antes da pintura.
   useLayoutEffect(() => {
-    if (!enabled) return;
-    const update = () => {
-      const el = ref.current;
-      const a = source();
-      if (!el || !a) return;
-      const r = el.getBoundingClientRect();
-      const p = place(a, r.width, r.height, mode);
-      setPos((prev) => (prev.top === p.top && prev.left === p.left ? prev : p));
-    };
-    update();
-    window.addEventListener("resize", update);
-    window.addEventListener("scroll", update, true);
-    return () => {
-      window.removeEventListener("resize", update);
-      window.removeEventListener("scroll", update, true);
-    };
+    if (enabled) update();
   });
+  useEffect(() => {
+    if (!enabled) return;
+    return onViewportChange(update);
+  }, [enabled, update]);
   return pos;
 }
 
