@@ -10,7 +10,7 @@ Tudo abaixo roda no CI a cada PR. Nada é desligado para o CI passar.
 | Tipos                      | TypeScript estrito                                                                                     | `npm run typecheck`   |
 | Auditoria do design system | Prefixo `sn-`, tokens nos 8 temas, exports, histórias, cor crua, botão sem `type`, animação sem guarda | `npm run audit:ds`    |
 | Testes                     | Vitest monta **todos** os exemplos da documentação, além dos testes de cada componente                 | `npm test`            |
-| Tamanho                    | Orçamento em gzip; importar só o `Button` custa 2 kB de JS                                             | `npm run size`        |
+| Tamanho                    | Orçamento em gzip; importar só o `Button` custa 6,9 kB de JS + 8,2 kB de CSS                           | `npm run size`        |
 | Acessibilidade             | axe em todos os exemplos nos 8 temas ([relatório](../a11y.md))                                         | `npm run a11y:report` |
 | Regressão visual           | Capturas de cada componente comparadas com Playwright                                                  | `npm run test:visual` |
 | Layout responsivo          | Toda história em 320, 390, 768, 1024 e 1280px: sem rolagem lateral, texto ≥ 13px, alvo ≥ 24px          | `npm run test:layout` |
