@@ -2,6 +2,12 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [3.22.2](https://github.com/juninmd/sonido/compare/v3.22.1...v3.22.2) (2026-12-18)
+
+### Bug Fixes
+
+* formatação segue o locale do provider ([#218](https://github.com/juninmd/sonido/issues/218)) ([9ad3128](https://github.com/juninmd/sonido/commit/9ad3128fe613bd4a1bbdfc9e0ce8f3f2b8b5356d))
+
 ## [3.22.1](https://github.com/juninmd/sonido/compare/v3.22.0...v3.22.1) (2026-12-18)
 
 ### Bug Fixes
