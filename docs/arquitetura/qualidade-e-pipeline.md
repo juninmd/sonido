@@ -20,7 +20,7 @@ Volta: [índice](README.md) · [visão geral](../SYSTEM_DESIGN.md)
 
 ## Storybook
 
-Storybook 10 (`.storybook/`), addons docs e a11y. Cada história tem editor ao vivo (`live.tsx`, react-live) e botão de copiar código. O build roda `build-registry` antes, que gera `public/llms.txt`, `llms-full.txt`, `ui-rules.md` e `r/*.json`.
+Storybook 11 (`.storybook/`), addons docs e a11y. Cada história tem editor ao vivo (`live.tsx`, react-live) e botão de copiar código. O build roda `build-registry` antes, que gera `public/llms.txt`, `llms-full.txt`, `ui-rules.md` e `r/*.json`.
 
 ## CI
 

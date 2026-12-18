@@ -73,7 +73,7 @@ Formulários, tabelas, gráficos SVG, mídia, dados e widgets brasileiros (Pix B
 </td><td width="50%">
 
 🌎 **Brasil e mundo**
-Textos internos pt/en/es via `SonidoProvider`, formatação `Intl` pt-BR, densidade `compact|comfortable|spacious` em runtime e Tailwind v4 opcional (`@theme inline`, `@utility`, `@custom-variant`).
+Textos internos pt/en/es via `SonidoProvider`, formatação `Intl` no locale do provider (pt-BR por padrão), densidade `compact|comfortable|spacious` em runtime e Tailwind v4 opcional (`@theme inline`, `@utility`, `@custom-variant`).
 
 </td></tr>
 </table>
