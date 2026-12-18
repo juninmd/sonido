@@ -17,7 +17,7 @@ Tudo abaixo roda no CI a cada PR. Nada é desligado para o CI passar.
 | App de ponta a ponta       | Empacota a lib, cria um app com `sonido create` e testa as rotas em 12 larguras e 7 aparelhos          | `npm run test:app`    |
 | Commits                    | Conventional Commits validados pelo commitlint                                                         | hook `commit-msg`     |
 
-## Acessibilidade (WCAG 2.1 AA)
+## Acessibilidade (WCAG 2.2 AA)
 
 - Contraste verificado com axe nos 8 temas, incluindo os temas gerados por `createTheme`.
 - Navegação completa por teclado, foco visível e devolvido ao gatilho ao fechar camadas.

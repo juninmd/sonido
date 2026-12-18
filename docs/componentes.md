@@ -2,9 +2,9 @@
 
 [← Documentação](README.md)
 
-134 componentes em 13 grupos, os mesmos da barra lateral da [documentação ao vivo](https://juninmd.github.io/sonido/). Cada nome leva à página do componente, com editor ao vivo, props e o botão **Copiar código**.
+Seleção de 136 componentes em 13 grupos, com links para a [documentação ao vivo](https://juninmd.github.io/sonido/). Cada nome leva à página do componente, com editor ao vivo, props e o botão **Copiar código**.
 
-Este catálogo sai do `registry.json`, gerado dos tipos e dos exemplos da documentação: é o mesmo que o [servidor MCP](guia/ia.md) entrega aos agentes.
+O catálogo completo e sempre atualizado (363 componentes em 14 grupos, incluindo IA) sai do `registry.json`, gerado dos tipos e dos exemplos da documentação: é o mesmo que o [servidor MCP](guia/ia.md) entrega aos agentes.
 
 ```bash
 npx @juninmd/sonido list   # a lista também está na CLI

@@ -73,7 +73,7 @@ Forms, tables, SVG charts, media, data displays, and Brazilian widgets (Pix BR C
 </td><td width="50%">
 
 🌎 **Brazil and beyond**
-Built-in pt/en/es UI strings via `SonidoProvider`, `Intl` pt-BR formatting, runtime `compact|comfortable|spacious` density, and optional Tailwind v4 (`@theme inline`, `@utility`, `@custom-variant`).
+Built-in pt/en/es UI strings via `SonidoProvider`, `Intl` formatting in the provider locale (pt-BR by default), runtime `compact|comfortable|spacious` density, and optional Tailwind v4 (`@theme inline`, `@utility`, `@custom-variant`).
 
 </td></tr>
 </table>

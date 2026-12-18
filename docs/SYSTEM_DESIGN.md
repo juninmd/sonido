@@ -42,7 +42,7 @@ flowchart LR
 | `src/components`                               | Um componente por pasta (tsx + css + index)                       | [componentes](arquitetura/componentes-temas-tokens.md) |
 | `src/tokens`, `src/base.css`, `src/motion.css` | Tokens dos temas, reset, movimento (`sn-m-*`)                     | idem                                                   |
 | `src/utils`                                    | `cx`, `Slot`, `createTheme`, formatadores pt-BR, hooks            | idem                                                   |
-| `blocks/`                                      | 9 telas prontas, copiadas pela CLI                                | [IA](arquitetura/superficie-para-ia.md)                |
+| `blocks/`                                      | 10 telas prontas, copiadas pela CLI                               | [IA](arquitetura/superficie-para-ia.md)                |
 | `cli/`, `mcp/`                                 | `create/init/add/list/theme/tokens/lint/rules/mcp` e servidor MCP | idem                                                   |
 | `scripts/`                                     | Build auxiliar e auditoria                                        | [build](arquitetura/build-e-pacote.md)                 |
 | `visual/`, `e2e/`                              | Regressão visual, layout e e2e                                    | [qualidade](arquitetura/qualidade-e-pipeline.md)       |
