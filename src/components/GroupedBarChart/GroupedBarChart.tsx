@@ -6,6 +6,7 @@ import type { ChartSeries } from "../AreaChart";
 import { niceMax } from "../AreaChart/chartUtils";
 import { DataState } from "../DataState/DataState";
 import { Legend } from "../Legend";
+import { useSonido } from "../SonidoProvider";
 import "./GroupedBarChart.css";
 
 export interface GroupedBarChartProps {
@@ -37,12 +38,14 @@ function GroupedBarChartBody({
   label,
   labels,
   series,
-  format = (n) => n.toLocaleString(),
+  format: formatProp,
   height = 260,
   ticks = 4,
   legend = true,
   className,
 }: Omit<GroupedBarChartProps, "loading" | "error" | "onRetry" | "emptyTitle">) {
+  const { locale } = useSonido();
+  const format = formatProp ?? ((n: number) => n.toLocaleString(locale));
   const [ref, { width: w }] = useSize<HTMLDivElement>();
   const W = Math.max(240, w);
   const iw = W - PAD.l - PAD.r;

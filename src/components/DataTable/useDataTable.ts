@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useSonido } from "../SonidoProvider";
 import type { Column, DataTableSort } from "./DataTable";
 
 export interface UseDataTableOptions<T> {
@@ -29,6 +30,7 @@ export function useDataTable<T>({
   pageSize: initialSize = 10,
   initialSort = null,
 }: UseDataTableOptions<T>) {
+  const { locale } = useSonido();
   const [query, setQueryState] = useState("");
   const [filters, setFilters] = useState<Record<string, (row: T) => boolean>>({});
   const [sort, setSortState] = useState<DataTableSort | null>(initialSort);
@@ -62,10 +64,10 @@ export function useDataTable<T>({
     return [...filtered].sort((a, b) => {
       const x = get(a);
       const y = get(b);
-      if (typeof x === "string" && typeof y === "string") return x.localeCompare(y, "pt-BR", { numeric: true }) * m;
+      if (typeof x === "string" && typeof y === "string") return x.localeCompare(y, locale, { numeric: true }) * m;
       return (x < y ? -1 : x > y ? 1 : 0) * m;
     });
-  }, [filtered, columns, sort]);
+  }, [filtered, columns, sort, locale]);
 
   const size = Number.isFinite(pageSize) && pageSize >= 1 ? Math.floor(pageSize) : 10;
   const pages = Math.max(1, Math.ceil(sorted.length / size));
