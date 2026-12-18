@@ -2,6 +2,12 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [3.22.1](https://github.com/juninmd/sonido/compare/v3.22.0...v3.22.1) (2026-12-18)
+
+### Bug Fixes
+
+* ThinkingLoader elapsed, formatAge epoch 0 and lint 4/8-digit CSS hex ([#215](https://github.com/juninmd/sonido/issues/215)) ([7bfb9dc](https://github.com/juninmd/sonido/commit/7bfb9dce6699a60fff88b344c1a7a04708e6ebf2))
+
 # [3.22.0](https://github.com/juninmd/sonido/compare/v3.21.1...v3.22.0) (2026-12-17)
 
 ### Features
