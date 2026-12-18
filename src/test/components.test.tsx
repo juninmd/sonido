@@ -1325,7 +1325,11 @@ describe("ThinkingLoader", () => {
       });
       expect(screen.getByText("Buscando")).toBeInTheDocument();
       rerender(<ThinkingLoader phases={["Pensando", "Buscando"]} interval={1000} done />);
-      expect(screen.getByText(/Pensou por/)).toBeInTheDocument();
+      expect(screen.getByText("Pensou por 1s")).toBeInTheDocument();
+      rerender(
+        <ThinkingLoader phases={["Pensando", "Buscando"]} interval={1000} done doneLabel={(s) => `Levou ${s}s`} />,
+      );
+      expect(screen.getByText("Levou 1s")).toBeInTheDocument();
     } finally {
       vi.useRealTimers();
     }
