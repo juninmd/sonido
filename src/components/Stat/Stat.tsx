@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { CountUp } from "../CountUp";
+import { useSonido } from "../SonidoProvider";
 import { Sparkline } from "../Sparkline";
 import "./Stat.css";
 
@@ -19,6 +20,7 @@ export interface StatProps extends Omit<HTMLAttributes<HTMLElement>, "className"
 
 /** Cartão de KPI: número animado, variação colorida e sparkline. */
 export function Stat({ label, value, format, delta, deltaLabel, trend, icon, className, ...rest }: StatProps) {
+  const { locale } = useSonido();
   const up = (delta ?? 0) > 0;
   const neutral = delta === 0;
   return (
@@ -43,7 +45,7 @@ export function Stat({ label, value, format, delta, deltaLabel, trend, icon, cla
                 <span aria-hidden>{up ? "▲" : "▼"}</span>{" "}
               </>
             )}
-            {Math.abs(delta).toLocaleString("pt-BR")}%
+            {Math.abs(delta).toLocaleString(locale)}%
             {!neutral && <span className="sn-visually-hidden">{up ? " de alta" : " de queda"}</span>}
           </span>
         )}

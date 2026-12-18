@@ -5,6 +5,7 @@ import { seriesTone, type Tone, toneVar } from "../../utils/tone";
 import { useSize } from "../../utils/useSize";
 import { DataState } from "../DataState/DataState";
 import { Legend } from "../Legend";
+import { useSonido } from "../SonidoProvider";
 import { niceMax, smoothPath } from "./chartUtils";
 import "./AreaChart.css";
 
@@ -51,13 +52,15 @@ function AreaChartBody({
   label,
   labels,
   series,
-  format = (n) => n.toLocaleString(),
+  format: formatProp,
   height = 260,
   variant = "area",
   ticks = 4,
   legend = true,
   className,
 }: Omit<AreaChartProps, "loading" | "error" | "onRetry" | "emptyTitle">) {
+  const { locale } = useSonido();
+  const format = formatProp ?? ((n: number) => n.toLocaleString(locale));
   const [ref, { width: w }] = useSize<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   const gid = useId().replace(/:/g, "");

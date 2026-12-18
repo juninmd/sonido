@@ -59,7 +59,7 @@ export function Treemap({
   emptyTitle,
   className,
 }: TreemapProps) {
-  const { messages: msg } = useSonido();
+  const { locale, messages: msg } = useSonido();
   const root = useMemo(() => sizeTree(data), [data]);
   const [path, setPath] = useState<string>(root.path);
   const [focus, setFocus] = useState(0);
@@ -162,7 +162,7 @@ export function Treemap({
           {rects.map((r, i) => {
             const n = r.item;
             const pct = current.value ? (n.value / current.value) * 100 : 0;
-            const pctText = pct.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+            const pctText = pct.toLocaleString(locale, { maximumFractionDigits: 1 });
             const roomy = r.w > 64 && r.h > 36;
             return (
               <button
