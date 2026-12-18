@@ -20,7 +20,7 @@
 <td align="center" width="25%"><b><font size="5">363</font></b><br /><sub>componentes no registry</sub></td>
 <td align="center" width="25%"><b><font size="5">8</font></b><br /><sub>temas completos</sub></td>
 <td align="center" width="25%"><b><font size="5">0</font></b><br /><sub>dependências de runtime</sub></td>
-<td align="center" width="25%"><b><font size="5">6,5 kB</font></b><br /><sub>gzip só o Button (JS)</sub></td>
+<td align="center" width="25%"><b><font size="5">6,9 kB</font></b><br /><sub>gzip só o Button (JS)</sub></td>
 </tr>
 </table>
 
@@ -32,7 +32,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![MIT](https://img.shields.io/badge/license-MIT-f5b73d?style=flat-square)](LICENSE)
 
-<sub><b>Português</b> · <a href="README.en.md">English</a> · React 19 · pt-BR / en / es · RTL · 1215 testes em CI</sub>
+<sub><b>Português</b> · <a href="README.en.md">English</a> · React 19 · pt-BR / en / es · RTL · 1522 testes em CI</sub>
 
 </div>
 
@@ -57,7 +57,7 @@
 <tr><td width="50%">
 
 ♿ **WCAG 2.2 AA verificado por construção**
-Axe nos 8 temas com **0 violações** ([relatório](docs/a11y.md)), alvos de 40–44px, foco visível, `forced-colors`, movimento reduzido, RTL por propriedades lógicas e 1215 testes incluindo teclado nos padrões APG.
+Axe nos 8 temas com **0 violações** ([relatório](docs/a11y.md)), alvos de 40–44px, foco visível, `forced-colors`, movimento reduzido, RTL por propriedades lógicas e 1522 testes incluindo teclado nos padrões APG.
 
 </td><td width="50%">
 
@@ -68,7 +68,7 @@ Servidor MCP (`sonido-mcp`), `registry.json`, `llms.txt` e `sonido lint` com as 
 <tr><td width="50%">
 
 📦 **240+ componentes, bundle com orçamento**
-Formulários, tabelas, gráficos SVG, mídia, dados e widgets brasileiros (Pix BR Code, CPF, CNPJ, BRL). O tamanho é travado em CI: 65,5 kB gzip de CSS total, 8,3 kB só para o Button — e **zero dependências** além do React.
+Formulários, tabelas, gráficos SVG, mídia, dados e widgets brasileiros (Pix BR Code, CPF, CNPJ, BRL). O tamanho é travado em CI: 68,6 kB gzip de CSS total, 8,2 kB só para o Button — e **zero dependências** além do React.
 
 </td><td width="50%">
 

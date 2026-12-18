@@ -17,10 +17,10 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><b><font size="5">351</font></b><br /><sub>registry components</sub></td>
+<td align="center" width="25%"><b><font size="5">363</font></b><br /><sub>registry components</sub></td>
 <td align="center" width="25%"><b><font size="5">8</font></b><br /><sub>complete themes</sub></td>
 <td align="center" width="25%"><b><font size="5">0</font></b><br /><sub>runtime dependencies</sub></td>
-<td align="center" width="25%"><b><font size="5">6.5 kB</font></b><br /><sub>gzip, Button alone (JS)</sub></td>
+<td align="center" width="25%"><b><font size="5">6.9 kB</font></b><br /><sub>gzip, Button alone (JS)</sub></td>
 </tr>
 </table>
 
@@ -32,7 +32,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![MIT](https://img.shields.io/badge/license-MIT-f5b73d?style=flat-square)](LICENSE)
 
-<sub><a href="README.md">Português</a> · <b>English</b> · React 19 · pt-BR / en / es · RTL · 1215 tests in CI</sub>
+<sub><a href="README.md">Português</a> · <b>English</b> · React 19 · pt-BR / en / es · RTL · 1522 tests in CI</sub>
 
 </div>
 
@@ -51,13 +51,13 @@
 </td><td width="50%">
 
 🧱 **Ready-made screens to copy**
-10 full blocks (`Dashboard`, `CheckoutPix`, `Pricing`, `Login`, `AppShell`, …) and 255 shadcn-format items via the CLI. Responsive from 320px to 1280px, covered by CI layout tests.
+10 full blocks (`Dashboard`, `CheckoutPix`, `Pricing`, `Login`, `AppShell`, …) and 267 shadcn-format items via the CLI. Responsive from 320px to 1280px, covered by CI layout tests.
 
 </td></tr>
 <tr><td width="50%">
 
 ♿ **WCAG 2.2 AA verified by construction**
-Axe across all 8 themes with **zero violations** ([report](docs/a11y.md)), 40–44px targets, visible focus, `forced-colors`, reduced motion, RTL via logical properties, and 1215 tests including APG-pattern keyboard behavior.
+Axe across all 8 themes with **zero violations** ([report](docs/a11y.md)), 40–44px targets, visible focus, `forced-colors`, reduced motion, RTL via logical properties, and 1522 tests including APG-pattern keyboard behavior.
 
 </td><td width="50%">
 
@@ -68,7 +68,7 @@ MCP server (`sonido-mcp`), `registry.json`, `llms.txt`, and `sonido lint` embedd
 <tr><td width="50%">
 
 📦 **240+ components, size-budgeted bundle**
-Forms, tables, SVG charts, media, data displays, and Brazilian widgets (Pix BR Code, CPF, CNPJ, BRL). Size is locked in CI: 65.5 kB gzip of total CSS, 8.3 kB for Button alone — and **zero dependencies** beyond React.
+Forms, tables, SVG charts, media, data displays, and Brazilian widgets (Pix BR Code, CPF, CNPJ, BRL). Size is locked in CI: 68.6 kB gzip of total CSS, 8.2 kB for Button alone — and **zero dependencies** beyond React.
 
 </td><td width="50%">
 
@@ -169,16 +169,16 @@ const css = themeToCss(createTheme({ accent: "#0ea5e9", mode: "light" }), ':root
 
 Each theme is a complete identity — surfaces, blur, shadows, and its own button palette (shared radii) (`--sn-color-btn-*`), all in oklch:
 
-| Theme              | `data-theme`  | Vibe                                   |
-| ------------------ | ------------- | -------------------------------------- |
-| Indigo _(default)_ | `dark`        | Neutral dark, restrained indigo accent |
-| Daybreak           | `light`       | Crisp light porcelain                  |
-| Hueco Mundo        | `hueco-mundo` | Architectural noir, sharp corners      |
-| Canto              | `canto`       | Green-tinted dark widget               |
-| Clear Side         | `canto-claro` | The luminous Canto                     |
-| Dracula            | `dracula`     | Code-editor purple                     |
-| Glass              | `glass`       | Frosted translucent glass              |
-| Aurora             | `aurora`      | Living gradients over dark             |
+| Theme                | `data-theme`  | Vibe                              |
+| -------------------- | ------------- | --------------------------------- |
+| Graphite _(default)_ | `dark`        | Neutral charcoal, ink action      |
+| Daybreak             | `light`       | Crisp light porcelain             |
+| Hueco Mundo          | `hueco-mundo` | Architectural noir, sharp corners |
+| Canto                | `canto`       | Green-tinted dark widget          |
+| Clear Side           | `canto-claro` | The luminous Canto                |
+| Dracula              | `dracula`     | Code-editor purple                |
+| Glass                | `glass`       | Frosted translucent glass         |
+| Aurora               | `aurora`      | Living gradients over dark        |
 
 And `data-theme="auto"` follows the system `prefers-color-scheme` in pure CSS — no JS, no flash.
 
@@ -197,7 +197,7 @@ npx @juninmd/sonido lint src blocks
 claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp
 ```
 
-The `registry.json` (351 components, 97 utilities, 10 blocks, 8 themes, tokens) is the single source for the CLI, the MCP server, and `llms.txt` — generated from the TypeScript types and real stories. Details in [Sonido for AI](docs/guia/ia.md).
+The `registry.json` (363 components, 99 utilities, 10 blocks, 8 themes, tokens) is the single source for the CLI, the MCP server, and `llms.txt` — generated from the TypeScript types and real stories. Details in [Sonido for AI](docs/guia/ia.md).
 
 ---
 
