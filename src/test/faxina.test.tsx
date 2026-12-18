@@ -38,6 +38,8 @@ describe("formatadores", () => {
     expect(formatAge(now - 3 * 86400000, now)).toBe("há 3 dias");
     expect(formatAge(now - 30000, now)).toBe("agora");
     expect(formatAge(null)).toBe("—");
+    expect(formatAge(0, 86400000)).toBe("há 1 dia");
+    expect(formatAge(new Date("invalid"), now)).toBe("—");
     expect(formatElapsed(65)).toBe("1:05");
     expect(formatElapsed(3725)).toBe("1:02:05");
     expect(baseName("C:\\Users\\ana\\a.iso")).toBe("a.iso");

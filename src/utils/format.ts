@@ -45,7 +45,7 @@ const AGE: [number, string, string][] = [
 export function formatAge(date: Date | number | null | undefined, now: number = Date.now()): string {
   if (date == null) return "—";
   const ms = typeof date === "number" ? date : date.getTime();
-  if (!ms) return "—";
+  if (!Number.isFinite(ms)) return "—";
   const secs = Math.max(0, (now - ms) / 1000);
   for (const [unit, one, many] of AGE) {
     const v = Math.floor(secs / unit);

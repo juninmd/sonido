@@ -40,20 +40,20 @@ export function ThinkingLoader({
   const phases = phasesProp ?? messages.thinkingPhases;
   const [idx, setIdx] = useState(0);
   const startedAt = useRef<number | null>(null);
-  const doneAt = useRef<number | null>(null);
+  const [doneAt, setDoneAt] = useState<number | null>(null);
   const wasDone = useRef(done);
 
   useEffect(() => {
     if (done) {
       if (!wasDone.current) {
-        doneAt.current = Date.now();
         wasDone.current = true;
+        setDoneAt(Date.now());
       }
       return;
     }
     if (wasDone.current) {
       wasDone.current = false;
-      doneAt.current = null;
+      setDoneAt(null);
       startedAt.current = Date.now();
       setIdx(0);
       return;
@@ -71,9 +71,9 @@ export function ThinkingLoader({
 
   const currentIdx = Math.min(Math.max(0, phaseProp ?? idx), Math.max(0, phases.length - 1));
   const seconds =
-    doneAt.current !== null && startedAt.current !== null
+    doneAt !== null && startedAt.current !== null
       ? new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(
-          Math.max(0, doneAt.current - startedAt.current) / 1000,
+          Math.max(0, doneAt - startedAt.current) / 1000,
         )
       : new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(0);
   const label = done

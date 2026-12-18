@@ -124,10 +124,10 @@ const RULES = [
     test: (src, isCss) => {
       const text = src.replace(/var\([^)]*\)/g, (s) => " ".repeat(s.length));
       const hits = [...text.matchAll(/#[0-9a-fA-F]{3,8}\b(?![\w-])/g)];
-      // CSS: todo hex é cor (o filtro antigo só poupa tokens numéricos tipo #123 de 3 dígitos).
+      // CSS: todo hex válido é cor; só ignora sequências numéricas de comprimento inválido (ex.: #12345).
       // JSX/TS: só conta dentro de valor de cor (style, prop de cor, string inteira de cor); texto como "Pedido #123" não.
       const kept = isCss
-        ? hits.filter((m) => !/^#\d+$/.test(m[0]) || m[0].length === 4 || m[0].length === 7)
+        ? hits.filter((m) => !/^#\d+$/.test(m[0]) || /^#(?:\d{3}|\d{4}|\d{6}|\d{8})$/.test(m[0]))
         : hits.filter((m) => isColorContext(text, m.index, m[0]));
       return kept.map((m) => ({
         index: m.index,

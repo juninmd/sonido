@@ -30,5 +30,7 @@ describe("lint: cor crua só em contexto de cor", () => {
 
   it("CSS continua com a regra antiga (qualquer hex de cor)", () => {
     expect(lintSource(".a { color: #123; }", "a.css").map((f: { rule: string }) => f.rule)).toEqual(["raw-color"]);
+    expect(lintSource(".a { color: #1234; }", "a.css").map((f: { rule: string }) => f.rule)).toEqual(["raw-color"]);
+    expect(lintSource(".a { color: #12345678; }", "a.css").map((f: { rule: string }) => f.rule)).toEqual(["raw-color"]);
   });
 });
