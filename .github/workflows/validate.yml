@@ -1,14 +1,11 @@
 name: Validate
 
 on:
-  pull_request:
-  push:
-    branches: [main]
-  # Disparado pelo visual-update.yml (ver ci.yml).
+  # Validação extra sob demanda; o CI já valida pull requests e o Publish valida antes de publicar.
   workflow_dispatch:
 
 concurrency:
-  group: validate-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -16,6 +13,15 @@ permissions:
 
 jobs:
   check:
-    uses: juninmd/base-actions/.github/workflows/reusable-validate.yml@main
-    with:
-      strict-install: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - run: npm run check

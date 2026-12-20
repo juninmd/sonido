@@ -2,19 +2,26 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches-ignore: [main]
-  # Disparado pelo visual-update.yml depois do commit do bot: runs criados pelo GITHUB_TOKEN em
-  # pull_request ficam esperando aprovação manual, mas workflow_dispatch roda direto.
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
+  # Validação completa (build, tamanho, visual e app gerado): semanal e sob demanda.
+  schedule:
+    - cron: "0 4 * * 1"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,25 +30,25 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm ci --prefer-offline --no-audit --no-fund
       - name: Commits semânticos
         if: github.event_name == 'pull_request'
         run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run audit:ds
-      - run: npm test
-      - run: npm run build
+      - run: npm run check
+      - name: Build do pacote
+        if: github.event_name != 'pull_request'
+        run: npm run build
       - name: Orçamento de tamanho (gzip)
+        if: github.event_name != 'pull_request'
         run: npm run size
-      - run: npm run build:docs
-      - run: npm run build:site
 
   visual:
     # Regressão visual dos componentes (Playwright). Roda na imagem oficial do Playwright para que a
     # renderização seja a mesma das imagens de referência, geradas pelo workflow visual-update.yml.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     needs: check
+    timeout-minutes: 25
     container: mcr.microsoft.com/playwright:v1.66.0-noble
     steps:
       - uses: actions/checkout@v4
@@ -49,7 +56,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm ci --prefer-offline --no-audit --no-fund
       - run: npm run build:docs
       - run: npm run test:visual -- --trace off
         env:
@@ -63,8 +70,10 @@ jobs:
   app:
     # App do zero: empacota o Sonido, roda `sonido create`, instala, confere tipos, build e lint de UI, e testa
     # o app em 12 larguras (320px a 1920px), em 7 aparelhos (celular e tablet, em pé e deitado) e redimensionando.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     needs: check
+    timeout-minutes: 20
     container: mcr.microsoft.com/playwright:v1.66.0-noble
     steps:
       - uses: actions/checkout@v4
@@ -72,7 +81,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm ci --prefer-offline --no-audit --no-fund
       - run: npm run test:app -- --trace off
         env:
           HOME: /root

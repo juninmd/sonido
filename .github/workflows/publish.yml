@@ -1,8 +1,8 @@
 name: Publish
 
 on:
-  push:
-    branches: [main, next]
+  # Release manual (semantic-release) em vez de rodar a cada push em main/next.
+  workflow_dispatch:
 
 permissions:
   contents: write # tag, release e CHANGELOG
@@ -17,6 +17,7 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,11 +30,8 @@ jobs:
           registry-url: https://registry.npmjs.org
       - name: npm com suporte a trusted publishing (OIDC)
         run: npm install -g npm@latest
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run audit:ds
-      - run: npm test
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - run: npm run check
       - run: npm run build
       - name: Publicar no npm (semantic-release)
         run: npx semantic-release
