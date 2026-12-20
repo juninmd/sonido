@@ -1,19 +1,23 @@
 name: Visual (atualizar referências)
 
 # Regenera visual/__screenshots__ no mesmo ambiente do CI (imagem oficial do Playwright) e faz
-# commit na própria branch. Dispare com um commit cuja mensagem contenha [visual:update].
+# commit na própria branch. Roda apenas sob demanda (workflow_dispatch) para não gastar minutos
+# em cada push.
 on:
-  push:
-    branches-ignore: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
   actions: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   update:
-    if: contains(github.event.head_commit.message, '[visual:update]')
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     container: mcr.microsoft.com/playwright:v1.66.0-noble
     steps:
       # Sem credenciais persistidas: npm ci e os testes não enxergam o token de escrita (#203).
@@ -24,7 +28,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm ci --prefer-offline --no-audit --no-fund
       - run: npm run build:docs
       - run: npm run test:visual -- --trace off --update-snapshots=all
         env:
