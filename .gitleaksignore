@@ -1,0 +1,8 @@
+# Falsos positivos em artefatos de build antigos removidos do repositorio.
+4923e60d50b4d4f192406bd77817ff18b2f69dc8:visual-20261216/depois/assets/iframe-eepMFH7J.js:generic-api-key:1041
+f6303f9596815f54bd834520e6ff2d5edbc0561d:visual-20261216/depois/assets/iframe-BOvOOjbQ.js:generic-api-key:1041
+e27672c0b546a2b163e38ca0a36cd4727c2af8ae:deps-20261216/depois/storybook/sb-manager/sb-manager-chunks/globals-runtime-ChBIqY90.js:juninmd-internal-hostname:4188
+e27672c0b546a2b163e38ca0a36cd4727c2af8ae:deps-20261216/antes/storybook/assets/iframe-Da__G4Hl.js:generic-api-key:1041
+f6303f9596815f54bd834520e6ff2d5edbc0561d:visual-20261216/depois/sb-manager/globals-runtime.js:juninmd-internal-hostname:42428
+e27672c0b546a2b163e38ca0a36cd4727c2af8ae:deps-20261216/antes/storybook/sb-manager/globals-runtime.js:juninmd-internal-hostname:42428
+e27672c0b546a2b163e38ca0a36cd4727c2af8ae:deps-20261216/depois/storybook/assets/iframe-1GLSowdk.js:generic-api-key:1029
