@@ -171,7 +171,7 @@ export function WheelPicker({
       role="group"
       aria-label={label}
       className={cx("sn-wheelpicker", className)}
-      style={{ "--sn-wheelpicker-rows": rows, "--sn-wheelpicker-row": `${ROW}px` } as CSSProperties}
+      style={{ ...rest.style, "--sn-wheelpicker-rows": rows, "--sn-wheelpicker-row": `${ROW}px` } as CSSProperties}
     >
       {columns.map((c, i) => (
         <Fragment key={c.label}>

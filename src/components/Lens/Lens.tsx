@@ -125,6 +125,7 @@ export function Lens({ children, zoom = 2, radius = 64, initial, label, classNam
       className={cx("sn-lens", className)}
       style={
         {
+          ...rest.style,
           "--sn-lens-x": `${x}px`,
           "--sn-lens-y": `${y}px`,
           "--sn-lens-r": `${radius}px`,

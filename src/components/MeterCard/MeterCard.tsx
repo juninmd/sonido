@@ -59,7 +59,7 @@ export function MeterCard({
       type="button"
       className={cx("sn-meter", className)}
       data-status={status}
-      style={{ "--i": index } as CSSProperties}
+      style={{ ...rest.style, "--i": index } as CSSProperties}
       onClick={onClick}
     >
       <span className="sn-meter__head">

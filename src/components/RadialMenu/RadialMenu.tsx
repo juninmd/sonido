@@ -65,7 +65,7 @@ export function RadialMenu({
       data-slot="radial-menu"
       {...rest}
       className={cx("sn-radial", className)}
-      style={{ "--sn-rad-size": `${size}px` } as CSSProperties}
+      style={{ ...rest.style, "--sn-rad-size": `${size}px` } as CSSProperties}
       data-open={open || undefined}
     >
       {open && <div className="sn-radial__scrim" onPointerDown={onClose} />}

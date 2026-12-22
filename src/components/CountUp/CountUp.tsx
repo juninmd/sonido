@@ -44,7 +44,12 @@ export function CountUp({ value, duration = 900, format, locale: localeProp, cla
 
   const fmt = format ?? ((n: number) => Math.round(n).toLocaleString(locale));
   return (
-    <span data-slot="count-up" {...rest} className={className} style={{ fontVariantNumeric: "tabular-nums" }}>
+    <span
+      data-slot="count-up"
+      {...rest}
+      className={className}
+      style={{ fontVariantNumeric: "tabular-nums", ...rest.style }}
+    >
       {fmt(shown)}
     </span>
   );

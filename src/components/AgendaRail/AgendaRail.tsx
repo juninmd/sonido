@@ -111,7 +111,7 @@ export function CountdownRing({ start, end, now, size = 40, ...rest }: Countdown
       className="sn-countdown"
       role="timer"
       aria-label={messages.minutesLeft(left)}
-      style={{ width: size, height: size }}
+      style={{ width: size, height: size, ...rest.style }}
     >
       <svg viewBox="0 0 36 36" aria-hidden>
         <circle cx="18" cy="18" r={r} className="sn-countdown__track" />

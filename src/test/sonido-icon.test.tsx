@@ -28,4 +28,16 @@ describe("SonidoIcon", () => {
       unmount();
     }
   });
+
+  it("todo comando de linha tem o par de coordenadas (o relógio saía sem os ponteiros)", () => {
+    for (const name of sonidoIconNames) {
+      const { container, unmount } = render(<SonidoIcon name={name} />);
+      const d = container.querySelector("path")?.getAttribute("d") ?? "";
+      for (const [segment, args] of d.matchAll(/[MmLl]([^A-Za-z]*)/g)) {
+        const numbers = args.match(/-?\d*\.?\d+/g) ?? [];
+        expect(numbers.length > 0 && numbers.length % 2 === 0, `${name}: ${segment}`).toBe(true);
+      }
+      unmount();
+    }
+  });
 });

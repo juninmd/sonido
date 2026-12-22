@@ -131,7 +131,7 @@ export function BlackHole({
   }, [animate]);
 
   return (
-    <div data-slot="black-hole" {...rest} className={cx("sn-blackhole", className)} style={{ height }}>
+    <div data-slot="black-hole" {...rest} className={cx("sn-blackhole", className)} style={{ height, ...rest.style }}>
       <canvas ref={ref} />
       <div className="sn-blackhole__readout">
         <span>{freed === null ? "Apagando…" : label}</span>

@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { render } from "@testing-library/react";
 import type { ReactElement } from "react";
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { Badge, Card, EmptyState, Kbd, Pagination, ProgressBar, Skeleton, Spinner, Stat } from "../index";
 
@@ -35,6 +36,31 @@ describe("contrato data-slot", () => {
         for (const m of src.matchAll(/data-slot="([^"]+)"/g)) expect(m[1]).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
       }
     }
+  });
+});
+
+describe("style de quem usa", () => {
+  // `{...rest}` seguido de `style={{ ... }}` sem `rest.style` descarta calado o style do app.
+  it("nenhum componente descarta o style recebido em rest", () => {
+    const lost: string[] = [];
+    const visit = (node: ts.Node, file: string, src: ts.SourceFile): void => {
+      if (ts.isJsxAttributes(node)) {
+        const spread = node.properties.findIndex(
+          (p) => ts.isJsxSpreadAttribute(p) && /^rest$/.test(p.expression.getText(src)),
+        );
+        const style = node.properties.findIndex((p) => p.name?.getText(src) === "style");
+        if (spread >= 0 && style > spread && !/\bstyle/.test(node.properties[style].getText(src).slice("style".length)))
+          lost.push(`${file}:${src.getLineAndCharacterOfPosition(node.getStart(src)).line + 1}`);
+      }
+      ts.forEachChild(node, (child) => visit(child, file, src));
+    };
+    for (const dir of readdirSync(COMP))
+      for (const f of readdirSync(join(COMP, dir)).filter((x) => x.endsWith(".tsx"))) {
+        const text = readFileSync(join(COMP, dir, f), "utf8");
+        const src = ts.createSourceFile(f, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+        visit(src, `${dir}/${f}`, src);
+      }
+    expect(lost).toEqual([]);
   });
 });
 

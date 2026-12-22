@@ -18,7 +18,7 @@ export function Bento({ cols = "auto", minItem = 260, children, className, ...re
       {...rest}
       className={cx("sn-bento", className)}
       data-cols={cols}
-      style={{ "--sn-bento-min": `${minItem}px` } as CSSProperties}
+      style={{ ...rest.style, "--sn-bento-min": `${minItem}px` } as CSSProperties}
     >
       {children}
     </div>

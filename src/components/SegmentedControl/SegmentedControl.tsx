@@ -133,7 +133,7 @@ export function SegmentedControl<V extends string>({
         offset !== 0 && "sn-segmented--dragging",
         className,
       )}
-      style={{ "--sn-seg-n": n, "--sn-seg-i": current, "--sn-seg-drag": `${offset}px` } as CSSProperties}
+      style={{ ...rest.style, "--sn-seg-n": n, "--sn-seg-i": current, "--sn-seg-drag": `${offset}px` } as CSSProperties}
       onKeyDown={(e) => {
         onKeyDown?.(e);
         onKey(e);

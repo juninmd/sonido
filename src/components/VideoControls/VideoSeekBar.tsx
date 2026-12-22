@@ -32,6 +32,7 @@ export function VideoSeekBar({ current, duration, buffered, marks, onSeek, ...re
       className="sn-video__track"
       style={
         {
+          ...rest.style,
           "--sn-video-pct": `${percent(current, duration)}%`,
           "--sn-video-buf": `${percent(buffered ?? 0, duration)}%`,
         } as CSSProperties

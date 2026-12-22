@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { cx } from "../../utils/cx";
 import { seriesTone, type Tone, toneVar } from "../../utils/tone";
 import { DataState } from "../DataState/DataState";
 import { Legend } from "../Legend";
@@ -47,8 +46,7 @@ function DonutChartBody({
   centerLabel,
   legend = true,
   format = (_v, share) => `${Math.round(share * 100)}%`,
-  className,
-}: Omit<DonutChartProps, "loading" | "error" | "onRetry" | "emptyTitle">) {
+}: Omit<DonutChartProps, "loading" | "error" | "onRetry" | "emptyTitle" | "className">) {
   const total = data.reduce((a, d) => a + Math.max(0, d.value), 0) || 1;
   const R = size / 2 - 2;
   const r = R * (1 - thickness);
@@ -68,7 +66,7 @@ function DonutChartBody({
     return { d, path, color: toneVar(seriesTone(i, d.tone)) };
   });
   return (
-    <figure className={cx("sn-donut", className)}>
+    <figure className="sn-donut">
       <div className="sn-donut__ring" style={{ width: size, height: size }}>
         <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} aria-hidden>
           {arcs.map(({ d, path, color }) => (

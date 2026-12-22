@@ -38,6 +38,7 @@ const code = `const V = {
 function Demo() {
   const [tab, setTab] = useState("Button");
   const [copied, setCopied] = useState("");
+  const { copy } = useCopy();
   return (
     <Stack gap="lg">
       <Tabs
@@ -73,10 +74,7 @@ function Demo() {
               <Button
                 size="xs"
                 variant="ghost"
-                onClick={() => {
-                  navigator.clipboard?.writeText(snippet);
-                  setCopied(label);
-                }}
+                onClick={() => copy(snippet, () => setCopied(label))}
               >
                 {copied === label ? "Copiado" : "Copiar"}
               </Button>
