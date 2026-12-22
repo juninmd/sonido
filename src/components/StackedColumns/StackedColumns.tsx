@@ -5,6 +5,7 @@ import { DataState } from "../DataState/DataState";
 import { Legend } from "../Legend";
 import { stackedLayout } from "./stackedLayout";
 import "./StackedColumns.css";
+import { useSonido } from "../SonidoProvider";
 
 export interface StackedSeries {
   label: string;
@@ -58,6 +59,7 @@ export function StackedColumns({
   emptyTitle,
   className,
 }: StackedColumnsProps) {
+  const { messages } = useSonido();
   const { ticks, max, columns, peak } = stackedLayout(data.map((d) => series.map((_, s) => d.values[s] ?? 0)));
   const tones = series.map((s, i) => seriesTone(i, s.tone));
   return (
@@ -113,7 +115,7 @@ export function StackedColumns({
           <caption>{label}</caption>
           <thead>
             <tr>
-              <th scope="col">Categoria</th>
+              <th scope="col">{messages.category}</th>
               {series.map((s, j) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: rótulos podem repetir; ordem fixa
                 <th key={`${j}-${s.label}`} scope="col">

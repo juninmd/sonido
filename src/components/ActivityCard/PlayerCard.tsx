@@ -72,11 +72,11 @@ export function PlayerCard({
       trailing={<Equalizer active={playing} color="var(--sn-activity-tone)" />}
     >
       <Slider
-        label="Posição"
+        label={msg.seek}
         value={pos}
         max={duration}
         onChange={setPos}
-        format={(n) => `${formatElapsed(n)} de ${formatElapsed(duration)}`}
+        format={(n) => `${formatElapsed(n)} / ${formatElapsed(duration)}`}
       />
       <div className="sn-activity__controls">
         <Button size="icon" variant="ghost" aria-label={msg.previous} onClick={onPrev}>

@@ -9,38 +9,39 @@ export interface Emoji {
   name: string;
 }
 
-const DEFAULT: Emoji[] = [
-  ["😀", "sorriso"],
-  ["😂", "rindo"],
-  ["😊", "feliz"],
-  ["😍", "apaixonado"],
-  ["🤔", "pensando"],
-  ["😢", "triste"],
-  ["😮", "surpreso"],
-  ["😎", "óculos escuros"],
-  ["👍", "joinha"],
-  ["👎", "negativo"],
-  ["👏", "palmas"],
-  ["🙏", "obrigado"],
-  ["💪", "força"],
-  ["❤️", "coração"],
-  ["🔥", "fogo"],
-  ["🎉", "festa"],
-  ["✅", "feito"],
-  ["❌", "erro"],
-  ["⚠️", "atenção"],
-  ["⭐", "estrela"],
-  ["🚀", "foguete"],
-  ["💡", "ideia"],
-  ["📌", "fixado"],
-  ["⏰", "relógio"],
-  ["💰", "dinheiro"],
-  ["📦", "pacote"],
-  ["🛒", "carrinho"],
-  ["☕", "café"],
-  ["🍕", "pizza"],
-  ["🎂", "bolo"],
-].map(([char, name]) => ({ char: char as string, name: name as string }));
+// Na ordem de `messages.emojiNames`.
+const DEFAULT = [
+  "😀",
+  "😂",
+  "😊",
+  "😍",
+  "🤔",
+  "😢",
+  "😮",
+  "😎",
+  "👍",
+  "👎",
+  "👏",
+  "🙏",
+  "💪",
+  "❤️",
+  "🔥",
+  "🎉",
+  "✅",
+  "❌",
+  "⚠️",
+  "⭐",
+  "🚀",
+  "💡",
+  "📌",
+  "⏰",
+  "💰",
+  "📦",
+  "🛒",
+  "☕",
+  "🍕",
+  "🎂",
+];
 
 export interface EmojiPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "onSelect"> {
   /** Nome do seletor, ex.: "Reagir". */
@@ -57,8 +58,9 @@ const plain = (s: string) =>
     .toLowerCase();
 
 /** Grade de emojis com busca por nome, sem acento nem biblioteca. */
-export function EmojiPicker({ label, onSelect, emojis = DEFAULT, className, ...rest }: EmojiPickerProps) {
+export function EmojiPicker({ label, onSelect, emojis: emojisProp, className, ...rest }: EmojiPickerProps) {
   const { messages } = useSonido();
+  const emojis = emojisProp ?? DEFAULT.map((char, i) => ({ char, name: messages.emojiNames[i] ?? char }));
   const [query, setQuery] = useState("");
   const found = emojis.filter((e) => plain(e.name).includes(plain(query.trim())));
   return (

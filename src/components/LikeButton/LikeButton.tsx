@@ -29,7 +29,7 @@ export function LikeButton({
   onClick,
   ...rest
 }: LikeButtonProps) {
-  const { messages } = useSonido();
+  const { locale, messages } = useSonido();
   const [inner, setInner] = useState(defaultLiked);
   const [bursts, setBursts] = useState(0);
   const liked = likedProp ?? inner;
@@ -62,7 +62,7 @@ export function LikeButton({
           </span>
         )}
       </span>
-      {total !== undefined && <span className="sn-like__count">{formatCount(total)}</span>}
+      {total !== undefined && <span className="sn-like__count">{formatCount(total, locale)}</span>}
     </button>
   );
 }

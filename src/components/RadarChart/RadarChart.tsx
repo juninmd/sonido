@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { seriesTone, type Tone, toneVar } from "../../utils/tone";
 import { DataState } from "../DataState/DataState";
+import { useSonido } from "../SonidoProvider";
 import "./RadarChart.css";
 
 export interface RadarDatum {
@@ -55,6 +56,7 @@ function RadarChartBody({
   showValues = false,
   format = (value) => `${Math.round(value)}`,
 }: Omit<RadarChartProps, "loading" | "error" | "onRetry" | "emptyTitle" | "className">) {
+  const { messages } = useSonido();
   const count = data.length;
   const center = size / 2;
   const radius = center - 46;
@@ -93,7 +95,7 @@ function RadarChartBody({
           ))}
         </svg>
       ) : (
-        <p className="sn-radar__hint">O radar precisa de pelo menos três eixos.</p>
+        <p className="sn-radar__hint">{messages.radarMinAxes}</p>
       )}
 
       {showValues && (

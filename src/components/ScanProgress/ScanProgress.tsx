@@ -41,7 +41,7 @@ export function ScanProgress({
   className,
   ...rest
 }: ScanProgressProps) {
-  const { messages: msg } = useSonido();
+  const { locale, messages: msg } = useSonido();
   const STATUS: Record<ScanState, string> = {
     running: msg.scanRunning,
     stopping: msg.scanStopping,
@@ -57,18 +57,18 @@ export function ScanProgress({
         role="progressbar"
         aria-label={STATUS[state]}
         aria-busy={live}
-        aria-valuetext={msg.itemsCount(formatCount(count))}
+        aria-valuetext={msg.itemsCount(formatCount(count, locale))}
       >
         <i />
       </div>
       <dl className="sn-scan__stats">
         <div>
           <dt>{labels?.count ?? msg.scanItems}</dt>
-          <dd>{formatCount(count)}</dd>
+          <dd>{formatCount(count, locale)}</dd>
         </div>
         <div>
           <dt>{labels?.rate ?? msg.scanRate}</dt>
-          <dd>{formatCount(perSec)}</dd>
+          <dd>{formatCount(perSec, locale)}</dd>
         </div>
         <div>
           <dt>{labels?.elapsed ?? msg.scanElapsed}</dt>
