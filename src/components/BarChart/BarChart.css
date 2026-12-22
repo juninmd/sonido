@@ -107,6 +107,57 @@
   }
 }
 
+/* Com valor negativo a barra sai da linha do zero (--sn-zero, fração do eixo) para o lado dela. */
+.sn-chart--signed .sn-chart__track {
+  position: relative;
+  background: none;
+}
+.sn-chart--signed .sn-chart__track::before {
+  content: "";
+  position: absolute;
+  background: var(--sn-color-border-control);
+}
+.sn-chart--signed.sn-chart--columns .sn-chart__track::before {
+  inset-inline: 0;
+  bottom: calc(var(--sn-zero) * 100%);
+  height: 1px;
+}
+/* Colunas comuns a todas as linhas: sem isso o zero muda de lugar conforme a largura do número. */
+.sn-chart--signed.sn-chart--bars .sn-chart__plot {
+  grid-template-columns: minmax(64px, auto) 1fr auto;
+  column-gap: var(--sn-space-3);
+}
+.sn-chart--signed.sn-chart--bars .sn-chart__item {
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+.sn-chart--signed.sn-chart--bars .sn-chart__value {
+  text-align: end;
+}
+.sn-chart--signed.sn-chart--bars .sn-chart__track::before {
+  inset-block: 0;
+  inset-inline-start: calc(var(--sn-zero) * 100%);
+  width: 1px;
+}
+.sn-chart--signed.sn-chart--columns .sn-chart__bar {
+  margin-block-end: calc(var(--sn-zero) * var(--sn-chart-h));
+}
+.sn-chart--signed.sn-chart--columns .sn-chart__bar[data-negative] {
+  margin-block-end: calc((var(--sn-zero) - var(--sn-v)) * var(--sn-chart-h));
+  border-radius: var(--sn-radius-xs) var(--sn-radius-xs) var(--sn-radius-control) var(--sn-radius-control);
+  transform-origin: top;
+}
+.sn-chart--signed.sn-chart--bars .sn-chart__bar {
+  margin-inline-start: calc(var(--sn-zero) * 100%);
+}
+.sn-chart--signed.sn-chart--bars .sn-chart__bar[data-negative] {
+  margin-inline-start: calc((var(--sn-zero) - var(--sn-v)) * 100%);
+  transform-origin: right;
+}
+[dir="rtl"] .sn-chart--signed.sn-chart--bars .sn-chart__bar[data-negative] {
+  transform-origin: left;
+}
+
 /* Destaque: uma barra na cor de ação, as outras neutras. */
 .sn-chart--focus .sn-chart__bar {
   background: var(--sn-color-surface-hover);

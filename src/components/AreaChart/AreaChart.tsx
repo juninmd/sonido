@@ -5,7 +5,7 @@ import { useSize } from "../../utils/useSize";
 import { DataState } from "../DataState/DataState";
 import { Legend } from "../Legend";
 import { useSonido } from "../SonidoProvider";
-import { niceMax, smoothPath } from "./chartUtils";
+import { axisScale, smoothPath } from "./chartUtils";
 import "./AreaChart.css";
 
 export interface ChartSeries {
@@ -66,16 +66,10 @@ function AreaChartBody({
   const n = labels.length;
   const iw = W - PAD.l - PAD.r;
   const ih = height - PAD.t - PAD.b;
-  const all = series.flatMap((s) => s.values);
-  const lowest = Math.min(0, ...all);
-  // Com valores negativos (saldo, variação) o eixo desce abaixo do zero, em passos iguais aos de cima.
-  const step = niceMax(Math.max(0, ...all, -lowest) / ticks);
-  const min = lowest < 0 ? -step * Math.ceil(-lowest / step) : 0;
-  const max = lowest < 0 ? step * Math.ceil(Math.max(0, ...all) / step) : niceMax(Math.max(0, ...all));
-  const marks =
-    lowest < 0
-      ? Array.from({ length: Math.round((max - min) / step) + 1 }, (_, t) => min + step * t)
-      : Array.from({ length: ticks + 1 }, (_, t) => (max / ticks) * t);
+  const { min, max, marks } = axisScale(
+    series.flatMap((s) => s.values),
+    ticks,
+  );
   const x = (i: number) => PAD.l + (n <= 1 ? iw / 2 : (i / (n - 1)) * iw);
   const y = (v: number) => PAD.t + ih - ((v - min) / (max - min)) * ih;
   const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 70))));

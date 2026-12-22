@@ -19,3 +19,21 @@ export function smoothPath(pts: [number, number][]): string {
   }
   return d;
 }
+
+/** Eixo Y: do zero ao teto redondo. Com valores negativos (saldo, variação) desce abaixo do zero em passos iguais. */
+export function axisScale(values: number[], ticks: number): { min: number; max: number; marks: number[] } {
+  const high = Math.max(0, ...values);
+  const low = Math.min(0, ...values);
+  if (low === 0) {
+    const max = niceMax(high);
+    return { min: 0, max, marks: Array.from({ length: ticks + 1 }, (_, t) => (max / ticks) * t) };
+  }
+  const step = niceMax(Math.max(high, -low) / ticks);
+  const below = Math.ceil(-low / step);
+  const above = Math.ceil(high / step);
+  return {
+    min: -step * below,
+    max: step * above,
+    marks: Array.from({ length: below + above + 1 }, (_, t) => step * (t - below)),
+  };
+}

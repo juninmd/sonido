@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
+import { cx } from "../../utils/cx";
 import { seriesTone, toneVar } from "../../utils/tone";
 import { useSize } from "../../utils/useSize";
 import type { ChartSeries } from "../AreaChart";
-import { niceMax } from "../AreaChart/chartUtils";
+import { axisScale } from "../AreaChart/chartUtils";
 import { DataState } from "../DataState/DataState";
 import { Legend } from "../Legend";
 import { useSonido } from "../SonidoProvider";
@@ -32,7 +33,7 @@ export interface GroupedBarChartProps {
 
 const PAD = { l: 48, r: 8, t: 12, b: 26 };
 
-/** Colunas agrupadas para comparar séries por categoria. Dica nativa em cada coluna e tabela oculta. */
+/** Colunas agrupadas para comparar séries por categoria. Valor negativo desce da linha do zero. Dica nativa em cada coluna e tabela oculta. */
 function GroupedBarChartBody({
   label,
   labels,
@@ -48,8 +49,11 @@ function GroupedBarChartBody({
   const W = Math.max(240, w);
   const iw = W - PAD.l - PAD.r;
   const ih = height - PAD.t - PAD.b;
-  const max = niceMax(Math.max(0, ...series.flatMap((s) => s.values)));
-  const y = (v: number) => PAD.t + ih - (v / max) * ih;
+  const { min, max, marks } = axisScale(
+    series.flatMap((s) => s.values),
+    ticks,
+  );
+  const y = (v: number) => PAD.t + ih - ((v - min) / (max - min)) * ih;
   const band = iw / Math.max(1, labels.length);
   const bw = Math.max(4, Math.min(22, (band * 0.7) / Math.max(1, series.length) - 3));
   return (
@@ -60,11 +64,16 @@ function GroupedBarChartBody({
       <div ref={ref} className="sn-gbar__box">
         {w > 0 && (
           <svg viewBox={`0 0 ${W} ${height}`} width={W} height={height} aria-hidden className="sn-gbar__svg">
-            {Array.from({ length: ticks + 1 }, (_, t) => {
-              const v = (max / ticks) * t;
+            {marks.map((v) => {
               return (
                 <g key={v}>
-                  <line className="sn-gbar__grid" x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} />
+                  <line
+                    className={cx("sn-gbar__grid", min < 0 && v === 0 && "sn-gbar__zero")}
+                    x1={PAD.l}
+                    x2={W - PAD.r}
+                    y1={y(v)}
+                    y2={y(v)}
+                  />
                   <text className="sn-gbar__tick" x={PAD.l - 8} y={y(v) + 4} textAnchor="end">
                     {format(v)}
                   </text>
@@ -83,9 +92,9 @@ function GroupedBarChartBody({
                       <rect
                         key={s.name}
                         x={cx0 - groupW / 2 + si * (bw + 3)}
-                        y={y(v)}
+                        y={y(Math.max(0, v))}
                         width={bw}
-                        height={Math.max(0, PAD.t + ih - y(v))}
+                        height={Math.abs(y(v) - y(0))}
                         rx={Math.min(6, bw / 2)}
                         style={{ fill: toneVar(seriesTone(si, s.tone)) }}
                       >

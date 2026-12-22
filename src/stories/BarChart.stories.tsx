@@ -46,7 +46,7 @@ const meta: Meta<typeof BarChart> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Gráfico de barras sem biblioteca: colunas ou barras horizontais em CSS, texto nítido e uma tabela oculta com os mesmos dados para leitores de tela.`,
+        component: `Gráfico de barras sem biblioteca: colunas ou barras horizontais em CSS, texto nítido valores negativos do outro lado do zero e uma tabela oculta com os mesmos dados para leitores de tela.`,
       },
     },
   },
@@ -54,3 +54,20 @@ const meta: Meta<typeof BarChart> = {
 export default meta;
 
 export const Exemplo: StoryObj<typeof BarChart> = { render: () => <LiveExample code={code} /> };
+
+const negative = `const SALDO = [
+  { label: "Jan", value: 30 },
+  { label: "Fev", value: -12 },
+  { label: "Mar", value: 18 },
+  { label: "Abr", value: -24 },
+  { label: "Mai", value: 8 },
+];
+render(
+  <Grid min="260px" gap="xl" align="end">
+    <BarChart label="Saldo por mês" data={SALDO} format={(n) => n + " mil"} />
+    <BarChart label="Saldo por mês, na horizontal" orientation="bars" data={SALDO} format={(n) => n + " mil"} />
+  </Grid>,
+);
+`;
+
+export const Negativos: StoryObj<typeof BarChart> = { render: () => <LiveExample code={negative} /> };

@@ -29,7 +29,7 @@ export interface BarChartProps {
   className?: string;
 }
 
-/** Gráfico de barras só com CSS (nerd-watch): texto nítido, marcas focáveis e tabela para leitores de tela. */
+/** Gráfico de barras só com CSS (nerd-watch): texto nítido, valor negativo do outro lado do zero e tabela para leitores de tela. */
 export function BarChart({
   data,
   label,
@@ -44,7 +44,9 @@ export function BarChart({
   className,
 }: BarChartProps) {
   // Só valores abaixo de 1 (taxas, frações) também usam a altura toda.
-  const max = Math.max(0, ...data.map((d) => d.value)) || 1;
+  const min = Math.min(0, ...data.map((d) => d.value));
+  const span = Math.max(0, ...data.map((d) => d.value)) - min || 1;
+  const zero = -min / span;
   return (
     <DataState
       data-slot="bar-chart"
@@ -56,8 +58,13 @@ export function BarChart({
       className={className}
     >
       <figure
-        className={cx("sn-chart", `sn-chart--${orientation}`, highlight !== undefined && "sn-chart--focus")}
-        style={{ ["--sn-chart-h" as string]: `${height}px` }}
+        className={cx(
+          "sn-chart",
+          `sn-chart--${orientation}`,
+          highlight !== undefined && "sn-chart--focus",
+          min < 0 && "sn-chart--signed",
+        )}
+        style={{ ["--sn-chart-h" as string]: `${height}px`, ["--sn-zero" as string]: zero }}
       >
         <div className="sn-chart__plot" aria-hidden>
           {data.map((d, i) => (
@@ -69,7 +76,11 @@ export function BarChart({
               data-tip={`${d.label}: ${format(d.value)}`}
             >
               <div className="sn-chart__track">
-                <div className="sn-chart__bar" style={{ ["--sn-v" as string]: d.value / max }} />
+                <div
+                  className="sn-chart__bar"
+                  data-negative={d.value < 0 || undefined}
+                  style={{ ["--sn-v" as string]: Math.abs(d.value) / span }}
+                />
               </div>
               <span className="sn-chart__label">{d.label}</span>
               <span className="sn-chart__value">{format(d.value)}</span>

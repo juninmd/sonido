@@ -27,7 +27,7 @@ const meta: Meta<typeof GroupedBarChart> = {
     docs: {
       description: {
         component:
-          "Colunas agrupadas para comparar séries por categoria (esta semana × a passada). Dica em cada coluna e tabela oculta.",
+          "Colunas agrupadas para comparar séries por categoria (esta semana × a passada). Valor negativo desce da linha do zero. Dica em cada coluna e tabela oculta.",
       },
     },
   },

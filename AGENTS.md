@@ -55,28 +55,28 @@ Detalhes, só se precisar: [visão geral](docs/SYSTEM_DESIGN.md), [componentes e
 
 Procure aqui antes de escrever um utilitário, hook ou padrão novo. Se copiar o mesmo trecho pela segunda vez, extraia para `src/utils/`.
 
-| Precisa de                               | Use                                                                                          |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Juntar classes                           | `cx`                                                                                         |
-| `asChild`, juntar refs ou props          | `Slot`, `mergeRefs`, `mergeProps` (`src/utils/Slot.tsx`)                                     |
-| Cor por `tone`                           | `Tone`, `toneVar`, `seriesTone` (`src/utils/tone.ts`)                                        |
-| Texto, idioma e locale                   | `useSonido()`: `messages`, `locale`, `dir`                                                   |
-| Formatar bytes, contagem e tempo         | `src/utils/format.ts`                                                                        |
-| BRL, CPF, CNPJ, CEP, telefone, Pix       | `src/utils/br.ts`, `src/utils/pix.ts`                                                        |
-| Modal ou gaveta                          | `Dialog` (`Sheet` é um `Dialog`), sobre `<dialog>` nativo                                    |
-| Camada ancorada no gatilho               | `Popover`; por baixo, `src/utils/anchor.ts` com `usePopoverPosition` de reserva              |
-| Menu com teclado e submenu               | `src/components/DropdownMenu/menu-core.tsx` (base de `ContextMenu`, `Menubar` e `HoverCard`) |
-| Busca por digitação em lista             | `src/utils/typeahead.ts`                                                                     |
-| Reagir a scroll e resize                 | `onViewportChange` (`src/utils/viewport-listener.ts`)                                        |
-| Medir elemento                           | `useSize`                                                                                    |
-| Copiar para a área de transferência      | `useCopy`                                                                                    |
-| Movimento reduzido                       | `useReducedMotion`; `shouldAnimate` e `useMotionPref` para respeitar a escolha do usuário    |
-| Animação em canvas                       | `useCanvasLoop` (pausa fora da tela e com a aba oculta)                                      |
-| Carregando, erro e vazio                 | `DataState`                                                                                  |
-| Legenda, teto do eixo e curva de gráfico | `Legend`; `niceMax` e `smoothPath` (`src/components/AreaChart/chartUtils.ts`)                |
-| Layout e texto                           | `Container`, `Section`, `Stack`, `Grid`, `Text`                                              |
-| Ícone                                    | `SonidoIcon`                                                                                 |
-| Nome do shadcn (`Input`, `Progress`)     | Alias em `src/shadcn.tsx`, sem reimplementar                                                 |
+| Precisa de                           | Use                                                                                          |
+| ------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Juntar classes                       | `cx`                                                                                         |
+| `asChild`, juntar refs ou props      | `Slot`, `mergeRefs`, `mergeProps` (`src/utils/Slot.tsx`)                                     |
+| Cor por `tone`                       | `Tone`, `toneVar`, `seriesTone` (`src/utils/tone.ts`)                                        |
+| Texto, idioma e locale               | `useSonido()`: `messages`, `locale`, `dir`                                                   |
+| Formatar bytes, contagem e tempo     | `src/utils/format.ts`                                                                        |
+| BRL, CPF, CNPJ, CEP, telefone, Pix   | `src/utils/br.ts`, `src/utils/pix.ts`                                                        |
+| Modal ou gaveta                      | `Dialog` (`Sheet` é um `Dialog`), sobre `<dialog>` nativo                                    |
+| Camada ancorada no gatilho           | `Popover`; por baixo, `src/utils/anchor.ts` com `usePopoverPosition` de reserva              |
+| Menu com teclado e submenu           | `src/components/DropdownMenu/menu-core.tsx` (base de `ContextMenu`, `Menubar` e `HoverCard`) |
+| Busca por digitação em lista         | `src/utils/typeahead.ts`                                                                     |
+| Reagir a scroll e resize             | `onViewportChange` (`src/utils/viewport-listener.ts`)                                        |
+| Medir elemento                       | `useSize`                                                                                    |
+| Copiar para a área de transferência  | `useCopy`                                                                                    |
+| Movimento reduzido                   | `useReducedMotion`; `shouldAnimate` e `useMotionPref` para respeitar a escolha do usuário    |
+| Animação em canvas                   | `useCanvasLoop` (pausa fora da tela e com a aba oculta)                                      |
+| Carregando, erro e vazio             | `DataState`                                                                                  |
+| Legenda, eixo e curva de gráfico     | `Legend`; `axisScale`, `niceMax` e `smoothPath` (`src/components/AreaChart/chartUtils.ts`)   |
+| Layout e texto                       | `Container`, `Section`, `Stack`, `Grid`, `Text`                                              |
+| Ícone                                | `SonidoIcon`                                                                                 |
+| Nome do shadcn (`Input`, `Progress`) | Alias em `src/shadcn.tsx`, sem reimplementar                                                 |
 
 ## Regras
 
