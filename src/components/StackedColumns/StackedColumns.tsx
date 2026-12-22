@@ -39,6 +39,9 @@ export interface StackedColumnsProps {
   className?: string;
 }
 
+/** Acima disso os rótulos do eixo X não cabem lado a lado num cartão estreito. */
+const DENSE_FROM = 8;
+
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
 /** Colunas empilhadas (N séries por categoria) em CSS, com eixo, legenda e tabela oculta para leitores de tela. */
@@ -98,7 +101,7 @@ export function StackedColumns({
               ))}
             </div>
           </div>
-          <div className="sn-stacked__x">
+          <div className={cx("sn-stacked__x", data.length > DENSE_FROM && "sn-stacked__x--dense")}>
             {data.map((d, i) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: rótulos podem repetir; ordem fixa
               <span key={`${i}-${d.label}`}>{d.label}</span>
