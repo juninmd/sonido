@@ -57,6 +57,8 @@
   color: var(--sn-color-text-dim);
   font-size: var(--sn-text-sm);
   line-height: 1.6;
+  /* O overflow oculto da animação cortaria URL e caminho sem espaço. */
+  overflow-wrap: anywhere;
 }
 [data-open] > .sn-accordion__panel .sn-accordion__inner {
   padding-bottom: var(--sn-space-4);

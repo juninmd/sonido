@@ -73,6 +73,10 @@
   cursor: pointer;
   user-select: none;
 }
+/* Rótulo comprido não espreme o ícone. */
+.sn-dropdown-menu__item > svg {
+  flex: none;
+}
 .sn-dropdown-menu__item--inset {
   padding-inline-start: calc(var(--sn-space-2-5) + 22px);
 }
