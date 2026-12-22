@@ -1,5 +1,6 @@
 import { type HTMLAttributes, type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { arrowKey } from "../../utils/direction";
 import { useSonido } from "../SonidoProvider";
 import "./Calendar.css";
 
@@ -150,9 +151,7 @@ export function Calendar({
       PageUp: [addMonths(from, e.shiftKey ? -12 : -1), -1, MAX_SPAN],
       PageDown: [addMonths(from, e.shiftKey ? 12 : 1), 1, MAX_SPAN],
     };
-    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
-    const k = rtl && e.key === "ArrowLeft" ? "ArrowRight" : rtl && e.key === "ArrowRight" ? "ArrowLeft" : e.key;
-    const move = moves[k];
+    const move = moves[arrowKey(e.key, e.currentTarget)];
     if (!move) return;
     e.preventDefault();
     const [target, dir, span] = move;

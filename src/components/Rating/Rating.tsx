@@ -1,5 +1,6 @@
 import { type HTMLAttributes, useState } from "react";
 import { cx } from "../../utils/cx";
+import { arrowKey } from "../../utils/direction";
 import { useSonido } from "../SonidoProvider";
 import "./Rating.css";
 
@@ -59,12 +60,9 @@ export function Rating({ value, max = 5, onChange, label, size = 20, className, 
           onPointerEnter={() => setHover(i + 1)}
           onClick={() => onChange(i + 1)}
           onKeyDown={(e) => {
+            const key = arrowKey(e.key, e.currentTarget);
             const d =
-              e.key === "ArrowRight" || e.key === "ArrowUp"
-                ? 1
-                : e.key === "ArrowLeft" || e.key === "ArrowDown"
-                  ? -1
-                  : 0;
+              key === "ArrowRight" || key === "ArrowUp" ? 1 : key === "ArrowLeft" || key === "ArrowDown" ? -1 : 0;
             if (!d) return;
             e.preventDefault();
             const n = Math.min(max, Math.max(1, Math.round(value) + d));

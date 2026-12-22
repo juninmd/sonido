@@ -8,10 +8,12 @@ import {
   useRef,
   useState,
 } from "react";
+import { createPortal } from "react-dom";
 import "./Toast.css";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import { Spinner } from "../Spinner";
+import { useToastHost } from "./useToastHost";
 
 export type ToastTone = "neutral" | "success" | "danger" | "info" | "warning" | "loading";
 
@@ -78,7 +80,8 @@ const resolve = (m: Message, v: unknown) => (typeof m === "function" ? (m as (x:
 
 /**
  * Coloque uma vez no topo do app. Os toasts se empilham (até `visibleToasts` à vista), abrem ao passar o mouse,
- * pausam o tempo enquanto a pilha está aberta e são anunciados por uma região `aria-live`.
+ * pausam o tempo enquanto a pilha está aberta e são anunciados por uma região `aria-live`. Com um `<dialog>` modal
+ * aberto, aparecem dentro dele e continuam clicáveis.
  */
 export function ToastProvider({
   children,
@@ -93,6 +96,9 @@ export function ToastProvider({
   const seq = useRef(0);
   const heights = useRef(new Map<number, number>());
   const [, force] = useState(0);
+  const home = useRef<HTMLDivElement>(null);
+  const region = useRef<HTMLElement>(null);
+  const host = useToastHost(home, region, items.length > 0);
 
   const dismiss = useCallback((id?: number) => {
     setItems((l) => (id == null ? [] : l.filter((t) => t.id !== id)));
@@ -152,88 +158,93 @@ export function ToastProvider({
   });
 
   let offset = 0;
+  const stack = (
+    <section
+      ref={region}
+      className={cx("sn-toasts", `sn-toasts--${position}`, expanded && "sn-toasts--open")}
+      aria-live="polite"
+      aria-label={msg.notifications}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
+      }}
+    >
+      {ordered.map((t, i) => {
+        const h = heights.current.get(t.id) ?? 0;
+        const y = expanded ? dir * offset : dir * i * 12;
+        offset += h + 8;
+        const hidden = !expanded && i >= visibleToasts;
+        const behind = !expanded && i > 0;
+        const tone = t.tone ?? "neutral";
+        const ms = tone === "loading" ? 0 : (t.duration ?? duration);
+        return (
+          <div
+            data-slot="toast"
+            key={t.id}
+            id={`sn-toast-${t.id}`}
+            className={cx("sn-toast", `sn-toast--${tone}`, behind && "sn-toast--behind")}
+            data-hidden={hidden || undefined}
+            style={{
+              transform: `translateY(${y}px) scale(${expanded ? 1 : 1 - i * 0.05})`,
+              zIndex: 100 - i,
+            }}
+            aria-hidden={hidden || undefined}
+          >
+            {tone === "loading" ? (
+              <span className="sn-toast__ic">
+                <Spinner size={18} />
+              </span>
+            ) : (
+              t.media && <div className="sn-toast__media">{t.media}</div>
+            )}
+            <div className="sn-toast__text">
+              <p className="sn-toast__title">{t.title}</p>
+              {t.description && <p className="sn-toast__desc">{t.description}</p>}
+            </div>
+            {t.action && (
+              <button
+                type="button"
+                className="sn-toast__action"
+                tabIndex={hidden ? -1 : undefined}
+                onClick={() => {
+                  t.action?.onClick();
+                  dismiss(t.id);
+                }}
+              >
+                {t.action.label}
+              </button>
+            )}
+            <button
+              type="button"
+              className="sn-toast__close"
+              aria-label={msg.close}
+              tabIndex={hidden ? -1 : undefined}
+              onClick={() => dismiss(t.id)}
+            >
+              ×
+            </button>
+            {ms > 0 && (
+              // A barra que esvazia é o relógio (mika): pausa com a pilha aberta e fecha ao terminar.
+              <i
+                key={t.rev}
+                className="sn-toast__drain"
+                aria-hidden
+                style={{ animationDuration: `${ms}ms` }}
+                onAnimationEnd={() => dismiss(t.id)}
+              />
+            )}
+          </div>
+        );
+      })}
+    </section>
+  );
   return (
     <Ctx.Provider value={api}>
       {children}
-      <section
-        className={cx("sn-toasts", `sn-toasts--${position}`, expanded && "sn-toasts--open")}
-        aria-live="polite"
-        aria-label={msg.notifications}
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
-        onFocus={() => setOpen(true)}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
-        }}
-      >
-        {ordered.map((t, i) => {
-          const h = heights.current.get(t.id) ?? 0;
-          const y = expanded ? dir * offset : dir * i * 12;
-          offset += h + 8;
-          const hidden = !expanded && i >= visibleToasts;
-          const behind = !expanded && i > 0;
-          const tone = t.tone ?? "neutral";
-          const ms = tone === "loading" ? 0 : (t.duration ?? duration);
-          return (
-            <div
-              data-slot="toast"
-              key={t.id}
-              id={`sn-toast-${t.id}`}
-              className={cx("sn-toast", `sn-toast--${tone}`, behind && "sn-toast--behind")}
-              data-hidden={hidden || undefined}
-              style={{
-                transform: `translateY(${y}px) scale(${expanded ? 1 : 1 - i * 0.05})`,
-                zIndex: 100 - i,
-              }}
-              aria-hidden={hidden || undefined}
-            >
-              {tone === "loading" ? (
-                <span className="sn-toast__ic">
-                  <Spinner size={18} />
-                </span>
-              ) : (
-                t.media && <div className="sn-toast__media">{t.media}</div>
-              )}
-              <div className="sn-toast__text">
-                <p className="sn-toast__title">{t.title}</p>
-                {t.description && <p className="sn-toast__desc">{t.description}</p>}
-              </div>
-              {t.action && (
-                <button
-                  type="button"
-                  className="sn-toast__action"
-                  tabIndex={hidden ? -1 : undefined}
-                  onClick={() => {
-                    t.action?.onClick();
-                    dismiss(t.id);
-                  }}
-                >
-                  {t.action.label}
-                </button>
-              )}
-              <button
-                type="button"
-                className="sn-toast__close"
-                aria-label={msg.close}
-                tabIndex={hidden ? -1 : undefined}
-                onClick={() => dismiss(t.id)}
-              >
-                ×
-              </button>
-              {ms > 0 && (
-                // A barra que esvazia é o relógio (mika): pausa com a pilha aberta e fecha ao terminar.
-                <i
-                  key={t.rev}
-                  className="sn-toast__drain"
-                  aria-hidden
-                  style={{ animationDuration: `${ms}ms` }}
-                  onAnimationEnd={() => dismiss(t.id)}
-                />
-              )}
-            </div>
-          );
-        })}
-      </section>
+      <div ref={home} style={{ display: "contents" }} />
+      {host && createPortal(stack, host)}
     </Ctx.Provider>
   );
 }

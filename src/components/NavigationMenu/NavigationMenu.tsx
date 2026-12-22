@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { cx } from "../../utils/cx";
+import { arrowKey } from "../../utils/direction";
 import { type Box, useDismissOnOutside } from "../DropdownMenu/menu-core";
 import "./NavigationMenu.css";
 
@@ -148,6 +149,8 @@ function NavigationMenuTrigger({
       }}
       onPointerEnter={(e) => {
         onPointerEnter?.(e);
+        // No toque, o clique que vem logo depois fecharia o painel que o "hover" acabou de abrir.
+        if (e.pointerType === "touch") return;
         if (item.value !== undefined && nav.value !== null && nav.value !== item.value) nav.setValue(item.value);
       }}
       onKeyDown={(e) => {
@@ -165,7 +168,7 @@ function NavigationMenuTrigger({
           e.preventDefault();
           const els = [...(nav.rootRef.current?.querySelectorAll<HTMLElement>("[data-navigation-trigger]") ?? [])];
           const i = els.indexOf(e.currentTarget);
-          els[(i + (e.key === "ArrowRight" ? 1 : -1) + els.length) % els.length]?.focus();
+          els[(i + (arrowKey(e.key, e.currentTarget) === "ArrowRight" ? 1 : -1) + els.length) % els.length]?.focus();
         }
       }}
     >

@@ -1,5 +1,6 @@
 import { type ReactNode, useId } from "react";
 import { cx } from "../../utils/cx";
+import { Button } from "../Button";
 import { Calendar, type CalendarProps } from "../Calendar";
 import { Popover } from "../Popover";
 import { useSonido } from "../SonidoProvider";
@@ -15,6 +16,8 @@ export interface DatePickerProps extends Pick<CalendarProps, "min" | "max" | "is
   error?: string;
   /** Formato da data no campo. Padrão: `dateStyle: "medium"` no locale do provider. */
   format?: Intl.DateTimeFormatOptions;
+  /** Mostra "Limpar" no calendário quando há data escolhida; chama `onChange(null)`. */
+  clearable?: boolean;
   className?: string;
 }
 
@@ -27,6 +30,7 @@ export function DatePicker({
   hint,
   error,
   format = { dateStyle: "medium" },
+  clearable = false,
   className,
   ...cal
 }: DatePickerProps) {
@@ -62,15 +66,28 @@ export function DatePicker({
         )}
       >
         {(close) => (
-          <Calendar
-            {...cal}
-            autoFocus
-            value={value}
-            onChange={(d) => {
-              onChange(d);
-              close();
-            }}
-          />
+          <div className="sn-datepicker__panel">
+            <Calendar
+              {...cal}
+              autoFocus
+              value={value}
+              onChange={(d) => {
+                onChange(d);
+                close();
+              }}
+            />
+            {clearable && value && (
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  onChange(null);
+                  close();
+                }}
+              >
+                {messages.clear}
+              </Button>
+            )}
+          </div>
         )}
       </Popover>
       {(error || hint) && (

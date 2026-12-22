@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import { cx } from "../../utils/cx";
+import { arrowKey } from "../../utils/direction";
 import "./Tabs.css";
 
 interface TabsCtx {
@@ -77,13 +78,12 @@ function TabsList({ label, className, onKeyDown, ...rest }: TabsListProps) {
     const tabs = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]:not(:disabled)')];
     const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
     if (i < 0 || tabs.length === 0) return;
-    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
     const next = {
-      ArrowRight: rtl ? i - 1 : i + 1,
-      ArrowLeft: rtl ? i + 1 : i - 1,
+      ArrowRight: i + 1,
+      ArrowLeft: i - 1,
       Home: 0,
       End: tabs.length - 1,
-    }[e.key];
+    }[arrowKey(e.key, e.currentTarget)];
     if (next === undefined) return;
     e.preventDefault();
     const target = tabs[(next + tabs.length) % tabs.length];

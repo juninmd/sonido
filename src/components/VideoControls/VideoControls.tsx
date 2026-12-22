@@ -93,16 +93,6 @@ const RATES = [0.5, 0.75, 1, 1.25, 1.5, 2];
 const SEEK_STEP_S = 5;
 const VOLUME_STEP = 0.1;
 
-const DEFAULT_LABELS: VideoControlsLabels = {
-  region: "Controles do vídeo",
-  fullscreen: "Tela cheia",
-  exitFullscreen: "Sair da tela cheia",
-  pictureInPicture: "Picture-in-picture",
-  captionsOff: "Desligadas",
-  skipBack: (s) => `Voltar ${s} segundos`,
-  skipForward: (s) => `Avançar ${s} segundos`,
-};
-
 /**
  * Barra de controles sobre o palco de vídeo. Coloque dentro de um pai com `position: relative`:
  * ela preenche o pai e desenha só a barra. Tudo vem de props e callbacks; o `<video>` fica com o app.
@@ -139,7 +129,7 @@ export function VideoControls({
   ...rest
 }: VideoControlsProps) {
   const { messages } = useSonido();
-  const L = { ...DEFAULT_LABELS, ...labels };
+  const L = { ...messages.video, ...labels };
   const duration = Math.max(0, time.duration);
   const current = clamp(time.current, 0, duration || Number.POSITIVE_INFINITY);
   const level = muted ? 0 : clamp(volume ?? 0, 0, 1);

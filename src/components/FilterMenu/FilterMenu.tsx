@@ -1,5 +1,6 @@
 import { type HTMLAttributes, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { arrowKey } from "../../utils/direction";
 import { Badge } from "../Badge";
 import { Button } from "../Button";
 import { useSonido } from "../SonidoProvider";
@@ -107,6 +108,9 @@ export function FilterMenu({
     )
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
+  /** O botão clicado vai sumir junto com o chip: o foco segue na lista em vez de cair no `body`. */
+  const focusRow = () => rowRefs.current[clampedFocus]?.focus();
+
   const move = (next: number) => {
     wantsFocus.current = true;
     setFocusIdx(Math.min(Math.max(0, next), Math.max(0, rows.length - 1)));
@@ -115,6 +119,7 @@ export function FilterMenu({
   const onKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
     const row = rows[clampedFocus];
     if (!row) return;
+    const key = arrowKey(e.key, e.currentTarget);
     if (e.key === "ArrowDown") {
       e.preventDefault();
       move(clampedFocus + 1);
@@ -127,14 +132,14 @@ export function FilterMenu({
     } else if (e.key === "End") {
       e.preventDefault();
       move(rows.length - 1);
-    } else if (e.key === "ArrowRight" && row.kind === "group" && !openGroups.has(row.group.id)) {
+    } else if (key === "ArrowRight" && row.kind === "group" && !openGroups.has(row.group.id)) {
       e.preventDefault();
       toggleGroup(row.group.id);
-    } else if (e.key === "ArrowLeft" && row.kind === "option") {
+    } else if (key === "ArrowLeft" && row.kind === "option") {
       e.preventDefault();
       const headerIdx = rows.findIndex((r) => r.kind === "group" && r.group.id === row.group.id);
       move(headerIdx);
-    } else if (e.key === "ArrowLeft" && row.kind === "group" && openGroups.has(row.group.id)) {
+    } else if (key === "ArrowLeft" && row.kind === "group" && openGroups.has(row.group.id)) {
       e.preventDefault();
       toggleGroup(row.group.id);
     } else if (e.key === "Enter" || e.key === " ") {
@@ -154,7 +159,15 @@ export function FilterMenu({
       <header className="sn-filtermenu__head">
         <h3 className="sn-filtermenu__title">{title ?? messages.filtersTitle}</h3>
         {selectedChips.length > 0 && (
-          <Button type="button" variant="ghost" size="sm" onClick={() => setValue({})}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              focusRow();
+              setValue({});
+            }}
+          >
             {messages.clearAll}
           </Button>
         )}
@@ -169,7 +182,12 @@ export function FilterMenu({
                 type="button"
                 className="sn-filtermenu__chipremove"
                 aria-label={messages.removeFilter(label)}
-                onClick={() => toggleOption(group, option)}
+                onClick={(e) => {
+                  const chip = e.currentTarget.closest("li");
+                  const near = chip?.nextElementSibling ?? chip?.previousElementSibling;
+                  (near?.querySelector("button") ?? rowRefs.current[clampedFocus])?.focus();
+                  toggleOption(group, option);
+                }}
               >
                 <svg
                   viewBox="0 0 24 24"

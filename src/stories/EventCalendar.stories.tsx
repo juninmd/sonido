@@ -26,7 +26,7 @@ const meta: Meta<typeof EventCalendar> = {
     sonido: { code },
     docs: {
       description: {
-        component: "Mês com compromissos marcados; o dia escolhido lista os seus.",
+        component: "Mês com compromissos marcados; o dia escolhido lista os seus por hora.",
       },
     },
   },

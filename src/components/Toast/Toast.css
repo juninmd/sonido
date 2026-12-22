@@ -4,6 +4,14 @@
   display: grid;
   width: min(380px, calc(100vw - 40px));
   pointer-events: none;
+  /* Zera o que o navegador dá a [popover] (margem, borda, fundo e as quatro bordas em 0). */
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: inherit;
 }
 /* Pilha: todos na mesma célula; o deslocamento vem do style de cada toast. */
 .sn-toasts > .sn-toast {

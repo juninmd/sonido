@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { cx } from "../../utils/cx";
+import { useSonido } from "../SonidoProvider";
 import { Lightbox, type LightboxImage } from "./Lightbox";
 
 export interface ImageGalleryProps {
@@ -14,13 +15,9 @@ export interface ImageGalleryProps {
 }
 
 /** Faixa de miniaturas que abre o {@link Lightbox} na imagem escolhida. */
-export function ImageGallery({
-  images,
-  label,
-  formatThumb = (p, n, alt) => `Ver imagem ${p} de ${n}${alt ? `: ${alt}` : ""}`,
-  minImages = 2,
-  className,
-}: ImageGalleryProps) {
+export function ImageGallery({ images, label, formatThumb, minImages = 2, className }: ImageGalleryProps) {
+  const { messages } = useSonido();
+  const thumb = formatThumb ?? messages.viewImage;
   const [open, setOpen] = useState<number | null>(null);
   const close = useCallback(() => setOpen(null), []);
   if (images.length < minImages) return null;
@@ -34,7 +31,7 @@ export function ImageGallery({
               type="button"
               className="sn-gallery__thumb"
               onClick={() => setOpen(i)}
-              aria-label={formatThumb(i + 1, images.length, image.alt)}
+              aria-label={thumb(i + 1, images.length, image.alt)}
             >
               <img src={image.url} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
             </button>

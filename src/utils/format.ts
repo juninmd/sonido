@@ -27,6 +27,8 @@ export function splitBytes(bytes: number, locale = "pt-BR"): [string, string] {
 
 /** 1240 → "1,2 mil"; 2_500_000 → "2,5 mi". */
 export function formatCount(n: number, locale = "pt-BR"): string {
+  // Fora do português, "mil" e "mi" dão lugar às abreviações do próprio idioma (1.2K, 1,2 M).
+  if (!locale.startsWith("pt")) return n.toLocaleString(locale, { notation: "compact", maximumFractionDigits: 1 });
   const one = (x: number) => x.toLocaleString(locale, { maximumFractionDigits: 1 });
   if (n >= 1e6 || Math.round((n / 1e3) * 10) / 10 >= 1000) return `${one(n / 1e6)} mi`;
   if (n >= 1e3) return `${one(n / 1e3)} mil`;

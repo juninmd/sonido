@@ -207,6 +207,12 @@ function DrawerContent({ className, children, ...rest }: HTMLAttributes<HTMLDivE
     c.setSnap(best);
   };
 
+  /** O navegador assumiu o toque para rolar: não foi um gesto da gaveta, então nada muda. */
+  const cancel = () => {
+    drag.current = null;
+    setDragY(null);
+  };
+
   // Em dvh (e não em px de window.innerHeight) o servidor e o cliente geram o mesmo estilo na hidratação.
   const y = dragY != null ? `${dragY}px` : `${+((max - (c.snapPoints[c.snap] ?? max)) * 100).toFixed(4)}dvh`;
   const dialog = (
@@ -234,7 +240,7 @@ function DrawerContent({ className, children, ...rest }: HTMLAttributes<HTMLDivE
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}
-        onPointerCancel={up}
+        onPointerCancel={cancel}
         {...rest}
       >
         {children}

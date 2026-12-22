@@ -1,5 +1,6 @@
 import { type HTMLAttributes, useId, useState } from "react";
 import { cx } from "../../utils/cx";
+import { useSonido } from "../SonidoProvider";
 import "./SourceStack.css";
 
 export interface SourceLink {
@@ -37,11 +38,13 @@ export function SourceStack({
   count,
   links,
   preview = 3,
-  formatCount = (n) => `${n} fontes`,
+  formatCount: formatProp,
   label,
   className,
   ...rest
 }: SourceStackProps) {
+  const { messages } = useSonido();
+  const formatCount = formatProp ?? messages.sourcesCount;
   const [open, setOpen] = useState(false);
   const listId = useId();
   if (count < 2 || links.length === 0) return null;

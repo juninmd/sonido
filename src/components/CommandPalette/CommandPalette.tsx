@@ -2,6 +2,7 @@ import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from "rea
 import { cx } from "../../utils/cx";
 import "./CommandPalette.css";
 import { useSonido } from "../SonidoProvider";
+import { Highlight } from "./Highlight";
 
 export interface Command {
   id: string;
@@ -83,29 +84,6 @@ export function fuzzyMatch(query: string, text: string): { score: number; indice
   return qi >= q.length ? { score, indices } : null;
 }
 
-function Highlight({ text, indices }: { text: string; indices: number[] }) {
-  if (!indices.length) return <>{text}</>;
-  const set = new Set(indices);
-  const out: ReactNode[] = [];
-  let buf = "";
-  let on = false;
-  const flush = (k: number) => {
-    if (!buf) return;
-    out.push(on ? <mark key={k}>{buf}</mark> : buf);
-    buf = "";
-  };
-  [...text].forEach((ch, i) => {
-    const hit = set.has(i);
-    if (hit !== on) {
-      flush(i);
-      on = hit;
-    }
-    buf += ch;
-  });
-  flush(text.length);
-  return <>{out}</>;
-}
-
 /** Paleta de comandos (Ctrl+K): busca sem acento ou filtro próprio, itens dinâmicos, limite, grupos, ↑↓ e Enter. */
 export function CommandPalette({
   open,
@@ -165,7 +143,10 @@ export function CommandPalette({
           scored.push({ c, s: m.score + 5 });
         } else if (extra) scored.push({ c, s: extra.score });
       }
-      all = scored.sort((a, b) => b.s - a.s).map((x) => x.c);
+      const best = scored.sort((a, b) => b.s - a.s).slice(0, limit != null ? Math.max(0, limit) : undefined);
+      // Cada grupo aparece uma vez só, na ordem do seu melhor resultado.
+      const groups = [...new Set(best.map((x) => x.c.group))];
+      all = groups.flatMap((g) => best.filter((x) => x.c.group === g).map((x) => x.c));
     } else all = commands.filter((c) => filter(c, q));
     return { results: limit != null ? all.slice(0, Math.max(0, limit)) : all, marks };
   }, [q, commands, filter, limit, fuzzy, custom]);
@@ -219,6 +200,7 @@ export function CommandPalette({
             setActive(0);
           }}
           onKeyDown={(e) => {
+            if (e.nativeEvent.isComposing) return;
             const n = Math.max(1, results.length);
             if (e.key === "ArrowDown") {
               e.preventDefault();
@@ -276,10 +258,10 @@ export function CommandPalette({
       <footer className="sn-palette__foot">
         <span>
           <kbd>↑</kbd>
-          <kbd>↓</kbd> navegar
+          <kbd>↓</kbd> {msg.commandNavigate}
         </span>
         <span>
-          <kbd>Enter</kbd> executar
+          <kbd>Enter</kbd> {msg.commandRun}
         </span>
         <span>
           <kbd>Esc</kbd> {msg.close.toLowerCase()}

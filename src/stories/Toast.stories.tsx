@@ -89,7 +89,7 @@ const meta: Meta<typeof ToastProvider> = {
     sonido: { code },
     docs: {
       description: {
-        component: `\`ToastProvider\` uma vez no app (escolha \`position\`, \`visibleToasts\` e \`expand\`) e \`useToast()\` para disparar: \`toast({...})\`, \`toast.success\`, \`toast.error\`, \`toast.info\`, \`toast.warning\`, \`toast.promise\` (carregando e depois sucesso ou erro), \`toast.update\` e \`toast.dismiss\`. Os toasts se empilham; passe o mouse ou foque para abrir a pilha, o que também pausa o tempo (a barra do rodapé). Com tom, descrição, mídia e ação opcionais. Anunciados por \`aria-live\`.`,
+        component: `\`ToastProvider\` uma vez no app (escolha \`position\`, \`visibleToasts\` e \`expand\`) e \`useToast()\` para disparar: \`toast({...})\`, \`toast.success\`, \`toast.error\`, \`toast.info\`, \`toast.warning\`, \`toast.promise\` (carregando e depois sucesso ou erro), \`toast.update\` e \`toast.dismiss\`. Os toasts se empilham; passe o mouse ou foque para abrir a pilha, o que também pausa o tempo (a barra do rodapé). Com tom, descrição, mídia e ação opcionais. Com um diálogo aberto, aparecem dentro dele e continuam clicáveis. Anunciados por \`aria-live\`.`,
       },
     },
   },

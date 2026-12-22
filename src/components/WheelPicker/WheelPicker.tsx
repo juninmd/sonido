@@ -58,6 +58,9 @@ function Column({ column, value, onPick }: ColumnProps) {
   const settle = useRef<ReturnType<typeof setTimeout>>(undefined);
   const typed = useRef({ text: "", at: 0 });
   const lock = useRef(false);
+  // Duas colunas girando juntas: a que para depois usa os valores de agora, e não desfaz a outra.
+  const pick = useRef(onPick);
+  pick.current = onPick;
 
   const centerOf = (i: number) => {
     const el = ul.current;
@@ -96,7 +99,7 @@ function Column({ column, value, onPick }: ColumnProps) {
           best = k;
         }
       });
-      if (opts[best] && opts[best].value !== value) onPick(opts[best].value);
+      if (opts[best] && opts[best].value !== value) pick.current(opts[best].value);
     }, 90);
   };
 

@@ -1,4 +1,4 @@
-import { type CSSProperties, type HTMLAttributes, type ReactNode, useMemo, useState } from "react";
+import { type CSSProperties, type HTMLAttributes, type MouseEvent, type ReactNode, useMemo, useState } from "react";
 import { cx } from "../../utils/cx";
 import { DataState } from "../DataState/DataState";
 import { useSonido } from "../SonidoProvider";
@@ -55,6 +55,13 @@ export interface DataTableSort {
   key: string;
   dir: "ascending" | "descending";
 }
+
+/** O clique foi num controle da célula (ou num menu dela, em portal), que tem a própria ação? */
+const fromControl = (e: MouseEvent<HTMLElement>) => {
+  const target = e.target as Element;
+  const control = target.closest("a, button, input, select, textarea, label, summary, [role=button]");
+  return !e.currentTarget.contains(target) || (control !== null && e.currentTarget.contains(control));
+};
 
 type Dir = "ascending" | "descending";
 
@@ -223,7 +230,7 @@ export function DataTable<T>({
                 tabIndex={extra?.tabIndex ?? (clickable ? 0 : undefined)}
                 onClick={(e) => {
                   extra?.onClick?.(e);
-                  onRowClick?.(r);
+                  if (!fromControl(e)) onRowClick?.(r);
                 }}
                 onKeyDown={(e) => {
                   extra?.onKeyDown?.(e);

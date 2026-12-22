@@ -18,6 +18,9 @@
 .sn-gbar__grid {
   stroke: var(--sn-color-border-soft);
 }
+.sn-gbar__zero {
+  stroke: var(--sn-color-border-control);
+}
 .sn-gbar__tick {
   fill: var(--sn-color-text-faint);
   font: var(--sn-text-xs) var(--sn-font);

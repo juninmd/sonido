@@ -1,5 +1,6 @@
 import type { LabelHTMLAttributes } from "react";
 import { cx } from "../../utils/cx";
+import { useSonido } from "../SonidoProvider";
 import "./Label.css";
 
 export interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
@@ -15,6 +16,7 @@ export interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
 
 /** Rótulo de campo. Ligue ao controle com `htmlFor` (ou envolva o controle). */
 export function Label({ className, children, required, optional, disabled, invalid, ...rest }: LabelProps) {
+  const { messages } = useSonido();
   return (
     // biome-ignore lint/a11y/noLabelWithoutControl: htmlFor ou o controle aninhado vêm de quem usa o Label
     <label
@@ -30,10 +32,10 @@ export function Label({ className, children, required, optional, disabled, inval
           <span className="sn-label__mark" aria-hidden="true">
             *
           </span>
-          <span className="sn-label__sr">(obrigatório)</span>
+          <span className="sn-label__sr">({messages.required})</span>
         </>
       ) : optional ? (
-        <span className="sn-label__optional">opcional</span>
+        <span className="sn-label__optional">{messages.optional.toLowerCase()}</span>
       ) : null}
     </label>
   );
