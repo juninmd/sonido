@@ -87,7 +87,7 @@ export function Carousel({
       {...rest}
       className={cx("sn-carousel", bare && "sn-carousel--fill", className)}
       aria-label={title}
-      style={{ ["--sn-item-w" as string]: `${itemWidth}px` }}
+      style={{ ...rest.style, ["--sn-item-w" as string]: `${itemWidth}px` }}
     >
       <header className="sn-carousel__head">
         <h3 className="sn-carousel__title">

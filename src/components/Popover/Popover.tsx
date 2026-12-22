@@ -1,6 +1,6 @@
 import { type CSSProperties, type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { anchorName, supportsAnchor } from "../../utils/anchor";
+import { anchorName, layerHost, supportsAnchor } from "../../utils/anchor";
 import { cx } from "../../utils/cx";
 import { type Placement, usePopoverPosition } from "../../utils/usePopoverPosition";
 import { useSonido } from "../SonidoProvider";
@@ -30,7 +30,7 @@ export interface PopoverProps {
 
 /**
  * Camada flutuante ancorada no gatilho: vira quando falta espaço, fecha com Esc
- * ou clique fora e devolve o foco ao gatilho. Montada em `document.body`.
+ * ou clique fora e devolve o foco ao gatilho. Montada em `document.body` ou no `<dialog>` em volta.
  */
 export function Popover({
   trigger,
@@ -116,7 +116,7 @@ export function Popover({
         "aria-expanded": isOpen,
         "aria-controls": id,
       })}
-      {node && typeof document !== "undefined" ? createPortal(node, document.body) : node}
+      {node && typeof document !== "undefined" ? createPortal(node, layerHost(anchor.current)) : node}
     </>
   );
 }

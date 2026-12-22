@@ -2,6 +2,7 @@ import { ArgTypes, Description, Title, useOf } from "@storybook/addon-docs/block
 import { themes } from "prism-react-renderer";
 import * as React from "react";
 import { LiveEditor, LiveError, LivePreview, LiveProvider } from "react-live";
+import { useCopy } from "../src";
 import { scope, toCopy } from "./live-scope";
 import "./live.css";
 
@@ -20,13 +21,8 @@ export function LiveExample({ code }: { code: string }) {
 /** Editor ao vivo: edite o código, veja o resultado e copie com os imports. */
 export function LivePlayground({ code: initial }: { code: string }) {
   const [code, setCode] = React.useState(initial);
-  const [copied, setCopied] = React.useState(false);
+  const { state, copy } = useCopy();
   React.useEffect(() => setCode(initial), [initial]);
-  const copy = async () => {
-    await navigator.clipboard.writeText(toCopy(code));
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
-  };
   return (
     <LiveProvider code={code} scope={scope} noInline enableTypeScript={false} theme={themes.nightOwl}>
       <div className="sb-live">
@@ -43,8 +39,8 @@ export function LivePlayground({ code: initial }: { code: string }) {
                 Restaurar
               </button>
             )}
-            <button type="button" className="sb-live__btn sb-live__btn--primary" onClick={copy}>
-              {copied ? "Copiado!" : "Copiar código"}
+            <button type="button" className="sb-live__btn sb-live__btn--primary" onClick={() => copy(toCopy(code))}>
+              {state === "copied" ? "Copiado!" : state === "failed" ? "Não deu para copiar" : "Copiar código"}
             </button>
           </div>
         </div>

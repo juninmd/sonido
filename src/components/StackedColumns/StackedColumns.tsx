@@ -69,7 +69,7 @@ export function StackedColumns({
       minHeight={`${height + 40}px`}
     >
       <figure
-        className={cx("sn-stacked", className)}
+        className="sn-stacked"
         style={{ "--sn-stacked-h": `${height}px`, "--sn-stacked-cols": Math.max(1, data.length) } as Vars}
       >
         <div className="sn-stacked__chart" aria-hidden>

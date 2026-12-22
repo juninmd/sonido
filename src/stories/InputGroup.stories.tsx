@@ -4,6 +4,7 @@ import { InputGroup } from "../index";
 
 const code = `function Demo() {
   const [link, setLink] = useState("minha-colecao");
+  const { state, copy } = useCopy();
   return (
     <Stack gap="md" style={{ maxWidth: 420 }}>
       <InputGroup>
@@ -13,7 +14,7 @@ const code = `function Demo() {
           value={link}
           onChange={(e) => setLink(e.target.value)}
         />
-        <InputGroup.Button onClick={() => navigator.clipboard?.writeText(link)}>Copiar</InputGroup.Button>
+        <InputGroup.Button onClick={() => copy(link)}>{state === "copied" ? "Copiado" : "Copiar"}</InputGroup.Button>
       </InputGroup>
       <InputGroup>
         <InputGroup.Addon>R$</InputGroup.Addon>

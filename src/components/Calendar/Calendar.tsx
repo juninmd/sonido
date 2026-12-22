@@ -60,7 +60,12 @@ export function Calendar({
   ...rest
 }: CalendarProps) {
   const { locale, messages } = useSonido();
-  const [focus, setFocus] = useState(() => startOfDay(range?.start ?? value ?? new Date()));
+  const chosen = range ? range.start : value;
+  const [focus, setFocus] = useState(() => {
+    const d = startOfDay(chosen ?? new Date());
+    if (min && d < startOfDay(min)) return startOfDay(min);
+    return max && d > startOfDay(max) ? startOfDay(max) : d;
+  });
   const grid = useRef<HTMLTableElement>(null);
   const moved = useRef(false);
 
@@ -68,6 +73,14 @@ export function Calendar({
     if (!moved.current) return;
     grid.current?.querySelector<HTMLButtonElement>(`[data-day="${key(focus)}"]`)?.focus();
   }, [focus]);
+
+  // Valor trocado por fora leva o calendário ao mês dele, sem roubar o foco.
+  const chosenKey = chosen ? key(chosen) : null;
+  useEffect(() => {
+    if (!chosenKey) return;
+    moved.current = false;
+    setFocus((f) => (key(f) === chosenKey ? f : parseKey(chosenKey)));
+  }, [chosenKey]);
 
   const off = (d: Date) =>
     (!!min && d < startOfDay(min)) || (!!max && d > startOfDay(max)) || (isDisabled?.(d) ?? false);
@@ -77,6 +90,10 @@ export function Calendar({
     const start = addDays(first, -((first.getDay() - weekStartsOn + 7) % 7));
     return Array.from({ length: 6 }, (_, w) => Array.from({ length: 7 }, (_, i) => addDays(start, w * 7 + i)));
   }, [focus, weekStartsOn]);
+
+  // O dia que recebe o Tab: botão desabilitado não recebe foco, então cai no primeiro dia livre do mês.
+  const inMonth = weeks.flat().filter((d) => d.getMonth() === focus.getMonth());
+  const tabStop = off(focus) ? inMonth.find((d) => !off(d)) : focus;
 
   const weekdays = useMemo(() => {
     const fmt = new Intl.DateTimeFormat(locale, { weekday: "short" });
@@ -101,6 +118,12 @@ export function Calendar({
   const go = (d: Date) => {
     moved.current = true;
     setFocus(d);
+  };
+
+  // Os botões de mês mantêm o foco: levá-lo ao dia faria o próximo Enter escolher uma data.
+  const turn = (n: 1 | -1) => {
+    moved.current = false;
+    setFocus(addMonths(focus, n));
   };
 
   // Procura o dia habilitado a partir de `from`, andando `dir` dias, até `span` dias. Sem nenhum, o foco não sai.
@@ -140,12 +163,7 @@ export function Calendar({
   return (
     <div data-slot="calendar" {...rest} className={cx("sn-calendar", className)}>
       <div className="sn-calendar__head">
-        <button
-          type="button"
-          className="sn-calendar__nav"
-          aria-label={messages.previousMonth}
-          onClick={() => go(addMonths(focus, -1))}
-        >
+        <button type="button" className="sn-calendar__nav" aria-label={messages.previousMonth} onClick={() => turn(-1)}>
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden>
             <path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
           </svg>
@@ -153,12 +171,7 @@ export function Calendar({
         <h2 className="sn-calendar__title" aria-live="polite">
           {title}
         </h2>
-        <button
-          type="button"
-          className="sn-calendar__nav"
-          aria-label={messages.nextMonth}
-          onClick={() => go(addMonths(focus, 1))}
-        >
+        <button type="button" className="sn-calendar__nav" aria-label={messages.nextMonth} onClick={() => turn(1)}>
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden>
             <path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
           </svg>
@@ -188,11 +201,11 @@ export function Calendar({
                     <button
                       type="button"
                       data-day={key(d)}
-                      tabIndex={same(focus, d) ? 0 : -1}
+                      tabIndex={tabStop && same(tabStop, d) ? 0 : -1}
                       aria-label={dayLabel.format(d)}
                       aria-current={same(today, d) ? "date" : undefined}
                       aria-pressed={sel || inside}
-                      data-autofocus={autoFocus && same(focus, d) ? "" : undefined}
+                      data-autofocus={autoFocus && tabStop && same(tabStop, d) ? "" : undefined}
                       disabled={disabled}
                       className={cx(
                         "sn-calendar__day",

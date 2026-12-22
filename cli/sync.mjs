@@ -11,11 +11,11 @@ export const sha = (text) => createHash("sha256").update(text).digest("hex").sli
 
 export function readLock(cwd) {
   const f = join(cwd, LOCK_FILE);
-  const empty = { version: null, components: [], files: {} };
+  const empty = { version: null, components: [], files: {}, dirs: {} };
   if (!existsSync(f)) return empty;
   try {
     const c = JSON.parse(readFileSync(f, "utf8"));
-    return { ...empty, ...c, files: { ...c.files } };
+    return { ...empty, ...c, files: { ...c.files }, dirs: { ...c.dirs } };
   } catch {
     return empty;
   }

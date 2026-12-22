@@ -64,7 +64,13 @@ export function RouteMap({
   };
   const activeTraffic = (["free", "slow", "jam", "stop"] as const).filter((t) => segments.some((s) => s.traffic === t));
   return (
-    <figure data-slot="route-map" {...rest} className={cx("sn-map", className)} style={{ height }} aria-label={label}>
+    <figure
+      data-slot="route-map"
+      {...rest}
+      className={cx("sn-map", className)}
+      style={{ height, ...rest.style }}
+      aria-label={label}
+    >
       <svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid meet" overflow="visible" role="group" aria-label={label}>
         <defs>
           <pattern id={`g${gid}`} width="8" height="8" patternUnits="userSpaceOnUse">

@@ -4,11 +4,11 @@ import {
   type HTMLAttributes,
   type ReactNode,
   useContext,
-  useLayoutEffect,
   useRef,
   useState,
 } from "react";
 import { cx } from "../../utils/cx";
+import { useCaret } from "../../utils/useCaret";
 import "./InputOTP.css";
 
 interface OtpContext {
@@ -73,18 +73,9 @@ function InputOTPRoot({
   ...rest
 }: InputOTPProps) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const pendingCaret = useRef<number | null>(null);
+  const holdCaret = useCaret();
   const [caret, setCaret] = useState(0);
   const [focused, setFocused] = useState(false);
-
-  // Mantém o cursor onde o usuário estava depois que o valor filtrado é reescrito pelo React.
-  useLayoutEffect(() => {
-    const at = pendingCaret.current;
-    if (at != null && inputRef.current) {
-      inputRef.current.setSelectionRange(at, at);
-      pendingCaret.current = null;
-    }
-  });
 
   const syncCaret = () => setCaret(inputRef.current?.selectionStart ?? 0);
 
@@ -93,8 +84,9 @@ function InputOTPRoot({
     const cursor = e.target.selectionStart ?? raw.length;
     const keep = (s: string) => [...s].filter((c) => pattern.test(c)).join("");
     const next = keep(raw).slice(0, maxLength);
-    pendingCaret.current = Math.min(keep(raw.slice(0, cursor)).length, next.length);
-    setCaret(pendingCaret.current);
+    const at = Math.min(keep(raw.slice(0, cursor)).length, next.length);
+    holdCaret(e.target, at);
+    setCaret(at);
     if (next !== value) {
       onChange(next);
       if (next.length === maxLength) onComplete?.(next);

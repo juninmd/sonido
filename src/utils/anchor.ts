@@ -16,3 +16,11 @@ export function supportsAnchor(): boolean {
 export function anchorName(id: string): string {
   return `--sn-a-${id.replace(/[^a-zA-Z0-9]/g, "")}`;
 }
+
+/**
+ * Onde montar uma camada flutuante. Dentro de um `<dialog>` modal tudo que fica fora dele é inerte
+ * (não recebe clique nem foco), então a camada precisa morar no próprio diálogo.
+ */
+export function layerHost(anchor: Element | null): Element {
+  return anchor?.closest("dialog") ?? document.body;
+}

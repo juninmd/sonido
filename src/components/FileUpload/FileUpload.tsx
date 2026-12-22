@@ -1,4 +1,5 @@
 import { type HTMLAttributes, type ReactNode, useId, useRef, useState } from "react";
+import { acceptsFile } from "../../utils/accept";
 import { cx } from "../../utils/cx";
 import { formatBytes } from "../../utils/format";
 import { useSonido } from "../SonidoProvider";
@@ -9,7 +10,7 @@ export interface FileUploadProps extends Omit<HTMLAttributes<HTMLElement>, "onCh
   /** Arquivos escolhidos (controlado). */
   files: File[];
   onChange: (files: File[]) => void;
-  /** Igual ao `accept` do input: "image/*,.pdf". */
+  /** Igual ao `accept` do input: "image/*,.pdf". Também vale para arquivos soltos na área. */
   accept?: string;
   multiple?: boolean;
   /** Tamanho máximo por arquivo, em bytes. Os maiores são recusados com aviso. */
@@ -46,10 +47,15 @@ export function FileUpload({
 
   const add = (list: FileList | null) => {
     if (!list) return;
+    // O `accept` do input só filtra a janela de escolha; o que é solto na área chega sem filtro.
+    const rules = accept?.split(",").filter((r) => r.trim()) ?? [];
+    const problem = (f: File) => {
+      if (rules.length && !acceptsFile(f, rules)) return messages.fileTypeNotAllowed(f.name);
+      return maxSize && f.size > maxSize ? messages.fileTooLarge(f.name, formatBytes(maxSize, locale)) : null;
+    };
     const incoming = [...list];
-    const big = maxSize ? incoming.filter((f) => f.size > maxSize) : [];
-    const ok = incoming.filter((f) => !big.includes(f));
-    setRejected(big.map((f) => messages.fileTooLarge(f.name, formatBytes(maxSize ?? 0, locale))));
+    const ok = incoming.filter((f) => !problem(f));
+    setRejected(incoming.map(problem).filter((p) => p !== null));
     // Ignora arquivos idênticos (mesmo nome, tamanho e data) já presentes ou repetidos no mesmo lote: a chave da lista depende disso.
     const same = (a: File, b: File) => a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;
     const fresh = ok.filter((f, i) => !files.some((g) => same(f, g)) && ok.findIndex((g) => same(f, g)) === i);

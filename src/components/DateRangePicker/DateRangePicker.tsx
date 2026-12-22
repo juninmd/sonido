@@ -14,17 +14,15 @@ export interface DateRangePickerProps extends Pick<CalendarProps, "min" | "max" 
   placeholder?: string;
   hint?: string;
   error?: string;
-  /** Atalhos "Últimos N dias" que terminam hoje. Passe `[]` para esconder. Padrão: 7, 14 e 30. */
+  /** Atalhos "Últimos N dias" que terminam hoje. Passe `[]` para esconder. Os que saem de `min`/`max` ficam desabilitados. Padrão: 7, 14 e 30. */
   presets?: number[];
   /** Formato de cada data no campo. Padrão: `dateStyle: "medium"` no locale do provider. */
   format?: Intl.DateTimeFormatOptions;
   className?: string;
 }
 
-const today = () => {
-  const n = new Date();
-  return new Date(n.getFullYear(), n.getMonth(), n.getDate());
-};
+const dayOf = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const today = () => dayOf(new Date());
 
 /** Campo de período: abre um `Calendar` em modo intervalo num `Popover`, com atalhos. Fecha ao completar o intervalo. */
 export function DateRangePicker({
@@ -78,20 +76,24 @@ export function DateRangePicker({
           <div className="sn-daterange">
             {presets.length > 0 && (
               <div className="sn-daterange__presets">
-                {presets.map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    className="sn-daterange__preset"
-                    onClick={() => {
-                      const end = today();
-                      onChange({ start: new Date(end.getFullYear(), end.getMonth(), end.getDate() - (n - 1)), end });
-                      close();
-                    }}
-                  >
-                    {messages.lastDays(n)}
-                  </button>
-                ))}
+                {presets.map((n) => {
+                  const end = today();
+                  const start = new Date(end.getFullYear(), end.getMonth(), end.getDate() - (n - 1));
+                  return (
+                    <button
+                      key={n}
+                      type="button"
+                      className="sn-daterange__preset"
+                      disabled={(!!cal.min && start < dayOf(cal.min)) || (!!cal.max && end > dayOf(cal.max))}
+                      onClick={() => {
+                        onChange({ start, end });
+                        close();
+                      }}
+                    >
+                      {messages.lastDays(n)}
+                    </button>
+                  );
+                })}
               </div>
             )}
             <Calendar

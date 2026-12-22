@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from "react";
-import { cx } from "../../utils/cx";
 import { DataState } from "../DataState/DataState";
 import "./Heatmap.css";
 
@@ -57,7 +56,7 @@ export function Heatmap({
       emptyTitle={emptyTitle}
       className={className}
     >
-      <figure className={cx("sn-heat", className)} aria-label={label} style={{ "--cols": cols } as CSSProperties}>
+      <figure className="sn-heat" aria-label={label} style={{ "--cols": cols } as CSSProperties}>
         <div className="sn-heat__grid" role="table" aria-label={label}>
           {data.map((row, r) => (
             // biome-ignore lint/a11y/useFocusableInteractive: tabela estática, linhas não são interativas

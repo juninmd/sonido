@@ -12,6 +12,7 @@ import {
 import { anchorName } from "../../utils/anchor";
 import { cx } from "../../utils/cx";
 import { type TypeaheadState, typeaheadIndex } from "../../utils/typeahead";
+import { useActiveScroll } from "../../utils/useActiveScroll";
 import "../TextField/TextField.css";
 import "./SelectMenu.css";
 
@@ -108,10 +109,7 @@ export function SelectMenu({
     return () => document.removeEventListener("pointerdown", off);
   }, [open]);
 
-  useEffect(() => {
-    if (open)
-      list.current?.querySelector<HTMLElement>(`[data-index="${active}"]`)?.scrollIntoView?.({ block: "nearest" });
-  }, [open, active]);
+  useActiveScroll(list, open, active);
 
   const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (disabled || e.altKey || e.ctrlKey || e.metaKey) return;

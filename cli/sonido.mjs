@@ -49,6 +49,13 @@ Opções:
   --strict                lint: avisos também quebram (código de saída 1).
 `;
 
+const fail = (msg) => {
+  process.stderr.write(`sonido: ${msg}\n`);
+  process.exit(1);
+};
+
+const VALUE_OPTIONS = ["dir", "title", "theme", "locale", "mode", "name", "format", "out"];
+
 function parse(argv) {
   const args = [];
   const opts = {};
@@ -58,11 +65,16 @@ function parse(argv) {
     else if (a === "--json") opts.json = true;
     else if (a === "--strict") opts.strict = true;
     else if (a === "--help" || a === "-h") opts.help = true;
+    else if (a === "--version" || a === "-v") opts.version = true;
     else if (a.startsWith("--")) {
       const body = a.slice(2);
       const eq = body.indexOf("=");
-      if (eq === -1) opts[body] = argv[++i];
-      else opts[body.slice(0, eq)] = body.slice(eq + 1);
+      const name = eq === -1 ? body : body.slice(0, eq);
+      // Opção errada ou sem valor para aqui: ignorada, ela engolia o argumento seguinte ou caía no padrão calada.
+      if (!VALUE_OPTIONS.includes(name)) fail(`opção "--${name}" não existe. Veja: sonido --help.`);
+      const value = eq === -1 ? argv[++i] : body.slice(eq + 1);
+      if (!value || (eq === -1 && value.startsWith("--"))) fail(`--${name} precisa de um valor.`);
+      opts[name] = value;
     } else args.push(a);
   }
   return { cmd: args.shift(), args, opts };
@@ -70,10 +82,6 @@ function parse(argv) {
 
 const cwd = process.cwd();
 const rel = (p) => relative(cwd, p) || ".";
-const fail = (msg) => {
-  process.stderr.write(`sonido: ${msg}\n`);
-  process.exit(1);
-};
 
 // Valores vindos da linha de comando entram em index.html/src/sonido.tsx/App.tsx/CSS gerado:
 // tema e nome de tema são slugs (sem aspas/espaço, sem quebrar atributo ou string),
@@ -266,7 +274,12 @@ async function addComponents(names, opts, log) {
   const plan = await componentFiles(names, opts);
   const lock = readLock(cwd);
   for (const { file, src } of plan.files) if (write(file, src, opts.force, log)) lock.files[lockKey(file)] = sha(src);
-  writeLock(cwd, { ...lock, version, components: [...lock.components, ...names] });
+  const dirs = { ...lock.dirs };
+  for (const n of names) {
+    if (opts.dir) dirs[n] = lockKey(plan.ui);
+    else delete dirs[n];
+  }
+  writeLock(cwd, { ...lock, version, components: [...lock.components, ...names], dirs });
   return plan;
 }
 
@@ -276,13 +289,22 @@ async function syncPlan(names, opts) {
   const wanted = names.map((n) => findComponent(n) ?? fail(`"${n}" não é um componente. Veja: sonido list.`));
   const targets = wanted.length ? wanted : lock.components.filter((c) => findComponent(c));
   if (!targets.length) fail(`nada registrado em ${LOCK_FILE}. Rode sonido add <componente> antes, ou passe os nomes.`);
-  const { files } = await componentFiles(targets, opts);
-  const items = files.map(({ file, src }) => {
-    const key = lockKey(file);
-    const local = existsSync(file) ? readFileSync(file, "utf8") : null;
-    return { file, key, src, local, state: classify({ local, next: src, base: lock.files[key] }) };
-  });
-  return { lock, targets, items };
+  // Cada componente é conferido na pasta em que o add o gravou (--dir), não na pasta padrão.
+  const byDir = new Map();
+  for (const t of targets) {
+    const dir = opts.dir ?? lock.dirs[t];
+    byDir.set(dir, [...(byDir.get(dir) ?? []), t]);
+  }
+  const items = new Map();
+  for (const [dir, group] of byDir) {
+    const { files } = await componentFiles(group, { ...opts, dir });
+    for (const { file, src } of files) {
+      const key = lockKey(file);
+      const local = existsSync(file) ? readFileSync(file, "utf8") : null;
+      items.set(key, { file, key, src, local, state: classify({ local, next: src, base: lock.files[key] }) });
+    }
+  }
+  return { lock, targets, items: [...items.values()] };
 }
 
 const commands = {
@@ -359,7 +381,7 @@ const commands = {
       const { comps, npm, ui, cfg } = await addComponents(asComps, opts, log);
       const extra = comps.filter((c) => !asComps.includes(c));
       process.stdout.write(
-        `${log.join("\n")}\n\n${comps.length} componente(s)${extra.length ? ` (dependências: ${extra.map(kebab).join(", ")})` : ""} em ${rel(ui)}.${npm.length ? `\nInstale também: npm i ${npm.join(" ")}` : ""}\n${readConfig() ? "" : "Sem components.json: usei o padrão. Rode sonido init para criar um.\n"}Use:\n  import { ${asComps[0]} } from "${cfg.aliases.ui}/${asComps[0]}";\n`,
+        `${log.join("\n")}\n\n${comps.length} componente(s)${extra.length ? ` (dependências: ${extra.map(kebab).join(", ")})` : ""} em ${rel(ui)}.${npm.length ? `\nInstale também: npm i ${npm.join(" ")}` : ""}\n${readConfig() ? "" : "Sem components.json: usei o padrão. Rode sonido init para criar um.\n"}Use:\n  import { ${asComps[0]} } from "${opts.dir ? `./${lockKey(ui)}` : cfg.aliases.ui}/${asComps[0]}";\n`,
       );
     }
     if (!asBlocks.length) return;
@@ -492,11 +514,14 @@ export function Sonido({ children }: { children: ReactNode }) {
   },
 
   async theme([accent], opts) {
-    if (!accent || !/^#?[0-9a-f]{6}$/i.test(accent)) fail('passe a cor da marca em hex. Ex.: sonido theme "#0ea5e9"');
+    if (!accent || !/^#?(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(accent))
+      fail('passe a cor da marca em hex. Ex.: sonido theme "#0ea5e9"');
     const name = checkThemeName(opts.name ?? "minha-marca");
+    const mode = opts.mode ?? "dark";
+    if (mode !== "dark" && mode !== "light") fail(`--mode "${mode}" inválido. Use dark ou light.`);
     const { createTheme, themeToCss, contrastRatio } = await import(pathToFileURL(join(DIST, "theme.js")).href);
     const hex = accent.startsWith("#") ? accent : `#${accent}`;
-    const v = createTheme({ accent: hex, mode: opts.mode === "light" ? "light" : "dark" });
+    const v = createTheme({ accent: hex, mode });
     const r = (a, b) => contrastRatio(v[a], v[b]).toFixed(1);
     const css = `/* Tema "${name}" gerado por: npx @juninmd/sonido theme ${hex}
  * Contraste: texto ${r("--sn-color-text", "--sn-color-surface")}:1, ação ${r("--sn-color-accent", "--sn-color-surface")}:1, texto sobre ação ${r("--sn-color-on-accent", "--sn-color-accent")}:1
@@ -540,7 +565,8 @@ ${themeToCss(v, `:root[data-theme="${name}"]`)}
 };
 
 const { cmd, args, opts } = parse(process.argv.slice(2));
-if (!cmd || opts.help || cmd === "help") process.stdout.write(HELP);
-else if (cmd === "--version" || cmd === "-v" || cmd === "version") process.stdout.write(`${version}\n`);
+if (opts.version) process.stdout.write(`${version}\n`);
+else if (!cmd || opts.help || cmd === "help") process.stdout.write(HELP);
+else if (cmd === "version") process.stdout.write(`${version}\n`);
 else if (!commands[cmd]) fail(`comando "${cmd}" não existe.\n\n${HELP}`);
 else await commands[cmd](args, opts);

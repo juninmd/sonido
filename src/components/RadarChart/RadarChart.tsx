@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { cx } from "../../utils/cx";
 import { seriesTone, type Tone, toneVar } from "../../utils/tone";
 import { DataState } from "../DataState/DataState";
 import "./RadarChart.css";
@@ -55,8 +54,7 @@ function RadarChartBody({
   tone,
   showValues = false,
   format = (value) => `${Math.round(value)}`,
-  className,
-}: Omit<RadarChartProps, "loading" | "error" | "onRetry" | "emptyTitle">) {
+}: Omit<RadarChartProps, "loading" | "error" | "onRetry" | "emptyTitle" | "className">) {
   const count = data.length;
   const center = size / 2;
   const radius = center - 46;
@@ -70,7 +68,7 @@ function RadarChartBody({
   const area = points.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
 
   return (
-    <figure className={cx("sn-radar", className)}>
+    <figure className="sn-radar">
       {count >= 3 ? (
         <svg viewBox={`-48 -48 ${size + 96} ${size + 96}`} width={size} height={size} aria-hidden>
           {Array.from({ length: levels }, (_, index) => (index + 1) / levels).map((fraction) => (

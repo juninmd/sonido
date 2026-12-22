@@ -63,7 +63,7 @@ function SliderSingle({
       data-slot="slider"
       {...rest}
       className={cx("sn-slider", className)}
-      style={{ "--sn-pct": `${pct}%` } as CSSProperties}
+      style={{ ...rest.style, "--sn-pct": `${pct}%` } as CSSProperties}
     >
       <div className="sn-slider__meta">
         <label htmlFor={id}>{label}</label>
@@ -116,7 +116,7 @@ function SliderRange({
       aria-labelledby={labelId}
       {...rest}
       className={cx("sn-slider sn-slider--range", className)}
-      style={{ "--sn-pct-start": `${pStart}%`, "--sn-pct-end": `${pEnd}%` } as CSSProperties}
+      style={{ ...rest.style, "--sn-pct-start": `${pStart}%`, "--sn-pct-end": `${pEnd}%` } as CSSProperties}
     >
       <div className="sn-slider__meta">
         <span id={labelId}>{label}</span>

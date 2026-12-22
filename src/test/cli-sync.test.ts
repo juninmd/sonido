@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -59,5 +59,14 @@ describe("sonido diff e update", () => {
     expect(run("update", "button").status).toBe(0);
     expect(readFileSync(button(), "utf8")).toBe(original);
     expect(run("diff", "nao-existe").status).toBe(1);
+  });
+
+  it("componente copiado com --dir é conferido naquela pasta, sem criar cópia na pasta padrão", () => {
+    const add = run("add", "kbd", "--dir", "src/ds");
+    expect(add.stdout).toContain('from "./src/ds/Kbd"');
+    expect(run("diff").stdout).toContain("Nada para atualizar");
+    expect(run("update").status).toBe(0);
+    expect(existsSync(join(dir, "src/ds/Kbd/Kbd.tsx"))).toBe(true);
+    expect(existsSync(join(dir, "src/components/ui/Kbd"))).toBe(false);
   });
 });

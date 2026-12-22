@@ -79,7 +79,7 @@ export function Artwork({
       data-slot="artwork"
       {...rest}
       className={cx("sn-artwork", `sn-artwork--${ratio}`, fit === "contain" && "sn-artwork--contain", className)}
-      style={style}
+      style={{ ...style, ...rest.style }}
     >
       {(!showImg || !chain.loaded) && (
         <div className="sn-artwork__placeholder" aria-hidden>

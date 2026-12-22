@@ -1,4 +1,4 @@
-import { type HTMLAttributes, type ReactNode, useRef, useState } from "react";
+import { type HTMLAttributes, type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { Button } from "../Button";
 import { useSonido } from "../SonidoProvider";
@@ -34,6 +34,22 @@ export function SortableList({ label, items, onReorder, onRemove, className, ...
     onReorder(from, to);
     const item = items[from];
     if (item) setAnnounce(messages.movedTo(item.label, to + 1, items.length));
+  };
+
+  // Botão que desabilita na ponta (ou some com a linha) derruba o foco no body: devolve ao botão útil mais próximo.
+  const refocus = useRef<{ index: number; button: number } | null>(null);
+  useEffect(() => {
+    const next = refocus.current;
+    refocus.current = null;
+    if (!next) return;
+    const row = rows.current?.children[Math.min(next.index, items.length - 1)];
+    const buttons = [...(row?.querySelectorAll<HTMLButtonElement>(".sn-sortable__actions button") ?? [])];
+    const wanted = buttons[next.button];
+    (wanted?.disabled ? buttons.find((b) => !b.disabled) : wanted)?.focus();
+  }, [items]);
+  const press = (from: number, to: number) => {
+    refocus.current = { index: to, button: to < from ? 0 : 1 };
+    move(from, to);
   };
 
   // Toque e caneta: o HTML5 drag-and-drop não funciona em muitos celulares, então o puxador usa pointer events.
@@ -92,7 +108,7 @@ export function SortableList({ label, items, onReorder, onRemove, className, ...
                 size="sm"
                 aria-label={`${messages.moveUp}: ${item.label}`}
                 disabled={index === 0}
-                onClick={() => move(index, index - 1)}
+                onClick={() => press(index, index - 1)}
               >
                 <span aria-hidden="true">↑</span>
               </Button>
@@ -101,7 +117,7 @@ export function SortableList({ label, items, onReorder, onRemove, className, ...
                 size="sm"
                 aria-label={`${messages.moveDown}: ${item.label}`}
                 disabled={index === items.length - 1}
-                onClick={() => move(index, index + 1)}
+                onClick={() => press(index, index + 1)}
               >
                 <span aria-hidden="true">↓</span>
               </Button>
@@ -110,7 +126,10 @@ export function SortableList({ label, items, onReorder, onRemove, className, ...
                   variant="ghost"
                   size="sm"
                   aria-label={`${messages.removeItem}: ${item.label}`}
-                  onClick={() => onRemove(item.id)}
+                  onClick={() => {
+                    refocus.current = { index, button: 2 };
+                    onRemove(item.id);
+                  }}
                 >
                   <span aria-hidden="true">×</span>
                 </Button>

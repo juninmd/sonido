@@ -135,7 +135,7 @@ export function ForceGraph({
         data-slot="force-graph"
         {...rest}
         className={cx("sn-fgraph", "sn-fgraph--empty", className)}
-        style={{ minHeight: height }}
+        style={{ minHeight: height, ...rest.style }}
       >
         {empty}
       </div>

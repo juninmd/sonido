@@ -55,7 +55,7 @@ export function BrandReveal({
       role="img"
       aria-label={label}
       className={cx("sn-reveal", !reduced && "sn-reveal--play", className)}
-      style={{ "--sn-reveal-size": `${size}px`, "--sn-reveal-dur": `${duration}ms` } as CSSProperties}
+      style={{ ...rest.style, "--sn-reveal-size": `${size}px`, "--sn-reveal-dur": `${duration}ms` } as CSSProperties}
     >
       <span className="sn-reveal__blob" aria-hidden="true" />
       <span className="sn-reveal__mark" aria-hidden="true">

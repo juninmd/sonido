@@ -32,7 +32,7 @@ export function ProgressRing({
       data-slot="progress-ring"
       {...rest}
       className={cx("sn-ring", className)}
-      style={{ width: size, height: size }}
+      style={{ width: size, height: size, ...rest.style }}
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}

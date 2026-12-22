@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { type PointerEvent, useId, useState } from "react";
-import { cx } from "../../utils/cx";
 import { seriesTone, type Tone, toneVar } from "../../utils/tone";
 import { useSize } from "../../utils/useSize";
 import { DataState } from "../DataState/DataState";
@@ -57,8 +56,7 @@ function AreaChartBody({
   variant = "area",
   ticks = 4,
   legend = true,
-  className,
-}: Omit<AreaChartProps, "loading" | "error" | "onRetry" | "emptyTitle">) {
+}: Omit<AreaChartProps, "loading" | "error" | "onRetry" | "emptyTitle" | "className">) {
   const { locale } = useSonido();
   const format = formatProp ?? ((n: number) => n.toLocaleString(locale));
   const [ref, { width: w }] = useSize<HTMLDivElement>();
@@ -68,9 +66,18 @@ function AreaChartBody({
   const n = labels.length;
   const iw = W - PAD.l - PAD.r;
   const ih = height - PAD.t - PAD.b;
-  const max = niceMax(Math.max(0, ...series.flatMap((s) => s.values)));
+  const all = series.flatMap((s) => s.values);
+  const lowest = Math.min(0, ...all);
+  // Com valores negativos (saldo, variação) o eixo desce abaixo do zero, em passos iguais aos de cima.
+  const step = niceMax(Math.max(0, ...all, -lowest) / ticks);
+  const min = lowest < 0 ? -step * Math.ceil(-lowest / step) : 0;
+  const max = lowest < 0 ? step * Math.ceil(Math.max(0, ...all) / step) : niceMax(Math.max(0, ...all));
+  const marks =
+    lowest < 0
+      ? Array.from({ length: Math.round((max - min) / step) + 1 }, (_, t) => min + step * t)
+      : Array.from({ length: ticks + 1 }, (_, t) => (max / ticks) * t);
   const x = (i: number) => PAD.l + (n <= 1 ? iw / 2 : (i / (n - 1)) * iw);
-  const y = (v: number) => PAD.t + ih - (v / max) * ih;
+  const y = (v: number) => PAD.t + ih - ((v - min) / (max - min)) * ih;
   const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 70))));
 
   const move = (e: PointerEvent<SVGRectElement>) => {
@@ -80,24 +87,21 @@ function AreaChartBody({
   };
 
   return (
-    <figure className={cx("sn-areachart", className)}>
+    <figure className="sn-areachart">
       {legend && series.length > 1 && (
         <Legend className="sn-areachart__legend" items={series.map((s) => ({ label: s.name, tone: s.tone }))} />
       )}
       <div ref={ref} className="sn-areachart__box">
         {w > 0 && (
           <svg viewBox={`0 0 ${W} ${height}`} width={W} height={height} aria-hidden className="sn-areachart__svg">
-            {Array.from({ length: ticks + 1 }, (_, t) => {
-              const v = (max / ticks) * t;
-              return (
-                <g key={v}>
-                  <line className="sn-areachart__grid" x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} />
-                  <text className="sn-areachart__tick" x={PAD.l - 8} y={y(v) + 4} textAnchor="end">
-                    {format(v)}
-                  </text>
-                </g>
-              );
-            })}
+            {marks.map((v) => (
+              <g key={v}>
+                <line className="sn-areachart__grid" x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} />
+                <text className="sn-areachart__tick" x={PAD.l - 8} y={y(v) + 4} textAnchor="end">
+                  {format(v)}
+                </text>
+              </g>
+            ))}
             {labels.map((l, i) =>
               i % every === 0 ? (
                 // biome-ignore lint/suspicious/noArrayIndexKey: rótulos do eixo podem repetir; a ordem é fixa
@@ -121,10 +125,7 @@ function AreaChartBody({
                           <stop offset="1" style={{ stopColor: c, stopOpacity: 0 }} />
                         </linearGradient>
                       </defs>
-                      <path
-                        d={`${d}L${x(n - 1)} ${PAD.t + ih}L${x(0)} ${PAD.t + ih}Z`}
-                        style={{ fill: `url(#${gid}-${si})` }}
-                      />
+                      <path d={`${d}L${x(n - 1)} ${y(0)}L${x(0)} ${y(0)}Z`} style={{ fill: `url(#${gid}-${si})` }} />
                     </>
                   )}
                   <path d={d} className="sn-areachart__line" style={{ stroke: c }} />

@@ -104,7 +104,7 @@ export function AlertCard({
       data-enter={enter}
       data-tone={tone === "warning" ? "warn" : tone === "neutral" ? "muted" : tone}
       data-severe={severe || undefined}
-      style={sky ? ({ "--sn-ac-sky": sky } as React.CSSProperties) : undefined}
+      style={{ ...rest.style, ...(sky && { "--sn-ac-sky": sky }) } as React.CSSProperties}
     >
       <canvas ref={canvas} className="sn-alertcard__fx" aria-hidden />
       {severe && <span className="sn-alertcard__alarm" aria-hidden />}

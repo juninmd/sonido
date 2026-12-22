@@ -111,7 +111,7 @@ export function Sunburst({
       emptyTitle={emptyTitle}
       className={className}
     >
-      <div className={cx("sn-sunburst", className)} style={{ maxWidth: size }}>
+      <div className="sn-sunburst" style={{ maxWidth: size }}>
         <svg viewBox="-162 -162 324 324" role="group" aria-label={label}>
           {slices.map((s) => (
             <path

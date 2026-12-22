@@ -100,6 +100,7 @@ export function ConfirmButton({
       className={cx("sn-confirm", appearance === "inline" && "sn-confirm--inline")}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
+          e.preventDefault();
           e.stopPropagation();
           setAsking(false);
         }

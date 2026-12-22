@@ -29,7 +29,7 @@ export function AmbientBackdrop({
       {...rest}
       aria-hidden
       className={cx("sn-ambient", `sn-ambient--${position}`, animated && "sn-ambient--animated", className)}
-      style={style}
+      style={{ ...style, ...rest.style }}
     />
   );
 }

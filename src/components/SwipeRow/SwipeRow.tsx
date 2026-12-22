@@ -73,7 +73,7 @@ export function SwipeRow({ children, actions, itemLabel, className, ...rest }: S
       data-slot="swipe-row"
       {...rest}
       className={cx("sn-swipe", open && "sn-swipe--open", dx !== null && "sn-swipe--dragging", className)}
-      style={{ "--sn-swipe-dx": `${offset}px` } as CSSProperties}
+      style={{ ...rest.style, "--sn-swipe-dx": `${offset}px` } as CSSProperties}
       onKeyDown={(e) => {
         if (e.key === "Escape" && open) set(false, "more");
       }}

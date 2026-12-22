@@ -186,6 +186,26 @@ describe("CLI sonido", () => {
     }
   });
 
+  it("opção errada ou sem valor para com erro em vez de cair no padrão calada", () => {
+    for (const [args, msg] of [
+      [["theme", "#0ea5e9", "--nme", "x"], '"--nme" não existe'],
+      [["theme", "#0ea5e9", "--name"], "--name precisa de um valor"],
+      [["theme", "#0ea5e9", "--name", "--mode=light"], "--name precisa de um valor"],
+      [["theme", "#0ea5e9", "--mode", "claro"], '--mode "claro" inválido'],
+    ] as const) {
+      const r = run(ROOT, ...args);
+      expect(r.status, args.join(" ")).toBe(1);
+      expect(r.stderr).toContain(msg);
+      expect(r.stdout).toBe("");
+    }
+  });
+
+  it("aceita hex curto e responde a --version", () => {
+    expect(run(ROOT, "theme", "#0af").stdout).toContain('data-theme="minha-marca"');
+    expect(run(ROOT, "--version").stdout).toMatch(/^\d+\.\d+\.\d+/);
+    expect(run(ROOT, "-v").stdout).toBe(run(ROOT, "version").stdout);
+  });
+
   it("falha com mensagem útil para bloco inexistente", () => {
     const r = run(ROOT, "add", "nada");
     expect(r.status).toBe(1);

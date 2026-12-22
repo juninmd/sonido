@@ -63,7 +63,7 @@ export function Captions({
       aria-label={label ?? messages.captions}
       data-size={size}
       data-color={color}
-      style={{ "--sn-caption-bg": `${bg}%` } as CSSProperties}
+      style={{ ...rest.style, "--sn-caption-bg": `${bg}%` } as CSSProperties}
     >
       <figcaption className="sn-captions__cue" style={captionsStyle} aria-live="off">
         {cue?.text ?? ""}

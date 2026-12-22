@@ -133,7 +133,7 @@ export function Treemap({
       className={className}
       minHeight={`${height}px`}
     >
-      <div className={cx("sn-treemap", className)}>
+      <div className="sn-treemap">
         {breadcrumb && (
           <nav className="sn-treemap__crumbs" aria-label={msg.path}>
             {ancestry(current).map((n, i, all) => (

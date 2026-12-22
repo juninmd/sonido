@@ -1,4 +1,5 @@
 import { type HTMLAttributes, type ReactNode, useEffect, useRef, useState } from "react";
+import { acceptsFile } from "../../utils/accept";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "./DropOverlay.css";
@@ -22,14 +23,6 @@ export interface DropOverlayProps extends Omit<HTMLAttributes<HTMLElement>, "onD
   disabled?: boolean;
   className?: string;
 }
-
-const matches = (file: File, accept: readonly string[]) =>
-  accept.some((a) => {
-    const rule = a.trim().toLowerCase();
-    if (rule.startsWith(".")) return file.name.toLowerCase().endsWith(rule);
-    if (rule.endsWith("/*")) return file.type.startsWith(rule.slice(0, -1));
-    return file.type === rule;
-  });
 
 const hasFiles = (e: DragEvent) => Boolean(e.dataTransfer?.types.includes("Files"));
 
@@ -80,7 +73,7 @@ export function DropOverlay({
       setDragging(false);
       const files = Array.from(e.dataTransfer?.files ?? []);
       const rules = acceptRef.current;
-      const kept = rules?.length ? files.filter((f) => matches(f, rules)) : files;
+      const kept = rules?.length ? files.filter((f) => acceptsFile(f, rules)) : files;
       if (kept.length) drop.current?.(kept);
     };
     window.addEventListener("dragenter", enter);

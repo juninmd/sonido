@@ -37,6 +37,9 @@ export interface UseFormOptions<V extends Record<string, unknown>, T> {
   mode?: "onBlur" | "onChange" | "onSubmit";
 }
 
+/** O bastante de um evento de submit; sem ele, `handleSubmit(fn)()` também funciona. */
+type SubmitLike = { preventDefault?: () => void; currentTarget?: unknown };
+
 export interface FormApi<V extends Record<string, unknown>, T> {
   values: V;
   errors: FormErrors<V>;
@@ -50,7 +53,7 @@ export interface FormApi<V extends Record<string, unknown>, T> {
   /** Valida tudo; devolve os dados tipados ou `null`. */
   validate: () => T | null;
   /** Envolve o seu envio: valida, foca o 1º erro e chama `fn` com os dados já tipados pelo schema. */
-  handleSubmit: (fn: (data: T) => unknown | Promise<unknown>) => (e?: { preventDefault?: () => void }) => Promise<void>;
+  handleSubmit: (fn: (data: T) => unknown | Promise<unknown>) => (e?: SubmitLike) => Promise<void>;
   reset: (values?: V) => void;
 }
 
@@ -114,16 +117,18 @@ export function useForm<V extends Record<string, unknown>, T = V>({
     return r.success ? r.data : null;
   }, [schema]);
   const handleSubmit = useCallback(
-    (fn: (data: T) => unknown | Promise<unknown>) => async (e?: { preventDefault?: () => void }) => {
+    (fn: (data: T) => unknown | Promise<unknown>) => async (e?: SubmitLike) => {
       e?.preventDefault?.();
+      // Lido já: o React zera `currentTarget` depois do handler. Limita a busca a este formulário.
+      const scope = e?.currentTarget instanceof HTMLFormElement ? e.currentTarget : document;
       setSubmitCount((n) => n + 1);
       const r = schema.safeParse(valuesRef.current);
       if (!r.success) {
         const first = String(r.error.issues[0]?.path[0] ?? "");
         if (typeof document !== "undefined" && first) {
           requestAnimationFrame(() => {
-            const el = document.querySelector<HTMLElement>(
-              `[data-sn-field="${first}"] :is(input,select,textarea,button)`,
+            const el = scope.querySelector<HTMLElement>(
+              `[data-sn-field=${JSON.stringify(first)}] :is(input,select,textarea,button)`,
             );
             el?.focus();
           });

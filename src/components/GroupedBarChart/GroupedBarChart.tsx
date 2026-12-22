@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { cx } from "../../utils/cx";
 import { seriesTone, toneVar } from "../../utils/tone";
 import { useSize } from "../../utils/useSize";
 import type { ChartSeries } from "../AreaChart";
@@ -42,8 +41,7 @@ function GroupedBarChartBody({
   height = 260,
   ticks = 4,
   legend = true,
-  className,
-}: Omit<GroupedBarChartProps, "loading" | "error" | "onRetry" | "emptyTitle">) {
+}: Omit<GroupedBarChartProps, "loading" | "error" | "onRetry" | "emptyTitle" | "className">) {
   const { locale } = useSonido();
   const format = formatProp ?? ((n: number) => n.toLocaleString(locale));
   const [ref, { width: w }] = useSize<HTMLDivElement>();
@@ -55,7 +53,7 @@ function GroupedBarChartBody({
   const band = iw / Math.max(1, labels.length);
   const bw = Math.max(4, Math.min(22, (band * 0.7) / Math.max(1, series.length) - 3));
   return (
-    <figure className={cx("sn-gbar", className)}>
+    <figure className="sn-gbar">
       {legend && series.length > 1 && (
         <Legend className="sn-gbar__legend" items={series.map((s) => ({ label: s.name, tone: s.tone }))} />
       )}

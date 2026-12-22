@@ -43,7 +43,8 @@ export function BarChart({
   emptyTitle,
   className,
 }: BarChartProps) {
-  const max = Math.max(1, ...data.map((d) => d.value));
+  // Só valores abaixo de 1 (taxas, frações) também usam a altura toda.
+  const max = Math.max(0, ...data.map((d) => d.value)) || 1;
   return (
     <DataState
       data-slot="bar-chart"
@@ -55,7 +56,7 @@ export function BarChart({
       className={className}
     >
       <figure
-        className={cx("sn-chart", `sn-chart--${orientation}`, highlight !== undefined && "sn-chart--focus", className)}
+        className={cx("sn-chart", `sn-chart--${orientation}`, highlight !== undefined && "sn-chart--focus")}
         style={{ ["--sn-chart-h" as string]: `${height}px` }}
       >
         <div className="sn-chart__plot" aria-hidden>

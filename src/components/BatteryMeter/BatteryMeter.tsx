@@ -29,7 +29,7 @@ export function BatteryMeter({ level, charging, showValue = true, low = 0.2, cla
       aria-valuemax={100}
       aria-valuenow={pct}
       aria-label={charging ? `Bateria ${pct}%, carregando` : `Bateria ${pct}%`}
-      style={{ "--sn-battery": `${pct}%`, "--sn-battery-n": pct / 100 } as CSSProperties}
+      style={{ ...rest.style, "--sn-battery": `${pct}%`, "--sn-battery-n": pct / 100 } as CSSProperties}
     >
       {showValue && <span className="sn-battery__value">{pct}%</span>}
       <span className="sn-battery__shell" aria-hidden="true">

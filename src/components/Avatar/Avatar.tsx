@@ -43,7 +43,12 @@ export function Avatar({ name, src, size = 40, status, ring, referrerPolicy, ico
   const letters = initials(name).replace(/[^\p{L}\p{N}]/gu, "");
   const fallback = icon && !letters ? icon : initials(name);
   return (
-    <span data-slot="avatar" {...rest} className={cx("sn-avatar", ring && "sn-avatar--ring", className)} style={style}>
+    <span
+      data-slot="avatar"
+      {...rest}
+      className={cx("sn-avatar", ring && "sn-avatar--ring", className)}
+      style={{ ...style, ...rest.style }}
+    >
       <span className="sn-avatar__img">
         {src && !failed ? (
           <img
@@ -86,7 +91,7 @@ export function AvatarGroup({ children, max = 4, size = 36, className, ...rest }
       data-slot="avatar-group"
       {...rest}
       className={cx("sn-avatar-group", className)}
-      style={{ ["--sn-av-size" as string]: `${size}px` }}
+      style={{ ...rest.style, ["--sn-av-size" as string]: `${size}px` }}
     >
       {list.slice(0, max)}
       {extra > 0 && (

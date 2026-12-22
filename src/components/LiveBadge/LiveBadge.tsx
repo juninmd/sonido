@@ -51,7 +51,7 @@ export function Equalizer({ color, active = true, label, className, ...rest }: E
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
-      style={color ? ({ "--sn-eq": color } as CSSProperties) : undefined}
+      style={{ ...rest.style, ...(color && { "--sn-eq": color }) } as CSSProperties}
     >
       <span />
       <span />
