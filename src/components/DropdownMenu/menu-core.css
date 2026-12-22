@@ -3,7 +3,7 @@
   inset: auto;
   margin: 0;
   overflow: visible;
-  position-visibility: anchors-visible;
+  position-visibility: anchor-visible;
   position-try-fallbacks:
     flip-block,
     flip-inline,

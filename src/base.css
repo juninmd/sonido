@@ -243,3 +243,12 @@ table.sn-visually-hidden td {
     content: " (" attr(href) ")";
   }
 }
+
+/* Motores anteriores à renomeação de `anchors-visible` para `anchor-visible` (os novos avisam no console se virem o nome antigo). */
+@supports not (position-visibility: anchor-visible) {
+  .sn-popover[popover],
+  [popover][data-anchor],
+  .sn-tooltip .sn-tooltip__bubble {
+    position-visibility: anchors-visible;
+  }
+}

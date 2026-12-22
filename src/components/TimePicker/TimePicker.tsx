@@ -203,8 +203,11 @@ export function TimePicker({
       if (open && highlight >= 0 && options[highlight] !== undefined) pick(options[highlight]);
       else commitText();
     } else if (e.key === "Escape") {
-      if (open) setOpen(false);
-      else setText(lastGood.current !== null ? formatTime(lastGood.current, locale, cycle) : "");
+      // Fecha só a lista, não o diálogo em volta.
+      if (open) {
+        e.preventDefault();
+        setOpen(false);
+      } else setText(lastGood.current !== null ? formatTime(lastGood.current, locale, cycle) : "");
     }
   };
 

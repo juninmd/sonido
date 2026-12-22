@@ -74,7 +74,7 @@
     inset: auto;
     justify-self: anchor-center;
     position-try-fallbacks: flip-block;
-    position-visibility: anchors-visible;
+    position-visibility: anchor-visible;
     max-width: calc(100vw - 16px);
     white-space: normal;
     width: max-content;

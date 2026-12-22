@@ -10,6 +10,7 @@ import {
 } from "react";
 import { anchorName } from "../../utils/anchor";
 import { cx } from "../../utils/cx";
+import { useActiveScroll } from "../../utils/useActiveScroll";
 import { useSonido } from "../SonidoProvider";
 import "../TextField/TextField.css";
 import "./Combobox.css";
@@ -68,6 +69,7 @@ export function Combobox({
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const input = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) setQuery(selected?.label ?? "");
@@ -77,6 +79,19 @@ export function Combobox({
     () => (query && query !== selected?.label ? options.filter((o) => filter(o, query)) : options),
     [options, query, filter, selected],
   );
+
+  useActiveScroll(list, open, active);
+
+  const openList = () => {
+    if (open) return;
+    setActive(
+      Math.max(
+        0,
+        options.findIndex((o) => o.value === value),
+      ),
+    );
+    setOpen(true);
+  };
 
   const choose = (o: ComboboxOption | undefined) => {
     if (!o || o.disabled) return;
@@ -128,12 +143,13 @@ export function Combobox({
             setActive(0);
             setOpen(true);
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={openList}
+          onClick={openList}
           onBlur={() => setOpen(false)}
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") {
               e.preventDefault();
-              if (!open) setOpen(true);
+              if (!open) openList();
               else move(1);
             } else if (e.key === "ArrowUp") {
               e.preventDefault();
@@ -146,6 +162,8 @@ export function Combobox({
               e.preventDefault();
               choose(shown[active]);
             } else if (e.key === "Escape") {
+              // Com algo a fazer aqui, o Esc não chega ao diálogo em volta.
+              if (open || (clearable && value !== null)) e.preventDefault();
               if (open) setOpen(false);
               else if (clearable) onChange(null);
             }
@@ -170,7 +188,7 @@ export function Combobox({
         <svg className="sn-combobox__chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden>
           <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
-        <div id={listId} role="listbox" aria-label={label} className="sn-combobox__list" hidden={!open}>
+        <div ref={list} id={listId} role="listbox" aria-label={label} className="sn-combobox__list" hidden={!open}>
           {shown.length === 0 && <div className="sn-combobox__empty">{messages.noResults}</div>}
           {shown.map((o, i) => (
             // biome-ignore lint/a11y/useKeyWithClickEvents: o teclado é tratado no input (aria-activedescendant)

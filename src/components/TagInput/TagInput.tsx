@@ -204,6 +204,7 @@ export function TagInput({
       e.preventDefault();
       setFocusTarget({ kind: "chip", index: tags.length - 1 });
     } else if (e.key === "Escape" && text) {
+      e.preventDefault();
       setText("");
       setLocalError(null);
     }

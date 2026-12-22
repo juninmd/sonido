@@ -10,7 +10,7 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { anchorName, supportsAnchor } from "../../utils/anchor";
+import { anchorName, layerHost, supportsAnchor } from "../../utils/anchor";
 import { cx } from "../../utils/cx";
 import { type Box, type Mode, useFloating, useOpenState } from "../DropdownMenu/menu-core";
 import "./HoverCard.css";
@@ -209,7 +209,7 @@ function HoverCardContent({
         h.hide();
       }}
     />,
-    document.body,
+    layerHost(h.anchorRef.current),
   );
 }
 

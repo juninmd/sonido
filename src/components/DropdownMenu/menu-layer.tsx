@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { anchorName, supportsAnchor } from "../../utils/anchor";
+import { anchorName, layerHost, supportsAnchor } from "../../utils/anchor";
 import { cx } from "../../utils/cx";
 import { type TypeaheadState, typeaheadIndex } from "../../utils/typeahead";
 import "./menu-core.css";
@@ -28,11 +28,11 @@ export interface MenuLayerProps extends HTMLAttributes<HTMLDivElement> {
   labelledBy?: string;
 }
 
-/** Camada flutuante do menu: portal em body, posição, setas, Esc, Tab e foco inicial. */
+/** Camada flutuante do menu: portal em body (ou no diálogo em volta), posição, setas, Esc, Tab e foco inicial. */
 export function MenuLayer(props: MenuLayerProps) {
   const { scope } = props;
   if (!scope.open || typeof document === "undefined") return null;
-  return createPortal(<LayerBody {...props} />, document.body);
+  return createPortal(<LayerBody {...props} />, layerHost(scope.returnRef.current));
 }
 
 function LayerBody({
