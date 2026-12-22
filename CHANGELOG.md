@@ -2,6 +2,19 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [3.22.3](https://github.com/juninmd/sonido/compare/v3.22.2...v3.22.3) (2026-12-22)
+
+### Bug Fixes
+
+* **avatar:** keep emoji and flags whole in initials ([9c51755](https://github.com/juninmd/sonido/commit/9c517552ba7a899884ee204a9f390e6459a3b5e7))
+* **charts:** show every other label when stacked columns are narrow ([1ba5137](https://github.com/juninmd/sonido/commit/1ba5137414c8cf1ce6d157885525fb61e0ae4b59))
+* **cli:** reject unknown options and remember the add folder ([1737f33](https://github.com/juninmd/sonido/commit/1737f333812241a429ce8bcbe63dfa52472bc46b))
+* **components:** honor style and className and draw charts in range ([2f2a137](https://github.com/juninmd/sonido/commit/2f2a137b6d50bad18f6f3ad2b0f1500948b77f3c))
+* conteúdo apertado não corta nem some no celular ([d34cf7b](https://github.com/juninmd/sonido/commit/d34cf7bfef68480d24d2249408fa8cbcf151f8fb))
+* **data:** keep focus and order in calendars, tables and lists ([5592338](https://github.com/juninmd/sonido/commit/55923387e4d2daaec869aa33c611b234966d2125))
+* **forms:** stop fields from corrupting or rejecting valid input ([c995bee](https://github.com/juninmd/sonido/commit/c995bee247ef204b65bb76596bb93144bfd1657f))
+* **layers:** keep floating layers usable inside a modal dialog ([4d3de06](https://github.com/juninmd/sonido/commit/4d3de0697b6b5992cbf4b0846a3c11c68a87cb56))
+
 ## [3.22.2](https://github.com/juninmd/sonido/compare/v3.22.1...v3.22.2) (2026-12-18)
 
 ### Bug Fixes
