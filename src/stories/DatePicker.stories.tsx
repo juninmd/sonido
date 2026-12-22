@@ -6,7 +6,7 @@ const code = `function Demo() {
   const [data, setData] = useState(null);
   return (
     <div style={{ maxWidth: 280, minHeight: 420 }}>
-      <DatePicker label="Data da entrega" value={data} onChange={setData} min={new Date()} hint="Só datas a partir de hoje." />
+      <DatePicker label="Data da entrega" value={data} onChange={setData} min={new Date()} clearable hint="Só datas a partir de hoje." />
     </div>
   );
 }
@@ -21,7 +21,7 @@ const meta: Meta<typeof DatePicker> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Campo de data que abre um \`Calendar\` num \`Popover\`. Formata no locale do provider.`,
+        component: `Campo de data que abre um \`Calendar\` num \`Popover\`. Formata no locale do provider. Com \`clearable\`, mostra "Limpar" quando há data escolhida.`,
       },
     },
   },

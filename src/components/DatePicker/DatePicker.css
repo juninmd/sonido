@@ -17,3 +17,7 @@
 .sn-datepicker__placeholder {
   color: var(--sn-color-text-faint);
 }
+.sn-datepicker__panel {
+  display: grid;
+  gap: var(--sn-space-2);
+}

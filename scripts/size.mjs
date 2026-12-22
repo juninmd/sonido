@@ -40,7 +40,8 @@ const BUDGET = {
   // 182 kB: +DateRangePicker (intervalo no Calendar) e SonidoIcon com 46 traços (~3,5 kB).
   // 182,5 kB: tamanhos, hideTitle e flush no Dialog, fullWidth no Tabs e slot no StatTile (~0,1 kB).
   // 184 kB: correções do QA de uso real (camadas dentro do Dialog, cursor da máscara, CNPJ alfanumérico, ~0,9 kB).
-  "dist/index.js": 184 * KB,
+  // 184,5 kB: toast dentro do Dialog, negativos nas barras, agenda por hora e DatePicker com limpar (~0,7 kB).
+  "dist/index.js": 184.5 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.

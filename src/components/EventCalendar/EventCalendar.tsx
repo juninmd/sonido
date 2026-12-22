@@ -1,6 +1,7 @@
 import { type HTMLAttributes, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
+import { parseTyped } from "../TimePicker/time-utils";
 import "./EventCalendar.css";
 
 export interface CalendarEvent {
@@ -8,7 +9,7 @@ export interface CalendarEvent {
   /** Dia, `AAAA-MM-DD`. */
   date: string;
   title: string;
-  /** Hora ou período, ex.: "14:00". */
+  /** Hora ou período, ex.: "14:00" ou "14:00 – 15:30". A lista do dia segue esta ordem; sem hora vem antes. */
   time?: string;
 }
 
@@ -18,9 +19,21 @@ export interface EventCalendarProps extends HTMLAttributes<HTMLElement> {
   defaultMonth: string;
 }
 
+/** Minutos do início: "9h", "14:00 – 15:30", "2 pm". Sem hora fica no topo (dia todo); texto livre, no fim. */
+function startOf(time: string | undefined, locale: string): number {
+  if (!time?.trim()) return -1;
+  const [start] = time.split(/\s*[-–—]\s*|\s+(?:às|até|a|to)\s+/);
+  return (
+    parseTyped(
+      start.replace(/^(\d{1,2})\s?h(\d{2})?$/i, (_, h, m) => `${h}:${m ?? "00"}`),
+      locale,
+    ) ?? Infinity
+  );
+}
+
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Mês com os compromissos marcados; o dia escolhido lista os seus logo abaixo. */
+/** Mês com os compromissos marcados; o dia escolhido lista os seus logo abaixo, por hora. */
 export function EventCalendar({ events, defaultMonth, className, ...rest }: EventCalendarProps) {
   const { locale, messages } = useSonido();
   const [month, setMonth] = useState(defaultMonth);
@@ -41,7 +54,11 @@ export function EventCalendar({ events, defaultMonth, className, ...rest }: Even
     setMonth(`${next.getUTCFullYear()}-${pad(next.getUTCMonth() + 1)}`);
     setPicked(null);
   };
-  const onDay = events.filter((e) => e.date === picked);
+  const onDay = events
+    .filter((e) => e.date === picked)
+    .map((e) => ({ e, at: startOf(e.time, locale) }))
+    .sort((a, b) => (a.at === b.at ? 0 : a.at - b.at))
+    .map(({ e }) => e);
   return (
     <section data-slot="event-calendar" className={cx("sn-events", className)} aria-label={title} {...rest}>
       <header className="sn-events__head">

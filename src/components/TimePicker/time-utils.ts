@@ -1,6 +1,3 @@
-import "../TextField/TextField.css";
-import "./TimePicker.css";
-
 export const pad = (n: number) => String(n).padStart(2, "0");
 
 export function toMinutes(raw: string | null | undefined): number | null {
