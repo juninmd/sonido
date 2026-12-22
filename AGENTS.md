@@ -1,86 +1,138 @@
 # AGENTS.md
 
-Guia para agentes (Claude Code, Codex, etc.) que trabalham no **Sonido**, o design system React do juninmd publicado como `@juninmd/sonido`.
+**Sonido** (`@juninmd/sonido`): design system React em pt-BR, com 8 temas, tokens `--sn-*`, CSS próprio (prefixo `sn-`), CLI e servidor MCP. Sem dependências em runtime além do React 19.
 
-Resumo curto em [CLAUDE.md](CLAUDE.md); arquitetura completa em [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md).
+Este arquivo é a fonte única das instruções para agentes (o `CLAUDE.md` só o importa). Leia-o inteiro, depois abra apenas o que a tarefa pedir.
 
-## Comandos
+## Ache antes de abrir arquivos
 
-| Objetivo                       | Comando                                           |
-| ------------------------------ | ------------------------------------------------- |
-| Instalar                       | `npm ci`                                          |
-| Documentação local (Storybook) | `npm run dev`                                     |
-| Tudo que o CI roda             | `npm run check` (lint, tipos, auditoria, testes)  |
-| Build do pacote                | `npm run build`                                   |
-| Build da documentação          | `npm run build:docs`                              |
-| Catálogo para IA (registry)    | `npm run registry` (roda no build)                |
-| Servidor MCP local             | `npm run mcp` (depois do build)                   |
-| Relatório de acessibilidade    | `npm run a11y:report` (depois do build:docs)      |
-| Regressão visual               | `npm run test:visual` (depois do build:docs)      |
-| CLI local                      | `node cli/sonido.mjs <comando>` (depois do build) |
-| Lint de UI                     | `node cli/sonido.mjs lint src blocks`             |
-| Layout em 320 a 1280px         | `npm run test:layout` (depois do build:docs)      |
-| App do zero, ponta a ponta     | `npm run test:app` (create + build + Playwright)  |
+Há mais de 250 pastas de componentes: quase tudo que você vai precisar já existe. `npm run registry` leva segundos, não exige build e gera o catálogo em `public/` e `dist/registry.json`.
 
-Rode `npm run check` antes de todo push.
+| Quero saber                       | Comando                                                               |
+| --------------------------------- | --------------------------------------------------------------------- |
+| Já existe algo que faz X?         | `npm run registry && grep -i "<palavra>" public/llms.txt`             |
+| Qual componente usar em cada caso | seção "Guia de escolha rápida" no início de `public/llms.txt`         |
+| Componentes por grupo             | `grep -rhoE 'title: "[^"]+"' src/stories`                             |
+| Props e exemplo de uso            | `src/components/<Nome>/<Nome>.tsx` e `src/stories/<Nome>.stories.tsx` |
+| Quem usa um componente (impacto)  | `grep -rlE 'from "\.\./<Nome>[/"]' src/components`                    |
+| Testes que cobrem um componente   | `grep -rl "<Nome>" src/test`                                          |
 
-## Estrutura
+Não leia inteiros: `public/llms-full.txt` (600 KB), `src/components/SonidoProvider/messages.ts`, `CHANGELOG.md` e `package-lock.json`. Busque neles.
 
-- `src/components/<Nome>/`: `<Nome>.tsx`, `<Nome>.css` e `index.ts`. Exporte em `src/index.ts` (ordem alfabética).
-- `src/tokens/tokens.css`: tokens `--sn-*` dos 8 temas. `src/tokens/index.ts` espelha em JS.
-- `src/stories/<Nome>.stories.tsx`: a constante `code` é o exemplo do editor ao vivo e do botão "Copiar código". Ela é montada pelos testes.
-- `src/test/`: testes Vitest. `examples.test.tsx` monta todos os exemplos da documentação.
-- `scripts/audit.mjs`: auditoria do design system (`npm run audit:ds`).
-- `.claude/skills/`: skills `sonido-audit`, `sonido-a11y`, `sonido-component` e `sonido-ui-review`.
-- `cli/ui-rules.md`: regras de UI (fonte única do `sonido rules`, do `llms.txt` e da ferramenta MCP `get_guidelines`). `cli/lint.mjs`: as regras checáveis, usadas pelo `sonido lint`, pela auditoria e pela ferramenta MCP `review_ui`.
-- `templates/app/`: modelo do `sonido create` (Vite + React + TS, roteador mínimo em `src/router.tsx`, rotas em `src/App.tsx`). Placeholders `{{name}}` e `{{title}}`; o `index.html` é HTML válido e a CLI troca `lang` e `data-theme`.
-- `e2e/`: `scripts/e2e-app.mjs` cria o app com o pacote recém-empacotado e `e2e/app.spec.ts` testa rotas, gaveta, tablet e redimensionamento em 12 larguras e 7 aparelhos (job `app` do CI).
-- `visual/layout.spec.ts`: toda história em 320, 390, 768, 1024 e 1280px sem rolagem lateral, sem texto abaixo de 13px e sem alvo abaixo de 24px.
-- `mcp/server.mjs`: servidor MCP sem dependências (`bin: sonido-mcp`). Lê `dist/registry.json`, gerado por `scripts/build-registry.mjs` a partir dos tipos e das histórias: documente props com JSDoc, que viram a resposta do `get_component`.
-- `blocks/`: telas prontas (`blocks.json` é o manifesto). Importam só de `"@juninmd/sonido"` (alias para `src/index.ts` no Vite e no tsconfig), `react` e `./icons`, porque a CLI copia o arquivo como está para o app de quem usa. CSS em `blocks.css`, com classes `sn-blk-*`.
-- `cli/sonido.mjs`: CLI sem dependências (`bin: sonido`): `create`, `init`, `add`, `list`, `theme`, `tokens`, `mcp`, `lint`, `rules`.
-- `scripts/build-tokens.mjs`: gera `dist/tokens.json` (DTCG) e `dist/tailwind.css` a partir de `tokens.css`.
-- `visual/`: regressão visual com Playwright; imagens de referência em `visual/__screenshots__`, geradas no CI (imagem oficial do Playwright). Para regenerar, dispare manualmente o workflow `Visual (atualizar referências)` (`workflow_dispatch`). O workflow dá push na própria branch: não empurre outro commit enquanto ele roda, senão o push dele é rejeitado e as imagens não são atualizadas. A tag da imagem `mcr.microsoft.com/playwright` nos workflows precisa ser a mesma versão do `@playwright/test` do `package.json`.
-- Textos internos dos componentes vêm de `useSonido().messages` (`SonidoProvider`), não de strings fixas. Prefira propriedades lógicas (`inset-inline-*`, `padding-inline-*`) para funcionar em RTL.
+## Da tarefa ao arquivo
+
+| Tarefa                   | Onde mexer                                                                                       | Confira com                                               |
+| ------------------------ | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| Corrigir componente      | `src/components/<Nome>/` e um teste em `src/test/` que falhe antes da correção                   | `npx vitest run src/test/<arquivo>`                       |
+| Criar componente         | Skill `sonido-component`: pasta (`.tsx`, `.css`, `index.ts`), export em `src/index.ts`, história | `npm run check`, `npm run build && npm run size`          |
+| Mudar cor ou token       | `src/tokens/tokens.css` nos 8 temas, em `oklch()`, e os espelhos listados em "Armadilhas"        | Skill `sonido-a11y`                                       |
+| Texto interno            | `src/components/SonidoProvider/messages.ts`, em `ptBR`, `en` e `es`                              | `npx vitest run src/test/i18n.test.tsx`                   |
+| Exemplo da documentação  | Constante `code` em `src/stories/<Nome>.stories.tsx`                                             | `npx vitest run src/test/examples.test.tsx`               |
+| Tela pronta (bloco)      | `blocks/<Nome>.tsx`, `blocks/blocks.css` (`sn-blk-*`) e o manifesto `blocks/blocks.json`         | `npx vitest run src/test/blocks.test.tsx`                 |
+| Regra de UI              | Texto em `cli/ui-rules.md`; verificação em `cli/lint.mjs` (TSX) ou `scripts/css-rules.mjs` (CSS) | `npm run audit:ds`                                        |
+| CLI ou app gerado        | `cli/sonido.mjs`, `cli/sync.mjs`, `templates/app/`                                               | `npx vitest run src/test/cli.test.ts`, `npm run test:app` |
+| Servidor MCP ou catálogo | `mcp/server.mjs`, `scripts/build-registry.mjs`                                                   | `npx vitest run src/test/mcp.test.ts`                     |
+| Site e Storybook         | `site/` (Astro, raiz do Pages) e `.storybook/` (publicado em `/storybook/`)                      | `npm run build:docs && npm run build:site`                |
+
+## Como as partes se ligam
+
+```text
+src/tokens/tokens.css ─┬─> src/components/*/*.css ──> dist/sonido.css, dist/css/*
+                       └─> scripts/build-tokens.mjs ─> tokens.json (DTCG), tailwind.css
+src/components/*.tsx ──> src/index.ts ──> dist/index.js
+tipos + JSDoc + src/stories ──> scripts/build-registry.mjs ──> dist/registry.json ──> MCP e CLI
+                                                          └──> public/ (llms.txt, r/*.json)
+```
+
+- Trocar de tema é trocar `data-theme`; o CSS dos componentes só lê tokens.
+- Camadas do CSS, nesta ordem: `sonido.tokens`, `sonido.base`, `sonido.components`, `sonido.motion`.
+- JSDoc das props e `code` das histórias são o que outros agentes recebem pelo MCP: trate como API pública.
+- `dist/` e `public/` são gerados e ignorados pelo git. Nunca edite à mão.
+
+Detalhes, só se precisar: [visão geral](docs/SYSTEM_DESIGN.md), [componentes e tokens](docs/arquitetura/componentes-temas-tokens.md), [build](docs/arquitetura/build-e-pacote.md), [qualidade e CI](docs/arquitetura/qualidade-e-pipeline.md), [decisões](docs/arquitetura/decisoes.md).
+
+## Reutilize, não duplique
+
+Procure aqui antes de escrever um utilitário, hook ou padrão novo. Se copiar o mesmo trecho pela segunda vez, extraia para `src/utils/`.
+
+| Precisa de                               | Use                                                                                          |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Juntar classes                           | `cx`                                                                                         |
+| `asChild`, juntar refs ou props          | `Slot`, `mergeRefs`, `mergeProps` (`src/utils/Slot.tsx`)                                     |
+| Cor por `tone`                           | `Tone`, `toneVar`, `seriesTone` (`src/utils/tone.ts`)                                        |
+| Texto, idioma e locale                   | `useSonido()`: `messages`, `locale`, `dir`                                                   |
+| Formatar bytes, contagem e tempo         | `src/utils/format.ts`                                                                        |
+| BRL, CPF, CNPJ, CEP, telefone, Pix       | `src/utils/br.ts`, `src/utils/pix.ts`                                                        |
+| Modal ou gaveta                          | `Dialog` (`Sheet` é um `Dialog`), sobre `<dialog>` nativo                                    |
+| Camada ancorada no gatilho               | `Popover`; por baixo, `src/utils/anchor.ts` com `usePopoverPosition` de reserva              |
+| Menu com teclado e submenu               | `src/components/DropdownMenu/menu-core.tsx` (base de `ContextMenu`, `Menubar` e `HoverCard`) |
+| Busca por digitação em lista             | `src/utils/typeahead.ts`                                                                     |
+| Reagir a scroll e resize                 | `onViewportChange` (`src/utils/viewport-listener.ts`)                                        |
+| Medir elemento                           | `useSize`                                                                                    |
+| Copiar para a área de transferência      | `useCopy`                                                                                    |
+| Movimento reduzido                       | `useReducedMotion`; `shouldAnimate` e `useMotionPref` para respeitar a escolha do usuário    |
+| Animação em canvas                       | `useCanvasLoop` (pausa fora da tela e com a aba oculta)                                      |
+| Carregando, erro e vazio                 | `DataState`                                                                                  |
+| Legenda, teto do eixo e curva de gráfico | `Legend`; `niceMax` e `smoothPath` (`src/components/AreaChart/chartUtils.ts`)                |
+| Layout e texto                           | `Container`, `Section`, `Stack`, `Grid`, `Text`                                              |
+| Ícone                                    | `SonidoIcon`                                                                                 |
+| Nome do shadcn (`Input`, `Progress`)     | Alias em `src/shadcn.tsx`, sem reimplementar                                                 |
 
 ## Regras
 
-- **CSS:** classes com prefixo `sn-`. Cores, raios, espaços e durações vêm de tokens `--sn-*`. Sem Tailwind e sem CSS-in-JS.
-- **Tokens:** todo token novo precisa de valor nos 8 temas: `dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass` e `aurora`.
-- **Movimento:**
-  - animação só sob `prefers-reduced-motion: no-preference` ou usando `--sn-dur-*`;
-  - canvas via `useCanvasLoop`.
-- **Acessibilidade (WCAG 2.1 AA):**
-  - contraste verificado com axe nos 8 temas;
-  - `<button type="button">`;
-  - alvos de 44px;
-  - foco visível;
-  - nada interativo dentro de interativo.
-- **Tons:** a prop `tone` usa o vocabulário comum (`accent`, `violet`, `aqua`, `gold`, `success`, `warning`, `danger`, `info`, `neutral`). Nome novo fora dele precisa de motivo; renomear um valor antigo mantém o antigo como alias obsoleto.
-- **Componentes:** cada componente novo precisa de história em `src/stories` com editor ao vivo. A auditoria falha sem ela.
-- **Lint:** `biome-ignore` só com motivo concreto.
-- **Testes:** nunca desative ou pule um teste para o CI passar.
+Verificadas pelo `npm run check` (auditoria, lint ou testes):
 
-## Qualidade de UI
+- `data-slot` em kebab-case na raiz do componente.
+- Pasta com `index.ts`, export em `src/index.ts` e história com editor ao vivo.
+- Classes `sn-*`. Sem Tailwind e sem CSS-in-JS dentro da biblioteca.
+- `<button type="button">`. Botão não sublinha; `.sn-link` é só para link de verdade ([botão ou link](docs/arquitetura/botao-vs-link.md)).
+- `:hover` dentro de `@media (hover: hover)`, `:focus-visible` em vez de `:focus`, sem `!important` e sem `transition: all`. Anime só `transform` e `opacity`. Exceção legítima: `/* sonido-lint-ignore: motivo */`.
 
-Leia `cli/ui-rules.md` antes de mexer em qualquer tela. O essencial:
+Dependem da sua revisão (algumas só geram aviso):
 
-- **Layout:** monte com `Container`, `Section`, `Stack` e `Grid`. Espaço só da escala (`gap="xs|sm|md|lg|xl|2xl|3xl"` ou `var(--sn-space-*)`); os meios-passos `--sn-space-1-5` e `--sn-space-2-5` são só para controles densos. Nada vaza em 390px: filhos de grid e flex com `min-width: 0`, colunas com `minmax(0, 1fr)`.
-- **Tipo:** corpo em 3 tamanhos (`--sn-text-xs` 13px, `-sm` 15px, `-lg` 18px), nada menor que 13px, sem CAIXA ALTA espaçada. Em exemplo, use `Text`.
-- **Estados:** componente de dados aceita `loading`, `error` e `onRetry` e mostra o vazio sozinho (via `DataState`).
-- **Sem enfeite:** sem sobrelinha ou selo acima do título, sem Card dentro de Card, sem numeração decorativa, uma ação primária por seção.
-- **Alvos:** controle médio usa `--sn-control-h` (40px com mouse, 44px no toque); nada clicável abaixo de 24px.
-- **Movimento:** interações com `--sn-dur-fast|--sn-dur|--sn-dur-slow`; dados que se movem com `--sn-dur-data`. Os tokens zeram com movimento reduzido.
-- **Exemplos das histórias** são o material que os agentes copiam: seguem as mesmas regras (a auditoria roda o lint neles).
+- `className` e `...rest` repassados à raiz (o teste de contrato só cobre uma amostra).
+- Cor, raio, espaço, sombra e duração só de `--sn-*`. Token novo tem valor nos 8 temas: `dark` (padrão), `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass` e `aurora`.
+- Acessibilidade WCAG 2.2 AA: contraste nos 8 temas, foco visível, alvo de 44px no toque, nada interativo dentro de interativo.
+- Animação só com `--sn-dur-*` ou sob `prefers-reduced-motion: no-preference`.
+- Texto interno nunca fixo no componente. Propriedades lógicas (`inset-inline-*`, `padding-inline-*`) para RTL.
+- `tone` usa `accent`, `violet`, `aqua`, `gold`, `success`, `warning`, `danger`, `info` e `neutral`. Ao renomear prop ou valor, mantenha o antigo como alias obsoleto.
+- Componente de dados aceita `loading`, `error` e `onRetry`.
+- Blocos importam só `@juninmd/sonido`, `react` e `./icons`, porque a CLI copia o arquivo como está.
+- `biome-ignore` só com motivo concreto. Nunca pule ou desative um teste para o CI passar.
+- Arquivos com menos de 300 linhas: divida por responsabilidade dentro da pasta do componente.
 
-Antes de abrir PR: rode a skill `sonido-ui-review`.
+Vai mexer em tela, história ou bloco? Leia [cli/ui-rules.md](cli/ui-rules.md) (layout, escala, tipografia, estados e texto) e feche com a skill `sonido-ui-review`.
 
-## Commits e releases
+## Comandos
 
-- Commits semânticos (Conventional Commits), validados pelo commitlint no hook `commit-msg` e no CI.
-- Cada tipo de commit gera um tipo de versão no merge em `main`:
-  - `fix:` gera patch;
-  - `feat:` gera minor;
-  - `feat!:` ou `BREAKING CHANGE:` gera major.
-- No merge em `main`, o semantic-release publica no npm (secret `NPM_TOKEN`). O workflow `docs.yml` publica a documentação no GitHub Pages.
+| Objetivo                        | Comando                                                                  |
+| ------------------------------- | ------------------------------------------------------------------------ |
+| Instalar                        | `npm ci`                                                                 |
+| Storybook em `:6006`            | `npm run dev`                                                            |
+| Um teste só, durante o trabalho | `npx vitest run src/test/<arquivo>`                                      |
+| Formatar e corrigir lint        | `npm run lint:fix`                                                       |
+| **Antes de todo push**          | `npm run check` (lint, tipos, auditoria e testes)                        |
+| Pacote e orçamento de tamanho   | `npm run build && npm run size`                                          |
+| Layout de 320 a 1280px          | `npm run build:docs && npm run test:layout`                              |
+| Regressão visual                | `npm run build:docs && npm run test:visual`                              |
+| Relatório de acessibilidade     | `npm run build:docs && npm run a11y:report`                              |
+| App gerado, ponta a ponta       | `npm run test:app`                                                       |
+| CLI e MCP locais                | `npm run build`, depois `node cli/sonido.mjs <comando>` ou `npm run mcp` |
+
+Skills em `.claude/skills/`: `sonido-component` (criar), `sonido-audit` (antes do PR), `sonido-ui-review` (mudou UI) e `sonido-a11y` (mudou cor ou tema).
+
+## PR, CI e release
+
+- Commits Conventional, conferidos no hook e no CI: `fix` gera patch, `feat` minor, `feat!` ou `BREAKING CHANGE:` major. Não edite a versão nem o `CHANGELOG.md`.
+- **O CI do PR roda só commitlint e `npm run check`**, e nem inicia se o PR só tocar em `.md` ou `docs/`. Build, tamanho, visual e app gerado rodam às segundas ou sob demanda: `gh workflow run ci.yml --ref <branch>`. Rode localmente o que a sua mudança afeta.
+- Mudança visual: anexe antes e depois no PR. As imagens de `visual/__screenshots__` só valem geradas no CI: `gh workflow run visual-update.yml --ref <branch>`. O workflow faz push na branch, então não empurre nada enquanto ele roda.
+- Release (`publish.yml`, semantic-release com OIDC) é manual. A documentação (`docs.yml`) é publicada às segundas ou sob demanda.
 - Nunca faça commit de segredos (`.env`, tokens).
+
+## Armadilhas
+
+- Alguns valores de token têm espelho em hex: `src/tokens/index.ts`, `SONIDO_THEMES` em `src/components/ThemeSwitcher/ThemeSwitcher.tsx` e `src/components/ThemeEditor/theme-editor-data.ts`. Mudou a cor, atualize os três.
+- `Icon` nos exemplos das histórias é um ajudante do editor ao vivo, não um export. No pacote, use `SonidoIcon`.
+- O piso de 44px no toque fica no fim de `src/motion.css`, na última camada, para vencer o `min-height` dos componentes.
+- A tag da imagem `mcr.microsoft.com/playwright` nos workflows precisa ser a mesma versão do `@playwright/test`.
+- Mudou estrutura, comando ou workflow? Atualize este arquivo no mesmo PR. `src/test/agents-doc.test.ts` falha se um caminho ou script citado aqui deixar de existir.

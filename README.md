@@ -259,7 +259,7 @@ Commits seguem **Conventional Commits** (`fix:` gera patch, `feat:` gera minor e
 
 - **React 19+ obrigatório:** `package.json` declara `react >= 19` e `react-dom >= 19` como `peerDependencies`; não há adaptadores para Vue, Svelte ou Web Components nativos.
 - **Tokens estáticos em CSS:** personalizações dinâmicas usam variáveis CSS (`--sn-*`) ou `createTheme` + `themeToCss`, sem runtime de CSS-in-JS.
-- **Regressão visual vinculada ao Linux no CI:** os snapshots em `visual/__screenshots__/` são gerados no container oficial do Playwright no GitHub Actions (`[visual:update]`), devido às diferenças de rasterização de fontes entre Windows/macOS e Linux.
+- **Regressão visual vinculada ao Linux no CI:** os snapshots em `visual/__screenshots__/` são gerados no container oficial do Playwright no GitHub Actions (`visual-update.yml`), devido às diferenças de rasterização de fontes entre Windows/macOS e Linux.
 
 ## Inspirações
 

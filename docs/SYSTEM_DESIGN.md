@@ -1,6 +1,6 @@
 # System design do Sonido
 
-> Resumo de arquitetura. Detalhes em [docs/arquitetura/](arquitetura/README.md). Regras operacionais: [CLAUDE.md](../CLAUDE.md), [AGENTS.md](../AGENTS.md).
+> Resumo de arquitetura. Detalhes em [docs/arquitetura/](arquitetura/README.md). Regras operacionais: [AGENTS.md](../AGENTS.md).
 
 ## 1. Objetivo e escopo
 
@@ -65,16 +65,17 @@ flowchart TD
 sequenceDiagram
   participant Dev as Autor/Agente
   participant Git as Branch + PR
-  participant CI as CI (check, visual, app)
+  participant CI as CI (check no PR)
   participant Main as main
   participant Rel as semantic-release
   Dev->>Git: commit Conventional (commitlint no hook)
-  Git->>CI: lint, tipos, audit:ds, testes, build, size, build:docs
-  CI-->>Dev: falhou? ajustar (visual: commit [visual:update])
+  Git->>CI: commitlint, lint, tipos, audit:ds, testes
+  CI-->>Dev: falhou? ajustar
+  Note over Git,CI: build, size, visual e app: às segundas ou sob demanda
   CI->>Main: merge
-  Main->>Rel: publish.yml
+  Main->>Rel: publish.yml (manual)
   Rel->>Rel: versão, CHANGELOG, npm, GitHub release
-  Main->>Main: docs.yml publica o Storybook
+  Main->>Main: docs.yml publica site e Storybook (às segundas ou manual)
 ```
 
 ## 6. Decisões-chave (resumo)
@@ -83,7 +84,7 @@ CSS próprio com `@layer` em vez de Tailwind/CSS-in-JS; tokens como fonte única
 
 ## 7. Como um agente deve trabalhar aqui
 
-1. Ler [CLAUDE.md](../CLAUDE.md) e este arquivo; `cli/ui-rules.md` antes de mexer em tela.
+1. Ler [AGENTS.md](../AGENTS.md) e, se precisar de contexto, este arquivo; `cli/ui-rules.md` antes de mexer em tela.
 2. Usar o MCP (`get_component`, `get_tokens`, `review_ui`) ou `dist/registry.json` em vez de adivinhar props.
 3. Seguir a skill do tipo de tarefa em `.claude/skills/`.
 4. Rodar `npm run check` e as skills de revisão antes do PR; PR em pt-BR, commits Conventional.

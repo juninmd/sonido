@@ -26,18 +26,20 @@ Storybook 11 (`.storybook/`), addons docs e a11y. Cada história tem editor ao v
 
 ```mermaid
 flowchart TD
-  PR[Pull request] --> CK[ci.yml check: commitlint, lint, tipos, audit, testes, build, size, build:docs]
-  PR --> VI[ci.yml visual: container Playwright]
-  PR --> AP[ci.yml app: test:app]
-  PR --> VA[validate.yml: reusable-validate]
+  PR[Pull request com código] --> CK[ci.yml check: commitlint e npm run check]
   CK --> M[merge em main]
-  M --> PUB[publish.yml: semantic-release, npm via OIDC]
-  M --> DOC[docs.yml: build e deploy no Pages]
+  AG[Segunda-feira ou workflow_dispatch] --> CF[ci.yml completo: check, build, size, visual e app]
+  AG --> DOC[docs.yml: site e Storybook no Pages]
+  MAN[Só workflow_dispatch] --> PUB[publish.yml: semantic-release, npm via OIDC]
+  MAN --> VU[visual-update.yml: regenera as imagens]
+  MAN --> VA[validate.yml: npm run check]
 ```
+
+PR que só toca em `.md` ou `docs/` não inicia o CI. Para rodar visual, app, build e tamanho numa branch: `gh workflow run ci.yml --ref <branch>`.
 
 ## Regressão visual
 
-As baselines só valem se geradas na imagem oficial do Playwright. Para atualizar: commit com `[visual:update]` na mensagem; `visual-update.yml` regenera, commita na própria branch e dispara CI e Validate por `workflow_dispatch`. Não empurre outro commit enquanto ele roda (o push dele seria rejeitado; dispare de novo).
+As baselines só valem se geradas na imagem oficial do Playwright. Para atualizar, dispare `gh workflow run visual-update.yml --ref <branch>`: ele regenera, commita na própria branch e dispara CI e Validate por `workflow_dispatch`. Não empurre outro commit enquanto ele roda (o push dele seria rejeitado; dispare de novo).
 
 ## Commits e release
 
