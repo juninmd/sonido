@@ -68,6 +68,17 @@
   inset-block-start: var(--sn-space-2);
   inset-inline-start: var(--sn-space-2);
   z-index: 1;
+  display: flex;
+  max-inline-size: calc(100% - 2 * var(--sn-space-2));
+  border-radius: var(--sn-radius-pill);
+  /* A arte pode ser clara: o fundo translúcido do Badge sozinho some nela. */
+  background: color-mix(in oklab, var(--sn-color-bg) 86%, transparent);
+  color: var(--sn-color-text);
+  font: 600 var(--sn-text-xs) / 1.6 var(--sn-font);
+}
+/* Só texto, sem Badge: ganha o respiro que o Badge traria. */
+.sn-poster-card__badge:not(:has(*)) {
+  padding: 2px var(--sn-space-2-5);
 }
 
 .sn-poster-card__score {
@@ -122,6 +133,8 @@
   -webkit-line-clamp: 2;
   font: 600 var(--sn-text-sm) / 1.3 var(--sn-font);
   color: var(--sn-color-text);
+  /* Nome de arquivo com "_" não tem onde quebrar e sairia do cartão. */
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
 

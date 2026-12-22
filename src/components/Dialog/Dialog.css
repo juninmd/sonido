@@ -15,6 +15,8 @@
 }
 .sn-dialog__panel {
   display: grid;
+  /* Sem o minmax, o conteúdo mais largo (fileira de botões, URL) alarga o painel além do diálogo no celular. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sn-space-3);
   padding: var(--sn-space-5);
   border-radius: var(--sn-radius-lg);
@@ -52,6 +54,7 @@
 }
 .sn-dialog__footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--sn-space-2);
   margin-top: var(--sn-space-2);
