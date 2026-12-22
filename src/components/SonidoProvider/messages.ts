@@ -17,6 +17,7 @@ export interface SonidoMessages {
   browseFiles: string;
   removeFile: (name: string) => string;
   fileTooLarge: (name: string, max: string) => string;
+  fileTypeNotAllowed: (name: string) => string;
   copy: string;
   copied: string;
   copyFailed: string;
@@ -398,6 +399,7 @@ export const ptBR: SonidoMessages = {
   browseFiles: "ou clique para escolher",
   removeFile: (n) => `Remover ${n}`,
   fileTooLarge: (n, m) => `${n} passa de ${m}`,
+  fileTypeNotAllowed: (n) => `${n}: tipo de arquivo não aceito`,
   copy: "Copiar",
   copied: "Copiado",
   copyFailed: "Não foi possível copiar",
@@ -766,6 +768,7 @@ export const en: SonidoMessages = {
   browseFiles: "or click to browse",
   removeFile: (n) => `Remove ${n}`,
   fileTooLarge: (n, m) => `${n} is larger than ${m}`,
+  fileTypeNotAllowed: (n) => `${n}: file type not accepted`,
   copy: "Copy",
   copied: "Copied",
   copyFailed: "Couldn't copy",
@@ -1126,6 +1129,7 @@ export const es: SonidoMessages = {
   browseFiles: "o haz clic para elegir",
   removeFile: (n) => `Quitar ${n}`,
   fileTooLarge: (n, m) => `${n} supera ${m}`,
+  fileTypeNotAllowed: (n) => `${n}: tipo de archivo no aceptado`,
   copy: "Copiar",
   copied: "Copiado",
   copyFailed: "No se pudo copiar",

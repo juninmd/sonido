@@ -1,4 +1,4 @@
-import { type HTMLAttributes, type ReactNode, useEffect, useId, useState } from "react";
+import { type HTMLAttributes, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useSonido } from "../SonidoProvider";
 import "../TextField/TextField.css";
@@ -35,6 +35,8 @@ export function parseLocaleNumber(text: string, locale = "pt-BR"): number | null
   return Number.isFinite(n) ? n : null;
 }
 
+const decimalsOf = (n: number) => (String(n).split(".")[1] ?? "").length;
+
 /** Campo numérico com − e + (spinbutton ARIA): setas, PageUp/PageDown e Home/End. Entende vírgula decimal. */
 export function NumberInput({
   label,
@@ -56,6 +58,8 @@ export function NumberInput({
   const fmt = (n: number | null) => (n === null ? "" : new Intl.NumberFormat(locale, format).format(n));
   const [text, setText] = useState(fmt(value));
   const [editing, setEditing] = useState(false);
+  // Só o que a pessoa digitou volta para o valor: reler o texto formatado perderia casas (1.234,567 → 1.234,57).
+  const dirty = useRef(false);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: reformata só quando o valor externo muda
   useEffect(() => {
@@ -63,10 +67,22 @@ export function NumberInput({
   }, [value, editing, locale]);
 
   const clamp = (n: number) => Math.min(max, Math.max(min, n));
-  const decimals = (String(step).split(".")[1] ?? "").length;
+  const percent = format?.style === "percent";
+  /** O valor na tela: o texto digitado, se houver, ou o valor atual. */
+  const typed = (): number | null => {
+    if (!dirty.current) return value;
+    const n = parseLocaleNumber(text, locale);
+    return n !== null && percent ? Number((n / 100).toPrecision(15)) : n;
+  };
   const bump = (d: number) => {
-    const base = value ?? (Number.isFinite(min) ? min : 0);
-    onChange(clamp(Number((base + d).toFixed(decimals))));
+    const base = typed() ?? (Number.isFinite(min) ? min : 0);
+    dirty.current = false;
+    onChange(clamp(Number((base + d).toFixed(Math.max(decimalsOf(step), decimalsOf(base))))));
+  };
+
+  const jump = (n: number) => {
+    dirty.current = false;
+    onChange(n);
   };
 
   return (
@@ -106,10 +122,15 @@ export function NumberInput({
           disabled={disabled}
           value={text}
           onFocus={() => setEditing(true)}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => {
+            dirty.current = true;
+            setText(e.target.value);
+          }}
           onBlur={() => {
             setEditing(false);
-            const n = parseLocaleNumber(text, locale);
+            if (!dirty.current) return;
+            const n = typed();
+            dirty.current = false;
             onChange(n === null ? null : clamp(n));
           }}
           onKeyDown={(e) => {
@@ -119,8 +140,8 @@ export function NumberInput({
               ArrowDown: () => bump(-step),
               PageUp: () => bump(big),
               PageDown: () => bump(-big),
-              Home: () => Number.isFinite(min) && onChange(min),
-              End: () => Number.isFinite(max) && onChange(max),
+              ...(Number.isFinite(min) && { Home: () => jump(min) }),
+              ...(Number.isFinite(max) && { End: () => jump(max) }),
             };
             if (k[e.key]) {
               e.preventDefault();
