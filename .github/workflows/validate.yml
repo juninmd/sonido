@@ -1,27 +1,24 @@
 name: Validate
 
 on:
-  # Validação extra sob demanda; o CI já valida pull requests e o Publish valida antes de publicar.
+  pull_request:
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
+  # Validação sob demanda; o Publish também valida antes de publicar.
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: read
-
 jobs:
   check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci --prefer-offline --no-audit --no-fund
-      - run: npm run check
+    uses: juninmd/base-actions/.github/workflows/reusable-validate.yml@main
+    with:
+      node-version: "22"
+      strict-install: true
