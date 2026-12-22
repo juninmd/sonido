@@ -259,7 +259,7 @@ Commits follow **Conventional Commits** (`fix:` releases a patch, `feat:` a mino
 
 - **React 19+ only:** `package.json` requires `react >= 19` and `react-dom >= 19` as `peerDependencies`; there are no Vue, Svelte, or native Web Component adapters.
 - **Static CSS token architecture:** runtime customization works through `--sn-*` CSS variables or `createTheme` + `themeToCss`, not a dynamic CSS-in-JS runtime.
-- **Visual baselines tied to Linux CI:** reference snapshots in `visual/__screenshots__/` are regenerated on the official Playwright Linux container via `[visual:update]` to avoid cross-OS font rasterization drift.
+- **Visual baselines tied to Linux CI:** reference snapshots in `visual/__screenshots__/` are regenerated on the official Playwright Linux container via `visual-update.yml` to avoid cross-OS font rasterization drift.
 
 ## Inspirations
 

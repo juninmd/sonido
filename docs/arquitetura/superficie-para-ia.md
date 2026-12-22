@@ -6,7 +6,7 @@ O repositório é feito para agentes não adivinharem API.
 
 | Artefato                                       | Origem                                                            | Uso                                                                             |
 | ---------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `CLAUDE.md`, `AGENTS.md`                       | escritos à mão                                                    | comandos, mapa e regras (Claude Code, Codex etc.)                               |
+| `AGENTS.md` (importado pelo `CLAUDE.md`)       | escrito à mão                                                     | comandos, mapa e regras (Claude Code, Codex etc.)                               |
 | `docs/SYSTEM_DESIGN.md`                        | à mão                                                             | arquitetura                                                                     |
 | `cli/ui-rules.md`                              | à mão                                                             | fonte única das regras de UI (`sonido rules`, `llms.txt`, MCP `get_guidelines`) |
 | `dist/registry.json`                           | `scripts/build-registry.mjs` (tipos + histórias, props via JSDoc) | catálogo lido pelo MCP                                                          |
@@ -34,4 +34,4 @@ flowchart LR
 
 - Documente props com JSDoc (vira resposta do MCP).
 - Exemplo de história é material copiado por agentes: siga as regras de UI nele.
-- Mudou estrutura ou comando? Atualize `CLAUDE.md`, `AGENTS.md` e esta pasta no mesmo PR.
+- Mudou estrutura ou comando? Atualize `AGENTS.md` e esta pasta no mesmo PR.

@@ -12,4 +12,4 @@ Ponto de entrada para pessoas e agentes de IA. Comece pelo [resumo em uma págin
 | Decidir entre botão e link, contraste             | [Botão, link e contraste](botao-vs-link.md)                |
 | Saber por que foi feito assim                     | [Decisões e trade-offs](decisoes.md)                       |
 
-Regras operacionais curtas: [CLAUDE.md](../../CLAUDE.md) e [AGENTS.md](../../AGENTS.md). Guias de uso para consumidores: [docs/README.md](../README.md).
+Regras operacionais e mapa do código: [AGENTS.md](../../AGENTS.md). Guias de uso para consumidores: [docs/README.md](../README.md).

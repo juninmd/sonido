@@ -34,7 +34,7 @@ npm run dev        # Storybook em http://localhost:6006
 
 | Objetivo                       | Comando                                             |
 | ------------------------------ | --------------------------------------------------- |
-| Tudo que o CI roda             | `npm run check` (lint, tipos, auditoria, testes)    |
+| Tudo que o CI roda no PR       | `npm run check` (lint, tipos, auditoria, testes)    |
 | Corrigir lint e formatação     | `npm run lint:fix`                                  |
 | Testes em modo watch           | `npm run test:watch`                                |
 | Build do pacote                | `npm run build`                                     |
@@ -82,7 +82,7 @@ Se você usa o Claude Code, as skills em `.claude/skills/` (`sonido-component`, 
 - Cor, raio, espaço, sombra e duração sempre de tokens `--sn-*`. Todo token novo precisa de valor nos 8 temas.
 - Propriedades lógicas (`inset-inline-*`, `padding-inline-*`) para funcionar em RTL.
 
-**Acessibilidade (WCAG 2.1 AA)**
+**Acessibilidade (WCAG 2.2 AA)**
 
 - Contraste verificado com axe nos 8 temas.
 - `<button type="button">`, foco visível, alvos de 44px no toque, nada interativo dentro de interativo.
@@ -105,12 +105,12 @@ Leia [`cli/ui-rules.md`](cli/ui-rules.md) antes de mexer em qualquer tela: layou
 
 ## Testes e verificações
 
-`npm run check` precisa passar antes do push. No PR, o CI também roda o build, o orçamento de tamanho, a regressão visual e o app de ponta a ponta.
+`npm run check` precisa passar antes do push. No PR, o CI roda o commitlint e o `npm run check`. Build, orçamento de tamanho, regressão visual e app de ponta a ponta rodam às segundas ou sob demanda (`gh workflow run ci.yml --ref <branch>`).
 
 - **Nunca desative ou pule um teste** para o CI passar.
 - `biome-ignore` só com motivo concreto no comentário.
-- **Imagens de referência visual** são geradas no CI, na imagem oficial do Playwright. Se a mudança altera o visual de propósito, faça um commit com `[visual:update]` na mensagem e depois mais um commit normal para o CI rodar de novo.
-- **Ao subir o `@playwright/test`**, suba junto a tag da imagem `mcr.microsoft.com/playwright:vX.Y.Z-noble` em `.github/workflows/ci.yml` (jobs `visual` e `app`) e em `visual-update.yml`. Com versões diferentes, o Chromium esperado não existe na imagem e todos os testes Playwright falham. A imagem nova pode trazer outras fontes do sistema (o `--sn-font-mono` usa a monospace do sistema), então confira o job `visual` e, se só a fonte mudou, regenere com `[visual:update]`.
+- **Imagens de referência visual** são geradas no CI, na imagem oficial do Playwright. Se a mudança altera o visual de propósito, dispare `gh workflow run visual-update.yml --ref <branch>`: ele faz o commit das imagens na branch e roda o CI de novo.
+- **Ao subir o `@playwright/test`**, suba junto a tag da imagem `mcr.microsoft.com/playwright:vX.Y.Z-noble` em `.github/workflows/ci.yml` (jobs `visual` e `app`) e em `visual-update.yml`. Com versões diferentes, o Chromium esperado não existe na imagem e todos os testes Playwright falham. A imagem nova pode trazer outras fontes do sistema (o `--sn-font-mono` usa a monospace do sistema), então confira o job `visual` e, se só a fonte mudou, regenere com o workflow `visual-update.yml`.
 
 ## Commits
 
@@ -132,4 +132,4 @@ Usamos [Conventional Commits](https://www.conventionalcommits.org/pt-br/), valid
 
 ## Releases
 
-Não há passo manual. A cada merge na `main`, o [semantic-release](https://github.com/semantic-release/semantic-release) calcula a versão pelos commits, atualiza o [CHANGELOG](CHANGELOG.md), publica no npm e cria a release no GitHub. A documentação é publicada no GitHub Pages pelo workflow `docs.yml`.
+O mantenedor dispara o workflow `publish.yml`. A partir dos commits na `main`, o [semantic-release](https://github.com/semantic-release/semantic-release) calcula a versão, atualiza o [CHANGELOG](CHANGELOG.md), publica no npm e cria a release no GitHub. A documentação é publicada no GitHub Pages pelo workflow `docs.yml`, às segundas ou sob demanda.

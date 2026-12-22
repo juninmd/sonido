@@ -2,7 +2,7 @@
 
 [← Documentação](../README.md)
 
-Tudo abaixo roda no CI a cada PR. Nada é desligado para o CI passar.
+Lint, tipos, auditoria e testes rodam no CI a cada PR com código. Build, tamanho, regressão visual e o app gerado rodam uma vez por semana e sob demanda. Nada é desligado para o CI passar.
 
 | Verificação                | Como                                                                                                   | Comando               |
 | -------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------- |
@@ -27,4 +27,4 @@ Tudo abaixo roda no CI a cada PR. Nada é desligado para o CI passar.
 
 ## Regressão visual
 
-As imagens de referência são geradas no CI, na imagem oficial do Playwright, para a renderização ser sempre a mesma. Para atualizá-las, faça um commit com `[visual:update]` na mensagem.
+As imagens de referência são geradas no CI, na imagem oficial do Playwright, para a renderização ser sempre a mesma. Para atualizá-las, dispare `gh workflow run visual-update.yml --ref <branch>`.
