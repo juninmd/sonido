@@ -32,6 +32,7 @@ export interface ThreadMessage {
 }
 
 export interface CommentThreadProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
+  /** Mensagens iniciais; as respostas novas ficam no componente. Para trocar de conversa, mude a `key`. */
   messages: ThreadMessage[];
   /** Quem escreve as respostas novas. */
   currentUser: ThreadAuthor;
@@ -104,7 +105,8 @@ export function CommentThread({
   };
 
   const onComposerKey = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
+    // Com teclado de composição (japonês, chinês), o Enter confirma a palavra; ainda não é envio.
+    if (e.key === "Enter" && !e.nativeEvent.isComposing) {
       e.preventDefault();
       void submit();
     }

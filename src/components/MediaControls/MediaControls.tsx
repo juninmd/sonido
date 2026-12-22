@@ -1,5 +1,6 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/cx";
+import { formatElapsed } from "../../utils/format";
 import { Artwork } from "../Artwork";
 import { Button } from "../Button";
 import { useSonido } from "../SonidoProvider";
@@ -53,10 +54,7 @@ export interface MediaControlsProps
 }
 
 /** `m:ss`, arredondando e nunca passando de zero. */
-export function mediaClock(seconds: number): string {
-  const s = Math.max(0, Math.round(seconds));
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-}
+export const mediaClock = (seconds: number): string => formatElapsed(Math.round(seconds));
 
 function Icon({ children, filled = false }: { children: ReactNode; filled?: boolean }) {
   return (

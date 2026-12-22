@@ -30,7 +30,7 @@ export interface SliderRangeProps extends SliderBase {
   thumbLabels?: [string, string];
 }
 
-const PCT = (n: number, min: number, max: number) => ((n - min) / (max - min)) * 100;
+const PCT = (n: number, min: number, max: number) => (max > min ? ((n - min) / (max - min)) * 100 : 0);
 
 /**
  * `<input type="range">` com trilho em gradiente e valor ao vivo.

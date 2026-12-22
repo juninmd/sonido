@@ -1,5 +1,6 @@
-import { type HTMLAttributes, useState } from "react";
+import { type HTMLAttributes, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { isRtl } from "../../utils/direction";
 import "./SlideButton.css";
 
 export interface SlideButtonProps extends HTMLAttributes<HTMLDivElement> {
@@ -10,6 +11,8 @@ export interface SlideButtonProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const END = 95;
+/** Distância do início do trilho em que o toque ainda pega o polegar (44px e uma folga). */
+const GRAB_PX = 60;
 
 /**
  * Confirma deslizando até o fim. É um `input type="range"`: no teclado, a tecla End leva ao fim,
@@ -17,9 +20,15 @@ const END = 95;
  */
 export function SlideButton({ label, onConfirm, disabled, className, ...rest }: SlideButtonProps) {
   const [value, setValue] = useState(0);
+  // Clicar no fim do trilho faria o input pular para 100 e confirmar sem deslizar.
+  const jumped = useRef(false);
+  const cancel = () => {
+    jumped.current = false;
+    setValue(0);
+  };
   const release = () => {
     if (value >= END) onConfirm();
-    setValue(0);
+    cancel();
   };
   return (
     <div data-slot="slide-button" className={cx("sn-slide", className)} {...rest}>
@@ -34,12 +43,20 @@ export function SlideButton({ label, onConfirm, disabled, className, ...rest }: 
         value={value}
         disabled={disabled}
         aria-label={label}
-        onChange={(e) => setValue(Number(e.target.value))}
+        onPointerDown={(e) => {
+          const box = e.currentTarget.getBoundingClientRect();
+          const from = isRtl(e.currentTarget) ? box.right - e.clientX : e.clientX - box.left;
+          jumped.current = from > GRAB_PX;
+        }}
+        onPointerCancel={cancel}
+        onChange={(e) => {
+          if (!jumped.current) setValue(Number(e.target.value));
+        }}
         onPointerUp={release}
         onKeyUp={(e) => {
           if (e.key === "End" || e.key === "Enter") release();
         }}
-        onBlur={() => setValue(0)}
+        onBlur={cancel}
       />
     </div>
   );
