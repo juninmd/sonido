@@ -6,6 +6,9 @@
   font-family: var(--sn-font);
   font-variant-numeric: tabular-nums;
 }
+.sn-stacked__chart {
+  container: sn-stacked / inline-size;
+}
 .sn-stacked__plot {
   position: relative;
   height: var(--sn-stacked-h);
@@ -86,6 +89,15 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+/* Muitas categorias em pouca largura: um rótulo sim, um não, inteiros, em vez de todos cortados ("J…"). */
+@container sn-stacked (max-width: 30rem) {
+  .sn-stacked__x--dense span {
+    overflow: visible;
+  }
+  .sn-stacked__x--dense span:nth-child(even) {
+    visibility: hidden;
+  }
 }
 .sn-stacked .sn-legend {
   margin-inline-start: var(--sn-stacked-axis);
