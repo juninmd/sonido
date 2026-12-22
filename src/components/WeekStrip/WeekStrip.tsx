@@ -1,5 +1,6 @@
 import { type CSSProperties, type HTMLAttributes, type KeyboardEvent, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { arrowKey } from "../../utils/direction";
 import { useSonido } from "../SonidoProvider";
 import { localIsoDate, rovingIndex, type WeekDay, weekDays } from "./weekDays";
 import "./WeekStrip.css";
@@ -72,7 +73,7 @@ export function WeekStrip({
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     onKeyDownProp?.(e);
     if (e.defaultPrevented) return;
-    const next = rovingIndex(e.key, stop, cells.length);
+    const next = rovingIndex(arrowKey(e.key, e.currentTarget), stop, cells.length);
     if (next === null) return;
     e.preventDefault();
     setFocused(cells[next]?.iso ?? null);

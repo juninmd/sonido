@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import { cx } from "../../utils/cx";
+import { arrowKey } from "../../utils/direction";
 import {
   type Box,
   type FocusOnOpen,
@@ -154,6 +155,8 @@ function MenubarTrigger({ className, onClick, onKeyDown, onPointerEnter, ...rest
       }}
       onPointerEnter={(e) => {
         onPointerEnter?.(e);
+        // No toque, o clique que vem logo depois fecharia o menu que o "hover" acabou de abrir.
+        if (e.pointerType === "touch") return;
         if (bar.value !== null && bar.value !== scope.value) {
           bar.focusOpt.current = "none";
           e.currentTarget.focus();
@@ -168,7 +171,7 @@ function MenubarTrigger({ className, onClick, onKeyDown, onPointerEnter, ...rest
           scope.setOpen(true, { focus: e.key === "ArrowDown" ? "first" : "last" });
         } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
           e.preventDefault();
-          scope.nav?.(e.key === "ArrowRight" ? 1 : -1, scope.open);
+          scope.nav?.(arrowKey(e.key, e.currentTarget) === "ArrowRight" ? 1 : -1, scope.open);
         }
       }}
     />

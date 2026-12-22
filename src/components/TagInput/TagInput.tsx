@@ -9,11 +9,13 @@ import {
   useState,
 } from "react";
 import { cx } from "../../utils/cx";
+import { arrowKey } from "../../utils/direction";
 import { useSonido } from "../SonidoProvider";
 import "../TextField/TextField.css";
 import "./TagInput.css";
 import { TagChip } from "./TagChip";
 import { TagFoot } from "./TagFoot";
+import { chipFocus, type FocusTarget, tagDelimiter } from "./tagKeys";
 
 export interface TagInputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "onChange" | "size"> {
@@ -45,8 +47,6 @@ export interface TagInputProps
   /** Envia os chips com um formulário, um input escondido por chip. */
   name?: string;
 }
-
-type FocusTarget = { kind: "chip"; index: number } | { kind: "input" } | null;
 
 /** Vários valores num campo só, como chips: cola lista inteira, valida cada um e edita com o teclado. */
 export function TagInput({
@@ -142,15 +142,9 @@ export function TagInput({
 
   const commitText = () => {
     if (!text.trim()) return;
-    const { next, error: err } = tryAdd(text, tags);
-    if (next.length !== tags.length) {
-      setTags(next);
+    if (addAll([text]).refused.length === 0) {
       setText("");
       setLocalError(null);
-      setMarked(-1);
-      setAnnounce(messages.tagAdded(normalize(text)));
-    } else if (!err) {
-      setText("");
     }
     // Com erro, o texto fica no campo para a pessoa corrigir.
   };
@@ -164,25 +158,42 @@ export function TagInput({
     setAnnounce(messages.tagRemoved(removed));
   };
 
+  /** Junta vários de uma vez; devolve se algum entrou e os que ficaram de fora. */
+  const addAll = (parts: string[]) => {
+    let current = tags;
+    const refused: string[] = [];
+    for (const part of parts) {
+      const { next, error: err } = tryAdd(part, current);
+      if (err) refused.push(part);
+      current = next;
+    }
+    const added = current.length !== tags.length;
+    if (added) {
+      setTags(current);
+      setMarked(-1);
+      setAnnounce(messages.tagAdded(current[current.length - 1] ?? ""));
+    }
+    return { added, refused };
+  };
+
+  /** Teclado de celular não avisa a tecla (`key` vem "Unidentified"): o separador só aparece aqui, no texto. */
+  const handleText = (raw: string) => {
+    setLocalError(null);
+    setMarked(-1);
+    const parts = raw.split(tagDelimiter(splitOnSpace));
+    const rest = parts.pop() ?? "";
+    setText([...addAll(parts).refused, rest].filter(Boolean).join(" "));
+  };
+
   const handlePaste = (e: ClipboardEvent<HTMLInputElement>) => {
     onPaste?.(e);
     if (disabled || e.defaultPrevented) return;
     const raw = e.clipboardData.getData("text");
-    const parts = raw.split(splitOnSpace ? /[\s,;]+/ : /[,\n\r;]+/).filter((p) => normalize(p));
+    const parts = raw.split(tagDelimiter(splitOnSpace)).filter((p) => normalize(p));
     const hasDelimiter = /[,\n\r;]/.test(raw) || (splitOnSpace && /\s/.test(raw.trim()));
     if (!hasDelimiter || parts.length === 0) return;
     e.preventDefault();
-    let current = tags;
-    for (const part of parts) {
-      const { next } = tryAdd(part, current);
-      current = next;
-    }
-    if (current.length !== tags.length) {
-      setTags(current);
-      setText("");
-      setMarked(-1);
-      setAnnounce(messages.tagAdded(current[current.length - 1] ?? ""));
-    }
+    if (addAll(parts).added) setText("");
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -200,7 +211,11 @@ export function TagInput({
       e.preventDefault();
       if (marked === tags.length - 1) removeAt(tags.length - 1);
       else setMarked(tags.length - 1);
-    } else if (e.key === "ArrowLeft" && tags.length > 0 && (e.currentTarget.selectionStart ?? 0) === 0) {
+    } else if (
+      arrowKey(e.key, e.currentTarget) === "ArrowLeft" &&
+      tags.length > 0 &&
+      (e.currentTarget.selectionStart ?? 0) === 0
+    ) {
       e.preventDefault();
       setFocusTarget({ kind: "chip", index: tags.length - 1 });
     } else if (e.key === "Escape" && text) {
@@ -211,25 +226,14 @@ export function TagInput({
   };
 
   const chipKeyDown = (index: number) => (e: KeyboardEvent<HTMLButtonElement>) => {
-    if (e.key === "ArrowLeft") {
+    const target = chipFocus(arrowKey(e.key, e.currentTarget), index, tags.length);
+    if (target) {
       e.preventDefault();
-      setFocusTarget(index > 0 ? { kind: "chip", index: index - 1 } : { kind: "input" });
-    } else if (e.key === "ArrowRight") {
-      e.preventDefault();
-      setFocusTarget(index < tags.length - 1 ? { kind: "chip", index: index + 1 } : { kind: "input" });
-    } else if (e.key === "Home") {
-      e.preventDefault();
-      setFocusTarget({ kind: "chip", index: 0 });
-    } else if (e.key === "End") {
-      e.preventDefault();
-      setFocusTarget({ kind: "chip", index: tags.length - 1 });
+      setFocusTarget(target);
     } else if (e.key === "Backspace" || e.key === "Delete") {
       e.preventDefault();
       removeAt(index);
       setFocusTarget(index > 0 ? { kind: "chip", index: index - 1 } : { kind: "input" });
-    } else if (e.key === "Escape") {
-      e.preventDefault();
-      setFocusTarget({ kind: "input" });
     }
   };
 
@@ -276,11 +280,7 @@ export function TagInput({
           aria-invalid={ariaInvalid ?? (error ? true : undefined)}
           aria-describedby={describedBy}
           className="sn-taginput__input"
-          onChange={(e) => {
-            setText(e.target.value);
-            if (localError) setLocalError(null);
-            setMarked(-1);
-          }}
+          onChange={(e) => handleText(e.target.value)}
           onKeyDown={handleKeyDown}
           onPaste={handlePaste}
           onBlur={(e) => {

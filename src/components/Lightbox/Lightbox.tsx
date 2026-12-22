@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cx } from "../../utils/cx";
+import { arrowKey } from "../../utils/direction";
 import { useSonido } from "../SonidoProvider";
 import "./Lightbox.css";
 
@@ -38,8 +39,13 @@ export function Lightbox({ images, start = 0, label, onClose, previousLabel, nex
 
   const go = useCallback((step: number) => setIndex((i) => (i + step + count) % count), [count]);
 
+  // `onClose` costuma ser uma função nova a cada render do app: numa ref, ela não refaz os efeitos abaixo.
+  const close = useRef(onClose);
+  close.current = onClose;
+  const opener = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
+    opener.current ??= document.activeElement as HTMLElement | null;
     const d = dialog.current;
     // <dialog> modal: camada superior, fundo inerte e foco preso pelo navegador (sem showModal, só marca como aberto).
     if (d && !d.open) {
@@ -47,21 +53,25 @@ export function Lightbox({ images, start = 0, label, onClose, previousLabel, nex
       else d.setAttribute("open", "");
     }
     d?.focus();
+    return () => opener.current?.focus?.();
+  }, []);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      else if (e.key === "ArrowLeft") go(-1);
-      else if (e.key === "ArrowRight") go(1);
+      // Alt+← é o "voltar" do navegador, não a imagem anterior.
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const key = arrowKey(e.key, dialog.current ?? document.body);
+      if (key === "Escape") close.current();
+      else if (key === "ArrowLeft") go(-1);
+      else if (key === "ArrowRight") go(1);
       else return;
       // Captura: o diálogo por baixo também ouve Esc.
       e.stopPropagation();
       e.preventDefault();
     };
     window.addEventListener("keydown", onKey, true);
-    return () => {
-      window.removeEventListener("keydown", onKey, true);
-      opener?.focus?.();
-    };
-  }, [go, onClose]);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [go]);
 
   // Aquece as vizinhas para a navegação ser instantânea.
   useEffect(() => {
@@ -105,7 +115,16 @@ export function Lightbox({ images, start = 0, label, onClose, previousLabel, nex
         <span aria-live="polite">
           {index + 1} / {count}
         </span>
-        <button type="button" className="sn-lightbox__btn" onClick={onClose} aria-label={messages.close}>
+        <button
+          type="button"
+          className="sn-lightbox__btn"
+          onClick={(e) => {
+            // O clique também chegaria ao fundo, que fecha de novo.
+            e.stopPropagation();
+            onClose();
+          }}
+          aria-label={messages.close}
+        >
           ×
         </button>
       </div>

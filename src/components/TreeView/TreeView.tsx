@@ -1,5 +1,6 @@
 import { type HTMLAttributes, type KeyboardEvent, type ReactNode, useMemo, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { arrowKey } from "../../utils/direction";
 import "./TreeView.css";
 
 export interface TreeViewItem {
@@ -72,17 +73,15 @@ export function TreeView({
   const onKey = (e: KeyboardEvent, f: Flat, idx: number) => {
     const hasKids = !!f.item.children?.length;
     const isOpen = open.has(f.item.id);
-    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
-    const fwd = rtl ? "ArrowLeft" : "ArrowRight";
-    const back = rtl ? "ArrowRight" : "ArrowLeft";
+    const key = arrowKey(e.key, e.currentTarget);
     if (e.key === "ArrowDown") goTo(visible[idx + 1]?.item.id);
     else if (e.key === "ArrowUp") goTo(visible[idx - 1]?.item.id);
     else if (e.key === "Home") goTo(visible[0]?.item.id);
     else if (e.key === "End") goTo(visible[visible.length - 1]?.item.id);
-    else if (e.key === fwd) {
+    else if (key === "ArrowRight") {
       if (hasKids && !isOpen) toggle(f.item.id, true);
       else if (hasKids) goTo(visible[idx + 1]?.item.id);
-    } else if (e.key === back) {
+    } else if (key === "ArrowLeft") {
       if (hasKids && isOpen) toggle(f.item.id, false);
       else goTo(f.parent);
     } else if (e.key === "Enter" || e.key === " ") {

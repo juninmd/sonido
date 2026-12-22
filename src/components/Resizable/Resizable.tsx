@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { cx } from "../../utils/cx";
+import { arrowKey, isRtl } from "../../utils/direction";
 import { useSonido } from "../SonidoProvider";
 import "./Resizable.css";
 
@@ -87,6 +88,8 @@ function ResizablePanelGroupRoot({
   const specs = panelSpecs(children);
   // Tamanhos ficam no grupo; a lista de painéis é lida na montagem.
   const [sizes, setSizes] = useState(() => initialSizes(specs));
+  // Painel que entra ou sai muda a conta: sem refazer, o novo ficaria sem tamanho.
+  if (sizes.length !== specs.length) setSizes(initialSizes(specs));
   const limits = specs.map((s) => ({ min: s.minSize ?? 0, max: s.maxSize ?? 100 }));
 
   const commit = (index: number, a: number, b: number, delta: number) => {
@@ -190,8 +193,9 @@ export function ResizableHandle({
     onKeyDown?.(e);
     const s = e.shiftKey ? step * 2 : step;
     let delta: number;
-    if (e.key === prevKey) delta = -s;
-    else if (e.key === nextKey) delta = s;
+    const key = arrowKey(e.key, e.currentTarget);
+    if (key === prevKey) delta = -s;
+    else if (key === nextKey) delta = s;
     else if (e.key === "Home") delta = -Infinity;
     else if (e.key === "End") delta = Infinity;
     else return;
@@ -211,7 +215,8 @@ export function ResizableHandle({
     onPointerMove?.(e);
     const d = drag.current;
     if (!d || d.span <= 0) return;
-    group.commit(index, d.a, d.b, ((pos(e) - d.start) / d.span) * 100);
+    const sign = horizontal && isRtl(e.currentTarget) ? -1 : 1;
+    group.commit(index, d.a, d.b, ((sign * (pos(e) - d.start)) / d.span) * 100);
   };
   const endDrag = (e: PointerEvent<HTMLDivElement>) => {
     drag.current = null;

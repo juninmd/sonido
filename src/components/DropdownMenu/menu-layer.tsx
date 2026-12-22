@@ -9,6 +9,7 @@ import {
 import { createPortal } from "react-dom";
 import { anchorName, layerHost, supportsAnchor } from "../../utils/anchor";
 import { cx } from "../../utils/cx";
+import { arrowKey } from "../../utils/direction";
 import { type TypeaheadState, typeaheadIndex } from "../../utils/typeahead";
 import "./menu-core.css";
 import { type MenuScope, type Mode, useFloating } from "./menu-state";
@@ -87,7 +88,8 @@ function LayerBody({
     const n = items.length;
     const cur = items.indexOf(document.activeElement as HTMLElement);
     let handled = true;
-    switch (e.key) {
+    // A camada abre num portal: a direção que vale para as setas é a do gatilho.
+    switch (arrowKey(e.key, scope.returnRef.current ?? el)) {
       case "ArrowDown":
         items[cur < 0 ? 0 : (cur + 1) % n]?.focus();
         break;

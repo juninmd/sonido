@@ -1,5 +1,6 @@
 import { type HTMLAttributes, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { arrowKey } from "../../utils/direction";
 import type { MenuItemProps } from "./menu-items";
 import { MenuLayer } from "./menu-layer";
 import {
@@ -98,7 +99,7 @@ export function MenuSubTrigger({
       onKeyDown={(e) => {
         onKeyDown?.(e);
         if (e.defaultPrevented) return;
-        if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
+        if (arrowKey(e.key, e.currentTarget) === "ArrowRight" || e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           e.stopPropagation();
           scope.setOpen(true, { focus: "first" });
