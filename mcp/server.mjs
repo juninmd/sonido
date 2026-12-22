@@ -36,6 +36,7 @@ const fold = (s) =>
 const THEME_SLUG = /^[a-z][a-z0-9-]*$/;
 
 function find(name) {
+  if (!name) throw new Error("Informe o nome do componente (veja list_components).");
   const c = byName.get(fold(name));
   if (c) return c;
   const near = reg.components.filter((x) => fold(x.name).includes(fold(name))).map((x) => x.name);
@@ -521,7 +522,8 @@ const RESOURCES = [
 ];
 
 async function handle(msg) {
-  const { id, method, params = {} } = msg;
+  const { id, method } = msg;
+  const params = msg.params ?? {};
   switch (method) {
     case "initialize":
       return {
@@ -551,13 +553,14 @@ async function handle(msg) {
       if (!pr) throw Object.assign(new Error(`Prompt desconhecido: ${params.name}`), { code: -32602 });
       return {
         description: pr.description,
-        messages: [{ role: "user", content: { type: "text", text: pr.render(params.arguments) } }],
+        messages: [{ role: "user", content: { type: "text", text: pr.render(params.arguments ?? {}) } }],
       };
     }
     case "resources/list":
       return { resources: RESOURCES };
     case "resources/read": {
       const uri = params.uri;
+      if (typeof uri !== "string") throw Object.assign(new Error("Informe a uri do recurso."), { code: -32602 });
       const tool = (n) => TOOLS.find((t) => t.name === n);
       const last = uri.split("/").pop();
       const mimeType = uri === "sonido://tailwind" || uri === "sonido://tokens" ? "text/css" : "text/markdown";
@@ -593,6 +596,9 @@ rl.on("line", async (line) => {
   } catch {
     return send({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "JSON inválido" } });
   }
+  // `null`, número ou lote (removido do MCP em 2025-06): responde o erro em vez de derrubar o servidor.
+  if (msg === null || typeof msg !== "object" || Array.isArray(msg))
+    return send({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Requisição inválida" } });
   try {
     const result = await handle(msg);
     if (msg.id !== undefined && result !== undefined) send({ jsonrpc: "2.0", id: msg.id, result });

@@ -52,7 +52,7 @@ npx @juninmd/sonido update                        # atualiza o que você não ed
 
 ### `sonido.lock.json`
 
-O `add` grava a versão e um hash de cada arquivo copiado. O `diff` compara cada arquivo com o que o pacote gera hoje e diz se há atualização, se você editou ou se o arquivo foi copiado antes do lock (nesse caso não há como saber). O `update` só sobrescreve o que você não editou; `--force` sobrescreve também os editados. Versione o arquivo junto com o código.
+O `add` grava a versão e um hash de cada arquivo copiado. O `diff` compara cada arquivo com o que o pacote gera hoje e diz se há atualização, se você editou ou se o arquivo foi copiado antes do lock (nesse caso não há como saber). O `update` só sobrescreve o que você não editou; `--force` sobrescreve também os editados. Componentes copiados com `--dir` guardam a pasta no lock, e `diff` e `update` continuam nela. Versione o arquivo junto com o código.
 
 ### `components.json`
 

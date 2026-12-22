@@ -11,7 +11,7 @@ type Json = any;
 type Reply = { result?: Json; error?: Json };
 
 /** Fala JSON-RPC com o servidor MCP por stdio e devolve as respostas por id. */
-function rpc(messages: object[]): Promise<Record<number, Reply>> {
+function rpc(messages: (object | null)[]): Promise<Record<number, Reply>> {
   return new Promise((resolve, reject) => {
     const p = spawn(process.execPath, [join(ROOT, "mcp/server.mjs")], { cwd: ROOT });
     let out = "";
@@ -27,7 +27,9 @@ function rpc(messages: object[]): Promise<Record<number, Reply>> {
       }
       resolve(byId);
     });
-    p.stdin.end(`${messages.map((m) => JSON.stringify({ jsonrpc: "2.0", ...m })).join("\n")}\n`);
+    // Array e null seguem crus: são as mensagens malformadas que o servidor precisa aguentar.
+    const line = (m: object | null) => JSON.stringify(m && !Array.isArray(m) ? { jsonrpc: "2.0", ...m } : m);
+    p.stdin.end(`${messages.map(line).join("\n")}\n`);
   });
 }
 
@@ -225,5 +227,22 @@ describe("servidor MCP", () => {
     expect(r[2].result.isError).toBeUndefined();
     expect(r[2].result.content[0].text).toMatch(/^--sn-color-accent: oklch\(/);
     expect(r[3].result.isError).toBeUndefined();
+  });
+
+  it("mensagem malformada recebe erro e o servidor continua de pé", async () => {
+    const r = await rpc([
+      null,
+      [],
+      { id: 1, method: "resources/read" },
+      { id: 2, method: "tools/call", params: { name: "list_components", arguments: null } },
+      call(3, "get_component", {}),
+      { id: 4, method: "ping" },
+    ]);
+    // JSON-RPC responde a requisição inválida com id nulo.
+    expect((r as Record<string, Reply>).null.error.code).toBe(-32600);
+    expect(r[1].error.code).toBe(-32602);
+    expect(r[2].result.isError).toBeUndefined();
+    expect(r[3].result.content[0].text).toContain("Informe o nome do componente");
+    expect(r[4].result).toEqual({});
   });
 });
