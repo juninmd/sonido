@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useSonido } from "../SonidoProvider";
+import { compareCells } from "./compare";
 import type { Column, DataTableSort } from "./DataTable";
 
 export interface UseDataTableOptions<T> {
@@ -61,12 +62,7 @@ export function useDataTable<T>({
     if (!col?.sort || !sort) return filtered;
     const get = col.sort;
     const m = sort.dir === "ascending" ? 1 : -1;
-    return [...filtered].sort((a, b) => {
-      const x = get(a);
-      const y = get(b);
-      if (typeof x === "string" && typeof y === "string") return x.localeCompare(y, locale, { numeric: true }) * m;
-      return (x < y ? -1 : x > y ? 1 : 0) * m;
-    });
+    return [...filtered].sort((a, b) => compareCells(get(a), get(b), locale) * m);
   }, [filtered, columns, sort, locale]);
 
   const size = Number.isFinite(pageSize) && pageSize >= 1 ? Math.floor(pageSize) : 10;

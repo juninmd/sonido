@@ -2,6 +2,7 @@ import { type CSSProperties, type HTMLAttributes, type ReactNode, useMemo, useSt
 import { cx } from "../../utils/cx";
 import { DataState } from "../DataState/DataState";
 import { useSonido } from "../SonidoProvider";
+import { compareCells } from "./compare";
 import "./DataTable.css";
 
 export interface Column<T> {
@@ -82,7 +83,7 @@ export function DataTable<T>({
   style: styleProp,
   ...rest
 }: DataTableProps<T>) {
-  const { messages } = useSonido();
+  const { locale, messages } = useSonido();
   const [sortInner, setSortInner] = useState<{ key: string; dir: Dir } | null>(null);
   const controlled = sortProp !== undefined;
   const sort = controlled ? sortProp : sortInner;
@@ -94,12 +95,8 @@ export function DataTable<T>({
     if (controlled || !col?.sort || !sort) return rows;
     const get = col.sort;
     const m = sort.dir === "ascending" ? 1 : -1;
-    return [...rows].sort((a, b) => {
-      const x = get(a);
-      const y = get(b);
-      return (x < y ? -1 : x > y ? 1 : 0) * m;
-    });
-  }, [rows, allColumns, sort, controlled]);
+    return [...rows].sort((a, b) => compareCells(get(a), get(b), locale) * m);
+  }, [rows, allColumns, sort, controlled, locale]);
 
   const cycle = (key: string) => {
     const next: DataTableSort | null =
