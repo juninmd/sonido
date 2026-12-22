@@ -24,3 +24,10 @@ export function anchorName(id: string): string {
 export function layerHost(anchor: Element | null): Element {
   return anchor?.closest("dialog") ?? document.body;
 }
+
+/** O `<dialog>` modal que está por cima, se houver: é nele que o foco fica preso. */
+export function topModal(): HTMLDialogElement | null {
+  const modals = [...document.querySelectorAll<HTMLDialogElement>("dialog[open]")].filter((d) => d.matches(":modal"));
+  const focused = document.activeElement?.closest<HTMLDialogElement>("dialog[open]");
+  return modals.find((d) => d === focused) ?? modals.at(-1) ?? null;
+}
