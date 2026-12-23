@@ -193,7 +193,12 @@ export function TagInput({
     const hasDelimiter = /[,\n\r;]/.test(raw) || (splitOnSpace && /\s/.test(raw.trim()));
     if (!hasDelimiter || parts.length === 0) return;
     e.preventDefault();
-    if (addAll(parts).added) setText("");
+    // Como ao digitar: o que foi recusado fica no campo, com o erro, para a pessoa corrigir.
+    setText(
+      addAll(parts)
+        .refused.map((p) => p.trim())
+        .join(" "),
+    );
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
