@@ -57,9 +57,9 @@ const tailwind = `/* A ordem das camadas vem primeiro: o Sonido fica entre o pre
             <ProgressBar value={0.72} label={`Meta no tema ${t.label}`} tone="signature" size="sm" />
           </div>
           <code style="font-size:var(--sn-text-xs)">{t.id === "dark" ? "padrão (sem data-theme)" : `data-theme="${t.id}"`}</code>
-          <button type="button" class="sn-button sn-button--secondary sn-button--sm" data-theme-id={t.id} aria-pressed="false">
-            <span class="sn-button__label">Usar no site</span>
-          </button>
+          <Button variant="secondary" size="sm" data-theme-id={t.id} aria-pressed="false">
+            Usar no site
+          </Button>
         </div>
       ))
     }
