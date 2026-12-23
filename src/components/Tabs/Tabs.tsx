@@ -1,5 +1,6 @@
 import { type HTMLAttributes, type KeyboardEvent, type ReactNode, useRef } from "react";
 import { cx } from "../../utils/cx";
+import { arrowKey } from "../../utils/direction";
 import "./Tabs.css";
 import { TabsParts } from "./TabsParts";
 
@@ -54,7 +55,7 @@ function TabsItems<K extends string>({
   );
 
   const key = (e: KeyboardEvent) => {
-    const step = STEP[e.key];
+    const step = STEP[arrowKey(e.key, e.currentTarget)];
     if (!step || items.length === 0 || e.altKey || e.metaKey || e.ctrlKey) return;
     e.preventDefault();
     const next = step(current, items.length);
