@@ -50,10 +50,10 @@
   --sn-color-btn-danger-bg: oklch(50% 0.15 25);
   --sn-color-btn-danger-fg: oklch(100% 0 0);
   --sn-color-btn-danger-press: oklch(44% 0.15 25);
-  /* Assinatura: tons de tinta, sem degradê decorativo */
-  --sn-sig-1: oklch(84.8% 0.0119 264.5);
-  --sn-sig-2: oklch(96.7% 0.0029 264.5);
-  --sn-sig-3: oklch(84.8% 0.0119 264.5);
+  /* Assinatura (Sonido 4): lilás só nos detalhes (gráfico, anel de meta, texto de destaque), nunca na ação. */
+  --sn-sig-1: oklch(78% 0.1 275);
+  --sn-sig-2: oklch(80% 0.13 302);
+  --sn-sig-3: oklch(80% 0.12 330);
   --sn-gradient-signature: linear-gradient(115deg, var(--sn-sig-1) 0%, var(--sn-sig-2) 52%, var(--sn-sig-3) 100%);
   --sn-amb-1: oklch(29.7% 0.019 268);
   --sn-amb-2: oklch(96.7% 0.0029 264.5);
@@ -75,14 +75,15 @@
 
   /* Tipografia */
   --sn-font: "Inter Variable", Inter, ui-sans-serif, system-ui, "Segoe UI", sans-serif;
-  --sn-font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", var(--sn-font);
+  --sn-font-display:
+    "Bricolage Grotesque Variable", "Bricolage Grotesque", "Plus Jakarta Sans Variable", var(--sn-font);
   --sn-font-mono: ui-monospace, "JetBrains Mono", SFMono-Regular, monospace;
   --sn-text-xs: 0.8125rem;
   --sn-text-sm: 0.9375rem;
   --sn-text-md: 0.9375rem;
   --sn-text-lg: 1.125rem;
-  --sn-text-xl: clamp(1.5rem, 3.2vw, 2rem);
-  --sn-text-display: clamp(1.875rem, 4.4vw, 2.875rem);
+  --sn-text-xl: clamp(1.625rem, 3.4vw, 2.25rem);
+  --sn-text-display: clamp(2.25rem, 6vw, 4rem);
 
   /* Espaço (escala 4px). */
   --sn-space-1: 4px;
@@ -92,6 +93,7 @@
   --sn-space-3: 12px;
   --sn-space-4: 16px;
   --sn-space-5: 24px;
+  --sn-space-5-5: 32px;
   --sn-space-6: 40px;
   --sn-space-7: 64px;
   --sn-space-8: 96px;
@@ -103,13 +105,14 @@
   --sn-gutter: clamp(16px, 4vw, 32px);
   --sn-measure: 65ch;
 
-  /* Forma: geometria editorial moderna (cada tema ajusta sua personalidade). */
-  --sn-radius-xs: 6px;
-  --sn-radius-sm: 10px;
-  --sn-radius-control: 12px;
-  --sn-radius: 20px;
-  --sn-radius-lg: 24px;
-  --sn-radius-xl: 32px;
+  /* Forma (Sonido 4): cantos firmes, sem pílula em tudo. Pílula fica para chips e avatares. */
+  --sn-radius-xs: 4px;
+  --sn-radius-sm: 8px;
+  --sn-radius-control: 10px;
+  --sn-radius-button: 10px;
+  --sn-radius: 14px;
+  --sn-radius-lg: 18px;
+  --sn-radius-xl: 24px;
   --sn-radius-pill: 999px;
 
   /* Elevação */
@@ -117,9 +120,6 @@
   --sn-shadow-pop: 0 18px 42px -8px rgb(0 0 0 / 0.7);
   --sn-shadow-lift: 0 14px 34px -14px rgb(0 0 0 / 0.7);
   --sn-shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.35);
-  /* @deprecated Sem efeito desde o visual plano; ficam só para não quebrar quem lê. Remover no próximo major. */
-  --sn-color-btn-shine: transparent;
-  --sn-shadow-glow: none;
   --sn-ring:
     0 0 0 2px oklch(96.7% 0.0029 264.5), 0 0 0 5px color-mix(in oklab, oklch(96.7% 0.0029 264.5) 22%, transparent);
   --sn-blur: 18px;
@@ -153,8 +153,9 @@
   --sn-z-toast: 70;
   --sn-z-tooltip: 80;
   --sn-z-top: 90;
-  --sn-weight-display: 500;
-  --sn-weight-hero: 400;
+  --sn-weight-display: 650;
+  --sn-weight-hero: 700;
+  --sn-tracking-display: -0.035em;
 }
 
 /* Alvorada: porcelana clara e nítida */
@@ -184,9 +185,9 @@
   --sn-color-danger: oklch(50.54% 0.1905 27.5);
   --sn-color-info: oklch(48.8% 0.217 264.4);
   --sn-gradient: linear-gradient(115deg, oklch(18.7% 0.0107 268.1), oklch(18.7% 0.0107 268.1));
-  --sn-sig-1: oklch(36.8% 0.0217 267.4);
-  --sn-sig-2: oklch(18.7% 0.0107 268.1);
-  --sn-sig-3: oklch(36.8% 0.0217 267.4);
+  --sn-sig-1: oklch(55% 0.16 275);
+  --sn-sig-2: oklch(56% 0.18 300);
+  --sn-sig-3: oklch(57% 0.17 330);
   --sn-color-btn-primary-bg: oklch(18.7% 0.0107 268.1);
   --sn-color-btn-primary-fg: oklch(100.0% 0 0);
   --sn-color-btn-primary-border: oklch(18.7% 0.0107 268.1);
@@ -285,12 +286,12 @@
   --sn-card-border: oklch(31% 0.0097 81);
   --sn-card-blur: none;
   --sn-card-inset: 0 0 0 transparent;
-  --sn-radius-xs: 6px;
-  --sn-radius-sm: 10px;
-  --sn-radius-control: 12px;
-  --sn-radius: 20px;
-  --sn-radius-lg: 24px;
-  --sn-radius-xl: 32px;
+  --sn-radius-xs: 4px;
+  --sn-radius-sm: 8px;
+  --sn-radius-control: 10px;
+  --sn-radius: 14px;
+  --sn-radius-lg: 18px;
+  --sn-radius-xl: 24px;
   --sn-shadow-card: 0 2px 0 0 rgb(237 233 224 / 0.06), 0 12px 28px -12px rgb(0 0 0 / 0.85);
   --sn-shadow-pop: 0 20px 50px -12px rgb(0 0 0 / 0.9);
   --sn-shadow-lift: 0 10px 24px -10px rgb(0 0 0 / 0.65);
@@ -360,12 +361,12 @@
   --sn-card-border: oklch(31.2% 0.046 260);
   --sn-card-blur: none;
   --sn-card-inset: 0 0 0 transparent;
-  --sn-radius-xs: 6px;
-  --sn-radius-sm: 10px;
-  --sn-radius-control: 12px;
-  --sn-radius: 20px;
-  --sn-radius-lg: 24px;
-  --sn-radius-xl: 32px;
+  --sn-radius-xs: 4px;
+  --sn-radius-sm: 8px;
+  --sn-radius-control: 10px;
+  --sn-radius: 14px;
+  --sn-radius-lg: 18px;
+  --sn-radius-xl: 24px;
   --sn-shadow-card: 0 8px 24px -8px rgb(0 0 0 / 0.55);
   --sn-shadow-pop: 0 20px 50px -12px rgb(0 0 0 / 0.65);
   --sn-shadow-lift: 0 10px 24px -10px rgb(0 0 0 / 0.45);
@@ -435,12 +436,12 @@
   --sn-card-border: oklch(86.9% 0.02 253);
   --sn-card-blur: none;
   --sn-card-inset: 0 0 0 transparent;
-  --sn-radius-xs: 6px;
-  --sn-radius-sm: 10px;
-  --sn-radius-control: 12px;
-  --sn-radius: 20px;
-  --sn-radius-lg: 24px;
-  --sn-radius-xl: 32px;
+  --sn-radius-xs: 4px;
+  --sn-radius-sm: 8px;
+  --sn-radius-control: 10px;
+  --sn-radius: 14px;
+  --sn-radius-lg: 18px;
+  --sn-radius-xl: 24px;
   --sn-shadow-card: 0 1px 2px rgb(15 23 42 / 0.06), 0 4px 12px -4px rgb(15 23 42 / 0.08);
   --sn-shadow-pop: 0 20px 50px -12px rgb(15 23 42 / 0.25);
   --sn-shadow-lift: 0 10px 24px -10px rgb(15 23 42 / 0.18);
@@ -510,12 +511,12 @@
   --sn-card-border: oklch(40.3% 0.032 278);
   --sn-card-blur: none;
   --sn-card-inset: 0 0 0 transparent;
-  --sn-radius-xs: 6px;
-  --sn-radius-sm: 10px;
-  --sn-radius-control: 12px;
-  --sn-radius: 20px;
-  --sn-radius-lg: 24px;
-  --sn-radius-xl: 32px;
+  --sn-radius-xs: 4px;
+  --sn-radius-sm: 8px;
+  --sn-radius-control: 10px;
+  --sn-radius: 14px;
+  --sn-radius-lg: 18px;
+  --sn-radius-xl: 24px;
   --sn-shadow-card: 0 8px 24px -8px rgb(0 0 0 / 0.55);
   --sn-shadow-pop: 0 20px 50px -12px rgb(0 0 0 / 0.65);
   --sn-shadow-lift: 0 10px 24px -10px rgb(0 0 0 / 0.45);
@@ -591,12 +592,12 @@
   --sn-card-border: var(--sn-glass-edge);
   --sn-card-blur: blur(var(--sn-blur)) saturate(180%);
   --sn-card-inset: 0 0 0 transparent;
-  --sn-radius-xs: 6px;
-  --sn-radius-sm: 10px;
-  --sn-radius-control: 12px;
-  --sn-radius: 20px;
-  --sn-radius-lg: 24px;
-  --sn-radius-xl: 32px;
+  --sn-radius-xs: 4px;
+  --sn-radius-sm: 8px;
+  --sn-radius-control: 10px;
+  --sn-radius: 14px;
+  --sn-radius-lg: 18px;
+  --sn-radius-xl: 24px;
   --sn-shadow-card: 0 12px 32px -12px rgb(0 0 0 / 0.6);
   --sn-shadow-pop: 0 24px 60px -14px rgb(0 0 0 / 0.72);
   --sn-shadow-lift: 0 14px 32px -12px rgb(0 0 0 / 0.55);
@@ -666,12 +667,12 @@
   --sn-card-border: oklch(36.2% 0.1213 283.4);
   --sn-card-blur: none;
   --sn-card-inset: 0 0 0 transparent;
-  --sn-radius-xs: 6px;
-  --sn-radius-sm: 10px;
-  --sn-radius-control: 12px;
-  --sn-radius: 20px;
-  --sn-radius-lg: 24px;
-  --sn-radius-xl: 32px;
+  --sn-radius-xs: 4px;
+  --sn-radius-sm: 8px;
+  --sn-radius-control: 10px;
+  --sn-radius: 14px;
+  --sn-radius-lg: 18px;
+  --sn-radius-xl: 24px;
   --sn-shadow-card: 0 8px 24px -8px rgb(0 0 0 / 0.55);
   --sn-shadow-pop: 0 20px 50px -12px rgb(0 0 0 / 0.65);
   --sn-shadow-lift: 0 10px 24px -10px rgb(0 0 0 / 0.45);
@@ -715,9 +716,9 @@
     --sn-color-danger: oklch(50.54% 0.1905 27.5);
     --sn-color-info: oklch(48.8% 0.217 264.4);
     --sn-gradient: linear-gradient(115deg, oklch(18.7% 0.0107 268.1), oklch(18.7% 0.0107 268.1));
-    --sn-sig-1: oklch(36.8% 0.0217 267.4);
-    --sn-sig-2: oklch(18.7% 0.0107 268.1);
-    --sn-sig-3: oklch(36.8% 0.0217 267.4);
+    --sn-sig-1: oklch(55% 0.16 275);
+    --sn-sig-2: oklch(56% 0.18 300);
+    --sn-sig-3: oklch(57% 0.17 330);
     --sn-color-btn-primary-bg: oklch(18.7% 0.0107 268.1);
     --sn-color-btn-primary-fg: oklch(100.0% 0 0);
     --sn-color-btn-primary-border: oklch(18.7% 0.0107 268.1);

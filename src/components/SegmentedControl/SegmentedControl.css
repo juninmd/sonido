@@ -3,7 +3,7 @@
   display: inline-grid;
   grid-template-columns: repeat(var(--sn-seg-n), minmax(0, 1fr));
   padding: var(--sn-space-1);
-  border-radius: var(--sn-radius-pill);
+  border-radius: var(--sn-radius-button);
   background: var(--sn-glass-fill), var(--sn-glass);
   border: 1px solid var(--sn-glass-edge);
   backdrop-filter: blur(var(--sn-blur));
@@ -19,7 +19,7 @@
   inset-block: var(--sn-space-1);
   inset-inline-start: var(--sn-space-1);
   width: calc((100% - 2 * var(--sn-space-1)) / var(--sn-seg-n));
-  border-radius: var(--sn-radius-pill);
+  border-radius: max(2px, calc(var(--sn-radius-button) - var(--sn-space-1)));
   /* Opção ativa é um bloco de tinta (preto no claro, branco no escuro). */
   background: var(--sn-color-accent-solid);
   transform: translateX(calc(var(--sn-seg-i) * 100% + var(--sn-seg-drag)));
@@ -42,7 +42,7 @@
   min-width: 0;
   padding-inline: var(--sn-space-4);
   border: 0;
-  border-radius: var(--sn-radius-pill);
+  border-radius: max(2px, calc(var(--sn-radius-button) - var(--sn-space-1)));
   background: none;
   color: var(--sn-color-text-dim);
   font: inherit;

@@ -25,7 +25,7 @@ export const color = {
 } as const;
 
 export const space = { 1: 4, "1-5": 6, 2: 8, "2-5": 10, 3: 12, 4: 16, 5: 24, 6: 40, 7: 64, 8: 96 } as const;
-export const radius = { xs: 4, sm: 8, control: 10, md: 14, lg: 18, xl: 28, pill: 999 } as const;
+export const radius = { xs: 4, sm: 8, control: 10, button: 10, md: 14, lg: 18, xl: 24, pill: 999 } as const;
 export const duration = { fast: 140, base: 220, slow: 240, data: 800 } as const;
 export const container = { sm: 640, md: 960, lg: 1200 } as const;
 export const zIndex = {

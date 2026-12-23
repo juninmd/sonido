@@ -433,7 +433,7 @@ describe("CLI: add por componente", () => {
     expect(run(dir, "add", "button").status).toBe(0);
     const css = readFileSync(join(dir, "src/design/Button/Button.css"), "utf8");
     expect(css).toContain(".ui-button {");
-    expect(css).toContain("var(--sn-radius-pill)");
+    expect(css).toContain("var(--sn-radius-button)");
   });
 
   it("falha com mensagem útil para nome desconhecido", () => {
