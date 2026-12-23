@@ -19,6 +19,8 @@ export interface RadioGroupProps<K extends string> extends Omit<HTMLAttributes<H
   variant?: "list" | "cards";
   /** Mensagem de erro do grupo: marca `aria-invalid` nos rádios e entra em `aria-describedby`. */
   error?: string;
+  /** Com `name`, a opção marcada entra em formulários nativos. */
+  name?: string;
   className?: string;
 }
 
@@ -30,11 +32,13 @@ export function RadioGroup<K extends string>({
   onChange,
   variant = "list",
   error,
+  name: nameProp,
   className,
   ...rest
 }: RadioGroupProps<K>) {
-  const name = useId();
-  const errorId = `${name}-error`;
+  const uid = useId();
+  const name = nameProp ?? uid;
+  const errorId = `${uid}-error`;
   return (
     <fieldset
       data-slot="radio-group"
@@ -43,8 +47,8 @@ export function RadioGroup<K extends string>({
     >
       <legend className="sn-radio-group__legend">{label}</legend>
       {options.map((o) => {
-        const descId = `${name}-${o.value}-desc`;
-        const labelId = `${name}-${o.value}-label`;
+        const descId = `${uid}-${o.value}-desc`;
+        const labelId = `${uid}-${o.value}-label`;
         return (
           <label key={o.value} className="sn-radio" data-checked={value === o.value || undefined}>
             <input
