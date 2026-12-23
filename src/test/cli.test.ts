@@ -27,14 +27,14 @@ describe("tokens exportados", () => {
       "glass",
       "aurora",
     ]);
-    expect(themes.dark["color-accent"]).toBe("#c5f94e");
+    expect(themes.dark["color-accent"]).toBe("#cda9ff");
     expect(themes.light["color-accent"]).toBe("#111318");
     expect(themes.light.radius).toBe(themes.dark.radius);
   });
 
   it("gera DTCG com tipos e conjuntos por tema (Tokens Studio)", () => {
     const d = buildDtcg(themes);
-    expect(d.dark.color.accent).toEqual({ $type: "color", $value: "#c5f94e" });
+    expect(d.dark.color.accent).toEqual({ $type: "color", $value: "#cda9ff" });
     expect(d.dark.space["4"]).toEqual({ $type: "dimension", $value: "16px" });
     expect(d.dark.dur.fast).toEqual({ $type: "duration", $value: "140ms" });
     expect(d.$metadata.tokenSetOrder).toHaveLength(8);

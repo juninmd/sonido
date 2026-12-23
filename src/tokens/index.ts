@@ -52,7 +52,7 @@ export const palette = {
   dark: {
     bg: "#0f1013",
     surface: "#181a1f",
-    accent: "#c5f94e",
+    accent: "#cda9ff",
     accent2: "#c4b0ff",
     aqua: "#46f0c1",
     gold: "#ffc15e",

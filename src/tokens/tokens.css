@@ -25,22 +25,22 @@
   --sn-color-on-tint: oklch(17.9% 0.0144 87);
   --sn-color-on-media: oklch(100% 0 0);
   /* Marca e função */
-  --sn-color-accent: oklch(91.5% 0.2 125);
+  --sn-color-accent: oklch(80% 0.13 302);
   --sn-color-accent-2: oklch(80.3% 0.1117 295.4);
   --sn-color-accent-2-solid: oklch(75.3% 0.141 293.9);
-  --sn-color-accent-solid: oklch(91.5% 0.2 125);
+  --sn-color-accent-solid: oklch(80% 0.13 302);
   --sn-color-aqua: oklch(85.8% 0.1525 170);
   --sn-color-gold: oklch(84.9% 0.1353 77);
   --sn-color-success: oklch(85.8% 0.1525 170);
   --sn-color-warning: oklch(84.9% 0.1353 77);
   --sn-color-danger: oklch(72% 0.15 22);
   --sn-color-info: oklch(79.1% 0.1258 233.7);
-  --sn-gradient: linear-gradient(115deg, oklch(91.5% 0.2 125), oklch(88% 0.17 150));
+  --sn-gradient: linear-gradient(115deg, oklch(80% 0.13 302), oklch(80% 0.12 330));
   /* Botões: cada tema define todas as variantes (zero cores fixas no componente). */
-  --sn-color-btn-primary-bg: oklch(91.5% 0.2 125);
+  --sn-color-btn-primary-bg: oklch(80% 0.13 302);
   --sn-color-btn-primary-fg: oklch(18.7% 0.0107 268.1);
-  --sn-color-btn-primary-border: oklch(91.5% 0.2 125);
-  --sn-color-btn-primary-press: oklch(83% 0.2 127);
+  --sn-color-btn-primary-border: oklch(80% 0.13 302);
+  --sn-color-btn-primary-press: oklch(72% 0.14 302);
   --sn-color-btn-secondary-bg: oklch(27.3% 0.0155 269.1);
   --sn-color-btn-secondary-fg: oklch(96.7% 0.0029 264.5);
   --sn-color-btn-secondary-border: oklch(34.2% 0.0217 270.7);
@@ -50,14 +50,14 @@
   --sn-color-btn-danger-bg: oklch(50% 0.15 25);
   --sn-color-btn-danger-fg: oklch(100% 0 0);
   --sn-color-btn-danger-press: oklch(44% 0.15 25);
-  /* Assinatura: o sinal (lima) em três tons, do verde ao amarelo */
-  --sn-sig-1: oklch(86% 0.18 150);
-  --sn-sig-2: oklch(91.5% 0.2 125);
-  --sn-sig-3: oklch(90% 0.17 105);
+  /* Assinatura: o sinal (lilás) em três tons, do azul ao rosa */
+  --sn-sig-1: oklch(78% 0.1 275);
+  --sn-sig-2: oklch(80% 0.13 302);
+  --sn-sig-3: oklch(80% 0.12 330);
   --sn-gradient-signature: linear-gradient(115deg, var(--sn-sig-1) 0%, var(--sn-sig-2) 52%, var(--sn-sig-3) 100%);
   --sn-amb-1: oklch(29.7% 0.019 268);
   --sn-amb-2: oklch(96.7% 0.0029 264.5);
-  --sn-gradient-soft: color-mix(in oklab, oklch(91.5% 0.2 125) 10%, transparent);
+  --sn-gradient-soft: color-mix(in oklab, oklch(80% 0.13 302) 10%, transparent);
   --sn-glass: rgb(24 26 31 / 0.72);
   --sn-glass-strong: rgb(24 26 31 / 0.96);
   --sn-scrim: rgb(4 5 10 / 0.6);
@@ -120,7 +120,7 @@
   --sn-shadow-pop: 0 18px 42px -8px rgb(0 0 0 / 0.7);
   --sn-shadow-lift: 0 14px 34px -14px rgb(0 0 0 / 0.7);
   --sn-shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.35);
-  --sn-ring: 0 0 0 2px var(--sn-color-bg), 0 0 0 4px oklch(91.5% 0.2 125);
+  --sn-ring: 0 0 0 2px var(--sn-color-bg), 0 0 0 4px oklch(80% 0.13 302);
   --sn-blur: 18px;
   --sn-press-depth: 4px;
 
@@ -183,14 +183,14 @@
   --sn-color-warning: oklch(49.3% 0.13 48.13);
   --sn-color-danger: oklch(50.54% 0.1905 27.5);
   --sn-color-info: oklch(48.8% 0.217 264.4);
-  --sn-gradient: linear-gradient(115deg, oklch(52% 0.15 145), oklch(48% 0.13 128));
-  --sn-sig-1: oklch(52% 0.15 150);
-  --sn-sig-2: oklch(48% 0.13 128);
-  --sn-sig-3: oklch(52% 0.12 108);
-  --sn-color-btn-primary-bg: oklch(91.5% 0.2 125);
+  --sn-gradient: linear-gradient(115deg, oklch(56% 0.18 300), oklch(57% 0.17 330));
+  --sn-sig-1: oklch(55% 0.16 275);
+  --sn-sig-2: oklch(56% 0.18 300);
+  --sn-sig-3: oklch(57% 0.17 330);
+  --sn-color-btn-primary-bg: oklch(80% 0.13 302);
   --sn-color-btn-primary-fg: oklch(18.7% 0.0107 268.1);
-  --sn-color-btn-primary-border: oklch(18.7% 0.0107 268.1);
-  --sn-color-btn-primary-press: oklch(83% 0.2 127);
+  --sn-color-btn-primary-border: oklch(56% 0.18 300);
+  --sn-color-btn-primary-press: oklch(74% 0.14 302);
   --sn-color-btn-secondary-bg: oklch(94.2% 0.0075 260.7);
   --sn-color-btn-secondary-fg: oklch(18.7% 0.0107 268.1);
   --sn-color-btn-secondary-border: oklch(88.5% 0.0131 266.7);
@@ -217,7 +217,7 @@
   --sn-shadow-pop: 0 16px 40px -10px rgb(17 19 24 / 0.22);
   --sn-shadow-lift: 0 18px 36px -16px rgb(17 19 24 / 0.22);
   --sn-shadow-thumb: 0 1px 3px rgb(17 19 24 / 0.2);
-  --sn-ring: 0 0 0 2px var(--sn-color-bg), 0 0 0 4px oklch(18.7% 0.0107 268.1);
+  --sn-ring: 0 0 0 2px var(--sn-color-bg), 0 0 0 4px oklch(56% 0.18 300);
   --sn-amb-1: oklch(94.2% 0.0075 260.7);
   --sn-amb-2: oklch(18.7% 0.0107 268.1);
   --sn-gradient-soft: color-mix(in oklab, oklch(18.7% 0.0107 268.1) 6%, transparent);
@@ -713,14 +713,14 @@
     --sn-color-warning: oklch(49.3% 0.13 48.13);
     --sn-color-danger: oklch(50.54% 0.1905 27.5);
     --sn-color-info: oklch(48.8% 0.217 264.4);
-    --sn-gradient: linear-gradient(115deg, oklch(52% 0.15 145), oklch(48% 0.13 128));
-    --sn-sig-1: oklch(52% 0.15 150);
-    --sn-sig-2: oklch(48% 0.13 128);
-    --sn-sig-3: oklch(52% 0.12 108);
-    --sn-color-btn-primary-bg: oklch(91.5% 0.2 125);
+    --sn-gradient: linear-gradient(115deg, oklch(56% 0.18 300), oklch(57% 0.17 330));
+    --sn-sig-1: oklch(55% 0.16 275);
+    --sn-sig-2: oklch(56% 0.18 300);
+    --sn-sig-3: oklch(57% 0.17 330);
+    --sn-color-btn-primary-bg: oklch(80% 0.13 302);
     --sn-color-btn-primary-fg: oklch(18.7% 0.0107 268.1);
-    --sn-color-btn-primary-border: oklch(18.7% 0.0107 268.1);
-    --sn-color-btn-primary-press: oklch(83% 0.2 127);
+    --sn-color-btn-primary-border: oklch(56% 0.18 300);
+    --sn-color-btn-primary-press: oklch(74% 0.14 302);
     --sn-color-btn-secondary-bg: oklch(94.2% 0.0075 260.7);
     --sn-color-btn-secondary-fg: oklch(18.7% 0.0107 268.1);
     --sn-color-btn-secondary-border: oklch(88.5% 0.0131 266.7);
@@ -747,7 +747,7 @@
     --sn-shadow-pop: 0 16px 40px -10px rgb(17 19 24 / 0.22);
     --sn-shadow-lift: 0 18px 36px -16px rgb(17 19 24 / 0.22);
     --sn-shadow-thumb: 0 1px 3px rgb(17 19 24 / 0.2);
-    --sn-ring: 0 0 0 2px var(--sn-color-bg), 0 0 0 4px oklch(18.7% 0.0107 268.1);
+    --sn-ring: 0 0 0 2px var(--sn-color-bg), 0 0 0 4px oklch(56% 0.18 300);
     --sn-amb-1: oklch(94.2% 0.0075 260.7);
     --sn-amb-2: oklch(18.7% 0.0107 268.1);
     --sn-gradient-soft: color-mix(in oklab, oklch(18.7% 0.0107 268.1) 6%, transparent);
