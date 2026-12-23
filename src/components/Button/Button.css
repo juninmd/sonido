@@ -15,7 +15,7 @@
   border: 1px solid var(--sn-btn-border);
   white-space: nowrap;
   /* Ação em pílula; só ícone vira círculo. */
-  border-radius: var(--sn-radius-pill);
+  border-radius: var(--sn-radius-button);
   background: var(--sn-btn-bg);
   color: var(--sn-btn-fg);
   box-shadow: var(--sn-btn-shadow);
