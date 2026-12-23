@@ -922,7 +922,7 @@ a.site-card:hover {
 
 .site-filter input {
   flex: 1 1 18rem;
-  min-height: var(--sn-hit-min, 44px);
+  min-height: var(--sn-hit, 44px);
   padding: 0 var(--sn-space-4);
   border: 1px solid var(--sn-color-border-control);
   border-radius: var(--sn-radius-pill);
@@ -996,7 +996,9 @@ a.site-card:hover {
 }
 
 .site-complist a {
+  box-sizing: border-box;
   display: grid;
+  align-content: start;
   gap: var(--sn-space-1);
   height: 100%;
   padding: var(--sn-space-3) var(--sn-space-4);
