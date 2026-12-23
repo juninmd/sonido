@@ -3,31 +3,14 @@ import { Badge } from "@sonido/Badge";
 import { Button } from "@sonido/Button";
 import { CopyField } from "@sonido/CopyField";
 import { ProgressBar } from "@sonido/ProgressBar";
-import { SonidoIcon } from "@sonido/SonidoIcon";
 import { Terminal } from "@sonido/Terminal";
 import { SONIDO_THEMES } from "@sonido/ThemeSwitcher";
-import HeroShowcase from "../components/HeroShowcase.tsx";
+import SpecimenBoard from "../components/SpecimenBoard.tsx";
 import Base from "../layouts/Base.astro";
 import { groups, registry, stats } from "../lib/registry";
 
 const base = import.meta.env.BASE_URL;
 const all = groups();
-const icon: Record<string, string> = {
-  Ações: "bolt",
-  Formulários: "edit",
-  Layout: "home",
-  Exibição: "eye",
-  Feedback: "bell",
-  Superfícies: "copy",
-  Navegação: "menu",
-  Dados: "trend",
-  Widgets: "pix",
-  Mídia: "sun",
-  Movimento: "refresh",
-  IA: "spark",
-  Assistente: "user",
-  Temas: "moon",
-};
 const brasil = ["formatBrl", "isValidCpf", "isValidCnpj", "maskBr", "pixPayload", "parseLocaleNumber"]
   .map((n) => registry.utilities.find((u) => u.name === n))
   .filter((u) => u !== undefined);
@@ -35,11 +18,11 @@ const brasil = ["formatBrl", "isValidCpf", "isValidCnpj", "maskBr", "pixPayload"
 
 <Base wide>
   <div class="site-band site-hero">
-    <div>
-      <p class="site-eyebrow">Design system React em português · v{stats.version}</p>
-      <h1 class="site-h1">
-        Interfaces que respondem ao toque. <span class="site-gradient-text">Prontas em português.</span>
-      </h1>
+    <p class="site-eyebrow site-hero__eyebrow">Design system React em português · v{stats.version}</p>
+    <h1 class="site-h1 site-hero__title">
+      Interfaces que respondem ao toque. <span class="site-gradient-text">Prontas em português.</span>
+    </h1>
+    <div class="site-hero__copy">
       <p class="site-lead">
         {stats.components} componentes com exemplo, {stats.themes} temas com identidade própria, telas prontas para copiar e um
         catálogo que o seu agente de IA lê. Acessível por padrão, sem dependências além do React.
@@ -52,11 +35,11 @@ const brasil = ["formatBrl", "isValidCpf", "isValidCnpj", "maskBr", "pixPayload"
         <CopyField client:visible label="Instalar com npm" value={registry.install} />
       </div>
     </div>
-    <HeroShowcase client:idle />
+    <SpecimenBoard client:idle />
   </div>
 
   <section class="site-band" aria-label="Em números" style="padding-top: 0">
-    <dl class="site-stats">
+    <dl class="site-stats site-stats--flat">
       <div class="site-stat"><dt class="site-sr">Componentes</dt><dd style="margin:0"><strong>{stats.exports}</strong><span>exports de componente</span></dd></div>
       <div class="site-stat"><dt class="site-sr">Temas</dt><dd style="margin:0"><strong>{stats.themes}</strong><span>temas completos, mais o automático</span></dd></div>
       <div class="site-stat"><dt class="site-sr">Blocos</dt><dd style="margin:0"><strong>{stats.blocks}</strong><span>telas prontas para copiar</span></dd></div>
@@ -74,25 +57,19 @@ const brasil = ["formatBrl", "isValidCpf", "isValidCnpj", "maskBr", "pixPayload"
         código.
       </p>
     </div>
-    <ul class="site-bento">
+    <ul class="site-index">
       {
-        all.map((g, i) => (
-          <li class:list={["site-reveal", { "site-bento__wide": i < 2 }]}>
-            <a class="site-card" href={`${base}componentes/#${g.slug}`}>
-              <span class="site-card__icon" aria-hidden="true">
-                <SonidoIcon name={(icon[g.name] ?? "spark") as never} />
-              </span>
-              <span class="site-h3">{g.name}</span>
-              <p>{g.blurb}</p>
-              <span class="site-card__meta">
-                <Badge tone="neutral" appearance="count">
-                  {g.items.length}
-                </Badge>
+        all.map((g) => (
+          <li>
+            <a href={`${base}componentes/#${g.slug}`}>
+              <span class="site-index__name">{g.name}</span>
+              <span class="site-index__count">{g.items.length}</span>
+              <span class="site-index__blurb">{g.blurb}</span>
+              <span class="site-index__sample">
                 {g.items
                   .slice(0, 3)
                   .map((c) => c.name)
-                  .join(", ")}
-                …
+                  .join(" · ")}
               </span>
             </a>
           </li>
