@@ -1,5 +1,6 @@
 import { type HTMLAttributes, type KeyboardEvent, type ReactNode, useRef } from "react";
 import { cx } from "../../utils/cx";
+import { arrowKey } from "../../utils/direction";
 import "./SubTabs.css";
 
 export interface SubTabItem<K extends string> {
@@ -57,7 +58,7 @@ export function SubTabs<K extends string>({
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     onKeyDownProp?.(e);
     if (e.defaultPrevented) return;
-    const step = STEP[e.key];
+    const step = STEP[arrowKey(e.key, e.currentTarget)];
     if (!step || items.length === 0) return;
     e.preventDefault();
     const next = step(stop, items.length);
