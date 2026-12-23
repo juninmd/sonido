@@ -27,12 +27,18 @@ export function splitBytes(bytes: number, locale = "pt-BR"): [string, string] {
 
 /** 1240 → "1,2 mil"; 2_500_000 → "2,5 mi". */
 export function formatCount(n: number, locale = "pt-BR"): string {
+  // Uma taxa calculada (itens/s com 0 s decorridos) pode chegar aqui como NaN ou infinito.
+  if (Number.isNaN(n)) return "0";
+  if (!Number.isFinite(n)) return n > 0 ? "∞" : "-∞";
   // Fora do português, "mil" e "mi" dão lugar às abreviações do próprio idioma (1.2K, 1,2 M).
   if (!locale.startsWith("pt")) return n.toLocaleString(locale, { notation: "compact", maximumFractionDigits: 1 });
   const one = (x: number) => x.toLocaleString(locale, { maximumFractionDigits: 1 });
-  if (n >= 1e6 || Math.round((n / 1e3) * 10) / 10 >= 1000) return `${one(n / 1e6)} mi`;
-  if (n >= 1e3) return `${one(n / 1e3)} mil`;
-  return Math.round(n).toLocaleString(locale);
+  const a = Math.abs(n);
+  const sign = n < 0 && Math.round(a) > 0 ? "-" : "";
+  if (a >= 1e6 || Math.round((a / 1e3) * 10) / 10 >= 1000) return `${sign}${one(a / 1e6)} mi`;
+  // Arredonda antes de escolher a unidade: 999,6 vira "1 mil", não "1.000".
+  if (Math.round(a) >= 1e3) return `${sign}${one(a / 1e3)} mil`;
+  return `${sign}${Math.round(a).toLocaleString(locale)}`;
 }
 
 const AGE: [number, string, string][] = [
