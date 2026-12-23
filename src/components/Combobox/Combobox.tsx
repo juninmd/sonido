@@ -38,6 +38,10 @@ export interface ComboboxProps extends Omit<HTMLAttributes<HTMLElement>, "onChan
   /** Mostra botão para limpar a escolha. */
   clearable?: boolean;
   hideLabel?: boolean;
+  /** Bloqueia o campo: não abre a lista nem limpa a escolha. */
+  disabled?: boolean;
+  /** Com `name`, o valor entra em formulários nativos por um campo oculto. */
+  name?: string;
   className?: string;
 }
 
@@ -57,6 +61,8 @@ export function Combobox({
   filter = defaultFilter,
   clearable,
   hideLabel,
+  disabled,
+  name,
   className,
   ...rest
 }: ComboboxProps) {
@@ -83,7 +89,7 @@ export function Combobox({
   useActiveScroll(list, open, active);
 
   const openList = () => {
-    if (open) return;
+    if (open || disabled) return;
     setActive(
       Math.max(
         0,
@@ -118,7 +124,7 @@ export function Combobox({
       data-slot="combobox"
       {...rest}
       style={{ ...rest.style, "--sn-list-anchor": anchorName(id) } as CSSProperties}
-      className={cx("sn-field", "sn-combobox", error && "sn-field--error", className)}
+      className={cx("sn-field", "sn-combobox", error && "sn-field--error", disabled && "is-disabled", className)}
     >
       <label htmlFor={id} className={hideLabel ? "sn-visually-hidden" : "sn-field__label"}>
         {label}
@@ -137,6 +143,7 @@ export function Combobox({
           aria-invalid={error ? true : undefined}
           aria-describedby={error || hint ? msgId : undefined}
           placeholder={placeholder}
+          disabled={disabled}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -161,7 +168,7 @@ export function Combobox({
             } else if (e.key === "Enter" && open) {
               e.preventDefault();
               choose(shown[active]);
-            } else if (e.key === "Escape") {
+            } else if (e.key === "Escape" && !disabled) {
               // Com algo a fazer aqui, o Esc não chega ao diálogo em volta.
               if (open || (clearable && value !== null)) e.preventDefault();
               if (open) setOpen(false);
@@ -169,7 +176,7 @@ export function Combobox({
             }
           }}
         />
-        {clearable && value !== null && (
+        {clearable && value !== null && !disabled && (
           <button
             type="button"
             className="sn-combobox__clear"
@@ -227,6 +234,7 @@ export function Combobox({
           {error ?? hint}
         </p>
       )}
+      {name && <input type="hidden" name={name} value={value ?? ""} disabled={disabled} />}
     </div>
   );
 }
