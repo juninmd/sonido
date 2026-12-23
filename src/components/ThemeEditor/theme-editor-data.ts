@@ -10,7 +10,7 @@ export const THEME_BASES: Record<ThemeBase, { label: string; colors: Record<Colo
   dark: {
     label: "Grafite",
     colors: {
-      accent: "#cda9ff",
+      accent: "#f3f4f6",
       "accent-2": "#c4b0ff",
       aqua: "#46f0c1",
       gold: "#ffc15e",
