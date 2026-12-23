@@ -4,6 +4,7 @@ import {
   type HTMLAttributes,
   type ReactNode,
   useContext,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -36,6 +37,8 @@ export interface InputOTPProps extends Omit<HTMLAttributes<HTMLDivElement>, "onC
   maxLength?: number;
   /** Caracteres aceitos, um a um. Padrão: dígitos de 0 a 9. Colar texto filtra o que não casa. */
   pattern?: RegExp;
+  /** Teclado do celular. Padrão: `numeric` com o `pattern` padrão, `text` com um `pattern` próprio. */
+  inputMode?: "numeric" | "text";
   /** Chamado quando o código chega ao tamanho máximo. */
   onComplete?: (value: string) => void;
   disabled?: boolean;
@@ -60,6 +63,7 @@ function InputOTPRoot({
   onChange,
   maxLength = 6,
   pattern = DIGIT,
+  inputMode,
   onComplete,
   disabled,
   id,
@@ -78,11 +82,13 @@ function InputOTPRoot({
   const [focused, setFocused] = useState(false);
 
   const syncCaret = () => setCaret(inputRef.current?.selectionStart ?? 0);
+  // Testa um caractere por vez: sem `g`/`y`, o `lastIndex` não pula o caractere seguinte.
+  const one = useMemo(() => new RegExp(pattern.source, pattern.flags.replace(/[gy]/g, "")), [pattern]);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
     const cursor = e.target.selectionStart ?? raw.length;
-    const keep = (s: string) => [...s].filter((c) => pattern.test(c)).join("");
+    const keep = (s: string) => [...s].filter((c) => one.test(c)).join("");
     const next = keep(raw).slice(0, maxLength);
     const at = Math.min(keep(raw.slice(0, cursor)).length, next.length);
     holdCaret(e.target, at);
@@ -118,7 +124,7 @@ function InputOTPRoot({
           id={id}
           name={name}
           type="text"
-          inputMode="numeric"
+          inputMode={inputMode ?? (pattern === DIGIT ? "numeric" : "text")}
           autoComplete="one-time-code"
           className="sn-input-otp__input"
           value={shown}
