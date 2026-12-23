@@ -543,7 +543,7 @@ html {
 .site-hero::before {
   content: "";
   position: absolute;
-  inset: -20% -30% auto 20%;
+  inset: -20% 0 auto 20%;
   z-index: -1;
   height: 80%;
   background:
@@ -1478,4 +1478,192 @@ a.site-card:hover {
 
 .site-preview__code > :not(summary) {
   border-top: 1px solid var(--sn-color-border-soft);
+}
+
+/* ------------------------------------------------------------------ Sonido 4: linguagem editorial */
+/* Hero: o título ocupa a largura toda; abaixo, o texto à esquerda e a prancha de amostras à direita. */
+.site-hero {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-areas:
+    "eyebrow eyebrow"
+    "title title"
+    "copy spec";
+  align-items: start;
+  row-gap: var(--sn-space-5);
+}
+.site-hero__eyebrow {
+  grid-area: eyebrow;
+  margin: 0;
+}
+.site-hero__title {
+  grid-area: title;
+  max-width: 16ch;
+  font-size: clamp(2.75rem, 1rem + 7vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+.site-hero__copy {
+  grid-area: copy;
+  padding-top: var(--sn-space-4);
+}
+.site-hero .site-spec {
+  grid-area: spec;
+}
+@media (max-width: 56rem) {
+  .site-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "eyebrow" "title" "copy" "spec";
+  }
+}
+
+/* Prancha de amostras: células separadas por fio, sem cartão dentro de cartão. */
+.site-spec {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--sn-color-border);
+  border-radius: var(--sn-radius-lg);
+  background: var(--sn-color-border);
+}
+.site-spec__cell {
+  display: grid;
+  align-content: start;
+  gap: var(--sn-space-3);
+  min-width: 0;
+  padding: var(--sn-space-4) var(--sn-space-5) var(--sn-space-5);
+  background: var(--sn-color-bg);
+}
+.site-spec__cell--wide {
+  grid-column: 1 / -1;
+}
+.site-spec__tag {
+  color: var(--sn-color-text-faint);
+  font: 500 var(--sn-text-xs) / 1.4 var(--sn-font-mono);
+}
+.site-spec__metric {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sn-space-2);
+}
+.site-spec__metric strong {
+  font: 700 clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem) / 1 var(--sn-font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.site-spec__metric span {
+  color: var(--sn-color-text-dim);
+  font-size: var(--sn-text-sm);
+}
+.site-spec__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sn-space-2);
+}
+@media (max-width: 36rem) {
+  .site-spec {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Números: uma faixa entre fios, sem caixa. */
+.site-stats--flat {
+  border: 0;
+  border-block: 1px solid var(--sn-color-border);
+  border-radius: 0;
+  background: none;
+  gap: 0;
+}
+.site-stats--flat .site-stat {
+  padding: var(--sn-space-5) var(--sn-space-4) var(--sn-space-5) 0;
+  background: none;
+}
+.site-stats--flat .site-stat + .site-stat {
+  padding-left: var(--sn-space-4);
+  border-left: 1px solid var(--sn-color-border);
+}
+
+/* Índice de grupos: linhas de sumário, não uma grade de caixas. */
+.site-index {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--sn-color-border);
+}
+.site-index a {
+  display: grid;
+  grid-template-columns: minmax(10rem, 16rem) 3rem minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--sn-space-4);
+  min-height: var(--sn-hit);
+  padding: var(--sn-space-4) var(--sn-space-2);
+  border-bottom: 1px solid var(--sn-color-border);
+  color: var(--sn-color-text);
+  text-decoration: none;
+  transition: background-color var(--sn-dur-fast) var(--sn-ease);
+}
+.site-index a:hover {
+  background: color-mix(in oklab, var(--sn-color-accent) 8%, transparent);
+}
+.site-index a:hover .site-index__name {
+  color: var(--sn-color-accent);
+}
+.site-index__name {
+  font: 650 clamp(1.25rem, 1rem + 0.8vw, 1.75rem) / 1.1 var(--sn-font-display);
+  letter-spacing: -0.03em;
+  transition: color var(--sn-dur-fast) var(--sn-ease);
+}
+.site-index__count {
+  color: var(--sn-color-text-faint);
+  font: 500 var(--sn-text-sm) / 1 var(--sn-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.site-index__blurb {
+  color: var(--sn-color-text-dim);
+  font-size: var(--sn-text-sm);
+}
+.site-index__sample {
+  overflow: hidden;
+  color: var(--sn-color-text-faint);
+  font: var(--sn-text-xs) / 1.4 var(--sn-font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 56rem) {
+  .site-index a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--sn-space-1);
+  }
+  .site-index__blurb,
+  .site-index__sample {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Catálogo: lista densa entre fios no lugar de 257 cartões iguais. */
+.site-complist {
+  gap: 0;
+  border-top: 1px solid var(--sn-color-border);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+}
+.site-complist a {
+  gap: 2px;
+  padding: var(--sn-space-3) var(--sn-space-4) var(--sn-space-3) 0;
+  border: 0;
+  border-bottom: 1px solid var(--sn-color-border);
+  border-radius: 0;
+  background: none;
+}
+.site-complist a:hover {
+  background: none;
+}
+.site-complist a:hover strong {
+  color: var(--sn-color-accent);
+}
+.site-complist strong {
+  font-family: var(--sn-font-display);
+  font-size: var(--sn-text-lg);
+  letter-spacing: -0.02em;
+  transition: color var(--sn-dur-fast) var(--sn-ease);
 }

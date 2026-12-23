@@ -116,7 +116,8 @@
   --sn-radius-pill: 999px;
 
   /* Elevação */
-  --sn-shadow-card: 0 1px 0 rgb(255 255 255 / 0.02), 0 10px 30px -14px rgb(0 0 0 / 0.6);
+  /* Sonido 4: superfície se separa por fio, não por sombra. */
+  --sn-shadow-card: 0 0 0 transparent;
   --sn-shadow-pop: 0 18px 42px -8px rgb(0 0 0 / 0.7);
   --sn-shadow-lift: 0 14px 34px -14px rgb(0 0 0 / 0.7);
   --sn-shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.35);
@@ -214,7 +215,7 @@
   --sn-card-border: oklch(94.9% 0.0058 264.5);
   --sn-card-blur: none;
   --sn-card-inset: 0 0 0 transparent;
-  --sn-shadow-card: 0 1px 0 rgb(17 19 24 / 0.03), 0 8px 24px -12px rgb(17 19 24 / 0.12);
+  --sn-shadow-card: 0 0 0 transparent;
   --sn-shadow-pop: 0 16px 40px -10px rgb(17 19 24 / 0.22);
   --sn-shadow-lift: 0 18px 36px -16px rgb(17 19 24 / 0.22);
   --sn-shadow-thumb: 0 1px 3px rgb(17 19 24 / 0.2);
@@ -745,7 +746,7 @@
     --sn-card-border: oklch(94.9% 0.0058 264.5);
     --sn-card-blur: none;
     --sn-card-inset: 0 0 0 transparent;
-    --sn-shadow-card: 0 1px 0 rgb(17 19 24 / 0.03), 0 8px 24px -12px rgb(17 19 24 / 0.12);
+    --sn-shadow-card: 0 0 0 transparent;
     --sn-shadow-pop: 0 16px 40px -10px rgb(17 19 24 / 0.22);
     --sn-shadow-lift: 0 18px 36px -16px rgb(17 19 24 / 0.22);
     --sn-shadow-thumb: 0 1px 3px rgb(17 19 24 / 0.2);
