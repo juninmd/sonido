@@ -67,6 +67,22 @@ import { color, duration, space } from "@juninmd/sonido/tokens";
 
 Só as variáveis, sem os componentes: `@juninmd/sonido/tokens.css`.
 
+### Tipografia editorial
+
+Os temas `papel` e `papel-escuro` usam uma tríade editorial com licença SIL OFL 1.1: **Instrument Sans** no texto e na interface (`--sn-font`), **Fraunces** nos títulos (`--sn-font-display`) e **JetBrains Mono** no código (`--sn-font-mono`). O pacote não embute arquivos de fonte; para usá-las, carregue-as opcionalmente no app:
+
+```bash
+npm install @fontsource-variable/instrument-sans @fontsource-variable/fraunces @fontsource-variable/jetbrains-mono
+```
+
+```ts
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/jetbrains-mono";
+```
+
+Sem esses pacotes, os tokens caem para as fontes do sistema (sans, serif e monospace). Os demais temas continuam com Inter, Bricolage Grotesque e a monospace do sistema.
+
 ### Cor com função
 
 A cor diz o que o elemento faz: **índigo** é ação, **violeta** é foco, **aqua** é progresso e **dourado** é destaque. Os componentes com a prop `tone` usam o mesmo vocabulário: `accent`, `violet`, `aqua`, `gold`, `success`, `warning`, `danger`, `info` e `neutral`.

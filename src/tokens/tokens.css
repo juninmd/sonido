@@ -754,6 +754,9 @@
   --sn-shadow-lift: 0 16px 34px -16px rgb(31 30 27 / 0.2);
   --sn-shadow-thumb: 0 1px 3px rgb(31 30 27 / 0.2);
   --sn-ring: 0 0 0 2px oklch(48.52% 0.0642 182.4), 0 0 0 5px rgb(47 107 98 / 0.22);
+  --sn-font: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --sn-font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", var(--sn-font);
+  --sn-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sn-weight-display: 500;
   --sn-weight-hero: 400;
 }
@@ -829,6 +832,9 @@
   --sn-shadow-lift: 0 12px 28px -12px rgb(8 7 5 / 0.5);
   --sn-shadow-thumb: 0 1px 3px rgb(8 7 5 / 0.4);
   --sn-ring: 0 0 0 2px oklch(77.31% 0.1005 67.84), 0 0 0 5px rgb(224 169 109 / 0.3);
+  --sn-font: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --sn-font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", var(--sn-font);
+  --sn-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sn-weight-display: 500;
   --sn-weight-hero: 400;
 }
