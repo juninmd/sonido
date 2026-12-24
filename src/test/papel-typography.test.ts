@@ -7,11 +7,11 @@ const themes = parseThemes(raw) as Record<string, Record<string, string>>;
 describe("tipografia editorial dos temas papel", () => {
   for (const theme of ["papel", "papel-escuro"]) {
     it(`${theme}: troca a tríade de fontes mantendo fallbacks do sistema`, () => {
-      expect(themes[theme].font).toContain('"Source Sans 3 Variable"');
+      expect(themes[theme].font).toContain('"Instrument Sans Variable"');
       expect(themes[theme].font).toContain("sans-serif");
-      expect(themes[theme]["font-display"]).toContain('"Source Serif 4 Variable"');
+      expect(themes[theme]["font-display"]).toContain('"Fraunces Variable"');
       expect(themes[theme]["font-display"]).toContain("var(--sn-font)");
-      expect(themes[theme]["font-mono"]).toContain('"Source Code Pro Variable"');
+      expect(themes[theme]["font-mono"]).toContain('"JetBrains Mono Variable"');
       expect(themes[theme]["font-mono"]).toContain("monospace");
     });
   }
