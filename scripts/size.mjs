@@ -43,7 +43,8 @@ const BUDGET = {
   // 184,5 kB: toast dentro do Dialog, negativos nas barras, agenda por hora e DatePicker com limpar (~0,7 kB).
   // 186 kB: textos que estavam fixos em português agora em pt, en e es, incluindo os 30 emojis, e setas em RTL (~1,2 kB).
   // 188 kB: +ArtifactCard e ArtifactViewer e os textos deles em pt/en/es (~1,7 kB).
-  "dist/index.js": 188 * KB,
+  // 191,5 kB: +DiffViewer, parser de diff unificado e textos em pt/en/es (~3,4 kB).
+  "dist/index.js": 191.5 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
@@ -64,7 +65,8 @@ const BUDGET = {
   // 68 kB: +CSS dos mesmos cinco componentes (~0,8 kB).
   // 69 kB: vidro líquido (aro especular, pílula deslizante) e portalTransition (~0,4 kB).
   // 71 kB: +temas papel e papel-escuro (dois blocos completos de tokens em oklch, ~1,2 kB).
-  "dist/sonido.css": 71 * KB,
+  // 71,5 kB: +CSS do DiffViewer (~0,4 kB).
+  "dist/sonido.css": 71.5 * KB,
   // 6,5 kB: idem, os temas em oklch (+0,2 kB).
   // 7,5 kB: +temas papel e papel-escuro (~0,5 kB).
   "dist/tokens.css": 7.5 * KB,
@@ -75,7 +77,8 @@ const BUDGET = {
   // 6,3 kB: +~28 textos dos 15 componentes da segunda rodada.
   // 6,6 kB: +textos desses componentes nas mensagens pt-BR que o Button carrega (~0,2 kB).
   // 7,1 kB: +textos desses componentes nas mensagens pt-BR que o Button carrega (~0,3 kB).
-  "só o Button (JS no app)": 7.1 * KB,
+  // 7,2 kB: +textos do DiffViewer nas mensagens pt-BR que o Button carrega (~0,1 kB).
+  "só o Button (JS no app)": 7.2 * KB,
   // CSS por componente: base (tokens dos 10 temas + base + motion em @layer) + Button.
   // 8,2 kB: tokens dos 10 temas em oklch (+0,7 kB sobre 7,3).
   // 8,6 kB: +folha de impressão e scroll-padding/touch-action na base (PRs da série de pesquisas).

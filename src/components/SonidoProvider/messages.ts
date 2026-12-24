@@ -387,6 +387,14 @@ export interface SonidoMessages {
   ofPrevious: (percent: string) => string;
   approval: { allow: string; always: string; deny: string; result: Record<"allow" | "always" | "deny", string> };
   artifact: { tabs: string; download: string; version: string; noCode: string };
+  diff: {
+    label: string;
+    additions: (n: number) => string;
+    deletions: (n: number) => string;
+    files: (n: number) => string;
+    empty: string;
+    binary: string;
+  };
   tokensUsed: (used: string, limit: string, percent: string) => string;
   sourceNumber: (n: number) => string;
   queued: (n: number) => string;
@@ -805,6 +813,14 @@ export const ptBR: SonidoMessages = {
     result: { allow: "Permitido", always: "Sempre permitido", deny: "Negado" },
   },
   artifact: { tabs: "Abas do artefato", download: "Baixar", version: "Versão", noCode: "Sem código para mostrar" },
+  diff: {
+    label: "Diferenças",
+    additions: (n) => (n === 1 ? "1 adição" : `${n} adições`),
+    deletions: (n) => (n === 1 ? "1 remoção" : `${n} remoções`),
+    files: (n) => (n === 1 ? "1 arquivo alterado" : `${n} arquivos alterados`),
+    empty: "Sem diferenças para mostrar",
+    binary: "Arquivo binário alterado",
+  },
   tokensUsed: (u, l, p) => `${u} de ${l} tokens (${p})`,
   sourceNumber: (n) => `Fonte ${n}`,
   queued: (n) => `Na fila: ${n}`,
@@ -1215,6 +1231,14 @@ export const en: SonidoMessages = {
     result: { allow: "Allowed", always: "Always allowed", deny: "Denied" },
   },
   artifact: { tabs: "Artifact tabs", download: "Download", version: "Version", noCode: "No code to show" },
+  diff: {
+    label: "Differences",
+    additions: (n) => (n === 1 ? "1 addition" : `${n} additions`),
+    deletions: (n) => (n === 1 ? "1 deletion" : `${n} deletions`),
+    files: (n) => (n === 1 ? "1 changed file" : `${n} changed files`),
+    empty: "No differences to show",
+    binary: "Binary file changed",
+  },
   tokensUsed: (u, l, p) => `${u} of ${l} tokens (${p})`,
   sourceNumber: (n) => `Source ${n}`,
   queued: (n) => `Queued: ${n}`,
@@ -1639,6 +1663,14 @@ export const es: SonidoMessages = {
     download: "Descargar",
     version: "Versión",
     noCode: "Sin código para mostrar",
+  },
+  diff: {
+    label: "Diferencias",
+    additions: (n) => (n === 1 ? "1 adición" : `${n} adiciones`),
+    deletions: (n) => (n === 1 ? "1 eliminación" : `${n} eliminaciones`),
+    files: (n) => (n === 1 ? "1 archivo modificado" : `${n} archivos modificados`),
+    empty: "Sin diferencias para mostrar",
+    binary: "Archivo binario modificado",
   },
   tokensUsed: (u, l, p) => `${u} de ${l} tokens (${p})`,
   sourceNumber: (n) => `Fuente ${n}`,
