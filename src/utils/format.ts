@@ -62,6 +62,36 @@ export function formatAge(date: Date | number | null | undefined, now: number = 
   return "agora";
 }
 
+/**
+ * Data (Date, epoch em ms ou ISO) → tempo relativo no idioma: "agora", "há 3 dias", "em 2 horas".
+ * Usa `Intl.RelativeTimeFormat` com `numeric: "auto"` (ontem, amanhã) e escolhe a maior unidade
+ * que não chegue a estourar a próxima; data inválida → "—".
+ */
+export function formatRelative(
+  date: Date | string | number | null | undefined,
+  now: number = Date.now(),
+  locale = "pt-BR",
+): string {
+  if (date == null) return "—";
+  const ms = typeof date === "number" ? date : typeof date === "string" ? Date.parse(date) : date.getTime();
+  if (!Number.isFinite(ms) || !Number.isFinite(now)) return "—";
+  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+  const diff = (ms - now) / 1000;
+  const abs = Math.abs(diff);
+  if (abs < 45) return rtf.format(0, "second");
+  const minutes = Math.round(diff / 60);
+  if (Math.abs(minutes) < 60) return rtf.format(minutes, "minute");
+  const hours = Math.round(diff / 3600);
+  if (Math.abs(hours) < 24) return rtf.format(hours, "hour");
+  const days = Math.round(diff / 86400);
+  if (Math.abs(days) < 7) return rtf.format(days, "day");
+  const weeks = Math.round(diff / 604800);
+  if (Math.abs(weeks) < 4) return rtf.format(weeks, "week");
+  const months = Math.round(diff / 2592000);
+  if (Math.abs(months) < 12) return rtf.format(months, "month");
+  return rtf.format(Math.round(diff / 31536000), "year");
+}
+
 /** Segundos → "4:05" ou "1:02:05". */
 export function formatElapsed(secs: number): string {
   const s = Number.isFinite(secs) ? Math.max(0, Math.floor(secs)) : 0;

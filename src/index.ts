@@ -164,6 +164,7 @@ export * from "./components/RadialMenu";
 export * from "./components/RadioGroup";
 export * from "./components/Rating";
 export * from "./components/ReactionBar";
+export * from "./components/RelativeTime";
 export * from "./components/Resizable";
 export * from "./components/ResultPanel";
 export * from "./components/RingCarousel";
@@ -266,7 +267,15 @@ export { burst } from "./utils/confetti";
 export { cx } from "./utils/cx";
 export { countValue, easeOutCubic } from "./utils/ease";
 export { type FlyToOptions, flyTo } from "./utils/flyTo";
-export { baseName, formatAge, formatBytes, formatCount, formatElapsed, splitBytes } from "./utils/format";
+export {
+  baseName,
+  formatAge,
+  formatBytes,
+  formatCount,
+  formatElapsed,
+  formatRelative,
+  splitBytes,
+} from "./utils/format";
 export {
   type HotkeyOptions,
   type ParsedShortcut,
