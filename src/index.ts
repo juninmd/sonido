@@ -108,6 +108,7 @@ export * from "./components/HoldButton";
 export * from "./components/HourlyForecast";
 export * from "./components/HoverCard";
 export * from "./components/ImageCropper";
+export * from "./components/InlineEdit";
 export * from "./components/InputGroup";
 export * from "./components/InputOTP";
 export * from "./components/Item";

@@ -44,7 +44,8 @@ const BUDGET = {
   // 186 kB: textos que estavam fixos em português agora em pt, en e es, incluindo os 30 emojis, e setas em RTL (~1,2 kB).
   // 188 kB: +ArtifactCard e ArtifactViewer e os textos deles em pt/en/es (~1,7 kB).
   // 192,5 kB: +RelativeTime/formatRelative e +DiffViewer com parser de diff e textos em pt/en/es.
-  "dist/index.js": 192.5 * KB,
+  // 194,5 kB: +InlineEdit com validação, salvamento assíncrono e textos em pt/en/es (~1,1 kB).
+  "dist/index.js": 194.5 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
@@ -78,7 +79,8 @@ const BUDGET = {
   // 6,6 kB: +textos desses componentes nas mensagens pt-BR que o Button carrega (~0,2 kB).
   // 7,1 kB: +textos desses componentes nas mensagens pt-BR que o Button carrega (~0,3 kB).
   // 7,2 kB: +textos do DiffViewer nas mensagens pt-BR que o Button carrega (~0,1 kB).
-  "só o Button (JS no app)": 7.2 * KB,
+  // 7,4 kB: +textos do InlineEdit nas mensagens pt-BR que o Button carrega (~0,1 kB).
+  "só o Button (JS no app)": 7.4 * KB,
   // CSS por componente: base (tokens dos 10 temas + base + motion em @layer) + Button.
   // 8,2 kB: tokens dos 10 temas em oklch (+0,7 kB sobre 7,3).
   // 8,6 kB: +folha de impressão e scroll-padding/touch-action na base (PRs da série de pesquisas).

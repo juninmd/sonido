@@ -307,6 +307,11 @@ export interface SonidoMessages {
   decisionAnswered: (title: string) => string;
   /** EmailDraft. */
   edit: string;
+  /** InlineEdit. */
+  editField: (label: string) => string;
+  requiredField: (label: string) => string;
+  editFailed: string;
+  save: string;
   discard: string;
   sentTo: (email: string) => string;
   discardedDraft: string;
@@ -727,6 +732,10 @@ export const ptBR: SonidoMessages = {
   decisionsEmpty: "Nada para decidir",
   decisionAnswered: (title) => `Decidido: ${title}`,
   edit: "Editar",
+  editField: (label) => `Editar ${label}`,
+  requiredField: (label) => `Informe um valor para ${label}.`,
+  editFailed: "Não foi possível salvar. Tente de novo.",
+  save: "Salvar",
   discard: "Descartar",
   sentTo: (email) => `Enviado para ${email}`,
   discardedDraft: "Rascunho descartado",
@@ -1154,6 +1163,10 @@ export const en: SonidoMessages = {
   decisionsEmpty: "Nothing to decide",
   decisionAnswered: (title) => `Decided: ${title}`,
   edit: "Edit",
+  editField: (label) => `Edit ${label}`,
+  requiredField: (label) => `Enter a value for ${label}.`,
+  editFailed: "Couldn't save. Try again.",
+  save: "Save",
   discard: "Discard",
   sentTo: (email) => `Sent to ${email}`,
   discardedDraft: "Draft discarded",
@@ -1573,6 +1586,10 @@ export const es: SonidoMessages = {
   decisionsEmpty: "Nada que decidir",
   decisionAnswered: (title) => `Decidido: ${title}`,
   edit: "Editar",
+  editField: (label) => `Editar ${label}`,
+  requiredField: (label) => `Ingresa un valor para ${label}.`,
+  editFailed: "No se pudo guardar. Inténtalo de nuevo.",
+  save: "Guardar",
   discard: "Descartar",
   sentTo: (email) => `Enviado a ${email}`,
   discardedDraft: "Borrador descartado",
