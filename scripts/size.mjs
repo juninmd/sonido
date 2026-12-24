@@ -43,7 +43,8 @@ const BUDGET = {
   // 184,5 kB: toast dentro do Dialog, negativos nas barras, agenda por hora e DatePicker com limpar (~0,7 kB).
   // 186 kB: textos que estavam fixos em português agora em pt, en e es, incluindo os 30 emojis, e setas em RTL (~1,2 kB).
   // 188 kB: +ArtifactCard e ArtifactViewer e os textos deles em pt/en/es (~1,7 kB).
-  "dist/index.js": 188 * KB,
+  // 192 kB: +RelativeTime e formatRelative; a base já estava em 189,4 kB após os últimos componentes.
+  "dist/index.js": 192 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
@@ -64,7 +65,8 @@ const BUDGET = {
   // 68 kB: +CSS dos mesmos cinco componentes (~0,8 kB).
   // 69 kB: vidro líquido (aro especular, pílula deslizante) e portalTransition (~0,4 kB).
   // 71 kB: +temas papel e papel-escuro (dois blocos completos de tokens em oklch, ~1,2 kB).
-  "dist/sonido.css": 71 * KB,
+  // 72 kB: +CSS do RelativeTime e margem sobre a base, que já estava em 71,0 kB.
+  "dist/sonido.css": 72 * KB,
   // 6,5 kB: idem, os temas em oklch (+0,2 kB).
   // 7,5 kB: +temas papel e papel-escuro (~0,5 kB).
   "dist/tokens.css": 7.5 * KB,
