@@ -1,0 +1,18 @@
+.sn-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sn-space-1);
+  vertical-align: middle;
+}
+
+.sn-shortcut__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sn-space-1);
+}
+
+.sn-shortcut__sep {
+  color: var(--sn-color-text-dim);
+  font: 500 var(--sn-text-xs) / 1 var(--sn-font-mono);
+  user-select: none;
+}
