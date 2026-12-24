@@ -395,6 +395,7 @@ export interface SonidoMessages {
     empty: string;
     binary: string;
   };
+  errorSummary: { title: (count: number) => string };
   tokensUsed: (used: string, limit: string, percent: string) => string;
   sourceNumber: (n: number) => string;
   queued: (n: number) => string;
@@ -821,6 +822,7 @@ export const ptBR: SonidoMessages = {
     empty: "Sem diferenças para mostrar",
     binary: "Arquivo binário alterado",
   },
+  errorSummary: { title: (n) => (n === 1 ? "Há 1 campo com erro" : `Há ${n} campos com erro`) },
   tokensUsed: (u, l, p) => `${u} de ${l} tokens (${p})`,
   sourceNumber: (n) => `Fonte ${n}`,
   queued: (n) => `Na fila: ${n}`,
@@ -1239,6 +1241,7 @@ export const en: SonidoMessages = {
     empty: "No differences to show",
     binary: "Binary file changed",
   },
+  errorSummary: { title: (n) => (n === 1 ? "There is 1 field with an error" : `There are ${n} fields with an error`) },
   tokensUsed: (u, l, p) => `${u} of ${l} tokens (${p})`,
   sourceNumber: (n) => `Source ${n}`,
   queued: (n) => `Queued: ${n}`,
@@ -1672,6 +1675,7 @@ export const es: SonidoMessages = {
     empty: "Sin diferencias para mostrar",
     binary: "Archivo binario modificado",
   },
+  errorSummary: { title: (n) => (n === 1 ? "Hay 1 campo con error" : `Hay ${n} campos con error`) },
   tokensUsed: (u, l, p) => `${u} de ${l} tokens (${p})`,
   sourceNumber: (n) => `Fuente ${n}`,
   queued: (n) => `En cola: ${n}`,
