@@ -42,7 +42,8 @@ const BUDGET = {
   // 184 kB: correções do QA de uso real (camadas dentro do Dialog, cursor da máscara, CNPJ alfanumérico, ~0,9 kB).
   // 184,5 kB: toast dentro do Dialog, negativos nas barras, agenda por hora e DatePicker com limpar (~0,7 kB).
   // 186 kB: textos que estavam fixos em português agora em pt, en e es, incluindo os 30 emojis, e setas em RTL (~1,2 kB).
-  "dist/index.js": 186 * KB,
+  // 188 kB: +ArtifactCard e ArtifactViewer e os textos deles em pt/en/es (~1,7 kB).
+  "dist/index.js": 188 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.

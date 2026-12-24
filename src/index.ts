@@ -16,6 +16,8 @@ export * from "./components/AnnotatedText";
 export * from "./components/AppHeader";
 export * from "./components/ApprovalCard";
 export * from "./components/AreaChart";
+export * from "./components/ArtifactCard";
+export * from "./components/ArtifactViewer";
 export * from "./components/Artwork";
 export * from "./components/AsciiField";
 export * from "./components/AspectRatio";

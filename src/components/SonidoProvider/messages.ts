@@ -386,6 +386,7 @@ export interface SonidoMessages {
   flipCard: string;
   ofPrevious: (percent: string) => string;
   approval: { allow: string; always: string; deny: string; result: Record<"allow" | "always" | "deny", string> };
+  artifact: { tabs: string; download: string; version: string; noCode: string };
   tokensUsed: (used: string, limit: string, percent: string) => string;
   sourceNumber: (n: number) => string;
   queued: (n: number) => string;
@@ -803,6 +804,7 @@ export const ptBR: SonidoMessages = {
     deny: "Negar",
     result: { allow: "Permitido", always: "Sempre permitido", deny: "Negado" },
   },
+  artifact: { tabs: "Abas do artefato", download: "Baixar", version: "Versão", noCode: "Sem código para mostrar" },
   tokensUsed: (u, l, p) => `${u} de ${l} tokens (${p})`,
   sourceNumber: (n) => `Fonte ${n}`,
   queued: (n) => `Na fila: ${n}`,
@@ -1212,6 +1214,7 @@ export const en: SonidoMessages = {
     deny: "Deny",
     result: { allow: "Allowed", always: "Always allowed", deny: "Denied" },
   },
+  artifact: { tabs: "Artifact tabs", download: "Download", version: "Version", noCode: "No code to show" },
   tokensUsed: (u, l, p) => `${u} of ${l} tokens (${p})`,
   sourceNumber: (n) => `Source ${n}`,
   queued: (n) => `Queued: ${n}`,
@@ -1630,6 +1633,12 @@ export const es: SonidoMessages = {
     always: "Permitir siempre",
     deny: "Denegar",
     result: { allow: "Permitido", always: "Siempre permitido", deny: "Denegado" },
+  },
+  artifact: {
+    tabs: "Pestañas del artefacto",
+    download: "Descargar",
+    version: "Versión",
+    noCode: "Sin código para mostrar",
   },
   tokensUsed: (u, l, p) => `${u} de ${l} tokens (${p})`,
   sourceNumber: (n) => `Fuente ${n}`,
