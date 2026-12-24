@@ -2,10 +2,20 @@ import { ensureContrast } from "../../utils/theme";
 import "../Button/Button.css";
 import "./ThemeEditor.css";
 
-export type ThemeBase = "dark" | "light" | "hueco-mundo" | "canto" | "canto-claro" | "dracula" | "glass" | "aurora";
+export type ThemeBase =
+  | "dark"
+  | "light"
+  | "hueco-mundo"
+  | "canto"
+  | "canto-claro"
+  | "dracula"
+  | "glass"
+  | "aurora"
+  | "papel"
+  | "papel-escuro";
 export type ColorKey = "accent" | "accent-2" | "aqua" | "gold" | "bg" | "surface" | "text" | "on-accent";
 
-/** Cores-base dos 8 temas (espelham tokens.css; um teste garante que não divergem). */
+/** Cores-base dos 10 temas (espelham tokens.css; um teste garante que não divergem). */
 export const THEME_BASES: Record<ThemeBase, { label: string; colors: Record<ColorKey, string> }> = {
   dark: {
     label: "Grafite",
@@ -109,6 +119,32 @@ export const THEME_BASES: Record<ThemeBase, { label: string; colors: Record<Colo
       surface: "#13102b",
       text: "#f1eefc",
       "on-accent": "#1a0614",
+    },
+  },
+  papel: {
+    label: "Papel",
+    colors: {
+      accent: "#b8502d",
+      "accent-2": "#2f6b62",
+      aqua: "#1f6f6a",
+      gold: "#8a6418",
+      bg: "#f5f4ed",
+      surface: "#fbfaf6",
+      text: "#1f1e1b",
+      "on-accent": "#ffffff",
+    },
+  },
+  "papel-escuro": {
+    label: "Papel Escuro",
+    colors: {
+      accent: "#d97757",
+      "accent-2": "#e0a96d",
+      aqua: "#8fb8ae",
+      gold: "#e0b56e",
+      bg: "#181816",
+      surface: "#22211e",
+      text: "#edeae1",
+      "on-accent": "#1c120d",
     },
   },
 };

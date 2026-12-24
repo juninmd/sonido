@@ -2,20 +2,22 @@
 
 [← Documentação](../README.md)
 
-![O mesmo card nos 8 temas](../../.github/assets/themes.png)
+![O mesmo card nos 10 temas](../../.github/assets/themes.png)
 
-## Os 8 temas
+## Os 10 temas
 
-| Tema             | Ativar                     | Base   |
-| ---------------- | -------------------------- | ------ |
-| Grafite (padrão) | nada, é o `:root`          | escuro |
-| Alvorada         | `data-theme="light"`       | claro  |
-| Hueco Mundo      | `data-theme="hueco-mundo"` | escuro |
-| Canto            | `data-theme="canto"`       | escuro |
-| Orvalho          | `data-theme="canto-claro"` | claro  |
-| Drácula          | `data-theme="dracula"`     | escuro |
-| Glass            | `data-theme="glass"`       | escuro |
-| Aurora           | `data-theme="aurora"`      | escuro |
+| Tema             | Ativar                      | Base   |
+| ---------------- | --------------------------- | ------ |
+| Grafite (padrão) | nada, é o `:root`           | escuro |
+| Alvorada         | `data-theme="light"`        | claro  |
+| Hueco Mundo      | `data-theme="hueco-mundo"`  | escuro |
+| Canto            | `data-theme="canto"`        | escuro |
+| Orvalho          | `data-theme="canto-claro"`  | claro  |
+| Drácula          | `data-theme="dracula"`      | escuro |
+| Glass            | `data-theme="glass"`        | escuro |
+| Aurora           | `data-theme="aurora"`       | escuro |
+| Papel            | `data-theme="papel"`        | claro  |
+| Papel Escuro     | `data-theme="papel-escuro"` | escuro |
 
 ```ts
 document.documentElement.dataset.theme = "aurora";
@@ -46,7 +48,7 @@ A função devolve outra para parar de seguir.
 
 ## Tokens
 
-Todo valor visual vem de uma variável `--sn-*`, definida nos 8 temas:
+Todo valor visual vem de uma variável `--sn-*`, definida nos 10 temas:
 
 | Família   | Exemplos                                                                                     |
 | --------- | -------------------------------------------------------------------------------------------- |

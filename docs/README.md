@@ -8,7 +8,7 @@ A referência interativa de cada componente está na **[documentação](https://
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | [Começar](guia/comecar.md)                      | Instalação, Vite, Next.js, fontes e o primeiro componente                                   |
 | [Componentes](componentes.md)                   | Catálogo de 136 componentes em destaque (363 no registry), tons, estados e utilitários      |
-| [Temas e tokens](guia/temas.md)                 | Os 8 temas, tokens `--sn-*`, tema da marca, Figma e Tailwind                                |
+| [Temas e tokens](guia/temas.md)                 | Os 10 temas, tokens `--sn-*`, tema da marca, Figma e Tailwind                               |
 | [Telas prontas e CLI](guia/cli-e-blocos.md)     | `create`, `add`, `theme`, `tokens`, `lint` e as 10 telas prontas                            |
 | [Sonido para IA](guia/ia.md)                    | Servidor MCP, `llms.txt`, registry do shadcn e regras de UI                                 |
 | [Idiomas, RTL e Brasil](guia/i18n.md)           | `SonidoProvider`, pt/en/es, RTL, CPF, CNPJ e Pix                                            |
@@ -17,7 +17,7 @@ A referência interativa de cada componente está na **[documentação](https://
 
 ## Relatórios
 
-- [Acessibilidade](a11y.md): axe em todos os exemplos nos 8 temas.
+- [Acessibilidade](a11y.md): axe em todos os exemplos nos 10 temas.
 - [Telas prontas](blocos.md): capturas no desktop e no celular.
 
 ## Projeto

@@ -4,7 +4,7 @@ import { TestimonialWall } from "../index";
 
 const code = `function Demo() {
   const items = [
-    { quote: "Trocamos três kits internos inacabados por ele num sprint. O contraste nos 8 temas era o que faltava.", name: "Lena Hartmann", role: "Líder de design", company: "Fieldnote", rating: 5, verified: true },
+    { quote: "Trocamos três kits internos inacabados por ele num sprint. O contraste nos 10 temas era o que faltava.", name: "Lena Hartmann", role: "Líder de design", company: "Fieldnote", rating: 5, verified: true },
     { quote: "O movimento é a parte que ninguém percebe, e é exatamente esse o ponto.", name: "Jonas Weber", role: "Engenheiro staff", company: "Ledgerline", rating: 5 },
     { quote: "Migrei o painel inteiro num fim de semana. Os exemplos da documentação são copiáveis de verdade.", name: "Marina Duarte", role: "Desenvolvedora front-end", company: "Aurora", rating: 5, verified: true },
     { quote: "A auditoria de acessibilidade roda no check. Nunca mais abri um PR com foco invisível.", name: "Tomás Ribeiro", role: "Tech lead", company: "Bruma", rating: 4 },

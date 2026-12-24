@@ -223,12 +223,12 @@ npx @juninmd/sonido list   # a lista também está na CLI
 
 ## Temas
 
-| Componente                                                                                | O que faz                                                                                                                                                             |
-| ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [SonidoProvider](https://juninmd.github.io/sonido/?path=/docs/temas-sonidoprovider--docs) | Configura idioma (datas, números, textos internos) e direção de todos os componentes abaixo dele.                                                                     |
-| [ThemeEditor](https://juninmd.github.io/sonido/?path=/docs/temas-themeeditor--docs)       | Editor de tema ao vivo: parte de um dos 8 temas, troca as cores, o raio e a fonte de títulos, confere o contraste AA de cada par e gera o CSS com os tokens `--sn-*`. |
-| [ThemeGenerator](https://juninmd.github.io/sonido/?path=/docs/temas-themegenerator--docs) | Escolha uma cor e veja o tema completo, com o contraste AA de cada par conferido e o CSS pronto.                                                                      |
-| [ThemeSwitcher](https://juninmd.github.io/sonido/?path=/docs/temas-themeswitcher--docs)   | Troca de tema com "lavada" circular a partir do clique (ai-session-monitor). Aplica `data-theme` e chama `onChange`; a lavada some com reduced-motion.                |
+| Componente                                                                                | O que faz                                                                                                                                                              |
+| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [SonidoProvider](https://juninmd.github.io/sonido/?path=/docs/temas-sonidoprovider--docs) | Configura idioma (datas, números, textos internos) e direção de todos os componentes abaixo dele.                                                                      |
+| [ThemeEditor](https://juninmd.github.io/sonido/?path=/docs/temas-themeeditor--docs)       | Editor de tema ao vivo: parte de um dos 10 temas, troca as cores, o raio e a fonte de títulos, confere o contraste AA de cada par e gera o CSS com os tokens `--sn-*`. |
+| [ThemeGenerator](https://juninmd.github.io/sonido/?path=/docs/temas-themegenerator--docs) | Escolha uma cor e veja o tema completo, com o contraste AA de cada par conferido e o CSS pronto.                                                                       |
+| [ThemeSwitcher](https://juninmd.github.io/sonido/?path=/docs/temas-themeswitcher--docs)   | Troca de tema com "lavada" circular a partir do clique (ai-session-monitor). Aplica `data-theme` e chama `onChange`; a lavada some com reduced-motion.                 |
 
 ## Tons
 

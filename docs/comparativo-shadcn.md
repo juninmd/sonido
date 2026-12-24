@@ -27,7 +27,7 @@ Roteiros: `behave.js` e `behave2.js`, com as páginas mínimas do Radix, em `/mn
 
 ## Acessibilidade (axe, WCAG 2.2 A e AA)
 
-Sonido: 202 componentes e blocos × 8 temas, 0 violações (`docs/a11y.md`); `SelectMenu` também com a lista aberta, em desktop e celular. O shadcn não publica relatório equivalente, então não há número do outro lado.
+Sonido: 202 componentes e blocos × 10 temas, 0 violações (`docs/a11y.md`); `SelectMenu` também com a lista aberta, em desktop e celular. O shadcn não publica relatório equivalente, então não há número do outro lado.
 
 ## Visual
 
@@ -35,7 +35,7 @@ Lado a lado em `/mnt/project-files/sonido/comparacao-real/visual-sonido-vs-shadc
 
 ## Onde o Sonido ganha
 
-- 8 temas prontos e tokens `--sn-*` (o shadcn tem claro e escuro).
+- 10 temas prontos e tokens `--sn-*` (o shadcn tem claro e escuro).
 - Textos em pt, en e es, RTL e utilitários brasileiros.
 - Funciona com e sem Tailwind.
 - Blocos de telas, CLI, servidor MCP e relatório de acessibilidade publicado.

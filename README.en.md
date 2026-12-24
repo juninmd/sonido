@@ -9,7 +9,7 @@
 
 # Sonido
 
-**The Brazilian React design system: 240+ components, 8 themes with real identities, and zero dependencies.**
+**The Brazilian React design system: 240+ components, 10 themes with real identities, and zero dependencies.**
 
 [Live docs](https://juninmd.github.io/sonido/) · [Components](docs/componentes.md) · [Themes](docs/guia/temas.md) · [For AI](docs/guia/ia.md) · [Top-10 comparison](docs/comparativo-concorrentes.md)
 
@@ -46,7 +46,7 @@
 <tr><td width="50%">
 
 🎨 **8 real themes, not just dark/light**
-`dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass`, and `aurora` each swap palette, blur, and button colors. `--sn-*` tokens in oklch, exported as strict DTCG, Tailwind v4, and Figma-ready.
+`dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass`, `aurora`, `papel`, and `papel-escuro` each swap palette, blur, and button colors. `--sn-*` tokens in oklch, exported as strict DTCG, Tailwind v4, and Figma-ready.
 
 </td><td width="50%">
 
@@ -57,7 +57,7 @@
 <tr><td width="50%">
 
 ♿ **WCAG 2.2 AA verified by construction**
-Axe across all 8 themes with **zero violations** ([report](docs/a11y.md)), 40–44px targets, visible focus, `forced-colors`, reduced motion, RTL via logical properties, and 1522 tests including APG-pattern keyboard behavior.
+Axe across all 10 themes with **zero violations** ([report](docs/a11y.md)), 40–44px targets, visible focus, `forced-colors`, reduced motion, RTL via logical properties, and 1522 tests including APG-pattern keyboard behavior.
 
 </td><td width="50%">
 
@@ -90,7 +90,7 @@ Built-in pt/en/es UI strings via `SonidoProvider`, `Intl` formatting in the prov
 
 <table>
 <tr>
-<td width="50%"><img src=".github/assets/themes.png" alt="All 8 Sonido themes side by side showing cards, badges, and pill buttons in each theme's action color" /><br/><b>8 theme identities</b> &ndash; neutral surfaces, pill buttons, and an action color per <code>data-theme</code>; radii are shared by all 8.</td>
+<td width="50%"><img src=".github/assets/themes.png" alt="All 10 Sonido themes side by side showing cards, badges, and pill buttons in each theme's action color" /><br/><b>10 theme identities</b> &ndash; neutral surfaces, pill buttons, and an action color per <code>data-theme</code>; radii are shared by all 10.</td>
 <td width="50%"><img src=".github/assets/gallery.png" alt="Real Sonido components: RouteMap with WCAG 1.4.1 cues, Sunburst, PixCard, TimerCard, Treemap, and Badge" /><br/><b>Component gallery</b> &ndash; SVG charts, Brazilian widgets (Pix BR Code), and live data displays.</td>
 </tr>
 <tr>
@@ -169,16 +169,18 @@ const css = themeToCss(createTheme({ accent: "#0ea5e9", mode: "light" }), ':root
 
 Each theme is a complete identity — surfaces, blur, shadows, and its own button palette (shared radii) (`--sn-color-btn-*`), all in oklch:
 
-| Theme                | `data-theme`  | Vibe                              |
-| -------------------- | ------------- | --------------------------------- |
-| Graphite _(default)_ | `dark`        | Neutral charcoal, ink action      |
-| Daybreak             | `light`       | Crisp light porcelain             |
-| Hueco Mundo          | `hueco-mundo` | Architectural noir, sharp corners |
-| Canto                | `canto`       | Green-tinted dark widget          |
-| Clear Side           | `canto-claro` | The luminous Canto                |
-| Dracula              | `dracula`     | Code-editor purple                |
-| Glass                | `glass`       | Frosted translucent glass         |
-| Aurora               | `aurora`      | Living gradients over dark        |
+| Theme                | `data-theme`   | Vibe                                |
+| -------------------- | -------------- | ----------------------------------- |
+| Graphite _(default)_ | `dark`         | Neutral charcoal, ink action        |
+| Daybreak             | `light`        | Crisp light porcelain               |
+| Hueco Mundo          | `hueco-mundo`  | Architectural noir, sharp corners   |
+| Canto                | `canto`        | Green-tinted dark widget            |
+| Clear Side           | `canto-claro`  | The luminous Canto                  |
+| Dracula              | `dracula`      | Code-editor purple                  |
+| Glass                | `glass`        | Frosted translucent glass           |
+| Aurora               | `aurora`       | Living gradients over dark          |
+| Paper                | `papel`        | Warm editorial light, terracotta    |
+| Paper Dark           | `papel-escuro` | Warm charcoal editorial, terracotta |
 
 And `data-theme="auto"` follows the system `prefers-color-scheme` in pure CSS — no JS, no flash.
 
@@ -197,7 +199,7 @@ npx @juninmd/sonido lint src blocks
 claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp
 ```
 
-The `registry.json` (363 components, 99 utilities, 10 blocks, 8 themes, tokens) is the single source for the CLI, the MCP server, and `llms.txt` — generated from the TypeScript types and real stories. Details in [Sonido for AI](docs/guia/ia.md).
+The `registry.json` (363 components, 99 utilities, 10 blocks, 10 themes, tokens) is the single source for the CLI, the MCP server, and `llms.txt` — generated from the TypeScript types and real stories. Details in [Sonido for AI](docs/guia/ia.md).
 
 ---
 
@@ -242,12 +244,12 @@ Requires Node 20+ (CI runs on Node 22).
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | 🚀 [Getting started](docs/guia/comecar.md)               | Setup for Vite, Next.js (`"use client"`), fonts, and base styles                                  |
 | 🧩 [Component catalog](docs/componentes.md)              | Full catalog with links to each component's live editor                                           |
-| 🎨 [Themes & tokens](docs/guia/temas.md)                 | All 8 themes, `createTheme`, W3C DTCG export, and `--sn-*` tokens                                 |
+| 🎨 [Themes & tokens](docs/guia/temas.md)                 | All 10 themes, `createTheme`, W3C DTCG export, and `--sn-*` tokens                                |
 | 💨 [Tailwind CSS v4](docs/guia/tailwind.md)              | Explicit `@layer` order, `@theme inline`, `@custom-variant`, and `@utility` helpers               |
 | 🧱 [Ready-made blocks & CLI](docs/guia/cli-e-blocos.md)  | `create`, `add`, `theme`, `tokens`, `lint`, and all 10 blocks                                     |
 | 🤖 [Sonido for AI](docs/guia/ia.md)                      | `sonido-mcp`, `llms.txt`, shadcn registry, and `review_ui`                                        |
 | 🌎 [i18n, RTL & Brazil](docs/guia/i18n.md)               | `SonidoProvider` (pt/en/es), RTL logical properties, CPF, CNPJ, and Pix                           |
-| 🧪 [Quality & accessibility](docs/guia/qualidade.md)     | Axe checks across 8 themes ([report](docs/a11y.md)), visual regression, and size budgets          |
+| 🧪 [Quality & accessibility](docs/guia/qualidade.md)     | Axe checks across 10 themes ([report](docs/a11y.md)), visual regression, and size budgets         |
 | ⚖️ [Top-10 comparison](docs/comparativo-concorrentes.md) | Sonido vs MUI, AntD, Mantine, Chakra, Radix, React Aria, HeroUI, shadcn, and Bootstrap — measured |
 | 🧭 [shadcn/ui comparison](docs/comparativo-shadcn.md)    | Keyboard/focus measured on both sides (50/51 vs 46/51)                                            |
 

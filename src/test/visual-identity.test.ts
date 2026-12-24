@@ -76,7 +76,7 @@ describe("identidade visual", () => {
     }
   });
 
-  it("os 8 temas dividem a mesma geometria e mudam só cor e superfície", () => {
+  it("os 10 temas dividem a mesma geometria e mudam só cor e superfície", () => {
     for (const t of SONIDO_THEMES) expect(rawVar(t.id, "radius-lg"), t.id).toBe("18px");
     expect(rawVar("glass", "radius-lg")).toBe("18px");
     expect(rawVar("glass", "card-blur")).toContain("blur(");

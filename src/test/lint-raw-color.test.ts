@@ -15,7 +15,7 @@ describe("lint: cor crua só em contexto de cor", () => {
 
   it("continua pegando hex em propriedade de cor e em style", () => {
     expect(rawColor('<i style={{ color: "#123" }} />')).toEqual([
-      "cor crua #123: use var(--sn-color-*), que segue os 8 temas.",
+      "cor crua #123: use var(--sn-color-*), que segue os 10 temas.",
     ]);
     expect(rawColor('const c = { background: "linear-gradient(90deg, #abcdef, #fff)" };')).toHaveLength(2);
     expect(rawColor('<p style="color:#abc">x</p>')).toHaveLength(1);

@@ -97,7 +97,7 @@ const meta: Meta<typeof Tabs> = {
     docs: {
       description: {
         component:
-          "Galeria de variações prontas por componente: escolha a aba, veja cada variação nos 8 temas (barra de temas do Storybook) e copie o código dela.",
+          "Galeria de variações prontas por componente: escolha a aba, veja cada variação nos 10 temas (barra de temas do Storybook) e copie o código dela.",
       },
     },
   },

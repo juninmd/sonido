@@ -63,7 +63,7 @@ describe("servidor MCP", () => {
     expect(card.subcomponents).toContain("CardHeader");
     const cardHeader = reg.components.find((c: { name: string }) => c.name === "CardHeader");
     expect(cardHeader.parent).toBe("Card");
-    expect(reg.themes).toHaveLength(8);
+    expect(reg.themes).toHaveLength(10);
   });
 
   it("responde initialize, tools/list, prompts, resources e ferramentas enriquecidas", async () => {

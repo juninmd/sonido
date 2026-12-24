@@ -16,7 +16,7 @@ const css = oklchToHexCss(oklchToHexCss(readFileSync(join(ROOT, "src/tokens/toke
 describe("tokens exportados", () => {
   const themes = parseThemes(css);
 
-  it("lê os 8 temas, com as trocas de cada um sobre a base escura", () => {
+  it("lê os 10 temas, com as trocas de cada um sobre a base escura", () => {
     expect(Object.keys(themes)).toEqual([
       "dark",
       "light",
@@ -26,6 +26,8 @@ describe("tokens exportados", () => {
       "dracula",
       "glass",
       "aurora",
+      "papel",
+      "papel-escuro",
     ]);
     expect(themes.dark["color-accent"]).toBe("#f3f4f6");
     expect(themes.light["color-accent"]).toBe("#111318");
@@ -37,7 +39,7 @@ describe("tokens exportados", () => {
     expect(d.dark.color.accent).toEqual({ $type: "color", $value: "#f3f4f6" });
     expect(d.dark.space["4"]).toEqual({ $type: "dimension", $value: "16px" });
     expect(d.dark.dur.fast).toEqual({ $type: "duration", $value: "140ms" });
-    expect(d.$metadata.tokenSetOrder).toHaveLength(8);
+    expect(d.$metadata.tokenSetOrder).toHaveLength(10);
   });
 
   it("gera o @theme do Tailwind v4 apontando para as variáveis", () => {

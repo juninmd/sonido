@@ -29,7 +29,7 @@ claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp
 | `search_components`  | Busca por intenção com sinônimos PT/EN ("modal", "2fa", "upload", "pix")          |
 | `get_component`      | Props com tipo e obrigatoriedade, `cssImport`, `subcomponents`, `slots` e exemplo |
 | `list_components`    | Catálogo por grupo                                                                |
-| `get_tokens`         | Tokens `--sn-*` de qualquer um dos 8 temas                                        |
+| `get_tokens`         | Tokens `--sn-*` de qualquer um dos 10 temas                                       |
 | `get_tailwind_setup` | Bridge Tailwind v4 (`@layer`, `@theme inline`, `@custom-variant` e `@utility`)    |
 | `list_blocks`        | Telas prontas para partir delas em vez de montar do zero                          |
 | `get_block`          | Código completo de uma tela, com ícones e CSS                                     |

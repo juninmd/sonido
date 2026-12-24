@@ -69,7 +69,7 @@ const meta: Meta<typeof ThemeSwitcher> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Troca entre os 8 temas do Sonido (os do canto-widget inclusos). A cor nova "lava" a tela num círculo a partir do clique (ai-session-monitor); com reduced-motion troca na hora. Aplica \`data-theme\` no \`<html>\` por padrão.`,
+        component: `Troca entre os 10 temas do Sonido (os do canto-widget inclusos). A cor nova "lava" a tela num círculo a partir do clique (ai-session-monitor); com reduced-motion troca na hora. Aplica \`data-theme\` no \`<html>\` por padrão.`,
       },
     },
   },

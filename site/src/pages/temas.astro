@@ -10,7 +10,7 @@ import ThemeLab from "../components/ThemeLab.tsx";
 import Base from "../layouts/Base.astro";
 import { registry } from "../lib/registry";
 
-const light = new Set(["light", "canto-claro"]);
+const light = new Set(["light", "canto-claro", "papel"]);
 const tokens = [
   ["Cor", "--sn-color-bg, --sn-color-surface, --sn-color-text, --sn-color-accent"],
   ["Espaço", "--sn-space-1 a --sn-space-8, com meios-passos -1-5 e -2-5"],
@@ -26,10 +26,10 @@ const tailwind = `/* A ordem das camadas vem primeiro: o Sonido fica entre o pre
 @import "${registry.tailwind.match(/"([^"]+)"/)?.[1] ?? "@juninmd/sonido/tailwind.css"}";`;
 ---
 
-<Base title="Temas e tokens" description="Os 8 temas do Sonido, os tokens --sn-* e como gerar o tema da sua marca com contraste AA.">
+<Base title="Temas e tokens" description="Os 10 temas do Sonido, os tokens --sn-* e como gerar o tema da sua marca com contraste AA.">
   <header class="site-pagehead">
     <p class="site-eyebrow">Temas</p>
-    <h1 class="site-h1">Oito temas com identidade própria</h1>
+    <h1 class="site-h1">Dez temas com identidade própria</h1>
     <p class="site-lead">
       Cada tema troca paleta, vidro, sombras e as cores dos botões, sempre com contraste AA. Os ids são fixos; os nomes
       exibidos podem mudar sem quebrar nada.

@@ -11,7 +11,7 @@ Volta: [índice](README.md) · [visão geral](../SYSTEM_DESIGN.md)
 | Auditoria      | `npm run audit:ds`         | prefixo `sn-`, tokens, exports, histórias, cores cruas, `type` em botões, lint de UI nos exemplos |
 | Unidade        | `npm test` (Vitest, jsdom) | comportamento, contrato shadcn, contraste, exemplos das histórias                                 |
 | Tamanho        | `npm run size`             | orçamento gzip                                                                                    |
-| Acessibilidade | `npm run a11y:report`      | axe nos exemplos × 8 temas                                                                        |
+| Acessibilidade | `npm run a11y:report`      | axe nos exemplos × 10 temas                                                                       |
 | Layout         | `npm run test:layout`      | 320/390/768/1024/1280px, sem rolagem lateral, texto ≥ 13px, alvo ≥ 24px                           |
 | Visual         | `npm run test:visual`      | screenshots de `visual/__screenshots__`                                                           |
 | App            | `npm run test:app`         | `sonido create` com o pacote empacotado, build, lint e Playwright em 12 larguras e 7 aparelhos    |

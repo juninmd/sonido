@@ -39,7 +39,7 @@ Opções:
   --dir <pasta>           Pasta de destino (init: src, add: src/blocks; componentes: aliases.ui).
   --force                 Sobrescreve arquivos que já existem.
   --title <texto>         create: nome do app na barra lateral e no título (padrão: a pasta).
-  --theme <id>            Tema inicial do create/init: um dos 8 temas ou auto (segue o sistema). Padrão: dark.
+  --theme <id>            Tema inicial do create/init: um dos 10 temas ou auto (segue o sistema). Padrão: dark.
   --locale <id>           Idioma do create/init: pt-BR, en-US ou es (padrão: pt-BR).
   --mode dark|light       Base do tema gerado (padrão: dark).
   --name <id>             Nome do tema gerado (padrão: minha-marca).
@@ -86,7 +86,18 @@ const rel = (p) => relative(cwd, p) || ".";
 // Valores vindos da linha de comando entram em index.html/src/sonido.tsx/App.tsx/CSS gerado:
 // tema e nome de tema são slugs (sem aspas/espaço, sem quebrar atributo ou string),
 // locale é BCP47 das bases com mensagens embutidas (pt, en, es). Inválido sai com código 1.
-const THEMES = ["dark", "light", "hueco-mundo", "canto", "canto-claro", "dracula", "glass", "aurora"];
+const THEMES = [
+  "dark",
+  "light",
+  "hueco-mundo",
+  "canto",
+  "canto-claro",
+  "dracula",
+  "glass",
+  "aurora",
+  "papel",
+  "papel-escuro",
+];
 const THEME_SLUG = /^[a-z][a-z0-9-]*$/;
 const LOCALE_RE = /^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$/;
 const LOCALE_BASES = ["pt", "en", "es"];
@@ -501,7 +512,7 @@ export function Sonido({ children }: { children: ReactNode }) {
     if (existsSync(tokens))
       write(
         resolve(cwd, cfg.css),
-        `/* Tokens e os 8 temas do Sonido. Usados pelos componentes copiados com "sonido add". sonido-lint-ignore-file: as cores cruas dos temas moram aqui. */\n${readFileSync(tokens, "utf8")}`,
+        `/* Tokens e os 10 temas do Sonido. Usados pelos componentes copiados com "sonido add". sonido-lint-ignore-file: as cores cruas dos temas moram aqui. */\n${readFileSync(tokens, "utf8")}`,
         opts.force,
         log,
       );
