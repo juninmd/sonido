@@ -184,6 +184,7 @@ export * from "./components/SettingRow";
 export * from "./components/ShaderBackground";
 export * from "./components/Sheet";
 export * from "./components/ShimmerText";
+export * from "./components/Shortcut";
 export * from "./components/Sidebar";
 export * from "./components/SignaturePad";
 export * from "./components/SiteFooter";
@@ -265,6 +266,15 @@ export { cx } from "./utils/cx";
 export { countValue, easeOutCubic } from "./utils/ease";
 export { type FlyToOptions, flyTo } from "./utils/flyTo";
 export { baseName, formatAge, formatBytes, formatCount, formatElapsed, splitBytes } from "./utils/format";
+export {
+  type HotkeyOptions,
+  type ParsedShortcut,
+  parseShortcut,
+  resolveShortcutPlatform,
+  type ShortcutKey,
+  type ShortcutPlatform,
+  useHotkey,
+} from "./utils/hotkey";
 export { hueFrom, initials } from "./utils/hue";
 export { crc16, type PixPayloadOptions, pixPayload } from "./utils/pix";
 export { type PortalTransitionOptions, portalTransition } from "./utils/portalTransition";
