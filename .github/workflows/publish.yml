@@ -3,6 +3,8 @@ name: Publish
 on:
   # Release manual (semantic-release) em vez de rodar a cada push em main/next.
   workflow_dispatch:
+  push:
+  branches: [main]
 
 permissions:
   contents: write # tag, release e CHANGELOG
