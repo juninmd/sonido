@@ -23,9 +23,20 @@ function ratio(a: string, b: string): number {
 }
 
 describe("borda de controle (WCAG 1.4.11)", () => {
-  it("tem 8 temas para conferir", () => {
+  it("tem 10 temas para conferir", () => {
     expect(Object.keys(themes).sort()).toEqual(
-      ["aurora", "canto", "canto-claro", "dark", "dracula", "glass", "hueco-mundo", "light"].sort(),
+      [
+        "aurora",
+        "canto",
+        "canto-claro",
+        "dark",
+        "dracula",
+        "glass",
+        "hueco-mundo",
+        "light",
+        "papel",
+        "papel-escuro",
+      ].sort(),
     );
   });
 

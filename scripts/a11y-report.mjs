@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Relatório de acessibilidade publicado: axe-core (WCAG 2.2 A/AA) em toda história *--exemplo e todo bloco × 8 temas.
+// Relatório de acessibilidade publicado: axe-core (WCAG 2.2 A/AA) em toda história *--exemplo e todo bloco × 10 temas.
 // Gera docs/a11y.md (no repositório) e public/a11y.json (na documentação). Sai com erro se houver violação.
 // Pré-requisito: npm run build:docs
 import { spawn } from "node:child_process";
@@ -10,7 +10,18 @@ import { chromium } from "@playwright/test";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const PORT = 6111;
-const THEMES = ["dark", "light", "hueco-mundo", "canto", "canto-claro", "dracula", "glass", "aurora"];
+const THEMES = [
+  "dark",
+  "light",
+  "hueco-mundo",
+  "canto",
+  "canto-claro",
+  "dracula",
+  "glass",
+  "aurora",
+  "papel",
+  "papel-escuro",
+];
 const only = process.argv
   .find((a) => a.startsWith("--only="))
   ?.slice(7)

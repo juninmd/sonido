@@ -277,7 +277,7 @@ const short = [
   "| Região assíncrona (carregando/erro/vazio) | `DataState` (ou props `loading`/`error`/`onRetry` em tabelas/gráficos) | Ternário sem estado de erro ou recuperação |",
   '| Tabelas densas e controles compactos | `DataTable` / `Table` + `data-density="compact"` | CSS ad-hoc encolhendo `font-size < 13px` |',
   "| Escolha única de modo/opção | `SegmentedControl`, `Tabs`, `SubTabs` ou `RadioGroup` | Fileira de vários `<Button>` disputando destaque |",
-  '| Estilização customizada com Tailwind v4 | `@import "@juninmd/sonido/tailwind.css"` (`bg-sn-surface`, `sn-compact:`, `sn-focus-ring`) | Cores hex cruas (`bg-[#...]`) que quebram os 8 temas |',
+  '| Estilização customizada com Tailwind v4 | `@import "@juninmd/sonido/tailwind.css"` (`bg-sn-surface`, `sn-compact:`, `sn-focus-ring`) | Cores hex cruas (`bg-[#...]`) que quebram os 10 temas |',
   "",
   "## Regras de UI (resumo)",
   "",

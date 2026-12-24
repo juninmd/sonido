@@ -253,7 +253,18 @@ const EXTRA_THEME_LINES = [
   "  --inset-shadow-sn-card: var(--sn-card-inset);",
 ];
 
-const THEME_VARIANTS = ["dark", "light", "aurora", "glass", "canto", "canto-claro", "dracula", "hueco-mundo"];
+const THEME_VARIANTS = [
+  "dark",
+  "light",
+  "aurora",
+  "glass",
+  "canto",
+  "canto-claro",
+  "dracula",
+  "hueco-mundo",
+  "papel",
+  "papel-escuro",
+];
 
 export function buildTailwind(vars) {
   const lines = [];
@@ -280,8 +291,8 @@ export function buildTailwind(vars) {
 ${lines.join("\n")}
 }
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, [data-theme="hueco-mundo"], [data-theme="hueco-mundo"] *, [data-theme="canto"], [data-theme="canto"] *, [data-theme="dracula"], [data-theme="dracula"] *, [data-theme="glass"], [data-theme="glass"] *, [data-theme="aurora"], [data-theme="aurora"] *, :root:not([data-theme="light"]):not([data-theme="canto-claro"]) *));
-@custom-variant sn-light (&:where([data-theme="light"], [data-theme="light"] *, [data-theme="canto-claro"], [data-theme="canto-claro"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, [data-theme="hueco-mundo"], [data-theme="hueco-mundo"] *, [data-theme="canto"], [data-theme="canto"] *, [data-theme="dracula"], [data-theme="dracula"] *, [data-theme="glass"], [data-theme="glass"] *, [data-theme="aurora"], [data-theme="aurora"] *, [data-theme="papel-escuro"], [data-theme="papel-escuro"] *, :root:not([data-theme="light"]):not([data-theme="canto-claro"]):not([data-theme="papel"]) *));
+@custom-variant sn-light (&:where([data-theme="light"], [data-theme="light"] *, [data-theme="canto-claro"], [data-theme="canto-claro"] *, [data-theme="papel"], [data-theme="papel"] *));
 @custom-variant sn-compact (&:where([data-density="compact"], [data-density="compact"] *));
 @custom-variant sn-spacious (&:where([data-density="spacious"], [data-density="spacious"] *));
 @custom-variant sn-rtl (&:where([dir="rtl"], [dir="rtl"] *));

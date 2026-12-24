@@ -26,15 +26,15 @@ npx @juninmd/sonido <comando> [opções]
 
 Opções comuns:
 
-| Opção                | Para quê                                                  |
-| -------------------- | --------------------------------------------------------- |
-| `--theme <id>`       | Tema inicial do `create`/`init`: um dos 8 temas ou `auto` |
-| `--locale <id>`      | Idioma do `create`/`init`: `pt-BR`, `en-US` ou `es`       |
-| `--title <texto>`    | Nome do app na barra lateral (`create`)                   |
-| `--dir <pasta>`      | Pasta de destino                                          |
-| `--force`            | Sobrescreve arquivos que já existem                       |
-| `--out <arquivo>`    | Grava em arquivo em vez de imprimir                       |
-| `--json`, `--strict` | `lint`: saída em JSON; avisos também falham               |
+| Opção                | Para quê                                                   |
+| -------------------- | ---------------------------------------------------------- |
+| `--theme <id>`       | Tema inicial do `create`/`init`: um dos 10 temas ou `auto` |
+| `--locale <id>`      | Idioma do `create`/`init`: `pt-BR`, `en-US` ou `es`        |
+| `--title <texto>`    | Nome do app na barra lateral (`create`)                    |
+| `--dir <pasta>`      | Pasta de destino                                           |
+| `--force`            | Sobrescreve arquivos que já existem                        |
+| `--out <arquivo>`    | Grava em arquivo em vez de imprimir                        |
+| `--json`, `--strict` | `lint`: saída em JSON; avisos também falham                |
 
 ### Exemplos
 
@@ -67,12 +67,12 @@ Criado pelo `init`. Define onde os componentes copiados ficam (`aliases`), o pre
 | `customers`         | Busca sem acento, filtro por plano, tabela ordenável, paginação e estado vazio                  |
 | `checkout-pix`      | 3 passos: nome e CPF validado, cobrança Pix (BR Code com CRC16) e confirmação                   |
 | `pricing`           | Planos com ciclo mensal ou anual, desconto e plano em destaque                                  |
-| `settings`          | Perfil, notificações, aparência com os 8 temas e exclusão de conta com confirmação              |
+| `settings`          | Perfil, notificações, aparência com os 10 temas e exclusão de conta com confirmação             |
 | `login`             | Validação no envio, lembrar de mim, esqueci a senha e carregamento no botão                     |
 | `not-found`         | Página 404 com o endereço procurado e dois caminhos de volta                                    |
 | `data-table-recipe` | Busca, filtros, colunas visíveis, seleção em lote e paginação com `useDataTable`                |
 
-As telas só usam componentes e tokens do Sonido, então seguem o tema, o idioma e o RTL. Cada uma passa pelo axe nos 8 temas e tem [captura no desktop e no celular](../blocos.md).
+As telas só usam componentes e tokens do Sonido, então seguem o tema, o idioma e o RTL. Cada uma passa pelo axe nos 10 temas e tem [captura no desktop e no celular](../blocos.md).
 
 Também saem pelo registry do shadcn e pelo MCP:
 

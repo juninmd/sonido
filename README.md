@@ -9,7 +9,7 @@
 
 # Sonido
 
-**O design system React brasileiro: 240+ componentes, 8 temas com identidade própria e zero dependências.**
+**O design system React brasileiro: 240+ componentes, 10 temas com identidade própria e zero dependências.**
 
 [Documentação](https://juninmd.github.io/sonido/) · [Componentes](docs/componentes.md) · [Temas](docs/guia/temas.md) · [Para IA](docs/guia/ia.md) · [Comparativo com o top 10](docs/comparativo-concorrentes.md)
 
@@ -45,8 +45,8 @@
 <table>
 <tr><td width="50%">
 
-🎨 **8 temas de verdade, não só dark/light**
-`dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass` e `aurora` trocam paleta, desfoque e cores de botão. Tokens `--sn-*` em oklch, exportados em DTCG estrito, Tailwind v4 e Figma-ready.
+🎨 **10 temas de verdade, não só dark/light**
+`dark`, `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass`, `aurora`, `papel` e `papel-escuro` trocam paleta, desfoque e cores de botão. Tokens `--sn-*` em oklch, exportados em DTCG estrito, Tailwind v4 e Figma-ready.
 
 </td><td width="50%">
 
@@ -57,7 +57,7 @@
 <tr><td width="50%">
 
 ♿ **WCAG 2.2 AA verificado por construção**
-Axe nos 8 temas com **0 violações** ([relatório](docs/a11y.md)), alvos de 40–44px, foco visível, `forced-colors`, movimento reduzido, RTL por propriedades lógicas e 1522 testes incluindo teclado nos padrões APG.
+Axe nos 10 temas com **0 violações** ([relatório](docs/a11y.md)), alvos de 40–44px, foco visível, `forced-colors`, movimento reduzido, RTL por propriedades lógicas e 1522 testes incluindo teclado nos padrões APG.
 
 </td><td width="50%">
 
@@ -90,7 +90,7 @@ Textos internos pt/en/es via `SonidoProvider`, formatação `Intl` no locale do 
 
 <table>
 <tr>
-<td width="50%"><img src=".github/assets/themes.png" alt="Os 8 temas do Sonido lado a lado mostrando cartões, badges e botões em pílula com a cor de ação de cada tema" /><br/><b>8 temas com identidade própria</b> &ndash; superfícies neutras, botões em pílula e cor de ação próprios em <code>data-theme</code>; os raios são comuns aos 8.</td>
+<td width="50%"><img src=".github/assets/themes.png" alt="Os 10 temas do Sonido lado a lado mostrando cartões, badges e botões em pílula com a cor de ação de cada tema" /><br/><b>10 temas com identidade própria</b> &ndash; superfícies neutras, botões em pílula e cor de ação próprios em <code>data-theme</code>; os raios são comuns aos 10.</td>
 <td width="50%"><img src=".github/assets/gallery.png" alt="Componentes reais do Sonido: RouteMap com pistas WCAG 1.4.1, Sunburst, PixCard, TimerCard, Treemap e Badge" /><br/><b>Catálogo completo</b> &ndash; gráficos SVG, widgets brasileiros (Pix BR Code) e exibições interativas.</td>
 </tr>
 <tr>
@@ -169,16 +169,18 @@ const css = themeToCss(createTheme({ accent: "#0ea5e9", mode: "light" }), ':root
 
 Cada tema é uma identidade completa — superfície, blur, sombras e paleta de botões próprios (raios comuns) (`--sn-color-btn-*`), todos em oklch:
 
-| Tema               | `data-theme`  | Clima                                |
-| ------------------ | ------------- | ------------------------------------ |
-| Grafite _(padrão)_ | `dark`        | Carvão neutro, ação em branco        |
-| Alvorada           | `light`       | Porcelana clara e nítida             |
-| Hueco Mundo        | `hueco-mundo` | Noir arquitetônico, cantos cortantes |
-| Canto              | `canto`       | Escuro esverdeado de widget          |
-| Canto claro        | `canto-claro` | Versão luminosa do Canto             |
-| Drácula            | `dracula`     | Roxo de editor de código             |
-| Glass              | `glass`       | Vidro fosco translúcido              |
-| Aurora             | `aurora`      | Gradientes vivos sobre o escuro      |
+| Tema               | `data-theme`   | Clima                                |
+| ------------------ | -------------- | ------------------------------------ |
+| Grafite _(padrão)_ | `dark`         | Carvão neutro, ação em branco        |
+| Alvorada           | `light`        | Porcelana clara e nítida             |
+| Hueco Mundo        | `hueco-mundo`  | Noir arquitetônico, cantos cortantes |
+| Canto              | `canto`        | Escuro esverdeado de widget          |
+| Canto claro        | `canto-claro`  | Versão luminosa do Canto             |
+| Drácula            | `dracula`      | Roxo de editor de código             |
+| Glass              | `glass`        | Vidro fosco translúcido              |
+| Aurora             | `aurora`       | Gradientes vivos sobre o escuro      |
+| Papel              | `papel`        | Editorial claro em papel e terracota |
+| Papel Escuro       | `papel-escuro` | Editorial noturno em carvão quente   |
 
 E `data-theme="auto"` segue o `prefers-color-scheme` do sistema só com CSS, sem JS e sem flash.
 
@@ -197,7 +199,7 @@ npx @juninmd/sonido lint src blocks
 claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp
 ```
 
-O `registry.json` (363 componentes, 99 utilitários, 10 blocos, 8 temas, tokens) é a fonte única da CLI, do MCP e do `llms.txt` — gerado dos tipos TypeScript e das histórias reais. Detalhes em [Sonido para IA](docs/guia/ia.md).
+O `registry.json` (363 componentes, 99 utilitários, 10 blocos, 10 temas, tokens) é a fonte única da CLI, do MCP e do `llms.txt` — gerado dos tipos TypeScript e das histórias reais. Detalhes em [Sonido para IA](docs/guia/ia.md).
 
 ---
 
@@ -242,12 +244,12 @@ Requer Node 20+ (o CI roda no Node 22).
 | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | 🚀 [Começar](docs/guia/comecar.md)                              | Instalação, Vite, Next.js (`"use client"`), fontes e estilos                                |
 | 🧩 [Catálogo de componentes](docs/componentes.md)               | Todos os componentes agrupados, com link para o editor ao vivo                              |
-| 🎨 [Temas e tokens](docs/guia/temas.md)                         | Os 8 temas, `createTheme`, exportação W3C DTCG e tokens `--sn-*`                            |
+| 🎨 [Temas e tokens](docs/guia/temas.md)                         | Os 10 temas, `createTheme`, exportação W3C DTCG e tokens `--sn-*`                           |
 | 💨 [Tailwind CSS v4](docs/guia/tailwind.md)                     | Cascade `@layer`, `@theme inline`, `@custom-variant` e `@utility`                           |
 | 🧱 [Telas prontas e CLI](docs/guia/cli-e-blocos.md)             | `create`, `add`, `theme`, `tokens`, `lint` e os 10 blocos                                   |
 | 🤖 [Sonido para IA](docs/guia/ia.md)                            | Servidor MCP (`sonido-mcp`), `llms.txt`, registry shadcn e `review_ui`                      |
 | 🌎 [Idiomas, RTL e Brasil](docs/guia/i18n.md)                   | `SonidoProvider` (pt/en/es), propriedades lógicas RTL, CPF, CNPJ e Pix                      |
-| 🧪 [Qualidade e acessibilidade](docs/guia/qualidade.md)         | Axe em 8 temas ([relatório](docs/a11y.md)), testes visuais e orçamento de bundle            |
+| 🧪 [Qualidade e acessibilidade](docs/guia/qualidade.md)         | Axe em 10 temas ([relatório](docs/a11y.md)), testes visuais e orçamento de bundle           |
 | ⚖️ [Comparativo com o top 10](docs/comparativo-concorrentes.md) | Sonido × MUI, AntD, Mantine, Chakra, Radix, React Aria, HeroUI, shadcn e Bootstrap — medido |
 | 🧭 [Comparativo com o shadcn/ui](docs/comparativo-shadcn.md)    | Teclado/foco medidos nos dois lados (50/51 × 46/51)                                         |
 

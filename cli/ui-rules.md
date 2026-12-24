@@ -47,7 +47,7 @@ Regras curtas para quem gera telas com o Sonido (pessoas e agentes). O `sonido l
 
 - Alvos de toque com pelo menos 24px (o Sonido usa 40px com mouse e 44px no toque).
 - `<button type="button">`, foco visível, nada interativo dentro de interativo, `alt` em imagens.
-- Contraste AA nos 8 temas: use as cores `--sn-color-*`, nunca hex no componente.
+- Contraste AA nos 10 temas: use as cores `--sn-color-*`, nunca hex no componente.
 
 ## 7. Movimento
 

@@ -16,7 +16,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "Telas inteiras feitas só com componentes do Sonido. Copie para o seu projeto com `npx @juninmd/sonido add <bloco>`: o código vira seu, para editar à vontade, e segue os 8 temas, o idioma e o RTL do `SonidoProvider`.",
+          "Telas inteiras feitas só com componentes do Sonido. Copie para o seu projeto com `npx @juninmd/sonido add <bloco>`: o código vira seu, para editar à vontade, e segue os 10 temas, o idioma e o RTL do `SonidoProvider`.",
       },
     },
   },

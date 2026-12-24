@@ -131,7 +131,7 @@ const RULES = [
         : hits.filter((m) => isColorContext(text, m.index, m[0]));
       return kept.map((m) => ({
         index: m.index,
-        message: `cor crua ${m[0]}: use var(--sn-color-*), que segue os 8 temas.`,
+        message: `cor crua ${m[0]}: use var(--sn-color-*), que segue os 10 temas.`,
       }));
     },
   },

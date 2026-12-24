@@ -21,6 +21,8 @@ export const SONIDO_THEMES: ThemeOption[] = [
   { id: "dracula", label: "Drácula", swatch: ["#21222c", "#44475a", "#bd93f9"] },
   { id: "glass", label: "Glass", swatch: ["#0b1019", "#2d3c57", "#409cff"] },
   { id: "aurora", label: "Aurora", swatch: ["#0b091c", "#38307a", "#ff9be4"] },
+  { id: "papel", label: "Papel", swatch: ["#f5f4ed", "#fbfaf6", "#b8502d"] },
+  { id: "papel-escuro", label: "Papel Escuro", swatch: ["#181816", "#22211e", "#d97757"] },
 ];
 
 export interface ThemeSwitcherProps extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "className"> {

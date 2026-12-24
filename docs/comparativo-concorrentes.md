@@ -30,7 +30,7 @@ Logo abaixo do top 10: Fluent UI (`@fluentui/react-components`, 736 mil/sem, 313
 | ------------------------------------ | :-----------------: | :-------------: | :-----------------: | :------------: | :------------: | :-------------------: | :------------: | :-----------: | :----------: | :---------------------: |
 | Componentes visuais prontos          |          ●          |        ●        |          ●          |       ●        |       ●        |           ○           |       ◐        |       ●       |      ●       |            ●            |
 | Primitivos acessíveis (foco/teclado) |          ●          |        ●        |          ◐          |       ●        |       ●        |           ●           |       ●        |       ●       |  ● (Radix)   |            ○            |
-| Temas / tokens                       |      ● 8 temas      |    ● objeto     |      ● tokens       |   ● CSS vars   |    ● tokens    |           ○           |  ○ (Spectrum)  |  ● Tailwind   |  ● CSS vars  |            ◐            |
+| Temas / tokens                       |     ● 10 temas      |    ● objeto     |      ● tokens       |   ● CSS vars   |    ● tokens    |           ○           |  ○ (Spectrum)  |  ● Tailwind   |  ● CSS vars  |            ◐            |
 | Dark mode pronto                     |          ●          |        ●        |          ●          |       ●        |       ●        |           ○           |       ◐        |       ●       |      ●       |            ●            |
 | i18n de textos internos              |     ◐ pt/en/es      |     ◐ packs     |        ● 50+        |       ○        |       ○        |           —           |     ● 40+      |       ○       |      ○       |            ○            |
 | RTL                                  |      ● lógicas      |        ●        |          ●          |       ●        |       ●        |        ◐ (dir)        |       ●        |       ●       |      ◐       |      ● (build RTL)      |
@@ -48,9 +48,9 @@ Logo abaixo do top 10: Fluent UI (`@fluentui/react-components`, 736 mil/sem, 313
 
 ## Onde o Sonido já é bom o bastante
 
-- **Zero dependências** (peer só React) e pacote inteiro de 125 kB gzip, menor que MUI (160), Mantine (200), AntD (451) e Chakra (323) — e com tree-shaking medido pelo próprio `npm run size`: importar só o Button custa 5,5 kB gzip de JS + 8,3 kB de CSS (base com os 8 temas). Nenhum concorrente publica esse orçamento em CI.
-- **8 temas completos** com tokens DTCG estritos (`tokens.dtcg.json`), saída para Tailwind v4 e CSS por componente; ninguém do top 10 entrega os três juntos.
-- **Acessibilidade verificada, não declarada**: relatório axe WCAG 2.2 AA nos 8 temas (`docs/a11y.md`), teclado medido contra Radix no comparativo anterior (50/51 comportamentos). Radix e React Aria são a referência mundial da área; o Sonido passou perto neles nos padrões medidos.
+- **Zero dependências** (peer só React) e pacote inteiro de 125 kB gzip, menor que MUI (160), Mantine (200), AntD (451) e Chakra (323) — e com tree-shaking medido pelo próprio `npm run size`: importar só o Button custa 5,5 kB gzip de JS + 8,3 kB de CSS (base com os 10 temas). Nenhum concorrente publica esse orçamento em CI.
+- **10 temas completos** com tokens DTCG estritos (`tokens.dtcg.json`), saída para Tailwind v4 e CSS por componente; ninguém do top 10 entrega os três juntos.
+- **Acessibilidade verificada, não declarada**: relatório axe WCAG 2.2 AA nos 10 temas (`docs/a11y.md`), teclado medido contra Radix no comparativo anterior (50/51 comportamentos). Radix e React Aria são a referência mundial da área; o Sonido passou perto neles nos padrões medidos.
 - **Blocos de tela + CLI** (`create`, `add`, `lint` de regras de UI): só o shadcn tem modelo equivalente, e o Sonido ainda publica o pacote com versionamento semântico por cima.
 - **Superfície para agentes de IA**: servidor MCP, `registry.json`, `llms.txt` e lint de UI embutidos. É a frente em que o Sonido está à frente do top 10 (o shadcn tem MCP de busca de componentes; os demais, não).
 - **Cobertura de componentes**: mais de 250 pastas (inclui gráficos, mídia, Pix/BCB e blocos), mais que os catálogos típicos de MUI/Mantine/AntD quando contados como pacotes inteiros; e 390 exports no barrel.

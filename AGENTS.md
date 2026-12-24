@@ -1,6 +1,6 @@
 # AGENTS.md
 
-**Sonido** (`@juninmd/sonido`): design system React em pt-BR, com 8 temas, tokens `--sn-*`, CSS próprio (prefixo `sn-`), CLI e servidor MCP. Sem dependências em runtime além do React 19.
+**Sonido** (`@juninmd/sonido`): design system React em pt-BR, com 10 temas, tokens `--sn-*`, CSS próprio (prefixo `sn-`), CLI e servidor MCP. Sem dependências em runtime além do React 19.
 
 Este arquivo é a fonte única das instruções para agentes (o `CLAUDE.md` só o importa). Leia-o inteiro, depois abra apenas o que a tarefa pedir.
 
@@ -25,7 +25,7 @@ Não leia inteiros: `public/llms-full.txt` (600 KB), `src/components/SonidoProvi
 | ------------------------ | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
 | Corrigir componente      | `src/components/<Nome>/` e um teste em `src/test/` que falhe antes da correção                   | `npx vitest run src/test/<arquivo>`                       |
 | Criar componente         | Skill `sonido-component`: pasta (`.tsx`, `.css`, `index.ts`), export em `src/index.ts`, história | `npm run check`, `npm run build && npm run size`          |
-| Mudar cor ou token       | `src/tokens/tokens.css` nos 8 temas, em `oklch()`, e os espelhos listados em "Armadilhas"        | Skill `sonido-a11y`                                       |
+| Mudar cor ou token       | `src/tokens/tokens.css` nos 10 temas, em `oklch()`, e os espelhos listados em "Armadilhas"       | Skill `sonido-a11y`                                       |
 | Texto interno            | `src/components/SonidoProvider/messages.ts`, em `ptBR`, `en` e `es`                              | `npx vitest run src/test/i18n.test.tsx`                   |
 | Exemplo da documentação  | Constante `code` em `src/stories/<Nome>.stories.tsx`                                             | `npx vitest run src/test/examples.test.tsx`               |
 | Tela pronta (bloco)      | `blocks/<Nome>.tsx`, `blocks/blocks.css` (`sn-blk-*`) e o manifesto `blocks/blocks.json`         | `npx vitest run src/test/blocks.test.tsx`                 |
@@ -91,8 +91,8 @@ Verificadas pelo `npm run check` (auditoria, lint ou testes):
 Dependem da sua revisão (algumas só geram aviso):
 
 - `className` e `...rest` repassados à raiz (o teste de contrato só cobre uma amostra).
-- Cor, raio, espaço, sombra e duração só de `--sn-*`. Token novo tem valor nos 8 temas: `dark` (padrão), `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass` e `aurora`.
-- Acessibilidade WCAG 2.2 AA: contraste nos 8 temas, foco visível, alvo de 44px no toque, nada interativo dentro de interativo.
+- Cor, raio, espaço, sombra e duração só de `--sn-*`. Token novo tem valor nos 10 temas: `dark` (padrão), `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass`, `aurora`, `papel` e `papel-escuro`.
+- Acessibilidade WCAG 2.2 AA: contraste nos 10 temas, foco visível, alvo de 44px no toque, nada interativo dentro de interativo.
 - Animação só com `--sn-dur-*` ou sob `prefers-reduced-motion: no-preference`.
 - Texto interno nunca fixo no componente. Propriedades lógicas (`inset-inline-*`, `padding-inline-*`) para RTL.
 - `tone` usa `accent`, `violet`, `aqua`, `gold`, `success`, `warning`, `danger`, `info` e `neutral`. Ao renomear prop ou valor, mantenha o antigo como alias obsoleto.

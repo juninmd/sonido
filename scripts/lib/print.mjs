@@ -20,7 +20,7 @@ export function cssOf(files) {
   return files.map((f) => readFileSync(join(ROOT, f), "utf8")).join("\n");
 }
 
-/** CSS padrão de qualquer captura: tokens dos 8 temas + base + motion, nesta ordem. */
+/** CSS padrão de qualquer captura: tokens dos 10 temas + base + motion, nesta ordem. */
 export function baseCss(extra = []) {
   return cssOf(["src/tokens/tokens.css", "src/base.css", "src/motion.css", ...extra]);
 }

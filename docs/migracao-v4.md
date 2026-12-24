@@ -7,7 +7,7 @@ O 4.0 troca a forma e a tipografia. As cores de ação continuam as mesmas do 3.
 | Antes (3.x)                                                                                        | Depois (4.0)                                                                     |
 | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | Botão, abas em pílula e SegmentedControl em pílula                                                 | Cantos de 10px (`--sn-radius-button`); pílula fica para chips, badges e avatares |
-| Raios 6 / 10 / 12 / 20 / 24 / 32px                                                                 | 4 / 8 / 10 / 14 / 18 / 24px, iguais nos 8 temas                                  |
+| Raios 6 / 10 / 12 / 20 / 24 / 32px                                                                 | 4 / 8 / 10 / 14 / 18 / 24px, iguais nos 10 temas                                 |
 | Assinatura (`--sn-sig-*`: Sparkline e ProgressRing `signature`, texto em degradê) em tons de cinza | Azul → lilás → rosa, só nesses detalhes; botões e accent não mudam               |
 | Títulos em Plus Jakarta Sans, peso 500                                                             | Bricolage Grotesque, peso 650 a 700, tracking `--sn-tracking-display`            |
 | `--sn-text-xl` e `--sn-text-display` menores                                                       | Escala de título maior: até 2.25rem e 4rem                                       |

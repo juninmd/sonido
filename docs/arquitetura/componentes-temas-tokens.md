@@ -24,7 +24,7 @@ Textos internos vêm de `useSonido().messages` (`SonidoProvider`, pt/en/es). Pre
 
 ## Temas e tokens
 
-Oito temas via `data-theme`: `dark` (padrão), `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass`, `aurora`.
+Dez temas via `data-theme`: `dark` (padrão), `light`, `hueco-mundo`, `canto`, `canto-claro`, `dracula`, `glass`, `aurora`, `papel`, `papel-escuro`.
 
 ```mermaid
 flowchart LR
@@ -34,10 +34,11 @@ flowchart LR
   R --> Dr[dracula]
   R --> G[glass]
   R --> Au[aurora]
+  R --> Pa[papel / papel-escuro]
   R --> X[createTheme accent: tema da marca]
 ```
 
-Grupos de tokens: `color`, `space`, `radius`, `shadow`, `text`, `font`, `dur`, `ease`, `gradient`, `sig`, `amb`, `glass`, mais densidade e `--sn-control-h` (40px mouse, 44px toque). Regras: token novo precisa dos 8 temas; durações zeram com movimento reduzido; cores fixas só na allowlist de `scripts/audit.mjs`.
+Grupos de tokens: `color`, `space`, `radius`, `shadow`, `text`, `font`, `dur`, `ease`, `gradient`, `sig`, `amb`, `glass`, mais densidade e `--sn-control-h` (40px mouse, 44px toque). Regras: token novo precisa dos 10 temas; durações zeram com movimento reduzido; cores fixas só na allowlist de `scripts/audit.mjs`.
 
 Saídas geradas de `tokens.css` por `scripts/build-tokens.mjs`: `dist/tokens.json` e `tokens.dtcg.json` (W3C DTCG, para Figma/Style Dictionary) e `dist/tailwind.css` (`@theme inline` apontando para `var(--sn-*)`). `src/tokens/index.ts` espelha os valores em JS.
 

@@ -43,7 +43,7 @@ describe("Tailwind CSS v4 bridge (dist/tailwind.css)", () => {
     expect(tw).toContain("--color-sn-btn-primary-bg:");
   });
 
-  it("declara @custom-variant para dark, claro, densidade, acessibilidade e todos os 8 temas", () => {
+  it("declara @custom-variant para dark, claro, densidade, acessibilidade e todos os 10 temas", () => {
     for (const variant of [
       "@custom-variant dark",
       "@custom-variant sn-light",
@@ -63,6 +63,8 @@ describe("Tailwind CSS v4 bridge (dist/tailwind.css)", () => {
       "@custom-variant sn-theme-canto-claro",
       "@custom-variant sn-theme-dracula",
       "@custom-variant sn-theme-hueco-mundo",
+      "@custom-variant sn-theme-papel",
+      "@custom-variant sn-theme-papel-escuro",
     ]) {
       expect(tw).toContain(variant);
     }

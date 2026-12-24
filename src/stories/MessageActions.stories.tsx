@@ -4,8 +4,8 @@ import { MessageActions } from "../index";
 
 const code = `function Demo() {
   const [list, setList] = useState([
-    "O Sonido tem 8 temas, i18n em pt, en e es, e roda axe nos oito temas.",
-    "Corrigindo: são 8 temas mesmo, e a auditoria roda no check.",
+    "O Sonido tem 10 temas, i18n em pt, en e es, e roda axe nos dez temas.",
+    "Corrigindo: são 10 temas mesmo, e a auditoria roda no check.",
   ]);
   const [version, setVersion] = useState(1);
   return (
@@ -18,7 +18,7 @@ const code = `function Demo() {
           version={version}
           onVersionChange={setVersion}
           onRegenerate={() => {
-            const next = [...list, "Nova tentativa: a paleta roda em 140 a 240ms nos oito temas."];
+            const next = [...list, "Nova tentativa: a paleta roda em 140 a 240ms nos dez temas."];
             setList(next);
             setVersion(next.length - 1);
           }}

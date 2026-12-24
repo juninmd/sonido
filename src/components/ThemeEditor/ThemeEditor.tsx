@@ -50,7 +50,7 @@ const KEYS: [ColorKey, keyof ReturnType<typeof useSonido>["messages"]][] = [
 ];
 
 /**
- * Editor de tema ao vivo: parte de um dos 8 temas, troca as cores, o raio e a fonte de títulos,
+ * Editor de tema ao vivo: parte de um dos 10 temas, troca as cores, o raio e a fonte de títulos,
  * confere o contraste AA de cada par e gera o CSS com os tokens `--sn-*`.
  */
 export function ThemeEditor({

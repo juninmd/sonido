@@ -24,7 +24,7 @@ const meta: Meta<typeof ThemeEditor> = {
     docs: {
       description: {
         component:
-          "Editor de tema ao vivo: parte de um dos 8 temas, troca as cores (ação, foco, progresso, destaque, fundo, superfície, texto), o raio e a fonte de títulos, mostra o contraste AA de cada par e gera o CSS com os tokens `--sn-*`. `onApply` recebe as variáveis para aplicar na página.",
+          "Editor de tema ao vivo: parte de um dos 10 temas, troca as cores (ação, foco, progresso, destaque, fundo, superfície, texto), o raio e a fonte de títulos, mostra o contraste AA de cada par e gera o CSS com os tokens `--sn-*`. `onApply` recebe as variáveis para aplicar na página.",
       },
     },
   },

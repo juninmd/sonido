@@ -18,7 +18,7 @@ const code = `function Demo() {
     {
       id: "tema",
       title: "Troque o tema",
-      description: "Oito temas com contraste conferido. O dark é o padrão.",
+      description: "Dez temas com contraste conferido. O dark é o padrão.",
       action: "Ver os temas",
     },
     {

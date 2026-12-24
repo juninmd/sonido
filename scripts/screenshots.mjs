@@ -191,11 +191,11 @@ for (const [mode, outName, shots] of [
     </style></head><body>
       <div class="hero">
         <h1 class="title">Sonido</h1>
-        <p class="sub">Design system React em pt-BR: vidro, gráficos, mídia e peças de assistente, em 8 temas e sem dependências.</p>
+        <p class="sub">Design system React em pt-BR: vidro, gráficos, mídia e peças de assistente, em 10 temas e sem dependências.</p>
         <div class="cmd">$ npx @juninmd/sonido create meu-app</div>
         <div class="chips">
           <span class="chip">240+ componentes</span>
-          <span class="chip">8 temas</span>
+          <span class="chip">10 temas</span>
           <span class="chip">WCAG 2.2 AA · 0 violações</span>
         </div>
       </div>
@@ -221,13 +221,15 @@ const THEMES = [
   { id: "dracula", cls: "sn-theme-dracula", label: "Drácula", hint: 'data-theme="dracula"' },
   { id: "glass", cls: "sn-theme-glass", label: "Glass", hint: 'data-theme="glass"' },
   { id: "aurora", cls: "sn-theme-aurora", label: "Aurora", hint: 'data-theme="aurora"' },
+  { id: "papel", cls: "sn-theme-papel", label: "Papel", hint: 'data-theme="papel"' },
+  { id: "papel-escuro", cls: "sn-theme-papel-escuro", label: "Papel Escuro", hint: 'data-theme="papel-escuro"' },
 ];
 
 await renderHtml(
   `<!doctype html><html><head><style>${sonidoCss}
     *{box-sizing:border-box}
     body{margin:0;width:1280px;height:720px;background:#090a10;color:#f3f4f8;font-family:Inter,system-ui,sans-serif;padding:26px 30px;display:grid;gap:18px;align-content:center}
-    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
     .tile{display:grid;gap:8px}
     .canvas{padding:14px;border-radius:14px;border:1px solid var(--sn-color-border-soft);background:var(--sn-color-bg);min-height:262px;display:grid;align-content:center}
     .meta{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;padding-inline:4px}

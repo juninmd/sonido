@@ -120,7 +120,7 @@ Monte o layout com `Container`, `Section`, `Stack` e `Grid` em vez de `div` com 
 | Import                         | O que é                                              |
 | ------------------------------ | ---------------------------------------------------- |
 | `@juninmd/sonido`              | Componentes, hooks e utilitários (ESM, tree-shaking) |
-| `@juninmd/sonido/styles.css`   | Todo o CSS, com os tokens dos 8 temas                |
+| `@juninmd/sonido/styles.css`   | Todo o CSS, com os tokens dos 10 temas               |
 | `@juninmd/sonido/tokens`       | Tokens em JS (`color`, `space`, `duration`...)       |
 | `@juninmd/sonido/tokens.css`   | Só as variáveis `--sn-*`                             |
 | `@juninmd/sonido/tokens.json`  | Tokens no formato W3C DTCG (Figma, Style Dictionary) |

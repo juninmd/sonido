@@ -4,9 +4,9 @@
 
 ## 1. Objetivo e escopo
 
-O Sonido (`@juninmd/sonido`) é uma biblioteca React de componentes e um design system: componentes, 8 temas, tokens, telas prontas (blocos), CLI e servidor MCP. É distribuído no npm e documentado em Storybook (GitHub Pages).
+O Sonido (`@juninmd/sonido`) é uma biblioteca React de componentes e um design system: componentes, 10 temas, tokens, telas prontas (blocos), CLI e servidor MCP. É distribuído no npm e documentado em Storybook (GitHub Pages).
 
-Metas: acessibilidade WCAG 2.2 AA verificada nos 8 temas; funcionar sem Tailwind e com Tailwind v4; ser fácil para agentes de IA usarem sem inventar API; pacote pequeno (orçamento de gzip em `npm run size`).
+Metas: acessibilidade WCAG 2.2 AA verificada nos 10 temas; funcionar sem Tailwind e com Tailwind v4; ser fácil para agentes de IA usarem sem inventar API; pacote pequeno (orçamento de gzip em `npm run size`).
 Fora de escopo: CSS-in-JS, dependência de Tailwind, estado global de app.
 
 ## 2. Visão geral

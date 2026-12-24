@@ -46,7 +46,7 @@ const BUDGET = {
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
-  // 42 kB: +camadas @layer, escala --sn-z-*, identidade distinta nos 8 temas e tokens completos de botões.
+  // 42 kB: +camadas @layer, escala --sn-z-*, identidade distinta nos temas e tokens completos de botões.
   // 44 kB: +CSS dos 6 componentes do games-gallery (~1,2 kB).
   // 46 kB: +CSS de VideoControls, AppHeader, Stepper, Hero e PosterCard (~0,6 kB).
   // 48 kB: +CSS dos 19 componentes shadcn novos (~1,3 kB gzip).
@@ -62,9 +62,11 @@ const BUDGET = {
   // 67 kB: +CSS dos mesmos cinco componentes (~0,9 kB).
   // 68 kB: +CSS dos mesmos cinco componentes (~0,8 kB).
   // 69 kB: vidro líquido (aro especular, pílula deslizante) e portalTransition (~0,4 kB).
-  "dist/sonido.css": 69 * KB,
-  // 6,5 kB: idem, os 8 temas em oklch (+0,2 kB).
-  "dist/tokens.css": 6.5 * KB,
+  // 71 kB: +temas papel e papel-escuro (dois blocos completos de tokens em oklch, ~1,2 kB).
+  "dist/sonido.css": 71 * KB,
+  // 6,5 kB: idem, os temas em oklch (+0,2 kB).
+  // 7,5 kB: +temas papel e papel-escuro (~0,5 kB).
+  "dist/tokens.css": 7.5 * KB,
   // 4,7 kB: +3 textos (resizePanels, rangeStart, rangeEnd) em 3 idiomas.
   // 4,5 kB: o Button leva as mensagens pt-BR do SonidoProvider; a rodada vidro somou 13 textos (~0,1 kB).
   // 4,6 kB: +7 textos dos componentes do games-gallery nas mensagens (~0,1 kB).
@@ -73,10 +75,11 @@ const BUDGET = {
   // 6,6 kB: +textos desses componentes nas mensagens pt-BR que o Button carrega (~0,2 kB).
   // 7,1 kB: +textos desses componentes nas mensagens pt-BR que o Button carrega (~0,3 kB).
   "só o Button (JS no app)": 7.1 * KB,
-  // CSS por componente: base (tokens dos 8 temas + base + motion em @layer) + Button.
-  // 8,2 kB: tokens dos 8 temas em oklch (+0,7 kB sobre 7,3).
+  // CSS por componente: base (tokens dos 10 temas + base + motion em @layer) + Button.
+  // 8,2 kB: tokens dos 10 temas em oklch (+0,7 kB sobre 7,3).
   // 8,6 kB: +folha de impressão e scroll-padding/touch-action na base (PRs da série de pesquisas).
-  "só o Button (CSS no app)": 8.6 * KB,
+  // 9,5 kB: +temas papel e papel-escuro (~0,7 kB).
+  "só o Button (CSS no app)": 9.5 * KB,
 };
 
 const gz = (buf) => gzipSync(buf, { level: 9 }).length;
