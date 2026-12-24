@@ -82,6 +82,7 @@ export * from "./components/EmojiBurst";
 export * from "./components/EmojiPicker";
 export * from "./components/EmptyState";
 export * from "./components/ErrorBoundary";
+export * from "./components/ErrorSummary";
 export * from "./components/EventCalendar";
 export * from "./components/ExpandGallery";
 export * from "./components/FacetList";
