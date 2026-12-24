@@ -70,6 +70,7 @@ export * from "./components/DateRangePicker";
 export * from "./components/DecisionInbox";
 export * from "./components/DeviceFrame";
 export * from "./components/Dialog";
+export * from "./components/DiffViewer";
 export * from "./components/Dock";
 export * from "./components/DonutChart";
 export * from "./components/Drawer";

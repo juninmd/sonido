@@ -43,8 +43,8 @@ const BUDGET = {
   // 184,5 kB: toast dentro do Dialog, negativos nas barras, agenda por hora e DatePicker com limpar (~0,7 kB).
   // 186 kB: textos que estavam fixos em português agora em pt, en e es, incluindo os 30 emojis, e setas em RTL (~1,2 kB).
   // 188 kB: +ArtifactCard e ArtifactViewer e os textos deles em pt/en/es (~1,7 kB).
-  // 192 kB: +RelativeTime e formatRelative; a base já estava em 189,4 kB após os últimos componentes.
-  "dist/index.js": 192 * KB,
+  // 192,5 kB: +RelativeTime/formatRelative e +DiffViewer com parser de diff e textos em pt/en/es.
+  "dist/index.js": 192.5 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
@@ -65,7 +65,7 @@ const BUDGET = {
   // 68 kB: +CSS dos mesmos cinco componentes (~0,8 kB).
   // 69 kB: vidro líquido (aro especular, pílula deslizante) e portalTransition (~0,4 kB).
   // 71 kB: +temas papel e papel-escuro (dois blocos completos de tokens em oklch, ~1,2 kB).
-  // 72 kB: +CSS do RelativeTime e margem sobre a base, que já estava em 71,0 kB.
+  // 72 kB: +CSS do RelativeTime e do DiffViewer sobre a base de 71,0 kB.
   "dist/sonido.css": 72 * KB,
   // 6,5 kB: idem, os temas em oklch (+0,2 kB).
   // 7,5 kB: +temas papel e papel-escuro (~0,5 kB).
@@ -77,7 +77,8 @@ const BUDGET = {
   // 6,3 kB: +~28 textos dos 15 componentes da segunda rodada.
   // 6,6 kB: +textos desses componentes nas mensagens pt-BR que o Button carrega (~0,2 kB).
   // 7,1 kB: +textos desses componentes nas mensagens pt-BR que o Button carrega (~0,3 kB).
-  "só o Button (JS no app)": 7.1 * KB,
+  // 7,2 kB: +textos do DiffViewer nas mensagens pt-BR que o Button carrega (~0,1 kB).
+  "só o Button (JS no app)": 7.2 * KB,
   // CSS por componente: base (tokens dos 10 temas + base + motion em @layer) + Button.
   // 8,2 kB: tokens dos 10 temas em oklch (+0,7 kB sobre 7,3).
   // 8,6 kB: +folha de impressão e scroll-padding/touch-action na base (PRs da série de pesquisas).
