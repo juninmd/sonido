@@ -2,6 +2,38 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [4.0.0](https://github.com/juninmd/sonido/compare/v3.22.3...v4.0.0) (2026-12-24)
+
+* feat!: Sonido 4, cantos firmes, títulos novos e assinatura lilás ([#228](https://github.com/juninmd/sonido/issues/228)) ([eef8173](https://github.com/juninmd/sonido/commit/eef817307f8a8c04b2605f90b37da203ee7fc928))
+
+### Bug Fixes
+
+* **ci:** run the publish workflow on every main push ([#247](https://github.com/juninmd/sonido/issues/247)) ([ac59fc1](https://github.com/juninmd/sonido/commit/ac59fc1a4d49c0e48b3641026aa22f5d171fee33))
+* **format:** formatCount rounds before picking the unit and handles negative, NaN and Infinity ([#237](https://github.com/juninmd/sonido/issues/237)) ([588ed2c](https://github.com/juninmd/sonido/commit/588ed2c181e28c2ea82749d196b4fbf01ede8e87))
+* segunda passada do QA, toast no Dialog, barras negativas e DatePicker com limpar ([#226](https://github.com/juninmd/sonido/issues/226)) ([de2cf2b](https://github.com/juninmd/sonido/commit/de2cf2bf295bebc02f43973402eb012f2c44c795))
+* **site:** catálogo sem cartões sobrepostos, filtro com 44px e botão dos temas estilizado ([#227](https://github.com/juninmd/sonido/issues/227)) ([22bd296](https://github.com/juninmd/sonido/commit/22bd296acb958ebdb85771462a15e2a895bb0b26))
+* **tabs:** follow reading order with arrow keys in RTL for Tabs items and SubTabs ([#236](https://github.com/juninmd/sonido/issues/236)) ([1098d66](https://github.com/juninmd/sonido/commit/1098d66041b332dd321f717e60fa23bb8d5d60dd))
+* **tag-input:** keep refused items in the field when a pasted list is partly invalid ([#235](https://github.com/juninmd/sonido/issues/235)) ([c78925b](https://github.com/juninmd/sonido/commit/c78925bcb0ce5d81edfb8386b19b06b7c1f0d94d))
+
+### Features
+
+* **artifacts:** add ArtifactCard and ArtifactViewer components ([#239](https://github.com/juninmd/sonido/issues/239)) ([d30f0c4](https://github.com/juninmd/sonido/commit/d30f0c4274cfd311d56db75f387f260842ad6e08))
+* **diff-viewer:** add DiffViewer for unified diffs ([#243](https://github.com/juninmd/sonido/issues/243)) ([ca96dc2](https://github.com/juninmd/sonido/commit/ca96dc222dc9b066c2e26e727df919b393420d43))
+* **error-summary:** add accessible form error summary ([#245](https://github.com/juninmd/sonido/issues/245)) ([9f02e7e](https://github.com/juninmd/sonido/commit/9f02e7ea496f7999b29ff890abe7995d29f8c63d))
+* **inline-edit:** add inline editing with async save and validation ([#246](https://github.com/juninmd/sonido/issues/246)) ([c19f264](https://github.com/juninmd/sonido/commit/c19f2641d77694f10a52065030c5b048f4e0480b))
+* **relative-time:** add live relative time component ([#244](https://github.com/juninmd/sonido/issues/244)) ([08df811](https://github.com/juninmd/sonido/commit/08df811580fc1f53056620e12948667e69c77660))
+* **shortcut:** add platform-aware shortcut keys and useHotkey ([#242](https://github.com/juninmd/sonido/issues/242)) ([6e0f329](https://github.com/juninmd/sonido/commit/6e0f329ccb8dfdeb2395fd2209936ab7bf9c69eb))
+* **site:** home editorial, catálogo em lista e superfícies sem sombra ([#229](https://github.com/juninmd/sonido/issues/229)) ([0daf57a](https://github.com/juninmd/sonido/commit/0daf57a7e50e1d960c0aed906b64b900b42127fa)), references [#227](https://github.com/juninmd/sonido/issues/227)
+* **themes:** add editorial typography tokens to papel themes ([#240](https://github.com/juninmd/sonido/issues/240)) ([8c9838a](https://github.com/juninmd/sonido/commit/8c9838aba69fc9ff50236d39f05cb89fc0a2c4c9))
+* **themes:** add papel and papel-escuro editorial themes ([#238](https://github.com/juninmd/sonido/issues/238)) ([8f8eb20](https://github.com/juninmd/sonido/commit/8f8eb20f4c53e5783d9ca65e1313d9a39e75cce8))
+
+### BREAKING CHANGES
+
+* saem --sn-color-btn-shine e --sn-shadow-glow; raios, fonte e pesos de título mudam; Button, Tabs pill e SegmentedControl deixam a pílula. Guia em docs/migracao-v4.md.
+* **site:** saem --sn-color-btn-shine e --sn-shadow-glow.
+  Mudam os valores de --sn-color-accent (escuro), --sn-radius-*, --sn-font-display
+  e --sn-weight-display/hero. Button, Tabs pill e SegmentedControl deixam a pílula.
+
 ## [3.22.3](https://github.com/juninmd/sonido/compare/v3.22.2...v3.22.3) (2026-12-22)
 
 ### Bug Fixes
