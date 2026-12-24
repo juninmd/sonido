@@ -19,6 +19,28 @@ export function cssFiles(dir) {
   return out;
 }
 
+const PLAIN_COLOR = /^(?:#[0-9a-f]{3,8}\b|(?:rgb|hsl|hwb|lab|lch|oklab|oklch|color|color-mix)a?\(|var\(--sn-color-)/i;
+
+/** Corta em cada separador que está fora de parênteses. */
+function splitTop(value, separator) {
+  const parts = [""];
+  let depth = 0;
+  for (const char of value) {
+    if (char === "(") depth++;
+    if (char === ")") depth--;
+    if (depth === 0 && separator.test(char)) parts.push("");
+    else parts[parts.length - 1] += char;
+  }
+  return parts.map((part) => part.trim()).filter(Boolean);
+}
+
+/** Cor pura só é aceita na última camada de `background`; antes dela, o navegador descarta a declaração inteira. */
+function hasColorBeforeLastLayer(value) {
+  return splitTop(value, /,/)
+    .slice(0, -1)
+    .some((layer) => splitTop(layer, /\s/).some((part) => PLAIN_COLOR.test(part)));
+}
+
 export function lintCssSource(src, file) {
   const findings = [];
   const lines = src.split("\n");
@@ -53,6 +75,15 @@ export function lintCssSource(src, file) {
     if (hoverDepth >= 0 && depth <= hoverDepth) hoverDepth = -1;
     if (keyframes >= 0 && depth <= keyframes) keyframes = -1;
   });
+  const noComments = src.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, " "));
+  for (const match of noComments.matchAll(/(?<![-\w])background:([^;{}]+)/g)) {
+    if (hasColorBeforeLastLayer(match[1]))
+      add(
+        "background-layer",
+        noComments.slice(0, match.index).split("\n").length - 1,
+        "cor pura fora da última camada invalida o background inteiro; use linear-gradient(cor, cor)",
+      );
+  }
   if (NEEDS_OVERSCROLL.test(file) && /overflow(?:-y)?:\s*(?:auto|scroll)/.test(src) && !/overscroll-behavior/.test(src))
     findings.push({ rule: "overscroll", file, line: 1, message: "falta overscroll-behavior: contain" });
   return findings;

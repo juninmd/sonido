@@ -43,4 +43,26 @@ describe("anti-patterns de CSS", () => {
     const f = lintCssSource(".x { overflow-y: auto; }", "src/components/Drawer/Drawer.css");
     expect(f.map((x: { rule: string }) => x.rule)).toEqual(["overscroll"]);
   });
+
+  it("recusa cor pura antes da última camada do background", () => {
+    const bad = `.track {
+  background:
+    var(--sn-color-accent) 0 0 / 40% 100% no-repeat,
+    var(--sn-color-surface-hover);
+}`;
+    const found = lintCssSource(bad, "x.css").map((f: { rule: string; line: number }) => [f.rule, f.line]);
+    expect(found).toEqual([["background-layer", 2]]);
+    expect(lintCssSource(".a { background: oklch(50% 0.1 20) 0 0 no-repeat, red; }", "x.css")).toHaveLength(1);
+  });
+
+  it("aceita gradiente nas primeiras camadas e cor na última", () => {
+    const ok = `.track {
+  background:
+    linear-gradient(var(--sn-color-accent), var(--sn-color-accent)) 0 0 / 40% 100% no-repeat,
+    var(--sn-color-surface-hover);
+}
+.glass { background: var(--sn-glass-fill), var(--sn-glass); }
+.plain { background: color-mix(in oklab, var(--sn-color-accent) 12%, transparent); }`;
+    expect(lintCssSource(ok, "x.css")).toEqual([]);
+  });
 });

@@ -24,8 +24,9 @@
 .sn-slider__input::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: var(--sn-radius-pill);
+  /* Cor pura só vale na última camada: o preenchimento precisa ser imagem, senão o trilho inteiro some. */
   background:
-    var(--sn-color-btn-primary-bg) 0 0 / var(--sn-pct) 100% no-repeat,
+    linear-gradient(var(--sn-color-btn-primary-bg), var(--sn-color-btn-primary-bg)) 0 0 / var(--sn-pct) 100% no-repeat,
     var(--sn-color-surface-hover);
 }
 [dir="rtl"] .sn-slider__input:not(.sn-slider__input--range)::-webkit-slider-runnable-track {
