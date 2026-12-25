@@ -281,6 +281,34 @@ await renderHtml(
   "themes.png",
 );
 
+// novos.png: componentes da versão 4, no tema Grafite
+const NEWEST = [
+  ["DiffViewer", 620, 420],
+  ["InlineEdit", 480, 200],
+  ["ErrorSummary", 480, 380],
+  ["ArtifactCard", 480, 260],
+  ["Shortcut", 480, 260],
+  ["RelativeTime", 480, 200],
+];
+const newest = [];
+for (const [name, width, height] of NEWEST)
+  newest.push([name, await captureStory(storyId(name), { theme: "dark", width, height, rootOnly: true })]);
+await renderHtml(
+  `<!doctype html><html><head><style>
+    *{box-sizing:border-box}
+    body{margin:0;width:1280px;height:720px;background:#0c0d14;color:#f3f4f8;font-family:Inter,system-ui,sans-serif;padding:24px 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:16px}
+    .item{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:12px;border-radius:14px;background:#131520;border:1px solid rgba(255,255,255,0.09)}
+    .frame{border-radius:10px;overflow:hidden;background:#0e0f13;padding:10px;display:grid;place-items:center}
+    .frame img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+    .cap{font:600 13px/1 ui-monospace,SFMono-Regular,monospace;color:#cbd5e1}
+  </style></head><body>
+    ${newest.map(([name, src]) => `<div class="item"><div class="frame"><img src="${src}" /></div><div class="cap">&lt;${name} /&gt;</div></div>`).join("")}
+  </body></html>`,
+  1280,
+  720,
+  "novos.png",
+);
+
 // 4. gallery.png: 6 capturas reais sem corte
 await renderHtml(
   `<!doctype html><html><head><style>

@@ -2,9 +2,9 @@
 
 [← Documentação](README.md)
 
-Seleção de 136 componentes em 13 grupos, com links para a [documentação ao vivo](https://juninmd.github.io/sonido/). Cada nome leva à página do componente, com editor ao vivo, props e o botão **Copiar código**.
+Seleção de 143 componentes em 13 grupos, com links para a [documentação ao vivo](https://juninmd.github.io/sonido/). Cada nome leva à página do componente, com editor ao vivo, props e o botão **Copiar código**.
 
-O catálogo completo e sempre atualizado (363 componentes em 14 grupos, incluindo IA) sai do `registry.json`, gerado dos tipos e dos exemplos da documentação: é o mesmo que o [servidor MCP](guia/ia.md) entrega aos agentes.
+O catálogo completo e sempre atualizado (370 componentes em 14 grupos, incluindo IA) sai do `registry.json`, gerado dos tipos e dos exemplos da documentação: é o mesmo que o [servidor MCP](guia/ia.md) entrega aos agentes.
 
 ```bash
 npx @juninmd/sonido list   # a lista também está na CLI
@@ -60,6 +60,8 @@ npx @juninmd/sonido list   # a lista também está na CLI
 | [ToggleCard](https://juninmd.github.io/sonido/?path=/docs/formul%C3%A1rios-togglecard--docs)             | Cartão que liga/desliga um recurso inteiro (FeatureCard do mika): `aria-pressed`, ícone tinge e o check desenha.                                                      |
 | [WeekStrip](https://juninmd.github.io/sonido/?path=/docs/formul%C3%A1rios-weekstrip--docs)               | Faixa de dias para escolher um: dia da semana, número, selo de contagem e marca de hoje, com foco itinerante.                                                         |
 | [WheelPicker](https://juninmd.github.io/sonido/?path=/docs/formul%C3%A1rios-wheelpicker--docs)           | Roda de seleção com scroll-snap nativo (horário, quantidade, data curta). Uma ou mais colunas.                                                                        |
+| [ErrorSummary](https://juninmd.github.io/sonido/?path=/docs/formul%C3%A1rios-errorsummary--docs)         | Resumo de erros no topo do formulário: recebe o foco ao aparecer e cada link leva ao campo.                                                                           |
+| [InlineEdit](https://juninmd.github.io/sonido/?path=/docs/formul%C3%A1rios-inlineedit--docs)             | Edição no lugar: o valor vira campo ao clicar no lápis; Enter salva, Esc volta e a falha mantém a edição aberta.                                                      |
 
 ## Exibição
 
@@ -72,6 +74,9 @@ npx @juninmd/sonido list   # a lista também está na CLI
 | [Kbd](https://juninmd.github.io/sonido/?path=/docs/exibi%C3%A7%C3%A3o-kbd--docs)                     | Tecla de atalho. Ex.: `<Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>`.                                                                                                                                     |
 | [SonidoIcon](https://juninmd.github.io/sonido/?path=/docs/exibi%C3%A7%C3%A3o-sonidoicon--docs)       | 46 ícones de traço que herdam `currentColor`. Decorativos por padrão; `label` os torna imagem nomeada.                                                                                      |
 | [Tooltip](https://juninmd.github.io/sonido/?path=/docs/exibi%C3%A7%C3%A3o-tooltip--docs)             | Dica no hover e no foco, ligada por `aria-describedby`. Só CSS, sem portal.                                                                                                                 |
+| [DiffViewer](https://juninmd.github.io/sonido/?path=/docs/exibi%C3%A7%C3%A3o-diffviewer--docs)       | Diff unificado de um ou vários arquivos, com contagem de linhas e numeração antiga e nova.                                                                                                  |
+| [RelativeTime](https://juninmd.github.io/sonido/?path=/docs/exibi%C3%A7%C3%A3o-relativetime--docs)   | Data relativa que se atualiza sozinha ("há 3 minutos"), com a data completa na dica.                                                                                                        |
+| [Shortcut](https://juninmd.github.io/sonido/?path=/docs/exibi%C3%A7%C3%A3o-shortcut--docs)           | Atalho em teclas, com `mod` virando ⌘ ou Ctrl. O `useHotkey` escuta o mesmo formato.                                                                                                        |
 
 ## Feedback
 
@@ -212,6 +217,8 @@ npx @juninmd/sonido list   # a lista também está na CLI
 | [RadialMenu](https://juninmd.github.io/sonido/?path=/docs/assistente-radialmenu--docs)         | Menu radial do mika (NeuralWheel): nós de vidro num círculo, ligados ao centro por linhas finas, entrada em mola girando. Setas giram o foco, Enter escolhe, Esc fecha. |
 | [SpeechBubble](https://juninmd.github.io/sonido/?path=/docs/assistente-speechbubble--docs)     | Balão de fala do mika: vidro, ponta, filete em gradiente e revelação suave do texto em streaming.                                                                       |
 | [ThinkingBubble](https://juninmd.github.io/sonido/?path=/docs/assistente-thinkingbubble--docs) | Bolha de "pensando" do mika: vidro com mancha em gradiente, pontos que respiram, ferramenta e passos.                                                                   |
+| [ArtifactCard](https://juninmd.github.io/sonido/?path=/docs/ia-artifactcard--docs)             | Cartão de um artefato na conversa: título, tipo, versão e estado ativo.                                                                                                 |
+| [ArtifactViewer](https://juninmd.github.io/sonido/?path=/docs/ia-artifactviewer--docs)         | Moldura para ver um artefato: versões, prévia e código, copiar, baixar e tela cheia.                                                                                    |
 
 ## Movimento
 
