@@ -17,10 +17,10 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><b><font size="5">363</font></b><br /><sub>componentes no registry</sub></td>
-<td align="center" width="25%"><b><font size="5">8</font></b><br /><sub>temas completos</sub></td>
+<td align="center" width="25%"><b><font size="5">370</font></b><br /><sub>componentes no registry</sub></td>
+<td align="center" width="25%"><b><font size="5">10</font></b><br /><sub>temas completos</sub></td>
 <td align="center" width="25%"><b><font size="5">0</font></b><br /><sub>dependências de runtime</sub></td>
-<td align="center" width="25%"><b><font size="5">6,9 kB</font></b><br /><sub>gzip só o Button (JS)</sub></td>
+<td align="center" width="25%"><b><font size="5">7,3 kB</font></b><br /><sub>gzip só o Button (JS)</sub></td>
 </tr>
 </table>
 
@@ -32,7 +32,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![MIT](https://img.shields.io/badge/license-MIT-f5b73d?style=flat-square)](LICENSE)
 
-<sub><b>Português</b> · <a href="README.en.md">English</a> · React 19 · pt-BR / en / es · RTL · 1522 testes em CI</sub>
+<sub><b>Português</b> · <a href="README.en.md">English</a> · React 19 · pt-BR / en / es · RTL · 1729 testes em CI</sub>
 
 </div>
 
@@ -57,7 +57,7 @@
 <tr><td width="50%">
 
 ♿ **WCAG 2.2 AA verificado por construção**
-Axe nos 10 temas com **0 violações** ([relatório](docs/a11y.md)), alvos de 40–44px, foco visível, `forced-colors`, movimento reduzido, RTL por propriedades lógicas e 1522 testes incluindo teclado nos padrões APG.
+Axe nos 10 temas com **0 violações** ([relatório](docs/a11y.md)), alvos de 40–44px, foco visível, `forced-colors`, movimento reduzido, RTL por propriedades lógicas e 1729 testes incluindo teclado nos padrões APG.
 
 </td><td width="50%">
 
@@ -86,11 +86,17 @@ Textos internos pt/en/es via `SonidoProvider`, formatação `Intl` no locale do 
   <img src=".github/assets/novidades.png" alt="Nove componentes do Sonido no tema glass: vidro líquido, candlestick, Sankey, Kanban, funil, plano de tarefas, Gantt, pedido de permissão e histórico de disponibilidade" width="920" />
 </p>
 
+**Novos na versão 4.** `DiffViewer`, `InlineEdit`, `ErrorSummary`, `ArtifactCard`, `Shortcut` com `useHotkey` e `RelativeTime`.
+
+<p align="center">
+  <img src=".github/assets/novos.png" alt="Seis componentes novos do Sonido no tema Grafite: diff de código, edição no lugar, resumo de erros de formulário, cartões de artefato, atalhos de teclado e datas relativas" width="920" />
+</p>
+
 **Vidro, dados e assistente.** `LiquidGlass`, gráficos financeiros e de fluxo, Kanban e peças de chat com IA, no tema `glass`. O vidro fica opaco quando o sistema pede menos transparência.
 
 <table>
 <tr>
-<td width="50%"><img src=".github/assets/themes.png" alt="Os 10 temas do Sonido lado a lado mostrando cartões, badges e botões em pílula com a cor de ação de cada tema" /><br/><b>10 temas com identidade própria</b> &ndash; superfícies neutras, botões em pílula e cor de ação próprios em <code>data-theme</code>; os raios são comuns aos 10.</td>
+<td width="50%"><img src=".github/assets/themes.png" alt="Os 10 temas do Sonido lado a lado mostrando cartões, badges e botões com a cor de ação de cada tema" /><br/><b>10 temas com identidade própria</b> &ndash; superfícies neutras, botões de canto firme e cor de ação próprios em <code>data-theme</code>; os raios são comuns aos 10.</td>
 <td width="50%"><img src=".github/assets/gallery.png" alt="Componentes reais do Sonido: RouteMap com pistas WCAG 1.4.1, Sunburst, PixCard, TimerCard, Treemap e Badge" /><br/><b>Catálogo completo</b> &ndash; gráficos SVG, widgets brasileiros (Pix BR Code) e exibições interativas.</td>
 </tr>
 <tr>
@@ -199,7 +205,7 @@ npx @juninmd/sonido lint src blocks
 claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp
 ```
 
-O `registry.json` (363 componentes, 99 utilitários, 10 blocos, 10 temas, tokens) é a fonte única da CLI, do MCP e do `llms.txt` — gerado dos tipos TypeScript e das histórias reais. Detalhes em [Sonido para IA](docs/guia/ia.md).
+O `registry.json` (370 componentes, 105 utilitários, 10 blocos, 10 temas, tokens) é a fonte única da CLI, do MCP e do `llms.txt` — gerado dos tipos TypeScript e das histórias reais. Detalhes em [Sonido para IA](docs/guia/ia.md).
 
 ---
 

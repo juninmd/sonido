@@ -116,6 +116,7 @@ Vai mexer em tela, história ou bloco? Leia [cli/ui-rules.md](cli/ui-rules.md) (
 | Layout de 320 a 1280px          | `npm run build:docs && npm run test:layout`                              |
 | Regressão visual                | `npm run build:docs && npm run test:visual`                              |
 | Relatório de acessibilidade     | `npm run build:docs && npm run a11y:report`                              |
+| Imagens do README               | `npm run build && npm run build:docs && npm run screenshots`             |
 | App gerado, ponta a ponta       | `npm run test:app`                                                       |
 | CLI e MCP locais                | `npm run build`, depois `node cli/sonido.mjs <comando>` ou `npm run mcp` |
 
@@ -126,7 +127,7 @@ Skills em `.claude/skills/`: `sonido-component` (criar), `sonido-audit` (antes d
 - Commits Conventional, conferidos no hook e no CI: `fix` gera patch, `feat` minor, `feat!` ou `BREAKING CHANGE:` major. Não edite a versão nem o `CHANGELOG.md`.
 - **O CI do PR roda só commitlint e `npm run check`**, e nem inicia se o PR só tocar em `.md` ou `docs/`. Build, tamanho, visual e app gerado rodam às segundas ou sob demanda: `gh workflow run ci.yml --ref <branch>`. Rode localmente o que a sua mudança afeta.
 - Mudança visual: anexe antes e depois no PR. As imagens de `visual/__screenshots__` só valem geradas no CI: `gh workflow run visual-update.yml --ref <branch>`. O workflow faz push na branch, então não empurre nada enquanto ele roda.
-- Release (`publish.yml`, semantic-release com OIDC) é manual. A documentação (`docs.yml`) é publicada às segundas ou sob demanda.
+- **Cada push na `main` publica no npm** (`publish.yml`, semantic-release com OIDC), quando há `fix`, `feat` ou mudança que quebra. `docs`, `chore` e `ci` não publicam. A documentação (`docs.yml`) é publicada às segundas ou sob demanda.
 - Nunca faça commit de segredos (`.env`, tokens).
 
 ## Armadilhas

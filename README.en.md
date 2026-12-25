@@ -17,10 +17,10 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><b><font size="5">363</font></b><br /><sub>registry components</sub></td>
-<td align="center" width="25%"><b><font size="5">8</font></b><br /><sub>complete themes</sub></td>
+<td align="center" width="25%"><b><font size="5">370</font></b><br /><sub>registry components</sub></td>
+<td align="center" width="25%"><b><font size="5">10</font></b><br /><sub>complete themes</sub></td>
 <td align="center" width="25%"><b><font size="5">0</font></b><br /><sub>runtime dependencies</sub></td>
-<td align="center" width="25%"><b><font size="5">6.9 kB</font></b><br /><sub>gzip, Button alone (JS)</sub></td>
+<td align="center" width="25%"><b><font size="5">7.3 kB</font></b><br /><sub>gzip, Button alone (JS)</sub></td>
 </tr>
 </table>
 
@@ -32,7 +32,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![MIT](https://img.shields.io/badge/license-MIT-f5b73d?style=flat-square)](LICENSE)
 
-<sub><a href="README.md">Português</a> · <b>English</b> · React 19 · pt-BR / en / es · RTL · 1522 tests in CI</sub>
+<sub><a href="README.md">Português</a> · <b>English</b> · React 19 · pt-BR / en / es · RTL · 1729 tests in CI</sub>
 
 </div>
 
@@ -57,7 +57,7 @@
 <tr><td width="50%">
 
 ♿ **WCAG 2.2 AA verified by construction**
-Axe across all 10 themes with **zero violations** ([report](docs/a11y.md)), 40–44px targets, visible focus, `forced-colors`, reduced motion, RTL via logical properties, and 1522 tests including APG-pattern keyboard behavior.
+Axe across all 10 themes with **zero violations** ([report](docs/a11y.md)), 40–44px targets, visible focus, `forced-colors`, reduced motion, RTL via logical properties, and 1729 tests including APG-pattern keyboard behavior.
 
 </td><td width="50%">
 
@@ -86,11 +86,17 @@ Built-in pt/en/es UI strings via `SonidoProvider`, `Intl` formatting in the prov
   <img src=".github/assets/novidades.png" alt="Nine Sonido components in the glass theme: liquid glass, candlestick, Sankey, Kanban, funnel, task plan, Gantt, approval card and uptime history" width="920" />
 </p>
 
+**New in version 4.** `DiffViewer`, `InlineEdit`, `ErrorSummary`, `ArtifactCard`, `Shortcut` with `useHotkey`, and `RelativeTime`.
+
+<p align="center">
+  <img src=".github/assets/novos.png" alt="Six new Sonido components in the Grafite theme: code diff, inline editing, form error summary, artifact cards, keyboard shortcuts and relative dates" width="920" />
+</p>
+
 **Glass, data and assistant.** `LiquidGlass`, financial and flow charts, Kanban and AI chat parts, in the `glass` theme. Glass turns opaque when the system asks for less transparency.
 
 <table>
 <tr>
-<td width="50%"><img src=".github/assets/themes.png" alt="All 10 Sonido themes side by side showing cards, badges, and pill buttons in each theme's action color" /><br/><b>10 theme identities</b> &ndash; neutral surfaces, pill buttons, and an action color per <code>data-theme</code>; radii are shared by all 10.</td>
+<td width="50%"><img src=".github/assets/themes.png" alt="All 10 Sonido themes side by side showing cards, badges, and buttons in each theme's action color" /><br/><b>10 theme identities</b> &ndash; neutral surfaces, firm-cornered buttons, and an action color per <code>data-theme</code>; radii are shared by all 10.</td>
 <td width="50%"><img src=".github/assets/gallery.png" alt="Real Sonido components: RouteMap with WCAG 1.4.1 cues, Sunburst, PixCard, TimerCard, Treemap, and Badge" /><br/><b>Component gallery</b> &ndash; SVG charts, Brazilian widgets (Pix BR Code), and live data displays.</td>
 </tr>
 <tr>
@@ -199,7 +205,7 @@ npx @juninmd/sonido lint src blocks
 claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp
 ```
 
-The `registry.json` (363 components, 99 utilities, 10 blocks, 10 themes, tokens) is the single source for the CLI, the MCP server, and `llms.txt` — generated from the TypeScript types and real stories. Details in [Sonido for AI](docs/guia/ia.md).
+The `registry.json` (370 components, 105 utilities, 10 blocks, 10 themes, tokens) is the single source for the CLI, the MCP server, and `llms.txt` — generated from the TypeScript types and real stories. Details in [Sonido for AI](docs/guia/ia.md).
 
 ---
 
