@@ -2,6 +2,17 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [4.1.0](https://github.com/juninmd/sonido/compare/v4.0.1...v4.1.0) (2026-12-25)
+
+### Bug Fixes
+
+* **forms:** post RadioGroup, NumberInput and Slider values under their name ([5ee54cb](https://github.com/juninmd/sonido/commit/5ee54cb9eb40a14cac53265af210ab2ad1597008))
+* **input-otp:** text keyboard and every character kept with a custom pattern ([b859886](https://github.com/juninmd/sonido/commit/b8598867e919ec865c08349da45f5cdf9c6e4e05))
+
+### Features
+
+* **combobox:** add disabled and name props ([78317e7](https://github.com/juninmd/sonido/commit/78317e77b66070c4a416a475eca7f9ecdc89d3df))
+
 ## [4.0.1](https://github.com/juninmd/sonido/compare/v4.0.0...v4.0.1) (2026-12-25)
 
 ### Bug Fixes
