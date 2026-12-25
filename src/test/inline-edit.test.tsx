@@ -147,6 +147,47 @@ describe("InlineEdit", () => {
     expect(onSave).toHaveBeenCalledTimes(2);
   });
 
+  it("devolve o foco ao campo quando o salvamento falha", async () => {
+    const user = userEvent.setup();
+    render(<InlineEdit label="Nome" value="Ana" onSave={() => Promise.reject(new Error("Sem conexão"))} />);
+    await user.click(screen.getByRole("button", { name: "Editar Nome" }));
+    await user.click(screen.getByRole("button", { name: "Salvar" }));
+    await screen.findByRole("alert");
+    expect(screen.getByRole("textbox", { name: "Nome" })).toHaveFocus();
+  });
+
+  it("não puxa o foco de quem já foi para outro campo enquanto salvava", async () => {
+    let resolve!: () => void;
+    const pending = new Promise<void>((r) => {
+      resolve = r;
+    });
+    const user = userEvent.setup();
+    render(
+      <>
+        <InlineEdit label="Nome" value="Ana" onSave={() => pending} />
+        <input aria-label="Outro" />
+      </>,
+    );
+    await user.click(screen.getByRole("button", { name: "Editar Nome" }));
+    await user.keyboard("{Enter}");
+    await user.click(screen.getByRole("textbox", { name: "Outro" }));
+    await act(async () => {
+      resolve();
+      await pending;
+    });
+    await screen.findByRole("button", { name: "Editar Nome" });
+    expect(screen.getByRole("textbox", { name: "Outro" })).toHaveFocus();
+  });
+
+  it("Enter que confirma uma composição do teclado não salva", async () => {
+    const user = userEvent.setup();
+    const onSave = vi.fn();
+    render(<InlineEdit label="Nome" value="Ana" onSave={onSave} />);
+    await user.click(screen.getByRole("button", { name: "Editar Nome" }));
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Nome" }), { key: "Enter", isComposing: true });
+    expect(onSave).not.toHaveBeenCalled();
+  });
+
   it("mostra erro genérico quando a rejeição não é Error", async () => {
     const user = userEvent.setup();
     render(<InlineEdit label="Nome" value="Ana" onSave={() => Promise.reject("falhou")} />);

@@ -32,6 +32,10 @@ export interface InlineEditProps extends Omit<HTMLAttributes<HTMLDivElement>, "c
   className?: string;
 }
 
+/** O campo desligado durante o salvamento solta o foco no `body`; outro elemento focado é escolha da pessoa. */
+const lostFocus = (root: HTMLElement | null) =>
+  !document.activeElement || document.activeElement === document.body || !!root?.contains(document.activeElement);
+
 /**
  * Edição no lugar: o valor aparece como texto com um botão de lápis e vira campo ao clicar.
  * Enter ou "Salvar" confirma, Esc ou "Cancelar" volta sem alterar; falha assíncrona mantém a edição aberta.
@@ -54,9 +58,11 @@ export function InlineEdit({
 }: InlineEditProps) {
   const { messages } = useSonido();
   const errorId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const editButtonRef = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef(false);
+  const failed = useRef(false);
   const mounted = useRef(true);
   const savingRef = useRef(false);
   const [editing, setEditing] = useState(false);
@@ -80,6 +86,12 @@ export function InlineEdit({
       editButtonRef.current?.focus();
     }
   }, [editing]);
+
+  useEffect(() => {
+    if (saving || !failed.current) return;
+    failed.current = false;
+    if (lostFocus(rootRef.current)) inputRef.current?.focus();
+  }, [saving]);
 
   const start = () => {
     if (disabled || savingRef.current) return;
@@ -110,12 +122,13 @@ export function InlineEdit({
     try {
       await onSave(next);
       if (!mounted.current) return;
-      returnFocus.current = true;
+      returnFocus.current = lostFocus(rootRef.current);
       setDraft(next);
       setEditing(false);
     } catch (err) {
       onError?.(err);
       if (!mounted.current) return;
+      failed.current = true;
       setError(err instanceof Error && err.message ? err.message : messages.editFailed);
     } finally {
       savingRef.current = false;
@@ -124,6 +137,8 @@ export function InlineEdit({
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    // Enter e Esc que fecham a composição de um acento ou ideograma são do teclado, não do campo.
+    if (event.nativeEvent.isComposing) return;
     if (event.key === "Enter") {
       event.preventDefault();
       void commit();
@@ -138,6 +153,7 @@ export function InlineEdit({
 
   return (
     <div
+      ref={rootRef}
       data-slot="inline-edit"
       data-editing={editing || undefined}
       data-disabled={disabled || undefined}
