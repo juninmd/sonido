@@ -1,6 +1,6 @@
 # Sonido x top 10 do ecossistema React
 
-Medido em 2026-12-10. Downloads: API pública do npm (última semana). Estrelas/forks: API do GitHub. Bundle: Bundlephobia (entrada principal do pacote, gzip, sem tree-shaking de uso). Contagens de componentes dos concorrentes não são comparáveis entre si (cada um conta de um jeito), então a comparação de cobertura é por capacidade, não por número.
+Medido em 2026-12-10; a coluna do Sonido foi revista contra o código em 2026-12-23 (a 3.20.0 trouxe seletor de período, `SonidoIcon` e teste de hidratação, e o `useForm` e o `useDataTable` já estavam no pacote). Downloads: API pública do npm (última semana). Estrelas/forks: API do GitHub. Bundle: Bundlephobia (entrada principal do pacote, gzip, sem tree-shaking de uso). Contagens de componentes dos concorrentes não são comparáveis entre si (cada um conta de um jeito), então a comparação de cobertura é por capacidade, não por número.
 
 O comparativo anterior, só contra o shadcn/ui, está em [comparativo-shadcn.md](comparativo-shadcn.md).
 
@@ -34,11 +34,11 @@ Logo abaixo do top 10: Fluent UI (`@fluentui/react-components`, 736 mil/sem, 313
 | Dark mode pronto                     |          ●          |        ●        |          ●          |       ●        |       ●        |           ○           |       ◐        |       ●       |      ●       |            ●            |
 | i18n de textos internos              |     ◐ pt/en/es      |     ◐ packs     |        ● 50+        |       ○        |       ○        |           —           |     ● 40+      |       ○       |      ○       |            ○            |
 | RTL                                  |      ● lógicas      |        ●        |          ●          |       ●        |       ●        |        ◐ (dir)        |       ●        |       ●       |      ◐       |      ● (build RTL)      |
-| Tabela avançada                      |          ◐          |   ◐ (X pago)    |          ●          |       ◐        |       ◐        |           ○           |   ◐ (hooks)    |       ●       |      ◐       |            ○            |
-| Form: motor de validação/estado      |          ○          |        ○        |          ●          |  ◐ (form lib)  |       ○        |           ○           |   ◐ (hooks)    |       ○       |  ◐ (recipe)  |            ○            |
-| Date picker com range                |          ○          |      ◐ (X)      |          ●          |       ●        |       ○        |           ○           |   ● (hooks)    |       ●       |  ◐ (recipe)  |            ○            |
+| Tabela avançada                      |      ◐ (hook)       |   ◐ (X pago)    |          ●          |       ◐        |       ◐        |           ○           |   ◐ (hooks)    |       ●       |      ◐       |            ○            |
+| Form: motor de validação/estado      |      ◐ useForm      |        ○        |          ●          |  ◐ (form lib)  |       ○        |           ○           |   ◐ (hooks)    |       ○       |  ◐ (recipe)  |            ○            |
+| Date picker com range                |          ●          |      ◐ (X)      |          ●          |       ●        |       ○        |           ○           |   ● (hooks)    |       ●       |  ◐ (recipe)  |            ○            |
 | Charts                               |          ●          |      ◐ (X)      | ◐ (pacote separado) |       ●        |       ○        |           ○           |       ○        |       ○       | ◐ (Recharts) |            ○            |
-| Rich text editor                     |          ○          |        ○        |          ○          |   ● (TipTap)   |       ○        |           ○           |       ○        |       ○       |      ○       |            ○            |
+| Rich text editor                     |     ◐ Markdown      |        ○        |          ○          |   ● (TipTap)   |       ○        |           ○           |       ○        |       ○       |      ○       |            ○            |
 | Tokens p/ Figma e Tailwind           |       ● DTCG        |   ◐ Figma kit   |          ●          |       ◐        |       ●        |           ○           |       ○        |       ◐       |  ● CSS vars  |            ○            |
 | CLI / gerador de projeto             |  ● create/add/lint  |        ○        |          ○          |       ○        |       ○        |           ○           |       ○        |       ○       |    ● add     |            ○            |
 | MCP / superfície p/ agentes IA       | ● registry+mcp+llms |        ○        |          ○          |       ○        |       ○        |           ○           |       ○        |       ○       |    ◐ MCP     |            ○            |
@@ -59,21 +59,21 @@ Logo abaixo do top 10: Fluent UI (`@fluentui/react-components`, 736 mil/sem, 313
 
 ### P0 — adoção (o gap que pesa)
 
-17 mil downloads/semana contra milhões; 1 estrela. Não é defeito de código, é de distribuição: sem site de documentação versionado em inglês, sem pacote de ícones, sem exemplos de integração (react-hook-form, frameworks), a curva de adoção não anda. "Bom o bastante" tecnicamente já é; em comunidade, não.
+17 mil downloads/semana contra milhões; 1 estrela. Não é defeito de código, é de distribuição: sem site de documentação versionado em inglês, com só 40 ícones próprios, sem exemplos de integração (react-hook-form, frameworks), a curva de adoção não anda. "Bom o bastante" tecnicamente já é; em comunidade, não.
 
 ### P1 — profundidade enterprise
 
-- **Tabela**: ordenação/seleção/sticky-header/carregando/erro existem, mas sem paginação/filtro/virtualização embutidos (existem `Pagination` e `VirtualList` separados para montar). AntD e MUI X ganham aqui; HeroUI tem tabela completa no pacote aberto.
-- **Date range**: `DatePicker` é de data única. AntD, Mantine e HeroUI entregam range; é o pedido mais barato de fechar.
-- **Form**: sem motor de estado/validação (o AntD tem; Mantine tem lib própria). O caminho do Sonido é composição manual + `Field`/`Form` básicos.
+- **Tabela**: ordenação, seleção, cabeçalho fixo, carregando e erro estão na `DataTable`, e o `useDataTable` soma busca global, filtros por coluna e paginação. Falta virtualização embutida (o `VirtualList` é separado) e edição em célula. AntD e MUI X ganham aqui; HeroUI tem tabela completa no pacote aberto.
+- **Date range**: fechado na 3.20.0. O `DateRangePicker` abre o `Calendar` em modo intervalo, com atalhos de "últimos N dias" e `min`/`max`.
+- **Form**: o `useForm` guarda valores, visitados, erros e envio a partir de um schema com `safeParse` (zod ou compatível), foca o primeiro erro e não traz dependência. Ainda é plano: sem listas de campos, campos aninhados ou validação assíncrona, que o AntD tem.
 
 ### P2 — ecossistema e polimento
 
 - **i18n**: 3 locales (pt/en/es) contra 50+ do AntD e 40+ do React Aria. O mecanismo de override parcial existe (`messages` no provider); faltam pacotes de tradução e docs.
-- **Ícones**: não há pacote de ícones; cada bloco traz os seus em `blocks/icons`.
+- **Ícones**: o `SonidoIcon` traz 40 traços (desenhos do Lucide, ISC). Cobre o básico de interface, mas não é um pacote de ícones completo; os blocos ainda trazem os seus em `blocks/icons`.
 - **Documentação**: Storybook é bom para o registry, mas MUI/AntD/Mantine têm docs com busca, API versionada e guias de migração. Sem isso, comparação de DX perde.
-- **Mobile/SSR**: sem React Native (Tamagui) e sem suíte de hidratação SSR dedicada; o pacote é `"use client"` no entry, o que cobre RSC mas não substitui teste de hidratação.
+- **Mobile/SSR**: sem React Native (Tamagui). A hidratação já tem suíte própria (`src/test/ssr-hydration.test.tsx`): todos os exemplos (67 ou mais) renderizam no servidor e hidratam sem aviso.
 
 ## Veredito
 
-Em capacidade de produto, o Sonido está no pelotão do top 10 no que importa para apps web comuns: componentes, temas/tokens, acessibilidade medida, bundle sem dependências e DX para agentes. Em profundidade enterprise (tabela/formulário/data-range) está um degrau atrás de AntD/MUI X, e em adoção está ordens de magnitude atrás de todos. O caminho mais curto para "bom o bastante" em comunidade é P0 (distribuição/docs/ícones) + os dois P1 baratos (date range e paginação/virtualização guiadas na DataTable), sem tentar vencer o AntD no terreno dele.
+Em capacidade de produto, o Sonido está no pelotão do top 10 no que importa para apps web comuns: componentes, temas/tokens, acessibilidade medida, bundle sem dependências e DX para agentes. Em profundidade enterprise ainda está um degrau atrás de AntD/MUI X (tabela sem virtualização embutida, formulário sem listas de campos), e em adoção está ordens de magnitude atrás de todos. Os dois P1 baratos do comparativo anterior (date range e paginação na tabela) já estão no pacote. O caminho mais curto para "bom o bastante" em comunidade continua sendo P0 (distribuição e docs), sem tentar vencer o AntD no terreno dele.
