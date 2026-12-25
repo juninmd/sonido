@@ -16,6 +16,8 @@ export interface NumberInputProps extends Omit<HTMLAttributes<HTMLElement>, "onC
   hint?: ReactNode;
   error?: string;
   disabled?: boolean;
+  /** Com `name`, o número cru (sem formatação) entra em formulários nativos por um campo oculto. */
+  name?: string;
   className?: string;
 }
 
@@ -49,6 +51,7 @@ export function NumberInput({
   hint,
   error,
   disabled,
+  name,
   className,
   ...rest
 }: NumberInputProps) {
@@ -170,6 +173,7 @@ export function NumberInput({
           {error ?? hint}
         </p>
       )}
+      {name && <input type="hidden" name={name} value={value ?? ""} disabled={disabled} />}
     </div>
   );
 }

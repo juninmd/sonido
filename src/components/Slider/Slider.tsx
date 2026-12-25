@@ -10,6 +10,8 @@ interface SliderBase extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "cla
   step?: number;
   format?: (n: number) => string;
   disabled?: boolean;
+  /** Com `name`, o valor entra em formulários nativos; na faixa, início e fim vão sob o mesmo nome. */
+  name?: string;
   className?: string;
 }
 
@@ -53,6 +55,7 @@ function SliderSingle({
   step = 1,
   format = String,
   disabled,
+  name,
   className,
   ...rest
 }: SliderProps) {
@@ -79,6 +82,7 @@ function SliderSingle({
         max={max}
         step={step}
         value={value}
+        name={name}
         disabled={disabled}
         aria-valuetext={format(value)}
         onChange={(e) => onChange(Number(e.target.value))}
@@ -96,6 +100,7 @@ function SliderRange({
   step = 1,
   format = String,
   disabled,
+  name,
   className,
   thumbLabels,
   ...rest
@@ -108,7 +113,7 @@ function SliderRange({
   const end = value[1] ?? max;
   const pStart = PCT(start, min, max);
   const pEnd = PCT(end, min, max);
-  const common = { min, max, step, disabled };
+  const common = { min, max, step, disabled, name };
   return (
     <div
       data-slot="slider"
