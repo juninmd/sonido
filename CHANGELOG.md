@@ -2,6 +2,12 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [4.0.1](https://github.com/juninmd/sonido/compare/v4.0.0...v4.0.1) (2026-12-25)
+
+### Bug Fixes
+
+* **pagination:** show the single hidden page instead of an ellipsis and render no page when empty ([82eefe7](https://github.com/juninmd/sonido/commit/82eefe7c39142c7b667d2c2edd2319e5b424bd95))
+
 # [4.0.0](https://github.com/juninmd/sonido/compare/v3.22.3...v4.0.0) (2026-12-24)
 
 * feat!: Sonido 4, cantos firmes, títulos novos e assinatura lilás ([#228](https://github.com/juninmd/sonido/issues/228)) ([eef8173](https://github.com/juninmd/sonido/commit/eef817307f8a8c04b2605f90b37da203ee7fc928))
