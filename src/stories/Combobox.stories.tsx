@@ -38,3 +38,20 @@ const meta: Meta<typeof Combobox> = {
 export default meta;
 
 export const Exemplo: StoryObj<typeof Combobox> = { render: () => <LiveExample code={code} /> };
+
+export const Desabilitado: StoryObj<typeof Combobox> = {
+  render: () => (
+    <div style={{ maxWidth: 320 }}>
+      <Combobox
+        label="Estado"
+        name="uf"
+        options={[{ value: "sp", label: "São Paulo" }]}
+        value="sp"
+        onChange={() => {}}
+        clearable
+        disabled
+        hint="Bloqueado: o endereço veio do cadastro."
+      />
+    </div>
+  ),
+};

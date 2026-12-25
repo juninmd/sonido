@@ -2,6 +2,10 @@
   /* sonido-lint-ignore: espaço reservado para os botões limpar e abrir */
   padding-inline-end: 64px;
 }
+.sn-combobox__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 .sn-combobox__chev {
   position: absolute;
   inset-inline-end: 12px;
