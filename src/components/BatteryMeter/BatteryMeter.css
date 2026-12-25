@@ -43,6 +43,9 @@
   background: var(--sn-battery-tone);
   transition: transform var(--sn-dur) var(--sn-ease);
 }
+[dir="rtl"] .sn-battery__fill {
+  transform-origin: right center;
+}
 .sn-battery__bolt {
   position: absolute;
   inset: 0;

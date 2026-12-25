@@ -41,6 +41,8 @@ export function lintCssSource(src, file) {
     if (/!important/.test(code)) add("important", i, "sem !important: resolva pela ordem ou pela especificidade");
     if (/transition(?:-property)?:\s*all\b/.test(code))
       add("transition-all", i, "transition: all anima layout; liste as propriedades");
+    if (/transform-origin:[^;]*\b(?:inline|block|start|end)\b/.test(code))
+      add("logical-origin", i, 'transform-origin não aceita valor lógico; use left e [dir="rtl"] com right');
     if (new RegExp(`transition[^;]*\\b(?:${LAYOUT})\\b`).test(code))
       add("layout-motion", i, "anime só transform e opacity");
     if (keyframes >= 0 && new RegExp(`^\\s*(?:${LAYOUT})\\s*:`).test(code))

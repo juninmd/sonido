@@ -39,6 +39,12 @@ describe("anti-patterns de CSS", () => {
     expect(lintCssSource(ok, "x.css")).toEqual([]);
   });
 
+  it("recusa valor lógico em transform-origin, que o navegador descarta", () => {
+    const f = lintCssSource(".x {\n  transform-origin: inline-start;\n}", "x.css");
+    expect(f.map((x: { rule: string; line: number }) => [x.rule, x.line])).toEqual([["logical-origin", 2]]);
+    expect(lintCssSource(".x { transform-origin: left center; }", "x.css")).toEqual([]);
+  });
+
   it("exige overscroll-behavior em camadas que rolam", () => {
     const f = lintCssSource(".x { overflow-y: auto; }", "src/components/Drawer/Drawer.css");
     expect(f.map((x: { rule: string }) => x.rule)).toEqual(["overscroll"]);

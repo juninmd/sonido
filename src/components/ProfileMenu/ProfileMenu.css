@@ -50,8 +50,11 @@
   height: 100%;
   border-radius: inherit;
   background: var(--sn-color-accent);
-  transform-origin: inline-start;
+  transform-origin: left;
   transition: transform var(--sn-dur-data) var(--sn-ease);
+}
+[dir="rtl"] .sn-profilemenu__fill {
+  transform-origin: right;
 }
 .sn-profilemenu__setuprow {
   display: flex;
