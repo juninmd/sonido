@@ -15,13 +15,16 @@ export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, "onCh
 
 /** Lista de páginas com reticências: 1 … 4 5 [6] 7 8 … 20. */
 export function pageRange(page: number, pages: number, siblings = 1): Array<number | "…"> {
-  const out: Array<number | "…"> = [];
+  if (pages < 1) return [];
+  const out: Array<number | "…"> = [1];
   const start = Math.max(2, page - siblings);
   const end = Math.min(pages - 1, page + siblings);
-  out.push(1);
-  if (start > 2) out.push("…");
+  // Reticências só valem quando escondem duas páginas ou mais; uma só aparece no lugar.
+  if (start === 3) out.push(2);
+  else if (start > 3) out.push("…");
   for (let i = start; i <= end; i++) out.push(i);
-  if (end < pages - 1) out.push("…");
+  if (end === pages - 2) out.push(pages - 1);
+  else if (end < pages - 2) out.push("…");
   if (pages > 1) out.push(pages);
   return out;
 }
