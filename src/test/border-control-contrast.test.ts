@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseThemes } from "../../scripts/build-tokens.mjs";
 import { oklchToHexCss } from "../../scripts/lib/oklch.mjs";
+import progressCss from "../components/ProgressBar/ProgressBar.css?raw";
 import raw from "../tokens/tokens.css?raw";
 
 // WCAG 1.4.11 (AA): a borda que identifica um controle precisa de 3:1 contra as cores
@@ -49,4 +50,12 @@ describe("borda de controle (WCAG 1.4.11)", () => {
       expect(ratio(vars["color-border-control"], vars["color-bg"])).toBeGreaterThanOrEqual(3.3);
     });
   }
+
+  it("trilho vazio do ProgressBar usa border-control, com 3:1 em todos os temas", () => {
+    const track = progressCss.match(/\.sn-progress__track\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(track).toContain("background: var(--sn-color-border-control)");
+    for (const [theme, vars] of Object.entries(themes)) {
+      expect(ratio(vars["color-border-control"], vars["color-surface"]), theme).toBeGreaterThanOrEqual(3);
+    }
+  });
 });

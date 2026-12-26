@@ -41,6 +41,8 @@ export function Pagination({
 }: PaginationProps) {
   const { messages: msg } = useSonido();
   const label = labelProp ?? msg.pagination;
+  // Sem resultados ou com uma página só, o controle não tem o que navegar.
+  if (pages <= 1) return null;
   return (
     <nav data-slot="pagination" {...rest} aria-label={label} className={cx("sn-pagination", className)}>
       <button

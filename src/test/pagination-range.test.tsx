@@ -23,9 +23,11 @@ describe("pageRange", () => {
     expect(pageRange(1, 0)).toEqual([]);
   });
 
-  it("lista vazia não mostra botão de página e desabilita as setas", () => {
-    render(<Pagination page={1} pages={0} onChange={() => {}} />);
-    expect(screen.queryByRole("button", { current: "page" })).toBeNull();
-    for (const b of screen.getAllByRole("button")) expect(b).toBeDisabled();
+  it("lista vazia ou de uma página não renderiza controles", () => {
+    const { container, rerender } = render(<Pagination page={1} pages={0} onChange={() => {}} />);
+    expect(container.querySelector('[data-slot="pagination"]')).toBeNull();
+    rerender(<Pagination page={1} pages={1} onChange={() => {}} />);
+    expect(container.querySelector('[data-slot="pagination"]')).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
   });
 });

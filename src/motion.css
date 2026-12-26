@@ -380,6 +380,8 @@
 @media (pointer: coarse) {
   :is(
     .sn-button--icon,
+    .sn-breadcrumb a,
+    .sn-breadcrumb button,
     .sn-carousel__btn,
     .sn-calendar__nav,
     .sn-combobox__clear,

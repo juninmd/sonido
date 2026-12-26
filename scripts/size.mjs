@@ -67,7 +67,8 @@ const BUDGET = {
   // 69 kB: vidro líquido (aro especular, pílula deslizante) e portalTransition (~0,4 kB).
   // 71 kB: +temas papel e papel-escuro (dois blocos completos de tokens em oklch, ~1,2 kB).
   // 72 kB: +CSS do RelativeTime e do DiffViewer sobre a base de 71,0 kB.
-  "dist/sonido.css": 72 * KB,
+  // 72,5 kB: botão de fechar da CommandPalette, alvos de toque do Breadcrumb e regras de 48rem/pointer coarse (~0,2 kB).
+  "dist/sonido.css": 72.5 * KB,
   // 6,5 kB: idem, os temas em oklch (+0,2 kB).
   // 7,5 kB: +temas papel e papel-escuro (~0,5 kB).
   "dist/tokens.css": 7.5 * KB,

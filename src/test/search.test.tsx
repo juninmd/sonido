@@ -73,6 +73,13 @@ describe("CommandPalette", () => {
     const marked = Array.from(document.querySelectorAll("mark")).map((m) => m.textContent);
     expect(marked).toEqual(["Dep"]);
   });
+
+  it("expõe um botão de fechar acessível e o aciona", () => {
+    const onClose = vi.fn();
+    render(<CommandPalette open onClose={onClose} commands={[cmd("a", "A")]} />);
+    fireEvent.click(screen.getByRole("button", { name: "Fechar", hidden: true }));
+    expect(onClose).toHaveBeenCalled();
+  });
 });
 
 describe("OmniSearch", () => {

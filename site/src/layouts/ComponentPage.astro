@@ -1,5 +1,6 @@
 ---
 import { CodeBlock } from "@sonido/CodeBlock";
+import "@sonido/Button/Button.css";
 import { components, findComponent, groupSlug, inline, kebab } from "../lib/registry";
 import Base from "./Base.astro";
 
@@ -126,20 +127,18 @@ const plain = (s: string) => s.replace(/`/g, "").replace(/\*\*/g, "");
 
       <nav class="site-pager" aria-label="Outros componentes">
         {
-          prev ? (
+          prev && (
             <a href={`${base}componentes/${kebab(prev.name)}/`} rel="prev">
               <small>Anterior</small>
-              {prev.name}
+              <span class="site-pager__name">{prev.name}</span>
             </a>
-          ) : (
-            <span />
           )
         }
         {
           next && (
             <a href={`${base}componentes/${kebab(next.name)}/`} rel="next">
               <small>Próximo</small>
-              {next.name}
+              <span class="site-pager__name">{next.name}</span>
             </a>
           )
         }
