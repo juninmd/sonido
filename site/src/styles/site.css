@@ -90,9 +90,12 @@ html {
   translate: 0 0;
 }
 
-:where(.site) :focus-visible {
-  outline: 2px solid var(--sn-color-accent);
-  outline-offset: 2px;
+/* Na camada base: peças do Sonido (camada components) mantêm o próprio anel sem contorno duplicado. */
+@layer sonido.base {
+  :where(.site) :focus-visible {
+    outline: 2px solid var(--sn-color-accent);
+    outline-offset: 2px;
+  }
 }
 
 /* A paleta já marca o foco com a linha de focus-within no campo. */
@@ -116,7 +119,7 @@ html {
   z-index: var(--sn-z-sticky, 100);
   padding-top: var(--site-safe-top, 0px);
   border-bottom: 1px solid var(--sn-color-border-soft);
-  background: color-mix(in oklab, var(--sn-color-bg) 82%, transparent);
+  background: color-mix(in oklab, var(--sn-color-bg) 92%, transparent);
   backdrop-filter: blur(14px) saturate(1.4);
 }
 
@@ -279,7 +282,7 @@ html {
   min-height: var(--sn-hit, 44px);
   min-width: 11rem;
   padding: 0 var(--sn-space-2) 0 var(--sn-space-3);
-  border: 1px solid var(--sn-color-border);
+  border: 1px solid var(--sn-color-border-control);
   border-radius: var(--sn-radius-pill);
   background: var(--sn-color-surface);
   color: var(--sn-color-text-dim);
@@ -304,9 +307,17 @@ html {
   font-size: var(--sn-text-xs);
 }
 
-@media (max-width: 40rem) {
+@media (pointer: coarse), (max-width: 48rem) {
   .site-search {
     min-width: 0;
+  }
+  .site-search__kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .site-search {
     width: var(--sn-hit, 44px);
     min-height: var(--sn-hit, 44px);
     justify-content: center;
@@ -314,8 +325,7 @@ html {
     border: 0;
     background: none;
   }
-  .site-search__label,
-  .site-search__kbd {
+  .site-search__label {
     display: none;
   }
 }
@@ -517,6 +527,12 @@ html {
   color: var(--sn-color-accent);
 }
 
+.site-prose li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--sn-hit-min, 24px);
+}
+
 .site-prose > * + * {
   margin-top: var(--sn-space-3);
 }
@@ -594,8 +610,8 @@ html {
 }
 
 .site-install code {
-  overflow-x: auto;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: normal;
 }
 
 /* Vitrine do topo. */
@@ -915,8 +931,8 @@ html {
   gap: var(--sn-space-3);
   margin: 0 0 var(--sn-space-6);
   padding-block: var(--sn-space-3);
-  background: color-mix(in oklab, var(--sn-color-bg) 88%, transparent);
-  backdrop-filter: blur(10px);
+  background: color-mix(in oklab, var(--sn-color-bg) 94%, transparent);
+  backdrop-filter: blur(12px);
 }
 
 .site-filter input {
@@ -1284,7 +1300,16 @@ html {
   border-radius: var(--sn-radius-lg);
   color: var(--sn-color-text);
   text-decoration: none;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+.site-pager__name {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 @media (hover: hover) {
@@ -1297,8 +1322,19 @@ html {
   color: var(--sn-color-text-dim);
 }
 
-.site-pager a:last-child {
+.site-pager a[rel="next"] {
+  grid-column: 2;
   text-align: end;
+}
+
+@media (max-width: 40rem) {
+  .site-pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .site-pager a[rel="next"] {
+    grid-column: auto;
+    text-align: start;
+  }
 }
 
 /* Editor ao vivo. */
@@ -1490,6 +1526,10 @@ html {
 
 .site-preview__code > summary::-webkit-details-marker {
   display: none;
+}
+
+.site-preview__code > summary:focus-visible {
+  outline-offset: -2px;
 }
 
 .site-preview__code > summary::before {
@@ -1709,7 +1749,7 @@ html {
 @media (pointer: coarse) {
   .site-chips a,
   .site-footer li a,
-  .site-pager a,
+  .site-prose li a,
   .site-toc a,
   .site-block .site-h3 a,
   .site-utils li a {

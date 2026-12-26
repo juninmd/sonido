@@ -37,6 +37,14 @@ export default function Search({ base }: { base: string }) {
   // Decide o atalho só no cliente: o HTML do build é o mesmo para todos.
   const [mac, setMac] = useState(false);
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.userAgent)), []);
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 48rem), (pointer: coarse)");
+    const sync = () => setCompact(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
   return (
     <>
       <button
@@ -46,7 +54,8 @@ export default function Search({ base }: { base: string }) {
         onPointerEnter={() => loadIndex(base)}
         onFocus={() => loadIndex(base)}
         aria-haspopup="dialog"
-        aria-label={`Buscar ${mac ? "⌘K" : "Ctrl K"} na documentação`}
+        aria-label="Buscar na documentação"
+        aria-keyshortcuts={mac ? "Meta+K" : "Control+K"}
       >
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <path
@@ -70,7 +79,7 @@ export default function Search({ base }: { base: string }) {
         onClose={() => setOpen(false)}
         commands={commands}
         limit={12}
-        placeholder="Buscar componente, bloco, utilitário…"
+        placeholder={compact ? "Buscar componentes" : "Buscar componente, bloco, utilitário…"}
         emptyText={(q) => (items ? `Nada encontrado para “${q}”.` : "Carregando o índice…")}
       />
     </>

@@ -15,7 +15,7 @@
 .sn-progress__track {
   height: 8px;
   border-radius: var(--sn-radius-pill);
-  background: var(--sn-color-surface-hover);
+  background: var(--sn-color-border-control);
   overflow: hidden;
 }
 .sn-progress--sm .sn-progress__track {

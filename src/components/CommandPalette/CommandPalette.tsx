@@ -215,6 +215,11 @@ export function CommandPalette({
           }}
         />
         <kbd className="sn-palette__esc">Esc</kbd>
+        <button type="button" className="sn-palette__close" aria-label={msg.close} onClick={onClose}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+            <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          </svg>
+        </button>
       </div>
       <div id={listId} role="listbox" className="sn-palette__list">
         {results.length === 0 && <p className="sn-palette__empty">{typeof empty === "function" ? empty(q) : empty}</p>}
@@ -255,7 +260,7 @@ export function CommandPalette({
           );
         })}
       </div>
-      <footer className="sn-palette__foot">
+      <div className="sn-palette__foot">
         <span>
           <kbd>↑</kbd>
           <kbd>↓</kbd> {msg.commandNavigate}
@@ -266,7 +271,7 @@ export function CommandPalette({
         <span>
           <kbd>Esc</kbd> {msg.close.toLowerCase()}
         </span>
-      </footer>
+      </div>
     </dialog>
   );
 }

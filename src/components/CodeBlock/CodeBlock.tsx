@@ -145,7 +145,8 @@ export function CodeBlock({
   const { messages } = useSonido();
   const { state, copy } = useCopy();
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [scrollable, setScrollable] = useState(false);
+  // Começa focável para o HTML pré-hidratado (ex.: código dentro de <details> fechado ainda não medido).
+  const [scrollable, setScrollable] = useState(true);
 
   const body = code.endsWith("\n") ? code.slice(0, -1) : code;
   const lines = body.split("\n");
