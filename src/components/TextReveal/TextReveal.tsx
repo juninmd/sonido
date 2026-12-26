@@ -32,10 +32,16 @@ export function TextReveal({
   const { animate } = useMotionPref();
   const ref = useRef<HTMLElement>(null);
   const [seen, setSeen] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+  // No servidor e no primeiro render do cliente a marcação é sempre a animada (a preferência de
+  // movimento só existe no navegador); depois de montar, reduced-motion troca para o texto simples.
+  const reveal = !hydrated || animate;
+
+  useEffect(() => setHydrated(true), []);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || seen || !animate) return;
+    if (!el || seen || !reveal) return;
     if (typeof IntersectionObserver === "undefined") {
       setSeen(true);
       return;
@@ -48,17 +54,17 @@ export function TextReveal({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [seen, animate]);
+  }, [seen, reveal]);
 
   let index = 0;
   return (
     <Tag
       ref={ref}
       data-slot="text-reveal"
-      className={cx("sn-reveal", `sn-reveal--${effect}`, animate && !seen && "sn-reveal--waiting", className)}
+      className={cx("sn-reveal", `sn-reveal--${effect}`, reveal && !seen && "sn-reveal--waiting", className)}
       {...rest}
     >
-      {animate ? (
+      {reveal ? (
         <>
           <span className="sn-visually-hidden">{text}</span>
           <span aria-hidden="true">

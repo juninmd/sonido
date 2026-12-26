@@ -25,7 +25,7 @@
   inset: 0;
   z-index: var(--sn-z-top);
   pointer-events: none;
-  animation: sn-wash 0.8s var(--sn-ease) forwards;
+  animation: sn-wash 320ms var(--sn-ease) forwards;
 }
 @keyframes sn-wash {
   from {
@@ -47,7 +47,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sn-theme-switcher .sn-menu__item {
+  .sn-theme-switcher .sn-menu__item,
+  .sn-theme-wash {
     animation: none;
   }
 }

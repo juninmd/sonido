@@ -35,7 +35,7 @@ const code = `function Demo() {
     "+});",
   ].join("\\n");
   return (
-    <div style={{ maxWidth: 720 }}>
+    <div style={{ width: "100%", maxWidth: 720 }}>
       <DiffViewer diff={diff} />
     </div>
   );

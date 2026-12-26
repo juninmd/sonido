@@ -1,6 +1,5 @@
 ---
 import "@fontsource-variable/inter";
-import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/bricolage-grotesque";
 import "../../../src/tokens/tokens.css";
 import "../../../src/base.css";
@@ -33,7 +32,7 @@ const og = new URL(banner.src, Astro.site);
 <html lang="pt-BR" data-theme="auto">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!-- Ordem das camadas antes de qualquer CSS: tokens < base < componentes < movimento. CSS do site fica fora delas. -->
     <style is:inline>
       @layer sonido.tokens, sonido.base, sonido.components, sonido.motion;

@@ -68,7 +68,7 @@ export function ThemeSwitcher({
                 `circle(${radius}px at ${origin.x}px ${origin.y}px)`,
               ],
             },
-            { duration: 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
+            { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
           ),
         )
         .catch(() => {});

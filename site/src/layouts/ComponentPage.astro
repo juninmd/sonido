@@ -67,7 +67,7 @@ const plain = (s: string) => s.replace(/`/g, "").replace(/\*\*/g, "");
         <h2 id="props">Props</h2>
         {
           c.props.length ? (
-            <div class="site-table-wrap">
+            <div class="site-table-wrap" role="region" aria-label={`Props de ${c.name}`} tabindex="0">
               <table class="site-table site-table--props">
                 <thead>
                   <tr>

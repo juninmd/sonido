@@ -46,7 +46,7 @@ export default function Search({ base }: { base: string }) {
         onPointerEnter={() => loadIndex(base)}
         onFocus={() => loadIndex(base)}
         aria-haspopup="dialog"
-        aria-label="Buscar na documentação"
+        aria-label={`Buscar ${mac ? "⌘K" : "Ctrl K"} na documentação`}
       >
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <path
@@ -59,7 +59,7 @@ export default function Search({ base }: { base: string }) {
         </svg>
         <span className="site-search__label" aria-hidden="true">
           Buscar
-        </span>
+        </span>{" "}
         <span className="site-search__kbd" aria-hidden="true">
           {mac ? "⌘K" : "Ctrl K"}
         </span>
