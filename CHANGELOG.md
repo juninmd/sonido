@@ -2,6 +2,12 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [4.1.3](https://github.com/juninmd/sonido/compare/v4.1.2...v4.1.3) (2026-12-26)
+
+### Bug Fixes
+
+* **slider:** paint the single-value track again ([7fd4508](https://github.com/juninmd/sonido/commit/7fd45082290c9c48dc2b07fe9752f4ec1af5043c))
+
 ## [4.1.2](https://github.com/juninmd/sonido/compare/v4.1.1...v4.1.2) (2026-12-26)
 
 ### Bug Fixes
