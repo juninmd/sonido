@@ -1,4 +1,4 @@
-import { type HTMLAttributes, useEffect, useRef, useState } from "react";
+import { type HTMLAttributes, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion } from "../../utils/useReducedMotion";
 import { useSonido } from "../SonidoProvider";
 
@@ -14,16 +14,19 @@ export interface CountUpProps extends Omit<HTMLAttributes<HTMLElement>, "classNa
 }
 
 const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t));
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** Número que anima até o valor (rAF, easeOutExpo). Instantâneo com reduced-motion. */
 export function CountUp({ value, duration = 900, format, locale: localeProp, className, ...rest }: CountUpProps) {
   const { locale: ctxLocale } = useSonido();
   const locale = localeProp ?? ctxLocale;
   const reduced = useReducedMotion();
-  const [shown, setShown] = useState(reduced ? value : 0);
+  // Começa em 0 no servidor e no primeiro render do cliente (hidratação igual); com reduced-motion,
+  // o efeito abaixo aplica o valor final antes de qualquer animação.
+  const [shown, setShown] = useState(0);
   const from = useRef(shown);
 
-  useEffect(() => {
+  useIsoLayoutEffect(() => {
     if (reduced) {
       setShown(value);
       return;

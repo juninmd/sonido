@@ -28,7 +28,6 @@ const tailwind = `/* A ordem das camadas vem primeiro: o Sonido fica entre o pre
 
 <Base title="Temas e tokens" description="Os 10 temas do Sonido, os tokens --sn-* e como gerar o tema da sua marca com contraste AA.">
   <header class="site-pagehead">
-    <p class="site-eyebrow">Temas</p>
     <h1 class="site-h1">Dez temas com identidade própria</h1>
     <p class="site-lead">
       Cada tema troca paleta, vidro, sombras e as cores dos botões, sempre com contraste AA. Os ids são fixos; os nomes
@@ -76,7 +75,7 @@ const tailwind = `/* A ordem das camadas vem primeiro: o Sonido fica entre o pre
 
     <h2>Tokens</h2>
     <p>Todo valor visual vem de uma variável <code>--sn-*</code>, definida nos {registry.themes.length} temas.</p>
-    <div class="site-table-wrap">
+    <div class="site-table-wrap" role="region" aria-label="Famílias de tokens" tabindex="0">
       <table class="site-table">
         <thead><tr><th scope="col">Família</th><th scope="col">Exemplos</th></tr></thead>
         <tbody>{tokens.map(([f, e]) => <tr><td>{f}</td><td><code>{e}</code></td></tr>)}</tbody>

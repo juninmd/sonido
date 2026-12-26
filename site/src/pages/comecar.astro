@@ -53,7 +53,6 @@ const entries = [
 
 <Base title="Começar" description="Instale o Sonido em um app novo com a CLI ou em um projeto React 19 que já existe.">
   <header class="site-pagehead">
-    <p class="site-eyebrow">Guia</p>
     <h1 class="site-h1">Começar</h1>
     <p class="site-lead">
       O Sonido precisa de React 19 e de um bundler com ESM (Vite, Next.js, Remix, Rsbuild). A CLI pede Node 20 ou mais novo.
@@ -107,7 +106,7 @@ const entries = [
 
   <section class="site-section site-prose" aria-labelledby="entradas" style="max-width: 50rem">
     <h2 id="entradas">Pontos de entrada do pacote</h2>
-    <div class="site-table-wrap">
+    <div class="site-table-wrap" role="region" aria-label="Pontos de entrada do pacote" tabindex="0">
       <table class="site-table">
         <thead><tr><th scope="col">Import</th><th scope="col">O que é</th></tr></thead>
         <tbody>{entries.map(([i, d]) => <tr><td><code>{i}</code></td><td>{d}</td></tr>)}</tbody>

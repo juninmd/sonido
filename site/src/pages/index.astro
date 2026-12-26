@@ -18,9 +18,8 @@ const brasil = ["formatBrl", "isValidCpf", "isValidCnpj", "maskBr", "pixPayload"
 
 <Base wide>
   <div class="site-band site-hero">
-    <p class="site-eyebrow site-hero__eyebrow">Design system React em português · v{stats.version}</p>
     <h1 class="site-h1 site-hero__title">
-      Interfaces que respondem ao toque. <span class="site-gradient-text">Prontas em português.</span>
+      Interfaces que respondem ao toque. Prontas em português.
     </h1>
     <div class="site-hero__copy">
       <p class="site-lead">
@@ -50,7 +49,6 @@ const brasil = ["formatBrl", "isValidCpf", "isValidCnpj", "maskBr", "pixPayload"
 
   <section class="site-band" aria-labelledby="t-catalogo">
     <div class="site-band__head">
-      <p class="site-eyebrow">Catálogo</p>
       <h2 id="t-catalogo" class="site-h2">Do botão ao checkout com Pix.</h2>
       <p class="site-lead">
         Cada componente tem página própria com exemplo funcionando, editor ao vivo e todas as props, tiradas direto do
@@ -80,7 +78,6 @@ const brasil = ["formatBrl", "isValidCpf", "isValidCnpj", "maskBr", "pixPayload"
 
   <section class="site-band" aria-labelledby="t-temas">
     <div class="site-band__head">
-      <p class="site-eyebrow">Temas</p>
       <h2 id="t-temas" class="site-h2">Dez temas, não só claro e escuro.</h2>
       <p class="site-lead">
         Cada tema troca paleta, vidro, sombras e as cores dos botões. Aplique no site inteiro com
@@ -90,7 +87,7 @@ const brasil = ["formatBrl", "isValidCpf", "isValidCnpj", "maskBr", "pixPayload"
     <div class="site-themegrid">
       {
         SONIDO_THEMES.map((t) => (
-          <div class={`site-themecard site-reveal sn-theme-${t.id}`}>
+          <div class={`site-themecard sn-theme-${t.id}`}>
             <div class="site-themecard__head">
               <span class="site-themecard__name">{t.label}</span>
               <code>{t.id}</code>
@@ -115,7 +112,6 @@ const brasil = ["formatBrl", "isValidCpf", "isValidCnpj", "maskBr", "pixPayload"
 
   <section class="site-band site-split" aria-labelledby="t-ia">
     <div>
-      <p class="site-eyebrow">IA e CLI</p>
       <h2 id="t-ia" class="site-h2">Seu agente usa a API de verdade.</h2>
       <p class="site-lead">Agentes erram quando inventam props. O Sonido entrega o catálogo real em vários formatos.</p>
       <ul class="site-checks">
@@ -144,14 +140,13 @@ const brasil = ["formatBrl", "isValidCpf", "isValidCnpj", "maskBr", "pixPayload"
 
   <section class="site-band" aria-labelledby="t-blocos">
     <div class="site-band__head">
-      <p class="site-eyebrow">Blocos</p>
       <h2 id="t-blocos" class="site-h2">Telas inteiras para começar do meio.</h2>
       <p class="site-lead">Copie com um comando e o código passa a ser seu.</p>
     </div>
     <ul class="site-cards">
       {
         registry.blocks.slice(0, 6).map((b) => (
-          <li class="site-reveal">
+          <li>
             <a class="site-card" href={`${base}blocos/${b.name}/`}>
               <span class="site-h3">{b.title}</span>
               <p>{b.description}</p>
@@ -163,19 +158,18 @@ const brasil = ["formatBrl", "isValidCpf", "isValidCnpj", "maskBr", "pixPayload"
         ))
       }
     </ul>
-    <p style="margin-top:1.5rem"><a href={`${base}blocos/`}>Ver os {stats.blocks} blocos</a></p>
+    <p style="margin-top:1.5rem"><a class="site-more-link" href={`${base}blocos/`}>Ver os {stats.blocks} blocos</a></p>
   </section>
 
   <section class="site-band" aria-labelledby="t-brasil">
     <div class="site-band__head">
-      <p class="site-eyebrow">Feito no Brasil</p>
       <h2 id="t-brasil" class="site-h2">CPF, CNPJ, Pix e real, sem mais uma biblioteca.</h2>
       <p class="site-lead">Máscaras, validação e o BR Code do Pix vêm no pacote, com textos em pt-BR, inglês e espanhol.</p>
     </div>
     <ul class="site-utils">
       {
         brasil.map((u) => (
-          <li class="site-reveal">
+          <li>
             <code>{u.name}</code>
             <p>{u.description}</p>
           </li>
@@ -185,7 +179,7 @@ const brasil = ["formatBrl", "isValidCpf", "isValidCnpj", "maskBr", "pixPayload"
   </section>
 
   <section class="site-band" aria-labelledby="t-cta">
-    <div class="site-cta site-reveal">
+    <div class="site-cta">
       <h2 id="t-cta" class="site-h2">Pronto para a primeira tela?</h2>
       <p class="site-lead">Crie um app em um comando ou instale em um projeto que já existe.</p>
       <div class="site-hero__actions">

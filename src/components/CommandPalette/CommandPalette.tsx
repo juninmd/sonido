@@ -238,7 +238,7 @@ export function CommandPalette({
                 onPointerMove={() => setActive(i)}
                 onClick={() => run(c)}
               >
-                <span className="sn-palette__ic">{c.icon}</span>
+                {c.icon && <span className="sn-palette__ic">{c.icon}</span>}
                 <span className="sn-palette__label">
                   <Highlight text={c.label} indices={marks.get(c.id) ?? []} />
                 </span>

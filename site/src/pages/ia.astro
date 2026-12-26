@@ -27,7 +27,6 @@ const json = `{
 
 <Base title="IA, MCP e CLI" description="Servidor MCP, llms.txt, registry do shadcn e a CLI do Sonido: o seu agente de IA usa a API real do pacote.">
   <header class="site-pagehead">
-    <p class="site-eyebrow">IA e CLI</p>
     <h1 class="site-h1">O catálogo real, para o seu agente</h1>
     <p class="site-lead">
       Agentes de IA erram quando inventam props. O Sonido entrega ao agente as props, os tipos, os exemplos testados e os
@@ -40,7 +39,7 @@ const json = `{
     <p>Funciona no Claude Code, Claude Desktop, Cursor, VS Code e em qualquer cliente MCP.</p>
     <CodeBlock client:visible language="bash" filename="Claude Code" copyable code="claude mcp add sonido -- npx -y -p @juninmd/sonido sonido-mcp" />
     <div style="margin-top:1rem"><CodeBlock client:visible language="json" filename="mcp.json" copyable code={json} /></div>
-    <div class="site-table-wrap" style="margin-top:1.25rem">
+    <div class="site-table-wrap" role="region" aria-label="Ferramentas do servidor MCP" tabindex="0" style="margin-top:1.25rem">
       <table class="site-table">
         <thead><tr><th scope="col">Ferramenta</th><th scope="col">O que faz</th></tr></thead>
         <tbody>{tools.map(([t, d]) => <tr><td><code>{t}</code></td><td>{d}</td></tr>)}</tbody>

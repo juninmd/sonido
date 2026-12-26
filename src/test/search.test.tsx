@@ -56,6 +56,16 @@ describe("CommandPalette", () => {
     expect(selected()?.textContent).toBe("A");
   });
 
+  it("não deixa caixa de ícone vazia em comando sem ícone", () => {
+    const { unmount } = render(<CommandPalette open onClose={() => {}} commands={[cmd("a", "A")]} />);
+    expect(document.querySelector(".sn-palette__ic")).toBeNull();
+    unmount();
+    render(
+      <CommandPalette open onClose={() => {}} commands={[{ ...cmd("b", "B"), icon: <span data-testid="ícone" /> }]} />,
+    );
+    expect(screen.getByTestId("ícone").closest(".sn-palette__ic")).not.toBeNull();
+  });
+
   it("destaca as letras certas quando o rótulo tem emoji (UTF-16 x code points)", () => {
     expect(fuzzyMatch("dep", "🚀 Deploy")).toEqual({ score: expect.any(Number), indices: [2, 3, 4] });
     render(<CommandPalette open onClose={() => {}} commands={[cmd("d", "🚀 Deploy")]} />);

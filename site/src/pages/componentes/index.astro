@@ -8,7 +8,6 @@ const all = groups();
 
 <Base title="Componentes" description={`Os ${stats.components} componentes do Sonido por grupo, cada um com exemplo funcionando e todas as props.`}>
   <header class="site-pagehead">
-    <p class="site-eyebrow">Catálogo</p>
     <h1 class="site-h1">Componentes</h1>
     <p class="site-lead">
       {stats.components} componentes com página própria, em {all.length} grupos. Todos com exemplo, editor ao vivo e as props
@@ -58,7 +57,10 @@ const all = groups();
       </section>
     ))
   }
-  <p class="site-empty" hidden data-empty>Nenhum componente com esse nome. Tente a busca no topo (Ctrl K).</p>
+  <p class="site-empty" hidden data-empty>
+    Nenhum componente com esse nome. Tente outro termo ou
+    <button type="button" class="sn-button sn-button--secondary sn-button--sm" data-clear-filter>Limpar filtro</button>
+  </p>
 </Base>
 
 <script>
@@ -79,8 +81,18 @@ const all = groups();
     for (const g of groups) g.hidden = !g.querySelector("li:not([hidden])");
     empty.hidden = shown > 0;
     count.value = `${shown} ${shown === 1 ? "componente" : "componentes"}`;
+    const params = new URLSearchParams(location.search);
+    if (input.value.trim()) params.set("q", input.value.trim());
+    else params.delete("q");
+    const query = params.toString();
+    history.replaceState(null, "", `${location.pathname}${query ? `?${query}` : ""}${location.hash}`);
   };
   input.addEventListener("input", run);
+  document.querySelector<HTMLButtonElement>("[data-clear-filter]")?.addEventListener("click", () => {
+    input.value = "";
+    run();
+    input.focus();
+  });
   const q = new URLSearchParams(location.search).get("q");
   if (q) {
     input.value = q;

@@ -68,7 +68,7 @@
   /* Palavra maior que a largura quebra em vez de vazar do cartão no celular. */
   max-width: 100%;
   overflow-wrap: anywhere;
-  animation: sn-word-rise 0.8s var(--sn-ease) both;
+  animation: sn-word-rise var(--sn-dur-slow) var(--sn-ease) both;
 }
 .sn-hero__meta {
   display: flex;
@@ -199,20 +199,20 @@
 }
 .sn-hero__dot::after {
   content: "";
-  inline-size: 8px;
+  inline-size: 20px;
   block-size: 8px;
   border-radius: var(--sn-radius-pill);
   background: var(--sn-color-text-dim);
   opacity: 0.6;
+  transform: scaleX(0.4);
   transition:
-    inline-size var(--sn-dur) var(--sn-ease),
-    background var(--sn-dur) var(--sn-ease),
+    transform var(--sn-dur) var(--sn-ease),
     opacity var(--sn-dur) var(--sn-ease);
 }
 .sn-hero__dot[aria-current="true"]::after {
-  inline-size: 20px;
   background: var(--sn-color-accent);
   opacity: 1;
+  transform: scaleX(1);
 }
 .sn-hero__dot:focus-visible {
   outline: 2px solid var(--sn-color-accent-2);
@@ -260,8 +260,7 @@
 @keyframes sn-word-rise {
   from {
     opacity: 0;
-    transform: translateY(40%) rotate(3deg);
-    filter: blur(8px);
+    transform: translateY(24%);
   }
 }
 @media (max-width: 640px) {
