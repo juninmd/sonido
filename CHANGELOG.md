@@ -2,6 +2,12 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [4.1.2](https://github.com/juninmd/sonido/compare/v4.1.1...v4.1.2) (2026-12-26)
+
+### Bug Fixes
+
+* **progress:** fill the bars from the reading start instead of the middle ([#248](https://github.com/juninmd/sonido/issues/248)) ([3892d22](https://github.com/juninmd/sonido/commit/3892d2297c98b8326efa2976d1c0b3d0b1de399c))
+
 ## [4.1.1](https://github.com/juninmd/sonido/compare/v4.1.0...v4.1.1) (2026-12-26)
 
 ### Bug Fixes
