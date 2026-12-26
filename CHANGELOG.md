@@ -2,6 +2,12 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [4.1.1](https://github.com/juninmd/sonido/compare/v4.1.0...v4.1.1) (2026-12-26)
+
+### Bug Fixes
+
+* **inline-edit:** keep the focus in the field when saving fails ([#249](https://github.com/juninmd/sonido/issues/249)) ([34045b4](https://github.com/juninmd/sonido/commit/34045b417d6878e1aa121093a9e3fefd09d47a21))
+
 # [4.1.0](https://github.com/juninmd/sonido/compare/v4.0.1...v4.1.0) (2026-12-25)
 
 ### Bug Fixes
