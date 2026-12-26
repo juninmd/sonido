@@ -40,6 +40,9 @@
   transform-origin: left;
   transition: transform var(--sn-dur-data) var(--sn-ease);
 }
+[dir="rtl"] .sn-progress__bar {
+  transform-origin: right;
+}
 .sn-progress--accent .sn-progress__bar {
   background: var(--sn-color-accent);
 }

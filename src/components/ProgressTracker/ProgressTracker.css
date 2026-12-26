@@ -35,8 +35,11 @@
   height: 100%;
   border-radius: inherit;
   background: var(--sn-color-accent);
-  transform-origin: inline-start;
+  transform-origin: left;
   transition: transform var(--sn-dur-data) var(--sn-ease);
+}
+[dir="rtl"] .sn-progresstracker__fill {
+  transform-origin: right;
 }
 .sn-progresstracker__list {
   grid-template-columns: minmax(0, 1fr);
