@@ -2,6 +2,12 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [4.2.1](https://github.com/juninmd/sonido/compare/v4.2.0...v4.2.1) (2026-12-26)
+
+### Bug Fixes
+
+* **site:** apply v2 visual QA guardrails on mobile pagination and search ([#252](https://github.com/juninmd/sonido/issues/252)) ([72fd537](https://github.com/juninmd/sonido/commit/72fd5371fe5abd8f6da69186f1dbbdaedbc2cd8d))
+
 # [4.2.0](https://github.com/juninmd/sonido/compare/v4.1.3...v4.2.0) (2026-12-26)
 
 ### Features
