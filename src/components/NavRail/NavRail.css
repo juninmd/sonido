@@ -4,7 +4,9 @@
   gap: var(--sn-space-4);
   width: 248px;
   max-width: 100%;
+  max-height: 100dvh;
   box-sizing: border-box;
+  overflow-y: auto;
   /* Menu solto da borda: painel arredondado com respiro em volta. */
   margin: var(--sn-space-3);
   margin-inline-end: 0;

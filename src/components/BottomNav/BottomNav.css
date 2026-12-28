@@ -20,11 +20,14 @@
   min-width: 0;
   min-height: 52px;
   padding: var(--sn-space-2) 0;
+  overflow: hidden;
   border: 0;
   border-radius: var(--sn-radius);
   background: none;
   color: var(--sn-color-text-dim);
   font: 600 var(--sn-text-xs) / 1.2 var(--sn-font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
   cursor: pointer;
 }
 .sn-bottomnav button[aria-current] {

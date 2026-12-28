@@ -1,14 +1,36 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-// Barreira de layout: toda história (componentes e telas prontas) em 9 larguras (celular pequeno a monitor ultrawide), sem imagem de referência.
+// Barreira de layout: toda história (componentes e telas prontas) nas 20 resoluções reais
+// (celular, tablet, desktop e ultrawide), sem imagem de referência.
 // Falha quando a página rola para o lado, quando há texto abaixo de 13px ou alvo clicável abaixo de 24px.
 // Roda com o Storybook já construído (npm run build:docs), no mesmo job da regressão visual.
 const index = JSON.parse(readFileSync(new URL("../storybook-static/index.json", import.meta.url), "utf8"));
 const STORIES: string[] = Object.values(index.entries as Record<string, { id: string; type: string }>)
   .filter((e) => e.type === "story")
   .map((e) => e.id);
-const WIDTHS = [320, 390, 768, 1024, 1280, 1440, 1920, 2560, 3440];
+const RESOLUTIONS = [
+  [320, 568],
+  [360, 640],
+  [390, 844],
+  [667, 375],
+  [844, 390],
+  [640, 720],
+  [720, 900],
+  [960, 540],
+  [800, 600],
+  [768, 1024],
+  [1024, 768],
+  [1024, 600],
+  [1280, 720],
+  [1366, 768],
+  [1440, 900],
+  [1920, 1080],
+  [2560, 1440],
+  [2560, 1080],
+  [3440, 1440],
+  [3840, 2160],
+].map(([width, height]) => ({ width, height }));
 
 test.describe.configure({ mode: "parallel" });
 
@@ -18,8 +40,8 @@ test.beforeEach(async ({ page }) => {
 
 for (const id of STORIES) {
   test(`layout · ${id}`, async ({ page }) => {
-    for (const width of WIDTHS) {
-      await page.setViewportSize({ width, height: 800 });
+    for (const { width, height } of RESOLUTIONS) {
+      await page.setViewportSize({ width, height });
       await page.goto(`/iframe.html?id=${encodeURIComponent(id)}&viewMode=story`);
       await page.locator("#storybook-root > *").first().waitFor();
       const issues = await page.evaluate(() => {
@@ -45,7 +67,7 @@ for (const id of STORIES) {
         }
         return [...new Set(out)];
       });
-      expect(issues, `${id} em ${width}px`).toEqual([]);
+      expect(issues, `${id} em ${width}x${height}`).toEqual([]);
     }
   });
 }

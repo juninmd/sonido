@@ -37,6 +37,9 @@
   display: grid;
   gap: var(--sn-space-2);
   width: min(22rem, calc(100% - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--sn-space-4);
   border: 1px solid var(--sn-glass-edge);
   border-radius: var(--sn-radius);
