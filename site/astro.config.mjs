@@ -1,4 +1,5 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { dirname, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
@@ -26,6 +27,73 @@ const componentPages = {
   },
 };
 
+/**
+ * Os blocos importam do pacote pelo índice; no site isso puxaria o CSS dos 250 componentes em cada página de bloco
+ * (e em cada iframe da galeria). Reescreve os imports dos blocos para o módulo de origem, como `scripts/site-demos.mjs`
+ * já faz com os exemplos. Imports só de tipo continuam pelo índice e somem no build.
+ */
+const blockImports = () => {
+  let sources = new Map();
+  try {
+    const registry = JSON.parse(readFileSync(src("../dist/registry.json"), "utf8"));
+    sources = new Map([...registry.components, ...registry.utilities].map((x) => [x.name, x.source]));
+  } catch {
+    // Sem registry ainda: cai no alias padrão.
+  }
+  const parse = (inner) =>
+    inner
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean)
+      .map((raw) => {
+        const typeOnly = raw.startsWith("type ");
+        const [imported, local] = raw.replace(/^type\s+/, "").split(/\s+as\s+/);
+        return { typeOnly, imported: imported.trim(), local: (local ?? imported).trim() };
+      });
+  const spec = (i) => (i.imported === i.local ? i.imported : `${i.imported} as ${i.local}`);
+  const pathFor = (id, source) =>
+    relative(dirname(id), src(`../${source}`))
+      .split(sep)
+      .join("/")
+      .replace(/\.(tsx?|jsx?)$/, "");
+  const rewrite = (clause, id) => {
+    const items = parse(clause.replace(/^\{|\}$/g, ""));
+    const groups = new Map();
+    const types = [];
+    for (const i of items) {
+      const source = !i.typeOnly && sources.get(i.imported);
+      if (!source) {
+        types.push(spec(i));
+        continue;
+      }
+      const p = pathFor(id, source);
+      const target = p.startsWith(".") ? p : `./${p}`;
+      groups.set(target, [...(groups.get(target) ?? []), spec(i)]);
+    }
+    return { groups, types };
+  };
+  return {
+    name: "sonido-block-imports",
+    enforce: "pre",
+    transform(code, id) {
+      if (!id.includes(`${sep}blocks${sep}`) || !/\.tsx?$/.test(id) || !code.includes("@juninmd/sonido")) return;
+      let out = code.replace(/import\s+\{([^}]+)\}\s+from\s+"@juninmd\/sonido";?/g, (_, clause) => {
+        const { groups, types } = rewrite(clause, id);
+        const lines = [...groups].map(([p, names]) => `import { ${names.join(", ")} } from "${p}";`);
+        if (types.length) lines.push(`import type { ${types.join(", ")} } from "@juninmd/sonido";`);
+        return lines.join("\n");
+      });
+      out = out.replace(/export\s+\{([^}]+)\}\s+from\s+"@juninmd\/sonido";?/g, (_, clause) => {
+        const { groups, types } = rewrite(clause, id);
+        const lines = [...groups].map(([p, names]) => `export { ${names.join(", ")} } from "${p}";`);
+        if (types.length) lines.push(`export type { ${types.join(", ")} } from "@juninmd/sonido";`);
+        return lines.join("\n");
+      });
+      return out === code ? undefined : { code: out, map: null };
+    },
+  };
+};
+
 // Site do Sonido (GitHub Pages): páginas estáticas em Astro, componentes do próprio Sonido renderizados no
 // build e hidratados só onde há interação. O Storybook continua como playground, publicado em /storybook/.
 export default defineConfig({
@@ -40,7 +108,7 @@ export default defineConfig({
   build: { inlineStylesheets: "never" },
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   vite: {
-    plugins: [sonidoCssLayers()],
+    plugins: [blockImports(), sonidoCssLayers()],
     resolve: {
       alias: [
         // Exemplos e blocos importam o pacote como quem usa; aqui aponta para o código-fonte.
