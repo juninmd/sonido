@@ -95,6 +95,8 @@ export function TimePicker({
   const [text, setText] = useState(() => (value !== null ? formatTime(value, locale, cycle) : ""));
   const [open, setOpen] = useState(false);
   const [highlight, setHighlight] = useState(-1);
+  // Quem digitou confirma o texto com Enter; o item destacado só vale depois das setas.
+  const typing = useRef(false);
   const lastGood = useRef<number | null>(value);
   const focused = useRef(false);
   const listRef = useRef<HTMLDivElement>(null);
@@ -166,6 +168,7 @@ export function TimePicker({
     const raw = e.target.value;
     setText(raw);
     const parsed = parseTyped(raw, locale);
+    typing.current = true;
     if (parsed !== null && parsed >= startMin && parsed <= endMin) {
       setHighlight(nearestAtOrBelow(parsed));
       if (open) return;
@@ -178,6 +181,7 @@ export function TimePicker({
     const perHour = Math.max(1, Math.round(60 / listStep));
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
+      typing.current = false;
       const dir = e.key === "ArrowDown" ? 1 : -1;
       if (!open) {
         const base =
@@ -194,14 +198,18 @@ export function TimePicker({
       }
     } else if (e.key === "PageDown" || e.key === "PageUp") {
       e.preventDefault();
+      typing.current = false;
       if (!open) setOpen(true);
       setHighlight((h) =>
         Math.min(options.length - 1, Math.max(0, (h === -1 ? 0 : h) + (e.key === "PageDown" ? perHour : -perHour))),
       );
     } else if (e.key === "Enter") {
       e.preventDefault();
-      if (open && highlight >= 0 && options[highlight] !== undefined) pick(options[highlight]);
-      else commitText();
+      if (open && !typing.current && options[highlight] !== undefined) pick(options[highlight]);
+      else {
+        commitText();
+        setOpen(false);
+      }
     } else if (e.key === "Escape") {
       // Fecha só a lista, não o diálogo em volta.
       if (open) {
