@@ -52,6 +52,12 @@ export function parseTyped(raw: string, locale: string): number | null {
   } else if (words.pm && text.endsWith(words.pm)) {
     period = "pm";
     text = text.slice(0, -words.pm.length).trim();
+  } else if (words.am && text.startsWith(words.am)) {
+    period = "am";
+    text = text.slice(words.am.length).trim();
+  } else if (words.pm && text.startsWith(words.pm)) {
+    period = "pm";
+    text = text.slice(words.pm.length).trim();
   }
   text = text.replace(/^(\d{1,2})\.(\d{2})$/, "$1:$2");
 
@@ -74,9 +80,9 @@ export function parseTyped(raw: string, locale: string): number | null {
   }
   if (minute > 59) return null;
   if (period) {
-    if (hour < 1 || hour > 12) return null;
-    if (period === "am") hour = hour === 12 ? 0 : hour;
-    else if (hour !== 12) hour += 12;
+    // 12 e 0 são a mesma hora: o inglês escreve 12:30 PM, o japonês, 午後0:30.
+    if (hour > 12) return null;
+    hour = (hour % 12) + (period === "pm" ? 12 : 0);
   } else if (hour > 23) {
     return null;
   }
@@ -85,7 +91,8 @@ export function parseTyped(raw: string, locale: string): number | null {
 
 export function resolveCycle(hourCycle: 12 | 24 | undefined, locale: string): 12 | 24 {
   if (hourCycle) return hourCycle;
-  const resolved = new Intl.DateTimeFormat(locale).resolvedOptions().hourCycle;
+  // Sem pedir a hora, `hourCycle` vem vazio e todo idioma viraria 24 horas.
+  const resolved = new Intl.DateTimeFormat(locale, { hour: "numeric" }).resolvedOptions().hourCycle;
   return resolved === "h11" || resolved === "h12" ? 12 : 24;
 }
 

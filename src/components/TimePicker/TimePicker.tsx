@@ -261,7 +261,7 @@ export function TimePicker({
           value={text}
           placeholder={placeholderText}
           disabled={disabled}
-          inputMode="numeric"
+          inputMode={cycle === 12 ? "text" : "numeric"}
           autoComplete="off"
           spellCheck={false}
           onChange={onInputChange}
