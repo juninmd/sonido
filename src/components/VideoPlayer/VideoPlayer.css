@@ -1,7 +1,12 @@
 .sn-player {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--sn-space-2);
+  width: 100%;
+  max-width: min(100%, 1280px, calc(85dvh * 16 / 9));
+  max-height: min(85dvh, 720px);
+  margin-inline: auto;
   min-width: 0;
   overflow: hidden;
   border-radius: var(--sn-radius);
@@ -23,6 +28,8 @@
   box-shadow: var(--sn-ring);
 }
 .sn-player:fullscreen {
+  max-width: none;
+  max-height: none;
   align-content: center;
   border-radius: 0;
 }

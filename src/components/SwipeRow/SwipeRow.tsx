@@ -78,7 +78,7 @@ export function SwipeRow({ children, actions, itemLabel, className, ...rest }: S
         if (e.key === "Escape" && open) set(false, "more");
       }}
     >
-      <div className="sn-swipe__actions" inert={!open}>
+      <div className="sn-swipe__actions" inert={!open} aria-hidden={!open}>
         {actions.map((a, i) => (
           <button
             key={a.label}

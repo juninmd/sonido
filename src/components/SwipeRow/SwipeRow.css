@@ -9,6 +9,15 @@
   inset-block: 0;
   inset-inline-end: 0;
   display: flex;
+  visibility: hidden;
+  pointer-events: none;
+}
+.sn-swipe--open .sn-swipe__actions {
+  visibility: visible;
+  pointer-events: auto;
+}
+.sn-swipe--dragging .sn-swipe__actions {
+  visibility: visible;
 }
 .sn-swipe__action {
   display: inline-flex;

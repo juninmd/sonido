@@ -1,6 +1,7 @@
 .sn-wheel {
   position: relative;
-  width: min(600px, 100%);
+  /* container-type zera a largura intrínseca em pai shrink-to-fit; a viewport define o piso. */
+  width: min(600px, calc(100vw - 4rem));
   aspect-ratio: 1;
   max-width: 100%;
   container-type: inline-size;

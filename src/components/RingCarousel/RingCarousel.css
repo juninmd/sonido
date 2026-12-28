@@ -50,6 +50,10 @@
   background: transparent;
   cursor: pointer;
 }
+.sn-ring3d__pick--back {
+  visibility: hidden;
+  pointer-events: none;
+}
 .sn-ring3d__item--front {
   opacity: 1;
 }
