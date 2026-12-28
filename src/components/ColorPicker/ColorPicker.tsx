@@ -118,7 +118,7 @@ export function ColorPicker({
           label={label}
         />
       </Popover>
-      {name && <input type="hidden" name={name} value={hex} readOnly />}
+      {name && <input type="hidden" name={name} value={hex} disabled={disabled} />}
     </span>
   );
 }

@@ -267,7 +267,7 @@ export function SelectMenu({
           </div>
         )}
       </div>
-      {name && <input type="hidden" name={name} value={value} />}
+      {name && <input type="hidden" name={name} value={value} disabled={disabled} />}
       {(error || hint) && (
         <p id={msgId} className="sn-field__msg">
           {error ?? hint}
