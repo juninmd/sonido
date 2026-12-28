@@ -2,6 +2,12 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [4.2.4](https://github.com/juninmd/sonido/compare/v4.2.3...v4.2.4) (2026-12-28)
+
+### Bug Fixes
+
+* **time-picker:** 12 ou 24 horas seguem o idioma ([#256](https://github.com/juninmd/sonido/issues/256)) ([346214f](https://github.com/juninmd/sonido/commit/346214f59deb3fc93784802fe9945358fa741f70))
+
 ## [4.2.3](https://github.com/juninmd/sonido/compare/v4.2.2...v4.2.3) (2026-12-28)
 
 ### Bug Fixes
