@@ -2,6 +2,12 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [4.3.1](https://github.com/juninmd/sonido/compare/v4.3.0...v4.3.1) (2026-12-28)
+
+### Bug Fixes
+
+* **lightbox:** clicar na legenda ou deslizar não fecha o visualizador ([#258](https://github.com/juninmd/sonido/issues/258)) ([855b156](https://github.com/juninmd/sonido/commit/855b1560a26cc9dc52c8d52ccae74e73f17bcd84))
+
 # [4.3.0](https://github.com/juninmd/sonido/compare/v4.2.4...v4.3.0) (2026-12-28)
 
 ### Features
