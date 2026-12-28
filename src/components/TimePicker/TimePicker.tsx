@@ -99,6 +99,8 @@ export function TimePicker({
   const typing = useRef(false);
   const lastGood = useRef<number | null>(value);
   const focused = useRef(false);
+  // Só o que a pessoa digitou vira valor: sair do campo sem editar não avisa mudança.
+  const dirty = useRef(false);
   const listRef = useRef<HTMLDivElement>(null);
   const optionRefs = useRef<Array<HTMLDivElement | null>>([]);
 
@@ -134,14 +136,23 @@ export function TimePicker({
     return idx;
   };
 
+  const showLastGood = () => {
+    dirty.current = false;
+    setText(lastGood.current !== null ? formatTime(lastGood.current, locale, cycle) : "");
+  };
+
   const apply = (mins: number | null) => {
     lastGood.current = mins;
     if (!controlled) setInner(mins);
-    setText(mins !== null ? formatTime(mins, locale, cycle) : "");
+    showLastGood();
     onChange?.(mins !== null ? toHHMM(mins) : null);
   };
 
   const commitText = () => {
+    if (!dirty.current) {
+      showLastGood();
+      return;
+    }
     if (!text.trim()) {
       apply(null);
       return;
@@ -166,6 +177,7 @@ export function TimePicker({
 
   const onInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
+    dirty.current = true;
     setText(raw);
     const parsed = parseTyped(raw, locale);
     typing.current = true;
@@ -215,7 +227,7 @@ export function TimePicker({
       if (open) {
         e.preventDefault();
         setOpen(false);
-      } else setText(lastGood.current !== null ? formatTime(lastGood.current, locale, cycle) : "");
+      } else showLastGood();
     }
   };
 
@@ -305,7 +317,7 @@ export function TimePicker({
           {error ?? hint}
         </p>
       )}
-      {name && <input type="hidden" name={name} value={value !== null ? toHHMM(value) : ""} readOnly />}
+      {name && <input type="hidden" name={name} value={value !== null ? toHHMM(value) : ""} disabled={disabled} />}
     </div>
   );
 }
