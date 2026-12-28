@@ -5,8 +5,8 @@
   box-sizing: border-box;
   width: 100%;
   max-width: none;
-  height: 100%;
-  max-height: none;
+  height: 100dvh;
+  max-height: 100dvh;
   margin: 0;
   padding: 0;
   border: 0;
@@ -61,7 +61,7 @@
   min-height: 0;
   align-items: center;
   justify-content: center;
-  padding-inline: var(--sn-space-6);
+  padding-inline: calc(var(--sn-space-2) + 44px + var(--sn-space-2));
 }
 .sn-lightbox__stage img {
   max-width: 100%;
@@ -83,6 +83,9 @@
   padding: var(--sn-space-3) var(--sn-space-5);
   text-align: center;
   font-size: var(--sn-text-sm);
+}
+.sn-lightbox__caption:empty {
+  display: none;
 }
 .sn-gallery {
   display: flex;

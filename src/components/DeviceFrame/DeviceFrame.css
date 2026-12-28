@@ -17,7 +17,7 @@
 
 /* Notebook */
 .sn-device--laptop {
-  width: min(100%, 560px);
+  width: min(100%, 560px, calc(85dvh * 16 / 11));
   padding-inline: 6%;
 }
 .sn-device__lid {
@@ -56,7 +56,7 @@
 
 /* Celular */
 .sn-device--phone {
-  width: min(100%, 220px);
+  width: min(100%, 220px, calc(85dvh * 0.35));
   padding: 3.5%;
   border-radius: var(--sn-radius-xl);
   border: 1px solid var(--sn-color-border);

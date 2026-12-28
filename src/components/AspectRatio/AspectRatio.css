@@ -1,6 +1,8 @@
 .sn-aspect-ratio {
   position: relative;
   width: 100%;
+  min-height: 0;
+  max-height: min(100%, var(--sn-aspect-max-height, 85dvh));
   overflow: hidden;
   border-radius: inherit;
 }

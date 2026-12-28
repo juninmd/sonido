@@ -9,7 +9,9 @@
   display: grid;
   justify-content: center;
   overflow: hidden;
-  padding-block: var(--sn-space-6);
+  container-type: inline-size;
+  max-height: min(480px, 80dvh);
+  padding-block: min(var(--sn-space-6), 4dvh);
   perspective: 1100px;
   border-radius: var(--sn-radius);
   touch-action: pan-y;
@@ -21,7 +23,7 @@
 }
 .sn-ring3d__ring {
   display: grid;
-  width: min(var(--sn-ring-width), 70vw);
+  width: min(var(--sn-ring-width), 70cqi);
   margin: 0;
   padding: 0;
   list-style: none;
