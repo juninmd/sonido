@@ -67,9 +67,12 @@ export function Popover({
     if (!isOpen) return;
     const el = layer.current;
     if (native && el && !el.matches(":popover-open")) el.showPopover();
-    const focusable = layer.current?.querySelector<HTMLElement>(
-      "[data-autofocus], button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])",
-    );
+    // querySelector com lista devolve o 1º na ordem do DOM, não o 1º da lista.
+    const focusable =
+      layer.current?.querySelector<HTMLElement>("[data-autofocus]:not([disabled])") ??
+      layer.current?.querySelector<HTMLElement>(
+        "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])",
+      );
     (focusable ?? layer.current)?.focus();
     const onDown = (e: PointerEvent) => {
       const t = e.target as Node;
