@@ -40,11 +40,19 @@ export function Lyrics({
   ...rest
 }: LyricsProps) {
   const { messages } = useSonido();
+  const listRef = useRef<HTMLOListElement | null>(null);
   const activeRef = useRef<HTMLLIElement | null>(null);
 
   useEffect(() => {
     if (activeIndex < 0) return;
-    activeRef.current?.scrollIntoView?.({ block: "center" });
+    const list = listRef.current;
+    const item = activeRef.current;
+    if (!list || !item) return;
+    const listRect = list.getBoundingClientRect?.();
+    const itemRect = item.getBoundingClientRect?.();
+    if (!listRect || !itemRect) return;
+    const top = list.scrollTop + (itemRect.top - listRect.top) - (list.clientHeight - itemRect.height) / 2;
+    list.scrollTo?.({ top: Math.max(0, top), behavior: "auto" });
   }, [activeIndex]);
 
   return (
@@ -54,7 +62,7 @@ export function Lyrics({
       className={cx("sn-lyrics", `sn-lyrics--${variant}`, className)}
       aria-label={label ?? messages.lyrics}
     >
-      <ol className="sn-lyrics__list">
+      <ol ref={listRef} className="sn-lyrics__list">
         {lines.map((line, index) => {
           const active = index === activeIndex;
           const text = <span className="sn-lyrics__text">{line.text}</span>;

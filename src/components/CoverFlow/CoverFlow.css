@@ -17,7 +17,7 @@
 .sn-coverflow__card {
   grid-area: 1 / 1;
   box-sizing: border-box;
-  width: min(240px, 62%);
+  width: min(240px, 62%, calc(65dvh * 3 / 4));
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border: 1px solid var(--sn-glass-edge);
