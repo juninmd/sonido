@@ -2,6 +2,14 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [4.3.3](https://github.com/juninmd/sonido/compare/v4.3.2...v4.3.3) (2026-12-28)
+
+### Bug Fixes
+
+* **blocks:** fix responsive collisions, grids, and ultrawide layout across blocks ([#261](https://github.com/juninmd/sonido/issues/261)) ([b32fd1a](https://github.com/juninmd/sonido/commit/b32fd1a3498d67c4aa669064b20ab0c4e858c264))
+* **components:** resolve responsive interactive overlaps and enforce 1440px/2560px checks ([#262](https://github.com/juninmd/sonido/issues/262)) ([d9bf728](https://github.com/juninmd/sonido/commit/d9bf72876acbf793524c1c8e33072fdadfb1efd8))
+* **site:** make Astro docs and showcase pages responsive across all viewports ([#260](https://github.com/juninmd/sonido/issues/260)) ([1ec986a](https://github.com/juninmd/sonido/commit/1ec986abebd0178d4a1e5e6fb5a959c35d4d8cb5))
+
 ## [4.3.2](https://github.com/juninmd/sonido/compare/v4.3.1...v4.3.2) (2026-12-28)
 
 ### Bug Fixes
