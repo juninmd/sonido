@@ -35,7 +35,7 @@ export default function Playground({ base }: { base: string }) {
     <>
       <h1 className="site-h1 site-h1--doc">{state.title}</h1>
       <p className="site-lead">Edite o código: o resultado atualiza na hora. Todo o pacote está no escopo.</p>
-      <div className="site-preview" style={{ marginTop: "var(--sn-space-6)" }}>
+      <div className="site-preview site-playground" style={{ marginTop: "var(--sn-space-5)" }}>
         <LiveEditor code={toLive(state.code)} copy={state.code} />
       </div>
     </>

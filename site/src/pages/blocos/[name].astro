@@ -40,13 +40,27 @@ const base = import.meta.env.BASE_URL;
       }
     </style>
   </head>
-  <body class="sn-body">
+  <body class="sn-body site-blockpage">
     <div class="site-blockbar">
-      <a href={`${base}blocos/`}>← Blocos</a>
-      <strong>{b.title}</strong>
-      <code>{b.add}</code>
-      <a href={`https://github.com/juninmd/sonido/blob/main/blocks/${b.file}`} rel="noopener" style="margin-inline-start:auto">Ver o código</a>
+      <div class="site-blockbar__inner">
+        <a class="site-blockbar__back" href={`${base}blocos/`}>← Blocos</a>
+        <strong class="site-blockbar__title">{b.title}</strong>
+        <code class="site-blockbar__cmd" title={b.add}>{b.add}</code>
+        <a class="site-blockbar__code" href={`https://github.com/juninmd/sonido/blob/main/blocks/${b.file}`} rel="noopener">Ver o código</a>
+      </div>
     </div>
     <BlockHost client:load name={b.export} />
+    <script is:inline>
+      (() => {
+        const bar = document.querySelector(".site-blockbar");
+        const sync = () =>
+          document.documentElement.style.setProperty(
+            "--site-blockbar-h",
+            `${bar ? Math.round(bar.getBoundingClientRect().height) : 0}px`,
+          );
+        sync();
+        window.addEventListener("resize", sync);
+      })();
+    </script>
   </body>
 </html>
