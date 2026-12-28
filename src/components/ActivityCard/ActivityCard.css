@@ -120,15 +120,26 @@
   overflow: hidden;
 }
 .sn-activity__controls {
-  position: relative;
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
   align-items: center;
-  gap: var(--sn-space-4);
+  justify-items: center;
+  gap: var(--sn-space-3);
 }
+.sn-activity__controls > :nth-child(1) {
+  grid-column: 2;
+}
+.sn-activity__controls > :nth-child(2) {
+  grid-column: 3;
+}
+.sn-activity__controls > :nth-child(3) {
+  grid-column: 4;
+}
+.sn-activity__controls > :nth-child(4),
 .sn-activity__cast {
-  position: absolute;
-  inset-inline-end: 0;
+  position: static;
+  grid-column: 5;
+  justify-self: end;
 }
 
 /* Gravação */

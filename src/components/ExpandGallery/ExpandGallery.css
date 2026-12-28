@@ -1,7 +1,7 @@
 .sn-expand {
   display: flex;
   gap: var(--sn-space-2);
-  height: 320px;
+  height: min(320px, 75dvh);
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -75,6 +75,6 @@
 @media (max-width: 560px) {
   .sn-expand {
     flex-direction: column;
-    height: 420px;
+    height: min(420px, 75dvh);
   }
 }

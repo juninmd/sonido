@@ -13,7 +13,7 @@ const code = `function Demo() {
   const [pip, setPip] = useState(false);
   const [idle, setIdle] = useState(false);
   return (
-    <div style={{ position: "relative", aspectRatio: "16 / 9", overflow: "hidden", borderRadius: "var(--sn-radius-lg)", background: "var(--sn-color-surface-hover)" }}>
+    <div style={{ position: "relative", width: "min(100%, calc(85dvh * 16 / 9))", aspectRatio: "16 / 9", overflow: "hidden", borderRadius: "var(--sn-radius-lg)", background: "var(--sn-color-surface-hover)" }}>
       <VideoControls
         status={status}
         time={{ current, duration: 1320 }}
