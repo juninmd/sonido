@@ -2,6 +2,12 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [4.3.4](https://github.com/juninmd/sonido/compare/v4.3.3...v4.3.4) (2026-12-28)
+
+### Bug Fixes
+
+* **players:** garantir responsividade de players e mídia em todas as resoluções ([#263](https://github.com/juninmd/sonido/issues/263)) ([afe7a13](https://github.com/juninmd/sonido/commit/afe7a13c26ded6ada239038594a03c5f29eb4db0))
+
 ## [4.3.3](https://github.com/juninmd/sonido/compare/v4.3.2...v4.3.3) (2026-12-28)
 
 ### Bug Fixes
