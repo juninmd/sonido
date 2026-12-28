@@ -97,6 +97,8 @@ export function TimePicker({
   const [highlight, setHighlight] = useState(-1);
   const lastGood = useRef<number | null>(value);
   const focused = useRef(false);
+  // Só o que a pessoa digitou vira valor: sair do campo sem editar não avisa mudança.
+  const dirty = useRef(false);
   const listRef = useRef<HTMLDivElement>(null);
   const optionRefs = useRef<Array<HTMLDivElement | null>>([]);
 
@@ -132,14 +134,23 @@ export function TimePicker({
     return idx;
   };
 
+  const showLastGood = () => {
+    dirty.current = false;
+    setText(lastGood.current !== null ? formatTime(lastGood.current, locale, cycle) : "");
+  };
+
   const apply = (mins: number | null) => {
     lastGood.current = mins;
     if (!controlled) setInner(mins);
-    setText(mins !== null ? formatTime(mins, locale, cycle) : "");
+    showLastGood();
     onChange?.(mins !== null ? toHHMM(mins) : null);
   };
 
   const commitText = () => {
+    if (!dirty.current) {
+      showLastGood();
+      return;
+    }
     if (!text.trim()) {
       apply(null);
       return;
@@ -164,6 +175,7 @@ export function TimePicker({
 
   const onInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
+    dirty.current = true;
     setText(raw);
     const parsed = parseTyped(raw, locale);
     if (parsed !== null && parsed >= startMin && parsed <= endMin) {
@@ -207,7 +219,7 @@ export function TimePicker({
       if (open) {
         e.preventDefault();
         setOpen(false);
-      } else setText(lastGood.current !== null ? formatTime(lastGood.current, locale, cycle) : "");
+      } else showLastGood();
     }
   };
 
