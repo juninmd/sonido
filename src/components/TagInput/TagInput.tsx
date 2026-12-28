@@ -294,7 +294,7 @@ export function TagInput({
           }}
         />
       </div>
-      {name && tags.map((tag) => <input key={tag} type="hidden" name={name} value={tag} readOnly />)}
+      {name && tags.map((tag) => <input key={tag} type="hidden" name={name} value={tag} disabled={disabled} />)}
       <TagFoot msgId={msgId} countId={countId} message={error ?? hint} count={tags.length} max={max} />
       <span className="sn-visually-hidden" role="status">
         {announce}

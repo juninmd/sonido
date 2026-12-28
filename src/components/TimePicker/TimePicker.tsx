@@ -297,7 +297,7 @@ export function TimePicker({
           {error ?? hint}
         </p>
       )}
-      {name && <input type="hidden" name={name} value={value !== null ? toHHMM(value) : ""} readOnly />}
+      {name && <input type="hidden" name={name} value={value !== null ? toHHMM(value) : ""} disabled={disabled} />}
     </div>
   );
 }
