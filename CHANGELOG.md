@@ -2,6 +2,13 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [4.2.2](https://github.com/juninmd/sonido/compare/v4.2.1...v4.2.2) (2026-12-28)
+
+### Bug Fixes
+
+* **forms:** campos desabilitados não enviam mais o valor no formulário ([#253](https://github.com/juninmd/sonido/issues/253)) ([b0a6dba](https://github.com/juninmd/sonido/commit/b0a6dba81c8f25d24a8f64fc81357d56e2ddf298))
+* **time-picker:** entrar e sair do campo sem editar não chama onChange ([#254](https://github.com/juninmd/sonido/issues/254)) ([71baab0](https://github.com/juninmd/sonido/commit/71baab0b714e8dcbc5ecd4db1bcff5f14a2feef7))
+
 ## [4.2.1](https://github.com/juninmd/sonido/compare/v4.2.0...v4.2.1) (2026-12-26)
 
 ### Bug Fixes
