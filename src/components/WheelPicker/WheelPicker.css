@@ -3,6 +3,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sn-space-2);
+  max-width: 100%;
+  overflow: hidden;
+  contain: layout paint;
   padding: var(--sn-space-2);
   border-radius: var(--sn-radius-lg);
   background: var(--sn-glass-fill), var(--sn-glass);
@@ -35,6 +38,7 @@
   min-width: 64px;
   margin: 0;
   padding: calc(var(--sn-wheelpicker-row) * (var(--sn-wheelpicker-rows) - 1) / 2) 0;
+  overflow-x: hidden;
   overflow-y: auto;
   scrollbar-gutter: stable;
   overscroll-behavior: contain;

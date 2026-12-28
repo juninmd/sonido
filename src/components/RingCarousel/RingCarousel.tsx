@@ -38,6 +38,11 @@ export function RingCarousel({
   const delta = ((((current - turn + half) % n) + n) % n) - half;
   if (delta !== 0) setTurn(turn + delta);
   const radius = Math.round(itemWidth / 2 / Math.tan(Math.PI / Math.max(3, n))) + 16;
+  const step = 360 / n;
+  const facing = (i: number) => {
+    const relative = (((((i - turn) * step) % 360) + 540) % 360) - 180;
+    return Math.abs(relative) < 90;
+  };
   const go = (next: number) => {
     const wrapped = ((next % n) + n) % n;
     setInner(wrapped);
@@ -99,7 +104,7 @@ export function RingCarousel({
                 <button
                   type="button"
                   tabIndex={-1}
-                  className="sn-ring3d__pick"
+                  className={cx("sn-ring3d__pick", !facing(i) && "sn-ring3d__pick--back")}
                   aria-label={`${i + 1}/${items.length}`}
                   // O arrasto que começou aqui já navegou.
                   onClick={() => {

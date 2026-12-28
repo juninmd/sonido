@@ -1,7 +1,11 @@
 .sn-lyrics {
   display: grid;
   gap: var(--sn-space-3);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
+  overflow: hidden;
   container-type: inline-size;
   padding: var(--sn-space-4);
   border: 1px solid var(--sn-color-border-soft);
@@ -11,6 +15,7 @@
 .sn-lyrics__list {
   display: grid;
   gap: var(--sn-space-1);
+  min-width: 0;
   max-height: 320px;
   margin: 0;
   padding: 0;
@@ -22,7 +27,9 @@
 }
 .sn-lyrics__line {
   display: block;
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
   margin: 0;
   padding: var(--sn-space-2) var(--sn-space-3);
   border: 0;
@@ -31,6 +38,7 @@
   color: var(--sn-color-text-dim);
   font: 600 var(--sn-text-sm) / 1.5 var(--sn-font);
   text-align: start;
+  overflow-wrap: anywhere;
 }
 button.sn-lyrics__line {
   cursor: pointer;

@@ -3,7 +3,7 @@ import type { Tone } from "../../utils/tone";
 export const TAU = Math.PI * 2;
 export const RINGS = 3;
 /** Raio de cada anel (do externo ao interno), em % da largura da roda. */
-export const RING_RADIUS = [44, 34.5, 25];
+export const RING_RADIUS = [45, 34, 23];
 
 export interface WheelItem {
   /** Identidade estável do item. */
@@ -41,7 +41,9 @@ export function layoutWheel(items: WheelItem[], max = 24): WheelWord[] {
   const words: WheelWord[] = [];
   let k = 0;
   ringCounts(ranked.length).forEach((count, ring) => {
-    const offset = ring === 0 ? 0 : (ring * Math.PI) / Math.max(1, count) / 1.5;
+    // Anéis externo e médio se alinham só na horizontal (0°/180°), onde a caixa do rótulo não
+    // cresce; o interno sai a 45° para não empilhar três palavras no mesmo eixo.
+    const offset = ring === 2 ? Math.PI / 4 : 0;
     for (let j = 0; j < count; j++, k++) {
       const item = ranked[k] as WheelItem;
       words.push({

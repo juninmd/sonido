@@ -43,10 +43,11 @@ const norm = (o: string | WheelOption): WheelOption => (typeof o === "string" ? 
 interface ColumnProps {
   column: WheelColumn;
   value: string;
+  rows: 3 | 5 | 7;
   onPick: (v: string) => void;
 }
 
-function Column({ column, value, onPick }: ColumnProps) {
+function Column({ column, value, onPick, rows }: ColumnProps) {
   const reduced = useReducedMotion();
   const id = useId();
   const ul = useRef<HTMLDivElement>(null);
@@ -67,6 +68,31 @@ function Column({ column, value, onPick }: ColumnProps) {
     const li = el?.children[i] as HTMLElement | undefined;
     return el && li ? li.offsetTop + li.offsetHeight / 2 - el.clientHeight / 2 : 0;
   };
+  const half = Math.floor(rows / 2);
+  const nearest = (el: HTMLElement, center: number) => {
+    let best = 0;
+    let dist = Number.POSITIVE_INFINITY;
+    Array.from(el.children).forEach((child, k) => {
+      const li = child as HTMLElement;
+      const d = Math.abs(li.offsetTop + li.offsetHeight / 2 - center);
+      if (d < dist) {
+        dist = d;
+        best = k;
+      }
+    });
+    return best;
+  };
+  // Fora da janela visível o option continua no DOM para o scroll-snap nativo, mas some para
+  // hit-test/leitor de tela às cegas não o encontram fora do recorte da coluna.
+  const paintWindow = (el: HTMLElement) => {
+    const best = nearest(el, el.scrollTop + el.clientHeight / 2);
+    Array.from(el.children).forEach((child, k) => {
+      const li = child as HTMLElement;
+      const visible = Math.abs(k - best) <= half;
+      li.style.opacity = visible ? "" : "0";
+      li.style.pointerEvents = visible ? "" : "none";
+    });
+  };
 
   // Mantém a roda no valor (inclusive quando ele muda por fora).
   // biome-ignore lint/correctness/useExhaustiveDependencies: centerOf lê o DOM.
@@ -74,31 +100,27 @@ function Column({ column, value, onPick }: ColumnProps) {
     const el = ul.current;
     if (!el) return;
     const top = centerOf(idx);
-    if (Math.abs(el.scrollTop - top) < 2) return;
+    if (Math.abs(el.scrollTop - top) < 2) {
+      paintWindow(el);
+      return;
+    }
     lock.current = true;
     el.scrollTo?.({ top, behavior: reduced ? "instant" : "smooth" });
+    paintWindow(el);
     setTimeout(() => (lock.current = false), reduced ? 0 : 320);
   }, [idx, reduced]);
 
   useEffect(() => () => clearTimeout(settle.current), []);
 
   const onScroll = () => {
+    const el = ul.current;
+    if (!el) return;
+    paintWindow(el);
     if (lock.current) return;
     clearTimeout(settle.current);
     settle.current = setTimeout(() => {
-      const el = ul.current;
       if (!el) return;
-      const c = el.scrollTop + el.clientHeight / 2;
-      let best = 0;
-      let dist = Number.POSITIVE_INFINITY;
-      Array.from(el.children).forEach((li, k) => {
-        const h = li as HTMLElement;
-        const d = Math.abs(h.offsetTop + h.offsetHeight / 2 - c);
-        if (d < dist) {
-          dist = d;
-          best = k;
-        }
-      });
+      const best = nearest(el, el.scrollTop + el.clientHeight / 2);
       if (opts[best] && opts[best].value !== value) pick.current(opts[best].value);
     }, 90);
   };
@@ -147,6 +169,7 @@ function Column({ column, value, onPick }: ColumnProps) {
           role="option"
           aria-selected={i === idx}
           className="sn-wheelpicker__option"
+          style={Math.abs(i - idx) > half ? { opacity: 0, pointerEvents: "none" } : undefined}
           onClick={() => go(i)}
         >
           {o.label ?? o.value}
@@ -186,6 +209,7 @@ export function WheelPicker({
           <Column
             column={c}
             value={value[i] ?? norm(c.options[0] ?? "").value}
+            rows={rows}
             onPick={(v) => {
               const next = columns.map((col, k) => value[k] ?? norm(col.options[0] ?? "").value);
               next[i] = v;
