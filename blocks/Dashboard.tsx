@@ -71,18 +71,36 @@ const compactBrl = (n: number) =>
 const TONE = { Pago: "success", Pendente: "warning", Estornado: "danger" } as const;
 
 const COLUMNS: Column<Order>[] = [
-  { key: "id", label: "Pedido", render: (o) => o.id, sort: (o) => o.id },
-  { key: "customer", label: "Cliente", render: (o) => o.customer, sort: (o) => o.customer },
+  {
+    key: "id",
+    label: "Pedido",
+    render: (o) => <span className="sn-blk-num sn-blk-nowrap">{o.id}</span>,
+    sort: (o) => o.id,
+  },
+  {
+    key: "customer",
+    label: "Cliente",
+    render: (o) => <span className="sn-blk-nowrap">{o.customer}</span>,
+    sort: (o) => o.customer,
+  },
   {
     key: "status",
     label: "Status",
     render: (o) => (
-      <Badge tone={TONE[o.status]} dot>
-        {o.status}
-      </Badge>
+      <span className="sn-blk-nowrap">
+        <Badge tone={TONE[o.status]} dot>
+          {o.status}
+        </Badge>
+      </span>
     ),
   },
-  { key: "total", label: "Total", align: "end", render: (o) => formatBrl(o.total), sort: (o) => o.total },
+  {
+    key: "total",
+    label: "Total",
+    align: "end",
+    render: (o) => <span className="sn-blk-num sn-blk-nowrap">{formatBrl(o.total)}</span>,
+    sort: (o) => o.total,
+  },
 ];
 
 type Section = "overview" | "orders" | "customers" | "settings";
@@ -136,7 +154,7 @@ export function Dashboard({
           : "Igual à semana passada";
 
   return (
-    <div className="sn-blk">
+    <div className="sn-blk sn-blk-dash-screen">
       <div className="sn-blk-dash" data-nav={nav ? undefined : "off"}>
         {nav && (
           <div className="sn-blk-dash-rail">
