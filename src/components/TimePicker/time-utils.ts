@@ -18,23 +18,26 @@ export function formatTime(mins: number, locale: string, cycle: 12 | 24): string
   return new Intl.DateTimeFormat(locale, {
     hour: "numeric",
     minute: "2-digit",
-    hourCycle: cycle === 12 ? "h11" : "h23",
+    // `hour12` segue o idioma: 12:30 PM em inglês, 午後0:30 em japonês. Fixar "h11" escrevia 0:30 PM.
+    ...(cycle === 12 ? { hour12: true } : { hourCycle: "h23" }),
   }).format(new Date(2000, 0, 1, 0, mins));
 }
+
+/** O Intl troca o tipo de espaço em "a. m." conforme o formato; para comparar, todos viram espaço comum. */
+const plainSpaces = (text: string) => text.replace(/\s/g, " ");
 
 export function dayPeriodWords(locale: string): { am: string; pm: string } {
   const fmt = new Intl.DateTimeFormat(locale, { hour: "numeric", hourCycle: "h12" });
   const word = (hour: number) =>
-    fmt
-      .formatToParts(new Date(2000, 0, 1, hour))
-      .find((p) => p.type === "dayPeriod")
-      ?.value.toLowerCase() ?? "";
+    plainSpaces(
+      fmt.formatToParts(new Date(2000, 0, 1, hour)).find((p) => p.type === "dayPeriod")?.value ?? "",
+    ).toLowerCase();
   return { am: word(9), pm: word(21) };
 }
 
 /** Entende "9", "930", "9:30 pm", "21.30" e as palavras AM/PM do locale. */
 export function parseTyped(raw: string, locale: string): number | null {
-  let text = raw.trim().toLowerCase();
+  let text = plainSpaces(raw).trim().toLowerCase();
   if (!text) return null;
   const words = dayPeriodWords(locale);
   let period: "am" | "pm" | null = null;
