@@ -45,7 +45,8 @@ const BUDGET = {
   // 188 kB: +ArtifactCard e ArtifactViewer e os textos deles em pt/en/es (~1,7 kB).
   // 192,5 kB: +RelativeTime/formatRelative e +DiffViewer com parser de diff e textos em pt/en/es.
   // 194,5 kB: +InlineEdit com validação, salvamento assíncrono e textos em pt/en/es (~1,1 kB).
-  "dist/index.js": 194.5 * KB,
+  // 195 kB: +Form.Summary ligado ao useForm e registro de campos do Form.Field (~0,3 kB).
+  "dist/index.js": 195 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.

@@ -25,6 +25,7 @@ function Demo() {
       }}
       style={{ maxWidth: 420 }}
     >
+      <Form.Summary />
       <Form.Field name="nome">
         <TextField label="Nome" autoComplete="name" />
       </Form.Field>
@@ -65,7 +66,7 @@ const meta: Meta<typeof Form> = {
     docs: {
       description: {
         component:
-          "Formulário guiado por schema: o zod (ou qualquer objeto com `safeParse`) é a fonte única de regras, mensagens e tipos. `useForm` guarda o estado e valida ao sair do campo; `Form.Field` liga o controle (injeta valor, `onChange` e `error` nos componentes do Sonido, ou `aria-invalid` nos nativos); `Form.Submit` mostra carregando enquanto o envio roda. O zod não é dependência do Sonido: instale no seu app.",
+          "Formulário guiado por schema: o zod (ou qualquer objeto com `safeParse`) é a fonte única de regras, mensagens e tipos. `useForm` guarda o estado e valida ao sair do campo; `Form.Field` liga o controle (injeta valor, `onChange` e `error` nos componentes do Sonido, ou `aria-invalid` nos nativos); `Form.Summary` mostra o resumo de erros com links após o primeiro envio inválido; `Form.Submit` mostra carregando enquanto o envio roda. O zod não é dependência do Sonido: instale no seu app.",
       },
     },
   },
