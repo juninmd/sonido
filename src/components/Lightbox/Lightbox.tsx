@@ -35,6 +35,7 @@ export function Lightbox({ images, start = 0, label, onClose, previousLabel, nex
   const [index, setIndex] = useState(Math.min(Math.max(0, start), Math.max(0, count - 1)));
   const dialog = useRef<HTMLDialogElement>(null);
   const touchX = useRef<number | null>(null);
+  const swiped = useRef(false);
   const image = images[index];
 
   const go = useCallback((step: number) => setIndex((i) => (i + step + count) % count), [count]);
@@ -98,7 +99,14 @@ export function Lightbox({ images, start = 0, label, onClose, previousLabel, nex
         onClose();
       }}
       onClose={() => onClose()}
-      onClick={onClose}
+      onClick={(e) => {
+        if (swiped.current) {
+          swiped.current = false;
+          return;
+        }
+        if (e.target instanceof Element && e.target.closest(".sn-lightbox__caption, .sn-lightbox__bar, img")) return;
+        onClose();
+      }}
       onTouchStart={(e) => {
         touchX.current = e.touches[0]?.clientX ?? null;
       }}
@@ -107,8 +115,13 @@ export function Lightbox({ images, start = 0, label, onClose, previousLabel, nex
         touchX.current = null;
         const to = e.changedTouches[0]?.clientX;
         if (from === null || to === undefined) return;
-        if (to - from > SWIPE_PX) go(-1);
-        else if (from - to > SWIPE_PX) go(1);
+        if (to - from > SWIPE_PX) {
+          swiped.current = true;
+          go(-1);
+        } else if (from - to > SWIPE_PX) {
+          swiped.current = true;
+          go(1);
+        }
       }}
     >
       <div className="sn-lightbox__bar">
