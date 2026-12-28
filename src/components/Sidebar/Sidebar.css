@@ -3,6 +3,9 @@
   grid-template-columns: auto minmax(0, 1fr);
   min-height: 100%;
   box-sizing: border-box;
+  width: 100%;
+  max-width: var(--sn-blk-shell-max, 100rem);
+  margin-inline: auto;
   /* Respiro em volta do menu solto. */
   padding-block: var(--sn-space-3);
   padding-inline-start: var(--sn-space-3);

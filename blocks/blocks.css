@@ -2,9 +2,14 @@
 .sn-blk {
   /* Largura máxima do conteúdo das telas: em monitor wide e TV o fundo vai até a borda e o conteúdo fica centrado. */
   --sn-blk-max: 1440px;
+  /* Casca e painel: barra lateral e conteúdo ficam juntos dentro do mesmo limite no ultrawide. */
+  --sn-blk-shell-max: 1600px;
   font-family: var(--sn-font);
   color: var(--sn-color-text);
   container-type: inline-size;
+}
+.sn-blk-dash-screen {
+  background: var(--sn-color-bg);
 }
 .sn-blk-h {
   margin: 0;
@@ -21,6 +26,9 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   min-height: max(640px, 100dvh);
+  width: 100%;
+  max-width: var(--sn-blk-shell-max, 1600px);
+  margin-inline: auto;
   background: var(--sn-color-bg);
 }
 .sn-blk-dash[data-nav="off"] {
@@ -46,6 +54,12 @@
   padding: var(--sn-space-5);
   padding-inline: max(var(--sn-space-5), (100% - var(--sn-blk-max)) / 2);
   min-width: 0;
+  /* As consultas de conteúdo olham para esta coluna, não para a largura externa do bloco. */
+  container-type: inline-size;
+  container-name: sn-dash;
+}
+.sn-blk-nowrap {
+  white-space: nowrap;
 }
 .sn-blk-split {
   display: grid;
@@ -69,7 +83,7 @@
 .sn-blk-tabbar {
   display: none;
 }
-@container (max-width: 760px) {
+@container (max-width: 900px) {
   .sn-blk-tabbar {
     position: sticky;
     z-index: var(--sn-z-sticky);
@@ -88,14 +102,16 @@
   .sn-blk-dash-rail {
     display: none;
   }
-  .sn-blk-split {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .sn-blk-dash-main {
     padding: var(--sn-space-4);
   }
   .sn-blk-dash:not([data-nav="off"]) .sn-blk-dash-main {
     padding-block-end: calc(var(--sn-space-6) + 64px);
+  }
+}
+@container sn-dash (max-width: 700px) {
+  .sn-blk-split {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -359,12 +375,17 @@ h1.sn-blk-h {
 }
 .sn-blk-plans {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--sn-space-4);
   width: min(100%, 1040px);
   margin: 0 auto;
   padding: 0;
   list-style: none;
+}
+@container (max-width: 700px) {
+  .sn-blk-plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .sn-blk-plan {
   height: 100%;
@@ -415,7 +436,7 @@ h1.sn-blk-h {
 
 /* 404 */
 .sn-blk-404 {
-  max-width: 520px;
+  max-width: 760px;
 }
 .sn-blk-404 code {
   overflow-wrap: anywhere;
@@ -477,7 +498,7 @@ h1.sn-blk-h {
   color: var(--sn-color-text-dim);
   margin-inline-start: var(--sn-space-1);
 }
-@container (max-width: 720px) {
+@container sn-dash (max-width: 780px) {
   .sn-blk-headline {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
@@ -487,6 +508,19 @@ h1.sn-blk-h {
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--sn-space-3);
+  }
+}
+@container sn-dash (max-width: 520px) {
+  .sn-blk-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sn-space-3) var(--sn-space-4);
+  }
+  .sn-blk-facts > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .sn-blk-facts small {
+    white-space: nowrap;
   }
 }
 
@@ -584,9 +618,27 @@ h1.sn-blk-h {
   gap: var(--sn-space-3);
   min-width: 0;
 }
-/* Largura mínima folgada: valor em reais não quebra no meio do número no celular. */
+/* Três indicadores ocupam a linha inteira no tablet; no celular viram uma coluna. */
 .sn-blk-kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--sn-space-3);
+}
+@container sn-dash (max-width: 860px) {
+  .sn-blk-kpis .sn-stat {
+    padding: var(--sn-space-4);
+  }
+  .sn-blk-kpis .sn-stat__value {
+    font-size: clamp(1.5rem, 11cqi, 2.25rem);
+  }
+}
+@container sn-dash (max-width: 700px) {
+  .sn-blk-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Tabela de clientes: rola na horizontal no celular sem espremer moeda ou status. */
+.sn-blk-clients-table .sn-table {
+  min-width: 32rem;
 }

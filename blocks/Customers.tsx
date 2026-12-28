@@ -72,8 +72,23 @@ const COLUMNS: Column<Customer>[] = [
       </span>
     ),
   },
-  { key: "plan", label: "Plano", render: (c) => <Badge tone={TONE[c.plan]}>{c.plan}</Badge>, sort: (c) => c.plan },
-  { key: "spent", label: "Gasto", align: "end", render: (c) => formatBrl(c.spent), sort: (c) => c.spent },
+  {
+    key: "plan",
+    label: "Plano",
+    render: (c) => (
+      <span className="sn-blk-nowrap">
+        <Badge tone={TONE[c.plan]}>{c.plan}</Badge>
+      </span>
+    ),
+    sort: (c) => c.plan,
+  },
+  {
+    key: "spent",
+    label: "Gasto",
+    align: "end",
+    render: (c) => <span className="sn-blk-num sn-blk-nowrap">{formatBrl(c.spent)}</span>,
+    sort: (c) => c.spent,
+  },
 ];
 
 /** Lista de clientes: busca sem acento, filtro por plano, ordenação, paginação e estado vazio. */
@@ -168,9 +183,13 @@ export function Customers({ customers = CUSTOMERS, pageSize = 6, onAdd, status =
           />
         ) : (
           <>
-            <div className="sn-blk-scroll">
-              <DataTable label="Clientes" columns={COLUMNS} rows={rows} rowKey={(c) => c.id} />
-            </div>
+            <DataTable
+              label="Clientes"
+              className="sn-blk-clients-table"
+              columns={COLUMNS}
+              rows={rows}
+              rowKey={(c) => c.id}
+            />
             <div className="sn-blk-row">
               <p className="sn-blk-dim" aria-live="polite">
                 {`${(current - 1) * pageSize + 1}–${(current - 1) * pageSize + rows.length} de ${filtered.length}`}

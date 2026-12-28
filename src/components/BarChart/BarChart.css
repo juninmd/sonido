@@ -15,14 +15,32 @@
   justify-items: center;
 }
 .sn-chart--columns .sn-chart__track {
+  position: relative;
   display: flex;
   align-items: flex-end;
   width: 100%;
   height: var(--sn-chart-h);
   border-radius: var(--sn-radius-control);
+}
+/* As linhas de grade atravessam o vão entre as colunas e cobrem a largura toda do gráfico. */
+.sn-chart--columns .sn-chart__track::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(var(--sn-space-2) * -0.5);
+  z-index: 0;
   background: repeating-linear-gradient(to top, var(--sn-color-border-soft) 0 1px, transparent 1px 25%);
+  pointer-events: none;
+}
+.sn-chart--columns .sn-chart__item:first-child .sn-chart__track::after {
+  inset-inline-start: 0;
+}
+.sn-chart--columns .sn-chart__item:last-child .sn-chart__track::after {
+  inset-inline-end: 0;
 }
 .sn-chart--columns .sn-chart__bar {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: calc(var(--sn-v) * 100%);
   min-height: 3px;
