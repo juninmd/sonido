@@ -5,6 +5,8 @@
   box-sizing: border-box;
   min-width: 200px;
   max-width: min(360px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
   padding: var(--sn-space-3);
   border-radius: var(--sn-radius-lg);
   background: var(--sn-glass-strong);
@@ -49,7 +51,8 @@
 .sn-popover[popover] {
   inset: auto;
   margin: 0;
-  overflow: visible;
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
   border-style: solid;
   position-try-fallbacks:
     flip-block,

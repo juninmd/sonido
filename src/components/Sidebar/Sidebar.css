@@ -200,3 +200,23 @@
   opacity: 1;
   pointer-events: auto;
 }
+
+/* Telas baixas: cabeçalho e rodapé mais justos para o conteúdo continuar rolando. */
+@media (max-height: 480px) {
+  .sn-sidebar {
+    gap: var(--sn-space-2);
+    padding-block: var(--sn-space-2);
+  }
+  .sn-sidebar__header,
+  .sn-sidebar__footer {
+    gap: var(--sn-space-1);
+  }
+  .sn-sidebar__footer {
+    padding-top: var(--sn-space-2);
+  }
+  .sn-sidebar__content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}

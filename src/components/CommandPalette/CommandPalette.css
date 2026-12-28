@@ -1,6 +1,15 @@
 .sn-palette {
   width: min(640px, calc(100vw - 24px));
-  margin: 10vh auto auto;
+  /* sonido-lint-ignore: 48px é o teto vertical da paleta, fora da escala de espaço */
+  inset-block-start: min(10dvh, 48px);
+  inset-block-end: auto;
+  inset-inline: 0;
+  margin-block: 0;
+  margin-inline: auto;
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
   padding: 0;
   border: 1px solid var(--sn-color-border);
   border-radius: var(--sn-radius-lg);
@@ -11,12 +20,16 @@
     0 0 0 1px color-mix(in oklab, var(--sn-color-accent-2) 25%, transparent);
   overflow: hidden;
 }
+.sn-palette:not([open]) {
+  display: none;
+}
 .sn-palette::backdrop {
   background: var(--sn-scrim);
   backdrop-filter: blur(calc(var(--sn-blur) * 0.45));
 }
 .sn-palette__in {
   display: flex;
+  flex: none;
   align-items: center;
   gap: var(--sn-space-3);
   padding: var(--sn-space-3) var(--sn-space-5);
@@ -71,7 +84,9 @@
   color: var(--sn-color-text-faint);
 }
 .sn-palette__list {
-  max-height: min(56vh, 420px);
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: min(56dvh, 420px);
   overflow-y: auto;
   scrollbar-gutter: stable;
   overscroll-behavior: contain;
@@ -129,6 +144,7 @@
 }
 .sn-palette__foot {
   display: flex;
+  flex: none;
   gap: var(--sn-space-4);
   padding: var(--sn-space-2-5) var(--sn-space-5);
   border-top: 1px solid var(--sn-color-border-soft);
