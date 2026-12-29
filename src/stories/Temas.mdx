@@ -8,6 +8,7 @@ Todos os componentes leem variáveis CSS `--sn-*`. Trocar de tema é trocar o at
 
 | Tema | Como ativar |
 | --- | --- |
+| Automático (sistema) | `data-theme="auto"` (segue `prefers-color-scheme` só com CSS) |
 | Grafite (padrão) | nada, é o `:root` |
 | Alvorada | `data-theme="light"` |
 | Hueco Mundo | `data-theme="hueco-mundo"` |
@@ -22,6 +23,8 @@ document.documentElement.dataset.theme = "hueco-mundo";
 ```
 
 Ou use o componente `ThemeSwitcher`, que troca com uma lavada circular a partir do clique.
+
+A barra do Storybook também tem **Densidade** (`compact`, `comfortable` e `spacious`), que aplica `data-density` na raiz e muda controles, células de tabela e cartões na hora. Use junto com **Automático (sistema)** para conferir os dois recursos sem montar um app.
 
 ## Tokens principais
 

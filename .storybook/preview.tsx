@@ -1,43 +1,28 @@
 import type { Decorator, Preview } from "@storybook/react-vite";
 import { useEffect } from "react";
-import { GLOBALS_UPDATED, SET_GLOBALS } from "storybook/internal/core-events";
-import { addons } from "storybook/preview-api";
 import { themes } from "storybook/theming";
 import { SONIDO_THEMES, SonidoProvider } from "../src";
+import { applyDensity, applyTheme, normalizeGlobals } from "./globals";
 import { LiveDocsPage } from "./live";
 
-function applyTheme(theme?: string) {
-  document.body.classList.add("sn-body");
-  const root = document.documentElement;
-  if (!theme || theme === "dark") root.removeAttribute("data-theme");
-  else root.setAttribute("data-theme", theme);
-}
-
-// As páginas de docs (LiveDocsPage) ficam fora de qualquer história, então o decorator não roda lá.
-// Por isso o tema também segue o canal de globals, valendo para histórias e docs.
-if (typeof window !== "undefined") {
-  const channel = addons.getChannel();
-  const onGlobals = (e: { globals?: Record<string, unknown> }) => applyTheme(e?.globals?.theme as string | undefined);
-  channel.on(SET_GLOBALS, onGlobals);
-  channel.on(GLOBALS_UPDATED, onGlobals);
-}
-
 const withTheme: Decorator = (Story, ctx) => {
-  const theme = ctx.globals.theme as string;
-  useEffect(() => applyTheme(theme), [theme]);
+  const { theme } = normalizeGlobals(ctx.globals as Record<string, unknown>);
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
   return <Story />;
 };
 
-// Idioma e direção vêm da barra de ferramentas: toda história roda dentro do SonidoProvider.
+// Idioma, direção e densidade vêm da barra de ferramentas: toda história roda dentro do SonidoProvider.
 const withLocale: Decorator = (Story, ctx) => {
-  const locale = (ctx.globals.locale as string) || "pt-BR";
-  const dir = (ctx.globals.dir as "ltr" | "rtl") || "ltr";
+  const { locale, dir, density } = normalizeGlobals(ctx.globals as Record<string, unknown>);
   useEffect(() => {
     document.documentElement.dir = dir;
     document.documentElement.lang = locale;
-  }, [dir, locale]);
+    applyDensity(density);
+  }, [dir, locale, density]);
   return (
-    <SonidoProvider locale={locale} dir={dir}>
+    <SonidoProvider locale={locale} dir={dir} density={density}>
       <Story />
     </SonidoProvider>
   );
@@ -51,7 +36,23 @@ const preview: Preview = {
       toolbar: {
         title: "Tema",
         icon: "paintbrush",
-        items: SONIDO_THEMES.map((t) => ({ value: t.id, title: t.label })),
+        items: [
+          { value: "auto", title: "Automático (sistema)" },
+          ...SONIDO_THEMES.map((t) => ({ value: t.id, title: t.label })),
+        ],
+        dynamicTitle: true,
+      },
+    },
+    density: {
+      description: "Densidade dos controles, células e cartões",
+      toolbar: {
+        title: "Densidade",
+        icon: "component",
+        items: [
+          { value: "compact", title: "Compacta" },
+          { value: "comfortable", title: "Confortável" },
+          { value: "spacious", title: "Espaçosa" },
+        ],
         dynamicTitle: true,
       },
     },
@@ -81,7 +82,7 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { theme: "dark", locale: "pt-BR", dir: "ltr" },
+  initialGlobals: { theme: "dark", density: "comfortable", locale: "pt-BR", dir: "ltr" },
   parameters: {
     layout: "padded",
     controls: { expanded: true },
