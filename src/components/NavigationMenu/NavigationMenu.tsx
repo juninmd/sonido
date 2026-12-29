@@ -12,6 +12,7 @@ import {
 } from "react";
 import { cx } from "../../utils/cx";
 import { arrowKey } from "../../utils/direction";
+import { useKeepInView } from "../../utils/useKeepInView";
 import { type Box, useDismissOnOutside } from "../DropdownMenu/menu-core";
 import "./NavigationMenu.css";
 
@@ -205,6 +206,7 @@ function NavigationMenuPanel({ className, onKeyDown, onBlur, ...rest }: Navigati
   const nav = useNav();
   const item = useNavItem();
   const ref = useRef<HTMLDivElement>(null);
+  useKeepInView(ref, true);
   useEffect(() => {
     if (!nav.pending.current) return;
     nav.pending.current = false;

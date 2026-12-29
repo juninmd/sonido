@@ -54,7 +54,7 @@
   inset-inline-start: 0;
   z-index: var(--sn-z-dropdown);
   box-sizing: border-box;
-  min-width: 260px;
+  min-width: min(260px, calc(100vw - 2 * var(--sn-space-2)));
   padding: var(--sn-space-2);
   border: 1px solid var(--sn-glass-edge);
   border-radius: var(--sn-radius-lg);

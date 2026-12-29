@@ -38,7 +38,7 @@
   position: absolute;
   top: calc(100% + 6px);
   z-index: var(--sn-z-dropdown);
-  min-width: 220px;
+  min-width: min(220px, calc(100vw - 2 * var(--sn-space-2)));
   padding: var(--sn-space-1-5);
   border: 1px solid var(--sn-glass-edge);
   border-radius: var(--sn-radius-lg);

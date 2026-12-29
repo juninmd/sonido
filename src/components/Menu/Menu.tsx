@@ -1,6 +1,7 @@
 import { type HTMLAttributes, type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { type TypeaheadState, typeaheadIndex } from "../../utils/typeahead";
+import { useKeepInView } from "../../utils/useKeepInView";
 import "./Menu.css";
 
 export interface MenuItem {
@@ -44,6 +45,7 @@ export function Menu({
   const btn = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const id = useId();
+  useKeepInView(list, open);
   const enabled = items.map((it, i) => (it.disabled ? -1 : i)).filter((i) => i >= 0);
 
   useEffect(() => {

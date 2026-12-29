@@ -6,7 +6,8 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  container-type: inline-size;
+  /* A altura do palco limita os menus, que abrem para cima e seriam cortados por ele. */
+  container-type: size;
   color: var(--sn-color-on-media);
   pointer-events: none;
 }
@@ -124,6 +125,10 @@
   gap: var(--sn-space-1);
   min-width: 0;
 }
+.sn-video__skip,
+.sn-video__tools {
+  flex: none;
+}
 .sn-video__tools {
   margin-inline-start: auto;
 }
@@ -155,8 +160,11 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+/* Falta espaço: quem encolhe é o trilho do volume, não o texto das ações. */
 .sn-video__vol {
+  flex: 0 1 84px;
   width: 84px;
+  min-width: 40px;
   height: 44px;
   margin: 0;
   appearance: none;
@@ -223,12 +231,20 @@
 .sn-video__menu .sn-menu__list {
   top: auto;
   bottom: calc(100% + 6px);
+  max-height: calc(100cqh - 44px - var(--sn-space-2) - 14px);
+  overflow-y: auto;
   transform-origin: 100% 100%;
 }
 .sn-video__mark--credits {
   background: var(--sn-color-accent);
 }
 
+/* Médio: fica só o botão de mudo (e as setas do teclado); o trilho não cabe ao lado do tempo e das ações. */
+@container (max-width: 640px) {
+  .sn-video__vol {
+    display: none;
+  }
+}
 /* Estreito: o volume é do aparelho e o PiP some; os saltos de 10 s são o duplo toque do app. */
 @container (max-width: 560px) {
   .sn-video__volume,
@@ -236,12 +252,19 @@
     display: none;
   }
 }
-@container (max-width: 480px) {
+@container (max-width: 600px) {
   .sn-video__skip {
     display: none;
   }
 }
 @container (max-width: 360px) {
+  .sn-video__bar {
+    padding-inline: var(--sn-space-1);
+  }
+  .sn-video__row,
+  .sn-video__tools {
+    gap: 0;
+  }
   .sn-video__time {
     display: none;
   }

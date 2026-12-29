@@ -5,6 +5,8 @@
   aspect-ratio: 1;
   max-width: 100%;
   container-type: inline-size;
+  /* Os anéis são caixas quadradas que giram: a diagonal delas abria rolagem lateral no celular. */
+  overflow-x: clip;
   border-radius: 50%;
   touch-action: none;
   user-select: none;
@@ -91,8 +93,8 @@
   left: 50%;
   width: 0;
   height: 0;
-  border: 10px solid transparent;
-  border-top: 15px solid var(--sn-color-accent-2);
+  border: clamp(6px, 1.7cqw, 10px) solid transparent;
+  border-top: clamp(9px, 2.5cqw, 15px) solid var(--sn-color-accent-2);
   transform: translateX(-50%);
   filter: drop-shadow(0 4px 8px color-mix(in oklab, var(--sn-color-bg) 60%, transparent));
 }
@@ -102,7 +104,8 @@
   display: grid;
   place-content: center;
   gap: var(--sn-space-1);
-  padding: 6%;
+  /* 6% na roda grande; na pequena o recuo cede para a palavra não partir ao meio. */
+  padding: clamp(4px, 9cqw - 18px, 6cqw);
   border-radius: 50%;
   border: 1px solid var(--sn-color-border);
   background: color-mix(in oklab, var(--sn-color-surface) 85%, transparent);

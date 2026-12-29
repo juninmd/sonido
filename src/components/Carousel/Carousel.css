@@ -33,6 +33,17 @@
   border-radius: var(--sn-radius-xs);
   background: var(--sn-color-accent-solid, var(--sn-color-accent));
 }
+/* Celular: se a palavra mais longa do título não couber ao lado da ação, as setas descem de linha. */
+@media (max-width: 30rem) {
+  .sn-carousel__head {
+    flex-wrap: wrap;
+    row-gap: var(--sn-space-1);
+  }
+  .sn-carousel__title {
+    flex: 1 1 0;
+    min-width: min-content;
+  }
+}
 .sn-carousel__nav {
   display: flex;
   gap: var(--sn-space-1-5);
