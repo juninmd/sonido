@@ -36,3 +36,29 @@ describe("ThemeEditor: rótulo do contraste segue o mínimo do par", () => {
     expect(item).not.toHaveTextContent("falha");
   });
 });
+
+describe("ThemeEditor: prévia coerente com o tema editado", () => {
+  it("injeta status, vidro, sombras e color-scheme da base clara no preview", () => {
+    render(<ThemeEditor defaultBase="light" />);
+    const preview = document.querySelector(".sn-themeed__preview") as HTMLElement;
+    expect(preview.style.colorScheme).toBe("light");
+    for (const key of [
+      "--sn-color-danger",
+      "--sn-color-success",
+      "--sn-color-warning",
+      "--sn-color-info",
+      "--sn-shadow-card",
+      "--sn-glass",
+      "--sn-card-bg",
+    ]) {
+      expect(preview.style.getPropertyValue(key), key).toBeTruthy();
+    }
+  });
+
+  it("troca color-scheme ao escolher uma base escura", () => {
+    render(<ThemeEditor defaultBase="light" />);
+    fireEvent.click(screen.getByRole("button", { name: "Grafite" }));
+    const preview = document.querySelector(".sn-themeed__preview") as HTMLElement;
+    expect(preview.style.colorScheme).toBe("dark");
+  });
+});

@@ -2,6 +2,12 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [4.6.1](https://github.com/juninmd/sonido/compare/v4.6.0...v4.6.1) (2026-12-29)
+
+### Bug Fixes
+
+* **theme-editor:** apply complete light themes beyond editable colors ([#270](https://github.com/juninmd/sonido/issues/270)) ([9fcf49f](https://github.com/juninmd/sonido/commit/9fcf49f5cbb8aea7294d61cc09ebbbb6852528d5))
+
 # [4.6.0](https://github.com/juninmd/sonido/compare/v4.5.2...v4.6.0) (2026-12-29)
 
 ### Features

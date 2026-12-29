@@ -157,3 +157,70 @@ test("localStorage inválido ou com valores arbitrários não aplica tema", asyn
   await page.reload({ waitUntil: "networkidle" });
   expect(await state(page)).toMatchObject({ theme: "auto", inline: [] });
 });
+
+test("base clara aplica color-scheme, status e sombras claras e persiste nas páginas", async ({ page }) => {
+  await page.goto(`${site}/temas/`, { waitUntil: "networkidle" });
+  const editor = page.locator('[data-slot="theme-editor"]');
+  await editor.scrollIntoViewIfNeeded();
+  const alvorada = editor.locator(".sn-themeed__base", { hasText: "Alvorada" });
+  await expect(async () => {
+    await alvorada.click();
+    await expect(alvorada).toHaveAttribute("aria-pressed", "true");
+  }).toPass({ timeout: 10_000 });
+  await page.getByRole("button", { name: "Aplicar na página" }).click();
+  await expect(page.locator(".site-custombar")).toBeVisible();
+
+  const read = () =>
+    page.evaluate(() => {
+      const style = getComputedStyle(document.documentElement);
+      const inline = document.documentElement.style;
+      const stored = JSON.parse(localStorage.getItem("sonido-custom-theme") ?? "{}");
+      return {
+        theme: document.documentElement.dataset.theme,
+        schemeInline: inline.colorScheme,
+        schemeComputed: style.colorScheme,
+        success: inline.getPropertyValue("--sn-color-success").trim(),
+        danger: inline.getPropertyValue("--sn-color-danger").trim(),
+        shadow: inline.getPropertyValue("--sn-shadow-card").trim(),
+        glass: inline.getPropertyValue("--sn-glass").trim(),
+        storedScheme: stored["color-scheme"],
+        storedSuccess: stored["--sn-color-success"],
+      };
+    });
+
+  const applied = await read();
+  expect(applied.theme).toBe("custom");
+  expect(applied.schemeInline).toBe("light");
+  expect(applied.schemeComputed).toBe("light");
+  expect(applied.storedScheme).toBe("light");
+  expect(applied.success).toMatch(/^#[0-9a-f]{6}$/i);
+  expect(applied.storedSuccess).toBe(applied.success);
+  expect(applied.danger).toMatch(/^#[0-9a-f]{6}$/i);
+  expect(applied.shadow).toContain("1px 2px");
+  expect(applied.shadow).not.toContain("rgb(0 0 0 / 0.55)");
+  expect(applied.glass).toMatch(/^rgb\(255 255 255 \/ 0\.72\)$/);
+
+  await page.reload({ waitUntil: "networkidle" });
+  expect(await read()).toMatchObject({ theme: "custom", schemeInline: "light", schemeComputed: "light" });
+
+  await page.goto(`${site}/blocos/dashboard/`, { waitUntil: "networkidle" });
+  expect(await read()).toMatchObject({ theme: "custom", schemeInline: "light", schemeComputed: "light" });
+
+  await page.goto(`${site}/`, { waitUntil: "networkidle" });
+  expect(await read()).toMatchObject({ theme: "custom", schemeInline: "light", schemeComputed: "light" });
+  await page.getByRole("button", { name: "Tema", exact: true }).click();
+  await page.locator("#site-themes").getByRole("button", { name: "Aurora", exact: true }).click();
+  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.theme)).toBe("aurora");
+  expect(await read()).toMatchObject({ theme: "aurora", schemeInline: "", storedScheme: undefined });
+});
+
+test("color-scheme fora do enum no storage não aplica o tema", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "sonido-custom-theme",
+      JSON.stringify({ "--sn-color-accent": "#ff3366", "color-scheme": "light; background: red" }),
+    );
+  });
+  await page.goto(`${site}/`, { waitUntil: "networkidle" });
+  expect(await state(page)).toMatchObject({ theme: "auto", inline: [] });
+});

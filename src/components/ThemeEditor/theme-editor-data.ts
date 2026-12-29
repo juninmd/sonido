@@ -1,4 +1,4 @@
-import { ensureContrast } from "../../utils/theme";
+import { contrastRatio, createTheme, ensureContrast, hexToRgb } from "../../utils/theme";
 import "../Button/Button.css";
 import "./ThemeEditor.css";
 
@@ -167,27 +167,113 @@ export interface ThemeEditorState {
   font: HeadingFont;
 }
 
-/** Variáveis CSS do tema editado (cores, gradiente, anel de foco, raios e fonte de títulos). */
+const STATUS_COLORS = {
+  dark: { success: "#4ade80", warning: "#fbbf24", danger: "#f87171", info: "#60a5fa" },
+  light: { success: "#15803d", warning: "#a16207", danger: "#b91c1c", info: "#1d4ed8" },
+} as const;
+
+/** Base clara ou escura inferida do fundo: o lado que mais contrasta com o fundo é o modo. */
+function modeFromBg(bg: string): "light" | "dark" {
+  return contrastRatio(bg, "#ffffff") >= contrastRatio(bg, "#000000") ? "dark" : "light";
+}
+
+/** Clareia/escurece até o tom passar AA sobre todas as superfícies do tema. */
+function contrastOnAll(fg: string, backgrounds: string[], min = 4.5): string {
+  let out = fg;
+  for (let i = 0; i < 8; i++) {
+    const weak = backgrounds.find((bg) => contrastRatio(out, bg) < min);
+    if (!weak) break;
+    out = ensureContrast(out, weak, min);
+  }
+  return out;
+}
+
+/** Variáveis CSS do tema editado (cores, status, vidro, sombras, color-scheme, raios e fonte de títulos). */
 export function themeEditorVars({ colors: c, radius, font }: ThemeEditorState): Record<string, string> {
+  const mode = modeFromBg(c.bg);
+  // createTheme preenche os tokens que o editor não expõe (status, vidro, sombras); o que foi editado vence.
+  const full = createTheme({ accent: c.accent, mode });
   const v: Record<string, string> = {};
   for (const [k, val] of Object.entries(c)) v[`--sn-color-${k}`] = val;
+
+  const status = STATUS_COLORS[mode];
+  const surfaces = [c.bg, c.surface];
+  const success = contrastOnAll(status.success, surfaces);
+  const warning = contrastOnAll(status.warning, surfaces);
+  const danger = contrastOnAll(status.danger, surfaces);
+  const info = contrastOnAll(status.info, surfaces);
+  const onDanger = contrastRatio(danger, "#ffffff") >= contrastRatio(danger, "#1a0508") ? "#ffffff" : "#1a0508";
+
+  const [sr, sg, sb] = hexToRgb(c.surface);
+  const [tr, tg, tb] = hexToRgb(c.text);
+  const shadowRgb = mode === "dark" ? "0 0 0" : `${tr} ${tg} ${tb}`;
+  const surfaceHover = `color-mix(in oklab, ${c.surface} 82%, ${c.text} 10%)`;
+  const textDim = `color-mix(in oklab, ${c.text} 72%, ${c.bg})`;
+  const border = `color-mix(in oklab, ${c.surface} 80%, ${c.text} 14%)`;
+
   return {
+    ...full,
     ...v,
+    "color-scheme": mode,
     "--sn-color-surface-2": `color-mix(in oklab, ${c.surface} 88%, ${c.text} 6%)`,
-    "--sn-color-surface-hover": `color-mix(in oklab, ${c.surface} 82%, ${c.text} 10%)`,
-    "--sn-color-border": `color-mix(in oklab, ${c.surface} 80%, ${c.text} 14%)`,
-    "--sn-color-text-dim": `color-mix(in oklab, ${c.text} 72%, ${c.bg})`,
+    "--sn-color-surface-hover": surfaceHover,
+    "--sn-color-border": border,
+    "--sn-color-border-soft": `color-mix(in oklab, ${c.surface} 90%, ${c.text} 8%)`,
+    "--sn-color-border-control": `color-mix(in oklab, ${c.text} 55%, ${c.bg})`,
+    "--sn-color-text-dim": textDim,
+    "--sn-color-text-faint": `color-mix(in oklab, ${c.text} 58%, ${c.bg})`,
+    "--sn-color-success": success,
+    "--sn-color-warning": warning,
+    "--sn-color-danger": danger,
+    "--sn-color-info": info,
+    "--sn-color-on-danger": onDanger,
+    "--sn-color-on-tint": full["--sn-color-on-tint"],
     "--sn-color-accent-solid": ensureContrast(c.accent, c["on-accent"]),
+    "--sn-color-accent-2-solid": ensureContrast(c["accent-2"], c["on-accent"]),
     "--sn-color-btn-primary-bg": ensureContrast(c.accent, c["on-accent"]),
     "--sn-color-btn-primary-fg": c["on-accent"],
     "--sn-color-btn-primary-border": ensureContrast(c.accent, c["on-accent"]),
     "--sn-color-btn-primary-press": `color-mix(in oklab, ${c.accent} 55%, ${c.bg})`,
     "--sn-color-btn-secondary-bg": `color-mix(in oklab, ${c.surface} 88%, ${c.text} 6%)`,
     "--sn-color-btn-secondary-fg": c.text,
-    "--sn-color-btn-secondary-border": `color-mix(in oklab, ${c.surface} 80%, ${c.text} 14%)`,
-    "--sn-color-btn-secondary-hover": `color-mix(in oklab, ${c.surface} 82%, ${c.text} 10%)`,
+    "--sn-color-btn-secondary-border": border,
+    "--sn-color-btn-secondary-hover": surfaceHover,
+    "--sn-color-btn-ghost-fg": textDim,
+    "--sn-color-btn-ghost-hover": surfaceHover,
+    "--sn-color-btn-danger-bg": danger,
+    "--sn-color-btn-danger-fg": onDanger,
+    "--sn-color-btn-danger-press": full["--sn-color-btn-danger-press"],
+    "--sn-sig-1": c["accent-2"],
+    "--sn-sig-2": c.accent,
+    "--sn-sig-3": c.aqua,
+    "--sn-amb-1": surfaceHover,
+    "--sn-amb-2": c.accent,
     "--sn-gradient": `linear-gradient(135deg, ${c.accent}, ${c["accent-2"]})`,
     "--sn-gradient-soft": `linear-gradient(135deg, color-mix(in oklab, ${c.accent} 16%, transparent), transparent)`,
+    "--sn-glass": `rgb(${sr} ${sg} ${sb} / ${mode === "dark" ? "0.62" : "0.72"})`,
+    "--sn-glass-strong": `rgb(${sr} ${sg} ${sb} / 0.94)`,
+    "--sn-glass-fill":
+      mode === "dark"
+        ? "linear-gradient(160deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02))"
+        : "linear-gradient(160deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.75))",
+    "--sn-glass-edge": `rgb(${tr} ${tg} ${tb} / 0.1)`,
+    "--sn-specular": mode === "dark" ? "rgb(255 255 255 / 0.1)" : "rgb(255 255 255 / 0.75)",
+    "--sn-specular-strong": mode === "dark" ? "rgb(255 255 255 / 0.18)" : "rgb(255 255 255 / 0.5)",
+    "--sn-scroll-shadow": `rgb(${shadowRgb} / ${mode === "dark" ? "0.35" : "0.14"})`,
+    "--sn-scrim-soft": `rgb(${shadowRgb} / ${mode === "dark" ? "0.14" : "0.06"})`,
+    "--sn-scrim": `rgb(${shadowRgb} / ${mode === "dark" ? "0.58" : "0.35"})`,
+    "--sn-card-bg": c.surface,
+    "--sn-card-border": border,
+    "--sn-card-blur": "none",
+    "--sn-card-inset":
+      mode === "dark" ? "inset 0 1px 0 rgb(255 255 255 / 0.08)" : "inset 0 1px 0 rgb(255 255 255 / 0.9)",
+    "--sn-shadow-card":
+      mode === "dark"
+        ? "0 8px 24px -8px rgb(0 0 0 / 0.55)"
+        : `0 1px 2px rgb(${shadowRgb} / 0.05), 0 6px 20px -8px rgb(${shadowRgb} / 0.1)`,
+    "--sn-shadow-pop": `0 20px 50px -12px rgb(${shadowRgb} / ${mode === "dark" ? "0.65" : "0.25"})`,
+    "--sn-shadow-lift": `0 10px 24px -10px rgb(${shadowRgb} / ${mode === "dark" ? "0.45" : "0.18"})`,
+    "--sn-shadow-thumb": `0 1px 3px rgb(${shadowRgb} / ${mode === "dark" ? "0.35" : "0.22"})`,
     "--sn-ring": `0 0 0 2px ${c["accent-2"]}, 0 0 0 5px color-mix(in oklab, ${c["accent-2"]} 30%, transparent)`,
     "--sn-radius-sm": `${Math.round(radius * 0.57)}px`,
     "--sn-radius-control": `${Math.round(radius * 0.86)}px`,
