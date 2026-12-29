@@ -111,7 +111,13 @@ describe("CLI sonido", () => {
     const pkg = JSON.parse(readFileSync(join(app, "package.json"), "utf8"));
     expect(pkg.name).toBe("minha-loja");
     expect(pkg.dependencies["@juninmd/sonido"]).toMatch(/^\^\d/);
-    expect(Object.keys(pkg.devDependencies)).toEqual(expect.arrayContaining(["vite", "typescript"]));
+    expect(Object.keys(pkg.devDependencies)).toEqual(expect.arrayContaining(["vite", "typescript", "@types/node"]));
+    const tsconfig = JSON.parse(readFileSync(join(app, "tsconfig.json"), "utf8"));
+    expect(tsconfig.compilerOptions.paths).toEqual({ "@/*": ["./src/*"], "~/*": ["./src/*"] });
+    expect(tsconfig.compilerOptions.types).toEqual(expect.arrayContaining(["vite/client", "node"]));
+    const viteConfig = readFileSync(join(app, "vite.config.ts"), "utf8");
+    expect(viteConfig).toContain("find: /^[@~]\\//");
+    expect(viteConfig).toContain('new URL("./src", import.meta.url)');
     expect(readFileSync(join(app, "src/App.tsx"), "utf8")).toContain('const BRAND = "Minha Loja"');
     // O app gerado passa no lint de UI, inclusive com os tokens copiados pelo init.
     expect(run(app, "lint", "src", "--strict").stdout).toContain("Nenhum problema de UI");

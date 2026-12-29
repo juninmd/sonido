@@ -42,4 +42,15 @@ writeFileSync(pkgFile, `${JSON.stringify(pkg, null, 2)}\n`);
 run(npm, ["install", "--no-audit", "--no-fund"], APP);
 run(npm, ["run", "build"], APP);
 run(process.execPath, ["node_modules/@juninmd/sonido/cli/sonido.mjs", "lint", "src", "--strict"], APP);
+// O fluxo documentado no README continua depois do create: add de um componente e build de novo.
+run(process.execPath, ["node_modules/@juninmd/sonido/cli/sonido.mjs", "add", "button"], APP);
+writeFileSync(
+  join(APP, "src/button-check.tsx"),
+  'import { Button } from "@/components/ui/Button";\nexport { Button };\n',
+);
+writeFileSync(
+  join(APP, "src/main.tsx"),
+  `${readFileSync(join(APP, "src/main.tsx"), "utf8")}\nimport "./button-check";\n`,
+);
+run(npm, ["run", "build"], APP);
 console.log("\nApp do zero: criado, tipado, construído e sem achados no lint. Rode os testes: playwright test -c e2e");

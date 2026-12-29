@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { DatePicker, DateRangePicker, Popover } from "../index";
 
@@ -51,6 +52,36 @@ describe("Popover: foco inicial respeita data-autofocus", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Abrir" }));
     expect(document.activeElement).toBe(screen.getByRole("dialog", { name: "Aviso" }));
+  });
+
+  it("não rouba o foco quando o pai re-renderiza com onOpenChange inline", async () => {
+    const user = userEvent.setup();
+    function Form() {
+      const [first, setFirst] = useState("");
+      const [second, setSecond] = useState("");
+      return (
+        <Popover
+          label="Contato"
+          onOpenChange={() => {}}
+          trigger={(p) => (
+            <button type="button" {...p}>
+              Abrir
+            </button>
+          )}
+        >
+          <input aria-label="Primeiro campo" value={first} onChange={(e) => setFirst(e.target.value)} />
+          <input aria-label="Segundo campo" value={second} onChange={(e) => setSecond(e.target.value)} />
+        </Popover>
+      );
+    }
+    render(<Form />);
+    await user.click(screen.getByRole("button", { name: "Abrir" }));
+    const second = screen.getByLabelText("Segundo campo");
+    await user.click(second);
+    await user.keyboard("abc");
+    expect(document.activeElement).toBe(second);
+    expect(second).toHaveValue("abc");
+    expect(screen.getByLabelText("Primeiro campo")).toHaveValue("");
   });
 });
 
