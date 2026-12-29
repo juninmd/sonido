@@ -4,6 +4,9 @@
   gap: var(--sn-space-3);
   min-width: 0;
 }
+[dir="rtl"] .sn-scan {
+  --sn-scan-dir: -1;
+}
 .sn-scan--stopping {
   --sn-scan-tone: var(--sn-color-warning);
 }
@@ -100,9 +103,9 @@
 }
 @keyframes sn-scan-sweep {
   from {
-    inset-inline-start: -30%;
+    transform: translateX(calc(var(--sn-scan-dir, 1) * -100%));
   }
   to {
-    inset-inline-start: 100%;
+    transform: translateX(calc(var(--sn-scan-dir, 1) * 334%));
   }
 }

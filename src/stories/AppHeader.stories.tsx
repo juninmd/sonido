@@ -33,7 +33,7 @@ const meta: Meta<typeof AppHeader> = {
     sonido: { code },
     docs: {
       description: {
-        component: `Barra superior de uma linha para o app. Em tela larga mostra marca, links, busca e ações; abaixo de 560px a marca vira ícone, os links somem e a busca usa a versão compacta. Nada quebra em duas linhas. Use \`onMenu\` para abrir o menu lateral do celular.`,
+        component: `Barra superior de uma linha para o app. Em tela larga mostra marca, links, busca e ações; abaixo de 720px a busca usa a versão compacta e abaixo de 560px a marca vira ícone e os links somem. Nada quebra em duas linhas. Use \`onMenu\` para abrir o menu lateral do celular.`,
       },
     },
   },

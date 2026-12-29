@@ -121,6 +121,16 @@
   height: 44px;
 }
 
+/* Intermediário: a busca compacta entra antes de a marca e a busca cheia se espremerem. */
+@container (max-width: 720px) {
+  .sn-appheader--has-compact .sn-appheader__search {
+    display: none;
+  }
+  .sn-appheader--has-compact .sn-appheader__search-compact {
+    display: inline-flex;
+  }
+}
+
 /* Estreito (celular): marca em ícone, links no menu, busca compacta. Nada quebra de linha. */
 @container (max-width: 560px) {
   .sn-appheader__bar {
@@ -140,12 +150,6 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
-  }
-  .sn-appheader--has-compact .sn-appheader__search {
-    display: none;
-  }
-  .sn-appheader--has-compact .sn-appheader__search-compact {
-    display: inline-flex;
   }
 }
 

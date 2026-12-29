@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-// Barreira de layout: toda história (componentes e telas prontas) nas 20 resoluções reais
+// Barreira de layout: toda história (componentes e telas prontas) nas 21 resoluções reais
 // (celular, tablet, desktop e ultrawide), sem imagem de referência.
 // Falha quando a página rola para o lado, quando há texto abaixo de 13px ou alvo clicável abaixo de 24px.
 // Roda com o Storybook já construído (npm run build:docs), no mesmo job da regressão visual.
@@ -30,6 +30,7 @@ const RESOLUTIONS = [
   [2560, 1080],
   [3440, 1440],
   [3840, 2160],
+  [5120, 1440],
 ].map(([width, height]) => ({ width, height }));
 
 test.describe.configure({ mode: "parallel" });

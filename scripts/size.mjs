@@ -46,7 +46,8 @@ const BUDGET = {
   // 192,5 kB: +RelativeTime/formatRelative e +DiffViewer com parser de diff e textos em pt/en/es.
   // 194,5 kB: +InlineEdit com validação, salvamento assíncrono e textos em pt/en/es (~1,1 kB).
   // 195 kB: +Form.Summary ligado ao useForm e registro de campos do Form.Field (~0,3 kB).
-  "dist/index.js": 195 * KB,
+  // 196 kB: +useKeepInView (menus dentro da tela) e nuvens pré-pintadas no WeatherSky (~0,6 kB).
+  "dist/index.js": 196 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
@@ -71,7 +72,8 @@ const BUDGET = {
   // 72,5 kB: botão de fechar da CommandPalette, alvos de toque do Breadcrumb e regras de 48rem/pointer coarse (~0,2 kB).
   // 76,5 kB: microanimações em ~95 componentes (+3,0 kB). A main já estava em 73,3 kB, acima do limite de 72,5.
   // 78,5 kB: movimento nos outros ~55 componentes (+1,5 kB).
-  "dist/sonido.css": 78.5 * KB,
+  // 79 kB: ajustes de tela estreita e nomes próprios nas classes que colidiam entre componentes (~0,2 kB).
+  "dist/sonido.css": 79 * KB,
   // 6,5 kB: idem, os temas em oklch (+0,2 kB).
   // 7,5 kB: +temas papel e papel-escuro (~0,5 kB).
   "dist/tokens.css": 7.5 * KB,
