@@ -8,12 +8,15 @@ const THEME_KEY = "sonido-theme";
 const CUSTOM_KEY = "sonido-custom-theme";
 const SAFE_KEY = /^--sn-[a-z0-9-]+$/;
 const SAFE_VALUE = /[;{}<>]|url\s*\(/i;
+const SAFE_SCHEME = /^(light|dark)$/;
 
-/** Só tokens `--sn-*` com valores de cor/gradiente simples: nada arbitrário vindo do localStorage. */
+/** Só tokens `--sn-*` e `color-scheme` light/dark: nada arbitrário vindo do localStorage. */
 function sanitizeVars(input: Record<string, unknown>): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [key, value] of Object.entries(input)) {
-    if (!SAFE_KEY.test(key) || typeof value !== "string" || value.length > 300 || SAFE_VALUE.test(value)) continue;
+    if (key !== "color-scheme" && !SAFE_KEY.test(key)) continue;
+    if (typeof value !== "string" || value.length > 300 || SAFE_VALUE.test(value)) continue;
+    if (key === "color-scheme" && !SAFE_SCHEME.test(value)) continue;
     out[key] = value;
   }
   return out;
@@ -24,6 +27,7 @@ function removeCustomVars() {
   for (const key of Array.from(root.style)) {
     if (key.startsWith("--sn-")) root.style.removeProperty(key);
   }
+  root.style.colorScheme = "";
 }
 
 /**
@@ -52,7 +56,10 @@ export default function ThemeLab() {
     const clean = sanitizeVars(vars);
     if (!Object.keys(clean).length) return;
     const root = document.documentElement;
-    for (const [key, value] of Object.entries(clean)) root.style.setProperty(key, value);
+    for (const [key, value] of Object.entries(clean)) {
+      if (key === "color-scheme") root.style.colorScheme = value;
+      else root.style.setProperty(key, value);
+    }
     root.dataset.theme = "custom";
     try {
       localStorage.setItem(CUSTOM_KEY, JSON.stringify(clean));
