@@ -41,3 +41,10 @@
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-captions__cue {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

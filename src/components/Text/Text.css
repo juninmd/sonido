@@ -66,3 +66,10 @@ p.sn-text {
 .sn-text[data-wrap="anywhere"] {
   overflow-wrap: anywhere;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-text {
+    transition: color var(--sn-dur) var(--sn-ease);
+  }
+}

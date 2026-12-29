@@ -25,3 +25,10 @@
   color: var(--sn-color-text);
   font-size: var(--sn-text-sm);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-vlist {
+    animation: sn-m-soften var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

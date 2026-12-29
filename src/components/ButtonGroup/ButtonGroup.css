@@ -66,3 +66,10 @@
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-button-group {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

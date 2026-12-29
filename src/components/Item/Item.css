@@ -69,3 +69,23 @@
   gap: var(--sn-space-2);
   flex: none;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-item {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-item {
+    transition:
+      background-color var(--sn-dur-fast) var(--sn-ease),
+      border-color var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-item__media--image > img {
+    transition: scale var(--sn-dur) var(--sn-ease);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-item:hover .sn-item__media--image > img {
+    scale: 1.06;
+  }
+}

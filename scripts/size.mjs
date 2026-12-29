@@ -71,8 +71,9 @@ const BUDGET = {
   // 72 kB: +CSS do RelativeTime e do DiffViewer sobre a base de 71,0 kB.
   // 72,5 kB: botão de fechar da CommandPalette, alvos de toque do Breadcrumb e regras de 48rem/pointer coarse (~0,2 kB).
   // 76,5 kB: microanimações em ~95 componentes (+3,0 kB). A main já estava em 73,3 kB, acima do limite de 72,5.
-  // 77 kB: ajustes de tela estreita e nomes próprios nas classes que colidiam entre componentes (~0,2 kB).
-  "dist/sonido.css": 77 * KB,
+  // 78,5 kB: movimento nos outros ~55 componentes (+1,5 kB).
+  // 79 kB: ajustes de tela estreita e nomes próprios nas classes que colidiam entre componentes (~0,2 kB).
+  "dist/sonido.css": 79 * KB,
   // 6,5 kB: idem, os temas em oklch (+0,2 kB).
   // 7,5 kB: +temas papel e papel-escuro (~0,5 kB).
   "dist/tokens.css": 7.5 * KB,

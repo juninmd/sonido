@@ -1,3 +1,9 @@
+/* Registrada para a barra poder clarear aos poucos. */
+@property --sn-scroll-thumb {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
 .sn-scroll-area {
   --sn-scroll-thumb: transparent;
   overflow: auto;
@@ -42,5 +48,12 @@
 @media (forced-colors: active) {
   .sn-scroll-area {
     scrollbar-color: auto;
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-scroll-area {
+    transition: --sn-scroll-thumb var(--sn-dur) var(--sn-ease);
   }
 }

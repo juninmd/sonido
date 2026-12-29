@@ -141,3 +141,13 @@
   color: var(--sn-color-text-dim);
   font-family: var(--sn-font);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-diff__file {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-diff__line {
+    transition: background-color var(--sn-dur-fast) var(--sn-ease);
+  }
+}

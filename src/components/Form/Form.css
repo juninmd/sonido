@@ -40,3 +40,15 @@
   font-size: var(--sn-text-xs);
   color: var(--sn-color-danger);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-form__control {
+    transition:
+      border-color var(--sn-dur-fast) var(--sn-ease),
+      box-shadow var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-form__message {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

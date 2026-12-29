@@ -82,3 +82,10 @@
   border-radius: var(--sn-radius-pill);
   background: var(--sn-color-surface-2);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-device {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

@@ -16,3 +16,10 @@
 .sn-media-shelf__ghost .sn-skeleton--shape {
   display: block;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-media-shelf__ghost {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

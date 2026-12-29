@@ -36,3 +36,10 @@
     grid-column: auto;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-bento:not(:is(.sn-container, .sn-grid, .sn-stack, .sn-bento) *) {
+    animation: sn-m-soften var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

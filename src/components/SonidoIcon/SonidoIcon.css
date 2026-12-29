@@ -2,3 +2,10 @@
   flex: none;
   vertical-align: middle;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.sn-sonido-icon) {
+    animation: sn-m-settle var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

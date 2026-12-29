@@ -2,6 +2,12 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [4.4.0](https://github.com/juninmd/sonido/compare/v4.3.5...v4.4.0) (2026-12-29)
+
+### Features
+
+* **motion:** microanimações em 98 componentes ([#265](https://github.com/juninmd/sonido/issues/265)) ([7917b3a](https://github.com/juninmd/sonido/commit/7917b3ac525ad1a16ac3c98a8e5ced5b7cd28445))
+
 ## [4.3.5](https://github.com/juninmd/sonido/compare/v4.3.4...v4.3.5) (2026-12-28)
 
 ### Bug Fixes

@@ -32,3 +32,14 @@
   color: var(--sn-color-text);
   font-weight: 600;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-quote__text,
+  .sn-quote__by {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-quote__by {
+    animation-delay: 80ms;
+  }
+}

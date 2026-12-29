@@ -10,3 +10,10 @@
   color: var(--sn-color-danger);
   background: color-mix(in oklab, var(--sn-color-danger) 14%, transparent);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-datastate[data-state="ready"] {
+    animation: sn-m-soften var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

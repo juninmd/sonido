@@ -161,3 +161,35 @@
   outline: none;
   box-shadow: var(--sn-ring);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-themegen__pick input,
+  .sn-themegen__copy {
+    transition:
+      scale var(--sn-dur-fast) var(--sn-ease),
+      box-shadow var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-themegen__pick input:active {
+    scale: 0.94;
+  }
+  .sn-themegen__copy:active {
+    scale: 0.94;
+  }
+  .sn-themegen__mode label {
+    transition:
+      background-color var(--sn-dur-fast) var(--sn-ease),
+      box-shadow var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-themegen__checks strong {
+    transition: color var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-themegen__preview,
+  .sn-themegen__btn,
+  .sn-themegen__sw {
+    transition:
+      background-color var(--sn-dur-fast) var(--sn-ease),
+      color var(--sn-dur-fast) var(--sn-ease),
+      border-color var(--sn-dur-fast) var(--sn-ease);
+  }
+}

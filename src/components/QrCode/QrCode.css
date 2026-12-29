@@ -12,3 +12,10 @@
 .sn-qr__ink {
   fill: black;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-qr {
+    animation: sn-m-settle var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

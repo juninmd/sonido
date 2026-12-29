@@ -4,3 +4,10 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-relative-time {
+    animation: sn-m-fade var(--sn-dur) var(--sn-ease) backwards;
+  }
+}
