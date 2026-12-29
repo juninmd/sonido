@@ -41,7 +41,8 @@
   cursor: pointer;
   transition:
     background var(--sn-dur) var(--sn-ease),
-    color var(--sn-dur) var(--sn-ease);
+    color var(--sn-dur) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-copyfield__btn:hover {
@@ -60,4 +61,17 @@
 }
 .sn-copyfield[data-state="failed"] .sn-copyfield__btn {
   color: var(--sn-color-danger);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-copyfield[data-state="copied"] .sn-copyfield__btn svg {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+  .sn-copyfield[data-state="failed"] .sn-copyfield__btn svg {
+    animation: sn-m-shake 420ms ease-in-out;
+  }
+  .sn-copyfield__btn:active {
+    scale: 0.9;
+  }
 }

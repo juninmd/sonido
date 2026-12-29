@@ -26,6 +26,9 @@
   background: var(--sn-color-surface-hover);
   color: var(--sn-color-text);
   cursor: pointer;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 [dir="rtl"] .sn-calendar__nav svg {
   transform: scaleX(-1);
@@ -55,6 +58,10 @@
   font: 600 var(--sn-text-sm) / 1 var(--sn-font);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-calendar__day:hover:not(:disabled) {
@@ -83,4 +90,17 @@
   opacity: 0.35;
   cursor: not-allowed;
   text-decoration: line-through;
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-calendar__day.is-selected {
+    animation: sn-m-select var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-calendar__day:active:not(:disabled) {
+    scale: 0.9;
+  }
+  .sn-calendar__nav:active:not(:disabled) {
+    scale: 0.9;
+  }
 }

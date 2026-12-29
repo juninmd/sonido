@@ -17,6 +17,9 @@
   border: 1px solid var(--sn-color-border-soft);
   border-radius: var(--sn-radius-sm);
   background: var(--sn-color-surface);
+  transition:
+    opacity var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-sortable__row--dragging {
   opacity: 0.6;
@@ -51,5 +54,12 @@
   }
   .sn-sortable__meta {
     display: none;
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-sortable__row--dragging {
+    scale: 0.98;
   }
 }

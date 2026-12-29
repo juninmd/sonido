@@ -35,6 +35,7 @@
   font: inherit;
   text-decoration: none;
   cursor: pointer;
+  transition: color var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-breadcrumb a:hover,

@@ -26,3 +26,15 @@
   font: var(--sn-text-xs) var(--sn-font);
   font-variant-numeric: tabular-nums;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-gbar__svg rect {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: sn-m-fill-y var(--sn-dur-data) var(--sn-ease) backwards;
+  }
+  .sn-gbar__svg rect[data-negative] {
+    transform-origin: top;
+  }
+}

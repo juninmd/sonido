@@ -39,7 +39,8 @@
   transition:
     background-color var(--sn-dur) var(--sn-ease),
     border-color var(--sn-dur) var(--sn-ease),
-    color var(--sn-dur) var(--sn-ease);
+    color var(--sn-dur) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-subtab:hover {
@@ -83,4 +84,11 @@
 .sn-subtab__badge--hot {
   background: var(--sn-color-danger);
   color: var(--sn-color-on-accent);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-subtab:active:not(:disabled) {
+    scale: 0.96;
+  }
 }

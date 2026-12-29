@@ -12,6 +12,7 @@
   inset-inline-end: 12px;
   color: var(--sn-color-text-dim);
   pointer-events: none;
+  transition: rotate var(--sn-dur) var(--sn-ease);
 }
 .sn-field--compact .sn-select__control {
   padding-inline-end: var(--sn-space-6);
@@ -85,5 +86,12 @@
         transform: translateY(-4px);
       }
     }
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-field__box:has(> .sn-select__control:open) .sn-select__chev {
+    rotate: 180deg;
   }
 }

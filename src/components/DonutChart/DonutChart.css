@@ -35,3 +35,23 @@
 .sn-donut__legend {
   flex-direction: column;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-donut__ring svg {
+    animation: sn-m-sweep var(--sn-dur-data) var(--sn-ease) backwards;
+    overflow: visible;
+  }
+  .sn-donut__ring path {
+    transform-origin: center;
+    transition: scale var(--sn-dur) var(--sn-ease-spring);
+  }
+  .sn-donut__center {
+    animation: sn-m-settle var(--sn-dur) var(--sn-ease) backwards;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-donut__ring path:hover {
+    scale: 1.03;
+  }
+}

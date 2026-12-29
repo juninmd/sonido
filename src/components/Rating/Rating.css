@@ -22,7 +22,9 @@
   border-radius: var(--sn-radius-sm);
   background: none;
   cursor: pointer;
-  transition: transform var(--sn-dur-fast) var(--sn-ease-spring);
+  transition:
+    transform var(--sn-dur-fast) var(--sn-ease-spring),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-rating--input button:hover {
@@ -31,4 +33,11 @@
 }
 .sn-rating--input button:focus-visible {
   outline: 2px solid var(--sn-color-accent-2);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-rating--input button:active {
+    scale: 0.88;
+  }
 }

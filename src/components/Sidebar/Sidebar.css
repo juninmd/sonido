@@ -150,6 +150,9 @@
   background: transparent;
   color: var(--sn-color-text-dim);
   cursor: pointer;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-sidebar__trigger:hover {
@@ -218,5 +221,23 @@
     flex: 1;
     min-height: 0;
     overflow-y: auto;
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-sidebar__icon {
+    transition: scale var(--sn-dur) var(--sn-ease-spring);
+  }
+  .sn-sidebar__item[aria-current="page"]::before {
+    animation: sn-m-fill-y var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-sidebar__trigger:active {
+    scale: 0.92;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-sidebar__item:hover .sn-sidebar__icon {
+    scale: 1.12;
   }
 }

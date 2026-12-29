@@ -55,3 +55,28 @@
     border-color: Highlight;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-streak__day--done > span[aria-hidden] {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) calc(var(--i, 0) * 50ms) backwards;
+  }
+  .sn-streak__day:nth-child(2) {
+    --i: 1;
+  }
+  .sn-streak__day:nth-child(3) {
+    --i: 2;
+  }
+  .sn-streak__day:nth-child(4) {
+    --i: 3;
+  }
+  .sn-streak__day:nth-child(5) {
+    --i: 4;
+  }
+  .sn-streak__day:nth-child(6) {
+    --i: 5;
+  }
+  .sn-streak__day:nth-child(7) {
+    --i: 6;
+  }
+}

@@ -29,7 +29,9 @@
   border-radius: 50%;
   background: var(--sn-color-text);
   box-shadow: var(--sn-shadow-thumb);
-  transition: transform var(--sn-dur) var(--sn-ease-spring);
+  transition:
+    transform var(--sn-dur) var(--sn-ease-spring),
+    scale var(--sn-dur) var(--sn-ease);
 }
 .sn-switch__input:checked + .sn-switch__track {
   background: var(--sn-color-btn-primary-bg);
@@ -78,5 +80,12 @@
   }
   .sn-switch__input:checked + .sn-switch__track .sn-switch__thumb {
     background: Canvas;
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-switch:active:not(:has(:disabled)) .sn-switch__thumb {
+    scale: 1.12 0.92;
   }
 }

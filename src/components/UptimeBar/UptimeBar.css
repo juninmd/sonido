@@ -26,6 +26,7 @@
   min-width: 0;
   border-radius: 2px;
   background: var(--sn-color-success);
+  transition: scale var(--sn-dur-fast) var(--sn-ease);
 }
 /* Altura também muda: o estado não depende só da cor. */
 .sn-uptime__day--degraded {
@@ -47,5 +48,17 @@
   }
   .sn-uptime__day--nodata {
     background: GrayText;
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-uptime__bars {
+    animation: sn-m-wipe var(--sn-dur-data) var(--sn-ease) backwards;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-uptime__day:hover {
+    scale: 1 1.15;
   }
 }

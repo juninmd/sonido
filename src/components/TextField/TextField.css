@@ -102,3 +102,13 @@ textarea.sn-field__control {
 .sn-field__box:has(> .sn-field__icon--end) .sn-field__control {
   padding-inline-end: var(--sn-space-6);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-field--error .sn-field__msg {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-field--error .sn-field__box {
+    animation: sn-m-shake 420ms ease-in-out;
+  }
+}

@@ -20,7 +20,9 @@
   border: 1.5px solid var(--sn-color-border-control);
   border-radius: 50%;
   background: var(--sn-color-surface-2);
-  transition: border-color var(--sn-dur) var(--sn-ease);
+  transition:
+    border-color var(--sn-dur) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-radio__dot::after {
   content: "";
@@ -70,4 +72,11 @@
   font-size: var(--sn-text-xs);
   font-weight: 600;
   color: var(--sn-color-danger);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-radio:active:not(:has(:disabled)) .sn-radio__dot {
+    scale: 0.9;
+  }
 }

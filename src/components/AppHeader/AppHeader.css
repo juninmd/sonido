@@ -66,6 +66,9 @@
   text-decoration: none;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    color var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-appheader__links a[aria-current="page"] {
   background: var(--sn-color-surface-hover);

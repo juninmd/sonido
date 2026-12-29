@@ -41,7 +41,8 @@
   transition:
     background var(--sn-dur) var(--sn-ease),
     color var(--sn-dur) var(--sn-ease),
-    transform var(--sn-dur-fast) var(--sn-ease);
+    transform var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-messageactions__btn:hover:not(:disabled) {
@@ -151,7 +152,8 @@
   transition:
     background var(--sn-dur) var(--sn-ease),
     color var(--sn-dur) var(--sn-ease),
-    border-color var(--sn-dur) var(--sn-ease);
+    border-color var(--sn-dur) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-messageactions__reason:hover {
@@ -189,4 +191,20 @@
 .sn-messageactions__other:focus-visible {
   border-color: var(--sn-color-accent-2);
   box-shadow: var(--sn-ring);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-messageactions__btn--active svg {
+    animation: sn-m-bump 380ms var(--sn-ease);
+  }
+  .sn-messageactions__reasons {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-messageactions__btn:active:not(:disabled) {
+    scale: 0.88;
+  }
+  .sn-messageactions__reason:active {
+    scale: 0.96;
+  }
 }

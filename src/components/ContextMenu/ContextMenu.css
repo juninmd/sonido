@@ -52,6 +52,9 @@
   text-align: start;
   cursor: pointer;
   user-select: none;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    color var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-context-menu__item--inset {
   padding-inline-start: calc(var(--sn-space-2-5) + 22px);
@@ -123,5 +126,23 @@
   from {
     opacity: 0;
     transform: scale(0.96) translateY(-4px);
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-context-menu__indicator svg {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+  .sn-context-menu__chevron {
+    transition: translate var(--sn-dur) var(--sn-ease);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-context-menu__sub-trigger:hover .sn-context-menu__chevron {
+    translate: 2px;
+  }
+  [dir="rtl"] .sn-context-menu__sub-trigger:hover .sn-context-menu__chevron {
+    translate: -2px;
   }
 }

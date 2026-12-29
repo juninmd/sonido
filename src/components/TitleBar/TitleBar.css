@@ -46,7 +46,8 @@
   cursor: pointer;
   transition:
     background var(--sn-dur-fast) var(--sn-ease),
-    color var(--sn-dur-fast) var(--sn-ease);
+    color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-titlebar__btn:hover {
@@ -123,4 +124,11 @@
   bottom: 0;
   right: 0;
   cursor: nwse-resize;
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-titlebar__btn:active {
+    scale: 0.9;
+  }
 }

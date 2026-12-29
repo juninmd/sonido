@@ -22,7 +22,8 @@
   cursor: pointer;
   transition:
     background-color var(--sn-dur-fast) var(--sn-ease),
-    border-color var(--sn-dur-fast) var(--sn-ease);
+    border-color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-week__day:hover {
@@ -67,4 +68,11 @@
 .sn-week__count:not(:empty) {
   background: var(--sn-color-accent);
   color: var(--sn-color-on-accent);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-week__day:active {
+    scale: 0.96;
+  }
 }

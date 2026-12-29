@@ -112,3 +112,15 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-profilemenu__icon {
+    transition: scale var(--sn-dur) var(--sn-ease-spring);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-profilemenu__item:hover .sn-profilemenu__icon {
+    scale: 1.12;
+  }
+}

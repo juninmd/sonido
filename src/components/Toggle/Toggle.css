@@ -15,7 +15,8 @@
   user-select: none;
   transition:
     background var(--sn-dur-fast) var(--sn-ease),
-    color var(--sn-dur-fast) var(--sn-ease);
+    color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-toggle--sm {
   min-height: calc(var(--sn-control-h) * 0.8);
@@ -56,5 +57,15 @@
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-toggle[data-state="on"] > svg {
+    animation: sn-m-bump 380ms var(--sn-ease);
+  }
+  .sn-toggle:active:not(:disabled) {
+    scale: 0.95;
   }
 }

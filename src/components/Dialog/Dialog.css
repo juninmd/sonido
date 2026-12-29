@@ -51,6 +51,9 @@
   background: var(--sn-color-surface-hover);
   color: var(--sn-color-text);
   cursor: pointer;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-dialog__desc {
   margin: 0;
@@ -282,4 +285,19 @@
     inset 0 1px 0 color-mix(in oklab, white 30%, transparent),
     inset 0 -1px 0 color-mix(in oklab, black 25%, transparent),
     var(--sn-shadow-pop);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-dialog__close svg {
+    transition: rotate var(--sn-dur) var(--sn-ease);
+  }
+  .sn-dialog__close:active {
+    scale: 0.92;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-dialog__close:hover svg {
+    rotate: 90deg;
+  }
 }

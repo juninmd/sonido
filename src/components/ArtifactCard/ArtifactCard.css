@@ -99,6 +99,7 @@
   display: inline-grid;
   place-items: center;
   color: var(--sn-color-text-faint);
+  transition: translate var(--sn-dur) var(--sn-ease);
 }
 [dir="rtl"] .sn-artifact-card__arrow {
   transform: scaleX(-1);
@@ -111,5 +112,15 @@
 @media print {
   .sn-artifact-card {
     break-inside: avoid;
+  }
+}
+
+/* Microanimações */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-artifact-card:hover:not(:disabled) .sn-artifact-card__arrow {
+    translate: 3px;
+  }
+  [dir="rtl"] .sn-artifact-card:hover:not(:disabled) .sn-artifact-card__arrow {
+    translate: -3px;
   }
 }

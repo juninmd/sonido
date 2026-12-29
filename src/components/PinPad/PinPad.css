@@ -18,6 +18,9 @@
   height: 14px;
   border: 2px solid var(--sn-color-border-control);
   border-radius: 50%;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    border-color var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-pinpad__dot--on {
   border-color: var(--sn-color-accent);
@@ -42,6 +45,9 @@
   font: 600 var(--sn-text-lg) / 1 var(--sn-font);
   cursor: pointer;
   touch-action: manipulation;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-pinpad__key:hover:not(:disabled) {
@@ -59,5 +65,21 @@
 @media (forced-colors: active) {
   .sn-pinpad__dot--on {
     background: Highlight;
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-pinpad__dot--on {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+  .sn-pinpad--error .sn-pinpad__dots {
+    animation: sn-m-shake 420ms ease-in-out;
+  }
+  .sn-pinpad__error {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-pinpad__key:active:not(:disabled) {
+    scale: 0.94;
   }
 }

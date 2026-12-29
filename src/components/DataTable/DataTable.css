@@ -92,6 +92,9 @@
   border-top-color: currentColor;
   opacity: 0.3;
   transform: translateY(2px);
+  transition:
+    opacity var(--sn-dur-fast) var(--sn-ease),
+    transform var(--sn-dur) var(--sn-ease);
 }
 .sn-table__arrow[data-dir] {
   opacity: 1;

@@ -37,3 +37,10 @@
 .sn-form-field[data-invalid] > .sn-form-field__label {
   color: var(--sn-color-danger);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-form-field__error {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

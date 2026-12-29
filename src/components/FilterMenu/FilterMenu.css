@@ -124,6 +124,9 @@
   color: var(--sn-color-text);
   font: 500 var(--sn-text-sm) / 1.35 var(--sn-font);
   cursor: pointer;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-filtermenu__option:hover {
@@ -158,4 +161,25 @@
   margin: 0;
   font-size: var(--sn-text-xs);
   color: var(--sn-color-text-faint);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-filtermenu__box svg {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+  .sn-filtermenu__chip {
+    animation: sn-m-settle var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-filtermenu__chipremove svg {
+    transition: rotate var(--sn-dur) var(--sn-ease);
+  }
+  .sn-filtermenu__option:active {
+    scale: 0.99;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-filtermenu__chipremove:hover svg {
+    rotate: 90deg;
+  }
 }

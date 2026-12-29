@@ -47,3 +47,10 @@
     forced-color-adjust: none;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-context__bar {
+    animation: sn-m-wipe var(--sn-dur-data) var(--sn-ease) backwards;
+  }
+}

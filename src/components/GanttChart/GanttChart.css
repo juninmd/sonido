@@ -68,3 +68,11 @@
     background: Highlight;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-gantt__bar {
+    transform-origin: left;
+    animation: sn-m-fill-x var(--sn-dur-data) var(--sn-ease) backwards;
+  }
+}

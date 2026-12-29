@@ -71,6 +71,7 @@ Procure aqui antes de escrever um utilitário, hook ou padrão novo. Se copiar o
 | Medir elemento                       | `useSize`                                                                                    |
 | Copiar para a área de transferência  | `useCopy`                                                                                    |
 | Movimento reduzido                   | `useReducedMotion`; `shouldAnimate` e `useMotionPref` para respeitar a escolha do usuário    |
+| Microanimação de entrada e estado    | Keyframes `sn-m-*` de `src/motion.css` dentro de `prefers-reduced-motion: no-preference`     |
 | Animação em canvas                   | `useCanvasLoop` (pausa fora da tela e com a aba oculta)                                      |
 | Carregando, erro e vazio             | `DataState`                                                                                  |
 | Legenda, eixo e curva de gráfico     | `Legend`; `axisScale`, `niceMax` e `smoothPath` (`src/components/AreaChart/chartUtils.ts`)   |

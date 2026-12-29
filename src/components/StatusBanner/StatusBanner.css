@@ -38,3 +38,13 @@
   flex: none;
   margin-inline-start: auto;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-status-banner {
+    animation: sn-m-fade var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-status-banner__icon {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+}
