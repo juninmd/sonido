@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error módulo .mjs sem tipos
-import { lintCss, lintCssSource } from "../../scripts/css-rules.mjs";
+import { lintCollisions, lintCss, lintCssSource } from "../../scripts/css-rules.mjs";
 
 describe("anti-patterns de CSS", () => {
   it("o CSS da biblioteca, dos blocos e do site não tem nenhum", () => {
@@ -70,5 +70,30 @@ describe("anti-patterns de CSS", () => {
 .glass { background: var(--sn-glass-fill), var(--sn-glass); }
 .plain { background: color-mix(in oklab, var(--sn-color-accent) 12%, transparent); }`;
     expect(lintCssSource(ok, "x.css")).toEqual([]);
+  });
+
+  it("recusa dois componentes donos da mesma classe ou do mesmo keyframes", () => {
+    const names = (files: [string, string][]) => lintCollisions(files).map((f: { message: string }) => f.message);
+    const skeleton = ".sn-shine { background: gray; }\n@keyframes sn-run { to { opacity: 0; } }";
+    expect(
+      names([
+        ["A.css", skeleton],
+        ["B.css", ".sn-shine { color: transparent; }"],
+      ]),
+    ).toHaveLength(1);
+    expect(
+      names([
+        ["A.css", skeleton],
+        ["B.css", "@keyframes sn-run { to { opacity: 1; } }"],
+      ]),
+    ).toHaveLength(1);
+    // Ajuste escopado, `:is()` e keyframes idêntico não brigam.
+    const scoped = ".sn-b .sn-shine { margin: 0; }\n:is(.sn-b, .sn-shine) i { margin: 0; }";
+    expect(
+      names([
+        ["A.css", skeleton],
+        ["B.css", `${scoped}\n@keyframes sn-run { to { opacity: 0; } }`],
+      ]),
+    ).toEqual([]);
   });
 });

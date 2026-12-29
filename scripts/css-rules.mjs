@@ -91,6 +91,40 @@ export function lintCssSource(src, file) {
   return findings;
 }
 
+/**
+ * Dois componentes não podem estilizar a mesma classe nem dar corpos diferentes ao mesmo @keyframes: no pacote
+ * inteiro um apaga o outro (o ShimmerText deixava o Skeleton invisível). `files` é uma lista de [arquivo, css].
+ */
+export function lintCollisions(files) {
+  const owners = new Map();
+  const findings = [];
+  for (const [file, source] of files) {
+    // Comentários e o miolo de `:is(...)` viram espaço, para a linha continuar certa.
+    const css = source.replace(/\/\*[\s\S]*?\*\/|\([^()]*\)/g, (part) => part.replace(/[^\n]/g, " "));
+    const seen = new Map();
+    for (const m of css.matchAll(/(?<=^|[{},;]\s*)(\.sn-[\w-]+)(?=\s*[,{])/gm)) {
+      // Só a raiz ou um elemento sozinho no seletor; ajuste escopado (`.sn-a .sn-b`) é legítimo.
+      if (!seen.has(m[1])) seen.set(m[1], { index: m.index, body: file });
+    }
+    for (const m of css.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)/g))
+      seen.set(`@keyframes ${m[1]}`, { index: m.index, body: m[2].replace(/\s+/g, "") });
+    for (const [name, { index, body }] of seen) {
+      const owner = owners.get(name);
+      if (!owner) owners.set(name, { file, body });
+      else if (owner.body !== body)
+        findings.push({
+          rule: "class-collision",
+          file,
+          line: css.slice(0, index).split("\n").length,
+          message: `${name} já é de ${owner.file}: use um nome próprio do componente`,
+        });
+    }
+  }
+  return findings;
+}
+
 export function lintCss(dir) {
-  return cssFiles(dir).flatMap((f) => lintCssSource(readFileSync(f, "utf8"), f));
+  const files = cssFiles(dir).map((f) => [f, readFileSync(f, "utf8")]);
+  const components = files.filter(([f]) => /[\\/]components[\\/]/.test(f));
+  return [...files.flatMap(([f, css]) => lintCssSource(css, f)), ...lintCollisions(components)];
 }

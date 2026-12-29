@@ -200,57 +200,57 @@
 .sn-map__legend-item[data-traffic="stop"] > i {
   background: repeating-linear-gradient(90deg, var(--sn-t) 0 2px, transparent 2px 5px);
 }
-.sn-gauge {
+.sn-map-gauge {
   --sn-t: var(--sn-traffic-free);
   position: relative;
   display: inline-grid;
   place-items: center;
 }
-.sn-gauge[data-traffic="slow"] {
+.sn-map-gauge[data-traffic="slow"] {
   --sn-t: var(--sn-traffic-slow);
 }
-.sn-gauge[data-traffic="jam"] {
+.sn-map-gauge[data-traffic="jam"] {
   --sn-t: var(--sn-traffic-jam);
 }
-.sn-gauge[data-traffic="stop"] {
+.sn-map-gauge[data-traffic="stop"] {
   --sn-t: var(--sn-traffic-stop);
 }
-.sn-gauge svg {
+.sn-map-gauge svg {
   overflow: visible;
 }
 /* Gira os círculos, não o svg: um svg girado ocupa uma caixa maior e cria rolagem lateral. */
-.sn-gauge svg circle {
+.sn-map-gauge svg circle {
   transform: rotate(135deg);
   transform-origin: 50% 50%;
   transform-box: fill-box;
 }
-.sn-gauge circle {
+.sn-map-gauge circle {
   fill: none;
   stroke-width: 6;
   stroke-linecap: round;
 }
-.sn-gauge__track {
+.sn-map-gauge__track {
   stroke: var(--sn-color-surface-hover);
 }
-.sn-gauge__fill {
+.sn-map-gauge__fill {
   stroke: var(--sn-t);
   stroke-dasharray: var(--a) 999;
   transition:
     stroke-dasharray var(--sn-dur-data) var(--sn-ease),
     stroke var(--sn-dur-data) var(--sn-ease);
 }
-.sn-gauge__value {
+.sn-map-gauge__value {
   position: absolute;
   display: grid;
   text-align: center;
   line-height: 1.1;
 }
-.sn-gauge__value strong {
+.sn-map-gauge__value strong {
   font: var(--sn-weight-display) var(--sn-text-md) / 1 var(--sn-font-display);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
-.sn-gauge__value small {
+.sn-map-gauge__value small {
   font-size: var(--sn-text-xs);
   color: color-mix(in oklab, var(--sn-t) 65%, var(--sn-color-text));
   font-weight: 700;
@@ -262,7 +262,7 @@
     animation: sn-map-ping 2.2s ease-out infinite;
   }
   .sn-map__live > i {
-    animation: sn-blink 1.6s ease-in-out infinite;
+    animation: sn-map-blink 1.6s ease-in-out infinite;
   }
   .sn-map__route,
   .sn-map__glow {
@@ -272,8 +272,8 @@
   .sn-map__pattern {
     animation: sn-map-pattern-in var(--sn-dur) var(--sn-ease) 0.55s backwards;
   }
-  .sn-gauge__fill {
-    animation: sn-gauge-in 900ms var(--sn-ease) backwards;
+  .sn-map-gauge__fill {
+    animation: sn-map-gauge-in 900ms var(--sn-ease) backwards;
   }
 }
 @keyframes sn-map-ping {
@@ -286,7 +286,7 @@
     opacity: 0;
   }
 }
-@keyframes sn-blink {
+@keyframes sn-map-blink {
   50% {
     opacity: 0.3;
   }
@@ -304,7 +304,7 @@
     opacity: 0;
   }
 }
-@keyframes sn-gauge-in {
+@keyframes sn-map-gauge-in {
   from {
     stroke-dasharray: 0 999;
   }

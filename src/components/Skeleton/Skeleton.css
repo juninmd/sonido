@@ -38,26 +38,28 @@
   aspect-ratio: 1;
 }
 .sn-shimmer {
-  background: linear-gradient(
-    90deg,
-    var(--sn-color-surface-2) 25%,
-    var(--sn-color-surface-hover) 50%,
-    var(--sn-color-surface-2) 75%
-  );
-  background-size: 200% 100%;
-  animation: sn-shimmer 1.4s linear infinite;
+  position: relative;
+  overflow: hidden;
+  background: var(--sn-color-surface-2);
+}
+/* O brilho anda por transform: animar background-position repintava cada bloco a cada quadro. */
+.sn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--sn-color-surface-hover), transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-shimmer::after {
+    animation: sn-shimmer 1.4s linear infinite;
+  }
 }
 @keyframes sn-shimmer {
   from {
-    background-position: 200% 0;
+    transform: translateX(-100%);
   }
   to {
-    background-position: -200% 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sn-shimmer {
-    animation: none;
+    transform: translateX(100%);
   }
 }
 /* Forced colors: background-image vira none e o esqueleto some de vez (só o aria-busy sobra).

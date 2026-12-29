@@ -108,18 +108,18 @@ export function CountdownRing({ start, end, now, size = 40, ...rest }: Countdown
     <span
       data-slot="countdown-ring"
       {...rest}
-      className="sn-countdown"
+      className="sn-agenda-countdown"
       role="timer"
       aria-label={messages.minutesLeft(left)}
       style={{ width: size, height: size, ...rest.style }}
     >
       <svg viewBox="0 0 36 36" aria-hidden>
-        <circle cx="18" cy="18" r={r} className="sn-countdown__track" />
+        <circle cx="18" cy="18" r={r} className="sn-agenda-countdown__track" />
         <circle
           cx="18"
           cy="18"
           r={r}
-          className="sn-countdown__fill"
+          className="sn-agenda-countdown__fill"
           strokeDasharray={c}
           strokeDashoffset={c * (1 - k)}
         />

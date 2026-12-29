@@ -171,7 +171,7 @@ export function TrafficGauge({ delay, eta, label: labelProp, className, ...rest 
     <div
       data-slot="traffic-gauge"
       {...rest}
-      className={cx("sn-gauge", className)}
+      className={cx("sn-map-gauge", className)}
       data-traffic={traffic}
       role="meter"
       aria-label={label}
@@ -180,16 +180,16 @@ export function TrafficGauge({ delay, eta, label: labelProp, className, ...rest 
       aria-valuenow={valueNow}
     >
       <svg viewBox="0 0 64 64" width="96" height="96" aria-hidden>
-        <circle cx="32" cy="32" r="26" className="sn-gauge__track" strokeDasharray={`${arc} 999`} />
+        <circle cx="32" cy="32" r="26" className="sn-map-gauge__track" strokeDasharray={`${arc} 999`} />
         <circle
           cx="32"
           cy="32"
           r="26"
-          className="sn-gauge__fill"
+          className="sn-map-gauge__fill"
           style={{ "--a": `${Math.max(0.02, k) * arc}px` } as CSSProperties}
         />
       </svg>
-      <span className="sn-gauge__value">
+      <span className="sn-map-gauge__value">
         <strong>{eta}</strong>
         <small>{delay > 0 ? `+${delay} min` : msg.trafficFree.toLowerCase()}</small>
       </span>
