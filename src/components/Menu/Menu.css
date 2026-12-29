@@ -36,9 +36,12 @@
 .sn-menu__list {
   overscroll-behavior: contain;
   position: absolute;
+  box-sizing: border-box;
   top: calc(100% + 6px);
   z-index: var(--sn-z-dropdown);
   min-width: min(220px, calc(100vw - 2 * var(--sn-space-2)));
+  max-height: min(280px, calc(100dvh - 24px));
+  overflow-y: auto;
   padding: var(--sn-space-1-5);
   border: 1px solid var(--sn-glass-edge);
   border-radius: var(--sn-radius-lg);

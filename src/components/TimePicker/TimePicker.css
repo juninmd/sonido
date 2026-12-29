@@ -28,7 +28,8 @@
   margin: 0;
   padding: var(--sn-space-1);
   list-style: none;
-  max-height: 260px;
+  box-sizing: border-box;
+  max-height: min(260px, calc(100dvh - 16px));
   overflow-y: auto;
   scrollbar-gutter: stable;
   overscroll-behavior: contain;

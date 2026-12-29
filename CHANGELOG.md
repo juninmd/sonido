@@ -2,6 +2,18 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [4.3.5](https://github.com/juninmd/sonido/compare/v4.3.4...v4.3.5) (2026-12-28)
+
+### Bug Fixes
+
+* **overlays:** responsividade de overlays, hero e matriz de 20 resoluções ([#264](https://github.com/juninmd/sonido/issues/264)) ([a30f09d](https://github.com/juninmd/sonido/commit/a30f09d0484a1d8055e504d7305390b13409924b))
+
+## [4.3.4](https://github.com/juninmd/sonido/compare/v4.3.3...v4.3.4) (2026-12-28)
+
+### Bug Fixes
+
+* **players:** garantir responsividade de players e mídia em todas as resoluções ([#263](https://github.com/juninmd/sonido/issues/263)) ([afe7a13](https://github.com/juninmd/sonido/commit/afe7a13c26ded6ada239038594a03c5f29eb4db0))
+
 ## [4.3.3](https://github.com/juninmd/sonido/compare/v4.3.2...v4.3.3) (2026-12-28)
 
 ### Bug Fixes

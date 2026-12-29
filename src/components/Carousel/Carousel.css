@@ -9,15 +9,20 @@
   display: flex;
   align-items: center;
   gap: var(--sn-space-3);
+  min-width: 0;
 }
 .sn-carousel__title {
   position: relative;
+  flex: 1 1 auto;
   min-width: 0;
   margin: 0;
   padding-inline-start: var(--sn-space-3);
   display: inline-flex;
   align-items: center;
   gap: var(--sn-space-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font: var(--sn-weight-display) var(--sn-text-lg) / 1.2 var(--sn-font-display);
   letter-spacing: -0.02em;
   color: var(--sn-color-text);
@@ -46,6 +51,7 @@
 }
 .sn-carousel__nav {
   display: flex;
+  flex: none;
   gap: var(--sn-space-1-5);
   margin-inline-start: auto;
 }
@@ -106,6 +112,7 @@
 }
 .sn-carousel__icon {
   display: inline-grid;
+  flex: none;
   place-items: center;
   color: var(--sn-color-accent);
 }

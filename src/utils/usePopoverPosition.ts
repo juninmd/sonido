@@ -31,7 +31,8 @@ export function usePopoverPosition(
       let side: "top" | "bottom" = placement.startsWith("top") ? "top" : "bottom";
       if (side === "bottom" && a.bottom + offset + l.height > vh && a.top - offset - l.height > 0) side = "top";
       if (side === "top" && a.top - offset - l.height < 0) side = "bottom";
-      const top = side === "bottom" ? a.bottom + offset : a.top - offset - l.height;
+      let top = side === "bottom" ? a.bottom + offset : a.top - offset - l.height;
+      top = Math.max(8, Math.min(top, vh - l.height - 8));
       const rtl = getComputedStyle(anchor.current as Element).direction === "rtl";
       const end = placement.endsWith("end") !== rtl;
       let left = end ? a.right - l.width : a.left;

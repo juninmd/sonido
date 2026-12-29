@@ -1,6 +1,8 @@
 .sn-artwork {
   --sn-artwork-h: 280;
   position: relative;
+  min-height: 0;
+  max-height: min(100%, var(--sn-artwork-max-height, 85dvh));
   overflow: hidden;
   border-radius: var(--sn-radius);
   background: var(--sn-color-surface-2);

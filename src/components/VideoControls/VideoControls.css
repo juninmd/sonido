@@ -6,19 +6,28 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  /* A altura do palco limita os menus, que abrem para cima e seriam cortados por ele. */
   container-type: size;
   color: var(--sn-color-on-media);
   pointer-events: none;
 }
 .sn-video__bar {
+  position: relative;
   display: grid;
   gap: var(--sn-space-1);
   min-width: 0;
-  padding: var(--sn-space-7) var(--sn-space-4) var(--sn-space-2);
-  background: linear-gradient(to top, var(--sn-scrim), transparent);
+  padding: var(--sn-space-2) var(--sn-space-4);
+  background: transparent;
+  isolation: isolate;
   pointer-events: auto;
   transition: opacity var(--sn-dur) var(--sn-ease);
+}
+.sn-video__bar::before {
+  content: "";
+  position: absolute;
+  inset: -64px 0 0 0;
+  z-index: -1;
+  background: linear-gradient(to top, var(--sn-scrim), transparent);
+  pointer-events: none;
 }
 /* Ocioso: a barra some, mas segue no foco de teclado (opacity, não display, para o Tab ainda chegar nela). */
 .sn-video--idle .sn-video__bar {
@@ -125,12 +134,15 @@
   gap: var(--sn-space-1);
   min-width: 0;
 }
-.sn-video__skip,
-.sn-video__tools {
-  flex: none;
+.sn-video__row > *,
+.sn-video__tools > * {
+  min-width: 0;
 }
 .sn-video__tools {
   margin-inline-start: auto;
+}
+.sn-video__menu {
+  flex: none;
 }
 .sn-video .sn-video__btn {
   flex: none;
@@ -160,11 +172,8 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-/* Falta espaço: quem encolhe é o trilho do volume, não o texto das ações. */
 .sn-video__vol {
-  flex: 0 1 84px;
   width: 84px;
-  min-width: 40px;
   height: 44px;
   margin: 0;
   appearance: none;
@@ -231,42 +240,75 @@
 .sn-video__menu .sn-menu__list {
   top: auto;
   bottom: calc(100% + 6px);
-  max-height: calc(100cqh - 44px - var(--sn-space-2) - 14px);
-  overflow-y: auto;
   transform-origin: 100% 100%;
+  max-height: min(240px, calc(100cqh - 72px), calc(100dvh - 120px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .sn-video__mark--credits {
   background: var(--sn-color-accent);
 }
 
-/* Médio: fica só o botão de mudo (e as setas do teclado); o trilho não cabe ao lado do tempo e das ações. */
-@container (max-width: 640px) {
-  .sn-video__vol {
-    display: none;
-  }
-}
-/* Estreito: o volume é do aparelho e o PiP some; os saltos de 10 s são o duplo toque do app. */
-@container (max-width: 560px) {
+/* Estreito: o volume é do aparelho e o PiP e os saltos de 10 s (duplo toque no app) somem. */
+@container (max-width: 680px) {
   .sn-video__volume,
   .sn-video__pip {
     display: none;
   }
 }
-@container (max-width: 600px) {
+@container (max-width: 480px) {
   .sn-video__skip {
     display: none;
   }
 }
 @container (max-width: 360px) {
-  .sn-video__bar {
-    padding-inline: var(--sn-space-1);
-  }
-  .sn-video__row,
-  .sn-video__tools {
-    gap: 0;
-  }
   .sn-video__time {
     display: none;
+  }
+}
+/* Compacto (palco baixo ou estreito): barra ~56px de altura (8 + 16 + 32 + 0) em vez de 108px. */
+@container (max-width: 420px) or (max-height: 260px) {
+  .sn-video__bar {
+    gap: 0;
+    padding: var(--sn-space-1) var(--sn-space-2);
+  }
+  .sn-video__track {
+    height: 16px;
+  }
+  .sn-video__row,
+  .sn-video__skip,
+  .sn-video__volume,
+  .sn-video__tools {
+    gap: 2px;
+  }
+  .sn-video .sn-video__btn {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+  }
+  .sn-video__menu .sn-menu__trigger {
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0 var(--sn-space-1-5);
+  }
+  .sn-video__tools .sn-button:not(.sn-video__btn) {
+    height: 32px;
+    min-height: 32px;
+    padding: 0 var(--sn-space-2);
+    font-size: var(--sn-text-xs);
+  }
+  /* Palco estreito: o menu ancora na barra inteira para não vazar pela lateral. */
+  .sn-video__menu {
+    position: static;
+  }
+  .sn-video .sn-video__menu .sn-menu__list {
+    inset-inline-start: auto;
+    inset-inline-end: var(--sn-space-2);
+    width: min(240px, calc(100cqw - 16px));
+    min-width: 0;
+    max-width: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
