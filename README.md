@@ -159,7 +159,7 @@ export function Licao() {
 }
 ```
 
-Troque tema e densidade em runtime, ou gere o tema da sua marca com contraste AA verificado:
+Troque tema e densidade em runtime, ou gere o tema da sua marca com contraste AA verificado e veja-o aplicado nas páginas da documentação:
 
 ```ts
 import { createTheme, themeToCss } from "@juninmd/sonido/theme";
