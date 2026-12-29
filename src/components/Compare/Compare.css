@@ -92,3 +92,29 @@
     background: Highlight;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-compare__knob {
+    transition:
+      scale var(--sn-dur-fast) var(--sn-ease),
+      box-shadow var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-compare__knob {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+  .sn-compare__input:active ~ .sn-compare__handle .sn-compare__knob {
+    scale: 0.9;
+  }
+  .sn-compare__tag {
+    transition: opacity var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-compare:has(.sn-compare__input:active) .sn-compare__tag {
+    opacity: 0;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-compare__input:hover:not(:active) ~ .sn-compare__handle .sn-compare__knob {
+    scale: 1.08;
+  }
+}

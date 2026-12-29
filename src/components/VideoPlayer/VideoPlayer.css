@@ -53,3 +53,13 @@
   aspect-ratio: auto;
   object-fit: contain;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-player {
+    animation: sn-m-soften var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-player {
+    transition: box-shadow var(--sn-dur-fast) var(--sn-ease);
+  }
+}

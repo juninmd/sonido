@@ -43,3 +43,10 @@
     text-align: start;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-kv__row {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

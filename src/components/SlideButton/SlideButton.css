@@ -56,3 +56,33 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-slide__label {
+    transition: opacity var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-slide:has(.sn-slide__input:active) .sn-slide__label {
+    opacity: 0.6;
+  }
+  .sn-slide__input::-webkit-slider-thumb {
+    transition: scale var(--sn-dur) var(--sn-ease-spring);
+  }
+  .sn-slide__input:active::-webkit-slider-thumb {
+    scale: 0.92;
+  }
+  .sn-slide__input::-moz-range-thumb {
+    transition: scale var(--sn-dur) var(--sn-ease-spring);
+  }
+  .sn-slide__input:active::-moz-range-thumb {
+    scale: 0.92;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-slide__input:hover:not(:active, :disabled)::-webkit-slider-thumb {
+    scale: 1.04;
+  }
+  .sn-slide__input:hover:not(:active, :disabled)::-moz-range-thumb {
+    scale: 1.04;
+  }
+}

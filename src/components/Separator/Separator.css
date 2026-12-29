@@ -11,3 +11,13 @@
   width: 1px;
   height: auto;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-separator--horizontal {
+    animation: sn-m-fill-x var(--sn-dur-slow) var(--sn-ease) backwards;
+  }
+  .sn-separator--vertical {
+    animation: sn-m-fill-y var(--sn-dur-slow) var(--sn-ease) backwards;
+  }
+}

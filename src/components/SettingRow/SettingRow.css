@@ -42,3 +42,21 @@
   border-radius: var(--sn-radius);
   background: var(--sn-color-surface-2);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-setting {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-setting__icon {
+    transition: scale var(--sn-dur) var(--sn-ease-spring);
+  }
+  .sn-setting__meta {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-setting:hover .sn-setting__icon {
+    scale: 1.12;
+  }
+}

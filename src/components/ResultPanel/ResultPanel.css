@@ -70,3 +70,10 @@
     box-shadow: 0 0 0 8px transparent;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-result {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

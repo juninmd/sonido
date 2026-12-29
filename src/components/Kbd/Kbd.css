@@ -11,3 +11,10 @@
   color: var(--sn-color-text-dim);
   font: 600 var(--sn-text-xs) / 1 var(--sn-font-mono);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-kbd {
+    animation: sn-m-settle var(--sn-dur) var(--sn-ease-spring) backwards;
+  }
+}

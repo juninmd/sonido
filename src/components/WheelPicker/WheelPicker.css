@@ -86,3 +86,19 @@
     outline: 2px solid Highlight;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-wheelpicker__option {
+    transition:
+      color var(--sn-dur-fast) var(--sn-ease),
+      opacity var(--sn-dur-fast) var(--sn-ease),
+      scale var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-wheelpicker__option[aria-selected="true"] {
+    scale: 1.08;
+  }
+  .sn-wheelpicker__option:active {
+    scale: 0.96;
+  }
+}

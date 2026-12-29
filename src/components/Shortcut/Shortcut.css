@@ -16,3 +16,13 @@
   font: 500 var(--sn-text-xs) / 1 var(--sn-font-mono);
   user-select: none;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-shortcut__item:nth-child(2) .sn-kbd {
+    animation-delay: 50ms;
+  }
+  .sn-shortcut__item:nth-child(n + 3) .sn-kbd {
+    animation-delay: 100ms;
+  }
+}

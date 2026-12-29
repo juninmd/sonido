@@ -19,3 +19,16 @@
   height: 18px;
   accent-color: var(--sn-color-accent);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-columns__list {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-columns__item input {
+    transition: scale var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-columns__item input:active {
+    scale: 0.88;
+  }
+}

@@ -127,3 +127,10 @@
     border: 1px solid CanvasText;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.sn-badge) {
+    animation: sn-m-settle var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

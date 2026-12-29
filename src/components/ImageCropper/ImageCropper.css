@@ -41,3 +41,19 @@
   min-height: var(--sn-hit-min);
   accent-color: var(--sn-color-accent);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-crop__view {
+    transition:
+      border-color var(--sn-dur-fast) var(--sn-ease),
+      box-shadow var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-crop__view:active {
+    border-color: var(--sn-color-accent);
+    cursor: grabbing;
+  }
+  .sn-crop__image {
+    animation: sn-m-fade var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

@@ -11,3 +11,10 @@
 .sn-toggle-group__item {
   min-width: 0;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-toggle-group {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

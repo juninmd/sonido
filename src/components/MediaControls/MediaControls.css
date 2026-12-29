@@ -182,3 +182,31 @@
     margin-inline-start: 0;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-media__range::-webkit-slider-thumb {
+    transition: scale var(--sn-dur) var(--sn-ease-spring);
+  }
+  .sn-media__range:active::-webkit-slider-thumb {
+    scale: 1.3;
+  }
+  .sn-media__range::-moz-range-thumb {
+    transition: scale var(--sn-dur) var(--sn-ease-spring);
+  }
+  .sn-media__range:active::-moz-range-thumb {
+    scale: 1.3;
+  }
+  .sn-media__title,
+  .sn-media__subtitle {
+    animation: sn-m-soften var(--sn-dur) var(--sn-ease) backwards;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-media__range:hover:not(:active, :disabled)::-webkit-slider-thumb {
+    scale: 1.2;
+  }
+  .sn-media__range:hover:not(:active, :disabled)::-moz-range-thumb {
+    scale: 1.2;
+  }
+}

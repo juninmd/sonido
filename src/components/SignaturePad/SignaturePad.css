@@ -38,3 +38,18 @@
   outline: none;
   box-shadow: var(--sn-ring);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-sign__canvas {
+    transition: border-color var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-sign__canvas:active {
+    border-color: var(--sn-color-accent);
+  }
+  .sn-sign__typed {
+    transition:
+      border-color var(--sn-dur-fast) var(--sn-ease),
+      box-shadow var(--sn-dur-fast) var(--sn-ease);
+  }
+}

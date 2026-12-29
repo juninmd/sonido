@@ -31,3 +31,12 @@
   min-width: 220px;
   max-width: 300px;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-annotated__word {
+    transition:
+      background-color var(--sn-dur-fast) var(--sn-ease),
+      color var(--sn-dur-fast) var(--sn-ease);
+  }
+}
