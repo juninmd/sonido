@@ -2,6 +2,12 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [4.7.0](https://github.com/juninmd/sonido/compare/v4.6.1...v4.7.0) (2026-12-29)
+
+### Features
+
+* **storybook:** add density and auto theme toolbar controls ([#271](https://github.com/juninmd/sonido/issues/271)) ([616d909](https://github.com/juninmd/sonido/commit/616d90952a1e14ecd43e18ee2e734389c0dabed1))
+
 ## [4.6.1](https://github.com/juninmd/sonido/compare/v4.6.0...v4.6.1) (2026-12-29)
 
 ### Bug Fixes
