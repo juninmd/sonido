@@ -53,13 +53,18 @@ export function Popover({
   const name = anchorName(id);
   const pos = usePopoverPosition(isOpen && !native, anchor, layer, placement);
 
+  const setOnOpenChange = useRef(onOpenChange);
+  useEffect(() => {
+    setOnOpenChange.current = onOpenChange;
+  }, [onOpenChange]);
+
   const setOpen = useCallback(
     (next: boolean) => {
       if (open === undefined) setInner(next);
-      onOpenChange?.(next);
+      setOnOpenChange.current?.(next);
       if (!next) anchor.current?.focus();
     },
-    [open, onOpenChange],
+    [open],
   );
   const close = useCallback(() => setOpen(false), [setOpen]);
 

@@ -458,7 +458,14 @@ const commands = {
     const pick = (names) => Object.fromEntries(names.map((n) => [n, own.devDependencies[n]]));
     const appPkg = JSON.parse(readFileSync(join(target, "package.json"), "utf8"));
     appPkg.dependencies = { "@juninmd/sonido": `^${version}`, ...pick(["react", "react-dom"]) };
-    appPkg.devDependencies = pick(["@types/react", "@types/react-dom", "@vitejs/plugin-react", "typescript", "vite"]);
+    appPkg.devDependencies = pick([
+      "@types/node",
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "typescript",
+      "vite",
+    ]);
     writeFileSync(join(target, "package.json"), `${JSON.stringify(appPkg, null, 2)}\n`);
 
     const self = fileURLToPath(import.meta.url);
