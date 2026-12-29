@@ -67,3 +67,7 @@
   font-size: var(--sn-text-xs);
   font-variant-numeric: tabular-nums;
 }
+/* Sobre o fundo de seleção o texto apagado não chega a 4,5:1 nos temas papel. */
+.sn-tree__item.is-selected .sn-tree__meta {
+  color: var(--sn-color-text);
+}
