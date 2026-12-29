@@ -93,19 +93,51 @@ const themes = [{ id: "auto", label: "Automático", swatch: [] as string[] }, ..
   // (View Transitions, só com movimento liberado). "auto" segue o sistema só com CSS.
   const root = document.documentElement;
   const KEY = "sonido-theme";
+  const CUSTOM_KEY = "sonido-custom-theme";
+  const SAFE_KEY = /^--sn-[a-z0-9-]+$/;
+  const SAFE_VALUE = /[;{}<>]|url\s*\(/i;
   const sync = () => {
     const now = root.dataset.theme ?? "auto";
     for (const b of document.querySelectorAll<HTMLButtonElement>("[data-theme-id]")) {
       b.setAttribute("aria-pressed", String(b.dataset.themeId === now));
     }
   };
+  const removeCustomVars = () => {
+    for (const key of Array.from(root.style)) {
+      if (key.startsWith("--sn-")) root.style.removeProperty(key);
+    }
+  };
+  const applyStoredCustom = (raw: string | null) => {
+    if (!raw) return false;
+    try {
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== "object" || Array.isArray(data)) return false;
+      const entries = Object.entries(data);
+      if (!entries.length) return false;
+      for (const [key, value] of entries) {
+        if (!SAFE_KEY.test(key) || typeof value !== "string" || value.length > 300 || SAFE_VALUE.test(value)) return false;
+      }
+      for (const [key, value] of entries) root.style.setProperty(key, value as string);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const clearCustom = () => {
+    removeCustomVars();
+    try {
+      localStorage.removeItem(CUSTOM_KEY);
+    } catch {}
+  };
   const apply = (id: string) => {
+    clearCustom();
     root.dataset.theme = id;
     try {
       if (id === "auto") localStorage.removeItem(KEY);
       else localStorage.setItem(KEY, id);
     } catch {}
     sync();
+    document.dispatchEvent(new Event("sonido-theme-changed"));
   };
   document.addEventListener("click", (e) => {
     const btn = (e.target as Element).closest<HTMLButtonElement>("[data-theme-id]");
@@ -119,11 +151,26 @@ const themes = [{ id: "auto", label: "Automático", swatch: [] as string[] }, ..
     root.classList.add("site-washing");
     document.startViewTransition(() => apply(id)).finished.finally(() => root.classList.remove("site-washing"));
   });
+  document.addEventListener("sonido-theme-changed", sync);
   window.addEventListener("storage", (e) => {
     if (e.key === KEY) {
       root.dataset.theme = e.newValue ?? "auto";
-      sync();
+    } else if (e.key === CUSTOM_KEY) {
+      removeCustomVars();
+      if (applyStoredCustom(e.newValue)) {
+        root.dataset.theme = "custom";
+      } else if (root.dataset.theme === "custom") {
+        try {
+          root.dataset.theme = localStorage.getItem(KEY) ?? "auto";
+        } catch {
+          root.dataset.theme = "auto";
+        }
+      }
+    } else {
+      return;
     }
+    sync();
+    document.dispatchEvent(new Event("sonido-theme-changed"));
   });
   sync();
 </script>

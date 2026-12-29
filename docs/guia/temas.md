@@ -104,6 +104,7 @@ Sem código:
 
 - **CLI:** `npx @juninmd/sonido theme "#0ea5e9" --mode light --name marca --out src/marca.css`
 - **Na documentação:** o [`ThemeGenerator`](https://juninmd.github.io/sonido/componentes/theme-generator/) e o [`ThemeEditor`](https://juninmd.github.io/sonido/componentes/theme-editor/) mostram o contraste de cada par na tela e copiam o CSS.
+- **Ao vivo no site:** em [Temas](https://juninmd.github.io/sonido/temas/), o `ThemeEditor` aplica cores, raio e fonte de títulos em todas as páginas, guarda o tema em `localStorage` e o remove ao escolher um tema do cabeçalho ou usar "Voltar aos temas do site".
 
 ## Figma
 

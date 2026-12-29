@@ -29,6 +29,21 @@ const base = import.meta.env.BASE_URL;
         var t = localStorage.getItem("sonido-theme");
         if (t) document.documentElement.dataset.theme = t;
       } catch (e) {}
+      try {
+        var c = JSON.parse(localStorage.getItem("sonido-custom-theme") || "null");
+        if (c && typeof c === "object" && !Array.isArray(c)) {
+          var keys = Object.keys(c);
+          var safe = keys.length > 0;
+          for (var i = 0; i < keys.length; i++) {
+            var k = keys[i];
+            if (!/^--sn-[a-z0-9-]+$/.test(k) || typeof c[k] !== "string" || /[;{}<>]|url\s*\(/i.test(c[k])) safe = false;
+          }
+          if (safe) {
+            for (var j = 0; j < keys.length; j++) document.documentElement.style.setProperty(keys[j], c[keys[j]]);
+            document.documentElement.dataset.theme = "custom";
+          }
+        }
+      } catch (e) {}
       if (location.search.indexOf("embed") > -1) document.documentElement.dataset.embed = "";
     </script>
     <title>{b.title} · Blocos · Sonido</title>
