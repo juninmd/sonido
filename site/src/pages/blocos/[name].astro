@@ -36,10 +36,15 @@ const base = import.meta.env.BASE_URL;
           var safe = keys.length > 0;
           for (var i = 0; i < keys.length; i++) {
             var k = keys[i];
-            if (!/^--sn-[a-z0-9-]+$/.test(k) || typeof c[k] !== "string" || /[;{}<>]|url\s*\(/i.test(c[k])) safe = false;
+            var v = c[k];
+            var schemeOk = k !== "color-scheme" || v === "light" || v === "dark";
+            if (!(k === "color-scheme" || /^--sn-[a-z0-9-]+$/.test(k)) || typeof v !== "string" || /[;{}<>]|url\s*\(/i.test(v) || !schemeOk) safe = false;
           }
           if (safe) {
-            for (var j = 0; j < keys.length; j++) document.documentElement.style.setProperty(keys[j], c[keys[j]]);
+            for (var j = 0; j < keys.length; j++) {
+              if (keys[j] === "color-scheme") document.documentElement.style.colorScheme = c[keys[j]];
+              else document.documentElement.style.setProperty(keys[j], c[keys[j]]);
+            }
             document.documentElement.dataset.theme = "custom";
           }
         }

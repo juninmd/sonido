@@ -73,6 +73,14 @@ export function ThemeEditor({
   const { state: copyState, copy } = useCopy(1600);
   const vars = useMemo(() => themeEditorVars(state), [state]);
   const css = useMemo(() => themeEditorCss(state, name), [state, name]);
+  // `color-scheme` é propriedade nativa no style inline; as demais são custom properties --sn-*.
+  const previewStyle = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(vars).map(([key, value]) => [key === "color-scheme" ? "colorScheme" : key, value]),
+      ) as CSSProperties,
+    [vars],
+  );
   // onChange fica numa ref: callback inline novo a cada render não dispara o efeito de novo.
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
@@ -179,7 +187,7 @@ export function ThemeEditor({
       <div className="sn-themeed__out">
         <section
           className={cx("sn-themeed__preview", `sn-theme-${state.base}`)}
-          style={vars as CSSProperties}
+          style={previewStyle}
           aria-label={messages.themePreview}
         >
           <ul className="sn-themeed__pairs" aria-label={messages.contrast}>

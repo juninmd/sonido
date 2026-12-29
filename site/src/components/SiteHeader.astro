@@ -96,6 +96,11 @@ const themes = [{ id: "auto", label: "Automático", swatch: [] as string[] }, ..
   const CUSTOM_KEY = "sonido-custom-theme";
   const SAFE_KEY = /^--sn-[a-z0-9-]+$/;
   const SAFE_VALUE = /[;{}<>]|url\s*\(/i;
+  const isSafeEntry = (key: string, value: unknown): value is string =>
+    typeof value === "string" &&
+    value.length <= 300 &&
+    !SAFE_VALUE.test(value) &&
+    (key === "color-scheme" ? value === "light" || value === "dark" : SAFE_KEY.test(key));
   const sync = () => {
     const now = root.dataset.theme ?? "auto";
     for (const b of document.querySelectorAll<HTMLButtonElement>("[data-theme-id]")) {
@@ -106,6 +111,7 @@ const themes = [{ id: "auto", label: "Automático", swatch: [] as string[] }, ..
     for (const key of Array.from(root.style)) {
       if (key.startsWith("--sn-")) root.style.removeProperty(key);
     }
+    root.style.colorScheme = "";
   };
   const applyStoredCustom = (raw: string | null) => {
     if (!raw) return false;
@@ -115,9 +121,12 @@ const themes = [{ id: "auto", label: "Automático", swatch: [] as string[] }, ..
       const entries = Object.entries(data);
       if (!entries.length) return false;
       for (const [key, value] of entries) {
-        if (!SAFE_KEY.test(key) || typeof value !== "string" || value.length > 300 || SAFE_VALUE.test(value)) return false;
+        if (!isSafeEntry(key, value)) return false;
       }
-      for (const [key, value] of entries) root.style.setProperty(key, value as string);
+      for (const [key, value] of entries) {
+        if (key === "color-scheme") root.style.colorScheme = value as string;
+        else root.style.setProperty(key, value as string);
+      }
       return true;
     } catch {
       return false;
