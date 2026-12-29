@@ -1,6 +1,9 @@
 import { type RefObject, useEffect } from "react";
 import { useMotionPref } from "./useMotionPref";
 
+/** As cenas contam quadros de 60 Hz: em monitor de 120, 144 ou 240 Hz elas correriam e custariam mais. */
+const FRAME = 1000 / 60;
+
 export interface CanvasFrame {
   ctx: CanvasRenderingContext2D;
   w: number;
@@ -23,7 +26,7 @@ export interface CanvasLoop {
 
 /**
  * Loop de canvas compartilhado: DPR limitado a 2 (relido a cada resize: trocar de monitor
- * ou zoom muda a proporção), pausa fora da viewport (IntersectionObserver) e com a aba
+ * ou zoom muda a proporção), no máximo 60 quadros por segundo, pausa fora da viewport (IntersectionObserver) e com a aba
  * oculta, e reduced-motion relido ao vivo (trocar a preferência do SO sem recarregar a
  * página para o loop e pinta o quadro parado).
  */
@@ -42,6 +45,7 @@ export function useCanvasLoop(ref: RefObject<HTMLCanvasElement | null>, make: ()
     let h = 0;
     let t = 0;
     let raf = 0;
+    let due = 0;
     let running = false;
     const paintStill = () => {
       ctx.clearRect(0, 0, w, h);
@@ -58,10 +62,13 @@ export function useCanvasLoop(ref: RefObject<HTMLCanvasElement | null>, make: ()
       if (reduce) paintStill();
     };
     const frame = (now: number) => {
+      if (running) raf = requestAnimationFrame(frame);
+      // Folga de 4 ms: o relógio do rAF treme e, em 60 Hz, nenhum quadro pode ser pulado.
+      if (now < due - 4) return;
+      due = Math.max(due + FRAME, now);
       t++;
       ctx.clearRect(0, 0, w, h);
       loop.draw({ ctx, w, h, t, now, still: false });
-      if (running) raf = requestAnimationFrame(frame);
     };
     const stop = () => {
       running = false;

@@ -1,10 +1,11 @@
 /** O céu do canto-widget pintado em canvas: sol com raios, estrelas e cadente, nuvens, neblina, chuva com respingos, neve e raios. */
 import { rnd } from "../../utils/useCanvasLoop";
+import { cloudSprite, fogSprite, type Sprite, stamp } from "./sprite";
 
 export type WeatherCondition = "clear" | "cloudy" | "fog" | "drizzle" | "rain" | "storm" | "snow";
 
 type Drop = { x: number; y: number; len: number; speed: number; alpha: number };
-type Cloud = { x: number; y: number; scale: number; speed: number; alpha: number };
+type Cloud = { x: number; y: number; scale: number; speed: number; alpha: number; sprite?: Sprite };
 type Star = { x: number; y: number; r: number; phase: number; rate: number };
 type Bolt = { main: [number, number][]; branches: [number, number][][]; born: number };
 
@@ -48,6 +49,7 @@ export class Sky {
   private splashes: { x: number; life: number }[] = [];
   private bolt: Bolt | null = null;
   private nextBolt = 0;
+  private bank: Sprite | undefined;
   private shooting: { x: number; y: number; life: number } | null = null;
 
   constructor(
@@ -87,6 +89,7 @@ export class Sky {
         }))
       : [];
     this.splashes = [];
+    this.bank = undefined;
     this.bolt = null;
     this.nextBolt = 0;
   }
@@ -146,34 +149,14 @@ export class Sky {
   }
 
   private cloud(ctx: CanvasRenderingContext2D, c: Cloud) {
-    ctx.save();
-    ctx.globalAlpha = c.alpha;
-    ctx.fillStyle = this.look.dark ? "#94a3b8" : "#fff";
-    ctx.filter = "blur(10px)";
-    for (const [dx, dy, r] of [
-      [0, 18, 34],
-      [32, 4, 40],
-      [70, 16, 32],
-      [36, 26, 46],
-    ]) {
-      ctx.beginPath();
-      ctx.ellipse(c.x + dx * c.scale, c.y + dy * c.scale, r * c.scale * 1.2, r * c.scale * 0.75, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
+    c.sprite ??= cloudSprite(ctx, c.scale, c.alpha, this.look.dark ? "#94a3b8" : "#fff");
+    stamp(ctx, c.sprite, c.x, c.y);
   }
 
   private fog(ctx: CanvasRenderingContext2D, t: number) {
     const { w, h } = this;
-    ctx.save();
-    ctx.filter = "blur(14px)";
-    ctx.fillStyle = "rgba(226,232,240,.16)";
-    for (let i = 0; i < 3; i++) {
-      ctx.beginPath();
-      ctx.ellipse(w / 2 + Math.sin(t * 0.3 + i) * w * 0.08, h * (0.2 + i * 0.28), w * 0.7, 16, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
+    this.bank ??= fogSprite(ctx, w * 0.7);
+    for (let i = 0; i < 3; i++) stamp(ctx, this.bank, w / 2 + Math.sin(t * 0.3 + i) * w * 0.08, h * (0.2 + i * 0.28));
   }
 
   private rain(ctx: CanvasRenderingContext2D, still: boolean) {

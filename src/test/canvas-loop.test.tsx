@@ -168,4 +168,19 @@ describe("useCanvasLoop", () => {
     act(() => env.resize());
     expect(cv.width).toBe(200); // teto 2
   });
+
+  it.each([60, 75, 144, 240])("desenha perto de 60 quadros por segundo em monitor de %i Hz", (hz) => {
+    installFakes();
+    let next: FrameRequestCallback = () => {};
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => {
+      next = cb;
+      return 1;
+    });
+    const draws: { still: boolean }[] = [];
+    render(<Harness draws={draws} />);
+    // Um segundo de quadros, com o tremor de ±1 ms do relógio real.
+    for (let i = 0; i < hz; i++) act(() => next(5000 + (i * 1000) / hz + (i % 3) - 1));
+    expect(draws.length).toBeGreaterThanOrEqual(58);
+    expect(draws.length).toBeLessThanOrEqual(63);
+  });
 });
