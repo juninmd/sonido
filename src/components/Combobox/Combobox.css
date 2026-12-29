@@ -11,6 +11,7 @@
   inset-inline-end: 12px;
   color: var(--sn-color-text-faint);
   pointer-events: none;
+  transition: rotate var(--sn-dur) var(--sn-ease);
 }
 .sn-combobox__clear {
   position: absolute;
@@ -74,6 +75,7 @@
   color: var(--sn-color-text);
   font-size: var(--sn-text-sm);
   cursor: pointer;
+  transition: background-color var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-combobox__option.is-active {
   background: var(--sn-color-surface-hover);
@@ -125,5 +127,23 @@
     width: anchor-size(width);
     margin-block-start: var(--sn-space-1-5);
     max-height: min(260px, calc(100% - var(--sn-space-2)));
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-combobox__check {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+  .sn-combobox__clear svg {
+    transition: rotate var(--sn-dur) var(--sn-ease);
+  }
+  .sn-combobox__input[aria-expanded="true"] ~ .sn-combobox__chev {
+    rotate: 180deg;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-combobox__clear:hover svg {
+    rotate: 90deg;
   }
 }

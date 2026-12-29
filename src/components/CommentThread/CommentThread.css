@@ -128,3 +128,13 @@
   flex: 1;
   min-width: 0;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-commentthread__msg {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-commentthread__details {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

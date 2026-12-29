@@ -21,6 +21,10 @@
   border-inline-start: 2px solid transparent;
   color: var(--sn-color-text-dim);
   text-decoration: none;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    color var(--sn-dur-fast) var(--sn-ease),
+    border-color var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-toc__link--sub {
   padding-inline-start: var(--sn-space-5);

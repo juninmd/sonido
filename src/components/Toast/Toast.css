@@ -216,3 +216,20 @@
     opacity: 0.35;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-toast__ic {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+  .sn-toast__close {
+    transition:
+      rotate var(--sn-dur) var(--sn-ease),
+      opacity var(--sn-dur) var(--sn-ease);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-toast__close:hover {
+    rotate: 90deg;
+  }
+}

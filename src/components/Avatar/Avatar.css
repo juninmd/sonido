@@ -89,3 +89,10 @@
     outline-offset: -1px;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-avatar__status {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+}

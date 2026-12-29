@@ -55,3 +55,17 @@
   color: var(--sn-color-text);
   font-variant-numeric: tabular-nums;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-radar__area {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sn-m-pop var(--sn-dur-data) var(--sn-ease) backwards;
+  }
+  .sn-radar__dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) 300ms backwards;
+  }
+}

@@ -49,6 +49,7 @@
   color: var(--sn-color-text);
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-timepicker__option--highlighted {
   background: var(--sn-color-surface-hover);
@@ -56,4 +57,11 @@
 .sn-timepicker__option--selected {
   font-weight: 700;
   color: var(--sn-color-accent-2);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-timepicker__list {
+    animation: sn-m-appear var(--sn-dur-fast) var(--sn-ease);
+  }
 }

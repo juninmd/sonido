@@ -75,3 +75,10 @@
   justify-content: flex-end;
   gap: var(--sn-space-2);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-tour__card {
+    animation: sn-m-settle var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

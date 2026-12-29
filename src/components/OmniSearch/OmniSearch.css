@@ -154,3 +154,21 @@
     background: var(--sn-color-surface-hover);
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-omni__suggest {
+    animation: sn-m-appear var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-omni__chip {
+    animation: sn-m-settle var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-omni__chip button svg {
+    transition: rotate var(--sn-dur) var(--sn-ease);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-omni__chip button:hover svg {
+    rotate: 90deg;
+  }
+}

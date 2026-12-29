@@ -31,3 +31,10 @@
 .sn-collapsible__content {
   min-width: 0;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-collapsible__content {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease);
+  }
+}

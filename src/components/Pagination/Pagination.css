@@ -21,7 +21,8 @@
   cursor: pointer;
   transition:
     background var(--sn-dur) var(--sn-ease),
-    color var(--sn-dur) var(--sn-ease);
+    color var(--sn-dur) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-pagination__btn:hover:not(:disabled) {
@@ -46,4 +47,14 @@
   min-width: 24px;
   text-align: center;
   color: var(--sn-color-text-faint);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-pagination__btn[aria-current="page"] {
+    animation: sn-m-select var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-pagination__btn:active:not(:disabled) {
+    scale: 0.92;
+  }
 }

@@ -30,6 +30,10 @@
   color: inherit;
   font: inherit;
   cursor: pointer;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-events__head button {
   width: var(--sn-hit-min);
@@ -97,5 +101,16 @@
 @media (forced-colors: active) {
   .sn-events__day--busy::after {
     background: Highlight;
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-events__list > * {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-events__head button:active,
+  .sn-events__day:active {
+    scale: 0.94;
   }
 }

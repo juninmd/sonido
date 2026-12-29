@@ -29,6 +29,9 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   cursor: pointer;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    color var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-bottomnav button[aria-current] {
   background: var(--sn-color-surface-hover);
@@ -56,5 +59,21 @@
 @media (forced-colors: active) {
   .sn-bottomnav button[aria-current] {
     border: 2px solid Highlight;
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-bottomnav__icon {
+    transition: scale var(--sn-dur) var(--sn-ease-spring);
+  }
+  .sn-bottomnav button[aria-current] .sn-bottomnav__icon {
+    scale: 1.12;
+  }
+  .sn-bottomnav button:active .sn-bottomnav__icon {
+    scale: 0.88;
+  }
+  .sn-bottomnav__badge {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
   }
 }

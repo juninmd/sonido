@@ -69,3 +69,10 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-chip__check {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+}

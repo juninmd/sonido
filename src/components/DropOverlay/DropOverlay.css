@@ -39,3 +39,10 @@
   font-size: var(--sn-text-sm);
   color: var(--sn-color-text-dim);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-drop-overlay--on .sn-drop-overlay__icon {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease-spring) backwards;
+  }
+}

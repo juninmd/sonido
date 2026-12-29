@@ -16,9 +16,19 @@
   color: var(--sn-color-text);
   font: 600 var(--sn-text-sm) / 1 var(--sn-font);
   cursor: pointer;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-daterange__preset:hover {
     background: var(--sn-color-surface-hover);
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-daterange__preset:active {
+    scale: 0.96;
   }
 }

@@ -58,6 +58,11 @@
   background: transparent;
   color: var(--sn-color-text);
   cursor: pointer;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    color var(--sn-dur-fast) var(--sn-ease),
+    opacity var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-prompt__button--send {
   border-color: var(--sn-color-btn-primary-border);
@@ -113,5 +118,26 @@
 @media (forced-colors: active) {
   .sn-prompt:focus-within {
     outline: 2px solid Highlight;
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-prompt__file {
+    animation: sn-m-settle var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-prompt__button--send svg {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+  .sn-prompt__remove svg {
+    transition: rotate var(--sn-dur) var(--sn-ease);
+  }
+  .sn-prompt__button:active:not(:disabled) {
+    scale: 0.9;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-prompt__remove:hover svg {
+    rotate: 90deg;
   }
 }

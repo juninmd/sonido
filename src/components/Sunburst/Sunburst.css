@@ -72,3 +72,10 @@
     transition: fill-opacity var(--sn-dur) var(--sn-ease);
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-sunburst svg {
+    animation: sn-m-sweep var(--sn-dur-data) var(--sn-ease) backwards;
+  }
+}

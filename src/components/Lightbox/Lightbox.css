@@ -43,6 +43,9 @@
   font-size: var(--sn-text-xl);
   line-height: 1;
   cursor: pointer;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-lightbox__btn:hover {
@@ -136,5 +139,15 @@
 @keyframes sn-lightbox-in {
   from {
     opacity: 0;
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-lightbox__stage img {
+    animation: sn-m-settle var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-lightbox__btn:active:not(:disabled) {
+    scale: 0.92;
   }
 }

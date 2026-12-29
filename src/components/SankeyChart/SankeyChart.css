@@ -49,3 +49,10 @@
     fill: Highlight;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-sankey__svg {
+    animation: sn-m-wipe var(--sn-dur-data) var(--sn-ease) backwards;
+  }
+}

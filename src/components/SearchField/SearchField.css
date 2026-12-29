@@ -59,3 +59,18 @@
   font: 600 var(--sn-text-xs) / 1.4 var(--sn-font-mono);
   color: var(--sn-color-text-faint);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-search__clear svg {
+    transition: rotate var(--sn-dur) var(--sn-ease);
+  }
+  .sn-search__clear {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-search__clear:hover svg {
+    rotate: 90deg;
+  }
+}

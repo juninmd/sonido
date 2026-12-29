@@ -42,7 +42,8 @@
   cursor: pointer;
   transition:
     background-color var(--sn-dur) var(--sn-ease),
-    color var(--sn-dur) var(--sn-ease);
+    color var(--sn-dur) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-inline-edit__edit:hover:not(:disabled) {
@@ -121,4 +122,17 @@
 }
 .sn-inline-edit[data-disabled] .sn-inline-edit__value {
   color: var(--sn-color-text-dim);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-inline-edit__editor {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-inline-edit__error {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-inline-edit__edit:active:not(:disabled) {
+    scale: 0.9;
+  }
 }

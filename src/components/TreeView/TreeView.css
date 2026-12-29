@@ -16,6 +16,7 @@
   border-radius: var(--sn-radius-sm);
   cursor: pointer;
   outline: none;
+  transition: background-color var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-tree__item:hover {
@@ -66,4 +67,11 @@
   color: var(--sn-color-text-dim);
   font-size: var(--sn-text-xs);
   font-variant-numeric: tabular-nums;
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-tree__item {
+    animation: sn-m-fade var(--sn-dur) var(--sn-ease);
+  }
 }
