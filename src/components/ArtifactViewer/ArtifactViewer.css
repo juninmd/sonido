@@ -115,7 +115,8 @@
   transition:
     background-color var(--sn-dur) var(--sn-ease),
     border-color var(--sn-dur) var(--sn-ease),
-    color var(--sn-dur) var(--sn-ease);
+    color var(--sn-dur) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-artifact-viewer__btn:hover {
@@ -180,5 +181,12 @@
   }
   .sn-artifact-viewer__preview {
     padding: var(--sn-space-3);
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-artifact-viewer__btn:active:not(:disabled) {
+    scale: 0.92;
   }
 }

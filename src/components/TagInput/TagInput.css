@@ -124,3 +124,21 @@
   color: var(--sn-color-text-faint);
   font-variant-numeric: tabular-nums;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-taginput__chip {
+    animation: sn-m-settle var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-taginput__chip--dup {
+    animation: sn-m-shake 420ms ease-in-out;
+  }
+  .sn-taginput__remove svg {
+    transition: rotate var(--sn-dur) var(--sn-ease);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-taginput__remove:hover:not(:disabled) svg {
+    rotate: 90deg;
+  }
+}

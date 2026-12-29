@@ -24,3 +24,13 @@
     background: var(--sn-btn-bg);
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-split__more > span {
+    transition: rotate var(--sn-dur) var(--sn-ease);
+  }
+  .sn-split__more[aria-expanded="true"] > span {
+    rotate: 180deg;
+  }
+}

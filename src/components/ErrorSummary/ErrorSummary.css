@@ -75,3 +75,13 @@
     min-height: var(--sn-hit);
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-error-summary {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-error-summary__icon {
+    animation: sn-m-shake 420ms ease-in-out;
+  }
+}

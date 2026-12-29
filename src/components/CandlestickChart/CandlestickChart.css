@@ -94,3 +94,10 @@
     color: CanvasText;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-candles__plot {
+    animation: sn-m-wipe var(--sn-dur-data) var(--sn-ease) backwards;
+  }
+}

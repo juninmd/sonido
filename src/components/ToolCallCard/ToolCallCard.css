@@ -19,6 +19,7 @@
   font: inherit;
   text-align: start;
   cursor: pointer;
+  transition: background-color var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-toolcall__head:focus-visible {
   outline: none;
@@ -171,4 +172,17 @@
   gap: var(--sn-space-2);
   margin-block-start: var(--sn-space-2);
   min-width: 0;
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-toolcall__body {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-toolcall__status > svg {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+  .sn-toolcallgroup__body {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
 }

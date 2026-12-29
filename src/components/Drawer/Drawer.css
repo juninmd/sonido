@@ -70,6 +70,7 @@
   height: 5px;
   border-radius: var(--sn-radius-pill);
   background: var(--sn-color-border);
+  transition: scale var(--sn-dur) var(--sn-ease);
 }
 .sn-drawer__handle:focus-visible {
   outline: none;
@@ -150,5 +151,17 @@
   }
   .sn-drawer__footer {
     padding: var(--sn-space-2) var(--sn-space-4) var(--sn-space-2);
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-drawer__handle:active i {
+    scale: 1.3 1;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-drawer__handle:hover:not(:active) i {
+    scale: 1.15 1;
   }
 }

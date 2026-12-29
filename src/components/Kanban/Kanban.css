@@ -24,6 +24,9 @@
   background: var(--sn-card-bg);
   backdrop-filter: var(--sn-card-blur);
   box-shadow: var(--sn-card-inset), var(--sn-shadow-card);
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    border-color var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-kanban__column--over {
   border-color: var(--sn-color-accent);
@@ -63,4 +66,11 @@
   background: var(--sn-color-surface);
   color: var(--sn-color-text);
   font: 400 var(--sn-text-xs) / 1 var(--sn-font);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-kanban__card {
+    animation: sn-m-settle var(--sn-dur) var(--sn-ease) backwards;
+  }
 }

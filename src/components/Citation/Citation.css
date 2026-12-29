@@ -13,6 +13,9 @@
   font: 600 var(--sn-text-xs) / 1 var(--sn-font);
   vertical-align: text-top;
   cursor: pointer;
+  transition:
+    border-color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-citation__mark:focus-visible {
   outline: none;
@@ -41,4 +44,14 @@
 .sn-citation__card a {
   justify-self: start;
   padding-block: var(--sn-space-1);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-citation__card {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-citation__mark:active {
+    scale: 0.92;
+  }
 }

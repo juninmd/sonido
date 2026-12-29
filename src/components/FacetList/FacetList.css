@@ -36,7 +36,8 @@
   cursor: pointer;
   transition:
     background var(--sn-dur-fast) var(--sn-ease),
-    color var(--sn-dur-fast) var(--sn-ease);
+    color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-facets__row:hover {
@@ -83,4 +84,11 @@
   padding: var(--sn-space-2);
   font-size: var(--sn-text-xs);
   color: var(--sn-color-text-dim);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-facets__row:active {
+    scale: 0.98;
+  }
 }

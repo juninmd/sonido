@@ -16,6 +16,7 @@
   border-radius: var(--sn-radius-sm);
   cursor: pointer;
   outline: none;
+  transition: background-color var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-tree__item:hover {
@@ -70,4 +71,11 @@
 /* Sobre o fundo de seleção o texto apagado não chega a 4,5:1 nos temas papel. */
 .sn-tree__item.is-selected .sn-tree__meta {
   color: var(--sn-color-text);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-tree__item {
+    animation: sn-m-fade var(--sn-dur) var(--sn-ease);
+  }
 }

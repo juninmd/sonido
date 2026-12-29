@@ -91,6 +91,7 @@ function GroupedBarChartBody({
                     return (
                       <rect
                         key={s.name}
+                        data-negative={v < 0 || undefined}
                         x={cx0 - groupW / 2 + si * (bw + 3)}
                         y={y(Math.max(0, v))}
                         width={bw}

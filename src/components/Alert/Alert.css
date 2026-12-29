@@ -75,3 +75,21 @@
   outline: none;
   box-shadow: var(--sn-ring);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-alert {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-alert__icon {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+  .sn-alert__close svg {
+    transition: rotate var(--sn-dur) var(--sn-ease);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-alert__close:hover svg {
+    rotate: 90deg;
+  }
+}

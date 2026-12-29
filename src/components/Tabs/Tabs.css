@@ -20,7 +20,8 @@
   cursor: pointer;
   transition:
     color var(--sn-dur) var(--sn-ease),
-    background var(--sn-dur) var(--sn-ease);
+    background var(--sn-dur) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-tab:hover {
@@ -86,4 +87,17 @@
   flex: 1 1 0;
   min-width: 0;
   justify-content: center;
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-tabpanel {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease);
+  }
+  .sn-tabs--pill .sn-tab[aria-selected="true"] {
+    animation: sn-m-select var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-tab:active:not(:disabled) {
+    scale: 0.97;
+  }
 }

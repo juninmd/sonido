@@ -79,6 +79,7 @@
   color: var(--sn-color-text);
   font-size: var(--sn-text-sm);
   cursor: pointer;
+  transition: background-color var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-selectmenu__option.is-active {
   background: var(--sn-color-surface-hover);
@@ -134,5 +135,12 @@
     width: anchor-size(width);
     margin-block-start: var(--sn-space-1-5);
     max-height: min(260px, calc(100% - var(--sn-space-2)));
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-selectmenu__check {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
   }
 }

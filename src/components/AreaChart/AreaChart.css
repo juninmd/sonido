@@ -67,3 +67,13 @@
   margin-inline-start: auto;
   font-variant-numeric: tabular-nums;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-areachart__svg g:has(> .sn-areachart__line) {
+    animation: sn-m-wipe var(--sn-dur-data) var(--sn-ease) backwards;
+  }
+  .sn-areachart__tip {
+    animation: sn-m-fade var(--sn-dur-fast) var(--sn-ease) backwards;
+  }
+}

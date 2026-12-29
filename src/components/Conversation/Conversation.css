@@ -35,8 +35,24 @@
   font: 600 var(--sn-text-sm) / 1 var(--sn-font);
   white-space: nowrap;
   cursor: pointer;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-conversation__end:focus-visible {
   outline: none;
   box-shadow: var(--sn-ring);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-conversation__end {
+    animation: sn-m-fade var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-conversation__content > :last-child {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-conversation__end:active {
+    scale: 0.92;
+  }
 }

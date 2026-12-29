@@ -41,7 +41,8 @@
   transition:
     background var(--sn-dur) var(--sn-ease),
     color var(--sn-dur) var(--sn-ease),
-    border-color var(--sn-dur) var(--sn-ease);
+    border-color var(--sn-dur) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 @media (hover: hover) {
   .sn-codeblock__copy:hover {
@@ -131,5 +132,15 @@
   }
   .sn-codeblock__scroll {
     overflow: visible;
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-codeblock__copy svg {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+  .sn-codeblock__copy:active {
+    scale: 0.9;
   }
 }

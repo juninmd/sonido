@@ -56,3 +56,13 @@
 .sn-plan__task--error .sn-plan__mark {
   color: var(--sn-color-danger);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-plan[open] > .sn-plan__list {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease);
+  }
+  :is(.sn-plan__task--done, .sn-plan__task--error) .sn-plan__mark {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+}

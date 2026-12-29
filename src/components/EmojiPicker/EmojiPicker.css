@@ -30,6 +30,8 @@
   max-height: 220px;
   margin: 0;
   padding: 0;
+  /* O emoji cresce no hover: sem isso a última coluna abriria rolagem lateral. */
+  overflow-x: hidden;
   overflow-y: auto;
   list-style: none;
 }
@@ -41,6 +43,9 @@
   background: none;
   font-size: var(--sn-text-xl);
   cursor: pointer;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur) var(--sn-ease-spring);
 }
 @media (hover: hover) {
   .sn-emoji__grid button:hover {
@@ -56,4 +61,16 @@
   margin: 0;
   color: var(--sn-color-text-dim);
   font-size: var(--sn-text-sm);
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-emoji__grid button:active {
+    scale: 0.88;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-emoji__grid button:hover:not(:active) {
+    scale: 1.18;
+  }
 }

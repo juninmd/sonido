@@ -70,3 +70,13 @@
 .sn-stat__spark {
   margin-inline-start: auto;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-stat__value {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-stat__delta {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

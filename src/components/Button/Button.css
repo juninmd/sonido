@@ -180,3 +180,15 @@
     transition: translate 0.7s var(--sn-ease);
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-button > svg {
+    transition: scale var(--sn-dur) var(--sn-ease-spring);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-button:hover:not(:disabled, [aria-disabled="true"]) > svg {
+    scale: 1.12;
+  }
+}

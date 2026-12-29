@@ -35,3 +35,10 @@
     background: Highlight;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-funnel__bar {
+    animation: sn-m-fill-x var(--sn-dur-data) var(--sn-ease) backwards;
+  }
+}

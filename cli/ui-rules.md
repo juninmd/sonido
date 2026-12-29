@@ -53,6 +53,7 @@ Regras curtas para quem gera telas com o Sonido (pessoas e agentes). O `sonido l
 
 - Interações em 140 a 240ms (`--sn-dur-fast`, `--sn-dur`, `--sn-dur-slow`) com `--sn-ease`. Dados que se movem usam `--sn-dur-data`.
 - Anime `transform` e `opacity`. Nunca `transition: all`.
+- Microanimação confirma uma ação (pressionar, marcar, copiar, abrir). Uma por gesto, sem laço e sem atrasar o clique.
 - Tudo zera com `prefers-reduced-motion`; os tokens de duração já fazem isso.
 
 ## 8. Texto

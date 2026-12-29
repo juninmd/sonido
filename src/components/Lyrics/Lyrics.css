@@ -39,6 +39,7 @@
   font: 600 var(--sn-text-sm) / 1.5 var(--sn-font);
   text-align: start;
   overflow-wrap: anywhere;
+  transition: color var(--sn-dur-slow) var(--sn-ease);
 }
 button.sn-lyrics__line {
   cursor: pointer;

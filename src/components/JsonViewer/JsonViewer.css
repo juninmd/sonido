@@ -38,3 +38,10 @@
 .sn-json__value--boolean {
   color: var(--sn-color-accent);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-json details[open] > .sn-json__children {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease);
+  }
+}

@@ -363,6 +363,56 @@
   }
 }
 
+/* Microanimações compartilhadas: propriedades individuais (scale, translate, rotate) para somar ao `transform` do componente. */
+@keyframes sn-m-appear {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+@keyframes sn-m-settle {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+@keyframes sn-m-select {
+  from {
+    scale: 0.92;
+  }
+}
+@keyframes sn-m-mark {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+@keyframes sn-m-sweep {
+  from {
+    opacity: 0;
+    rotate: -30deg;
+    scale: 0.92;
+  }
+}
+@keyframes sn-m-fill-x {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes sn-m-fill-y {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes sn-m-wipe {
+  from {
+    clip-path: inset(-8px 100% -8px -8px);
+  }
+  to {
+    clip-path: inset(-8px);
+  }
+}
+
 /* Cometa do flyTo() (faxina): bolinha que voa até [data-sn-fly-target]. */
 .sn-comet {
   position: fixed;

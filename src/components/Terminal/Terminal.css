@@ -38,3 +38,10 @@
 .sn-terminal__line--error {
   color: var(--sn-color-danger);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-terminal__body > :last-child {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

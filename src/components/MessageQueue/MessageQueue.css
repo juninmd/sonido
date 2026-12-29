@@ -52,3 +52,10 @@
   outline: none;
   box-shadow: var(--sn-ring);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-queue__list li {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

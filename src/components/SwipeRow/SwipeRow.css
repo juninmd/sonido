@@ -79,6 +79,9 @@
   background: none;
   color: var(--sn-color-text-dim);
   cursor: pointer;
+  transition:
+    background-color var(--sn-dur-fast) var(--sn-ease),
+    scale var(--sn-dur-fast) var(--sn-ease);
 }
 .sn-swipe__more[aria-expanded="true"] {
   color: var(--sn-color-text);
@@ -94,5 +97,12 @@
 @media (forced-colors: active) {
   .sn-swipe__action {
     border-inline-start: 1px solid ButtonText;
+  }
+}
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-swipe__more:active {
+    scale: 0.9;
   }
 }
