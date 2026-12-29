@@ -2,6 +2,12 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+## [4.5.2](https://github.com/juninmd/sonido/compare/v4.5.1...v4.5.2) (2026-12-29)
+
+### Bug Fixes
+
+* aliases @/~ no app gerado e foco estável no Popover ([#268](https://github.com/juninmd/sonido/issues/268)) ([aea0c89](https://github.com/juninmd/sonido/commit/aea0c89cc6ef711862521ce8dcd1326306108093))
+
 ## [4.5.1](https://github.com/juninmd/sonido/compare/v4.5.0...v4.5.1) (2026-12-29)
 
 ### Bug Fixes
