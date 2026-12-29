@@ -54,3 +54,15 @@
 .sn-dateinput--error .sn-dateinput__msg {
   color: var(--sn-color-danger);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-dateinput__part input {
+    transition:
+      border-color var(--sn-dur-fast) var(--sn-ease),
+      box-shadow var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-dateinput--error .sn-dateinput__msg {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

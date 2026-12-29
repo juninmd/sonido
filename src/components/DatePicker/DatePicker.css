@@ -21,3 +21,20 @@
   display: grid;
   gap: var(--sn-space-2);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-datepicker__trigger {
+    transition:
+      border-color var(--sn-dur-fast) var(--sn-ease),
+      box-shadow var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-datepicker__trigger svg {
+    transition: scale var(--sn-dur) var(--sn-ease-spring);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-datepicker__trigger:hover:not(:disabled) svg {
+    scale: 1.12;
+  }
+}

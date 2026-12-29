@@ -93,3 +93,16 @@
     transition: background var(--sn-dur-fast);
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-srcstack__list {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-srcstack__chev {
+    transition: transform var(--sn-dur) var(--sn-ease);
+  }
+  .sn-srcstack__list a {
+    transition: background-color var(--sn-dur-fast) var(--sn-ease);
+  }
+}

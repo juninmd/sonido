@@ -65,7 +65,7 @@ export function Captions({
       data-color={color}
       style={{ ...rest.style, "--sn-caption-bg": `${bg}%` } as CSSProperties}
     >
-      <figcaption className="sn-captions__cue" style={captionsStyle} aria-live="off">
+      <figcaption key={activeIndex} className="sn-captions__cue" style={captionsStyle} aria-live="off">
         {cue?.text ?? ""}
       </figcaption>
       {onOffsetChange && (

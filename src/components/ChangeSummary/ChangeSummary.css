@@ -66,3 +66,16 @@
 .sn-changesummary__change--bad {
   color: var(--sn-color-danger);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-changesummary__row {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-changesummary__change svg {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+  .sn-changesummary__icon {
+    animation: sn-m-mark var(--sn-dur-slow) var(--sn-ease-spring) backwards;
+  }
+}

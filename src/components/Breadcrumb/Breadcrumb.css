@@ -53,3 +53,19 @@
   color: var(--sn-color-text);
   font-weight: 700;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-breadcrumb :is(a, button) {
+    transition:
+      background-color var(--sn-dur-fast) var(--sn-ease),
+      color var(--sn-dur-fast) var(--sn-ease),
+      scale var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-breadcrumb :is(a, button):active {
+    scale: 0.96;
+  }
+  .sn-breadcrumb li {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

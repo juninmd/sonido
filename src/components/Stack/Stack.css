@@ -54,3 +54,10 @@
   flex: 1 1 auto;
   min-width: 0;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-stack:not(:is(.sn-container, .sn-grid, .sn-stack, .sn-bento) *) {
+    animation: sn-m-soften var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

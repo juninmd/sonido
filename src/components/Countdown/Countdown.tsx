@@ -61,7 +61,7 @@ export function Countdown({ to, label, onComplete, className, ...rest }: Countdo
     >
       {units.map(([n, unit]) => (
         <span key={unit} className="sn-countdown__unit" aria-hidden="true">
-          <span className="sn-countdown__value" suppressHydrationWarning>
+          <span key={n} className="sn-countdown__value" suppressHydrationWarning>
             {String(n).padStart(2, "0")}
           </span>
           <span className="sn-countdown__name">{unit}</span>

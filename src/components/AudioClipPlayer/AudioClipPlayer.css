@@ -23,3 +23,10 @@
   color: var(--sn-color-text-faint);
   font: var(--sn-text-xs) / 1.4 var(--sn-font);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-clip {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

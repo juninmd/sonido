@@ -71,3 +71,23 @@
     outline: 2px solid Highlight;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-resizable__handle {
+    transition:
+      background-color var(--sn-dur-fast) var(--sn-ease),
+      box-shadow var(--sn-dur-fast) var(--sn-ease);
+  }
+  .sn-resizable__grip {
+    transition: scale var(--sn-dur) var(--sn-ease-spring);
+  }
+  .sn-resizable__handle:active .sn-resizable__grip {
+    scale: 1.4;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sn-resizable__handle:hover:not(:active) .sn-resizable__grip {
+    scale: 1.2;
+  }
+}

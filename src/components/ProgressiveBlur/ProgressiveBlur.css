@@ -30,3 +30,10 @@
     backdrop-filter: none;
   }
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-pblur span {
+    animation: sn-m-fade var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

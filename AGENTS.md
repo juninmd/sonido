@@ -86,6 +86,7 @@ Verificadas pelo `npm run check` (auditoria, lint ou testes):
 - `data-slot` em kebab-case na raiz do componente.
 - Pasta com `index.ts`, export em `src/index.ts` e história com editor ao vivo.
 - Classes `sn-*`. Sem Tailwind e sem CSS-in-JS dentro da biblioteca.
+- Todo componente visível tem movimento, próprio ou da peça que usa (`src/test/micro-motion.test.ts`). Bloco grande entra com `sn-m-soften`, que não desloca nem some.
 - `<button type="button">`. Botão não sublinha; `.sn-link` é só para link de verdade ([botão ou link](docs/arquitetura/botao-vs-link.md)).
 - `:hover` dentro de `@media (hover: hover)`, `:focus-visible` em vez de `:focus`, sem `!important` e sem `transition: all`. Anime só `transform` e `opacity`. Exceção legítima: `/* sonido-lint-ignore: motivo */`.
 

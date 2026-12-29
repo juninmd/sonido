@@ -58,3 +58,10 @@ h3.sn-section__title {
 .sn-section__action {
   flex: none;
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-section__head {
+    animation: sn-m-soften var(--sn-dur) var(--sn-ease) backwards;
+  }
+}

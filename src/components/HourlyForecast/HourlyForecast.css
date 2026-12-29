@@ -36,3 +36,16 @@
   font: 700 var(--sn-text-sm) / 1 var(--sn-font);
   color: var(--sn-color-text);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-hourly__item {
+    animation: sn-m-appear var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-hourly__item:nth-child(n + 4) {
+    animation-delay: 50ms;
+  }
+  .sn-hourly__item:nth-child(n + 7) {
+    animation-delay: 100ms;
+  }
+}

@@ -370,6 +370,12 @@
     translate: 0 4px;
   }
 }
+/* Para blocos grandes: não parte do zero (o texto conta no LCP) nem desloca (`position: fixed` dentro dele não pula). */
+@keyframes sn-m-soften {
+  from {
+    opacity: 0.4;
+  }
+}
 @keyframes sn-m-settle {
   from {
     opacity: 0;

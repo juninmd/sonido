@@ -21,3 +21,13 @@
 .sn-fieldset:disabled .sn-fieldset__legend {
   color: var(--sn-color-text-dim);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-fieldset {
+    animation: sn-m-soften var(--sn-dur) var(--sn-ease) backwards;
+  }
+  .sn-fieldset__legend {
+    transition: color var(--sn-dur) var(--sn-ease);
+  }
+}

@@ -19,3 +19,10 @@
   outline: none;
   box-shadow: var(--sn-ring);
 }
+
+/* Microanimações */
+@media (prefers-reduced-motion: no-preference) {
+  .sn-skip-link {
+    transition: transform var(--sn-dur) var(--sn-ease);
+  }
+}
