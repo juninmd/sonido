@@ -2,6 +2,12 @@
 
 Todas as mudanças do `@juninmd/sonido`, geradas a cada release pelo [semantic-release](https://github.com/semantic-release/semantic-release) a partir dos [commits semânticos](CONTRIBUTING.md#commits).
 
+# [4.8.0](https://github.com/juninmd/sonido/compare/v4.7.0...v4.8.0) (2026-12-30)
+
+### Features
+
+* **design:** refine surfaces, selectors, fields and page titles ([#272](https://github.com/juninmd/sonido/issues/272)) ([321e004](https://github.com/juninmd/sonido/commit/321e004f7e889412d0e4c2e53645fb2e8f9e654b))
+
 # [4.7.0](https://github.com/juninmd/sonido/compare/v4.6.1...v4.7.0) (2026-12-29)
 
 ### Features
