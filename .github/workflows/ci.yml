@@ -56,6 +56,11 @@ jobs:
           cache: npm
       - run: npm ci --prefer-offline --no-audit --no-fund
       - run: npm run build:docs
+        env:
+          # Storybook bundles every story; the default 4 GB heap overflows.
+          NODE_OPTIONS: --max-old-space-size=8192
+      # The site specs open site/dist.
+      - run: npm run build:site
       - run: npm run test:visual -- --trace off
         env:
           HOME: /root

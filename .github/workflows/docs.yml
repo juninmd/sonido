@@ -25,6 +25,9 @@ jobs:
           cache: npm
       - run: npm ci --prefer-offline --no-audit --no-fund
       - run: npm run build:docs
+        env:
+          # Storybook bundles every story; the default 4 GB heap overflows.
+          NODE_OPTIONS: --max-old-space-size=8192
       # Site (Astro) na raiz e o Storybook em /storybook/.
       - run: npm run build:site
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5

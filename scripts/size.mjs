@@ -47,7 +47,8 @@ const BUDGET = {
   // 194,5 kB: +InlineEdit com validação, salvamento assíncrono e textos em pt/en/es (~1,1 kB).
   // 195 kB: +Form.Summary ligado ao useForm e registro de campos do Form.Field (~0,3 kB).
   // 196 kB: +useKeepInView (menus dentro da tela) e nuvens pré-pintadas no WeatherSky (~0,6 kB).
-  "dist/index.js": 196 * KB,
+  // 197 kB: temas claros completos no ThemeEditor (#270, ~0,5 kB) e curvas do Sparkline (#272, ~0,1 kB).
+  "dist/index.js": 197 * KB,
   // 35 kB: +WordWheel, ForceGraph, Lightbox, ScrollProgress e SourceStack (~1,5 kB de CSS).
   // 40 kB: +rodada vidro (Surface, ScrollArea, SegmentedControl, FloatingHeader, Lens, DeviceFrame, BrandReveal,
   // SwipeRow, CardStack, WheelPicker), ~2,5 kB. Quem quer menos usa o CSS por componente.
