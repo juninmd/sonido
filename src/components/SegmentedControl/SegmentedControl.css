@@ -4,9 +4,7 @@
   grid-template-columns: repeat(var(--sn-seg-n), minmax(0, 1fr));
   padding: var(--sn-space-1);
   border-radius: var(--sn-radius-button);
-  background: var(--sn-glass-fill), var(--sn-glass);
-  border: 1px solid var(--sn-glass-edge);
-  backdrop-filter: blur(var(--sn-blur));
+  background: var(--sn-color-track);
   touch-action: pan-y;
   user-select: none;
 }
@@ -20,8 +18,9 @@
   inset-inline-start: var(--sn-space-1);
   width: calc((100% - 2 * var(--sn-space-1)) / var(--sn-seg-n));
   border-radius: max(2px, calc(var(--sn-radius-button) - var(--sn-space-1)));
-  /* Opção ativa é um bloco de tinta (preto no claro, branco no escuro). */
-  background: var(--sn-color-accent-solid);
+  /* Opção ativa é uma peça elevada, não um bloco de tinta: a tinta fica para a ação principal. */
+  background: var(--sn-color-thumb);
+  box-shadow: var(--sn-shadow-thumb);
   transform: translateX(calc(var(--sn-seg-i) * 100% + var(--sn-seg-drag)));
   transition: transform var(--sn-dur) var(--sn-ease-spring);
 }
@@ -68,7 +67,7 @@
   }
 }
 .sn-segmented__option[aria-checked="true"] {
-  color: var(--sn-color-on-accent);
+  color: var(--sn-color-text);
 }
 .sn-segmented__option:disabled {
   opacity: 0.45;

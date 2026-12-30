@@ -9,7 +9,6 @@ import lyricsCss from "../components/Lyrics/Lyrics.css?raw";
 import scrollAreaCss from "../components/ScrollArea/ScrollArea.css?raw";
 import selectMenuCss from "../components/SelectMenu/SelectMenu.css?raw";
 import sidebarCss from "../components/Sidebar/Sidebar.css?raw";
-import tableCss from "../components/Table/Table.css?raw";
 import themeEditorCss from "../components/ThemeEditor/ThemeEditor.css?raw";
 import themeGeneratorCss from "../components/ThemeGenerator/ThemeGenerator.css?raw";
 import timePickerCss from "../components/TimePicker/TimePicker.css?raw";
@@ -20,10 +19,10 @@ import wheelPickerCss from "../components/WheelPicker/WheelPicker.css?raw";
 // Toda região rolável de componente (overflow auto) reserva a calha da scrollbar:
 // com scrollbar clássica a largura útil não pula quando o conteúdo passa a transbordar
 // (WCAG de movimento/estabilidade e CLS). Campos de texto ficam de fora de propósito.
+// Table também: não tem altura própria, nunca rola na vertical, e a calha virava uma faixa vazia à direita.
 const REGIONS: [string, string][] = [
   ["ScrollArea", scrollAreaCss],
   ["DataTable", dataTableCss],
-  ["Table", tableCss],
   ["CodeBlock", codeBlockCss],
   ["Combobox", comboboxCss],
   ["SelectMenu", selectMenuCss],
@@ -46,4 +45,11 @@ describe("scrollbar-gutter estável nas regiões roláveis", () => {
       expect(css).toContain("scrollbar-gutter: stable");
     });
   }
+
+  it("DataTable só reserva a calha quando rola na vertical (stickyHeader)", () => {
+    const wrap = dataTableCss.match(/\.sn-table-wrap\s*\{([^}]*)\}/)?.[1] ?? "";
+    const sticky = dataTableCss.match(/\.sn-table-wrap--sticky\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(wrap).not.toContain("scrollbar-gutter");
+    expect(sticky).toContain("scrollbar-gutter: stable");
+  });
 });

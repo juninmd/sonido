@@ -5,11 +5,21 @@
   gap: var(--sn-space-1);
   padding: var(--sn-space-1);
   border-radius: var(--sn-radius-control);
-  background: var(--sn-glass-fill), var(--sn-glass);
-  border: 1px solid var(--sn-glass-edge);
+  background: var(--sn-color-track);
 }
 .sn-toggle-group__item {
   min-width: 0;
+}
+.sn-toggle-group > .sn-toggle-group__item {
+  border-color: transparent;
+  border-radius: calc(var(--sn-radius-control) - var(--sn-space-1));
+}
+.sn-toggle-group > .sn-toggle-group__item[data-state="on"] {
+  background: var(--sn-color-thumb);
+  box-shadow: var(--sn-shadow-thumb);
+}
+.sn-toggle-group > .sn-toggle-group__item:focus-visible {
+  box-shadow: var(--sn-ring);
 }
 
 /* Microanimações */

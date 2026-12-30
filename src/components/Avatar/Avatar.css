@@ -34,8 +34,8 @@
 }
 .sn-avatar__status {
   position: absolute;
-  inset-inline-end: 0;
-  bottom: 0;
+  inset-inline-end: -2px;
+  bottom: -2px;
   width: max(9px, calc(var(--sn-av-size) * 0.26));
   height: max(9px, calc(var(--sn-av-size) * 0.26));
   border-radius: 50%;

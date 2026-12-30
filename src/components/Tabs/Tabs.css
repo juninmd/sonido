@@ -52,8 +52,8 @@
   inset-inline-start: var(--sn-space-3);
   inset-inline-end: var(--sn-space-3);
   bottom: -1px;
-  height: 3px;
-  border-radius: 3px 3px 0 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
   background: var(--sn-color-accent-solid, var(--sn-color-accent));
   transform: scaleX(0);
   transition: transform var(--sn-dur) var(--sn-ease-spring);
@@ -66,16 +66,16 @@
   display: inline-flex;
   padding: var(--sn-space-1);
   border-radius: var(--sn-radius-button);
-  background: var(--sn-color-surface-2);
-  border: 1px solid var(--sn-color-border-soft);
+  background: var(--sn-color-track);
 }
 .sn-tabs--pill .sn-tab {
   min-height: calc(var(--sn-control-h) - 6px);
   border-radius: max(2px, calc(var(--sn-radius-button) - var(--sn-space-1)));
 }
 .sn-tabs--pill .sn-tab[aria-selected="true"] {
-  background: var(--sn-color-accent-solid);
-  color: var(--sn-color-on-accent);
+  background: var(--sn-color-thumb);
+  box-shadow: var(--sn-shadow-thumb);
+  color: var(--sn-color-text);
 }
 
 /* Largura cheia: o tablist ocupa a linha e as abas dividem igual. */

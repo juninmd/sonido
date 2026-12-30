@@ -40,6 +40,8 @@ flowchart LR
 
 Grupos de tokens: `color`, `space`, `radius`, `shadow`, `text`, `font`, `dur`, `ease`, `gradient`, `sig`, `amb`, `glass`, mais densidade e `--sn-control-h` (40px mouse, 44px toque). Regras: token novo precisa dos 10 temas; durações zeram com movimento reduzido; cores fixas só na allowlist de `scripts/audit.mjs`.
 
+Superfícies de controle: `--sn-color-field` (fundo do campo), `--sn-color-track` (trilho de SegmentedControl, abas em pílula, SubTabs, ToggleGroup e FilterChips) e `--sn-color-thumb` (opção escolhida). Elas derivam da paleta pelo `color-scheme` do tema, então tema novo não precisa declarar as três. A cor de ação cheia fica para o botão principal, a data escolhida e o filtro ligado.
+
 Saídas geradas de `tokens.css` por `scripts/build-tokens.mjs`: `dist/tokens.json` e `tokens.dtcg.json` (W3C DTCG, para Figma/Style Dictionary) e `dist/tailwind.css` (`@theme inline` apontando para `var(--sn-*)`). `src/tokens/index.ts` espelha os valores em JS.
 
 ## Blocos

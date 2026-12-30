@@ -13,6 +13,7 @@ import {
   SegmentedControl,
   Stat,
   TextField,
+  toneVar,
 } from "@juninmd/sonido";
 import { useEffect, useState } from "react";
 import "./blocks.css";
@@ -60,6 +61,13 @@ const VIEWS: { value: View; label: string }[] = [
 ];
 
 const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
+
+const SOURCES = [
+  { label: "Busca", value: 125202, tone: "accent" },
+  { label: "Anúncios", value: 71876, tone: "aqua" },
+  { label: "Indicação", value: 34778, tone: "gold" },
+] as const;
+const SESSIONS = sum(SOURCES.map((s) => s.value));
 
 const COLUMNS: Column<Member>[] = [
   {
@@ -177,16 +185,18 @@ export function Overview({ userName = "Ana", members = MEMBERS, onExport }: Over
             <h2 className="sn-blk-h" id="sn-blk-source">
               Origem das visitas
             </h2>
-            <p className="sn-blk-dim">231.856 sessões</p>
-            <SegmentedBar
-              label="Origem das visitas"
-              legend
-              segments={[
-                { label: "Busca", value: 54, tone: "accent" },
-                { label: "Anúncios", value: 31, tone: "aqua" },
-                { label: "Indicação", value: 15, tone: "gold" },
-              ]}
-            />
+            <p className="sn-blk-dim">{SESSIONS.toLocaleString("pt-BR")} sessões</p>
+            <SegmentedBar label="Origem das visitas" legend={false} showPercent={false} segments={[...SOURCES]} />
+            <ul className="sn-blk-shares">
+              {SOURCES.map((s) => (
+                <li key={s.label}>
+                  <i style={{ background: toneVar(s.tone) }} aria-hidden />
+                  {s.label}
+                  <span className="sn-blk-dim">{s.value.toLocaleString("pt-BR")}</span>
+                  <strong>{Math.round((s.value / SESSIONS) * 100)}%</strong>
+                </li>
+              ))}
+            </ul>
           </section>
         </div>
         <section className="sn-blk-panel" aria-labelledby="sn-blk-team">

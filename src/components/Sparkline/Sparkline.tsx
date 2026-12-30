@@ -1,5 +1,6 @@
 import { type SVGAttributes, useId } from "react";
 import { cx } from "../../utils/cx";
+import { smoothPath } from "../AreaChart/chartUtils";
 import "./Sparkline.css";
 
 export interface SparklineProps extends Omit<SVGAttributes<SVGSVGElement>, "width" | "height" | "className"> {
@@ -35,7 +36,7 @@ export function Sparkline({
   const pad = 3;
   const x = (i: number) => pad + (i / (data.length - 1)) * (width - pad * 2);
   const y = (v: number) => pad + (1 - (v - min) / (max - min || 1)) * (height - pad * 2);
-  const line = data.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const line = smoothPath(data.map((v, i) => [Number(x(i).toFixed(1)), Number(y(v).toFixed(1))]));
   const last = data[data.length - 1];
   return (
     <svg

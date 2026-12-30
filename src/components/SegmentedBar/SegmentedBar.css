@@ -14,6 +14,11 @@
   overflow: hidden;
   background: var(--sn-color-surface-hover);
 }
+/* Sem percentual dentro dos blocos, a barra afina. */
+.sn-segbar__track:not(:has(.sn-segbar__pct)) {
+  min-height: 12px;
+  border-radius: var(--sn-radius-pill);
+}
 .sn-segbar__seg {
   flex: var(--sn-share) 1 0;
   min-width: 6px;
@@ -39,6 +44,11 @@
   white-space: nowrap;
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Sem percentual dentro dos blocos, a barra afina. */
+  .sn-segbar__track:not(:has(.sn-segbar__pct)) {
+    min-height: 12px;
+    border-radius: var(--sn-radius-pill);
+  }
   .sn-segbar__seg {
     animation: sn-segbar-grow 600ms var(--sn-ease) backwards;
     animation-delay: calc(var(--sn-i, 0) * 70ms);

@@ -15,7 +15,7 @@
   --sn-color-surface-hover: oklch(29.7% 0.019 268);
   --sn-color-border: oklch(29.8% 0.0186 272.1);
   --sn-color-border-soft: oklch(26.4% 0.0138 267);
-  --sn-color-border-control: oklch(60.0% 0.0253 269.3);
+  --sn-color-border-control: oklch(57.8% 0.0253 269.3);
   /* Texto */
   --sn-color-text: oklch(96.7% 0.0029 264.5);
   --sn-color-text-dim: oklch(74.3% 0.0185 264.5);
@@ -61,7 +61,7 @@
   --sn-glass: rgb(24 26 31 / 0.72);
   --sn-glass-strong: rgb(24 26 31 / 0.96);
   --sn-scrim: rgb(4 5 10 / 0.6);
-  --sn-glass-fill: linear-gradient(160deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.02));
+  --sn-glass-fill: linear-gradient(rgb(255 255 255 / 0.03), rgb(255 255 255 / 0.03));
   --sn-glass-edge: rgb(255 255 255 / 0.06);
   --sn-specular: rgb(255 255 255 / 0.06);
   --sn-specular-strong: rgb(255 255 255 / 0.18);
@@ -156,7 +156,8 @@
   --sn-z-top: 90;
   --sn-weight-display: 650;
   --sn-weight-hero: 700;
-  --sn-tracking-display: -0.035em;
+  /* Espaçamento óptico: quase neutro a 18px, mais fechado conforme o título cresce. */
+  --sn-tracking-display: calc(0.3px - 0.034em);
 }
 
 /* Alvorada: porcelana clara e nítida */
@@ -169,7 +170,7 @@
   --sn-color-surface-hover: oklch(94.2% 0.0075 260.7);
   --sn-color-border: oklch(92.4% 0.0087 264.5);
   --sn-color-border-soft: oklch(94.9% 0.0058 264.5);
-  --sn-color-border-control: oklch(56.2% 0.0228 267.1);
+  --sn-color-border-control: oklch(59% 0.0228 267.1);
   --sn-color-text: oklch(18.7% 0.0107 268.1);
   --sn-color-text-dim: oklch(46.0% 0.024 267);
   --sn-color-text-faint: oklch(50.7% 0.0234 267.1);
@@ -856,7 +857,7 @@
     --sn-color-surface-hover: oklch(94.2% 0.0075 260.7);
     --sn-color-border: oklch(92.4% 0.0087 264.5);
     --sn-color-border-soft: oklch(94.9% 0.0058 264.5);
-    --sn-color-border-control: oklch(56.2% 0.0228 267.1);
+    --sn-color-border-control: oklch(59% 0.0228 267.1);
     --sn-color-text: oklch(18.7% 0.0107 268.1);
     --sn-color-text-dim: oklch(46.0% 0.024 267);
     --sn-color-text-faint: oklch(50.7% 0.0234 267.1);
@@ -912,6 +913,27 @@
     --sn-amb-2: oklch(18.7% 0.0107 268.1);
     --sn-gradient-soft: color-mix(in oklab, oklch(18.7% 0.0107 268.1) 6%, transparent);
     --sn-color-on-accent: oklch(100.0% 0 0);
+  }
+}
+
+/*
+ * Superfícies de controle, derivadas da paleta de cada tema pelo color-scheme: fundo do campo de texto,
+ * trilho dos seletores e a opção escolhida. No claro a peça fica branca; no escuro, um degrau acima.
+ */
+:root,
+[class*="sn-theme-"] {
+  --sn-color-field: var(--sn-color-surface-2);
+  --sn-color-track: var(--sn-color-btn-secondary-bg);
+  --sn-color-thumb: var(--sn-color-surface-hover);
+}
+@supports (color: light-dark(black, white)) {
+  :root,
+  [class*="sn-theme-"] {
+    --sn-color-field: light-dark(var(--sn-color-surface), var(--sn-color-surface-2));
+    --sn-color-thumb: light-dark(
+      var(--sn-color-surface),
+      color-mix(in oklab, var(--sn-color-surface-hover) 88%, var(--sn-color-text))
+    );
   }
 }
 
