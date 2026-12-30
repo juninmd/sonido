@@ -9,7 +9,7 @@
   padding-inline: var(--sn-space-3) var(--sn-space-2);
   gap: var(--sn-space-2);
   border-radius: var(--sn-radius-control);
-  background: var(--sn-color-surface-2);
+  background: var(--sn-color-field);
   border: 1px solid var(--sn-color-border-control);
   color: var(--sn-color-text-dim);
   transition:

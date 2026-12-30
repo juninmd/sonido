@@ -1,6 +1,5 @@
 .sn-table-wrap {
   overflow: auto;
-  scrollbar-gutter: stable;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--sn-color-text-faint) transparent;
@@ -23,6 +22,9 @@
  * para rolar por dentro e o scroll-padding reserva a altura do cabeçalho, senão o item
  * focado pelo teclado para sob ele (WCAG 2.4.11 dentro da região). */
 .sn-table-wrap--sticky {
+  /* Só esta variante rola na vertical; sem altura fixa a calha vira uma faixa vazia à direita. */
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--sn-color-text-faint) var(--sn-color-surface);
   max-height: var(--sn-table-max-h, min(70vh, 560px));
   scroll-padding-top: calc(var(--sn-space-6) + var(--sn-space-2));
 }
@@ -37,7 +39,7 @@
   top: 0;
   z-index: 1;
   padding: calc(var(--sn-cell-py) * 0.85) var(--sn-cell-px);
-  background: var(--sn-color-surface-2);
+  background: var(--sn-color-surface);
   color: var(--sn-color-text-dim);
   font: 600 var(--sn-text-xs) / 1.2 var(--sn-font);
   white-space: nowrap;

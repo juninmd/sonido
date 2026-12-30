@@ -30,7 +30,7 @@
   height: var(--sn-control-h);
   border: 1px solid var(--sn-color-border-control);
   border-radius: var(--sn-radius-control);
-  background: var(--sn-color-surface-2);
+  background: var(--sn-color-field);
   color: var(--sn-color-text);
   font: 600 var(--sn-text-lg) / 1 var(--sn-font);
   font-variant-numeric: tabular-nums;

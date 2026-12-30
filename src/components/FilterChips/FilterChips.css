@@ -13,9 +13,9 @@
   gap: var(--sn-space-1-5);
   min-height: 32px;
   padding: 0 var(--sn-space-3);
-  border: 1px solid var(--sn-color-border-control);
+  border: 1px solid transparent;
   border-radius: var(--sn-radius-pill);
-  background: transparent;
+  background: var(--sn-color-track);
   color: var(--sn-color-text-dim);
   font: 600 var(--sn-text-sm) / 1 var(--sn-font);
   cursor: pointer;
@@ -28,7 +28,7 @@
 @media (hover: hover) {
   .sn-chip:hover {
     color: var(--sn-color-text);
-    background: var(--sn-color-surface-hover);
+    background: var(--sn-color-btn-secondary-hover);
   }
 }
 .sn-chip:focus-visible {
@@ -50,12 +50,8 @@
     color: HighlightText;
   }
 }
-.sn-chip[aria-pressed="true"] .sn-chip__count {
-  opacity: 1;
-}
 .sn-chip__count {
   font: 600 var(--sn-text-xs) / 1 var(--sn-font);
-  opacity: 0.9;
   font-variant-numeric: tabular-nums;
 }
 .sn-chip__icon {

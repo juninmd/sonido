@@ -38,7 +38,7 @@
 .sn-dialog__title {
   margin: 0;
   font: var(--sn-weight-hero) var(--sn-text-xl) / 1.1 var(--sn-font-display);
-  letter-spacing: -0.03em;
+  letter-spacing: var(--sn-tracking-display);
 }
 .sn-dialog__close {
   display: grid;

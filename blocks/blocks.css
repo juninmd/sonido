@@ -14,6 +14,7 @@
 .sn-blk-h {
   margin: 0;
   font: var(--sn-weight-display) var(--sn-text-lg) / 1.2 var(--sn-font-display);
+  letter-spacing: var(--sn-tracking-display);
 }
 .sn-blk-dim {
   margin: 0;
@@ -144,9 +145,6 @@
   border-radius: var(--sn-radius-control);
   background: var(--sn-color-btn-primary-bg);
   color: var(--sn-color-btn-primary-fg);
-  box-shadow:
-    inset 0 1px 0 var(--sn-specular),
-    var(--sn-shadow-card);
 }
 .sn-blk-auth-foot {
   text-align: center;
@@ -177,12 +175,15 @@
 .sn-blk-checkout {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(280px, 360px);
-  gap: var(--sn-space-5);
+  gap: var(--sn-space-6);
   align-items: start;
   min-height: max(600px, 100dvh);
-  padding: var(--sn-space-5);
+  padding: var(--sn-space-6) var(--sn-space-5);
   padding-inline: max(var(--sn-space-5), (100% - var(--sn-blk-checkout-max, 1040px)) / 2);
   background: var(--sn-color-bg);
+}
+.sn-blk-checkout > .sn-blk-stack {
+  gap: var(--sn-space-5-5);
 }
 .sn-blk-aside {
   position: sticky;
@@ -213,7 +214,11 @@
 @container (max-width: 720px) {
   .sn-blk-checkout {
     grid-template-columns: minmax(0, 1fr);
+    align-content: start;
     padding: var(--sn-space-4);
+  }
+  .sn-blk-checkout > .sn-blk-stack {
+    gap: var(--sn-space-5-5);
   }
   .sn-blk-aside {
     position: static;
@@ -260,7 +265,7 @@
 /* Título da página: um passo acima dos títulos de seção. */
 h1.sn-blk-h {
   font-size: var(--sn-text-xl);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--sn-tracking-display);
 }
 
 /* Tabela de dados (receita) */
@@ -371,7 +376,7 @@ h1.sn-blk-h {
 .sn-blk-title {
   margin: 0;
   font: var(--sn-weight-hero) var(--sn-text-display) / 1.05 var(--sn-font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--sn-tracking-display);
 }
 .sn-blk-plans {
   display: grid;
@@ -468,7 +473,7 @@ h1.sn-blk-h {
 }
 .sn-blk-hero-num .sn-blk-big {
   font: var(--sn-weight-hero) clamp(2.5rem, 6vw, 4rem) / 1 var(--sn-font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--sn-tracking-display);
   font-variant-numeric: tabular-nums;
   margin-block: var(--sn-space-2);
 }
@@ -617,6 +622,33 @@ h1.sn-blk-h {
   justify-content: space-between;
   gap: var(--sn-space-3);
   min-width: 0;
+}
+/* Origem das visitas: uma linha por canal, com a cor da barra, o total e o percentual. */
+.sn-blk-shares {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sn-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.sn-blk-shares li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto 3.5ch;
+  gap: var(--sn-space-3);
+  align-items: center;
+  padding-block: var(--sn-space-3);
+}
+.sn-blk-shares li + li {
+  border-block-start: 1px solid var(--sn-color-border-soft);
+}
+.sn-blk-shares i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.sn-blk-shares strong {
+  text-align: end;
 }
 /* Três indicadores ocupam a linha inteira no tablet; no celular viram uma coluna. */
 .sn-blk-kpis {

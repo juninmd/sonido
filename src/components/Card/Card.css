@@ -13,7 +13,7 @@
 .sn-card--glass {
   background: var(--sn-glass-fill), var(--sn-glass);
   border: 1px solid var(--sn-glass-edge);
-  backdrop-filter: blur(var(--sn-blur)) saturate(160%);
+  backdrop-filter: blur(var(--sn-blur));
   box-shadow: var(--sn-shadow-card);
 }
 .sn-card--solid {
@@ -61,7 +61,7 @@
 .sn-card__title {
   margin: 0;
   font: var(--sn-weight-display) var(--sn-text-lg) / 1.2 var(--sn-font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--sn-tracking-display);
 }
 .sn-card__body {
   color: var(--sn-color-text-dim);
@@ -126,7 +126,7 @@ fieldset.sn-card > legend {
   inline-size: 100%;
   padding: 0;
   font: var(--sn-weight-display) var(--sn-text-lg) / 1.2 var(--sn-font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--sn-tracking-display);
 }
 
 /* Cartão como link: o <a> cobre a superfície inteira e herda a cor; o foco aparece no cartão. */
@@ -163,36 +163,5 @@ fieldset.sn-card > legend {
 @media print {
   .sn-card {
     break-inside: avoid;
-  }
-}
-
-/* Vidro líquido: aro especular (luz no topo, sombra na base) e reflexo que acompanha o ponteiro. */
-.sn-card--glass::before,
-.sn-card--solid::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  background: linear-gradient(
-    160deg,
-    color-mix(in oklab, white 55%, transparent),
-    transparent 28%,
-    transparent 72%,
-    color-mix(in oklab, var(--sn-sig-1) 45%, transparent)
-  );
-  mask:
-    linear-gradient(black 0 0) content-box,
-    linear-gradient(black 0 0);
-  mask-composite: exclude;
-  opacity: 0.7;
-  transition: opacity var(--sn-dur) var(--sn-ease);
-}
-@media (hover: hover) {
-  .sn-card--interactive:hover::before,
-  .sn-card--tilt:hover::before {
-    opacity: 1;
   }
 }

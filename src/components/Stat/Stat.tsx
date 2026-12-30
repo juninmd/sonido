@@ -23,6 +23,8 @@ export function Stat({ label, value, format, delta, deltaLabel, trend, icon, cla
   const { locale } = useSonido();
   const up = (delta ?? 0) > 0;
   const neutral = delta === 0;
+  // Sem variação nem texto ao lado, o minigráfico ocupa a largura do cartão.
+  const alone = delta == null && !deltaLabel;
   return (
     <div data-slot="stat" {...rest} className={cx("sn-stat", className)}>
       <div className="sn-stat__head">
@@ -53,8 +55,9 @@ export function Stat({ label, value, format, delta, deltaLabel, trend, icon, cla
         {trend && (
           <Sparkline
             data={trend}
-            width={96}
-            height={30}
+            width={alone ? 320 : 96}
+            height={alone ? 48 : 30}
+            fluid={alone}
             tone={delta != null && delta < 0 ? "danger" : "signature"}
             className="sn-stat__spark"
           />

@@ -7,9 +7,8 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  border: 1px solid var(--sn-color-border-soft);
-  border-radius: var(--sn-radius);
-  background: color-mix(in oklab, var(--sn-color-surface-2) 80%, transparent);
+  border-radius: var(--sn-radius-control);
+  background: var(--sn-color-track);
   align-self: flex-start;
 }
 .sn-subtabs--dense {
@@ -49,10 +48,9 @@
   }
 }
 .sn-subtab[aria-selected="true"] {
-  border-color: var(--sn-color-border);
-  background: var(--sn-color-surface);
-  color: var(--sn-color-accent);
-  box-shadow: var(--sn-shadow-card);
+  background: var(--sn-color-thumb);
+  color: var(--sn-color-text);
+  box-shadow: var(--sn-shadow-thumb);
 }
 .sn-subtab:focus-visible {
   outline: 2px solid var(--sn-color-accent-2);

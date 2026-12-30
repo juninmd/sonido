@@ -36,7 +36,7 @@
 /* Lavada do acento no canto: o PageHero do mika pintava o cartão inteiro com a cor da página. */
 .sn-pagehead--accent {
   background: var(--sn-color-surface);
-  box-shadow: var(--sn-shadow-lift);
+  border-color: color-mix(in oklab, var(--sn-color-accent) 24%, var(--sn-color-border));
 }
 .sn-pagehead__text {
   min-width: 0;
@@ -56,7 +56,11 @@
 .sn-pagehead__title {
   margin: 0;
   font: var(--sn-weight-display) var(--sn-text-lg) / 1.2 var(--sn-font-display);
-  letter-spacing: -0.03em;
+  letter-spacing: var(--sn-tracking-display);
+}
+/* Título da página: um passo acima dos títulos de seção. */
+h1.sn-pagehead__title {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
 }
 .sn-pagehead__desc {
   margin: 2px 0 0;

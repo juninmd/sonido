@@ -27,7 +27,8 @@
 }
 .sn-areachart__line {
   fill: none;
-  stroke-width: 2.2;
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 .sn-areachart__dot {
   stroke: var(--sn-color-surface);
