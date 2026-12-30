@@ -33,7 +33,8 @@ jobs:
         env:
           # Storybook bundles every story; the default 4 GB heap overflows.
           NODE_OPTIONS: --max-old-space-size=8192
-      - run: npm run test:visual -- --trace off --update-snapshots=all
+      # Only this spec has reference images.
+      - run: npm run test:visual -- --trace off --update-snapshots=all components.spec.ts
         env:
           HOME: /root
       - name: Commit das imagens
